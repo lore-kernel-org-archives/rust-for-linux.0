@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795880722;
-	b=HHlCd0apRwQsmWLVVHk86vzN8C5VidhZ3lXCogghXmfQPy1zlXz6+EcpUU552d/Ttwc1
-	 dNBbjmohgljrfpvaUXMUhYcHYNaIfU+0SdLf32HOW0BpveU6ObQvjmYgyVc/qPQBWdouR
-	 +MIA8MEBV8eT9G9DFuNQyH6Bkk0lPHn7WuFldR5/eROIwdwRXCcLIOZ7BckOPmyVDAUvD
-	 cOTObPDJQGvO9qvZmJ0UoDBo9pM2xOVPOvUzyIe+syprU3G2Q4gInTI1Lk8NhaDNrEIcN
-	 VRBhY0EkWglSfSeuY89g9qHFH05sLJmgR3KVHzbcztV90SWIMuWNSqQJq1eNCoGw8vw==
+	t=1795880735;
+	b=DR1rV51EDxSganRAD3qUNbZErQ28vkanbdQSpBKSAXt7KgXEJBFRsbAtIeRIt7nEyY17
+	 QsP6o2uzpn2mUl8mmdDW7BE3mTrtCSw8iDvCEFjANNhgbxFxneKvaAJEYbM7ZBRhbK3YR
+	 kxS+7UQV7t5uIqhidqgz1XGvIwnUhD5H7WIOcfbPZjFjG5wpazKoXSpLREYhyBxWNivBz
+	 uimBjt4QhGtJxALgkMI9bVv0ic0osR2my68V0Z7t6IFws8NPzW8EhbMLOk7jOmrkXBCSU
+	 19mLnFO0j50R8MKHFUit6/cvmaHDtGWI7t9dbGdpGzEk88t5vf+eIKYmdRQYprsLbaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795880722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795880735;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dkBtNZDCmhygUVWHkZAU5wgTpeoeQQA/i3qYDIPDh78=;
-	b=EXRWYPDfENkP3nHTURkqX4g89PjKJgSago/oijMqjXX9ugTbH27hrgoMinsn/i2x88AZ
-	 hASCXRXre2Ek8s6KT84bhr6K8UuFBeHQPjEYB+/Whm6wsYrJYV2ySSUYFvtlnHgHoSQfs
-	 2aHsS1oyQiOe53BYmPOfogJrvodukQINlXQVcXIqH5q9HSpH2BuYJNox9IBSm9XfYcsOQ
-	 MruQzpyAH0lMHxrJgUvKGPZXeDGeJRtz2ZbIg1lsjt61y+jD6/IVkgpVZumVpmCo14iBS
-	 NsMDfPaJxvDNcFKn+qLsOdJ1fPxfTZ5HgU9PUeFc/NzS/u9WOFvOl4gVRy+P+09sZaw==
+	bh=ovrYmArni5afFiKA7IBDVqToz8I5xJqevLSwfaGIKB8=;
+	b=fTzgbxwM2ZOm8sijKD4D46at3Cgvjd5KOS+lqbCbHciyWNKJxl6R99NZqGrtchBsFGPT
+	 JbbBB88UhbywwcYR+o9UtNOG0usH0lwhcXjGhQl+anoqJBeI3dImlYEuIkh7OlDBjNeH3
+	 0zW6F0bMcDM++wCtPvbN/45d1d10oBmowCkFIRTfdNV0u9v2qT5mg4K5TSCCuEW6kJHhX
+	 IZ9/Z8aVLZkfexsx2/Rjbo9AT+LUhxqPedLcDOH54kNohsUIfGu9/b+k42hIN2pcL7VeS
+	 265cotU6hWQ13PFFPumqkdE9jR07ILRYMfYFJFlH8KDd2NeVvH5L7D8KfYBvUMCVb4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=clyUPhkw;
-	arc=none smtp.remote-ip=74.125.229.4
-Received: from mail-dy2-f4.google.com (mail-dy2-f4.google.com [74.125.229.4])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=atN+A6uN;
+	arc=none smtp.remote-ip=74.125.229.2
+Received: from mail-dy2-f2.google.com (mail-dy2-f2.google.com [74.125.229.2])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDDE606A31F
-	for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 15:45:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCDDE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51135606A31C
+	for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 15:45:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51135606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=clyUPhkw
-Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-36f2f262b19so3103766eec.1
-        for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 07:45:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=atN+A6uN
+Received: by mail-dy2-f2.google.com with SMTP id 5a478bee46e88-327b1d5824fso6798763eec.1
+        for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 07:45:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795880721; x=1796485521; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795880734; x=1796485534; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dkBtNZDCmhygUVWHkZAU5wgTpeoeQQA/i3qYDIPDh78=;
-        b=clyUPhkwVYKq04QLBphrBqXW7r/njo7JqyYErVaEv5hsoz6eanzPjUcesDsQ1oX6Yx
-         wVfE46bXzcAb4BQN01v/B+Jyd1iXXnlWcIAjw+5Ju/rAID8niNcExGp2bj9qRXEYkFL7
-         5fb/sknAGCiFT4aTwJJaNh/MtK9vaKl3twLwR2Kmpi325Ay+1CEc8Md+Tq8cRQSgZXBc
-         ocTm53txwKXUeW8WjoIWt5K+glFO++flQmpPq40UXRfseIABuN+8HCQFsMIZ+qtDiuNX
-         0vuU1L+mkYiqodsT3+ZwXa8U8UQiPlKB42QjXtSDiJkba5LGZQElKGsyXCFeJ7OIeavv
-         VqUw==
+        bh=ovrYmArni5afFiKA7IBDVqToz8I5xJqevLSwfaGIKB8=;
+        b=atN+A6uN26H46Jbl33sRMs9DJBmC5xQ4PImaGEXOCKBuji8I3ahq7DdBBAdrICvGPs
+         gEghSDvN9GPRSP1VuQCwnLjSnBF3+H6TyYGUSUNb1ctxg846hC9eeaDSKrMSVstKV8We
+         EdfGtvQQNMVBbba36S1v9lBJNh3LZpaLUt+qidFXuZwzOObt5XSsXa+pId7HlF1hJutq
+         j9nYqYmc0B2Dz2cTsQK/11GhvR+y4WNpdHxGxRp1MqOmbk3lr+jS0CG6Wx3MnVF5uEkF
+         ZXPgNe1myzju67FHcgrjKoi+y6VzVQYr9yhBc/BsyFUKnydYlhQENy+e3/JmSyHVAvF6
+         PPpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795880721; x=1796485521;
+        d=1e100.net; s=20260707; t=1795880734; x=1796485534;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dkBtNZDCmhygUVWHkZAU5wgTpeoeQQA/i3qYDIPDh78=;
-        b=SBhlJQJOOvWdyT2PKK4lYCmsl7cJjr5k95X1hFKiM7Hs+mjiH4//RsmS2OUgsAKJyp
-         ZVDF0xoN2xhiJKz6D+2JSIuD6/FN/UKg3CbdqymImDolugZiHsxFq9Qi4QI8zvWLK6eK
-         nRg4aJYlw8tZCW8PdojMCfo1YL1mHfSy+ZIx20fVb8PdF4C+4R8N8nW7TIJcMCiRbSYD
-         BfG981K7KiOYncPgCHS9rVb3esRGCeUyvgMU2b/zlQYjfT5+8MklPz00jVACBfbMNeVy
-         4i8zEKpn1KK2L6bn9R4tdilM/BxsbI6ZTsaG4X7Ph7oL17SytidvbaBOHnkexnW05wFn
-         vO/g==
-X-Forwarded-Encrypted: i=1; AL+hErGlMDjr5Xu2DFYKKs2bkn5UkPDZWpLPt71hhL3QwRd5yVbV0x/S85iTseyJilLLnJevylvDTAmTWzfxNx1K9g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wwlqrvMW0sztcw2S4AWvndWR8UYmVLYt3Uop6xOuHSUNoe/Qa
-	hPFhNr0tupydx7S5pfxcIsV0nwi83aGcdlsksKCWNUcZ7DfyeiOn9hy+
-X-Gm-Gg: AZFdTZf1q5/VWPiQte1WIrPwdwd0jgwQMb9HwPZdRUUZ1lY0RH7FKpfOFAmEAp2FmuS
-	/oQG3Osuv1DxDxUlEbIaQ8A3gWlBqwjsnvuMMEb/Khi3HcN5O3WwNWkFaDwHg4UznMEib9yR2Wm
-	iKtTVvGkC8DvdlxsaBGiPGeLliooC1o43VHnCGRnl2QucTzPaSY8123V4+kZvkKd0Tm+tsw+Jzn
-	F5Vu4yUcd5oQNRE3HwCNEDEBGVyldv5VDHM/Q+c7Tj67shnmwBmHua2YHlapVBPF6IXBwX5frnT
-	W0L6VfeoPY0g5Ksy6iw3JQGOLiXXn2rAiBTZqZFz8x+5l6Y+pMzPfCMeP3/zQw2XUQdPy+F/2sg
-	wXf90Fa3i1EnEDQcvyggXNGFjC9mmTitlfMn3J958ryGSAgNW02lkgbDiJ6kV+qwJnYFbPVB5cJ
-	7JjeW2nqxstfmTVrNBGciQ8WDruQTyhBsO4Usu+MPXm5gL6l0N6CYlwSEfCYc0awrPAyG5K9iXE
-	xHSI9O6TifCyejBSxSUu+v3YY0kT++nwv1HCSN+fe7u7+4qBHXIZQHx8ZlGWk335PKjDEsoRffv
-	DcCwws43CeHrlLzcQIQDYCvN+Q3d5McHXYWRa7M=
-X-Received: by 2002:a05:693c:65c7:b0:386:cffd:bda6 with SMTP id 5a478bee46e88-386cffdd34fmr10321608eec.5.1795880720274;
-        Sat, 28 Nov 2026 07:45:20 -0800 (PST)
+        bh=ovrYmArni5afFiKA7IBDVqToz8I5xJqevLSwfaGIKB8=;
+        b=lcWStQEy4IOY8WJZkZBnTTfrLjp22gnwho0RV/4krvYPkZ14zaoHNdE7UEJPLxU/bz
+         uLCBeVcTb7mTk1Z/416Bl4I/5Xy/NJvHCygjlzvGFUzPPSyhYVZ6XpDPsX9XtAVgBjrH
+         LcQdBF6WBN6yaf9M8HMPe8th7O1arqkGvAGzHq26jNIco8eLd9cxi1VieO0dk9fopObb
+         9MLWLFacvAcVUGLXETQZ4RT/TwIDPY0ScYjcr/DBlz7dPYLDoBwmO51PZHwcYD+TeoJJ
+         ysjIsWA5399/VSt3KJfGlXLOdXQp7XKY4CVKjroqtQqgd5LBp1cAhdt52JXMJqWQg7w+
+         GoZw==
+X-Forwarded-Encrypted: i=1; AL+hErHcWpftCaUay8WHEbQpfZoL10ewGmU9Siylh3QuP5umaNrSD935DQR+1nt4O0d39ynxQfmnSiAVbYzhTx4RBg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8IyaPP24laWMbcZXBPwyBzKZzPaU+C3UdqnGpFoLB0b3ELUHQ8
+	ysJ1VCVQFWff5mht4wj8OHm5cfcgdoLWQhnhddfhRLDncqSANOFpXUU9L3hQ0OR7ZAI=
+X-Gm-Gg: AZFdTZe6TFnhy8Wf0lyBj9cZxjZydcJyz0zsIE518OcmAlBJBN2oF/ER7LjTN8VK2v9
+	IIxKRPHHmIDfzPwZJGsXziMIyp6ndgTBUHoGIMkhUqeIenXQnhx9iDXY4+LR4ohjj3z0pZTwkCr
+	xLkNVFhxwDSgicIuJZbzhRK6YCb0VeA72ej7inC7NKJgugq/8EA5a4QKzsL/JhrNerAVEFEbEiI
+	g1rTNxitU/5Q1m0zjmE8b0exHOtIsA3hI7flxSAlkutYROukzqQH4DJpNqa83Kdh2O3bwrmmupI
+	jb31v/JL51VpGvloLMNQ3bKpEk5EKm0A72Sw/P/ZKskgOOdY/y+UiSdT3Kdwx/nSofzDx8y4X8i
+	6HCZetiaOx05z0Ve7HE0c7VXmDW2dWekwl0AixVUu3X8xFwJzhhPKCVnChw6uMuErMcfyrOqaWV
+	1yX0aY7/KsHwplI/PNNK+yZLliIRltQRB1Z5ucOLKawp+kjPEdBuLfvSKVVHs4CsuM37wJxhEXI
+	QurwxUvbg2Fd812bc/9vvwjzybO8p9144bmrcPNkAmF1EpFlJ/blRVU3tRxxu9vvFha86G8JCJh
+	Z/tDmj9tmKYFYogG+vV+A48kU/VTtsAHCWAjXYk=
+X-Received: by 2002:a05:7301:1402:b0:386:119b:731c with SMTP id 5a478bee46e88-386119b9d83mr30782051eec.35.1795880734286;
+        Sat, 28 Nov 2026 07:45:34 -0800 (PST)
 Received: from WannaCry ([2405:201:a418:c1d0:90a2:f39d:9eab:aa4d])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm93815474eec.24.2026.11.28.07.45.17
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386ffc4ab65sm1077385eec.22.2026.11.28.07.45.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 07:45:19 -0800 (PST)
+        Sat, 28 Nov 2026 07:45:33 -0800 (PST)
 From: Adhyansh Verma <adhyanshverma2010@gmail.com>
 To: Alice Ryhl <aliceryhl@google.com>
 Cc: Carlos Llamas <cmllamas@google.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	rust-for-linux@vger.kernel.org
-Subject: [PATCH] rust_binder: rollback node refcount state on return command write failure
-Date: Sat, 28 Nov 2026 21:15:12 +0530
-Message-ID: <20261128154512.145762-1-adhyanshverma2010@gmail.com>
+Subject: [PATCH] rust_binder: rollback delivered_deaths and requeue on death notification write failure
+Date: Sat, 28 Nov 2026 21:15:28 +0530
+Message-ID: <20261128154528.145825-1-adhyanshverma2010@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
@@ -97,112 +97,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In Node::do_work_locked(), when the node transitions from 0 to 1 weak
-or strong references (weak && !has_weak or strong && !has_strong),
-has_count is set to true and active_inc_refs is incremented under lock.
-Similarly, when dropping references, has_count is set to false. The lock
-is then dropped before writing BR_INCREFS, BR_ACQUIRE, BR_RELEASE, or
-BR_DECREFS to userspace.
+In NodeDeath::do_work(), when delivering a death notification (cmd ==
+BR_DEAD_BINDER), the death item is inserted into the process's
+delivered_deaths list via death_delivered() before writing the command
+and cookie to the userspace buffer.
 
-If any of these writes fail (for example, if userspace provides an
-invalid buffer returning -EFAULT), the error is returned immediately
-using "?". However, the state modifications are never rolled back.
+If writer.write_code() or writer.write_payload() subsequently fails
+(e.g., due to -EFAULT on an invalid user buffer), the error was
+propagated immediately via '?'. This causes multiple issues:
+1. The death item was already placed in delivered_deaths, but userspace
+   never received the BR_DEAD_BINDER notification. Userspace will never
+   send BC_DEAD_BINDER_DONE to clear it, leaving the item permanently
+   wedged in delivered_deaths and leaking kernel memory.
+2. If userspace later attempts to unregister the death notification via
+   BC_CLEAR_DEATH_NOTIFICATION, the driver checks inner.notification_done,
+   which remains false because BC_DEAD_BINDER_DONE was never received.
+   Consequently, the driver skips queueing
+   BR_CLEAR_DEATH_NOTIFICATION_DONE, leaving userspace waiting
+   indefinitely.
+3. Because the item was popped from the work list prior to do_work(),
+   returning an error caused it to be dropped, preventing the death
+   notification from ever being delivered even if userspace retries with
+   a valid buffer.
 
-When writing BR_INCREFS or BR_ACQUIRE fails, userspace never receives the
-increment command and will therefore never reply with BC_INCREFS_DONE or
-BC_ACQUIRE_DONE. Consequently, active_inc_refs remains non-zero
-permanently. Because releasing references (BR_RELEASE/BR_DECREFS) and
-removing the node (guard.remove_node()) require active_inc_refs == 0,
-the node can never be cleaned up and decrements can never be delivered,
-causing a permanent node leak in kernel memory.
+Fix this by catching write errors in NodeDeath::do_work(). If writing
+fails:
+- If cmd == BR_DEAD_BINDER, remove the item from delivered_deaths.
+- Re-queue the work item via thread.push_work_if_looper() so it can be
+  retried on the next read.
+- Propagate the error back to the caller.
 
-Roll back has_count and decrement active_inc_refs for any unwritten
-commands on write failure. Also restore has_count if a decrement write
-fails so that it can be retried.
-
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
 Signed-off-by: Adhyansh Verma <adhyanshverma2010@gmail.com>
 ---
- drivers/android/binder/node.rs | 53 +++++++++++++++++++++++++++-------
- 1 file changed, 43 insertions(+), 10 deletions(-)
+ drivers/android/binder/node.rs | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/android/binder/node.rs b/drivers/android/binder/node.rs
-index efdafc202e2..7f764659d84 100644
+index efdafc202e2..139ac263ac3 100644
 --- a/drivers/android/binder/node.rs
 +++ b/drivers/android/binder/node.rs
-@@ -615,12 +615,15 @@ fn do_work_locked(
-         let weak = strong || inner.weak.count > 0;
-         let has_weak = inner.weak.has_count;
+@@ -1097,7 +1097,7 @@ impl ListItem<2> for DTRWrap<NodeDeath> {
+ impl DeliverToRead for NodeDeath {
+     fn do_work(
+         self: DArc<Self>,
+-        _thread: &Thread,
++        thread: &Thread,
+         writer: &mut BinderReturnWriter<'_>,
+     ) -> Result<bool> {
+         let done = {
+@@ -1129,8 +1129,23 @@ fn do_work(
+             BR_DEAD_BINDER
+         };
  
--        if weak && !has_weak {
-+        let inc_weak = weak && !has_weak;
-+        let inc_strong = strong && !has_strong;
+-        writer.write_code(cmd)?;
+-        writer.write_payload(&cookie)?;
++        let res = (|| -> Result {
++            writer.write_code(cmd)?;
++            writer.write_payload(&cookie)?;
++            Ok(())
++        })();
 +
-+        if inc_weak {
-             inner.weak.has_count = true;
-             inner.active_inc_refs += 1;
-         }
- 
--        if strong && !has_strong {
-+        if inc_strong {
-             inner.strong.has_count = true;
-             inner.active_inc_refs += 1;
-         }
-@@ -640,17 +643,47 @@ fn do_work_locked(
-         }
-         drop(guard);
- 
--        if weak && !has_weak {
--            self.write(writer, BR_INCREFS)?;
-+        let mut write_res = Ok(());
-+        let mut wrote_inc_weak = false;
-+        let mut wrote_inc_strong = false;
-+
-+        if inc_weak {
-+            write_res = self.write(writer, BR_INCREFS);
-+            if write_res.is_ok() {
-+                wrote_inc_weak = true;
++        if res.is_err() {
++            if cmd == BR_DEAD_BINDER {
++                self.process.remove_from_delivered_deaths(&self);
 +            }
-         }
--        if strong && !has_strong {
--            self.write(writer, BR_ACQUIRE)?;
-+        if write_res.is_ok() && inc_strong {
-+            write_res = self.write(writer, BR_ACQUIRE);
-+            if write_res.is_ok() {
-+                wrote_inc_strong = true;
++            if let Some(death) = ListArc::try_from_arc_or_drop(self) {
++                let _ = thread.push_work_if_looper(death);
 +            }
-         }
--        if should_drop_strong {
--            self.write(writer, BR_RELEASE)?;
-+        if write_res.is_ok() && should_drop_strong {
-+            write_res = self.write(writer, BR_RELEASE);
-         }
--        if should_drop_weak {
--            self.write(writer, BR_DECREFS)?;
-+        if write_res.is_ok() && should_drop_weak {
-+            write_res = self.write(writer, BR_DECREFS);
-         }
-+
-+        if let Err(err) = write_res {
-+            let mut guard = self.owner.inner.lock();
-+            let inner = self.inner.access_mut(&mut guard);
-+            if inc_weak && !wrote_inc_weak {
-+                inner.weak.has_count = false;
-+                inner.active_inc_refs -= 1;
-+            }
-+            if inc_strong && !wrote_inc_strong {
-+                inner.strong.has_count = false;
-+                inner.active_inc_refs -= 1;
-+            }
-+            if should_drop_strong {
-+                inner.strong.has_count = true;
-+            }
-+            if should_drop_weak {
-+                inner.weak.has_count = true;
-+            }
-+            return Err(err);
 +        }
- 
-         Ok(true)
++
++        res?;
++
+         // DEAD_BINDER notifications can cause transactions, so stop processing work items when we
+         // get to a death notification.
+         Ok(cmd != BR_DEAD_BINDER)
 -- 
 2.56.1
+
