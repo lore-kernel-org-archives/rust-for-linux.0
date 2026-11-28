@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795895358;
-	b=whHcwr2QckYczDL5o29LxQG0ul4QuL/PgWZW7XkCIWU4LRgq8ytBvhNnC3vi6aX7IJ2q
-	 3ufHVYuNhBZVPkfNl8fdPf61eZJfYRb8kTggbJCos0C94kRmhCdmcJLvYG3QCvGEnZnKo
-	 xaeTnUJ+AlO7xstsL3A8RAQnYntbRKb08TvUJlym/fCAKvWKALKpQAiJkiA5C8Rk7uZEF
-	 IOrrqx+VSyk4ruv1Z2R5ixZ8IXXqZ55ZcFcvjT/CGBMjUGDLZ+B4DZ5dNCiK9OIlQAAOp
-	 duwqmgVfcjCG7d7ylzQYs7dA+egaUmCIWCHAKoUj1EMay0kemkYD/f8F/EWhDFd8DTQ==
+	t=1795895384;
+	b=G6FEangLEfA3+CDvkLrPNmWcL45/F7b7Vew6aYxFvjnoRkQmJsOtyFe4glSr7349wvMv
+	 vXfznrwsok2mfYXXnibBioTUxKdJn7UFHssBevwbkjNouLa2FauVsRfmoxonDVvZHvgmF
+	 WLrGtORHE/VDAzf4S1lWCJLpozKiJeg7U03Tks2SuJNtp1IFq3ZG32DXxWmnGQmLNfHVh
+	 SmTP/PtfCpR/whf6nf1pKM/JnWVi+POv/PV0ulqZceZUkaO9StH/tgjYnlSPRIMogO++i
+	 qPDqKcK1wE0/+uThUrSp4mU12k+ZKodWmKaGlNQ3ANiCsPsZFK9xxtyJhTe60BQPBoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795895358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795895384;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5XEUGP1Yias/LMsAIs2lhkb+islksaK7iSpU+aZXRks=;
-	b=GeNfe/Th+zlWwhv2JM+uAMafmsr53l+0yf0u9R3ZNevEsCupGNBrRX+VQnkIRRri6TQk
-	 v5cvYnV9V33LhVEt+3hfBHLfwZ7+c9aed604LaXn+czuXejS6eC2rXZdmS8B1XjHTpJV3
-	 ANzcVZmk/uANgmxuW2AyAASN6R5pwjRcCUkMeuOb/Bas3dQEvu2LyOpy6AgqYRpftSfGZ
-	 acMDqQvg1vo4V7+d+c/CDXPgZMcDNuK/9CO/HXcpmfqKpUpFeu4GP3mdqbDiyggvejf+e
-	 60qi3+XkEDIsiKD5f6duKtX0Tnw+hNB/fTFErBDhKDFrns3ulIatkvCNRHTrZRe1kvQ==
+	bh=PG5NV45/wyaam7PYnEUhfoEFF5Bp43zcOBj1SxrKl5M=;
+	b=QL+gnLdQEjLYzFJUFiunD1T8CcKa8XcilFiFL4zuhSsA35vItEftfwqmaGf6vYb2UWYf
+	 axA/SqnXQFPzGYXDtFajgjEpeLxr3icwf8Lw9y7Rmw7qpRXnYbOeJLdJAWT4f5yN9uQAI
+	 fNLGcUdWsjAN+R3uacwoZEGxFMU7n5I86T+jCzbxveQqIpbaFC6LtNORpYiEf3OzC6ppg
+	 DsCrmOZU4ciIfnl59Khr4qJeXBikUXY3b4kAYD9lO2SC/hMerul/owXZtR1RAHZiz5YH2
+	 GNJPzAeEVj8TP2G9RY/v34EympwYl1Fdwe60rHeEpVmAVA9Y+F0VWsushzdoJ/RXoYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GFJjiQb/";
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=paNvnTJJ;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECE12606A31C
-	for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 19:49:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECE12606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DF4606A31C
+	for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 19:49:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98DF4606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GFJjiQb/
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-3869c1f4d19so2323351eec.0
-        for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 11:49:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=paNvnTJJ
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-386a9c93b4eso4460072eec.1
+        for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 11:49:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795895357; x=1796500157; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795895383; x=1796500183; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5XEUGP1Yias/LMsAIs2lhkb+islksaK7iSpU+aZXRks=;
-        b=GFJjiQb/IFwixaP+mD5hMdBu8gDV0M7RN3/JuSWwxvOwk1IUdKhoY3Y5lc3QykbuFR
-         QfwYIKKKOMEZM9HvppUOXk+7Rb5FODWQV/A2nB8vG9XAKHC2P+v+xvG2c44mTR6SdXAk
-         ibRQBxFTc5joU15Cr8Y3vNAZfJP+mVWir9Ei3Oe/MZXl+NXb8UNpEp53jDeRDYWkQLTS
-         a98ZA9YON/4ZKHArCaxmLX3l01V70xWl+hLKqnsguQdrjl+VMWDwM5idXf2fVMmVEk1v
-         q0lRtLO0seoQ8beZZOFw9Iq0MMBokUDbaQ9rFWM6jhU0xVfPnazal+Kio5a6X6YB+xXR
-         3rmQ==
+        bh=PG5NV45/wyaam7PYnEUhfoEFF5Bp43zcOBj1SxrKl5M=;
+        b=paNvnTJJ4BaGsQ6HIRAf10sHX5NsaBRgArqytHM18FrrmSDuG+aZDjXLlX5X1/y6Lf
+         /VIK3//uHJkMaZTmD6ZVP0Xt6BGnvUgvvoZ5zTAAvazx8BV6wdr4Ai3lwf7YNiYt0UtF
+         8MzzDpWiGtth6YBzZrnFoZZWmjfFwcFSestdR4ezfRZSjl8mgH2k+ts2NVxB4WrDHWRv
+         2ypwZJej5yjeIKcEZnPmYEGOHFoC8e8mitjuQI2XtpgCNh5aSUfzD1uJIRfPw7SfWlw8
+         yTe4JfXri8JGdV+nI/VL+uVHzO9Aj8UIysPraCwjNd86AJaMyCen5BihI07Vo9UBNXxF
+         P2fg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795895357; x=1796500157;
+        d=1e100.net; s=20260707; t=1795895383; x=1796500183;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5XEUGP1Yias/LMsAIs2lhkb+islksaK7iSpU+aZXRks=;
-        b=GhbhIRbMDyyQ1/jt9rL0p5492M/p3PZRMYCWeUqEEOw0i1gYLiMncpYHGS0dMLeESX
-         nHgu7ZsDmKIY0rkJg+TmdASLFHqQg3SccH9UIicJuKxzByZgFWqNp722WmBiYz+KbVUs
-         b0CezWvBEpK+Y8sdmCxqSQKAAH+r2HSGN5w5dIM9z9HsRyi9X91QUS9LHsXOpKjjOYhA
-         3gxq05GzrBngIPZsOemDWcP1e6dSz1GoO5fmNYHuq53c3lfF5IVbgKnwpaeyUsMz24vS
-         +lxxhw5Q+tLqgzcdalRkgA4iLAKDY21kxwTP2SaQvBv7n2wYLSEg2nFFXfNM7Nik5AFk
-         BcmA==
-X-Forwarded-Encrypted: i=1; AL+hErHcyPv8w1R9+iF8nGHhqORJgKePyN2T6HBV0d8zn3WtErN6Ruv3egO33t0f220XC1M0HLV6c0kNohZ2KtvFmA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+0mfYQ+/PMC39VNbPDLsBp3tIuzC4kgu4LrQUGtvIDIbO4ptAJ
-	TnArVakimfMfwVkFio1gzaqlCaGz7uMN5mLicKN3iTF7+F0/DXE55Tgt
-X-Gm-Gg: AZFdTZfLp8ujLGDCWuh2jN3yWXesAnJeV1/uSZlheRuf05/XqcNo5sge6IUTDtYKG4I
-	h1q8pXIfO+C9Mfdi6w/cBvldvKbNjVphmY0DgKqB8ff98DvwkutoXKphJs1AZGgWhXl/duLi2ev
-	H5NZKC716oVMTlqkGuapnzg4OOwJwm6z5909ym0yHtvRxTJlT1ELsGWDp5SPbch2XumtXaPS/qg
-	QfACHEjSXn9UVKHt+dAUTQuWPcWzvd2AfNoMuqFXNI9+H8IhkQ9F0AtEMmvbOV7zXAbYJgLNt9N
-	l32SiyZxx/0PJYws7Wczu8OaaZjWgOUVHh25Dly5YR/GhJ/pLnt/aVkQMM/RKOBv6VeGEZWaNs6
-	sFmxtNvx1N81v3Si99TEmOVwyCjDZPJvIPsP/oN1b9g8ryrS8J79tiG7A4/kA4RgA1HRwqFgMFE
-	+0M6vEZuYsbLGQ89dwb1US0jgRtyqYsazxmtoWuq58MXBEdknGEsFdaObKU5pr9NTkaD2tRwlg7
-	AhPG09GF7KgmQTxEs/olsBpjdc/IjINMt98BKUmycOaf5n+07RpK15QR32mSgaGgcavXy4SxfHz
-	CLHKzy9FzMX8uR0au2dkRYlFVqLXEjjfeOIKdz4=
-X-Received: by 2002:a05:701a:cc88:10b0:151:6e80:ba7e with SMTP id a92af1059eb24-1b5567dcec1mr25315445c88.4.1795895356651;
-        Sat, 28 Nov 2026 11:49:16 -0800 (PST)
+        bh=PG5NV45/wyaam7PYnEUhfoEFF5Bp43zcOBj1SxrKl5M=;
+        b=z5N8KQYaH7vRkZGGqvqigDQArBq/qZN5FMX7SnYIQS6neVIgZQiyf4KcZcwCrT0W3Q
+         32FkcpwW1tq71K4906+IdfC6E6GIQy+gJk5Jzoks0at9hItyf2w77trBBKth8cKUmOHV
+         ye+7hWmguTysH8EuZpocyiqNREojfvY8F4JxIy7Wx7IoHYcU1PSSz0RdKhxCyazqR+l9
+         Qo9CnRRGTSYBBeRNJMlBkTZGKBFmr6WBvInPVYpxXvM+Zs9TnLhsV232CO8uPmpALu48
+         CPuG+73ZTogLeKbecYYNd/a6pxBzoKonqVMk556CVIXt1icgaGLorIRhOyDMy1SJMl4U
+         9uzg==
+X-Forwarded-Encrypted: i=1; AL+hErFTW9gpDbrD8uVKG1hbPGhxVeLoEWAW2yK80DqITb80kDVbEWLI4aEo0GrwBOoQzNkZza8w3tYB4ZFdPG8/HA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9j9XO5fHDIW8JOpQwUjniqakBS5Sc0ces32SpkkvihI08bqSK9
+	XDnxKNiLHQL8W/i9hmlfaDFTU0i4pkQtNN7don/w32KZQUDqGfTWVWra
+X-Gm-Gg: AZFdTZffhxPG54BAgWxL8KjQKCig8ASRkCHvMzQdBl9eL+HW3oM3mOHry7Hff0Tv/Dx
+	RLo7qB4phl0zhT2pytOttQiBsQwN5l6YAD90lWG0MEtHj+xk7OO5fvih9TDIikpIXUbCEOC+tpX
+	Hk6vrRU2X4Q4rqgp4FvLMfRSUAunO+2XywCeNosYvArxnvmVB/u+ZmnHY03MXujMKcg8KVuki69
+	3waasxiDHHE8yeVLzKGPrdQnAeCHcP6/XXDirddB2y1q6HJlvjkNkOkcRXV3v4630w/HgSIfMpd
+	kCrZGlptloBWoT+nBpyBVCwmb6UMBIo7K3D36XIoDTon0BEmvA+RElmRH2DaWzbI+WMqTwlcsZQ
+	Sys+TsG+Xe2shgRCzcaUZNx3sVFBAo05hHogJnZszkQefWwp4/4pEyD/6MTFJ8em4h2L19of28Q
+	UHHtTmyNmc9LVXPbLVl/ene2J9GrrT611nhQbgv/CtnWemVgZXM97r0hCA1FYZi6oVPcQsiRASa
+	QCYktccOQsEQyOAlls8vDUqEuNOVLR6Kycx197Xq8T6nO4mEGSUDevpqqGFAlBljYohf9ElyiiP
+	2n2o92AglVA6vWtDrqn6vKGJCCekNmwRa99OMXu+rHoao06d1r6K76cKzQjo
+X-Received: by 2002:a05:693c:8951:10b0:386:b4a1:d92a with SMTP id 5a478bee46e88-386b4a1daa3mr18503599eec.1.1795895382514;
+        Sat, 28 Nov 2026 11:49:42 -0800 (PST)
 Received: from WannaCry ([2405:201:a418:c1d0:90a2:f39d:9eab:aa4d])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55682d301sm67707208c88.10.2026.11.28.11.49.14
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm94635987eec.21.2026.11.28.11.49.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 11:49:16 -0800 (PST)
+        Sat, 28 Nov 2026 11:49:42 -0800 (PST)
 From: Adhyansh Verma <adhyanshverma2010@gmail.com>
 To: Alice Ryhl <aliceryhl@google.com>
 Cc: Carlos Llamas <cmllamas@google.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	rust-for-linux@vger.kernel.org
-Subject: [PATCH v3] rust_binder: rollback freeze listener state on BR_FROZEN_BINDER write failure
-Date: Sun, 29 Nov 2026 01:18:56 +0530
-Message-ID: <20261128194856.53717-1-adhyanshverma2010@gmail.com>
+Subject: [PATCH v3] rust_binder: unfreeze process before returning on allocation failure
+Date: Sun, 29 Nov 2026 01:19:24 +0530
+Message-ID: <20261128194924.53915-1-adhyanshverma2010@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261128175608.27768-1-adhyanshverma2010@gmail.com>
-References: <20261128175608.27768-1-adhyanshverma2010@gmail.com>
+In-Reply-To: <20261128175631.27887-1-adhyanshverma2010@gmail.com>
+References: <20261128175631.27887-1-adhyanshverma2010@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -100,138 +100,215 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In FreezeMessage::do_work(), when delivering a BR_FROZEN_BINDER
-notification to userspace, freeze.is_pending is set to true and
-freeze.last_is_frozen is updated to Some(is_frozen) before dropping
-node_refs and writing the command and payload to userspace via writer.
+In Process::ioctl_freeze(), when info.enable == 0 (unfreeze request),
+the driver calls self.prepare_freeze_messages()? before acquiring
+self.inner.lock() to reset inner.is_frozen = IsFrozen::No.
 
-If writing BR_FROZEN_BINDER or BinderFrozenStateInfo fails (e.g. if
-userspace provided an invalid or unmapped buffer), the error is
-propagated to the caller. However, is_pending was left set to true and
-last_is_frozen was left updated.
+If prepare_freeze_messages() fails due to memory allocation failure
+(AllocError), the ? operator immediately returns Err(ENOMEM).
+Consequently, inner.is_frozen is never updated to IsFrozen::No, leaving
+the target process permanently frozen. Furthermore, preparing messages
+with GFP_KERNEL before clearing is_frozen leaves a window where
+concurrent operations observe stale IsFrozen::Yes, failing early in
+top-level ioctl_freeze() leaves other binder contexts of the process
+frozen, and dropping unfreeze notifications on allocation failure leaves
+freeze listeners out of sync.
 
-Because userspace never received BR_FROZEN_BINDER, it will never send
-BC_FREEZE_NOTIFICATION_DONE (which is the command that clears
-is_pending). As a consequence, is_pending remains permanently true,
-causing all future freeze state notifications for this listener to be
-silently dropped in do_work(). Furthermore, clearing the listener via
-BC_CLEAR_FREEZE_NOTIFICATION also requires !listener.is_pending to send
-the clear completion message, permanently wedging the listener.
+Unfreezing the process itself is a zero-allocation operation and must
+succeed so that incoming transactions are not blocked.
 
-Fix this by handling write errors in FreezeMessage::do_work():
-- Track listener modifications with a generation counter to detect
-  concurrent clear or duplicate registrations while node_refs is
-  dropped across userspace writes.
-- If the listener generation is unchanged, reset freeze.is_pending to
-  false and roll back freeze.last_is_frozen to its previous value.
-- If a duplicate registration concurrently observed is_pending == true
-  and incremented num_pending_duplicates, decrement it and increment
-  num_cleared_duplicates so the cleared duplicate can be completed
-  without expecting a phantom BC_FREEZE_NOTIFICATION_DONE.
-- Re-queue the FreezeMessage work item to thread.process.push_work() so
-  that notifications or pending clears can be retried on the next read.
-- Propagate the error back to the caller.
+Update ioctl_freeze() to:
+- Reset inner.is_frozen = IsFrozen::No, inner.sync_recv = false, and
+  inner.async_recv = false under lock before calling
+  prepare_freeze_messages(), avoiding race windows with concurrent
+  operations.
+- Maintain a freeze_version counter on ProcessInner incremented on every
+  is_frozen transition, allowing FreezeListener instances to detect state
+  changes and avoid suppressing notifications even if an intermediate
+  notification could not be allocated due to OOM.
+- Continue unfreezing all matching process contexts in top-level
+  ioctl_freeze() even if message preparation on one context fails.
+- Return Err(ENOMEM) after ensuring processes have been unfrozen if
+  prepare_freeze_messages() fails.
 
 Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
 Signed-off-by: Adhyansh Verma <adhyanshverma2010@gmail.com>
 ---
 v2 -> v3:
-- Add generation counter to FreezeListener to avoid corrupting concurrent
-  duplicate registrations; adjust num_pending_duplicates on write failure
+- Add freeze_version counter to ProcessInner and track last_freeze_version
+  on FreezeListener so that listeners detect state transitions even if
+  unfreeze notification allocation fails under OOM
 v1 -> v2:
-- Re-queue failed FreezeMessage to process work queue via push_work()
-- Avoid race with concurrent BC_CLEAR_FREEZE_NOTIFICATION: only revert
-  last_is_frozen if !freeze.is_clearing, while resetting is_pending to
-  false so that requeued do_work() can deliver pending clear completion
+- Clear inner.is_frozen, sync_recv, and async_recv under lock before
+  calling prepare_freeze_messages() to prevent concurrent callers from
+  observing stale IsFrozen::Yes state
+- Iterate through all matching process contexts in top-level
+  ioctl_freeze() during unfreeze, ensuring all contexts are unfrozen even
+  if one hits an allocation error
 
- drivers/android/binder/freeze.rs | 43 ++++++++++++++++++++++++++++++--
- 1 file changed, 41 insertions(+), 2 deletions(-)
+ drivers/android/binder/freeze.rs  | 22 ++++++++++++---
+ drivers/android/binder/process.rs | 47 +++++++++++++++++++++++--------
+ 2 files changed, 53 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/android/binder/freeze.rs b/drivers/android/binder/freeze.rs
-index 69e058e6d81..7138c1773c9 100644
+index 69e058e6d81..5f871963bce 100644
 --- a/drivers/android/binder/freeze.rs
 +++ b/drivers/android/binder/freeze.rs
-@@ -41,6 +41,9 @@ pub(crate) struct FreezeListener {
-     num_pending_duplicates: u64,
-     /// Number of cleared duplicates that can be deleted.
-     num_cleared_duplicates: u64,
-+    /// Generation counter incremented on clear or duplicate registration to detect concurrent
-+    /// modifications while node_refs is dropped during userspace write.
-+    generation: u64,
- }
+@@ -29,6 +29,8 @@ pub(crate) struct FreezeListener {
+     cookie: FreezeCookie,
+     /// What value of `is_frozen` did we most recently tell userspace about?
+     last_is_frozen: Option<bool>,
++    /// The owner's freeze_version that was last reported to userspace.
++    last_freeze_version: u64,
+     /// We sent a `BR_FROZEN_BINDER` and we are waiting for `BC_FREEZE_NOTIFICATION_DONE` before
+     /// sending any other commands.
+     is_pending: bool,
+@@ -120,8 +122,11 @@ fn do_work(
+             writer.write_payload(&self.cookie.0)?;
+             Ok(true)
+         } else {
+-            let is_frozen = freeze.node.owner.inner.lock().is_frozen.is_fully_frozen();
+-            if freeze.last_is_frozen == Some(is_frozen) {
++            let (is_frozen, owner_version) = {
++                let inner = freeze.node.owner.inner.lock();
++                (inner.is_frozen.is_fully_frozen(), inner.freeze_version)
++            };
++            if freeze.last_freeze_version == owner_version {
+                 return Ok(true);
+             }
  
- impl FreezeListener {
-@@ -128,12 +131,45 @@ fn do_work(
-             let mut state_info = BinderFrozenStateInfo::default();
-             state_info.is_frozen = u32::from(is_frozen);
+@@ -130,6 +135,7 @@ fn do_work(
              state_info.cookie = freeze.cookie.0;
-+            let prev_is_frozen = freeze.last_is_frozen;
-+            let generation = freeze.generation;
              freeze.is_pending = true;
              freeze.last_is_frozen = Some(is_frozen);
++            freeze.last_freeze_version = owner_version;
              drop(node_refs);
  
--            writer.write_code(BR_FROZEN_BINDER)?;
--            writer.write_payload(&state_info)?;
-+            let res = writer
-+                .write_code(BR_FROZEN_BINDER)
-+                .and_then(|()| writer.write_payload(&state_info));
-+            if let Err(err) = res {
-+                let should_requeue = {
-+                    let mut node_refs = thread.process.node_refs.lock();
-+                    if let Some(mut freeze_entry) =
-+                        node_refs.freeze_listeners.find_mut(&self.cookie)
-+                    {
-+                        let freeze = freeze_entry.get_mut();
-+                        if freeze.generation == generation {
-+                            freeze.is_pending = false;
-+                            freeze.last_is_frozen = prev_is_frozen;
-+                        } else {
-+                            if freeze.num_pending_duplicates > 0 {
-+                                freeze.num_pending_duplicates -= 1;
-+                                freeze.num_cleared_duplicates += 1;
-+                            } else {
-+                                freeze.is_pending = false;
-+                            }
-+                        }
-+                        true
-+                    } else {
-+                        false
-+                    }
-+                };
-+                if should_requeue {
-+                    if let Some(msg) = Arc::into_unique_or_drop(self).map(ListArc::from) {
-+                        let _ = thread.process.push_work(msg);
-+                    }
-+                }
-+                return Err(err);
-+            }
-             // BR_FROZEN_BINDER notifications can cause transactions
-             Ok(false)
-         }
-@@ -243,6 +279,7 @@ pub(crate) fn request_freeze_notif(self: &Arc<Self>, reader: &mut UserSliceReade
+             writer.write_code(BR_FROZEN_BINDER)?;
+@@ -239,6 +245,7 @@ pub(crate) fn request_freeze_notif(self: &Arc<Self>, reader: &mut UserSliceReade
+                         cookie,
+                         node: info.node_ref().node.clone(),
+                         last_is_frozen: None,
++                        last_freeze_version: 0,
+                         is_pending: false,
                          is_clearing: false,
                          num_pending_duplicates: 0,
-                         num_cleared_duplicates: 0,
-+                        generation: 0,
-                     },
-                     alloc,
-                 );
-@@ -257,6 +294,7 @@ pub(crate) fn request_freeze_notif(self: &Arc<Self>, reader: &mut UserSliceReade
+@@ -255,6 +262,7 @@ pub(crate) fn request_freeze_notif(self: &Arc<Self>, reader: &mut UserSliceReade
+                     dupe.num_cleared_duplicates += 1;
+                 }
                  dupe.last_is_frozen = None;
++                dupe.last_freeze_version = 0;
                  dupe.is_pending = false;
                  dupe.is_clearing = false;
-+                dupe.generation = dupe.generation.wrapping_add(1);
              }
+@@ -294,8 +302,14 @@ pub(crate) fn freeze_notif_done(self: &Arc<Self>, reader: &mut UserSliceReader)
+                 );
+                 return Err(EINVAL);
+             }
+-            let is_frozen = freeze.node.owner.inner.lock().is_frozen.is_fully_frozen();
+-            if freeze.is_clearing || freeze.last_is_frozen != Some(is_frozen) {
++            let (is_frozen, owner_version) = {
++                let inner = freeze.node.owner.inner.lock();
++                (inner.is_frozen.is_fully_frozen(), inner.freeze_version)
++            };
++            if freeze.is_clearing
++                || freeze.last_freeze_version != owner_version
++                || freeze.last_is_frozen != Some(is_frozen)
++            {
+                 // Immediately send another FreezeMessage.
+                 clear_msg = Some(FreezeMessage::init(alloc, cookie, self.task.pid()));
+             }
+diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
+index 1f4cb43f1de..12fcee397b9 100644
+--- a/drivers/android/binder/process.rs
++++ b/drivers/android/binder/process.rs
+@@ -139,6 +139,9 @@ pub(crate) struct ProcessInner {
+     outstanding_txns: u32,
+     /// Process is frozen and unable to service binder transactions.
+     pub(crate) is_frozen: IsFrozen,
++    /// Version counter incremented on every change to `is_frozen` to ensure freeze listeners
+     /// detect state transitions even if message allocation fails under OOM.
++    pub(crate) freeze_version: u64,
+     /// Process received sync transactions since last frozen.
+     pub(crate) sync_recv: bool,
+     /// Process received async transactions since last frozen.
+@@ -165,6 +168,7 @@ fn new() -> Self {
+             defer_work: DeferWorks::default(),
+             outstanding_txns: 0,
+             is_frozen: IsFrozen::No,
++            freeze_version: 0,
+             sync_recv: false,
+             async_recv: false,
+             binderfs_file: None,
+@@ -1536,14 +1540,21 @@ pub(crate) fn drop_outstanding_txn(&self) {
+     #[export_name = "rust_binder_freeze"]
+     pub(crate) fn ioctl_freeze(&self, info: &BinderFreezeInfo) -> Result {
+         if info.enable == 0 {
+-            let msgs = self.prepare_freeze_messages()?;
+-            let mut inner = self.inner.lock();
+-            inner.sync_recv = false;
+-            inner.async_recv = false;
+-            inner.is_frozen = IsFrozen::No;
+-            drop(inner);
+-            msgs.send_messages();
+-            return Ok(());
++            {
++                let mut inner = self.inner.lock();
++                inner.sync_recv = false;
++                inner.async_recv = false;
++                inner.is_frozen = IsFrozen::No;
++                inner.freeze_version = inner.freeze_version.wrapping_add(1);
++            }
++            let msgs = self.prepare_freeze_messages();
++            return match msgs {
++                Ok(msgs) => {
++                    msgs.send_messages();
++                    Ok(())
++                }
++                Err(kernel::alloc::AllocError) => Err(ENOMEM),
++            };
          }
  
-@@ -346,6 +384,7 @@ pub(crate) fn clear_freeze_notif(self: &Arc<Self>, reader: &mut UserSliceReader)
-             return Err(EINVAL);
-         };
-         listener.is_clearing = true;
-+        listener.generation = listener.generation.wrapping_add(1);
-         _to_free_fl = listener.node.remove_freeze_listener(self);
-         *info.freeze() = None;
-         let mut msg = None;
+         let mut inner = self.inner.lock();
+@@ -1583,12 +1594,17 @@ pub(crate) fn ioctl_freeze(&self, info: &BinderFreezeInfo) -> Result {
+             drop(inner);
+             match self.prepare_freeze_messages() {
+                 Ok(batch) => {
+-                    self.inner.lock().is_frozen = IsFrozen::Yes;
++                    let mut inner = self.inner.lock();
++                    inner.is_frozen = IsFrozen::Yes;
++                    inner.freeze_version = inner.freeze_version.wrapping_add(1);
++                    drop(inner);
+                     batch.send_messages();
+                     Ok(())
+                 }
+                 Err(kernel::alloc::AllocError) => {
+-                    self.inner.lock().is_frozen = IsFrozen::No;
++                    let mut inner = self.inner.lock();
++                    inner.is_frozen = IsFrozen::No;
++                    inner.freeze_version = inner.freeze_version.wrapping_add(1);
+                     Err(ENOMEM)
+                 }
+             }
+@@ -1648,10 +1664,17 @@ fn ioctl_freeze(reader: &mut UserSliceReader) -> Result {
+         }
+     }
+ 
++    let mut unfreeze_res = Ok(());
+     for proc in procs {
+-        proc.ioctl_freeze(&info)?;
++        if let Err(err) = proc.ioctl_freeze(&info) {
++            if info.enable == 0 {
++                unfreeze_res = Err(err);
++            } else {
++                return Err(err);
++            }
++        }
+     }
+-    Ok(())
++    unfreeze_res
+ }
+ 
+ /// The ioctl handler.
 -- 
 2.56.1
