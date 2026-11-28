@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795880138;
-	b=efpXW2GG32eBqCnFS/sIQvV/U73+oGQ+imFZOO7PhMeIanUwgS0OvRY6j1p/bw4DWyCx
-	 yxZWalLtiSI95Q39A5abMOFZRMkfh021Mjjl8GRrlruC5sG87UriMcQbPniwy0khWvR1M
-	 TOmBqkjQVHqGcmh5wpWkJopEBWoX1jrBp8rLHPWq5nK/9zhdK2VBFiaS6CG2eXvyUtwgC
-	 +zASVUi7EDUg1yx5WHIQ5CHV/o7AcWaS0qRqmGbExqJ9gQO8LaDWqzt+5Q0si3k/3aqOz
-	 k3Ezp+3DJgGvSt4QnxmsXbP7L/eqNOkIAi1yKlcEUIKmrOGX7zehRTqV+P0TAJX0f7g==
+	t=1795880253;
+	b=X7ozksCY7zIOdem0UlZryH1gi1Tlc1DYHQ8zez4oFIslkTvIyo09dBF27qksgJc5aGCJ
+	 OU/g1f7fQupGg3KKeZ9Aty5g18uW7j9th+UdW98Hn0cCJcwHOHc88nNqgXxsbQ+ckV+OT
+	 zxzxSiQf9GSaovMWGtId4N5SQ2nNcS9RjH+JSO1HiDocnDsQV2MG/S8v0Hqo024coz/2Q
+	 cLPqIEuM3ciiwBjTOL3BlQfrqdhMXYXtvlK8DnBLdbyoIduSpO+FURVi8zSunW8l7Banx
+	 p9TLra2VqZu+xmHT1lOhDDOuwwT42gaIn03vn3G0MV6zlxj+AKwmYzLE3CyAZBFZt8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795880138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795880253;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CZb0j9sicCSTGTsmlIY6mXtGHjwJ55gV+/BGAPdHHjg=;
-	b=2siTr+RbmpSldD1R+QaQvjSyq0eE7DJ9FdEdA03WWquPltpq9gAdZNbHD4SQMGW213tB
-	 NgLuoJZBm+/B+nwxGUREyQE3jgj+yYWO5VGLUmY9lw7waGH0admERCTYFQQkvxQw3KQ9Q
-	 /CPbWsEaaJ22kO4NkhsYQu8aGE69ej/4BNFuZ9cLZRnHx8QcYeui1VKOh2wc+EoO35svb
-	 ULnw7O9j5FOkv3o4yJwCGvrgg2dM73KV9uEqH50nX7Aq3A5ZFqIV2SmI/43bpE2s9eoia
-	 LcfzikaSIbO33Hkkaf4B1eI8Oqla96P4kw0JkmcCBJU4/3WeVpVCA670BH+cpSS9Kag==
+	bh=tAUYIpIg6ERx4thJvYFrFqZXVL969C5RBu7LcxRaFqc=;
+	b=eDgt2c7+agMOkh2Pv+Z5SJhg1GHk8OmpDjWBrO+5gOIQvSfdWz85ZThnoeibcOh2TrxM
+	 aG2Ed/q3QcG3A+pLG0L3iMSm2sK15VEtJo1TgppBeu+XYHpHbGxbPy4r1C3q9sMUfjRf7
+	 +CU/PyorEnWgFu7/yPXa+nnp01RDmfNLpiZXMHwUFFbClJZPZjiOerKadVYwAhZ+aK1Sb
+	 C3BEYV/kSdniSOeW9md2k9SX6doPuCU/csstBvk66hVxS6eO8Rm4e7WLP/BguU/92bLu4
+	 j2NAoEIiLXcKxk7JiMl3kk+ve/XdBymX8f9PCcUDEULpCIMe64fo1eVU63J3Un0aeSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hk2F858F;
-	arc=none smtp.remote-ip=74.125.227.202
-Received: from mail-pi2-f10.google.com (mail-pi2-f10.google.com [74.125.227.202])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P70hHyoS;
+	arc=none smtp.remote-ip=74.125.229.135
+Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EEFA606A31C
-	for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 15:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EEFA606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FEA606A31F
+	for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 15:37:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1FEA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hk2F858F
-Received: by mail-pi2-f10.google.com with SMTP id 41be03b00d2f7-cdec1c95f97so608143a12.0
-        for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 07:35:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P70hHyoS
+Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-13985f8229aso7505330c88.1
+        for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 07:37:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795880138; x=1796484938; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795880252; x=1796485052; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CZb0j9sicCSTGTsmlIY6mXtGHjwJ55gV+/BGAPdHHjg=;
-        b=Hk2F858FAT06543sxVz3fX8rLlrNucwxMRhTvs1rvtku18NpGM0RQS2ohSh7GWv2EY
-         jhX2mhQ1l2zDC0/Ml/CRYhyRmdSxOdLOLa5lawdQbJWT5tPI4Xsp0tKu2dXxZHyJ3NJJ
-         D5ZV1K18PU50MZHnNks3PjBD6iGQruGRpeSgPDQu+PphpAEIpHO45Xe8scUyd4eqHdVL
-         z90UCA8dqqorESxfVThdyIr751ME/N261spwG4/xkNkRwBPR+/3vPcGclqsvhwaR+mq0
-         MMh6QIh8J70l+sSWP4GXr5XzgT7a82l6/eeF/d3mtEKqElKS83Ur+sLUIWr+dXYm7oHy
-         XQ8Q==
+        bh=tAUYIpIg6ERx4thJvYFrFqZXVL969C5RBu7LcxRaFqc=;
+        b=P70hHyoSEeIPAvGIn0ZYPcspgiBpHcPTSF0+0ZJe9+SCXjZDHjwn/cP3zb1LlaQ9GP
+         GZoSKcLAkqGrjOmea+JmG5i+R3yKNtwT5MvPli4Yx0+rpjvwqfuKdn9x/QMee8ddZ9IQ
+         BXqKNYRYGkIxxSsUekogh081c/V6x6cIMUFYr9YZvLzesB9ZWLg+kTBSNPUh/B6jRJIa
+         XfpL5cLS6gkXWtKCY9Yt/bYKPKspT8fAVok+M0jDeq3O2J+Q31FtZUtAX+nq3U9Imhyt
+         DBRkN1gnWKbaQLcCWv+GE44OaL96rxjVPd4JkxY2b9u6QK8qVnfbBS2+chgHwICoSjf+
+         Sryw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795880138; x=1796484938;
+        d=1e100.net; s=20260707; t=1795880252; x=1796485052;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CZb0j9sicCSTGTsmlIY6mXtGHjwJ55gV+/BGAPdHHjg=;
-        b=kx5RqX3RxAGAGiActPGz5wFQpJyyvIKL9JSwHPz4UHcd8r1toBMauPSbbsDj2aLjVC
-         BymCPJOOeY3Bt6Ip9JOnI6ye4cxWrGZ8hsNe6pbg9CKgWiOAv3F4T5xG62y8lpjBTLVK
-         0s3ZyXKv72veznAf+5YTRzug8lfsywQNc9LOVdsMJcxbRhk9r8SimST3ihXXtjxyrbvZ
-         A2iCvoSH6GbNZrGQspxr5U36a0cpPQaOsavxhfg+bXG9LGwwehWNkGR4jKj7riK/SGim
-         +WGusyh+cqdBa2MPQIfsirbfb37pwKClnKWMbtf6u03y7hgy5lCqsZcfP4o1iiEV04aa
-         HJJg==
-X-Forwarded-Encrypted: i=1; AL+hErEJyudwf3Q25szQNMJo1ymgS8iHgquXJAzsCjDsTMglIXFLV5sVHuuGZwcwiaaoJFOI7kQ9jU0p+8F9oyDPcA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/3riUieRb6AJIlpy/KoXI267jJXjUf7+Mt0oLperoWMcAzRPhn
-	30pOqK6Ui7LetllZAGF0PJoP7/vPCEhQUHObtsLzwW2+iXx+HqI2vcxb
-X-Gm-Gg: AZFdTZf82Rb4ZNy78jhLxKptIRJEywx+F7Hm2MUABYBbSqEwyuxjrYlIgUu31ToLR7w
-	UGkXYkhgj66/kBJHbMAp91kW4r6fPLVDODDBVAThAOOH4TFsYqu4Du89lq8F7WFYl1PZykpCAqK
-	5onZ9ums/lS8Xlt7rSj4svjVcNTXAUFFF/5LXha4olkEUREBTaio93ilbZESfQlxS1sMxffLC2B
-	nEjK+/r0H6WHfXEWawVV1l0w93ONkeqmIpw4NXeoliG0f7HTXitoYTopkOaHx4xgyUcljxDF48c
-	LMZgPiAZVm9pm/Xzz8VeWKjywzi5Hp9mHR+u+tfVjgdfeA429akiVbA1tmZvtpU5jOahg1GegfL
-	DEiwKYZQKmaevVFlFxgXMLix7BDYB7dUk56VWRpmzyTA17AnmWWReCJtZBrkVmhkouKS1ywsvZv
-	CM85I/beIf0qyAGL01eQk2ya4/Ix6FD9IweNqW/MHas5WquQX9cLRu98DCJmVK7ef4LGQKy9gqs
-	/IqYT3h6HI3kL8lDtA09Oxd0jrQeBDfCqW6B+jb4RaLtwr2aZbzZL6BPHkyHrCzEtPSi4xYEs03
-	JCOEboNdY8THj9TSyLTcrjin0GOAvvCAxQY3IR0=
-X-Received: by 2002:a05:6a00:179f:b0:8a0:70ff:ab2c with SMTP id d2e1a72fcca58-8c87daf62a7mr27305745b3a.57.1795880137569;
-        Sat, 28 Nov 2026 07:35:37 -0800 (PST)
+        bh=tAUYIpIg6ERx4thJvYFrFqZXVL969C5RBu7LcxRaFqc=;
+        b=ZHi/RlkCTCw6lp4a5tSGhNS4ClxUiUcrHfqYr0cOMqYcDrsYD/QsVKJ9dK8B0k3Ddg
+         Oq+ySE4FixV+3BNmgqeprUQKdm41/1QRA2sdgmsWEvKdwk3/HDbb92zlKWn+iuPHC05T
+         iv83QrorAhbDuMhtXL2DT0ld8tOrUZ/PVj76H5kw4cHJz+2EQ/Lq/cgeCzVKgOgIs3E7
+         sFa8yOw4Kl/WzPqsPw7L0TC2Ir08e0nD+LyFaopfmiR6yLDGhm/m9tGtKxbjiuAzB1uN
+         nsTxQtC+WQ6MDoNxkXV2SR6MhwVhYBTMBq5tWRIp1uyqtSWHe9uj5L5YqYEfOTiKsc+L
+         dXkQ==
+X-Forwarded-Encrypted: i=1; AL+hErHCNOTKY7vvIm6vIXWnz/j7fArENHqGz7yheCtNlGcwOx+eeX1lw9pwlbnGN/9RuZFN1WuHT7kikoplzYHgWQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z84fTxSOWnmRuEsOVTILYwkWBC23mwW8NXsGmPc9QflurjG2pky
+	p1JDm0UCjOlTBEJ55oVOJbtYRBh4Hma3Jdw31vljZn/aaN57TJtGqr6j
+X-Gm-Gg: AZFdTZc/q+dvtEsZllzlpxqECnrF7v1MkyELkmQ1ffmyRAARl+asOHU2rbo8lCqJaND
+	rqZyMZHWP/jEAl2n19wlJxvysuaVmlG09/S/dd4IJqEOpYrjNDq4Bafsu5CscmbD4mPjPRpuMyT
+	Yp/DatRd82oI7o1/5z9y9iqPQ+HNq0McBiSSJxd6xH/AwUNVuxjYaI7hNI4AhE1iI7HWhNBDmSL
+	AFGMs9z5fDLjr5hvvkvTSGEGWWHnZuDitK7U97WeXao48H5lmwQtVMKMsKs3hzs/rEhhJofhJ0l
+	bEwG1JPSAio1Kif88ZTjq57GswsVcF+BniLyST/F2586HB0ScNbLTJZYgKXdAsrd1E5AQxcfIvC
+	upAkiOtdo1oDW24bxAwLO/3oAml9zKvaSQs736G5vs/XUEeuT31+eSk3xro/wCXvb5VvOwoQBBZ
+	9rDVkVQy4LdgfJOe7GYnqoEHlJsHx61n6Zs3fxhNCTxJ0ChWmBml6T98os0G5mYoQIog0d4BfL2
+	4QpBOMiN4GonjgkfcIl0crLP7Gss+6qxCVzfp+nScdVXDO12s9p6mldhdqfuk78ifGrjbUx7VJx
+	vxjYfP37wa1qEfoNxQh2nM7QGvAgLdhGBe0CDH8=
+X-Received: by 2002:a05:701b:465f:10b0:1b2:48db:23dd with SMTP id a92af1059eb24-1b5568cfbcdmr28253412c88.16.1795880251716;
+        Sat, 28 Nov 2026 07:37:31 -0800 (PST)
 Received: from WannaCry ([2405:201:a418:c1d0:90a2:f39d:9eab:aa4d])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4d7basm14098062b3a.21.2026.11.28.07.35.33
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm75420907c88.6.2026.11.28.07.37.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 07:35:37 -0800 (PST)
+        Sat, 28 Nov 2026 07:37:31 -0800 (PST)
 From: Adhyansh Verma <adhyanshverma2010@gmail.com>
 To: Alice Ryhl <aliceryhl@google.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -87,9 +87,9 @@ Cc: =?UTF-8?q?Arve=20Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
 	Miguel Ojeda <ojeda@kernel.org>,
 	rust-for-linux@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] rust_binder: return ENOMEM on shrinker allocation failure
-Date: Sat, 28 Nov 2026 21:05:29 +0530
-Message-ID: <20261128153529.143070-1-adhyanshverma2010@gmail.com>
+Subject: [PATCH] rust_binder: decrement requested_thread_count on BR_SPAWN_LOOPER write failure
+Date: Sat, 28 Nov 2026 21:07:19 +0530
+Message-ID: <20261128153719.143637-1-adhyanshverma2010@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
@@ -102,43 +102,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In Shrinker::register(), __list_lru_init() is called to initialize the
-list_lru. When it succeeds, ret is 0. Subsequently, shrinker_alloc() is
-called to allocate the shrinker. If memory allocation fails, shrinker is
-null and the error cleanup path executes:
+In Thread::read(), when more threads are needed for the binder thread pool,
+self.process.needs_thread() is called to request a new looper thread.
+needs_thread() checks that requested_thread_count is 0, and if so,
+increments it to 1.
 
-    unsafe { bindings::list_lru_destroy(self.list_lru.get()) };
-    return Err(Error::from_errno(ret));
+Subsequently, writer.write(&BR_SPAWN_LOOPER) writes the command to the
+userspace read buffer. If this write fails (for example, if userspace
+provided an invalid or faulting address), the error is propagated using
+the '?' operator. However, requested_thread_count is never decremented on
+failure.
 
-Because ret is still 0 from the earlier successful __list_lru_init(),
-Error::from_errno(0) is called.
+Because userspace never received the BR_SPAWN_LOOPER command, it will
+never register a new thread via BC_REGISTER_LOOPER (which is the only
+place where requested_thread_count is decremented). Consequently,
+requested_thread_count remains permanently set to 1. Any subsequent calls
+to needs_thread() will see requested_thread_count != 0 and return false,
+permanently starving the process binder thread pool from spawning looper
+threads.
 
-Per rust/kernel/error.rs, passing 0 to Error::from_errno() is considered
-a kernel bug. It triggers a pr_warn! warning ("attempted to create Error
-with out of range errno: 0") and falls back to EINVAL instead of
-returning ENOMEM to indicate the allocation failure.
+This mirrors the C Binder driver (drivers/android/binder.c), which
+explicitly decrements proc->requested_threads if put_user(BR_SPAWN_LOOPER)
+fails.
 
-Fix this by returning Err(ENOMEM) directly when shrinker_alloc() returns
-null.
+Introduce undo_needs_thread() on Process to decrement
+requested_thread_count if the BR_SPAWN_LOOPER write fails.
 
 Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
 Signed-off-by: Adhyansh Verma <adhyanshverma2010@gmail.com>
 ---
- drivers/android/binder/page_range.rs | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/android/binder/process.rs | 7 +++++++
+ drivers/android/binder/thread.rs  | 5 ++++-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/android/binder/page_range.rs b/drivers/android/binder/page_range.rs
-index b0c797523bc..a1f432560a5 100644
---- a/drivers/android/binder/page_range.rs
-+++ b/drivers/android/binder/page_range.rs
-@@ -84,7 +84,7 @@ pub(crate) fn register(&'static self, name: &CStr) -> Result {
-         if shrinker.is_null() {
-             // SAFETY: We initialized it, so its okay to destroy it.
-             unsafe { bindings::list_lru_destroy(self.list_lru.get()) };
--            return Err(Error::from_errno(ret));
-+            return Err(ENOMEM);
-         }
+diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
+index 1f4cb43f1de..a6d49e7dd84 100644
+--- a/drivers/android/binder/process.rs
++++ b/drivers/android/binder/process.rs
+@@ -1269,6 +1269,13 @@ pub(crate) fn needs_thread(&self) -> bool {
+         ret
+     }
  
-         // SAFETY: We're about to register the shrinker, and these are the fields we need to
++    pub(crate) fn undo_needs_thread(&self) {
++        let mut inner = self.inner.lock();
++        if inner.requested_thread_count > 0 {
++            inner.requested_thread_count -= 1;
++        }
++    }
++
+     pub(crate) fn request_death(
+         self: &Arc<Self>,
+         reader: &mut UserSliceReader,
+diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
+index 4ce6fc53320..d36ecd12dfe 100644
+--- a/drivers/android/binder/thread.rs
++++ b/drivers/android/binder/thread.rs
+@@ -1658,7 +1658,10 @@ fn read(self: &Arc<Self>, req: &mut BinderWriteRead, wait: bool) -> Result {
+                 req.read_size as usize,
+             )
+             .writer();
+-            writer.write(&BR_SPAWN_LOOPER)?;
++            if let Err(err) = writer.write(&BR_SPAWN_LOOPER) {
++                self.process.undo_needs_thread();
++                return Err(err);
++            }
+         }
+         Ok(())
+     }
 -- 
 2.56.1
