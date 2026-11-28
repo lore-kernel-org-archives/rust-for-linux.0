@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795880541;
-	b=ssB9Ch1a6P5sfEb7YmQRAHfCVH286WVfTxP1T8TqCZukz1hI50PRqpAxom/8mffCOOTr
-	 j6kplNH+0pSYPy2XhF4tlv9+dUZUk5V+B4jbCTtpYn2XVdXNVI4RwpFTOHRZxFlvESHeA
-	 t4V/AvdE4ifkQSw/lMHxPbV/Z/G81V/jXa7EiKBkfcfyMEZuTZxyj9O/PTFAwnbtbu5K0
-	 ZRJyFOPdIYAuFdMvo7Aa/3RRQyLoCoAaI1fIxH7R+UeV34BYaev1sOzRX/oZALVfevt9c
-	 Dz4PPoV6HSPwYFQJcZ9dAkWdUODYdtvVEIAOBoOkzFtxADBmgwOSxc9qNvRJ+e77t1Q==
+	t=1795880622;
+	b=kUVr6Ujdq6Aom+lmc0siZaDOutAvmAd3XR7mb50TmSEBoH8J4qvFyCu5AjkeO3XFEiy7
+	 YYoJLZbjeqALrckGWLSqlqYDnJhX9YbQN67l019Ym5YCl6rSXe7sqDrAo1kp2OXRhWVgi
+	 7lxoSLFiy884iUtO3LQ1FZUbhIaVKDW1eTmXpCeii7g7ZFF7WmcYNx2CCgenxrHYi6bhS
+	 eAhqSVvEEC772/uiKiNcW+iKqTjiIZpXm68bL418ULQDI0KyuP9I3funPNJNW5pwuxwrJ
+	 BAXL42LKiCLPm3WZ/XXDXtnvFv4O12/ZL3dYe/tA/ennoKdPZAiYu3qzxynHRA0PVGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795880541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795880622;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qOiLnHbNPZ8c6R2ejuuX7TbwV7W2M+4Kvf6PG8Gn4hc=;
-	b=ifN7SWhUH74Oqsg/zQBltF/+tmKwsT/51qNmIqZVJK10Y55tOEcTdGWqzfaP9dHxJqLG
-	 z27tkahOUHHcbMtxeAmGNkZ9/QTBnWg1lbWucYiD2qfMN5q3Lr9pLZ17SlA2tL/mTOWln
-	 Q8Rt/aVFDlUKMhofZNx4bYVqrTTDsOemkz6yi73793a9zUkB+EMV7U31mOF9wKijmXn/j
-	 K7mSu1hVGXbmqFd+H6mS6yZJsOM54ZQR8kNXtf8nZxoEyo4TBcuY/rwrglTO7bprM/lWe
-	 25JgD8RYJwzvSLZHXXQz9rS7Ucf52c0ePlP1UqV/5LZneqzHRQIQVqyfKw9Ai5h/LMg==
+	bh=WRACSl0oqaQ9SdzaN6maBwnh60htkHLXpsfl3SNHBhE=;
+	b=aMNxiNhiSFZYFmE/+9F9Tj4uIsBmCTOBhkU9CppeJdGfCnxWW2gerXOykQPYL0E6JAR8
+	 /3S/5LScmf+wnBTUzhi9j+oY7Ufa3x3Hv/wSddvM0TdDSoMWZdS/Vox4z9NUfdnQMlbef
+	 Mg4KAy4PeRM9pPWMJDlaMECt2vQGe3MLltt1nDPVNogGdsoV7DTrr3nzKbuvuRl4Jag3j
+	 rf4FPxLjQHQa5973Pt/aUZYYZjQVWXi50HypYXcfVsWCtmbaoJKRUB99Ugs3+/ELLu2Xh
+	 XtyQ7RaQKSwkLeymYXN/BogXW2O+A715ZjuM/uZP7+6Mm3Oan2OUV7qJLgetcqEnLuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hRy4rF1j;
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="yk/jk0CT";
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96779606A31C
-	for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 15:42:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96779606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A390606A31F
+	for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 15:43:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A390606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hRy4rF1j
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-3869c1f4d19so2281188eec.0
-        for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 07:42:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yk/jk0CT
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b532dd0fb2so438337a91.0
+        for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 07:43:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795880540; x=1796485340; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795880621; x=1796485421; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qOiLnHbNPZ8c6R2ejuuX7TbwV7W2M+4Kvf6PG8Gn4hc=;
-        b=hRy4rF1jNY9XU6sOSKdhIF3GppB+2qq2qcLQptVupeAgJv/AZfoOpMRupBLXkQ3xGs
-         l0hcAxg4MYSvtcb5UB2ivyhBenQkFDgCqfwBoRNBK2ND9o9Tff8dW6KEtBiBfh6NAIuO
-         J1sfVREQ+xhzxPApApQqeuYuYhEma8hTvW/No3+9WdhhTfEQwEJouyjQ8845uoPRZHTb
-         /Ts831a1wwIaGjWU7Yi6UJJ/wPVe4WvY+jktP8YPK+0GmTVszf8PrQyTNrgP5QoXraE8
-         C8LsM+UfJ6wTFVdnDf9C3LaEioHhSC4UaCrHlCDFlB+teKKr5UpJxWDJthX9AgxkghaX
-         T3RA==
+        bh=WRACSl0oqaQ9SdzaN6maBwnh60htkHLXpsfl3SNHBhE=;
+        b=yk/jk0CTdpBMsYuFp0iIxFYYwd6YZw2HbZifACaG3Wzj34FBEX7j0Zz0ZwrRwRCGVW
+         b9iX7OLOWYz1Ohi4ht+F0jWgWKFduw2NQacwVIvRLTFZSpcIcfuqo8yvIrYVDK9jbGu0
+         5QZ2BfBlQFFNLTr2YzRX0SBSy9vhLpzI/uAsusebXMCz+wr9z8QRZss/2FpujksyfIYe
+         vJYuGv1aEIF0qBfOIm4w8E3mwipQZ9CM93xUWzQIE/eUou5859ur+EoQcq2XKk6rLKdZ
+         Wm5AunF5NlSQ02omCkHII62gkQTdZnXyzdKAqnlsTncVBpCwnUOHVTc3QQnCJaMOu5MT
+         oOnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795880540; x=1796485340;
+        d=1e100.net; s=20260707; t=1795880621; x=1796485421;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qOiLnHbNPZ8c6R2ejuuX7TbwV7W2M+4Kvf6PG8Gn4hc=;
-        b=EpBpOhJ/diQX4cYwoTzQu+lYYNZ/ragEfdxTIRROVJ6Kb4VrG2olMiz5n18irXCPm3
-         cOS6JGu9g76xkFrQsQ4BAzrbJi77XrbAssYfHdhfkiTB9B5ogTmEvcp17d4kAPhuoysh
-         +FSvSLMu7RGGBKzWxK/Koz17tRESXfnkEPWZttQCc/xQDL2pSjjI3DjI50O9c7bBw3Cl
-         lHFsoOaDsTJR6iapkpV2LNNm+yJX5TfhVs4mQLUookF6Zw+CSztFkPcMqL7XY/0jl1Gs
-         vUMXih9wBgGZURU3zrwHGvVXUYOIcQFgZnr4nyNSbLUMhGYYhvkN0qwLsDEqam7Bh6H/
-         fmug==
-X-Forwarded-Encrypted: i=1; AL+hErEezQwFTawJkwJKh5RjBv7LPn+zJjhVsZAcnSSAcsuH4d0EK92ocqSrtlku9kMYCrShlLNQQv43YAO4gzeHCQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/d3LCFpQXrFy7YiBYXiGwZ2MHB2FGDbLq2ZHcb1/RPftWiaXZs
-	H74Jnimg2M1HtRPMsp339L+cOabGQ5dTU3Rd/sIHIVx79ILoTjGHchU4
-X-Gm-Gg: AZFdTZcRT0YGebaV13KX+H5t9Tgr7mZBkQQsktPcMwTWLHeG4CUup52kRHZPCFVp1yv
-	MSN3Yd+n9kYDv/zzA5zk4W8VI+yVTH36UezefKQgsP6TS24DS3kSAY782f5zw9W4Dzp5CXBk2Lp
-	r288lAdAwIruQZ1sP26elxu5bywBUUNwyjlrmRCSmRBbMh3BavPAXI6mM8p8BaK7+Vc8vuSwntU
-	S3eJAk81hmC+11d/UMlueUjZNWCb/jOQuCsT8orTeSAfJQ0OhtN28PE12ltuEMg163+eFrJN48L
-	i0uXLt01+b2Z8hKxZiJ+uFKByRkBFWat+Sh9H63mbv+PO9+6xw3wMVN6soDbcNbHBi5oSVwuz9O
-	+IEwOSNGFym/5FT50aJDe0je3YUHkgpmQRT1tb5FUJaczLOrvflkwj9R3osYQGReFWYi4nPY4m4
-	gFfCUQpyCvG/gfrltSomcjJmg2iTPCdkNi+atXW6BSPjsFuKLROLF4u4aaWy64fPu8hFgrXUOMm
-	WL1YBqPmgA5Y7eEoNtpWE08M/akij14/zIdAkdwFxHcHYAKdGTvtV7WOvIDMtcLKU+S1z5aNQcX
-	WIgpylB1Dub1EDOQdeRIAagWxqIlVAquHmVpQBA=
-X-Received: by 2002:a05:701b:2816:b0:1b5:3b83:5374 with SMTP id a92af1059eb24-1b5568cfbd9mr24969901c88.19.1795880539557;
-        Sat, 28 Nov 2026 07:42:19 -0800 (PST)
+        bh=WRACSl0oqaQ9SdzaN6maBwnh60htkHLXpsfl3SNHBhE=;
+        b=dyDljsC+kGKi46IGsfUciRegLNDJRHzO6jemi93fsCwzn3mGjnyBNoimPsjzIwFwuU
+         tYG7bfwGTuo+tV33qrakTucekZq1ACwMDEhdasOBGUdbPsA5sjk8A+ikQa870Ruaj91Y
+         t7TfY6hCrin80N9cmmYIJC7oqMBjFIik45dWEaYRPbrNQlaGAZob8lmbt8EzD+HVc+ZN
+         EYDrOdNfNW6D/jch22s65j21oym8kQThx5gC2ri8ixprdQscDI0KmDt42VdbMitgK6CG
+         qx7qCZN49kuEZYuthNAsPhDRcZYAYg+UDsNYbNv+YvVAH7uzQVRKoMAMfQPkE7RfX+8F
+         BNAQ==
+X-Forwarded-Encrypted: i=1; AL+hErGTbQj0+P5EocxeqqeLbJ3Ye6SXEPvEdtOUCCHjGj+mP85JFlV6jSrouSmu9WPuLzH1QN9rcn7Tnwz0oUMNMA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8qsZupkkGblx7v8VPcU+JVyo3mt3CAFmWi9VCSEl8YLVIxI8g2
+	PrgBmr17pqMjgjlgbH9lgDIJS9/tZbG5/MmAaf809P8i/vUh7mIbnf3W
+X-Gm-Gg: AZFdTZcpOE7pZ0oq4C1hZdRY5thH7uEFiPajATy0Jaem+Cr5d+WMIoLYqB7XvcNwhEf
+	GDGMDx2+7xRD4OP4lQNEtfqrQJenp4qsNXk2T3CL4FJyFLRn8R0/hGt/0r9VBr2Vc1MXLkPcWXK
+	OwnXPI3o+6S8jwg2HDeTnYvE5LUQ+XHJK8l95hQwfl5l9Y+f8nQtLqrmJz8m7TyZ9qXQAwKSdjy
+	ey8Ej8h81dPZUXJZfGW3xxRLg9x+IMFxDPypOevzTc7/Hwirxsv+obbQ4DOPW2DKVtHS6XEwzcM
+	D1wFmMyYPSwUtLXy+ShGpj07qgSNfAICiT0Et6jmcvcLRtMhA1A1xZYa9nhKsljir+dH/3mMQKc
+	GL16/5QflAF99EcIkB7i/kK1YgRp90GUPUrXerugDrF4rgKLjwZW9nY+nJ4ZC/6IfW6Qm20yCs0
+	LknlvjaX3rxyvhqLX8StxI1genS1sQjyAJsDrWIIWPV1FKkKvBdVWYvmQQXEfNICEo2gWU2QArs
+	nY+D6XDMOlrVO7dtRPDjRoxfjQVhfHg8XLIAKDXvhzJhiwu62713pmsD9gZc9mmrDQ11LivbgXe
+	9gb4SaLIXtszMu3/j1/MSis4VauW3AvIIaoyb+Y=
+X-Received: by 2002:a17:90b:4a48:b0:3b1:2d60:66cc with SMTP id 98e67ed59e1d1-3b41c7b56bemr25782457a91.8.1795880620890;
+        Sat, 28 Nov 2026 07:43:40 -0800 (PST)
 Received: from WannaCry ([2405:201:a418:c1d0:90a2:f39d:9eab:aa4d])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm65484407c88.12.2026.11.28.07.42.17
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4afeaaa84sm27964710a91.10.2026.11.28.07.43.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 07:42:19 -0800 (PST)
+        Sat, 28 Nov 2026 07:43:40 -0800 (PST)
 From: Adhyansh Verma <adhyanshverma2010@gmail.com>
 To: Alice Ryhl <aliceryhl@google.com>
 Cc: Carlos Llamas <cmllamas@google.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	rust-for-linux@vger.kernel.org
-Subject: [PATCH] rust_binder: return EINVAL on freeze for nonexistent PID
-Date: Sat, 28 Nov 2026 21:12:12 +0530
-Message-ID: <20261128154212.145103-1-adhyanshverma2010@gmail.com>
+Subject: [PATCH] rust_binder: rollback freeze listener state on BR_FROZEN_BINDER write failure
+Date: Sat, 28 Nov 2026 21:13:34 +0530
+Message-ID: <20261128154334.145399-1-adhyanshverma2010@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
@@ -97,41 +97,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In C Binder (binder_ioctl_freeze), when no active binder process
-matches the requested PID (target_procs_count == 0), the driver
-returns -EINVAL. Rust Binder's get_frozen_status() similarly returns
-Err(EINVAL) when no matching process is found.
+In FreezeMessage::do_work(), when delivering a BR_FROZEN_BINDER
+notification to userspace, freeze.is_pending is set to true and
+freeze.last_is_frozen is updated to Some(is_frozen) before dropping
+node_refs and writing the command and payload to userspace via writer.
 
-However, ioctl_freeze() iterates over all contexts searching for
-processes matching info.pid and pushes them into procs. If the target
-PID does not exist or has already terminated, procs remains empty, the
-loop executes zero times, and ioctl_freeze() returns Ok(()) (0 for
-success). This silently succeeds and misleads userspace into believing
-the nonexistent process has been frozen.
+If writing BR_FROZEN_BINDER or BinderFrozenStateInfo fails (e.g. if
+userspace provided an invalid or unmapped buffer), the error is
+propagated to the caller. However, is_pending is left set to true and
+last_is_frozen is left updated.
 
-Return Err(EINVAL) when procs.is_empty() to match C Binder and
-get_frozen_status() behavior.
+Because userspace never received BR_FROZEN_BINDER, it will never send
+BC_FREEZE_NOTIFICATION_DONE (which is the command that clears
+is_pending). As a consequence, is_pending remains permanently true,
+causing all future freeze state notifications for this listener to be
+silently dropped in do_work(). Furthermore, clearing the listener via
+BC_CLEAR_FREEZE_NOTIFICATION also requires !listener.is_pending to send
+the clear completion message, permanently wedging the listener.
+
+Fix this by rolling back freeze.is_pending and freeze.last_is_frozen to
+their previous values if writing to userspace fails.
 
 Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
 Signed-off-by: Adhyansh Verma <adhyanshverma2010@gmail.com>
 ---
- drivers/android/binder/process.rs | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/android/binder/freeze.rs | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
-index 1f4cb43f1de..3f10826f329 100644
---- a/drivers/android/binder/process.rs
-+++ b/drivers/android/binder/process.rs
-@@ -1648,6 +1648,10 @@ fn ioctl_freeze(reader: &mut UserSliceReader) -> Result {
-         }
-     }
+diff --git a/drivers/android/binder/freeze.rs b/drivers/android/binder/freeze.rs
+index 69e058e6d81..6224a971d7e 100644
+--- a/drivers/android/binder/freeze.rs
++++ b/drivers/android/binder/freeze.rs
+@@ -128,12 +128,23 @@ fn do_work(
+             let mut state_info = BinderFrozenStateInfo::default();
+             state_info.is_frozen = u32::from(is_frozen);
+             state_info.cookie = freeze.cookie.0;
++            let prev_is_frozen = freeze.last_is_frozen;
+             freeze.is_pending = true;
+             freeze.last_is_frozen = Some(is_frozen);
+             drop(node_refs);
  
-+    if procs.is_empty() {
-+        return Err(EINVAL);
-+    }
-+
-     for proc in procs {
-         proc.ioctl_freeze(&info)?;
-     }
+-            writer.write_code(BR_FROZEN_BINDER)?;
+-            writer.write_payload(&state_info)?;
++            let res = writer
++                .write_code(BR_FROZEN_BINDER)
++                .and_then(|()| writer.write_payload(&state_info));
++            if let Err(err) = res {
++                let mut node_refs = thread.process.node_refs.lock();
++                if let Some(mut freeze_entry) = node_refs.freeze_listeners.find_mut(&self.cookie) {
++                    let freeze = freeze_entry.get_mut();
++                    freeze.is_pending = false;
++                    freeze.last_is_frozen = prev_is_frozen;
++                }
++                return Err(err);
++            }
+             // BR_FROZEN_BINDER notifications can cause transactions
+             Ok(false)
+         }
 -- 
 2.56.1
