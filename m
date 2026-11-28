@@ -1,77 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795881504;
-	b=AwEjj7Q4cBVEwbyp9mIq04ZoDbk3gkj7s5SJhWjHlWvf7MpbJmFnuY8h8EM5r3II+CJ7
-	 RPYauMKY+BrOYP0FhxkEosFC4vyNLOIx7+unctKCEzWZdOeovwv1gvpJNnu/dbdVdrQlI
-	 5neF51HK66W3JkS3NJSop03u8y8T3NeozVfzwaIWGr3566XcA7v8rCk2VL4PsL4z3/q8N
-	 61WKDx/teeMMn7MPKtvNAUZUI4l7ktjXaqZzMk5/ai92eBEU1B/dFN1UCLcS/eggAy1H3
-	 eosAzgC5ngCqyQ6Zqcj6NCybqiokDPufWYTW3fRF+67A7ZmxmanjCeNEsP9WwVqAopQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795881504;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=aBpSRTzRtZLA7rSrCM2ZtPpbQyLYgMRUQ8NlbRihjn0=;
-	b=v1LX30pHe/T5YTclDkWWcqgMOfHT4L2PZI/e6xWwcIbeGU53vixf+pe7UUJDA0ZrfuoJ
-	 XKFmUu3LKDTaoal7Yn//tdtMes3QtpK7ycHVcdH+tvhaNnfohBnMSpz7JkyeYH/2y/hlS
-	 80l7amlGCqJyeCEku6QeAPbe08qMgnZzzc2XBZMyrOWqkzTPEGLUDgtns1pUziLkJck97
-	 yBwwEdiLLwxt8BKR0dVBeGcANUZwf7jhtYljNd7nAbxgbKjJPG7SEyHP19gKYl3azqT9M
-	 YxRhfdyD/UNt2DiTWPajwcxb2GWT4nnb2TVTnDU7ciqQDCAyMCc7NVTNLY3Y+nrufmA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=sO928kBm;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.99
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795881801;
+	b=f2vhB9/AqeLsEcmqLMc+Gn6uYmznmwcIRM+P5KL/ZLeRwWc/CAg72rcip34t9sdC+Kee
+	 mGnZjXXF6ZSiTFd9weFzIS8lkGP3Wer3rhJp8VjCWrCcGH8vepCkOGIk2IbkKeje+SkuC
+	 rdOfNu2VWxBSNhrb94PQXDVPWejpAyE/eOMqc3ByLOPauvyCAKKTTvmG1zCk1jpj9LzVE
+	 AtqlnN/433jkaWYFaLjEtORpJ610nAO8E8ajum8j9XQYaEROUcUeUiG7jSRwewYSUaa4p
+	 gZn/b8fHx7IBKAsn14F95BHeV30GaReTMMpPNyfPIa/HdAlRMe1G2pZLGSVScpK2tfQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795881801;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Subject:
+	 From:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LUHp9dVrRl0wD7/huE6jp+kmf3gVdXZjDi3/leTq+vs=;
+	b=VwNQswe1F5JabMyI1TC6MDqD7iesO+dJOHUzM7N2b3xKQBTMFwAHUaVgAWyYXOBaBF43
+	 htwzxNXRyhHkqvo9qxRqOhxniQbnKwZEKzgI7fWvSAHQWGXn3Ip+JiSXLeRiznMXUdq3i
+	 dSzXkiNz5JTNudC7FyLs6miBEIdtn4Vn67l4qs3Q+uZ0QiatD4Jm3OkxPUH6ZYNXJ43VH
+	 XMiea+vE80yiv6CO/GwHevn6FXvpz84p9xAdBF5OvQC1eJKme841bEwBgRba2CeDMxah7
+	 0GMK509aumixhA0AQH4+gMA5EafVnMscoqUueChqnkEdMkFA3aR7MEPpvXeJGdTJODw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=a6JZ9Nmg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.99
+Received: from LO3P265CU004.outbound.protection.outlook.com (mail-uksouthazon11020099.outbound.protection.outlook.com [52.101.196.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE22C606A31C
-	for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 15:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE22C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FC7606A31C;
+	Sat, 28 Nov 2026 16:03:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47FC7606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=sO928kBm
-DKIM2-Signature:  i=1; m=1; t=1795881501;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
- d=gmx.de;
- s=s31663417:rsa-sha256:gq6qFldgBhNrwp9tGT2XIDfDnvHZ
-   HAb3fdPGV9xZ35twTBJ2DH3Nw6PiS/r3bthdJdrLELhLkdp+xnI124ADfDtOnGRXQjBHMXcNJPN
-   kIT+mkJtuasyUJCzMlr3uN4KbjW9eJC7ZOukuiZVSUA3zDFwN8B6c+ZgUCKJ4xcu4dmDFkcQuYD
-   CejLV5eAakXsuItSTJTmesFnqNexpKCfWx6Pk8VLuodUisseKg8XfCiSvMYLY52eG624nN5o+Lr
-   yVrj6Xxjp/8M1i5MIgNQ1UsFWVPSTDWUsQMHl2peuxnBJ3vOODSt7MOIkKNOWQnnQriqGnByYPd
-   725v+Pre7Owqsg==;
-Message-Instance:  m=1;
- h=sha256:
-   /5w37pfeBiPQkDZV33A4wJGx4fGYUoFY1TWl53k3dws=:
-   p1EcqDoCA5/qa6S0Zzn6c152PKNMyZp40j2S3u7qOjk=,
-  sha512:
-   8/LIUSdsWvP6e3fSvI0xIQchZou7Mu56T6aziRqcEth+rgBsAJ04lyG7FNq+t6tcANUtDWY9KRKeVdneTvx/Hg==:
-   +XYvl46CBneucIR2YjRaeyriOliKKBAwyBgBZLIf9PSHxuvBHywT2ofUSak/FGTONsIteiT92FtLoNuBBkvfnw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1795881458; x=1796486258; i=w_armin@gmx.de;
-	bh=aBpSRTzRtZLA7rSrCM2ZtPpbQyLYgMRUQ8NlbRihjn0=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=sO928kBm+ESLwa2hIZvZ2KINO0uPdJ/5bPNKb+SlPm66oDBU/PB527B5Gp8d8519
-	 0kjThYM7Dln+0bBq2mwGsKRDGZw9Bzs4shYF3FGCGIZjXUfZmKpdaySa9jxxbAIq+
-	 cthXn3UC8DKbHroKG36cNya3BDM15ZP9jp4DG6njWBh5BcSyc1bVnzM9TeYYUpX4C
-	 zqOflGbw5lewmSSW5V8jvUhAejNsHigXDC6zKyDyWP5JFalr5VlsP6iOxiPl5keMK
-	 tR5Tw0hghZcvPcEmIgKelfNuCl5SD2XnqUEqgTFI7+N65gU/XU9o6uEoj13nBWpgj
-	 vQavtdIYJYSaHMQjLA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MNKm0-1xqUTw29U2-00R7bF; Sat, 28
- Nov 2026 16:57:38 +0100
-Message-ID: <e622b541-49fd-48ce-87dd-62cb94f8f068@gmx.de>
-Date: Sat, 28 Nov 2026 16:57:36 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=a6JZ9Nmg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=J2/M8Fp/7yddlvv1eHTyhX53jLkBIqVaycOQxugQw8x6JbzwEc/m60PrX5benhXy/HNK9Tr3ctxQiRA6klodUtiBAObpqwt+yNcxLRHKRS2zdtsx3rN0+v7ov5GdQ7q1CvkiXESbhAoFvyBGuDXK5QVyLeJYktKRX9ANbFnIOT7hZvfDaxiHrO2LjwMhvITB0YLCq3xMgJ4HRQTyZ4HAVeJmCWYXVH2Jtep79fDSoAbtfYRfFy5ExznRKHxMu3pKGtmVGlVzf1xWwuVZ6vm39mGBfz+uSjm/eYL/W6Gp/yr34tcoov/JkJM7fodu+0bCJryqkgk9GssX6TSmu/kwNw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LUHp9dVrRl0wD7/huE6jp+kmf3gVdXZjDi3/leTq+vs=;
+ b=IjxCO34o/ylPqUvFi+Cjt9CMNVVUIjwQqlNcqN9uzGeXgbJvKKY9qbobEIKeHIc/c/eKwhKsyN+n4sHJwIx93Hrvb1DkrPMz62UF/UvPcfELSno0uOoe0dQ1P9Xv+uQr76tQb4d58N8xLiSVhUM7CicIjLLZdZgzw3zMgNIt0i53hr9JJJ7FO2BNM+hqOYr0IKXjePZRHNmMAhl74CqdwtBnKFnLs7TZsk7FYFZti2HoIiBiBZHm15k60yAV5gULAIimFdtk7xXHPl22aG6tYH53/FaaxjMkOKnPmPgJqJ4nBxuvivm8LaLvuCYs/QX0OoAFEe4xrwcIEiZhc+g1Fw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LUHp9dVrRl0wD7/huE6jp+kmf3gVdXZjDi3/leTq+vs=;
+ b=a6JZ9NmgSK2BozpTN2PWwlbvutLrmZBSM3SuTM6nIEOs4monWAW+RAP1Ha+QmAL8IgjAOTW9tEcCz6MnVejeiuJxhKv5JZvuPY5uY25mPygMmI26VWXUh7zs54OlLgJOw9eYdaptqBXxJXX982EGYONLWgr7QjvcgXijl/POIJI=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by CWXP265MB3655.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:f8::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sat, 28 Nov
+ 2026 16:03:17 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.007; Sat, 28 Nov 2026
+ 16:03:17 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 28 Nov 2026 16:03:16 +0000
+Message-Id: <DN6YYRN9LCNA.2B6TA03Z7L33G@garyguo.net>
+To: "Priya Bala Govindasamy" <pgovind2@uci.edu>, <m.wilczynski@samsung.com>,
+ <ojeda@kernel.org>, <ukleinek@kernel.org>, <boqun@kernel.org>,
+ <gary@garyguo.net>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+ <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
+ <dakr@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <acourbot@nvidia.com>, <work@onurozkan.dev>, <elle@weathered-steel.dev>,
+ <linux-pwm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <ardalan@uci.edu>, <zhiyunq@cs.ucr.edu>, <dzueck@uci.edu>
+Subject: Re: [PATCH v2] rust: pwm: reject over-aligned driver data in
+ `Chip::new()`
+From: "Gary Guo" <gary@garyguo.net>
+X-Mailer: aerc 0.22.0
+References: <20261128032029.9516-1-pgovind2@uci.edu>
+In-Reply-To: <20261128032029.9516-1-pgovind2@uci.edu>
+X-ClientProxiedBy: LO4P123CA0214.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:1a5::21) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -81,352 +102,189 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] rust: wmi: add Driver trait, Adapter and implement
- RegistrationOps
-To: nick42d@gmail.com, Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
- platform-driver-x86@vger.kernel.org
-References: <20261127-rust-wmi-v2-0-5bfafabd6a6e@gmail.com>
- <20261127-rust-wmi-v2-3-5bfafabd6a6e@gmail.com>
-Content-Language: en-US
-From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <20261127-rust-wmi-v2-3-5bfafabd6a6e@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:5qCCUbtCUS9xi5lhQnvjRQf/cTNHWPjpZIGsBIg9KekXy/venIs
- 6DbwGHhyC9rqvPs26KPLQeQIxscE+1LuaAbKqGiDVG1JW94PDGK0i0zp5LN0yBJTBcP0Lof
- n6kQ9WhJ/3+rqMDKe5hr60OaljmmwHpPCF0B/hJfua6zDiySeRaJ1KwM0VBGa3MyZKs5Q4f
- OYCcvr8w2Uv2UYdM5VCbQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:kxySkWsEmEg=;XmlmzLX4CzvjL3jbiRKK2hI+89s
- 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
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWXP265MB3655:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9e290666-6eb6-4fb2-d2f0-08df4d691d6c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|10070799003|1800799024|376014|7416014|921020|10067099003|56012099006|260925021911599003|260925021311599003|260925022911599003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261102123227099003|261022105027099003|261021121427099003|261102130727099003|261022075727099003|261009223027099003|18002099003|22082099003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	+9QpT8oaZQiinUw+euXfnRsS0iqsj0Va5gOiTRXc34nrYWoo9iZZT0TYuuRc4AOkV3qh9NsZl8anCkHMEV98Z5OCPIxsjC/jGBg+k0RHFmT8YbY1kMjtSgbwmft9Lrn5jhFMpptnKjXbb5NWOoauAGTj0kxlikHJiKv/OkDXX3ZmXAzwioyun5jDcAa3GyxpaKH9vvj+zd+8gcIWuR/GKWd3mT7Lzwln2fPCJw6DZmOYNSZKvaPZfZUla/X6jNgNVw3NP9wD7GYSJYH+luQmuTiu7a7tyDXKDAZoUtOZM9JDFoWvC1QrrxVO15RnopHwZKiILYFhxv3mmJ9OG251onCTTXDSe6r0B7uq9Wi5tKq6bCINvNrrPyfd9EO6+Zpc15j0X/mpozqOPk3cf8iNrab4sAPb9eUyvErgvtiAnITKf61eoNimsiOgFx3RRqBf7vg0uovSyzTMOu3WPZJpg1BTfZ/b0KDPlQ5k7QmocnrUD2BieY+IR0nxTqy9fbvTPrjuji7CFgtLcQzgeYGaWUHfW1dMXaX7NqYAPy5ywomVNxSvQfa6JJAcCvvREIbhu7nQi83ygvMPJ/cxyiAQI5lP4vt8z+7AV+TJOe0aHlVp3nC0iyKzr/j6kv5Hwgmn8bfWNOYdSkD05Uyc8j8QGeiKKH5EaM3PSeRAvKRekRw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(10070799003)(1800799024)(376014)(7416014)(921020)(10067099003)(56012099006)(260925021911599003)(260925021311599003)(260925022911599003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261102123227099003)(261022105027099003)(261021121427099003)(261102130727099003)(261022075727099003)(261009223027099003)(18002099003)(22082099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WWcxVEZ4bUU1d25iVkhpZHQvY21leVJMdlhYNmt1SlpjcUx2ays4OGtEb0lB?=
+ =?utf-8?B?T2dOT3ZOeGhRVmN4aVh3aTRrUmJReU9CaWY3aHpuQTRsNVl3bjREZFEvNS91?=
+ =?utf-8?B?Nm5IcmNadEtvYkpTbm1iOVNJWm9SeTlPckl6Q08xNUNWVDhBOVBYeUd0ZEhR?=
+ =?utf-8?B?c01jTVdMUzl3cGt4dWcwMUZrQ2J0YkFIUS8xWVF4RDFwR2tzbjhyNUp4Y2Nk?=
+ =?utf-8?B?bm4xZjUwSWhiM1ZWWk5pVzZLMW8xcG4wOGY2RUxhSUNMTFhqaFpLS3RGbWo5?=
+ =?utf-8?B?U013ejF3UnR3M0tpeXJXSWNBOG03NTJMcGt6NjRaNzlhVkhESGI4dkhidlYz?=
+ =?utf-8?B?NlR1c0R0REV6eENoRGFWbWhpVytEcEMyS1JMSUhDSndXSGx5bDJMMjBnNUNo?=
+ =?utf-8?B?Y0EyM1F6dks5ZExnM3VLdmtoRUJkNkY2b1h5bUF4cUZFTytQK3RQUEFDV3cz?=
+ =?utf-8?B?Z2F1djdyb3NvcVVFRkp3VUNPZGwwMnRad1BkUFFiOHZDbG9ING5YSStrN2Zj?=
+ =?utf-8?B?Y1Z1dXNyV2Ntb3lxT3dsNXZiU0dVRkNFYS8zMkVnRkNYaDl2MjZjVVdEbmN2?=
+ =?utf-8?B?OUJWem9GNmM0bmc4N2paWlpzRnZKQllza3plQ0t4OE54OWlTemNyejl5YWVI?=
+ =?utf-8?B?Y05OL1QwQkU2emdCSUY2QkxnbERMZjNtQnNJMHF2dkJIVkZzZ1k4YmhYTnlo?=
+ =?utf-8?B?Qm9xakRYcnBGdkZXc1RlVHpPMjJ5VU9pSVMwV00yRVppN29MZVh3ZFZvOHMr?=
+ =?utf-8?B?TjAwd0VFZko5VlQ3MWYrblJMdnM4NklKVHBPUnBKTWZTaFhOWlVCaWxCTVVS?=
+ =?utf-8?B?WEhNanVFZjZ6TXRkT01aRjc2YkxXSmJaeUFiVTdKZE13ZXFSTWpTVzNqYlZD?=
+ =?utf-8?B?OWR5aVMxZXQrN3RXZXdreWZyWUpKTExEQXA2NkVwTDVKS2U0d1NKcmNNQURv?=
+ =?utf-8?B?UE1qdG05MWt5clBQem1hUVZwL3pnMUpOejlrQUNlem4wTTVnSmxmRFhQZzVI?=
+ =?utf-8?B?L25Yd0RxdnFEcTEzWkVkeWtQSnEzKzNQSlRObkF4S3VxcFUvY3dHd2dvUmpR?=
+ =?utf-8?B?RWdCaC9iU0ZTd1dvS3JMTHFHQzNsTXNDWXJiOXh6ZzkyMVZLQ1JCSzJ0dWJU?=
+ =?utf-8?B?NEJEQ0FhZjIveUlQZEI4RVFhaXU2Y29qK0FqR2lScXp1ZkgyckV6V0swZnl4?=
+ =?utf-8?B?Mk5BM01KQWlYVFlKd01Bcys2QVZFNUY3L3E4UTBWM1cxTkp5eVpIUjRTV2Mv?=
+ =?utf-8?B?WnczZkpaZnkxeDZPTXpxVms1eElsLy9NNHgwMXFTc1VBcjJmSyt4WTgrYUhi?=
+ =?utf-8?B?WlkwZFBEQ0VMMUFBU0dTQlhSTzh5T3pDL0xmOVNiNXZtR0JqUVA1V1ZwQXR2?=
+ =?utf-8?B?K21KQVl5TExHYXUvS2ozL0JWK1Jpb3YzQTB4STU4TVYzREtISTRSMURZd2Na?=
+ =?utf-8?B?a2VRaTN0RVZrYnlvekVGeTUra29ZaXRqOHF6L1dCV1dKOENNNDN6c0hBQmt5?=
+ =?utf-8?B?ZDNHbkZZVDNrVy80dStjTG1pbEtHL1BDbDRFbjZjblFmSWpwMWJjYzUrT2h3?=
+ =?utf-8?B?YVJORUhXQ2xjakpOYmd6M3EyeFBCV1JSSG9hSWhYRHRnQXVMZXpYNUZNZmhk?=
+ =?utf-8?B?RHR1MGRGQmJyZG9IVmNWZ1BFMFNpbFVnOVk0bGp2MEp0V2NDZ29rci9yRnpD?=
+ =?utf-8?B?MFFJZjE4Y2JhQzV4YWgraEFKWWhPcFBaTGhqYmRTNmVFVkNoSU9xL1FzSk4w?=
+ =?utf-8?B?TXVSZUE3N3VTZ0swY1lrL0NHYnNqUjE2VmFOMVVxaTRFUEo3NGlVM2lzSWhs?=
+ =?utf-8?B?M2tEU2ZjSXRVR3YzN1d6SGJFRkI5U1dRUE1LQnE2UGN3Z2E5OEZYSWY0OHln?=
+ =?utf-8?B?OCszWEZYcVNqQmZPLy82dEZ0QVhISWNmMk5zQ2ZEMFRydkF1T3Bqamhab2s2?=
+ =?utf-8?B?dklVN1k0eDFUWkF2aDZtK0RCQm9xcitDNWYxR3YxZng2RnlZRytDZGRpT3Ix?=
+ =?utf-8?B?SlN1UjJmVUFBd1R4WVZlV3ZDMUZzYlMxeWZINmdZZndEa3NBWVRUcWY2V25M?=
+ =?utf-8?B?eGkvRVNVWkh3VjNJQ1pKbUpYNjg1YzNFLzgySnVibzVSQlkvcVBxNll4NEZM?=
+ =?utf-8?B?L20xbS9zTTJHSVVJc214Qm0rZGE3dVFKREM1ajBGckFwTCtNVG9mVzY5empJ?=
+ =?utf-8?B?d1kyOXpwQVRJQWVZUXNQMHdUYmtNVk5tdnFja0RDQ253SUM4UlBnU3VPRmQr?=
+ =?utf-8?B?QnNlU1ROSmFKRUN5dWpST3c1TWlCN2Y1SHIvejNENUNJcnZwclI0NUNsYTJQ?=
+ =?utf-8?B?YjE0eGIvNWdEeVRubVQ3Ylh6bERVMlEvSTk1NnVDSXYvUzlzRkpiZz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9e290666-6eb6-4fb2-d2f0-08df4d691d6c
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Nov 2026 16:03:17.1890
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Ldr7Dr9W4LLQNsz2ImL3oVlYblVqHfek6a+NqWRx/mp0YDg/ZRRcf5fSdhevm93CD36gf2nUi+wjCop0lbovnA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWXP265MB3655
 
-Am 27.11.26 um 12:02 schrieb Nick Dowsett via B4 Relay:
-
-> From: Nick Dowsett <nick42d@gmail.com>
+On Sat Nov 28, 2026 at 3:20 AM GMT, Priya Bala Govindasamy wrote:
+> `PwmOps` does not restrict the alignment of driver data type `T`. In
+> `Chip::new()`, the call to `pwmchip_alloc()` allocates memory for `T` and
+> aligns it to `PWMCHIP_ALIGN` only. A `T` requiring greater alignment
+> can receive a misaligned pointer.
 >
-> - Implements the `wmi::Driver` trait.
-> - Adds adapter implementing `driver::DriverLayout` and
->    `driver::RegistrationOps` - `wmi::Adapter<T: Driver>`.
-> - Adds `wmi::Registration<T>` type alias for convenience.
+> This is a soundness issue and it is not triggered on any of the in-tree
+> users.
 >
-> Signed-off-by: Nick Dowsett <nick42d@gmail.com>
+> Fix this by rejecting over-aligned types in `Chip::new()` by asserting
+> that T's alignment does not exceed PWMCHIP_ALIGN.
+>
+> Fixes: d8046cd50879 ("rust: pwm: Add complete abstraction layer")
+> Reported-by: Dylan Zueck <dzueck@uci.edu>
+> Signed-off-by: Priya Bala Govindasamy <pgovind2@uci.edu>
 > ---
->   rust/kernel/wmi.rs | 127 +++++++++++++++++++++++++++++++++++++++++++++=
-+++++++-
->   1 file changed, 125 insertions(+), 2 deletions(-)
+> This issue was detected by FerroLens, an LLM-assisted analysis tool.
 >
-> diff --git a/rust/kernel/wmi.rs b/rust/kernel/wmi.rs
-> index f7fbde29177b..235c4a2cef6a 100644
-> --- a/rust/kernel/wmi.rs
-> +++ b/rust/kernel/wmi.rs
-> @@ -8,15 +8,138 @@
->       bindings,
->       device,
->       device_id::RawDeviceId,
-> +    driver,
-> +    error,
->       prelude::*,
->       sync::aref::AlwaysRefCounted,
-> -    types::Opaque, //
-> +    types::Opaque,
-> +    ThisModule, //
->   };
->   use core::{
->       marker::PhantomData,
->       ptr::NonNull, //
->   };
->  =20
-> +/// Type alias for [`driver::Registration<Adapter<T>>`], the registrati=
-on of
-> +/// a WMI driver wrapping a [`struct wmi_driver`].
-> +///
-> +/// When this struct is dropped the driver will be unregistered.
-> +///
-> +/// [`struct wmi_driver`]: srctree/include/linux/wmi.h
-> +pub type Registration<T> =3D driver::Registration<Adapter<T>>;
-> +
-> +/// WMI driver trait.
-> +///
-> +/// Drivers must implement this trait in order to register a WMI driver=
-.
-> +///
-> +/// # Examples
-> +///
-> +/// ```
-> +/// # use kernel::{device::Core, prelude::*, wmi};
-> +/// struct MyDriver;
-> +///
-> +/// kernel::wmi_device_table!(
-> +///     MY_DRIVER_WMI_TABLE,
-> +///     [wmi::DeviceId::new(c"00000000-0000-0000-0000-000000000000")]
-> +/// );
-> +///
-> +/// impl wmi::Driver for MyDriver {
-> +///     type Data<'bound> =3D Self;
-> +///     const ID_TABLE: wmi::IdTable =3D &MY_DRIVER_WMI_TABLE;
-> +///
-> +///     fn probe<'bound>(
-> +///         _dev: &'bound wmi::Device<Core<'_>>,
-> +///     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-> +///         Err(ENODEV)
-> +///     }
-> +/// }
-> +/// ```
-> +pub trait Driver {
-> +    /// The type of the driver's bus device private data.
-> +    type Data<'bound>: Send + 'bound;
-> +    /// The table of WMI device IDs supported by the driver.
-> +    const ID_TABLE: IdTable;
-> +    /// The `probe` callback is called when the WMI driver is bound to =
-a matching WMI device.
-> +    /// Allocating driver-specific data structures and initializing int=
-erfaces to other kernel
-> +    /// subsystems should normally be done in this function.
-> +    fn probe<'bound>(
-> +        dev: &'bound Device<device::Core<'_>>,
-> +    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound;
-> +}
-> +
-> +/// Adapter to allow [`Driver`] to be used with [`driver::Registration`=
-].
-> +pub struct Adapter<T: Driver>(T);
-> +
-> +// SAFETY:
-> +// - `wmi_driver` is a C struct.
-> +// - Since `T` is a driver, `T::Data` is by definition the type of its
-> +//   device private data.
-> +// - `wmi_driver` embeds a `device_driver` at offset `DEVICE_DRIVER_OFF=
-SET`
-> +//   as per `core::mem::offset_of!()`.
-> +unsafe impl<T: Driver> driver::DriverLayout for Adapter<T> {
-> +    type DriverType =3D bindings::wmi_driver;
-> +    type DriverData<'bound> =3D T::Data<'bound>;
-> +    const DEVICE_DRIVER_OFFSET: usize =3D core::mem::offset_of!(Self::D=
-riverType, driver);
-> +}
-> +
-> +// SAFETY: It's always valid to unregister a registered `wmi_driver`.
-> +unsafe impl<T: Driver> driver::RegistrationOps for Adapter<T> {
-> +    unsafe fn register(
-> +        reg: &Opaque<Self::DriverType>,
-> +        name: &'static CStr,
-> +        module: &'static ThisModule,
-> +    ) -> Result {
-> +        // SAFETY:
-> +        // - It's safe to set the fields of `wmi_driver` on initializat=
-ion.
-> +        // - All set fields meet the invariants of `wmi_driver`.
-> +        unsafe {
-> +            // SAFETY: `name` is valid for the static lifetime.
-> +            (*reg.get()).driver.name =3D name.as_char_ptr();
-
-Hi,
-
-can drivers set driver.probe_type =3D PROBE_PREFER_ASYNCHRONOUS? If no the=
-n please
-set it here is possible.
-
-Thanks,
-Armin Wolf
-
-> +            // SAFETY: This callback will only be called with a pointer=
- to a `wmi_device`
-> +            // valid for the lifetime of the callback.
-> +            (*reg.get()).probe =3D Some(Self::probe_callback);
-> +            // SAFETY: `T::ID_TABLE` is valid for the static lifetime.
-> +            (*reg.get()).id_table =3D T::ID_TABLE.as_ptr();
-> +            // Per the documentation, new WMI drivers should be allowed=
- to be instantiated
-> +            // multiple times (see `Documentation/wmi/driver-developmen=
-t-guide.rst`).
-> +            (*reg.get()).no_singleton =3D true;
-> +        }
-> +
-> +        // SAFETY: `reg` is a valid `wmi_driver`.
-> +        error::to_result(unsafe { bindings::__wmi_driver_register(reg.g=
-et(), module.as_ptr()) })
-> +    }
-> +    unsafe fn unregister(wdrv: &Opaque<Self::DriverType>) {
-> +        // SAFETY: `wdrv` is a valid `wmi_driver` previously registered=
- with `register()`.
-> +        unsafe { bindings::wmi_driver_unregister(wdrv.get()) };
-> +    }
-> +}
-> +
-> +impl<T: Driver> Adapter<T> {
-> +    /// C wrapper for [`Driver::probe`] function to use it as a C funct=
-ion pointer.
-> +    ///
-> +    /// # Safety
-> +    /// - The caller must ensure that `wdev` is a pointer to a `wmi_dev=
-ice` valid for
-> +    ///   the lifetime of the callback.
-> +    unsafe extern "C" fn probe_callback(
-> +        wdev: *mut bindings::wmi_device,
-> +        _context: *const c_void,
-> +    ) -> c_int {
-> +        // SAFETY:
-> +        // - As per the safety requirement for the function, `wdev` is =
-a pointer to a
-> +        //   `struct wmi_device` valid for the lifetime of the callback=
-.
-> +        //   This is the definition of the Core and CoreInternal marker=
- lifetime.
-> +        // - `Device` is `#[repr(transparent)]` over `struct wmi_device=
-`.
-> +        let wdev =3D unsafe { &*wdev.cast::<Device<device::CoreInternal=
-<'_>>>() };
-> +        let data =3D T::probe(wdev);
-> +        // As per the C driver subsystem documentation, the return type=
- of a driver
-> +        // probe callback is 0 on success or a kernel error code on fai=
-lure.
-> +        error::from_result(|| {
-> +            wdev.as_ref().set_drvdata(data)?;
-> +            Ok(0)
-> +        })
-> +    }
-> +}
-> +
->   /// IdTable type for WMI drivers.
->   pub type IdTable =3D &'static dyn crate::device_id::IdTable<DeviceId, =
-()>;
->  =20
-> @@ -140,7 +263,7 @@ impl<Ctx: device::DeviceContext> AsRef<device::Devic=
-e<Ctx>> for Device<Ctx> {
->       fn as_ref(&self) -> &device::Device<Ctx> {
->           // SAFETY:
->           // - By the type invariant on `Device<Ctx>`, `self.as_raw()` i=
-s a valid pointer to
-> -        //   a `wmi_device which embeds a `device`.
-> +        //   a `wmi_device` which embeds a `device`.
->           // - If you have a reference to a `Device<Ctx>`, then the refe=
-rence count must be
->           //   non-zero.
->           // - If you have a reference to a `Device<Ctx>`, it is either:
+> Changes since v1:
+>  - Moved the definition of PWMCHIP_ALIGN to include/linux/pwm.h and remov=
+ed it from drivers/pwm/core.c.
+>  - Simplified commit message.
 >
+> Link to v1: https://lore.kernel.org/all/caddec5478a0d39a73152247a60bc21b3=
+c609cc7.1794600927.git.pgovind2@uci.edu/
+>
+>  drivers/pwm/core.c              | 2 --
+>  include/linux/pwm.h             | 5 ++++-
+>  rust/bindgen_parameters         | 1 +
+>  rust/bindings/bindings_helper.h | 3 +++
+>  rust/kernel/pwm.rs              | 5 +++++
+>  5 files changed, 13 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/pwm/core.c b/drivers/pwm/core.c
+> index 4c6d716e5fde..520e5b788958 100644
+> --- a/drivers/pwm/core.c
+> +++ b/drivers/pwm/core.c
+> @@ -1594,8 +1594,6 @@ static void pwmchip_sysfs_unexport(struct pwm_chip =
+*chip)
+>  	}
+>  }
+> =20
+> -#define PWMCHIP_ALIGN ARCH_DMA_MINALIGN
+> -
+>  static void *pwmchip_priv(struct pwm_chip *chip)
+>  {
+>  	return (void *)chip + ALIGN(struct_size(chip, pwms, chip->npwm), PWMCHI=
+P_ALIGN);
+> diff --git a/include/linux/pwm.h b/include/linux/pwm.h
+> index b11ae91723f8..efd14a777b44 100644
+> --- a/include/linux/pwm.h
+> +++ b/include/linux/pwm.h
+> @@ -490,8 +490,11 @@ void pwmchip_remove(struct pwm_chip *chip);
+> =20
+>  /*
+>   * For FFI wrapper use only:
+> - * The Rust PWM abstraction needs this to properly free the pwm_chip.
+> + * The Rust PWM abstraction uses PWMCHIP_ALIGN to check the alignment
+> + * requirement of the pwm_chip's driver data.
+> + * pwmchip_release is needed to properly free the pwm_chip.
+>   */
+> +#define PWMCHIP_ALIGN ARCH_DMA_MINALIGN
+>  void pwmchip_release(struct device *dev);
+> =20
+>  int __devm_pwmchip_add(struct device *dev, struct pwm_chip *chip, struct=
+ module *owner);
+> diff --git a/rust/bindgen_parameters b/rust/bindgen_parameters
+> index 5bab3cf06336..8e70ef2e34fb 100644
+> --- a/rust/bindgen_parameters
+> +++ b/rust/bindgen_parameters
+> @@ -50,6 +50,7 @@
+>  # recognized, block generation of the non-helper constants.
+>  --blocklist-item ARCH_SLAB_MINALIGN
+>  --blocklist-item ARCH_KMALLOC_MINALIGN
+> +--blocklist-item PWMCHIP_ALIGN
+>  --blocklist-item VM_MERGEABLE
+>  --blocklist-item VM_READ
+>  --blocklist-item VM_WRITE
+> diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_hel=
+per.h
+> index 3791af0aadc7..2af0af4f6858 100644
+> --- a/rust/bindings/bindings_helper.h
+> +++ b/rust/bindings/bindings_helper.h
+> @@ -114,6 +114,9 @@
+>  /* `bindgen` gets confused at certain things. */
+>  const size_t RUST_CONST_HELPER_ARCH_SLAB_MINALIGN =3D ARCH_SLAB_MINALIGN=
+;
+>  const size_t RUST_CONST_HELPER_ARCH_KMALLOC_MINALIGN =3D ARCH_KMALLOC_MI=
+NALIGN;
+> +#if IS_REACHABLE(CONFIG_PWM)
+> +const size_t RUST_CONST_HELPER_PWMCHIP_ALIGN =3D PWMCHIP_ALIGN;
+> +#endif
+>  const size_t RUST_CONST_HELPER_PAGE_SIZE =3D PAGE_SIZE;
+>  const size_t RUST_CONST_HELPER_GENLMSG_DEFAULT_SIZE =3D GENLMSG_DEFAULT_=
+SIZE;
+>  const gfp_t RUST_CONST_HELPER_GFP_ATOMIC =3D GFP_ATOMIC;
+> diff --git a/rust/kernel/pwm.rs b/rust/kernel/pwm.rs
+> index 8aa47304bec3..7fd93cc644bb 100644
+> --- a/rust/kernel/pwm.rs
+> +++ b/rust/kernel/pwm.rs
+> @@ -587,6 +587,11 @@ pub fn new<'a>(
+>          data: impl pin_init::PinInit<T, Error>,
+>      ) -> Result<UnregisteredChip<'a, T>> {
+>          let sizeof_priv =3D core::mem::size_of::<T>();
+> +        const_assert!(
+> +            core::mem::align_of::<T>() <=3D bindings::PWMCHIP_ALIGN,
+
+align_of is in the kernel prelude.
+
+Best,
+Gary
+
+> +            "PWM driver data is over-aligned"
+> +        );
+> +
+>          // SAFETY: `pwmchip_alloc` allocates memory for the C struct and=
+ our private data.
+>          let c_chip_ptr_raw =3D
+>              unsafe { bindings::pwmchip_alloc(parent_dev.as_raw(), num_ch=
+annels, sizeof_priv) };
+
+
