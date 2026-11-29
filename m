@@ -1,84 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795921721;
-	b=tqcLQ4Ob4Q+DEYQavZXAehIW7GjAVgr0qAArgo2MrPxWUwIyAv0cIejJ5KnJDV6HHvS7
-	 qWwJYShli6ITUV5P8EspuIKfWFZ7MSwp8QXCGwS9OftZIdXBlBt6cXIRt3iFLRgOCMtUt
-	 V77W8arvjAVIa6fxWtTxUn/Vh7XVKa2n2J0MgLPyPPcubMZbsQz8lULt2813bTD9Tbioc
-	 GsXnkm6ZrFk1vzIA/pKPeem60M+rvnHwZ+tR/g91f4mw3QaryWAqdoP6PXVrwfvAdqyx8
-	 2q74UJsVMi8ZN+kQwWfyJijW5mmbmKtyhgp0jyrIAdKNFS3+lk/v7068B9uWUFHfcCQ==
+	t=1795946449;
+	b=1hzv6fNGwRPitHyDEGpT17wISFpCYlQZfwXDLd2P98dsGEG3v1PalANu0W0HWaHoyedj
+	 mQYiSQy645BqwjQIPnRH6J+Aor8PSk43Mm6ZqWmWsba02Yz/nxb2nm1YkWdBFOFuwjKKx
+	 aIeHg1GUzqsxwGhFt3lmHdPDyV/Jwn1uopvfmWi0VvWEFLJjRU+tcqTQMrR6sQWMuT3EY
+	 5nYK+xN7vs5fq5I+GpM+sbK17Bit3rPWDIlMdEPP0gLmlqm8XCcMiSjJLSOrRl1tPLaZv
+	 w8iigB2eKT15wv6y2yS4/GS3tV5WlfOjZgtuuhRyPaYu7qOmRO56ljVPAm5uOB9moHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795921721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946449;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
-	bh=nts57ja+akcxl/LRN10e02WA6w6YV6uHmI48hzpJJPY=;
-	b=V407/CGZLzndMdAJxvpgydi5EGqkpPQz6azMyYEWAAfg/1crm/L4aEVZl3u1+pZfh4mw
-	 XeC+0FJzJACESXJxgAOgTtMt0SF7DwWjocIvIBXG/Lm2vQUtLQpcXBRZOf/eK2Os5V0aJ
-	 NkGF5auPt02u4ji/XEZerS5I+FMAElbvk5VEgjI338HDAnYULt6jnINm92hllIOMbHHDf
-	 Tv70ZB/YTJJhn4dL262SvFK/FJGySr4/LcVfF4hhaBx3mpKgAX5APMLds7HUy8t09XAk7
-	 WiZnynM9tvq0mWxMFZsnTfBaGzUs4eKWH6rgp/PT1B+MhjsKb4fO4s0vZkbVU42gDxw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CgXETsoakHVmFmQpJA1DkqXuGyh/sUMkqOJrbR4+fr4=;
+	b=y9ar3it69kOSUdVvL8JKRFtil1MyP9H9odrs5Lw4lIjN5oAjZb53GBveNbmkndS+hvnJ
+	 Llb+/Pb2NjtYjvP+szaGpbjC6oRkwDM4nA2VZj7fUqRo0e1Kgepcf+KqxEr1HmNLsz3bs
+	 /ge0xaa0mcAwxILTi7dhlQNA4WjuU+rTBQxQ7eII+5O1GWkej/KExBZog0GSq9Tr1IP16
+	 g2hk2lp1oHq9THYlA0U33vcGEd2UUFG+eyydsFiALnah6IUyNi9TcHcQyGYEmOqob/tRX
+	 W8W9T18Xb2IB/91AaM3Hx3JjnrB1WbjJIkwHPrrx3q24BQvJdJxj6qJrfTNn3OBANBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvii7wkm;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=if2qYyNK;
+	arc=none smtp.remote-ip=74.125.82.196
+Received: from mail-dy1-f196.google.com (mail-dy1-f196.google.com [74.125.82.196])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D253F606A327
-	for <rust-for-linux@vger.kernel.org>; Sun, 29 Nov 2026 03:08:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D253F606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFC3606A31C
+	for <rust-for-linux@vger.kernel.org>; Sun, 29 Nov 2026 10:00:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBFC3606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvii7wkm
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5786e099cso8501137c88.0
-        for <rust-for-linux@vger.kernel.org>; Sat, 28 Nov 2026 19:08:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=if2qYyNK
+Received: by mail-dy1-f196.google.com with SMTP id 5a478bee46e88-386c336eab8so6264786eec.0
+        for <rust-for-linux@vger.kernel.org>; Sun, 29 Nov 2026 02:00:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795921720; x=1796526520; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=nts57ja+akcxl/LRN10e02WA6w6YV6uHmI48hzpJJPY=;
-        b=vvii7wkm1JKrFLKQk9up9bnGtemoEDOU5+/bzKhbS1OIH58Pz0i9i6oZVWuHB4dtGD
-         TsyXOpZ9jzNt7NpQf2v8TQPb9bYlSDBTmpk0O7GwYioERqdpF55oz4r8CVvYYIA77tmW
-         18cDReugujXu7mV3pVdekYtS/tzMnu1MevEBiB7Sw3GvvbzLDV5JNp09UGCKYN7jbvwe
-         Hs2MlWuV4c/WRTvcevEixKyPA6vtTlZ9ob4ZmyY0+m9JvltK6Nkb2tkZyGEH0ZyFmIgX
-         TbUDBAjSI7aW5YQCcG7ZytjRPZQfq8x+CiyDxeoTJIlpkFN/41EGte3EK4qISlhF8y5m
-         bw+g==
+        d=gmail.com; s=20260707; t=1795946448; x=1796551248; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CgXETsoakHVmFmQpJA1DkqXuGyh/sUMkqOJrbR4+fr4=;
+        b=if2qYyNKsYVpRy3MdrP2Aq7rEjO92sUs4JXeANNiWQ7msxgurKJmeFGEbAE756z9Fh
+         qfWjjAKbNISgQSiMLBlpthRBQmTpo8OLXcRil9/MWIRwu9NZYCECpAprDt6f7TBWt9Dw
+         5d9ol4o0UZmN/xkKbn15N+qCOT95HHrDwQQJFJ5f0r9SFtlOdLRQw4tf6CpVE/Svttb5
+         OZVedW7kX9pUYDzeI+W6prFQDRzH43JO7IO9UGSNYWvTXMr+bvTyRUUiKHbWfCfXd22k
+         vfxuM1oAzrNe9Z157EqB6aP/s5N1AB02m7Ma2itYdhkn+oV9mFe3jvnqrkt6CKcyXhF4
+         mR9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795921720; x=1796526520;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nts57ja+akcxl/LRN10e02WA6w6YV6uHmI48hzpJJPY=;
-        b=lGHQWsj9v//vTuWKuJw9L3SnjYWuTP85gyY6Q50h0G4cYw+SkDjGcX0OAQfeFkJ2mx
-         KnomSq9+CgzKEbjS9M/G9UmN3uAvYEFcPj5BT0UHD2oHSdiCZ7skxqiu48anKjERK45G
-         rkAiwSEY3DAQFKDJNyYvArEi9b/38xKONszKkXyXS9qf91+C+f+lCFIgjl+pE9LI0XhC
-         ZJ0mtl4rFAnY1LjHCwiqA7KXanNDYUXZcfTCv2TyCXWZ8AA77gIlaMseVA/UrnL1Rixr
-         ms8QNJpbQBPjIWREydgoBbQohTa2MAI/QSOW1QFDCHskYDUzNGOeRATZY30gzYqWs5ST
-         v2ZQ==
-X-Forwarded-Encrypted: i=1; AL+hErEpWMsNUahH3X/nYv0gzLwv9OPjCA+fPCrpsHegvVgbx+kiB0PLs9KLbX1qQJxeZK4lFB+xDQ3PSQThfZyQ5Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8nFZT93Oz/UoR9lMqx4S6zcmyUdvans5ejy3O9P+HxPwtYbqau
-	J5MJijM59Wgi9hgwZH/ErUIXFJgNEFceEBYdVGzqiOdTolAA0I0W7WXV
-X-Gm-Gg: AZFdTZdfZ5d05cGAiQRXwu60UTZUUTgUr/tP3SCEoKfe7JbBlK1aVgU5ENMYScBFMiG
-	5yr1MLupDT1Zs7+gF8NKPyq4NwO9G9qJiLuPXSVNlZA3F5ggycRdLOyckiRl7WdbY8aW6dtrixO
-	2YLRT6QO6hwQJA02KNo8sWNZ7T0Wro73Ajnr4k9FWcPNmeA8/pQ5Cf4d6Sgco4nH+VOmrP3QSaj
-	b5ZotucSB45fEVEPv8z0MK97amY+RUCtBMHjNjQjXRd3x81r8bMtFYOAExtWcvuSI1C5hy6EHlr
-	pPTJIgfIpkd3m+89LnedHUebKHBsXm91meYTnqIklvtfZQNKhp36mdIy4P7KdN7EtevZGpWoHTW
-	jb8r/kMM+OPDGZ6nFfF7SDBJqp6ZMJGFvyWtRHgoW+UukD/tGslsYQj7iK9LK9UK247mByFyOa7
-	2vGQFW4+wZxiZU9pX030VDMhhKPtUk5BjRqR8WW9SLiiXfWTCHj5E0ZJedtK+9w1z4VXiACB7Dc
-	mkpIjDhZgf7Po3PFRScVJOTVVOQ2Py2hdU2Z1jq80jVj2wGqlhB7Bn4RKQEdoXRPFCP6VZgDE8X
-	MofUXbAOs9hiAFQLeMxXbrLocRsAXXp5X+1yd4ZInP4W/4IxQML+KsYTPcTt1EcvTwOK7UA=
-X-Received: by 2002:a05:701b:4541:20b0:1b5:6e71:3f0b with SMTP id a92af1059eb24-1b56e713f86mr20065403c88.18.1795921719760;
-        Sat, 28 Nov 2026 19:08:39 -0800 (PST)
-Received: from localhost (61-245-143-184.3df58f.per.nbn.aussiebb.net. [61.245.143.184])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm67749052c88.8.2026.11.28.19.08.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 28 Nov 2026 19:08:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795946448; x=1796551248;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CgXETsoakHVmFmQpJA1DkqXuGyh/sUMkqOJrbR4+fr4=;
+        b=ljSKxs0uQ07kcvzZ60/qY1h3C7BLdkJ8WR0eN0CvNcOVybfQZuItsHwMImKve2XHjW
+         5POMdpOx4BXizSLeE5eBNzb1SIa3ePDVlY2Iou+7sRJs+sr2bPWFrT8N9ScQWRbU2baR
+         WAMQbM8T8FKAOHblltcFOt8LcSOLYXf1Hy8nSbzHWabeodV6PtLMMv6wGx5kkX3O4Ikf
+         YHGFWlXIPgzxs5ICXajQgpyZlxZqxPTkj4RlXwZeaAhO05WK6vzqlsHj3MkWXpwbqZ4u
+         4vRofusZk7Vlc0U2XB6TQdaOKgxymWtCJyQRr5M5Qj1WYBW1yhYVrHh5K1KEJBYVFAKv
+         JboQ==
+X-Forwarded-Encrypted: i=1; AL+hErFxDS8PrUkEHpChbRioQXhVuFhkH2nI+jxVvfE2o3MVZS3RMA5XMDPOo3cS9DmmzufCoeZscBlRttNorLvLiA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8EkytYUTV7diMJ8YggKA8dW4a1BlvvM3XPcY8K/eYq+Ngk5Sg0
+	I4z7g4bvVlsGKlIU6aA+8TisrL4oyjKn/7Kc/Tr0GefVp5YbaErLnejr
+X-Gm-Gg: AZFdTZeKjm+m+heSlhgN0At3JNhGJbokr5tv/tnfnI+z0xrAkuyTDsoOgPjQfpiJMdp
+	I09HAUhdGnfIg7288s4ny22SZV/guZnA5iDYd3R9rpj5z+DIY+XXVYhP8A2E+mVI+8vKfpDvkXY
+	dTshlXk9Isn307NRYqQw96YWkXVAOAcUwbsPCZuanEUMv1egvB38lI1D58gW9LEZBIiXYjyh/0v
+	FxEz+Z0N6PIghB3l8xZsLV1X1RKM8u4sItLrV/DAqhhyG9KiufD8RUgwv2M4Y7oUa+H3ZESd6G9
+	RdbhQMmzOE26sduTU7SwLpdTJ+ydV7Xe7dj37JjEronafjddEzDFVas3Kh6A2p9QTjrs6z47MGw
+	Llz+gPIiMJr/dj387CJbrd58LW0tqXvcdOqJ6wARLWzisXvzV4HpuZv+tMwuwh7cMM7VGZgr9c4
+	YguU46yRkT8oxyRkgKa5Ft2d65JFhRPUustH0Cp4jPsrBPc1NQ2mK6kKCKUWKATrRyxHb/mR9LF
+	tpFWsSF9t67cyGUM8yFY1yeBuAp8RWAmF8peMPLE+CxMbNqD/ZB8Q/VikhY2KhaqTVm2rcnjRDF
+	ZqCM6AVPgRsYMtoAkqmKkYEiuyOwBLgFYeE/oD8=
+X-Received: by 2002:a05:7301:b8c:b0:36a:2f6c:490e with SMTP id 5a478bee46e88-384b3986ef2mr33494792eec.6.1795946447566;
+        Sun, 29 Nov 2026 02:00:47 -0800 (PST)
+Received: from WannaCry ([2405:201:a418:c1d0:90a2:f39d:9eab:aa4d])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385c6830815sm81500375eec.20.2026.11.29.02.00.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 02:00:47 -0800 (PST)
+From: Adhyansh Verma <adhyanshverma2010@gmail.com>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Carlos Llamas <cmllamas@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	rust-for-linux@vger.kernel.org
+Subject: [PATCH v4] rust_binder: rollback freeze listener state on BR_FROZEN_BINDER write failure
+Date: Sun, 29 Nov 2026 15:30:20 +0530
+Message-ID: <20261129100020.11665-1-adhyanshverma2010@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261128175608.27768-1-adhyanshverma2010@gmail.com>
+References: <20261128175608.27768-1-adhyanshverma2010@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -87,95 +97,222 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 29 Nov 2026 11:08:31 +0800
-Message-Id: <DN7D44I6DC6B.2NFTVC7KACBSD@gmail.com>
-To: "Armin Wolf" <W_Armin@gmx.de>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
- Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
- Krummrich" <dakr@kernel.org>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>
-Cc: <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <platform-driver-x86@vger.kernel.org>
-Subject: Re: [PATCH v2 4/4] rust: wmi: add Buffer and
- Device::invoke_method()
-From: "Nick Dowsett" <nick42d@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261127-rust-wmi-v2-0-5bfafabd6a6e@gmail.com>
- <20261127-rust-wmi-v2-4-5bfafabd6a6e@gmail.com>
- <f84eb81a-7072-4280-8731-7d1639f09cb8@gmx.de>
-In-Reply-To: <f84eb81a-7072-4280-8731-7d1639f09cb8@gmx.de>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Armin,
+In FreezeMessage::do_work(), when delivering a BR_FROZEN_BINDER
+notification to userspace, freeze.is_pending is set to true and
+freeze.last_is_frozen is updated to Some(is_frozen) before dropping
+node_refs and writing the command and payload to userspace via writer.
 
->> +impl Deref for Buffer {
->> +    type Target =3D [u8];
->> +    #[inline]
->> +    fn deref(&self) -> &[u8] {
->> +        if self.0.length =3D=3D 0 {
->> +            return &[];
->> +        }
->
-> Hi,
->
-> this might not be necessary, because an empty WMI buffer from the subsyst=
-em will
-> never contain NULL for .data, instead said field will be set to ZERO_SIZE=
-_PTR.
+If writing BR_FROZEN_BINDER or BinderFrozenStateInfo fails (e.g. if
+userspace provided an invalid or unmapped buffer), the error is
+propagated to the caller. However, is_pending was left set to true and
+last_is_frozen was left updated.
 
-Good to know - thanks! Would you be open to me adding a doc comment in C
-as part of this series to reflect this - or is it kind of implied already?
-I'm not super experienced in C.
+Because userspace never received BR_FROZEN_BINDER, it will never send
+BC_FREEZE_NOTIFICATION_DONE (which is the command that clears
+is_pending). As a consequence, is_pending remains permanently true,
+causing all future freeze state notifications for this listener to be
+silently dropped in do_work(). Furthermore, clearing the listener via
+BC_CLEAR_FREEZE_NOTIFICATION also requires !listener.is_pending to send
+the clear completion message, permanently wedging the listener.
 
->> +impl Drop for Buffer {
->> +    #[inline]
->> +    fn drop(&mut self) {
->> +        // SAFETY: By the type invariant, `self.0.data` is exclusively =
-owned and
->> +        // freeable with `kfree()`.
->> +        unsafe { bindings::kfree(self.0.data) };
->> +    }
->
-> This is wrong for WMI buffers used as input for wmidev_invoke_method(), b=
-ecause the data
-> might be statically allocated. I suggest that you keep struct wmi_buffer =
-internal and
-> instead return a KBox<[u8]> from invoke_method().
->
-> IMHO struct wmi_buffer only exists because C does not define a standard s=
-lice type,
-> so there is no reason for exposing struct wmi_buffer as a separate public=
- rust type.
->
-> Thanks,
-> Armin Wolf
+Fix this by handling write errors in FreezeMessage::do_work():
+- Track listener modifications with a generation counter to detect
+  concurrent clear, notification done, or duplicate registrations while
+  node_refs is dropped across userspace writes.
+- Maintain a monotonic freeze_listener_epoch counter on ProcessNodeRefs
+  to assign distinct initial generation values to newly inserted
+  listeners, preventing ABA races with stale rollbacks on re-created
+  listeners using the same cookie.
+- If the listener generation is unchanged, reset freeze.is_pending to
+  false and roll back freeze.last_is_frozen to its previous value.
+- If a duplicate registration concurrently observed is_pending == true
+  and incremented num_pending_duplicates, decrement it and increment
+  num_cleared_duplicates so the cleared duplicate can be completed
+  without expecting a phantom BC_FREEZE_NOTIFICATION_DONE.
+- Re-queue the FreezeMessage work item to thread.process.push_work() so
+  that notifications or pending clears can be retried on the next read.
+- Propagate the error back to the caller.
 
-Note that the Rust implementation of `invoke_method()` actually takes a Rus=
-t
-byte slice as input and converts it to a `struct wmi_buffer` internally,
-so the `wmi::Buffer` type here was just to be used for the allocated return
-type case.
+Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+Signed-off-by: Adhyansh Verma <adhyanshverma2010@gmail.com>
+---
+v3 -> v4:
+- Bump listener generation in freeze_notif_done() when clearing is_pending
+  to prevent stale do_work() rollback from corrupting subsequent notifications
+- Add monotonic freeze_listener_epoch to ProcessNodeRefs to initialize newly
+  inserted listeners with distinct generation values, avoiding ABA races
+  when a listener is re-created with the same cookie
+v2 -> v3:
+- Add generation counter to FreezeListener to avoid corrupting concurrent
+  duplicate registrations; adjust num_pending_duplicates on write failure
+v1 -> v2:
+- Re-queue failed FreezeMessage to process work queue via push_work()
+- Avoid race with concurrent BC_CLEAR_FREEZE_NOTIFICATION: only revert
+  last_is_frozen if !freeze.is_clearing, while resetting is_pending to
+  false so that requeued do_work() can deliver pending clear completion
+ drivers/android/binder/freeze.rs  | 54 ++++++++++++++++++++++++++++---
+ drivers/android/binder/process.rs |  7 ++++
+ 2 files changed, 56 insertions(+), 5 deletions(-)
 
-It was my initial thinking to use KBox here, but some warnings from an LLM
-steered me away from this. From my own research, for regular Rust Box types
-it can be a bit of a safety minefield to convert from C types (see
-https://doc.rust-lang.org/std/boxed/index.html#memory-layout) and I am
-unsure if KBox is in the same boat. I also couldn't see anywhere else in th=
-e
-kernel where we construct a KBox from a C type either. So my preference
-for now is to keep this unless someone from R4L is able to advise otherwise=
-.
-If the naming is confusing because wmi_buffer is also used as input on C
-side - would you prefer this to be named BufferOwned?
+diff --git a/drivers/android/binder/freeze.rs b/drivers/android/binder/freeze.rs
+index 69e058e6d81..9a79aaba9a6 100644
+--- a/drivers/android/binder/freeze.rs
++++ b/drivers/android/binder/freeze.rs
+@@ -41,6 +41,9 @@ pub(crate) struct FreezeListener {
+     num_pending_duplicates: u64,
+     /// Number of cleared duplicates that can be deleted.
+     num_cleared_duplicates: u64,
++    /// Generation counter incremented on clear or duplicate registration to detect concurrent
++    /// modifications while node_refs is dropped during userspace write.
++    generation: u64,
+ }
+ 
+ impl FreezeListener {
+@@ -128,12 +131,45 @@ fn do_work(
+             let mut state_info = BinderFrozenStateInfo::default();
+             state_info.is_frozen = u32::from(is_frozen);
+             state_info.cookie = freeze.cookie.0;
++            let prev_is_frozen = freeze.last_is_frozen;
++            let generation = freeze.generation;
+             freeze.is_pending = true;
+             freeze.last_is_frozen = Some(is_frozen);
+             drop(node_refs);
+ 
+-            writer.write_code(BR_FROZEN_BINDER)?;
+-            writer.write_payload(&state_info)?;
++            let res = writer
++                .write_code(BR_FROZEN_BINDER)
++                .and_then(|()| writer.write_payload(&state_info));
++            if let Err(err) = res {
++                let should_requeue = {
++                    let mut node_refs = thread.process.node_refs.lock();
++                    if let Some(mut freeze_entry) =
++                        node_refs.freeze_listeners.find_mut(&self.cookie)
++                    {
++                        let freeze = freeze_entry.get_mut();
++                        if freeze.generation == generation {
++                            freeze.is_pending = false;
++                            freeze.last_is_frozen = prev_is_frozen;
++                        } else {
++                            if freeze.num_pending_duplicates > 0 {
++                                freeze.num_pending_duplicates -= 1;
++                                freeze.num_cleared_duplicates += 1;
++                            } else {
++                                freeze.is_pending = false;
++                            }
++                        }
++                        true
++                    } else {
++                        false
++                    }
++                };
++                if should_requeue {
++                    if let Some(msg) = Arc::into_unique_or_drop(self).map(ListArc::from) {
++                        let _ = thread.process.push_work(msg);
++                    }
++                }
++                return Err(err);
++            }
+             // BR_FROZEN_BINDER notifications can cause transactions
+             Ok(false)
+         }
+@@ -187,7 +223,7 @@ pub(crate) fn request_freeze_notif(self: &Arc<Self>, reader: &mut UserSliceReade
+         let mut info;
+         let mut freeze_entry;
+         let mut node_refs_guard = self.node_refs.lock();
+-        loop {
++        let initial_generation = loop {
+             let node_refs = &mut *node_refs_guard;
+             info = match node_refs.by_handle.get_mut(&handle) {
+                 Some(info) => info,
+@@ -204,6 +240,10 @@ pub(crate) fn request_freeze_notif(self: &Arc<Self>, reader: &mut UserSliceReade
+                 return Err(EINVAL);
+             }
+             let node_ref = info.node_ref();
++            if matches!(node_refs.freeze_listeners.entry(cookie), rbtree::Entry::Vacant(_)) {
++                node_refs.freeze_listener_epoch = node_refs.freeze_listener_epoch.wrapping_add(1);
++            }
++            let initial_generation = node_refs.freeze_listener_epoch;
+             freeze_entry = node_refs.freeze_listeners.entry(cookie);
+ 
+             if let rbtree::Entry::Occupied(ref dupe) = freeze_entry {
+@@ -223,14 +263,14 @@ pub(crate) fn request_freeze_notif(self: &Arc<Self>, reader: &mut UserSliceReade
+                 .node
+                 .add_freeze_listener(self, &mut afl_vec_alloc)?
+             {
+-                Ok(()) => break,
++                Ok(()) => break initial_generation,
+                 Err(resize_target) => {
+                     drop(node_refs_guard);
+                     afl_vec_alloc = KVVec::with_capacity(resize_target, GFP_KERNEL)?;
+                     node_refs_guard = self.node_refs.lock();
+                 }
+             }
+-        }
++        };
+ 
+         match freeze_entry {
+             rbtree::Entry::Vacant(entry) => {
+@@ -243,6 +283,7 @@ pub(crate) fn request_freeze_notif(self: &Arc<Self>, reader: &mut UserSliceReade
+                         is_clearing: false,
+                         num_pending_duplicates: 0,
+                         num_cleared_duplicates: 0,
++                        generation: initial_generation,
+                     },
+                     alloc,
+                 );
+@@ -257,6 +298,7 @@ pub(crate) fn request_freeze_notif(self: &Arc<Self>, reader: &mut UserSliceReade
+                 dupe.last_is_frozen = None;
+                 dupe.is_pending = false;
+                 dupe.is_clearing = false;
++                dupe.generation = dupe.generation.wrapping_add(1);
+             }
+         }
+ 
+@@ -300,6 +342,7 @@ pub(crate) fn freeze_notif_done(self: &Arc<Self>, reader: &mut UserSliceReader)
+                 clear_msg = Some(FreezeMessage::init(alloc, cookie, self.task.pid()));
+             }
+             freeze.is_pending = false;
++            freeze.generation = freeze.generation.wrapping_add(1);
+         }
+         drop(node_refs_guard);
+         if let Some(clear_msg) = clear_msg {
+@@ -346,6 +389,7 @@ pub(crate) fn clear_freeze_notif(self: &Arc<Self>, reader: &mut UserSliceReader)
+             return Err(EINVAL);
+         };
+         listener.is_clearing = true;
++        listener.generation = listener.generation.wrapping_add(1);
+         _to_free_fl = listener.node.remove_freeze_listener(self);
+         *info.freeze() = None;
+         let mut msg = None;
+diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
+index 1f4cb43f1de..e46bbb74ed7 100644
+--- a/drivers/android/binder/process.rs
++++ b/drivers/android/binder/process.rs
+@@ -417,6 +417,12 @@ struct ProcessNodeRefs {
+     /// There might be multiple freeze listeners for the same node, but at most one of them is
+     /// active.
+     freeze_listeners: RBTree<FreezeCookie, FreezeListener>,
++    /// Monotonically increasing counter bumped each time a new FreezeListener is inserted via
++    /// Entry::Vacant. Used as the initial `generation` value to avoid ABA races where a new
++    /// listener is inserted with the same cookie and a generation of 0 after the original
++    /// listener was removed, which would cause stale rollback code in FreezeMessage::do_work()
++    /// to incorrectly match and corrupt the new listener's state.
++    freeze_listener_epoch: u64,
+ }
+ 
+ impl ProcessNodeRefs {
+@@ -426,6 +432,7 @@ fn new() -> Self {
+             handle_is_present: IdPool::new(),
+             by_node: RBTree::new(),
+             freeze_listeners: RBTree::new(),
++            freeze_listener_epoch: 0,
+         }
+     }
+ }
+-- 
+2.56.1
 
-I agree that looked to be your intent so it would be very nice to return
-KBox in future if possible! I was a bit surpised there isn't a generic C
-slice type in the kernel btw and wmi has needed to define it itself.
-
-Cheers Nick
