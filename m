@@ -1,51 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795955137;
-	b=eP1sMh8z6Lk6Lnai58f3UNifGyenU9OzzqeUcuSQtG1VdzsM/+fHxZGBG/oskPQ0Jw7D
-	 D84cNNKAcy3CHHA9x2Ez27WhDCx98iu1EebopjXE46uojqYV+fFXYPZdTCE+i4jz4n0E7
-	 bHhBXUB0siUFG83ND0EU+sUeQb80gn8gIdkhTnyOz6l/5Be2lQ7DXZ5yGjlTZBoq5IYw4
-	 +PGbHM2JwmCac4LeoD7zpUByhNjwlrsX6EZ6DkbscbuxGU0wXvFTnIgJCCezcdNVa3Qc2
-	 V+ozSprhRGaeEW5mkMTI4Hs3Mw/IHlbrENORrQiTnruQ2ETE99RH+9fbB5dLN696dgA==
+	t=1795957177;
+	b=VC7fejegd/dWOLFbdf9iH9PwxnHgDkvuusORUYnBsa4AJyB9mHyK6X5A82WiG2UWev0I
+	 OaVBmdYHiSoXlT0VIpbH5dv7ld3LhMmKAOpCBMkRR4dSdKAYpgR9pjMqXlfrPBQE83vZg
+	 SXNFBJ0ldmRdEI7yqOgBNYbIF+EwnYwgFhE8LTOzUWGRq3w1Vsq0sPrHpOxL8RZI3GEnM
+	 vQYpOLVJplrsAOGlx1Krb6r3/UfEKVWe/qQqdo8Odzzy4QNaDmgDM8lDtbky+VNXMj2dW
+	 OjnvPtHIQEuV+RdVYflK84eL499GQkCAExB1CCoGkTEUhsNUi9Gde2EI8iLqqNVTT/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955137;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZPsmJeBTx/fzbl/Atn8bt3/Bgljk+6XLDQ0HUxNUGXw=;
-	b=QeJTWPLRIUyIZ+NExjDXsgDrBfu/wFRlSGPV3pfNEcqHRuQXRE/FTeV5wKIUB2aN59By
-	 NFJ6uoi74k4N6V8BKnL+Z0fDdFeXWIiPBNFHd+rbdzlZ9fZjHAkvRsPqbkv835I2QbiM1
-	 MLJ7UwBhOzVkwzAjpvOasoF6XVEM8B0/RIczJtvPaRdBDK2cBbp1L1VYQXRQDSpaEHfXk
-	 AeYfmJxBNc9YH9BcPu1xh89/ihKrgnRq41unm7ibRzXjA2Qun4IcIwggCffkcTgDClKz1
-	 Nrk8qaJzy0O15EEV4HF5j30Qkhd9ChYwGNtuyN5Dz5q2Ke0JFeCwV1JoBI/zD+lS9zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795957177;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=BXxM+RBlQ8sQc7d0wgm1Xx2z8+uCrbnyoKZa/REYCcg=;
+	b=SCo+zHKI2Mtdae/ryGOKBXlPzzyVk+HJJ50W8STX6GenWPTJLRxTpfiqJkexeTef4Qnz
+	 MUyC/UwrP85FBBczsVt+VtkpuPZW+hVln77IVCuiN3e8FYzmBLaahhpIagYVg+Lr68CEo
+	 mIgEZegfVlqb6eFjnVc4DVZXDyJUAhmdiJJePGU5OVXQAcdqySMtL5jucdHaPzSq2W3z9
+	 e4qMfGpaYYvgIjlUSXyFSGUS5JOxY1rdODlqVf3TBf1/o365Ub3J888BgwfVdadY3Eu2E
+	 jXQxsiJSDS89tkDNP+YyKlkIr0SyKUtxRkcq9s5cn2UDAjvDC6+12yOTJQl5FDf1ncg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CvYX6DG3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N2jYXK53;
+	arc=none smtp.remote-ip=209.85.221.70
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D6F606A323
-	for <rust-for-linux@vger.kernel.org>; Sun, 29 Nov 2026 12:25:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F24606A31C
+	for <rust-for-linux@vger.kernel.org>; Sun, 29 Nov 2026 12:59:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70F24606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CvYX6DG3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 415971F00896;
-	Sun, 29 Nov 2026 12:25:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1795955137;
-	bh=ZPsmJeBTx/fzbl/Atn8bt3/Bgljk+6XLDQ0HUxNUGXw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CvYX6DG33dxq5vsl4F5KWRS3L7s9aNMhSD+h7v4lZ4V8VfJchqI9iPpTTSrtj71z5
-	 jBYBSCrhmmT341qCsusASlqSMGmppEWu4Kw0pKQSgDphrc6JSVUe2w585wQGAAuTet
-	 MlpienJoS2Jds9i1WVRh72mSxTDXBhTmwV1pprOE=
-Date: Sun, 29 Nov 2026 13:25:32 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Adhyansh Verma <adhyanshverma2010@gmail.com>
-Cc: Alice Ryhl <aliceryhl@google.com>, Carlos Llamas <cmllamas@google.com>,
-	rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH v3] rust_binder: unfreeze process before returning on
- allocation failure
-Message-ID: <2026112904-swimming-error-d7d2@gregkh>
-References: <20261128175631.27887-1-adhyanshverma2010@gmail.com>
- <20261128194924.53915-1-adhyanshverma2010@gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N2jYXK53
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48df02b91f9so5752180f8f.1
+        for <rust-for-linux@vger.kernel.org>; Sun, 29 Nov 2026 04:59:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795957176; x=1796561976; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BXxM+RBlQ8sQc7d0wgm1Xx2z8+uCrbnyoKZa/REYCcg=;
+        b=N2jYXK53tkt5RooX1Mp0Z8GZBx+Z1AXVRsRVCxP63Cyy916C+s12iQPiaLxtbyM3aE
+         i7Q+jwJ8t1B+GPwBmabVgxT+UFqu4ujrPCRBMEpdpWx25wno+PINYLBfGQxcteRxWrdL
+         s6M0w2ql3/Kj7e+EPuSprxHxIB7lpf9jPeQzwyCx3nSL/XjaFpVz+YBHvKJ5eYfU9dfA
+         Y8vLmDnarERP1fTvuqbb2mejx6vJhKv07Bm039rC42lDkroteg0SgphTPq39RCYTAU3K
+         fAYryPE3+MNmTTwVZ+MpGeECRVJnbkj5D2XKVMjLZlteavLAYUwJ38iKeN0EQFhOARuI
+         lBHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795957176; x=1796561976;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BXxM+RBlQ8sQc7d0wgm1Xx2z8+uCrbnyoKZa/REYCcg=;
+        b=vsjT+sE4KyXBPEcQneZuqgqkaIvvLkaW1Vcd4a34t7aH3RcH5i/X/x1bPwJXI0lEUJ
+         vTvrTI8RcqQJnJajkJMyPqjqph/5Mseq5H9zbOTHZljlwhA9poZTiOr48NtoS4QNqKlY
+         +FwD12igcOh9YxyX+8aT2+wm12RZBselncVU1RtGYIMFOnjyVJpBVx4pM1T2tWAtneMn
+         GH2L88DX1Bie1pT2i6bMBjqGpWQ3Ui6SmlfL3F1oFPDatUrwRaHZfdeKTe52GTIwa/R4
+         LRDF7vj7RXOwVoLDBf6fY68sbXBrNDbN/kkaXdK4UJ8/D/XWY/kXmZqVtbuGXh9eOGpd
+         jwWA==
+X-Forwarded-Encrypted: i=1; AL+hErGBOM2Kuj8prIy2JWSnOYX2enNDKGWX0ILHuNstoz3XrDT0J2btEGUPi5i6x6N3sOHYiKiusbS87tEuYE5pfA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9SrtgEhzoRGsrt3kPEHRL7lnn1oPMF6NzQWeqRo/LX5krGXlsm
+	sEvPSvEx6oanSmqvrd+5WWZiOzWtYD6tcBn8/GJYJzhSfgenEjPCLPiZ257OWc25GPrMFY94nuq
+	/ikBWWe1F7Lxwd9XfMA==
+X-Received: from wrrm1.prod.google.com ([2002:adf:fa01:0:b0:48e:579c:53b5])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a5d:5f92:0:b0:498:364d:7509 with SMTP id ffacd0b85a97d-4aa590a4fd2mr68393202f8f.24.1795957175671;
+ Sun, 29 Nov 2026 04:59:35 -0800 (PST)
+Date: Sun, 29 Nov 2026 12:59:34 +0000
+In-Reply-To: <20261128154212.145103-1-adhyanshverma2010@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -54,61 +78,38 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128194924.53915-1-adhyanshverma2010@gmail.com>
+Mime-Version: 1.0
+References: <20261128154212.145103-1-adhyanshverma2010@gmail.com>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261129125934.1456994-1-aliceryhl@google.com>
+Subject: Re: [PATCH] rust_binder: return EINVAL on freeze for nonexistent PID
+From: Alice Ryhl <aliceryhl@google.com>
+To: Adhyansh Verma <adhyanshverma2010@gmail.com>
+Cc: Alice Ryhl <aliceryhl@google.com>, Carlos Llamas <cmllamas@google.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rust-for-linux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Nov 29, 2026 at 01:19:24AM +0530, Adhyansh Verma wrote:
-> In Process::ioctl_freeze(), when info.enable == 0 (unfreeze request),
-> the driver calls self.prepare_freeze_messages()? before acquiring
-> self.inner.lock() to reset inner.is_frozen = IsFrozen::No.
-> 
-> If prepare_freeze_messages() fails due to memory allocation failure
-> (AllocError), the ? operator immediately returns Err(ENOMEM).
-> Consequently, inner.is_frozen is never updated to IsFrozen::No, leaving
-> the target process permanently frozen. Furthermore, preparing messages
-> with GFP_KERNEL before clearing is_frozen leaves a window where
-> concurrent operations observe stale IsFrozen::Yes, failing early in
-> top-level ioctl_freeze() leaves other binder contexts of the process
-> frozen, and dropping unfreeze notifications on allocation failure leaves
-> freeze listeners out of sync.
-> 
-> Unfreezing the process itself is a zero-allocation operation and must
-> succeed so that incoming transactions are not blocked.
-> 
-> Update ioctl_freeze() to:
-> - Reset inner.is_frozen = IsFrozen::No, inner.sync_recv = false, and
->   inner.async_recv = false under lock before calling
->   prepare_freeze_messages(), avoiding race windows with concurrent
->   operations.
-> - Maintain a freeze_version counter on ProcessInner incremented on every
->   is_frozen transition, allowing FreezeListener instances to detect state
->   changes and avoid suppressing notifications even if an intermediate
->   notification could not be allocated due to OOM.
-> - Continue unfreezing all matching process contexts in top-level
->   ioctl_freeze() even if message preparation on one context fails.
-> - Return Err(ENOMEM) after ensuring processes have been unfrozen if
->   prepare_freeze_messages() fails.
-> 
+On Sat, Nov 28, 2026 at 09:12:12PM +0530, Adhyansh Verma wrote:
+> In C Binder (binder_ioctl_freeze), when no active binder process
+> matches the requested PID (target_procs_count == 0), the driver
+> returns -EINVAL. Rust Binder's get_frozen_status() similarly returns
+> Err(EINVAL) when no matching process is found.
+>
+> However, ioctl_freeze() iterates over all contexts searching for
+> processes matching info.pid and pushes them into procs. If the target
+> PID does not exist or has already terminated, procs remains empty, the
+> loop executes zero times, and ioctl_freeze() returns Ok(()) (0 for
+> success). This silently succeeds and misleads userspace into believing
+> the nonexistent process has been frozen.
+>
+> Return Err(EINVAL) when procs.is_empty() to match C Binder and
+> get_frozen_status() behavior.
+>
 > Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
 > Signed-off-by: Adhyansh Verma <adhyanshverma2010@gmail.com>
-> ---
-> v2 -> v3:
-> - Add freeze_version counter to ProcessInner and track last_freeze_version
->   on FreezeListener so that listeners detect state transitions even if
->   unfreeze notification allocation fails under OOM
-> v1 -> v2:
-> - Clear inner.is_frozen, sync_recv, and async_recv under lock before
->   calling prepare_freeze_messages() to prevent concurrent callers from
->   observing stale IsFrozen::Yes state
-> - Iterate through all matching process contexts in top-level
->   ioctl_freeze() during unfreeze, ensuring all contexts are unfrozen even
->   if one hits an allocation error
 
-Please slow down.  Worst case, wait 24 hours between patches.  There is
-no rush here.
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
 
-thanks,
+Thanks!
 
-greg k-h
+Alice
