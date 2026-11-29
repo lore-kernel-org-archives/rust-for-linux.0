@@ -1,75 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795951016;
-	b=EsXe4OyMxtyyeVIkKFfH6OgrJE1faMn9XFEJwNW3TJoV/6rOnfMipzUZeVkijRaX5pSX
-	 kwkbqAIoM7cnrByaOdc48MKWuIOWNjSQ20EUpmTlk5275ICtKKPcLS9rHLjQbtLCpUkh7
-	 4fZyTOtr0BiUld3LL27k6UKBVtQDpUw0Nf7IN68+p4ffYDh2Cs/Zko04+Gu5tv1p0fJr5
-	 AOyyto5TCb1tNaTkVRMAidmOEA/ug5YeUJGY+wD9wvURAE1EwnP6hCdWpkJLMSjktkBHB
-	 1NcQKQhGRMPqiG4QJG7oYQfLDGTwcHsOJ8qgGJU65zV69Hmz/IiW5l0ON4Niw4j0BTg==
+	t=1795954514;
+	b=1nKCNrc74zcNxS+A00P7VMwCCe9GIRduUtwROqR9tOWEWS7rvtVF4NET9SSotGSTtthn
+	 opF6MS4Ee1+VB28vvGGNvzeFfZFWP0NQLgSfCXdS7R1lrYUayCZX9X2tEpMr+OxZLoEVj
+	 wnmNv3Sn4/nJFcUjpHId0eTPyPuW0g+4l6nKL+7AQY5nRJbdjMgqGzBT82ldXRH0cTBL5
+	 wR7+XkyLZGYUXBmF4+Ylj+XLZjyuqTmkFbT0yKUMasOJXEpTXQzkDV+fEUerm15woDGdc
+	 R9y0+D0ep4m7+n4buLAzAJenHFUwOrN3r+GbwNjHlg9qO9EdotdZcxPr3kc7xz35kzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795951016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795954514;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=rt28tDOGdfhgvRT8u87hiGV6rWh26t7na0x94a3usYo=;
-	b=tiy27uets9GywY6jlBeAjpFwPGdSEqtpVHrIj610jP/Xo2woMJLTc2qMv0FocScXtKLb
-	 04lOhRNc0X/Ez8tuiioHn8VHMMFBYyziBX2q0pHRys8dos56ajnU488pvkrc/wGOu5B9+
-	 pH8dnlW9Azi3IWoxBKm5G47yv66T+LBteRyAUiiVoE9m4bmDYoVrbXhHujbLKqrvwI1Ai
-	 tY//DHqHBArC9opZI1Q8Bzkv6AwCPbKjq7MW2x/CIYNJg6Gdl+heFDmVQngBEuT79CgYw
-	 oQW/9YdCHeKWJ6YLJi411TLagHU15Yhz9z/ZhtOWCY0fjAyHo+fN7Zb8EYwu1nbDEAQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mnxJ4aeOBh91pWybIkp8IFTf+oG3ELdkXs3mqnLxDCY=;
+	b=vqISOzEEumWrjBK0vSBeUeflllLDalR5Xs9lyufrNIwhrYRTdg8AfOewebpHnK5P5WV+
+	 3a4ydVqSwIPo3QHTTehL/oGfmYxFD6jzEbyi1VMw3r4/GfPoNOhVImC9ephmuINNX5bVn
+	 yw+12fZ5kjTN+e+/iZ209CzUoHmba7ivIxn205aF/qHote1kRd52rm4WL1Wz05hgq4o1y
+	 4zkbwcqmF5GKau9EPUjSV8HWMVOidQErakxr2sBtRmbVTIWtUI2w8EF0vzyXuOfBgEct6
+	 0+fPCzbTzYMpsP4F9RnQ/O4ubyctwriDr1xEdyx4pFGfMgFhoQEZy7uQ07a7ayrUxlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="OWj/6whP";
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0by8/4Ci";
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B7E606A323
-	for <rust-for-linux@vger.kernel.org>; Sun, 29 Nov 2026 11:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8B7E606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C98606A33D
+	for <rust-for-linux@vger.kernel.org>; Sun, 29 Nov 2026 12:15:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C98606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OWj/6whP
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a359c7f47bso78399875e9.2
-        for <rust-for-linux@vger.kernel.org>; Sun, 29 Nov 2026 03:16:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0by8/4Ci
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-387006852f6so27692eec.0
+        for <rust-for-linux@vger.kernel.org>; Sun, 29 Nov 2026 04:15:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795951014; x=1796555814; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rt28tDOGdfhgvRT8u87hiGV6rWh26t7na0x94a3usYo=;
-        b=OWj/6whPz23idrg48KLqCv4yXjSaQ+EJMHKQLpBjAfOhJiNjgggdDlCgGcVj3O4yyh
-         kI3gtPbK//+H9FgyZEzj4OSB67no1Hu2YSEg4pzKcy4PnxWJVrJr79OxS44epW4+sZ5g
-         cZ2ZiydhHzr4rlSbtf+Gx0GRUKY9+MkTgxVxH7xkaZcRApBMlE70g3wxi8weFKz9ypKJ
-         xtKSAqRnIZC994BmkJ3VB8JnyZ/56LP7P6hl49gFYlkX0WQ2irZaD2hvDF4Bk4ecjrvN
-         X3lbcN3P8P9gwUhdz6oK86oYdT4vySj3FL1duyMYdw+LLOBka5ddSKdU6OJvm8R4MlI+
-         j4HQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795951014; x=1796555814;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1795954513; x=1796559313; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rt28tDOGdfhgvRT8u87hiGV6rWh26t7na0x94a3usYo=;
-        b=s85vPRl87aT8rIzQA4lhfO9yEFV0eub8HsWZbPv0+WYwsxZFPyw0axAJsFKpaE30GK
-         zoQEt4s03zpoGq71lDtH88lciN4JENKYrWr/ZiKOIp7VYYCwU53pxwmMu2JUv0yvimnl
-         IL0QsaF/L+7HW060I6t6zY8m98atbja6qZr0Dm2MVxaZ6CDFFRQ+Zkbk8UVMmypM9Smh
-         XfPL7+LQi0erZKrpWSewVTRjBCaps36nyIt8wNoiKoJf9WnFwaZJazrFYLHCIT3XxY2m
-         derYF136m2nut9q8Sc+Si8Qe1q0G0WQD3cpbTbo0cNG7feb8VGJcrJ0L/3FB/DfLhHuC
-         ZPXA==
-X-Forwarded-Encrypted: i=1; AL+hErEN2QzsW8tdTVvi/icoz67PKMo0G0wkf6T+aTid80ZbAUOwzNUYxwNg3PTJz27CuS0YkHQQ5kEI3ApNU5TO9A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/a4a+ERB18zuOe8AG0fbnfQIWUd88BZhtC6JuydCfhwdgDHCvD
-	KuSz/lWeoa0zC78SK3tQQDUs2/CANAZvQrtv8B0iwNqLHUc75pNLZ52JAyz+ysoMuQLtgFNlZHi
-	1cO+3npIGa882ibDsgQ==
-X-Received: from wrf5-n2.prod.google.com ([2002:a05:6000:43c5:20b0:4a3:4620:1d69])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:3b94:b0:4bb:6f41:39be with SMTP id 5b1f17b1804b1-4bb8880ca3cmr735385485e9.15.1795951013899;
- Sun, 29 Nov 2026 03:16:53 -0800 (PST)
-Date: Sun, 29 Nov 2026 11:16:52 +0000
-In-Reply-To: <20261128153529.143070-1-adhyanshverma2010@gmail.com>
+        bh=mnxJ4aeOBh91pWybIkp8IFTf+oG3ELdkXs3mqnLxDCY=;
+        b=0by8/4CiDvSa5oVzq1+vw/g6QkQcrKVNc1vFYJojHgk1+Mm+e1rzzMn8HKsklVbwVz
+         +vYXbJsZk7YxULJfffmx9tYQJayX0jAJ4QGGaNgJojggpCIybFVNspQWhd62Ca5stjVN
+         oCpcunUqnxAnD0MuMIlFyKiaFGNHHFnSZuGI4gIHyh0vSIAB2kSqa90LTRzPx24awLmw
+         kYTQqXGYHPXDhqmAZzL0Sg5EAS5npkh0ma24DC6pgVdC75FEr4eFWM6yX7vrVC8u0yY6
+         e/cBTwq+RH6T94gX0UWqD6JyL7nMjkjEDGxJ3ifqoBxugT+SKpBMmsF6fjpLLpZYkYF/
+         5FDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795954513; x=1796559313;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mnxJ4aeOBh91pWybIkp8IFTf+oG3ELdkXs3mqnLxDCY=;
+        b=ptKx3vbPXHw4p+K47LzDFDuiqgTOD/mbhE/6nAlLZOMwUgIrUycEBRDKnCI/aVfrix
+         IxVvgnP4pqvAQ6Xd4jrkZDiYfbEvvysOjo8I3lcVSgmei7x+A7MdgRTPc/U9qJhjAWAO
+         xB/xnemiHBGkaF/PUWwJZmOOE5U0M0oiuStHndD2B1KM5s+ReeqUjwE5d7F85jzNy5y2
+         Sj5XsSdy0H198z/lxoxjjFGWFc9aJmdEllTlaGBH8DkMuDDnOMArEPsaziUDAn8VdbDf
+         Cu00DkI7e7QE8qoMQZr4xkF/5kdryNrZnbubgG7Q/pZ/aYgVI5Wr85dcX0ZeWmlMt+LC
+         1VEg==
+X-Forwarded-Encrypted: i=1; AL+hErGZLCjMjQLZNPfj4JIcyJ5wEQKiJ0L0dnnGLlASHHrkMk+XUVxpkAaI3YP3sP9Yz/+08/r8FgHBeETKSo7oSQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8rueqYVgAhPy0qq4V/d3GRf5uF8kR7pO8V2oyc1hyIeyoF8FFw
+	X7PzrnN66GNF1LsG397Lss+NNazvK9GntpMAFNiF/nvP3I8gIjsLEv+E
+X-Gm-Gg: AZFdTZeY0eNjR6qFV2uQRshMUq9BO47JsrrFiraBNnR5HLdkyiW5nZoVSw2LpALFtI/
+	EKtNf9dxPnelz2Gpds7C7Op9+iZuf9afK6yzzJTcQTKXRMRR7GFwNCsMYIKhThWQnI5+zcU+eH0
+	zTEIOajh2AJLEf6ipH/7FPoJm89ddZf5aJd9hobDD1yeIsEntjNiPKRShoGJeTObeqaJ4ZAv/Ve
+	hpBNZj/yTGlIZzuHRaxbuHHrORGSsOZRX410xY+z2suBZ6nFr5TSgyEBTFW4jUTG+xiFOKa1bls
+	3uu/OQWkyqcz/F15vrK9GQT7CcaXp06KEnhue+KPKyd7rhK1nE+mZb7RkHn80DHdsEUp1+D8Das
+	9rF5kRPmOkElUHDBy39NN9VKSvgN9ZafbCRMsvTaaRm8z6UBrvdRGzVRM3LZ8MALHpgyQDlkq8G
+	hDbrIgL9JtV/y0qo4YFE5+UuB2/3SGY31S0Ksj0Z2Qw3S6avL5MlO9NuCyyyyXHUpHoMx18D2/W
+	qzmS4yEnpRArsBLpLJN7oCr+gpUg457khCEC5w0XQpucRMo+fAv15CR8EB/4W60rvl2hoxkuDm2
+	jBWHNxq00kjPvF8B52mD2xd16gZCCX6eYWNNRIw=
+X-Received: by 2002:a05:7301:fd07:b0:36d:be15:2dd6 with SMTP id 5a478bee46e88-38570844f7cmr29297150eec.11.1795954512922;
+        Sun, 29 Nov 2026 04:15:12 -0800 (PST)
+Received: from WannaCry ([2405:201:a418:c1d0:90a2:f39d:9eab:aa4d])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm89992448eec.23.2026.11.29.04.15.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 04:15:12 -0800 (PST)
+From: Adhyansh Verma <adhyanshverma2010@gmail.com>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Carlos Llamas <cmllamas@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	=?UTF-8?q?Arve=20Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rust_binder: return ENOMEM on shrinker allocation failure
+Date: Sun, 29 Nov 2026 17:45:05 +0530
+Message-ID: <20261129121505.25526-1-adhyanshverma2010@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261128153529.144983-1-adhyanshverma2010@gmail.com>
+References: <20261128153529.144983-1-adhyanshverma2010@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -78,43 +102,13 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261128153529.143070-1-adhyanshverma2010@gmail.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261129111652.1264306-1-aliceryhl@google.com>
-Subject: Re: [PATCH] rust_binder: return ENOMEM on shrinker allocation failure
-From: Alice Ryhl <aliceryhl@google.com>
-To: Adhyansh Verma <adhyanshverma2010@gmail.com>
-Cc: Alice Ryhl <aliceryhl@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Carlos Llamas <cmllamas@google.com>, 
-	"=?UTF-8?q?Arve=20Hj=C3=B8nnev=C3=A5g?=" <arve@android.com>, Todd Kjos <tkjos@android.com>, 
-	Christian Brauner <brauner@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sat, Nov 28, 2026 at 09:05:29PM +0530, Adhyansh Verma wrote:
-> In Shrinker::register(), __list_lru_init() is called to initialize the
-> list_lru. When it succeeds, ret is 0. Subsequently, shrinker_alloc() is
-> called to allocate the shrinker. If memory allocation fails, shrinker is
-> null and the error cleanup path executes:
->
->     unsafe { bindings::list_lru_destroy(self.list_lru.get()) };
->     return Err(Error::from_errno(ret));
->
-> Because ret is still 0 from the earlier successful __list_lru_init(),
-> Error::from_errno(0) is called.
->
-> Per rust/kernel/error.rs, passing 0 to Error::from_errno() is considered
-> a kernel bug. It triggers a pr_warn! warning ("attempted to create Error
-> with out of range errno: 0") and falls back to EINVAL instead of
-> returning ENOMEM to indicate the allocation failure.
->
-> Fix this by returning Err(ENOMEM) directly when shrinker_alloc() returns
-> null.
->
-> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-> Signed-off-by: Adhyansh Verma <adhyanshverma2010@gmail.com>
+On Sun, Nov 29, 2026 at 11:16:32AM +0000, Alice Ryhl wrote:
+> Reviewed-by: Alice Ryhl <aliceryhl@google.com>
 
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Thanks for the review, Alice! Much appreciated.
 
-Alice
+Best regards,
+Adhyansh
