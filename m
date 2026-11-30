@@ -1,79 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796031101;
-	b=X0eQsctabXHuS4LcfJHR7LS4/wBuNwVYMXnrK9VrbQh+pzsHKLVLZf8UtmBU2H18APKl
-	 WE430kw3iSHmtx6XXjetGTJSfvCAk7BVHWqqj/ZXP8G+G/505m9juW93oKmlq85Oy/PwP
-	 YTt4J+X4IPBJrZjYk6edE9yb47nwr+QXASzezEGijqqkCG1ZSekG7D3O/9K9gZAtmXi4U
-	 ep5Ml44cHRNdJSn7FI+BNCNbaYgzqiLxUrZni+g3ScDC30UC868jPfxF1FdbyuywJapKT
-	 K+ehMt0c87T1yxUWb+44e+bulXEtJV2y6H0GhOtKj2PS31BiJjOkm6Fyc6ksovQpcyg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031101;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=T9wPiUUipeM4VQ8JH/cBSSqno2PmAf3Timh43xEkiyY=;
-	b=lq1KK6+p0ynGxVMN3T7o+R0JPdLMEwzIa+fu6VMKkneV9I+4nmTUgWZNzV94rVm387EV
-	 oIu9nmuhQwhB/8EKDk1VshHYKFry1+nbs3pK27hDrQrhpGjaAppYQuetpOGVQVIOjKwVy
-	 rhvqWnzLNtCjtOHkxDld+1TnPeOW9kEhu1/7UUq4cpbZcK2KWQbifrgJLeexyr7uRS+FS
-	 I6ttBzr4QEowgnSlG3fuPv7YagxBhIXer0CBFyqII7li0P9SRRdpJ+QW/tkhn8Fu7UY9P
-	 HmPg++PZd2JGmtkQaV4kqzhkfG2DAVr62tjde+m8MK/fZdUWm1UEWY8/5NeLDcjUaxw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsqOqJqO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796032007;
+	b=HteRrz+SVum20kM4SzqTskk38iWx/KGgqXt+ixQ37J56kf+buZLFXYXJVHurrpU+vhjR
+	 ITc4wicJcfUjvBVG5/7hSMM8fsPBjyENiiSTxtFZZunn/0UsDk6Jm8lb4dOM/DXiwCNNg
+	 BAxdRUumQt30CKGwcMGc1vl+Vj53gSL5utgPOu/trjo8C2w5cRz6/cZ8/tKETkfMTL0zb
+	 U22gAWoHbJYeM73zTCVlhQ7aSTnwDmBj0C1v1+iGzF1GUsJea+zpX3wFQTvdLXNDs5c3J
+	 fx2/HSjUDDkV35pEocsLPDP5MGF2NyqNvC7Bzv9MsEran7dElf7sh9JpYsWfJCf+J5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032007;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Lnsc/pAbWFGGcHlMZrBHHNME2AT21JjPtp9TZlhtCA4=;
+	b=IO2E5tif7gCazCqy9gAuZSHBpx244nNR8Do8ymNpYF4wd7d9MHcHLcmK+e1059HRuNof
+	 m+5VvUrLUWUQk59Dc+jveZ6/gMi27KxDqeN0OV5lONo4byIjp6DdLQD6eHSXphH9l2VIH
+	 n7hlInaNdXp/GG2HTwlUXfiZy5fSAdaR0Ml+C2lOBqu6r0YaelCHzviBy13dkVHkZiez7
+	 XTrVjATNYrZiWXlqSXEuSXD8cfgF5wLxAEqqUap60Ob7CYDMfQ8C5SZjnXKkFd2/xSFeA
+	 aDmI0lR8aSvJTRG8nMHrYUpBrYjJ8z4WXvFuqUga5ku+IMC2TPkEsTbFqm3XsUP7VGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=flapping.org;
+	spf=pass smtp.mailfrom=flapping.org;
+	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=YE27ZW1j;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=E12EIBTS;
+	arc=none smtp.remote-ip=202.12.124.151
+Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97BC0606A335;
-	Mon, 30 Nov 2026 09:31:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4009E606A31C
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 09:46:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4009E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsqOqJqO
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796031101;
-	b=LtfyQueeaT4aGWLZkGVBujk90XnR6Dn7SezucVguLPf6vhQSo6OSO0uslP187yiUZqXF
-	 uMlHop8edBC1rIW6llQq3/ZJRSz8MBANjseUlSc6vcYPJ3UBAAol7C2KA/cTF56+aV/o5
-	 Unt40/ufL10P9IQoRoTE4m19KmmbZJZGlpZQRGmZFDpjjKEDl2brqXU7W6qBdhemsSbnA
-	 5JjsRKGjq08u0vONhLo5flNJxfe5T3VRBjFLzTUaos0rP1VL1l4vt7aY+sYDCPOyV3ML0
-	 Gu2onMXaNv4UuE8Vw8kCvJQpZtCj7T9BS86h9GaSHLN6d5gbULEksqUPsknIH/zA74A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796031101;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=T9wPiUUipeM4VQ8JH/cBSSqno2PmAf3Timh43xEkiyY=;
-	b=hDHrr6IxkD9Vx8l2wOaWQlqIJYyx9DLrQhh36QbgPzndsQ86hCQh/Io7/ChsWy2Ea6mv
-	 itIBGQ7wG0sVPadhRB/G6vDtYQM1eygCixMivs2IJ7FDbxfBCpPGIagwgoZ6wgFw3jE6/
-	 fX9Uk7i1FU1c+YsrK6n6+BfjIyZccWSQspbvulK23UNXs4F3q9QTch8qHEKkqlNAnZy96
-	 uyDBR+MC9bHyGkGeQu++sGhGeDObVHelWs5WyfikgvR4Pz9CoOy+DUkChYMwBCInPlsc8
-	 PwSFz8UtQPWUN7f/nZdIP444jDnWDgYm99hAHGFd8vf+Kcl4wW2k1c3TB1jUES3vZsA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9398E1F00899;
-	Mon, 30 Nov 2026 09:31:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796031101;
-	bh=T9wPiUUipeM4VQ8JH/cBSSqno2PmAf3Timh43xEkiyY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HsqOqJqOKYabhI7IVgQOQzaU/yH3FWo4SS+qqhm5JiCzrMzKlO+ZFMiPAz60H1dwA
-	 JfIfJPu8WaeEjA93+AYN9ebg8PNptN/jLB8hhKVfrdOfvp11Yq+vTcZ5C+CpaIY835
-	 Cdf/Z0d0zw2TgYQBzkEwt+fuH/klNmpcKn4LDQYqokD8lYqkTs1rR5ofdq7UqXlsgU
-	 brnyw7j28ZKEBbW8y/JQ4m195xNX8vVZLoRcOAFfIXu0g9LqDDGMu9p8kJ28hu75lv
-	 hmWjU2KamgTEMbp0acLmBgWKExCWrSGHd3GqXZjw+E7uN+zFRr1pYWT6en8oAHQdyQ
-	 knRUtRzBt01Eg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D9D924E773;
-	Mon, 30 Nov 2026 09:31:36 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Mon, 30 Nov 2026 10:31:33 +0100
-Subject: [PATCH RFC 1/2] block: rnull: stop zero-filling at the backing
- page boundary
+	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=YE27ZW1j;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=E12EIBTS
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id B58771D00594
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 04:46:46 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Mon, 30 Nov 2026 04:46:46 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796032002;
+	 x=1796118402; bh=Lnsc/pAbWFGGcHlMZrBHHNME2AT21JjPtp9TZlhtCA4=; b=
+	YE27ZW1jfsuVILohyEJWNd7mnHT4gvk9UDdbxb1Plf0Jn1iukXTArwbBIO5BK7PO
+	FWmy/8dGUiN+EgKFXRVTuMawe98VvaaIjYgnV3kl+kAKhChZQfaxFVLhwcvecgnL
+	Umk+furLvs4UHxqdTZXg9UfIkaKj/v1T36BJL4JjttMjqCwtbwWxzWvrjOcMZaJs
+	I0UyCcHV4KZA0x3/5r0ZWDnfSQXex5mr+LCVj07Fg6HpqaCJzvdzylIMqchPdLEy
+	Y6Zec736+pLWBgOiAJoyoZIWvRPS2EpLPxrUg8rAXlZcLYFSzt+sslG+qnLZoQSI
+	mfn6fesjgfMCux5Q3loZsw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796032002; x=
+	1796118402; bh=Lnsc/pAbWFGGcHlMZrBHHNME2AT21JjPtp9TZlhtCA4=; b=E
+	12EIBTS8fz//EovHCds5mv1oKw7erxMHexKr8ygGivwodiO3ahCxZQA5TTCN4Lg0
+	ZeksSbYAwhhq2fFGe5thzyEn3DoVshHHKxoagLIczXxu7OC2RwgxhbBNLLkpHCoP
+	mBq50vJ2s9yk26Bxtk7FxDnbU8C2DiYur7cKdgBVIATtxCF+WfN1ts4AQjIWUBT6
+	yhu+eAtGTMZxKYifGB9L5qrqpids3s07opV0fMF5RTeTmLbMTpS+TDC4e67iBs3o
+	EnZ67KrKNbcczrs+7msyD85eRcE6mwhfPWZaPUp+IdMHUa9PO9aygypRhFwy7KKW
+	OQvFK8oHaIL5bwsXO9N+Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flapping.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796032002; d=flapping.org;
+	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
+	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
+	s=fm2:rsa-sha256:SnOFJhQdmZUFCBqG3CCfmY2oreWFXtKp96XoZ34K7EZFX8k
+	aH3vCEtNRyyXprlmR1MA7+TymISbZ6OxQOONyE8yk4jo3nqecW9Phgd4gPiptIKo
+	SMe6TQ4iD5KHJiw64abxBNHXy7Bj8KkIPuDoQWfjx0Vv3MJHp64POygON43bVtof
+	idJrUjercjCT2qBhlAfnRAKeiwN2DeTgVnxzJJ2MAiGApLT7KWm+5PAPkT3r7QhK
+	X2PfF+WhjrkSZfoC7B3emuAP5p7zlT3fhFgauYT1ll5V7kT6fpPp+hy0UYvrkkyU
+	Yp2egneiBKh/ezfQPyeaeZJ8xS+9ScBRnGKIhrw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:t3nhA2/ztSKOj8OV/pHADfg0SntnDB3FlGCTlb0PJtg=:qmkOegHf/T8ixWy/HIpzizyCd3yK3j4YC/uOJIF90fw=;
+X-ME-Sender: <xms:AUYNa7UEtSmW-JNLxEsQZQGLC8KTCp1w7e6yjXusNc4uI_yRNBU39g>
+    <xme:AUYNazceDNKagwl4C7HtsuflwxKVG8Lk49QinthJuJjd7Rl_ENdiZEcQTKExmY-bU
+    rer9pKG54hYs9DOq2V7Ki71x_LvtfxlIOPHtXnzdiM68kRbDjaTYlt9>
+X-ME-Received: <xmr:AUYNa0tO2jWX02SzzEvoNmFDj-6oeHBjraKth2GMP_P0N1xlKlNVCtyu3iHn5f775tLuV_AI07aoyTzwy6Z0FCUb>
+X-ME-Proxy-Cause: dmFkZTG07pL2Q+EnsDbGX8JDermY0+iSq+FpdipK3IHN4RtfCWwLbJi0iqESmP7LeJ/7LO
+    yWWrktm64E3AXqgIwujm7ckgqeKS3qT35DH3mOhgMeMCwjmvOozLzb6iS6whJD4GtXiXjd
+    yUpAx6SN9sT6ZzlODQJ9egJ9nBydyD4UfpJkeiBXHNSGTPXhQXXY8uB8anWC2ba8cM5gYg
+    re/D/TPKJl/9SqHlnVQEeyFIXrFkS90Yz8OhpOINsbSThFbklZcdodQYt7mz5ymaH+ZleA
+    j7eWjw1a+dkvh3oemeJsOBOpy9MVfnhGscs6ISdCAq3ekR3/QyF5e6seZRl4iMMe6flkKN
+    apX5PPw40ndqjqqKfROEgvW5Q5dY2VxWd9LLo2k92KxTOPfLOqogF6K4iuaOJq/ZdJbi/w
+    AezfkowiQIy795gbNpTCVeObGaIheNp2+VcMN6TQEcIEq4KseVpdh3vx/Fhc9GpD3VE35W
+    P1kIlkTgup5FdycNoNt/MzJqxQl2VrxhKnopuXuM4gC/BXLoZNgrRv7qAGmcstrsgo4Kch
+    Hh/WHux6ddCXFLKzXwOpV87pVfq4h078chLgaheojol7R7ouk0Bh2k7rSLhsU2w5F2NYY7
+    t1S7b9nzONeQDcPHO8X87nKUHWNjm5CHJPGN7ZrM1TsP3I+fSD4ty9059JSg
+X-ME-Proxy: <xmx:AUYNayhvHy_PszQ91-KohTjOzAksgOYBEK7fBsKp4B1ErmXKHUo6YQ>
+    <xmx:AUYNaysZqK2najvTE0TC4KdG2B97Rm-pnUUBPw_i1_pVeNqfmIsSoQ>
+    <xmx:AUYNa06frceGHA-ZHTeDvKhtsHTp2jAH4EFRW7oA0zAOwkRyVC1RXw>
+    <xmx:AUYNa9ujRaCNp3-aJeS3MMwptxsCi-eXHtw61ebg8I8R2Uld88tk0Q>
+    <xmx:AkYNa61g3I5wY4wlrzpo1sUInsoa61bml5i737lgvWJtUEe1SUWVC7y4>
+Feedback-ID: i51fe4b43:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 04:46:36 -0500 (EST)
+Date: Mon, 30 Nov 2026 18:46:33 +0900 (JST)
+Message-Id: <20261130.184633.1152374256389299845.tomo@flapping.org>
+To: engineer.jjhama@gmail.com
+Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
+ bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
+ aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com,
+ tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ netdev@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v4 1/2] rust: net: phy: take &self in methods
+ that do not need phy_device->lock
+From: FUJITA Tomonori <tomo@flapping.org>
+In-Reply-To: <20261126-exp-phy-rs-maybelocked-v4-1-16f9a10bb579@gmail.com>
+References: <20261126-exp-phy-rs-maybelocked-v4-0-16f9a10bb579@gmail.com>
+	<20261126-exp-phy-rs-maybelocked-v4-1-16f9a10bb579@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -82,86 +132,23 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-fix-rnull-memory-backed-correctness-v1-1-ff16977610c0@gmail.com>
-References: <20261130-fix-rnull-memory-backed-correctness-v1-0-ff16977610c0@gmail.com>
-In-Reply-To: <20261130-fix-rnull-memory-backed-correctness-v1-0-ff16977610c0@gmail.com>
-To: Andreas Hindborg <a.hindborg@kernel.org>, Jens Axboe <axboe@kernel.dk>
-Cc: Boqun Feng <boqun@kernel.org>, linux-block@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796031096; l=2529;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=KRAlJYUX9NClhycgT/B75DPxqAC+Nkf+JHn37pCQwq4=;
- b=JxZyuwD2DJja3fKiNiGaGiyDFVyMKXkrB5tf0O+NOVDtk8r+8Fw3op+IZL2vkz73sQML+f1r1
- yRGD0sQXIkGD/UO6WpMW7nWbBFXLdGKJx3NOEbCHIZ0dI/N/sVYJaVQ
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-From: Peder Bergan <peder.bergan@gmail.com>
+On Thu, 26 Nov 2026 23:08:32 +0900
+SeungJong Ha <engineer.jjhama@gmail.com> wrote:
 
-A sector-aligned read can start in an unwritten backing page and
-continue into a resident page within the same bio segment. Filling
-the segment page with zeroes can overwrite the part of the read
-that should have come from the resident page.
+> -/// - Referencing a `phy_device` using this struct asserts that you are in
+> -///   a context where all methods defined on this struct are safe to call.
+> -/// - This struct always has a valid `self.0.mdio.dev`.
+> +/// - `self.0` is a valid `phy_device`, and `self.0.mdio.dev` is a valid `struct device`.
+> +/// - For the lifetime of a `&mut Device`, no other thread accesses the state of the `phy_device`
+> +///   that `phy_device->lock` protects.
 
-Limit zero-filling to the current backing page, then look up the
-next page. Advance the storage position by the sectors copied.
-
-Fixes: 15484843cc92 ("block: rnull: add memory backing")
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
----
- drivers/block/rnull/rnull.rs | 27 +++++++++++++--------------
- 1 file changed, 13 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
-index 9f99fe46826a1..0ce1c27b53db6 100644
---- a/drivers/block/rnull/rnull.rs
-+++ b/drivers/block/rnull/rnull.rs
-@@ -705,21 +705,20 @@ fn read<'a, 'b, 'c>(
-         let access = self.storage.access(tree_guard, None);
- 
-         while !segment.at_end() {
--            let page = access.get_read_page(sector);
--
--            match page {
--                Some(page) => {
--                    // CAST: Page offset always fits in 32 bits.
--                    let page_offset = ((sector & u64::from(block::PAGE_SECTOR_MASK))
--                        << block::SECTOR_SHIFT) as usize;
--
--                    // CAST: Casting from `usize` to `u64` never overflows.
--                    sector += segment.write(&page.page().as_slice()[page_offset..]) as u64
--                        >> block::SECTOR_SHIFT;
-+            // CAST: Page offset always fits in 32 bits.
-+            let page_offset =
-+                ((sector & u64::from(block::PAGE_SECTOR_MASK)) << SECTOR_SHIFT) as usize;
-+            let page_remaining = PAGE_SIZE - page_offset;
-+            let copied = match access.get_read_page(sector) {
-+                Some(page) => segment.write(&page.page().as_slice()[page_offset..]),
-+                None if segment.len() as usize > page_remaining => {
-+                    static ZEROES: [u8; PAGE_SIZE] = [0; PAGE_SIZE];
-+                    segment.write(&ZEROES[..page_remaining])
-                 }
--                // CAST: Casting from `usize` to `u64` never overflows.
--                None => sector += bytes_to_sectors(segment.zero_page() as u64),
--            }
-+                None => segment.zero_page(),
-+            };
-+            // CAST: A segment copy is no larger than a page.
-+            sector += (copied as u64) >> SECTOR_SHIFT;
-         }
- 
-         Ok(())
-
--- 
-2.56.1
-
-
+read_paged() relies on phydev->drv being set, but this is not in the
+invariant. Can you add "self.0.drv points to a valid phy_driver" here
+for &mut Device, and the same to the safety requirements of
+from_raw_mut()? The callers can say that PHYLIB calls them through
+phydev->drv, and the SAFETY comment in read_paged() can refer to the
+invariant.
