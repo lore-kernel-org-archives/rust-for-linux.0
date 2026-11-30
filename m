@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036852;
-	b=XW85l1CyQyFb5by3vEihxEvs+Ft8tA93VBZUSbcbbTWB+go6dcbnFqN1JtZVUnu6pdJc
-	 ormGuOcWD7ESVbvzGR4KEkZgvdSRmoAUGYbu3ocGZe7KxvXIWaUNy/MolsajaJp0jGJr3
-	 w1iEtxVwAZ9Ag2y7bQ4PGJwx4wRwaUInPHtL6t2kXycg0Y9WfJyX8SoeMW/etADM3kKuK
-	 ThK/wICisRPdiKLr5CKEwxyOGxo+b6lqPSuQtk5naB4tKnbKKm3dutIn5KqXzlqlTInnZ
-	 l0EbXX16l8x1g3CcMLUblS7Rtb2vsUwovb4dgnLQA2OZgqDRjLhfkERkIqbHzgGxm+Q==
+	t=1796036991;
+	b=utz0dn1hg9gcRb9BaBvqRnLlWzsTX+qPNxqC1Vj2dEuUf9pGhaeSulEgS/j5cSPMomOJ
+	 +Ti8yLLmmYQlh0TFGYTu6phgIKXBQTNIVEvBhM+Bb5WJOWN1GGZgWuK0zpWYc6xMGzwQq
+	 3vUlul8mCewwDdZV7lr6Ktqo4ugfiRuevzL62MEw7AX+RGvKJ6PvttZ0SOxMEgwicKQHI
+	 0eAINItT/SEPdJH/iuGHWzVvFuWACPBJocdTGOOYb7hQyiUt54cELNhuHxV0IgB8u0IO5
+	 M/L6aBEoi8+uGyAWpPq9KBpTvREAqxjfv7WB3sbgWY+SEuSmWZx9BlMgd7XasT1T/ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036991;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=hn2oBzoa6hweM/B1RRLvaFDxqDHaionK4om2KQ7hPcs=;
-	b=4lq4RGFulViK/sXYFvJ8f08B82w1Y8TPPJ2OXB+QAvEzJOJl55ebOoxBXGaHdu2f8kOH
-	 84XzlNb4uUNlErKE6b0yrfQZZhrS3arnNSUkwVIgohFEjzf9xiLTaxDdqW96p5h71hWMS
-	 zb2Ms25uXTLuMaMmIcab70ymMQoPPugriV20wocuJTaV0C45VZwhxeb3lV16JPD7Lo6XX
-	 8rlgREebQEhEsoVVWR0TUqhWyCTALlZjORDxJ6ToyPRG05sRsxnkCx0+l1N/IhlEjfKBx
-	 TbhvkSLVXl2jV9lLUqx99jhZPuAQ7U/Pff0hL+TSgr9UCc8QwzFiylcGByB1Emr0SKA==
+	bh=jCbr/rLIUd72axGiyOqZvNguBt2tudVXBFvOriCF5sM=;
+	b=0H/VHUfgeVXUQ5KKU+ja6YoC2o/oXdAlY+4KZiuKpvksZ94lfzKRTx4dlfERfe7vVdJL
+	 YJqEB4UtYPJix3k8EWE/1kgT8YsRm0BhSIrAzZkEosjkvkugHXf/RSQU4HYRBhjJln5CS
+	 eJAg1ArfrcLXysbfFdKuoeS5jEZNDAPe/PzhEZanYgzFaF0F46ydcFVpRG4kQslO76p8P
+	 ZKM7yVsYWNdLMvIDdCK1JrZZFLSgPm0pP+PRqVUGEg101Ts2d8t+mqrmcP4l3d36r4f4H
+	 1qCuA0EbRUne5K5WsSAqmyq1S/0Mb5zgcexsSHqC6GOmfRI8311O3aCZIYzx/ZRVWQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="WHh/65oL";
-	arc=none smtp.remote-ip=209.85.218.72
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MWKVogeD;
+	arc=none smtp.remote-ip=209.85.221.72
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B59606A31C
-	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 11:07:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50B59606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D22E606A320
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 11:09:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D22E606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WHh/65oL
-Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c4163a5400eso920232166b.1
-        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 03:07:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MWKVogeD
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4aa0500c979so6319247f8f.2
+        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 03:09:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796036851; x=1796641651; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796036990; x=1796641790; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hn2oBzoa6hweM/B1RRLvaFDxqDHaionK4om2KQ7hPcs=;
-        b=WHh/65oL9w1J7ahKOCqLsooVCteEc4Aa3qvFcY2z6tqTmvYm4jWxAaWZ9xwO73auVH
-         2ojc7dYUHbm0Vm19AXNgyMbDcQ3RLEcKZy4I4V8D0HDqgip95ktVtSvLDwm1ly9HKrza
-         ZmB+k8NQW6iIjdNr4gmA/UkaTyBN0FA9aTBtshn8i1pOglsaZZiGPvgWPNOPqv+PtXxU
-         2uONgkvAF3+DttLtgK7iaH28AHZ8XwBNv96aoElQ4QNwUtSkrmaqonh4DxjSgYtTImry
-         ZGp6zm/cqCE4kowa6xOUI5sqSmLUNXELQ5PWAFqYeCqws4rn+JOoc+jEmlSutxx3oXi/
-         npow==
+        bh=jCbr/rLIUd72axGiyOqZvNguBt2tudVXBFvOriCF5sM=;
+        b=MWKVogeDgFfzEbY0TvmFPCbAAL6ec/wEy83Y7ksdKJINCczrhhbin/t5ya56LDYVSJ
+         1zfJaqURxFQoRyvB+VoB5zLu15OvIgLhBCgKH+DeJfBR+uKoKnbupmOpSrAee43fA/2X
+         N4ziM26Xmyzae/qMNqtX49kt1jpHDhDpyuJG1EL7ZdPxd7FaulQdWna/GlOxm6BozzAK
+         koE+LhIpEA3QmVdgwyrm2FR+jrHv5b28HE7nLlzUTyTEorQnQgnKw2pGFQ8mJLC/9o4m
+         EC/lPxx3J+XX52pDBW6ViHbbJphGyIuEN+3E4ynCx2xNmGtkCk3wttwazi2hiGKcmwJA
+         ThoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796036851; x=1796641651;
+        d=1e100.net; s=20260707; t=1796036990; x=1796641790;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hn2oBzoa6hweM/B1RRLvaFDxqDHaionK4om2KQ7hPcs=;
-        b=GOPw/HOvhOYSpwhqRplNiPoiq96PtR5Cc0sLlY7YCwo3LM/pjcdZ3YvhxafXV/ugl0
-         LXg8tUY+0ybbee3Dx9Nzhs/DkhUFjJbF6Yai25TGUgdGMoIvDcg12WJmKFvLwp4s9fEg
-         nRXf4hBwMx1+4RCWbJ0lUdFlhcto+1Z3o6Cd/nRSIkozO/9Mg5L9bX/djWjG85mUI3o8
-         vT02vs/f9qmv1j5oauBi+Hq9JDARAyaZSYofpji9SQfzNGID5wiAOl744KDshtUkOt+a
-         /LTTr1ibnhdz9S7Y+1BQ9cV12xqhRLRKDXFENKZ0co1hWg0EjXhPUBo7ox7ATNqg+5Lf
-         1gYg==
-X-Forwarded-Encrypted: i=1; AL+hErG5PT2UG9FqnMH6ZqQcsWPJUuXSy6m1KhUofgCQo4WtYVvjBywcQbLgTRYNqfmYHzeUjh1+n/l7FeqzwGJ1qg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8CYJiu6PIIVKBE/gAg1myRUNe9y4Ntp8KQAWOG7TuCRlRbGik/
-	OlM49PZfNuPliO91CZlz9n23s3ij1WNPTyy8UzIaekabwBsPSmbo9T+1JxefkIzT2ZM7Lv3/fqI
-	IuYjczk9Ds8t2P7QgWg==
-X-Received: from wrva18.prod.google.com ([2002:a5d:5712:0:b0:4b8:5e5b:92ea])
+        bh=jCbr/rLIUd72axGiyOqZvNguBt2tudVXBFvOriCF5sM=;
+        b=x02Vn7Oiy1Ibu0oLRFBFFJGWLWFH4jK0gMcnXRJKEoySB7IL4RmQwkn6Q/V7JKItP0
+         fnzX3ZlexcaAhB5om3WK432QwvVt3h+WoaxhSiJ/JGpKiyXSBdurDtZQxOdqdRQEBW37
+         pNwNKmCeCz6/pNN0kWiRI4xz3157cyzMPL5nnDwLp+4hgroeZuJNstPrKm1bbEqtzNNN
+         5V33XJOmOhJqFffp7jr9tagVpxyaAnof42T9l36eX/RZzGUu6Ui+R3TASnwp8Gxkztlh
+         yAdu/nXXPs2bZsiG/StSKXgZk9DRAiymORyV5orYpgIvxW5NwFJb4lqK9VygJeFLuyKI
+         7yBA==
+X-Forwarded-Encrypted: i=1; AL+hErF1U0nlKpS/q95rzXQHgVyCDTsFNYnbHsvfOZkToM9k80UJ/cG/IxW/piE3QANr5QINx7/v7h8MP2v4rXuKzg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/m7yr53I3Tup0kZ4jG+D529NGk9ma5qrkaAv2+qQrZqBHgWqJa
+	+Ci2sEXqzjqvZ70O88/CLmzw/H3KkhUEOYBdxn2sMLKAfA/gB1JiKxm50JtCiWHe/+OTjBWMWiM
+	F5rXzfUrh+Q/GWyug0Q==
+X-Received: from wmbz25.prod.google.com ([2002:a05:600c:c099:b0:4a1:e676:5ad4])
  (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:907:c0a:b0:c51:5589:31dd with SMTP id a640c23a62f3a-c5155898474mr2484523666b.22.1796036850459;
- Mon, 30 Nov 2026 03:07:30 -0800 (PST)
-Date: Mon, 30 Nov 2026 11:07:29 +0000
-In-Reply-To: <20261123171042.62348-2-ardb@kernel.org>
+ 2002:a05:600c:c173:b0:4a1:813f:2a60 with SMTP id 5b1f17b1804b1-4bb88800134mr644013715e9.11.1796036989486;
+ Mon, 30 Nov 2026 03:09:49 -0800 (PST)
+Date: Mon, 30 Nov 2026 11:09:48 +0000
+In-Reply-To: <20261128-dev-prelude-v1-1-c93babe3c9d6@garyguo.net>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -79,32 +79,45 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261123171042.62348-2-ardb@kernel.org>
+References: <20261128-dev-prelude-v1-1-c93babe3c9d6@garyguo.net>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130110729.3387838-1-aliceryhl@google.com>
-Subject: Re: [PATCH] rust: Omit visibility pragma when calling bindgen
+Message-ID: <20261130110948.3390932-1-aliceryhl@google.com>
+Subject: Re: [PATCH] rust: prelude: remove `size_of` and friends
 From: Alice Ryhl <aliceryhl@google.com>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Alice Ryhl <aliceryhl@google.com>, rust-for-linux@vger.kernel.org, 
-	linux-efi@vger.kernel.org
+To: Gary Guo <gary@kernel.org>
+Cc: Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, 
+	"=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	"=?UTF-8?q?Onur=20=C3=96zkan?=" <work@onurozkan.dev>, rust-for-linux@vger.kernel.org, 
+	Gary Guo <gary@garyguo.net>
 Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 23, 2026 at 06:10:43PM +0100, Ard Biesheuvel wrote:
-> bindgen is used to create Rust FFI definitions from Linux kernel
-> headers, so that Rust code can call into C code.
+On Sat, Nov 28, 2026 at 04:07:22PM +0000, Gary Guo wrote:
+> `align_of`, `align_of_val`, `size_of` and `size_of_val` has been in the
+> core prelude since Rust 1.80. As kernel's minimum Rust version is 1.85, the
+> manual inclusion of these in the kernel prelude is no longer necessary,
+> thus remove it.
 >
-> bindgen is a generic tool that is typically used on C library headers in
-> user space, where hidden ELF symbols are never part of the public
-> library API, and therefore ignored.
->
-> The situation in the kernel is different: hidden visibility is used when
-> using PIC codegen, to force the compiler to omit GOT slots for
-> references to symbols with global linkage (and to allow the "i" inline
-> asm constraint to be used with global objects).
->
-> So withhold the #pragma when __BINDGEN__ is defined, so that bindgen
-> does not disregard the kernel's hidden symbols.
->
-> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+> Signed-off-by: Gary Guo <gary@garyguo.net>
 
-Tested-by: Alice Ryhl <aliceryhl@google.com>
+This patch introduces two `unused_imports` warnings, because these two
+files only used `size_of` from the kernel prelude:
+
+  warning: unused import: `crate::prelude::*`
+    --> rust/kernel/num/casts.rs:44:5
+     |
+  44 | use crate::prelude::*;
+     |     ^^^^^^^^^^^^^^^^^
+
+  warning: unused import: `prelude`
+    --> drivers/gpu/nova-core/num.rs:10:5
+     |
+  10 |     prelude::*, //
+     |     ^^^^^^^
+
+Those two unused prelude imports will need to be removed as well.
+
+Alice
