@@ -1,56 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054410;
-	b=iwXdFihOUZIzGLrWo6mq9KuVCbzZTl/HNY30oqqKzzy1uZlZVqRLNDSIWOASXX/2wO51
-	 1ArPBAoXSDKIGHm9wAR5NcX8SlUe521dG053c+FXN6oOTI267tFFyGLGV59mrsIiqdKJ/
-	 RX2g/XONK32wOe+pBn2hLkGr773cqlkzfOi1EGFGbDnpLaey+1I7hN0YyWvOiB+h2/wOF
-	 1+AgPRxUXYhjwVk1x9tVqXqoWFcsKqsdksNr3/8d9mV0tjxYLuiAoAQj1W3f3vCd3hiwn
-	 kb4aYDr5wTKedZBpoDznLMHgDQfYPKSLQzekTJAb37z+EjpuYrxmmfaqUZ245ywnaGA==
+	t=1796054501;
+	b=WZA8hFACrUDbMhvhd/SdwTym628OBSLGBcJbwhLkLXB5hZrnSPa31FUs7auflkJbVXq4
+	 jAUt6M+qH7gev3SrUeD3/3f+ZHyVRaVWSLaDRP7nBDOg4PL2Hdpywo6GGsijdTrH96Ifu
+	 8GGgAV4SaM0qDtL/XtSH1fE9DDctu0R54mDvdlwbBEzLaJdU2xd8Ke7rfEFSSsHgw7i7a
+	 c4l54RtQuvCDRlyK6miWduB3wuvYJ7V+Hx6vRqvwMbXQrMPJuwid4sMcNNPVBFD+XK4iz
+	 c8QSzbk0NfDbmoyr7rUeEoRMPpBlcwDBipK8g+cog0Badhq7VP+rcywnp09+x1q5hPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054410;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jvLa31yVYzPj/ZhtQiQS6KDxIz7Roo7TWXP8sff9VoM=;
-	b=BXdGhmEmw9KhfNObRkoNs5RVWZc/ksCZ+rmrvWZK/7NdaiZhUdgYSyHHquxxf1L70A5Y
-	 k7Ey3PWPanvW0s8cyXImsoeIUAXG0yCWV3yr3BH8k3sYZvQKMoj0Lj1mVAmhhPBkZKxoN
-	 I3FpXhpIcz9ttZiuLf2mTi8d94k6xUEtfc+nXMtJJvsPaq5Rl+t110aI4ZJoj0lx5W9Ci
-	 pRc5ZuL8NB2XjTy/+3rjv+VO6XDTEUeyZRCNRDWktZwmDGeDCw9RDo7h0l7hcv60hEtoX
-	 Mycs2od9sPAVYxoxdO6X/jiRlBYAKCvoUQG0C0kcU+wLRoK3vJxhqo0LQUo/Ag8Ln8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054501;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Y23G1/RdMw4AjNREAGRIXbO+HEYvr7Hv/7mTHscElFY=;
+	b=LqHyW30GocHGCCJ8u7zw27FmVgtNlNAE9M3ZfBbgOvTNIeSobPjWzSQSBKpjpf2DsEKd
+	 pwtra3yHeibIPxyNneXwuaNpyKErzR9K1XH/Tynp6scbyl+jFhenf4mNPsnDJ0KJDe+re
+	 m0Z3c2ijDI+YTU6l9UWv/PKbCIC8jel51fnq2S+TJCCyQL/y7r2WhvAGUCMSJMCTLiZmD
+	 8addHyoez3g7GXD+VwweMpLfWfTGEI38lhPVbsRGa47Dfup24Dgk/PUybQ4HnyujlkDw4
+	 W29p3umOs6qF9WbkzQhooZKu7ryDg3Uvxwg6Q5XvnvWMIT8lyWHi/RVhgA+xtD6SvgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcXSquE5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjVhrSw2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E863606A329;
-	Mon, 30 Nov 2026 16:00:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932A2606A32A;
+	Mon, 30 Nov 2026 16:01:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcXSquE5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D820A1F0089B;
-	Mon, 30 Nov 2026 16:00:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjVhrSw2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28851F0089C;
+	Mon, 30 Nov 2026 16:01:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054410;
-	bh=jvLa31yVYzPj/ZhtQiQS6KDxIz7Roo7TWXP8sff9VoM=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=XcXSquE5EQmz3EStcwUdKpRFl939n+WFooSUkHtEX/31a5lPoHWn9OI5Xu/Ez87p5
-	 Wy4HEK6Kza18aYu4KZDZV3/hKFomRnO71evJo02yFOxApkTp+Nl2IgCw3qRAWg5Sii
-	 WSBVAvGJ3hcG2m46X+FsF0KPFMQtd5qd+IV4NpkTpM/71WPCnRugF6t43oEA7UGSVn
-	 d8jc3SSJ2x/Bpv/dvxFjgAZjXx+EHKQyZwgkNWuZQIXCD8K2JU88r2OpZv0T/7Abx8
-	 C+3Bej9qpP1+szHrVITKe8a/no7Agrcp6ooTQwkqVLpQgvHFNHmqgNQHrwF37G5bgv
-	 /Wf7RGYT6ctNQ==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Bilal Hashim <AeeSec@126.com>, Miguel Ojeda <ojeda@kernel.org>
-Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, Bilal
- Hashim <AeeSec@126.com>
-Subject: Re: [PATCH] rust: configfs: initialize AttributeList at compile
- time without UnsafeCell
-In-Reply-To: <87y0aas4d5.fsf@t14s.mail-host-address-is-not-set>
-References: <NXvOf3zl4DgB-JlcZcWAvbuWb0188vJIT62ksFA84ON5lyL7Gay3LqY2i0kzLg_hwQqUw4qGcaWUaAsS93vtWA==@protonmail.internalid>
- <20261127120646.664-1-AeeSec@126.com>
- <87y0aas4d5.fsf@t14s.mail-host-address-is-not-set>
-Date: Mon, 30 Nov 2026 17:00:02 +0100
-Message-ID: <87v75es41p.fsf@t14s.mail-host-address-is-not-set>
+	s=k20260515; t=1796054501;
+	bh=Y23G1/RdMw4AjNREAGRIXbO+HEYvr7Hv/7mTHscElFY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=VjVhrSw2LHgaMmzzLHx37gVDzrM6TGNCxJxWQp4AJYKu0sLy0Mn+GESqMX85HorAR
+	 Y4w8WlSvGAYKbSqBoXmYKyrgpfp0Q7ruTb9U3lPKGOWBmehNAaMAUNOvDPohi69lMu
+	 WZjtkunHXqEEO5UNWrVOgefiKFV48NAVItZgybVzNXsZ4F9yqG1bJxx7hoxjLicvKq
+	 eOvYYhr9pGOTk0npUwgPN7O9X4a+uO2l6/rl/TZOD+E3db9kC1f0J/UNs8ZgRBds2/
+	 KVq3mYHFi93b70KRb2P3ucTuv3zF0K4ZxL3cbaE7prrPfGmKLtYb++oq3Uj3qELYU0
+	 bS0gfoWJuHzTw==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 7B7BC198003A;
+	Mon, 30 Nov 2026 11:01:37 -0500 (EST)
+Received: from ams-frontend-01 ([10.64.2.36])
+  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 11:01:37 -0500
+X-ME-Sender: <xms:4J0Na3n93u61s1J8oZVP4uweZkzz4hLkNgBQbmlr2BVqAabNLWjnEg>
+    <xme:4J0Na8ULCvAov2wdSV3aNaA-UQoyVNtgJ8SuYn16V1gQX6qqGefETze_ssoeESKDP
+    ADfG4k7tnjkz63_RmY2Yc13gehoy5ZRrvA_snrjMRmD5PM4yfYraXU>
+X-ME-Received: <xmr:4J0NayNghS5pqRkAN02EMfEuLBqIv4XGDpExxSbkJ4J2XjNQplgrjOfgC5SE83hvFWnA>
+X-ME-Proxy-Cause: dmFkZTEUCFZhnuNVtlXYWR4kIDVgUnKNmT+rvB0Ada0KSZLdnDDLnZD5ZvK5kkyL3ARWhi
+    VpbW82r4iyrotGW+CMBicqyR+/6JF02Wt5u7LxK4vuvxLQcfso9wAfey9j3u7UMGbgJpdB
+    oapUGRsSevy9w8Qhr/xyWz9/ya7WuW20B8P0MEwer3G/IoD2+2FI321w5lRcmIZ+3p5+9Z
+    6oSsi71Y1t02wJxUIkx0rER+6YHY6xo7XvGrk3VBoxRq8dz24zgJrfJ0P0IjkDYdSjHgcw
+    N6ezSzdj+h3ux6pPFzodoEskfweRgeAvev++JteVE3Hp/N7Rgz9W370wC7xYMtJYsg5MQQ
+    Sd4KxLH8w3rEWZbGOLF3+SJgaPHpEVyVmsW+zPepPzRaYAYRCliF3FGfuJljF/Huidjm0y
+    W3kCQIpjkBiadjlT3UVf8Abz0z8AraiJLEDaTo1R5G/8MrXH5lrN813PQaM4alb9gb7Vvq
+    aNAdoI1AkpKTA12EpPnULSZSTn94zXnG+BaE90UCAMUknCvBC+//ZhgIyUjhlnlGysnGSG
+    p601SSM3x/k5KrVZEhjOWtUv6hz0Ibi5KsjqEo29GpCnzBO6aLccuElafjZdhnwJLFmBiu
+    gCFqjI/jq+miCaTAsxSiBJyliezwT8S5bPvq094wPMuG0hxA7B4WRN3GTiSw
+X-ME-Proxy: <xmx:4Z0Na_EKX0Et2s-snqN2yRBWWrBKcKk3_k9ryBzG5mHYiE1ACfpgIg>
+    <xmx:4Z0Naz2GbwWHXVsa6i6NE7QpuJgU3J1E2SQwOv5C8MTbqIXajCZNoQ>
+    <xmx:4Z0Na3MM97LJaRdlW7ROlb7eBMytkPzD99JOBW05WNGZou5R3-nk5g>
+    <xmx:4Z0Na7KoFKwyUIY_xCeCGBzoJsNPZKV1MD7VcA7Plxt0Eagfp0O3Gg>
+    <xmx:4Z0NawahIbKcpKAbpRDpf2-fh_hxjai0ybSo8CL-l2AqNhwY58fYVVuW>
+Feedback-ID: i78584a88:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 11:01:31 -0500 (EST)
+Message-ID: <fddd036f-d65e-468e-8092-07cc5c74d606@kernel.org>
+Date: Mon, 30 Nov 2026 17:01:30 +0100
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -60,58 +79,35 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/3] gpu: nova-core: gsp: fix the PCI location sent to
+ GSP-RM
+To: Alexandre Courbot <acourbot@nvidia.com>
+Cc: Yury Norov <yury.norov@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Bjorn Helgaas <bhelgaas@google.com>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Alistair Popple <apopple@nvidia.com>, John Hubbard <jhubbard@nvidia.com>,
+ Timur Tabi <ttabi@nvidia.com>, Eliot Courtney <ecourtney@nvidia.com>,
+ Zhi Wang <zhiw@nvidia.com>, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org, nova-gpu@lists.linux.dev,
+ dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org
+References: <20261130-nova-gsp-dbd-v2-0-63473d4c2bce@nvidia.com>
+From: Danilo Krummrich <dakr@kernel.org>
+Content-Language: en-US
+In-Reply-To: <20261130-nova-gsp-dbd-v2-0-63473d4c2bce@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Andreas Hindborg <a.hindborg@kernel.org> writes:
+On 11/30/26 2:59 PM, Alexandre Courbot wrote:
+>       rust: bitfield: add missing doccomments for associated constants
+>       rust: pci: return a bitfield type for dev_id
+>       gpu: nova-core: gsp: send the PCI domain, bus and device to GSP-RM
 
-> Hi Bilal,
->
-> "Bilal Hashim" <AeeSec@126.com> writes:
->
->> The configfs_attrs! macro currently declares a global static AttributeLi=
-st
->> wrapping an UnsafeCell<[*mut c_void; N]> and populates it at runtime via
->> AttributeList::add() on every macro invocation.
->>
->> Although the static identifier is lexically scoped inside the macro bloc=
-k,
->> the static storage is globally shared across all invocations and threads.
->> When a function invoking configfs_attrs! (such as make_group() in
->> drivers/block/rnull/configfs.rs) executes concurrently on multiple
->> threads, or while C configfs concurrently reads ct_attrs_const, the
->> unsynchronized &mut writes into the static UnsafeCell cause aliasing UB
->> and a data race.
->>
->> Replace UnsafeCell and the runtime AttributeList::add() calls with a pure
->> const AttributeList initialized at compile time inside the static item.
->> This eliminates the data race, removes the runtime pointer stores from
->> make_group(), and allows the attribute table to reside in read-only
->> memory.
->
-> Thanks for the patch!
-
-You should also include these people in the Cc list:
-
-Boqun Feng <boqun@kernel.org> (reviewer:RUST)
-Gary Guo <gary@garyguo.net> (reviewer:RUST)
-"Bj=C3=B6rn Roy Baron" <bjorn3_gh@protonmail.com> (reviewer:RUST)
-Benno Lossin <lossin@kernel.org> (reviewer:RUST)
-Alice Ryhl <aliceryhl@google.com> (reviewer:RUST)
-Trevor Gross <tmgross@umich.edu> (reviewer:RUST)
-Danilo Krummrich <dakr@kernel.org> (reviewer:RUST)
-Daniel Almeida <daniel.almeida@collabora.com> (reviewer:RUST)
-Tamir Duberstein <tamird@kernel.org> (reviewer:RUST)
-Alexandre Courbot <acourbot@nvidia.com> (reviewer:RUST)
-"Onur =C3=96zkan" <work@onurozkan.dev> (reviewer:RUST)
-
-You can use scripts/get_maintainer.pl to get the list.
-
-I would encourage you to use the `b4` tool to submit patches. It
-automates a lot of the stuff that people often get wrong [1].
-
-Best regards,
-Andreas Hindborg
-
-[1] https://b4.docs.kernel.org/en/latest/
-
+Reviewed-by: Danilo Krummrich <dakr@kernel.org>
