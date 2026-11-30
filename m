@@ -1,78 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059052;
-	b=hDZxfDGJ4jkcb/fhq8JXy2+qM5+sXNPjCo5GpsZQhvwXuImBdfywUp/AsyijuqnZsSlb
-	 Cp+t+SYDWUAxx+HyjWfd8U6Vo0AEv1GPfDjLxiUpShFCZn2OkH9XPuM5tcaVJqmkUbFAg
-	 qWeOSqq+eSdwIqlQ+I6sX4SfpKvq6JR/Kxi+yP1SWabPpPSTNmNts2LQFuO4sQ6Dvz6q1
-	 IVBohyadZWgqafsQnrFKPFpK7mAM0tZ5kSp0B6UojZC32qmqxAGtGjTLXg88fWmGImxgd
-	 SX2HOw7muWDleOVIF1wwkjuQAXoMUPlijjw1K1dk7q/wzN4Kb2N6nfk8j+yuWhq/6NA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059052;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=YcJyN2StKNPP2myNTuT0NfJKgrBPm3SN5JBAyBENR60=;
-	b=5jR/ujV1r2hgguV6qZkKAn26TaDDwKm3zc0pz2y7vTETJDdzBe8KGsV3V3RqJ3B24I20
-	 7LZNvkvInxXLNv14BIqd/xSgJOJAec9+CwW4GnQfYKMBijVAud8DF3d9tDKXNLsH8yigI
-	 tmdEbmwYzoihPJyJpruLBPcAzHNlnMDbBehdSMf79pCtWFrVxsKiKVH8DT1CMMoveQLV0
-	 QxKbR0Ik5jR6CsvElszQdErEH95M6soHUOQ/9z8eAAIkAEVzwNlp/tqg9j8wfycuLg6fP
-	 T2TmFZUaDKBZoTBTrGqG2+1hG9CVPH/oe3yxcrcXkUSSQHXrJ62DpgvZ03MGcOw2dkg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=cWdmII+s;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796059272;
+	b=so0kuHlQFIVeDcY4hVNu3lVuwRMEh/zzlzT50P+5lfHWUqjZrmF3eczt7tK6BRLplHWc
+	 RGWfNBED2VyPOPYOuXdnJS5YMBKexRVBtZSMq2yqrtMS5WP9mECqimFSOCLoq4quM9gn8
+	 elwnjt762R/5UUC1nx6QiJekIoP9ax4MMtyEyhup3ncNRlSTbxJWLqhp6X+eZb0uFZ7z9
+	 brWxdXvUnGvWc8ItKQd1GfNwqbRvRlXxSH6Sm8cW5zk15P59lI02e3cEVeu3ZmOJMTl0W
+	 3szZ6JMY2hP1yAE+CYH+4aXgVCs5z0rH19h7l7vMtr7d4Mx3fZhGHieDeUFX75VWafA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059272;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=KSYTYH3tkLt8G3nZq97pKfYCz6FYb/XsSwKqoTGDV5I=;
+	b=cgIfwh+I78Rm5sVhxG9P+YJJaPqkJ6c1PCpf8ha2uZ/2v6PQHsqbNqIBUTTJ7FIsAory
+	 G+mLJkpcu42x9wbAXhHM1gmtWkaiJYEescG6jv3aAN8v083aOFGbqBvdPtOmHO86zP/ec
+	 w5Y/Uva9sIc1GNHvv+1KYafkAtsVKFUqLy3kQUu/J9vLYMQTgFsseWsDHHjZApeWarb00
+	 Gcj8QociX6WN0G0nAEF+7Hn21RGNYXCJC82w1rUBzxtVTCad1juC7bIbQbEFUlom7zOxy
+	 iteuxgt1aJ2moMjzQg5qEuiUy6cHxJtQABCHkoYWEqzoQQXmyZujKHRrSemaxDtWbOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DFUURqZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE0D3606A336;
-	Mon, 30 Nov 2026 17:17:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE0D3606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0B5A606A33B
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 17:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0B5A606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=cWdmII+s
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796059050;
-	bh=iFVIfutW7wI5Bqtd0zm+Az/7j8J9bpRRiLe+kl9RXvk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=cWdmII+savXYCqZA4LJNKIVv9cdmbLiBAmZVc6mH0L9ezxzCKCBqMdx6BIyS/j0rY
-	 nmkhGriVJj6UKfxrTR+xEJJzTjQiQpn1Si38PsIn+Hm7VKrUJAbW431NAMMp/exPBV
-	 BIsDOPcsmfJ54HpswulgT3aVGpF1S3qH4omGwN4s1wygd6ZB2a1LKs06M+6/3TenPz
-	 bnu/NLoSFkfVPg3WaidlGvVc0/Ne7hfmMsjNBAWJdW7NL8UD8Maq93rnZzgijVq3gw
-	 F490+jsGy+Vd1DSy7RNMHHpjMZoera2eVezd7toBE34flmQ4Z7EN3bvrO3ht+W+lfV
-	 xTK7wIsHLVW/g==
-Received: from fedora1.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4754417E04DD;
-	Mon, 30 Nov 2026 18:17:29 +0100 (CET)
-Date: Mon, 30 Nov 2026 18:17:20 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Ketil Johnsen <ketil.johnsen@arm.com>
-Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
- <chris.diamand@arm.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Daniel Almeida
- <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- rust-for-linux@vger.kernel.org, Florent Tomasin <florent.tomasin@arm.com>,
- Paul Toadere <paul.toadere@arm.com>, Samuel Percival
- <samuel.percival@arm.com>
-Subject: Re: [PATCH v5 05/13] drm/panthor: Add support for entering and
- exiting protected mode
-Message-ID: <20261130181720.62e9b252@fedora1.home>
-In-Reply-To: <20261116112601.3483649-6-ketil.johnsen@arm.com>
-References: <20261116112601.3483649-1-ketil.johnsen@arm.com>
-	<20261116112601.3483649-6-ketil.johnsen@arm.com>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DFUURqZ
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c34ba1de84so105145e87.0
+        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 09:21:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796059270; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Evx8wBY6BseykhxbAZsHIjmFW8mHjnROEn9rblav1lZz3EAY7POkk86x7wU+pMEByL
+         EbjKFa/ieCibfa0G7xPYSdo8uRm/+5RVWGIzYYQnGLqNUy9FR7SriPW85uno3jj7RogM
+         uoBYehwj+gpX2bRSlrtF8KxixtBS27mX1OnDDfhjbFJ5k0MFKrAkojX/cQp++0lT0MhT
+         ZjsEHxFeslBB5h04Q7mgoQrtvfDixjWRT5p20TDEjfuyr6N9BHXzeIvwkTJNQDGz2o/D
+         b0t3BXp0QPa3NrEYdb6GZZC3QCNiMfmZm8CtRpuDBBTFULYTbSkafpXD7l+flkpMGhUG
+         EHsg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=KSYTYH3tkLt8G3nZq97pKfYCz6FYb/XsSwKqoTGDV5I=;
+        fh=SC1z97CtA+EkvOpRBPZRRZQhmsZiMMxtjogNsgsg2jQ=;
+        b=g1MW5dGEceAK3cvU45PMNrq9gVhLxU09nKXZii3igQsJQ4PZXY57/BPc4ppX8/v1Xs
+         6NiOu3qx1MOFYQWlRD4lklxnyGuIjCtoXg9CYGMWkOWXLZH8yYa+q+1FGcjxt7sVMX7D
+         1EWssofMyq5OJvMdP2uljiBv3JSaDJVTWc39VBIyoCZjMrTk8kUkULGSu4scs6qHAlRu
+         3BDI00KjtTAvUnlQPrK6Jm1EitvsOdM0zRLvc2jtpFtvIbMDymJ5dk2h+fIaycgU4MVw
+         7/WtdVik0XwzJN8D2of28DTz4+h5U5a9SSqSvqsI0d7vP89qQhJhICJMfsd7+PcFBRGU
+         bDNg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796059270; x=1796664070; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KSYTYH3tkLt8G3nZq97pKfYCz6FYb/XsSwKqoTGDV5I=;
+        b=0DFUURqZDqQKIDH6BRV+gnwrr8tFtJsabmc0lzERYLx/MMXyFDVTnl5TGTzhAMStj/
+         u3bcc679LQ2mO1eoLRr9bBYPiJkBZPW0cJDSpoEeOCBLyDy0iiKB+AqQ+KYMR7NGPeTd
+         9C9a57rxYmk3ZI6XktSjrOZH8P5af1WIh89/jWGgGOfi3eGvIJUstpQp0TFFNL6gYgUf
+         IenETM4Y0GL62oPDL2cCcEqWQ4Fd5Zw8i3reWEOQk6lcJMbZoEKFLNfu5jD0dP26Ngwv
+         X/gXz1n2BQca7or4tdrobSnq4EKxgYrFXbFrGYJxtdU8rTAOo+GKpoaCHIt881c+JmbI
+         JUoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796059270; x=1796664070;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KSYTYH3tkLt8G3nZq97pKfYCz6FYb/XsSwKqoTGDV5I=;
+        b=ZHihD24OeKfXwb6OTWzJlhyLN9UTZ5HiMmfbXXXGIzCqXgFuQFPU3abnlYRzTT1Ch4
+         UB/ruOBnW/dK+nBNoGW9wDHjd+AQipJYHmRvYaWmn5bEtuak3OrTkVgRa8NSR3hSwoKY
+         uPCfNiGluB8LRU8eU5gI33Oit5ckAGphCrgGgEggbZdfwa1Yl6uHVlYl/N3MJ2WJQpPy
+         et0dfDQVfIPs0KOXSxQPx2ZVoD33LNCOWMPj1dmD3av1yiaaiVpoiD7TEGadGIa+VLNM
+         1mmI9Kco35ARw4YtAUFaH0k4BYPgQHAt7Dk1BVPoXJLdOtac6LmzIbL4QduUN0/qsg0j
+         EUOA==
+X-Forwarded-Encrypted: i=1; AL+hErEw49vcIqumBPbkKnS0oeNG+ou3oQFJlr/jlgtMAPaHKEFFU/84UKthlNaK9h6F6cFnZSLS1UKGMp8j4k3p5A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z85T6ayedp/u7rIaNUWh9PVNcqshm7uOc5Z2cxbdJTQaskj1QbJ
+	OuaMtWlm5NiguzzRhcyv5r9b9jKMiqdqYwcks9jyHXobj6H9xRudFFAOF36wagaI+mkRcNa1Lyi
+	qPA9pvN+0zZwvmjiFAjWEZotOBrk5LiA=
+X-Gm-Gg: AZFdTZf2W6Lm6qm452e6wB43VZJ1V7DKMgWy+vhpSYeoY7BfqBwSPMznEII5Go2KQzm
+	DHC4OGFxoAXXKi6nXbbViMNKVBOG1XS7UDll4Q8BfcgoYW7Fz6vY7yvRxEGur7cHPv2qhip6JfN
+	b23JdhY6bjAhVahh6NM2Ok0PgaaI1MWPBmqis7N2y7yMySn4NFat6XYWfE8U0TwvSLzy4nru2wr
+	vgoWcJMq5H52JR1khXDoKonNhEMLGKrsFQultVM/jMEJVI2QhWoGblymdZyhK5Zj/fSHgkZANo8
+	37IrT5zcCdzgquaSC7nBZk3f8M1PYAKCRwyg8sPRsEKT8rU8AafnOargpcIJKVN2p9wCVaLsq4G
+	ceZbtzVWiSf9sQkgfqRcVXOWCou+J8o+tqCeV8/w29J6R0bum0Tg80rqzrhp1ZMloV+aimBfNxZ
+	6fTD/nDJxZoCLHJjLwj91XGLy4rier9AfWn9gdQq51NgfsqkOFsNt0yNHT31w2yryBM4jPwNHu7
+	ulCBVHsE9/orFaynZHcNVSU3GMjI+FuEQNsSKPSk6/FUqK697ugPVq90nnkXFR/w9cSwI09
+X-Received: by 2002:a05:6512:b9a:b0:5c1:7a17:6f69 with SMTP id
+ 2adb3069b0e04-5c1bc7deba9mr13757639e87.6.1796059269296; Mon, 30 Nov 2026
+ 09:21:09 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -82,201 +106,35 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261118224826.2491684-1-tomo@flapping.org> <20261118224826.2491684-2-tomo@flapping.org>
+In-Reply-To: <20261118224826.2491684-2-tomo@flapping.org>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Mon, 30 Nov 2026 18:20:57 +0100
+X-Gm-Features: Aa3M54q54dxZd1_eha5WmtLvg4FTVY7QtROYHYqC57ZbkcpG-qObxHDcE5hb3vU
+Message-ID: <CANiq72=6ZPFC_01p=+jZY7nX0qouNA+k+GP6VBNXtQiR2=HcPw@mail.gmail.com>
+Subject: Re: [PATCH v4 1/2] rust: math: add div64_u64() and div64_u64_round_up()
+To: FUJITA Tomonori <tomo@flapping.org>
+Cc: fustini@kernel.org, guoren@kernel.org, ojeda@kernel.org, 
+	ukleinek@kernel.org, wefu@redhat.com, a.hindborg@kernel.org, 
+	acourbot@nvidia.com, aliceryhl@google.com, bjorn3_gh@protonmail.com, 
+	boqun@kernel.org, chenhan0017.work@gmail.com, dakr@kernel.org, 
+	daniel.almeida@collabora.com, gary@garyguo.net, 
+	linux-riscv@lists.infradead.org, lossin@kernel.org, m.wilczynski@samsung.com, 
+	tamird@kernel.org, tmgross@umich.edu, work@onurozkan.dev, 
+	linux-pwm@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	FUJITA Tomonori <fujita.tomonori@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Ketil,
+On Wed, Nov 18, 2026 at 11:51=E2=80=AFPM FUJITA Tomonori <tomo@flapping.org=
+> wrote:
+>
+> - div64_u64_round_up(), the same as DIV64_U64_ROUND_UP() in C.
 
-Just a few drive-by comments to start with. I'll try to do a more
-extensive review of this patch tomorrow.
+I guess this isn't meant to mean "exactly the same", given the
+wrapping difference between the two, right? Since anyway the actual
+docs don't say it and we have a doctest for that (`1 << 63`), I will
+assume it is expected.
 
-On Mon, 16 Nov 2026 12:25:53 +0100
-Ketil Johnsen <ketil.johnsen@arm.com> wrote:
-
-> +
-> +static bool protm_block_timeout(struct panthor_vm *vm)
-> +{
-> +	/* Blocking of protected mode needs some explanation.
-> +	 *
-> +	 * GPU behavior we try to handle:
-> +	 * - Issuing MMU/AS commands during protm will have no effect.
-> +	 * - Exit of protm will resume normal work execution automatically.
-> +	 *
-> +	 * We do not want to block VM operations just because we are in protm.
-> +	 * Process N being blocked from mapping memory just because process P
-> +	 * is running in protm is seemingly unfair, so we want to avoid that.
-> +	 *
-> +	 * We also do not want to unschedule normal groups each time we enter
-> +	 * protm. This would just add latency before these groups can resume
-> +	 * execution after protm exit. We want GPU to resume this automatically.
-> +	 *
-> +	 * Combining our desires with the GPU protm limitations is challenging,
-> +	 * but this is how we are doing it:
-> +	 *
-> +	 * - Before every affected MMU/AS operations, we block the scheduler/GPU
-> +	 *   from entering protm.
-> +	 * - If the GPU is not in protm, then we proceed as normal.
-> +	 * - If the GPU is in protm (or about to enter, or have just exited),
-> +	 *   then we proceed with additional logic. This is what we try to
-> +	 *   handle right here in this function.
-> +	 *   - Processes which execute work in protm will preempt protm (itself).
-> +	 *     Preemption is not ideal, but it mainly affects itself.
-> +	 *   - Processes which do not execute work in protm, but have an active
-> +	 *     AS, will insert an empty page table (TRANSTAB) before continuing.
-> +	 *     - Continuing will potentially issue AS commands which will be
-> +	 *       ignored, but that is fine in this case.
-> +	 *     - We use the page fault handler to restore the correct page
-> +	 *       table. We should only see this once GPU have exited protm and
-> +	 *       resumed execution of normal work.
-> +	 *   - Processes with no active AS will need no further consideration,
-> +	 *     since VM ops to these will never touch the GPU HW anyway.
-
-I wonder if this could be documented in a more central place, so we can
-refer to this explanation in other places (like in the fault handler
-where we test against the empty page table, with no further explanation
-on why this is done).
-
-> +	 */
-> +
-> +	enum protm_block_result res;
-> +
-> +	res = panthor_sched_protm_block_timeout(vm->ptdev, vm);
-> +	if (res == PROTM_BLOCK_ERROR)
-> +		return false;
-> +
-> +	if (res == PROTM_BLOCK_DORMANT)
-> +		panthor_mmu_set_empty_pt(vm);
-> +
-> +	return true;
-> +}
-> +
-
-[...]
-
-> @@ -1847,6 +1927,79 @@ static void panthor_vm_unlock_region(struct panthor_vm *vm)
->  	mutex_unlock(&ptdev->mmu->as.slots_lock);
->  }
->  
-> +static bool handle_as_fault_locked(struct panthor_device *ptdev, u32 as)
-> +{
-> +	struct panthor_mmu *mmu = ptdev->mmu;
-> +	struct panthor_vm *vm = mmu->as.slots[as].vm;
-> +	struct io_pgtable_cfg *cfg;
-> +	u64 actual_transtab;
-> +	u32 empty_transtab_low;
-> +	u32 cur_transtab_low;
-> +	int ret;
-> +
-> +	lockdep_assert_held(&ptdev->mmu->as.slots_lock);
-> +
-> +	if (!vm)
-> +		return false;
-> +
-> +	cfg = &io_pgtable_ops_to_pgtable(vm->pgtbl_ops)->cfg;
-> +	actual_transtab = cfg->arm_lpae_s1_cfg.ttbr;
-> +	empty_transtab_low = (u32)(actual_transtab + vm->empty_transtab_offset);
-> +	cur_transtab_low = gpu_read(mmu->iomem, AS_TRANSTAB(as));
-> +
-> +	if (cur_transtab_low != empty_transtab_low)
-> +		return false;
-
-We probably need a comment pointing the reader to the detailed
-explanation of how it works (which you wrote already, it just needs to
-refer to it).
-
-> +
-> +	gpu_write(mmu->iomem, AS_TRANSTAB(as), (u32)actual_transtab);
-> +	ret = as_send_cmd_and_wait(ptdev, as, AS_COMMAND_UPDATE);
-
-Is there something preventing a LOCK/UNLOCK AS sequence from crossing a
-PROTM mode transition? If not, I think we should re-apply any pending
-lock here before updating the AS.
-
-> +
-> +	return ret ? false : true;
-> +}
-> +
-
-[...]
-
-> +enum protm_block_result
-> +panthor_sched_protm_block_timeout(struct panthor_device *ptdev,
-> +				  struct panthor_vm *vm)
-> +{
-> +	struct panthor_scheduler *sched = ptdev->scheduler;
-> +	int ret;
-> +
-> +	if (!sched)
-> +		return PROTM_BLOCK_NORMAL;
-> +
-> +	down_read(&sched->protm.lock);
-> +
-> +	if (!sched->protm.active_group)
-> +		return PROTM_BLOCK_NORMAL; /* All good, we are in normal mode */
-> +
-> +	/* We will only exit protected mode for the passed vm and the MCU VM.
-> +	 * Other VMs have no active CSG work, so MMU updates can proceed,
-> +	 * although with special caution (delayed updates)!
-> +	 */
-> +	if (sched->protm.active_group->vm != vm && !panthor_vm_for_mcu(vm))
-> +		return PROTM_BLOCK_DORMANT; /* Specified VM can proceed, with caution. */
-
-You can drop the comment next to `return PROTM_BLOCK_DORMANT;` since
-it's all explained detailed in the comment before the if (). In
-general, I'm not a huge fan of this "mix code and comment on the same
-line" pattern.
-
-> +
-> +	/* Give GPU a chance to finish ongoing protm work by itself */
-> +	ret = panthor_fw_protm_exit_wait(ptdev, 5);
-> +	if (!ret)
-> +		return PROTM_BLOCK_NORMAL; /* All good, we are back to normal mode */
-> +
-> +	/* We do not want this function to fail, because that can lead to
-> +	 * innocent processes failing. That is why we wait up to 2x the job
-> +	 * timeout for GPU to exit protm here. This shall cover the worst case
-> +	 * where protm work hangs and we must rely on job timeout to recover.
-> +	 */
-> +	ret = panthor_fw_protm_exit(ptdev, JOB_TIMEOUT_MS << 1);
-> +	if (ret)
-> +		up_read(&sched->protm.lock);
-
-We've been discussing a synchronization mechanism relying on dma_fences,
-which will hopefully address some of the concerns I have with this
-rwsem-based approach:
-
-- the fact the timeout exists in two places instead of just one (I'd
-  expect us to re-use the timer we have in panthor_sched.c to force
-  re-evaluation more often than we would normally do when groups operate
-  in normal mode)
-- the fact the timeout itself is quite huge (10s) to cover for the case
-  where the PROTM section takes too long to execute (there should really
-  be a smaller tick period in that case, so we can exit early)
-- the fact a timeout/fault scheduling a RESET might cause some
-  stalls because the PROTM lock might be held in read mode for a huge
-  amount of time (timeout of 10s, again), before the RESET logic can
-  acquire it to re-initialize the PROTM state (currently not an issue
-  because we don't acquire the PROTM lock in the reset path, but still 
-- the fact we might block a VM bind queue in its run_job() function,
-  waiting for a PROTM exit, when ::run_job() is expected to not block
-  for too long
-
-and probably other things I don't remember of. With a fence-based
-serialization approach, not only we can integrate gracefully with the
-drm_sched dependency model for our VM_BIND queue (::prepare_job() can
-return the PROTM fence to wait on before the job is considered for
-execution), but it also solves the potential deadlock in the
-recovery path by allowing us to signal the PROTM fence with an error
-right after we've issued a RESET, which will naturally unblock things
-and properly model the fact a RESET (slow RESET) is effectively a PROTM
-exit.
-
-
-> +
-> +	return ret ? PROTM_BLOCK_ERROR : PROTM_BLOCK_NORMAL;
-> +}
-
-
-Regards,
-
-Boris
+Cheers,
+Miguel
