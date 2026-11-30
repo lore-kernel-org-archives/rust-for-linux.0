@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057111;
-	b=tu18FuHbUaQBt3FW6qNm/hYE/1MibHMN7Mctkc6ApclxV6ANgZWnckz24TL3+9UxMZ9p
-	 jOZS80dpvNdYHlrz4SstW5JRUXKFom9en9OEb6SA+6mAIOeHMkD8rq7Wx8ne6SBF/zWKM
-	 ulKjyW1zT9OhS6FarzB2wcS91pxqXhUhCrH0ZtanMt8jOGxpoNibpMULWoQ8tIgPHbQUg
-	 u0X0Aad3xlVR2I2LhoaIRenQjKe+gEfEWfmSWRld/u63xCZ+JeyDAmpsu1eRepc+XHRCv
-	 CSer59qt62uN+rJ1Rd8ZzHQfIXDtm+s9kYopuqFZGRbkuTm2MDCmXo6nBelt28XN+IQ==
+	t=1796058150;
+	b=dtWepL5PNPCmTCaQaa1E2OypgEQ8DaRpOfHa65RsSkznpYs6t4jSQncnI59KeVgvVhXs
+	 7y6zdNDq6VA95AGEt6/LEzuVzOOhVcQfR8yiTITiUZ8gN2RbNR7c/67RjrrMbaWk2O7a3
+	 0tvKGyeXKtvgIQwQVRTfDN64ET8OyZ2dswmZzFQ6UD53lP0Y2wfXaLDGIo4aOhWjNLmDA
+	 kZBEzA5zdeWQVy7JHYJ8gRMRV69fovuho5ssx40NeWdT5JSWHEGD9A7bwdPqylqcmUC3t
+	 OHt3wfapK0/WKKnCYXSkfI6Wqkz5Fi/SFGCRDSIUZLMoerROqIesrprzjkisZLyWhcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057111;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VKhZUPWmtAIbMobBKxMkR7280VKEIrgiYYuUsikrCQw=;
-	b=k92HUvl+xmSRm1ijvCt+aDVP6uCBe076NoOTNRy4zauxzsNuR662vpGf0ZM4+3iuTHCS
-	 dshXFhuh7Q+wUGQN0yP9xmnJ7vP3/bH15DEgmyt7O3a/S/XbLcX2ywHFDXhOGu3kvZbct
-	 VGgpghZzzPSYZW67PKN/uxMNHOd3m03Vjob4cIep+dR1dKlHrIAJTNkOQ3b39cKoYNP8F
-	 I9kFytgqDlKspjUbs8Rr3iC+UvjJTNbLDKZX/+8SgHCn+ANRV7Zj7j0+rYJKESQJcjiD0
-	 7Ips3kdt6dJJfvo8vFB8cytFF74VCq99r1uBn01PeYgarZ0kLIm9APLV5dXu5aJKmLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058150;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META:X-Rspamd-Queue-Id;
+	bh=nyajPpyBavb0N5n7hhOQiItg+WEkBZS4zgC4lpI1zPU=;
+	b=RFZij6ejNg8eq43QBb8CWJ8YxW+hCzbcniz4ljzti7qaG6vt/e9KFGczbn/J0ZtgKHbN
+	 N06tpqCVqCUiywTpu3+g/wwo75MS9xIegeE1Ww86KQaUrCNxN0tOKFgxTVBn2l08XzKDR
+	 wKgA3H7gYru15XzRPYADduVytIJqaGMKzzSy+owD7eAxBFrzi8m5p+cjMvNxny70bVVZI
+	 McQOpYELdLa/13Px0tVfA9gsONllxMvE2D8m43nFzN5x8V1tazO7oONnsJ2GdosDe4yP7
+	 QbTFkA4gOFqQkkpTU9Joj82xegclap9vbg8H1INQlDL1jzS6TFCn/rriNTAw2Qd0mHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFzRUCT3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35B57606A69C
-	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 16:45:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFzRUCT3
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=yFjzPog0;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BF30A1F00A24;
-	Mon, 30 Nov 2026 16:44:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796057110;
-	bh=VKhZUPWmtAIbMobBKxMkR7280VKEIrgiYYuUsikrCQw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=CFzRUCT3UGD53mNDSOlkpd64GbOk6odUkl4OyDhhFIpkPSiTkJeuwpTj41WWdqZBB
-	 ysOLbZLdS252RdZilYM2Cv+b8P3QsuyAIu6cHY8nKy0i/P6/9tF9puYwaVyCksKOoU
-	 qlieSi6gjQSZusYXtg/CL5Lj2AfHJzmaSCN8cjuqvxul88WRYoTS+GhN+UdAV67n7i
-	 JmOwmevjRzSO4/JAu1GNqIlu+1F31iWG5VniZXDJ3YGnem5LUOoeCwOsnqmjjLgNNH
-	 7fBMv7uWvz3pk44qNHoEBvacMD5GtOd/M1MxdX3kE/N5Z1qqjPOmrViVcA70+j3HAC
-	 OYX9M6a4PwmPg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 223674E951;
-	Mon, 30 Nov 2026 16:44:59 +0000 (UTC)
-From: Gary Guo via B4 Relay <devnull+gary.garyguo.net@kernel.org>
-Date: Mon, 30 Nov 2026 16:44:47 +0000
-Subject: [PATCH v2] rust: macros: drop underscores from `#[optional]`
- methods
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D67606A325;
+	Mon, 30 Nov 2026 17:02:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D67606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=yFjzPog0
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jdVgb4SZmzMkyn;
+	Mon, 30 Nov 2026 18:02:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796058139; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nyajPpyBavb0N5n7hhOQiItg+WEkBZS4zgC4lpI1zPU=;
+	b=yFjzPog0mLbX6aFLYToHEaJapwzBVmRQWz1LrAV/G157koVkWLUGa9BQFtRccp2A4P5awD
+	joBYq3HeDqqPM0/6pd5F25QGvZVirb9toRLndz93hOD32b7yGdJIehyp1EpINnVLEiKebC
+	WMRoWWUB7Ji/7vnRNRsG0bsalIVrTN1dXjjZmnBLG/JEoMrxp7RWTwZkfG0TZHklrA9CXU
+	NZHvNOgo/qZhXZ46OxauxTvd6Dkr5ZZrM2W34xuS4YsRSA0R7kjFnKHThOiR/kNIBVv9/P
+	LRUAFMmMtIm27y9QjMzwQElRQ/M2jc7rvrTQZ1okSezm3h1hO4as7A18NoJMUw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of phasta@mailbox.org designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=phasta@mailbox.org
+Message-ID: <f15f3e98ccd4d74a02c75cd8b0034efed8db0c09.camel@mailbox.org>
+Subject: Re: [PATCH v4 5/5] rust: workqueue: add ScopedWork for non-'static
+ work items
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Tejun Heo <tj@kernel.org>, Alice Ryhl <aliceryhl@google.com>
+Cc: Lai Jiangshan <jiangshanlai@gmail.com>, Danilo Krummrich
+ <dakr@kernel.org>,  Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
+ <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,  =?ISO-8859-1?Q?Bj=F6rn?=
+ Roy Baron	 <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg	 <a.hindborg@kernel.org>, Trevor Gross
+ <tmgross@umich.edu>, Daniel Almeida	 <daniel.almeida@collabora.com>, Tamir
+ Duberstein <tamird@kernel.org>,  Alexandre Courbot <acourbot@nvidia.com>,
+ Onur =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>, John Hubbard	
+ <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	driver-core@lists.linux.dev
+Date: Mon, 30 Nov 2026 18:02:11 +0100
+In-Reply-To: <2ac377700fd9cd17c32aae2a9d3dbea7@kernel.org>
+References: <20261119-rust-workqueue-v4-0-707c68994940@google.com>
+	 <20261119-rust-workqueue-v4-5-707c68994940@google.com>
+	 <5eec17370f67438e43bb1c82b1d6a16b@kernel.org>
+	 <20261125181752.2027207-1-aliceryhl@google.com>
+	 <f9d8ff6a6c4a4d098e0d461da4e40474@kernel.org>
+	 <CAH5fLgjvFXX6oZRkH9OFCun4eNGWKkmoeCfVK3_16Yc75dfRkw@mail.gmail.com>
+	 <2ac377700fd9cd17c32aae2a9d3dbea7@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -61,147 +93,49 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-dev-optional-v2-1-c29e08707002@garyguo.net>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOSw6DIBBAr2JYl1Zo6qer3qNxMcBUaSwYQKIx3
- r1g112+yZs3sxGPTqMn92IjDqP22poE/FQQOYDpkWqVmPCSV4zxiiqM1E4haTDSWwlC8hrLSkq
- SViaHL70cuWf3Yz+LN8qQG9kQ4JEKB0YOeTRqMy/U4BIuH/ABXXYG7YN16/FTZLn153xklNEWG
- 3WFpqxVKx49uLWf7dlgIN2+71+AYLi14AAAAA==
-X-Change-ID: 20261126-dev-optional-50abc27e06cc
-To: Arnd Bergmann <arnd@arndb.de>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: rust-for-linux@vger.kernel.org, Gary Guo <gary@garyguo.net>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796057098; l=3988;
- i=gary@garyguo.net; s=20221204; h=from:subject:message-id;
- bh=h9CbLO72C485MlEo+R/pDfMd6Wvnpa7Oi7RWiWYIN1w=;
- b=xr1ZsDs38KyR885W82VZTZL3CDZBHgNAy5m0HXhbeA3dNU5jKyir4umGJizFA2gPnlDCjveNB
- b8aBHNaSqeVD0IX/5xE/mVqBIexeICJrPpxLeWrkudLTI8iwT0vOM+V
-X-Developer-Key: i=gary@garyguo.net; a=ed25519;
- pk=vB3uIX95SM4eVrIqo1DWNWKDKD2xzB+yLLLr0yOPYMo=
-X-Endpoint-Received: by B4 Relay for gary@garyguo.net/20221204 with
- auth_id=11
-X-Original-From: Gary Guo <gary@garyguo.net>
-Reply-To: gary@garyguo.net
-Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: 03dd2d0765108f44137
+X-MBO-RS-META: san17nr4cdd9i7tzhd7wow8a35zisgr8
+X-Rspamd-Queue-Id: 4jdVgb4SZmzMkyn
 
-From: Gary Guo <gary@garyguo.net>
+Howdy, just 2 cents from me:
 
-In the `vtable` macro, `#[optional]` methods do not have a body, so they
-should not require underscore-prefixing the function parameters just like
-mandatory trait methods. Add `#[allow(unused_variables)]` to make
-underscore unnecessary and drop the prefix from existing users.
+On Fri, 2026-11-27 at 06:12 -1000, Tejun Heo wrote:
+> I didn't explain myself well. I'm not saying that the current scheme
+> doesn't work. My concern is how easy the interface is to use, and I wonde=
+r
+> whether taking workqueue lifetime out of the compiler-managed lifetime
+> rules could make it simpler. Something like the following:
 
-Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-Link: https://lore.kernel.org/rust-for-linux/CANiq72neqitKHftQ9UVJaKLkcUdX8uAWLtoE08-G784mqX+H9w@mail.gmail.com/
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Signed-off-by: Gary Guo <gary@garyguo.net>
----
-Changes in v2:
-- Also remove prefix from compat_ioctl (Sashiko)
-- Link to v1: https://patch.msgid.link/20261126-dev-optional-v1-1-9e8d3a807d9b@garyguo.net
----
- rust/kernel/miscdevice.rs | 32 ++++++++++++++------------------
- rust/macros/vtable.rs     |  2 ++
- 2 files changed, 16 insertions(+), 18 deletions(-)
+[=E2=80=A6]
 
-diff --git a/rust/kernel/miscdevice.rs b/rust/kernel/miscdevice.rs
-index 900676ea6bbc..3a672f4ac914 100644
---- a/rust/kernel/miscdevice.rs
-+++ b/rust/kernel/miscdevice.rs
-@@ -179,18 +179,18 @@ fn release(device: Self::File, _file: &File) {
-     /// `vma`.
-     #[optional]
-     fn mmap(
--        _device: <Self::File as ForeignOwnable>::Borrowed<'_>,
--        _file: &File,
--        _vma: &VmaNew,
-+        device: <Self::File as ForeignOwnable>::Borrowed<'_>,
-+        file: &File,
-+        vma: &VmaNew,
-     ) -> Result;
- 
-     /// Read from this miscdevice.
-     #[optional]
--    fn read_iter(_kiocb: Kiocb<'_, Self::File>, _iov: &mut IovIterDest<'_>) -> Result<usize>;
-+    fn read_iter(kiocb: Kiocb<'_, Self::File>, iov: &mut IovIterDest<'_>) -> Result<usize>;
- 
-     /// Write to this miscdevice.
-     #[optional]
--    fn write_iter(_kiocb: Kiocb<'_, Self::File>, _iov: &mut IovIterSource<'_>) -> Result<usize>;
-+    fn write_iter(kiocb: Kiocb<'_, Self::File>, iov: &mut IovIterSource<'_>) -> Result<usize>;
- 
-     /// Handler for ioctls.
-     ///
-@@ -199,10 +199,10 @@ fn mmap(
-     /// [`kernel::ioctl`]: mod@crate::ioctl
-     #[optional]
-     fn ioctl(
--        _device: <Self::File as ForeignOwnable>::Borrowed<'_>,
--        _file: &File,
--        _cmd: u32,
--        _arg: usize,
-+        device: <Self::File as ForeignOwnable>::Borrowed<'_>,
-+        file: &File,
-+        cmd: u32,
-+        arg: usize,
-     ) -> Result<isize>;
- 
-     /// Handler for ioctls.
-@@ -215,19 +215,15 @@ fn ioctl(
-     #[cfg(CONFIG_COMPAT)]
-     #[optional]
-     fn compat_ioctl(
--        _device: <Self::File as ForeignOwnable>::Borrowed<'_>,
--        _file: &File,
--        _cmd: u32,
--        _arg: usize,
-+        device: <Self::File as ForeignOwnable>::Borrowed<'_>,
-+        file: &File,
-+        cmd: u32,
-+        arg: usize,
-     ) -> Result<isize>;
- 
-     /// Show info for this fd.
-     #[optional]
--    fn show_fdinfo(
--        _device: <Self::File as ForeignOwnable>::Borrowed<'_>,
--        _m: &SeqFile,
--        _file: &File,
--    );
-+    fn show_fdinfo(device: <Self::File as ForeignOwnable>::Borrowed<'_>, m: &SeqFile, file: &File);
- }
- 
- /// A vtable for the file operations of a Rust miscdevice.
-diff --git a/rust/macros/vtable.rs b/rust/macros/vtable.rs
-index 981ad2e49647..aa41cb2f3ba9 100644
---- a/rust/macros/vtable.rs
-+++ b/rust/macros/vtable.rs
-@@ -79,6 +79,8 @@ fn handle_trait(mut item: ItemTrait) -> Result<ItemTrait> {
-                 }));
-                 // Ensure that the function is never code generated unless used.
-                 fn_item.attrs.push(parse_quote!(#[inline]));
-+                // Injected default implementation does not use function parameters.
-+                fn_item.attrs.push(parse_quote!(#[allow(unused_variables)]));
-             }
- 
-             // We don't know on the implementation-site whether a method is required or provided
+> Workqueue looks the way it does because it's C and leaves all lifetime
+> management to its users. Carrying the same model over to Rust and then
+> wrapping it for each use case seems like a missed opportunity. I don't
+> know Rust well, so I could just be blowing hot air.
 
----
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
-change-id: 20261126-dev-optional-50abc27e06cc
+The thing is that in C the only real tools for lifetime management at
+our disposal are either doing it right manually with discipline, or to
+do refcounting.
 
-Best regards,
---  
-Gary Guo <gary@garyguo.net>
+Exposed refcounting, as Danilo pointed out many times, has the
+disadvantage of objects being able to live longer than they should,
+like outliving driver unbind.
+
+Next to refcounting, Rust has borrow-checked lifetimes. IMO you are
+right that they make the code more difficult to write and read.
+
+But effectively, if you do "internal refcounting" then you just *re-
+implement* lifetime-checked references with refcounts: an internal
+refcount, wrapped-away for the user, and constructors and destructors
+(in?)transparently manage the count.
+
+Whereas with lifetimes the rules of drop order become visible to the
+user directly. Which is what you want, basically: tear down A before B.
+
+Refcounts would then, in this "Rust model", be the tool of choice if
+you really *don't know* how long something shall live, for example with
+objects you loan to userspace.
 
 
+Greetings,
+Philipp
