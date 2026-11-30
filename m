@@ -1,64 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055127;
-	b=5FtVAKNUsq+0wzKmyIKzc7060axGbbGjBQZmDnIvUq+TlNWZpIAFAZp88IZUWhftCr3u
-	 iDjNvSYhZGuMety9ZwjVWqkKEoVTJY5ahnSftZwnia47ng+1aZLaQC0P1a/LnvvzdkDYP
-	 HAktxM/N9Tro9yxpWrz7OsbUYpZYMx+ouPM+oLZ4LQo3n0uGk8hXlncY5n+qkQW+ZryIW
-	 RGbXQZi3/EOoWojIqUidBvecaW/h16T49Xz7LI0ldxcGpt6JXqc1G1Y9qfVYIKfST/sJR
-	 XO/bJk+6U6+XjEzcxkCbiPGQudea2662FSdXDSJjaOY7CNkVXXd0D8P4JEs6hw/Ulfg==
+	t=1796055144;
+	b=4N4JlyXoXQKbLHHCvwlQcJVWuQ3YDKU0WndTic6skunlawhNkq5RtDYdGjzoNQA/+Hdb
+	 lA+e0IO1SUVCTksXazdbhArj8fwOSxFBFip9WIQi6KSYhbUVDsmCX6p3byH+VUHaXlJUM
+	 qo4KvARStEhZoXDUl9fNkd+KpC4vEYIJI4BXgrtB2Ctj8X9NCOGzd5sA9bUyhgltA34vZ
+	 yipUBZYiukFWNm7ZbWHTNxvHvUf0i5zgh4tswJH0C/dJMRejjYIlQxc75vc5RGsR3+3Od
+	 Oqoeemq36WZ5RE5aaPBhmH0EpG0WchJJYHjEY61aTZsssXZzUoVPRhFoR0vqsdWHsDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055127;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=mAck9+mZt/yiInFKyxgte9LEHHkkPc8eXIvep00Iqg0=;
-	b=v67w5IMIlGsExbHNCmQKCmju3vZibUWzN02pDWu+37IjOPldvoeazUcoHl/PhCKOMZwf
-	 I5wLqr9tqakQBKKtae80JKj9cTavU0fT/ZPQKvTZSyjA03LSISiNaNHw5p79vdK/xflaA
-	 bxblTUW42O92zt7J2n/wDANd34rAWpPHT6Z/xGugkqC7xs2KOT7gR6rU16AkrrXv6Mwcl
-	 5/0uFTC1JtlD4RCkUT80MCaD/7/zsQEG9MGpYCP8YhTlGr21j3jsf6j0sdK5A7jKcgYEf
-	 oQHRAGgxjnPr/VAveS3LthsqHfotooPbHihySu3xUK3u9dFw/jPnro5GpC3qHbClV6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055144;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=MB5qQ20HttNQCwAdXTDOyNAodlglnUJGXERNwUVtknA=;
+	b=k4aYScI7GxWhGUwwLI2FCgDXJqo2TlReqmM79wEmcuwyOqcgTJCATBytMGn40N1okE35
+	 D2a31FDFA+0IUuj84Rz4foEEfD0Seu2sgwO8arXQXZrLZJ6AWdnjelqHtBVrzWdjAPPEQ
+	 PdlJkc7+qmBcYuPI9+HqcHKuutOYj2GW1DvVAu3KBJTMQW31+/ZYG1K2F6UVtNn2XIB1L
+	 36P9qdgTYY55M7UoY7OBb94PhAtaFR4pEH3DgxNiTZ7foybhl/wdO8KcUl/CMu5gEWLcR
+	 Uk7DMpLtHkbHZqhGsP8xJUcqzs0a67mMJuzy65OTNXmEoQgRsqCLhOi0VRMTXNxv1sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdF1dW9U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=h8LnaNkG;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1D4606A325;
-	Mon, 30 Nov 2026 16:12:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5880606A32C;
+	Mon, 30 Nov 2026 16:12:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5880606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdF1dW9U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 722D41F00899;
-	Mon, 30 Nov 2026 16:12:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055127;
-	bh=mAck9+mZt/yiInFKyxgte9LEHHkkPc8eXIvep00Iqg0=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=FdF1dW9UVoLsYJ6bm4//wFXUHLi1lSvOljz5t6k32Qb0Rjv6+Gm5tVKFTNi7sCg/Q
-	 ohvdATcYQ6XYYiC9w487ZRrHf5nL6jyK9Qy9F2VasOI/9T70VJJrD2M38Gmc7TT9dR
-	 g/OLZdcL0L4wKB29P0AURUt40T5vMrx18R3/o/kTrKJ9JilgrpUKjrh6FgEx8lXkD4
-	 94rrc/62cYGEMQJZH8J9gs9zxEMNcOpKt6GZUeSGcgcsXgFN2mJ91OdGHKtdeE0OMV
-	 7yZ/AC56HFsDmZl+hPY/nGf8viAVc0y3OS9ZoUCccUoJiD+LoRi1748/PCG1D6s1yx
-	 wXNADGrWgRvmA==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Boqun Feng <boqun@kernel.org>, FUJITA Tomonori
- <fujita.tomonori@gmail.com>, Frederic Weisbecker <frederic@kernel.org>,
- Lyude Paul <lyude@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Anna-Maria Behnsen <anna-maria@linutronix.de>, John Stultz
- <jstultz@google.com>, Stephen Boyd <sboyd@kernel.org>, Miguel Ojeda
- <ojeda@kernel.org>, Gary Guo <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?= Roy
- Baron
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Alice Ryhl
- <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Danilo Krummrich
- <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, Tamir
- Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
- Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>
-Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] rust: hrtimer: add active() method to query timer state
-In-Reply-To: <179563484867.2957046.15537503235539912242.b4-ty@b4>
-References: <20261125-hrtimer-active-v4-1-415a37b74d67@kernel.org>
- <179563484867.2957046.15537503235539912242.b4-ty@b4>
-Date: Mon, 30 Nov 2026 17:11:53 +0100
-Message-ID: <87pkvms3hy.fsf@t14s.mail-host-address-is-not-set>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=h8LnaNkG
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jdTYq3K6Mz8vHS;
+	Mon, 30 Nov 2026 17:12:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796055135; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MB5qQ20HttNQCwAdXTDOyNAodlglnUJGXERNwUVtknA=;
+	b=h8LnaNkG9LRaYxZww5v/P1BFvnCve7n02/+ul6Yl7zPROE1MhaeNlDptV8F2uMxJkpmdGU
+	T/hFUP3Spr93a31LtC4eA72udfSKNbPbhH0LHYDzLoE8ALuaMVvjohxFjWc4o4hqGYNT75
+	LKMksATl6d/zP6B83IZ7AYN3oFc6vCyn7vDbj/IHQ7RmXdqkLv0+ydBs3NkFMRv+M6XaCi
+	oESkatGpukZR679Ee6eSCofwIEvsrsbM/WdcUFClkhQ7Gq+rTA5acqJCZb7JvUbmLZEv+P
+	089iMb9HNAN2DEhyJE2GePih/ZKAQFhM9mGSlSysBqb3+RVbQIiu5yUaSXoknw==
+Message-ID: <fa66908a9fd571a6d59a1bc4a782705c9b14f861.camel@mailbox.org>
+Subject: Re: [PATCH 0/2] rust: dma_buf: add dma-fence signalling sections
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Daniel Almeida <daniel.almeida@collabora.com>, Sumit Semwal	
+ <sumit.semwal@linaro.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Danilo
+ Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Miguel
+ Ojeda <ojeda@kernel.org>,  Boqun Feng <boqun@kernel.org>, Gary Guo
+ <gary@garyguo.net>, =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	
+ <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas
+ Hindborg	 <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, Tamir
+ Duberstein	 <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
+ Onur =?ISO-8859-1?Q?=D6zkan?=	 <work@onurozkan.dev>
+Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linaro-mm-sig@lists.linaro.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Mon, 30 Nov 2026 17:12:12 +0100
+In-Reply-To: <20261127-dma-fence-signalling-v1-0-c44e8f4910ca@collabora.com>
+References: <20261127-dma-fence-signalling-v1-0-c44e8f4910ca@collabora.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -68,38 +84,26 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+X-MBO-RS-ID: 45d77f21210a434612d
+X-MBO-RS-META: 6kqmgp8rt9wkafabesyhaw8weak4yf3s
 
-Andreas Hindborg <a.hindborg@kernel.org> writes:
+On Fri, 2026-11-27 at 15:30 -0300, Daniel Almeida wrote:
+> dma_fence_begin_signalling() and dma_fence_end_signalling() mark the
+> code that the completion of a dma-fence depends on, so that lockdep can
+> check it against the dma-fence rules. However, up until now, it was not
+> possible to use the signalling tokens from Rust. Thus, add support for
+> it.
+>=20
+> Patch 1 adds SignallingSection, a guard that begins a section when it
+> is created and ends it when it is dropped. Patch 2 makes
+> DriverFence::signal() take a &SignallingSection, so that its callers
+> have to be in one.
+>=20
+> Patch 5 of the JobQueue series [1] changes the same signature to
+> signal(&self, res). I will rebase on top of it once it lands and add
+> the section to its callers then.
+>=20
+> A follow-up series adds a workqueue whose work items run in a
+> signalling section. Tyr will use both.
 
-> On Wed, 25 Nov 2026 13:34:41 +0100, Andreas Hindborg wrote:
->> Add an `active()` method to HrTimer that returns true if the timer is in
->> the started or running states. This wraps the kernel's hrtimer_active()
->> function.
->> 
->> Unlike a direct read of `node.expires`, this does not race with a
->> concurrent start operation. hrtimer_active() reads the timer state inside a
->> seqcount retry loop and re-reads `timer->base` with READ_ONCE(), and the
->> core documents that it must not return a false negative. No exclusive
->> access to the timer is therefore required, and the SAFETY comment reflects
->> that.
->> 
->> [...]
->
-> Applied, thanks!
->
-> [1/1] rust: hrtimer: add active() method to query timer state
->       commit: 5c057c3a0b980e0b923211fd49d7bda0e5bf945f
->
-
-I botched the one above, applied the patch correctly now:
-
-Applied, thanks!
-
-[1/1] rust: hrtimer: add active() method to query timer state
-      commit: 8ecc26b396a2b587088e8ffd4d4b77d878f1eb33
-
-Best regards,
-Andreas Hindborg
-
-
+Can you ellaborate a bit on what that workqueue will do?
