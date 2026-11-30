@@ -1,75 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048153;
-	b=thggG0vpwG2fQv0Z98kDQ+AlLRdMIzQwhERwsVgDVMi/WBnGjxddPEaQfxMOUSNHHel5
-	 iKHsILAYXH+cMs4y+9hc42zLQIlbkADBEdbWUCoCiMMHz33CJmzU3FIqCKqq0dcH4oMC6
-	 ZvZNz7C9XdkHBxdn4M4n2L5c2BiYpprz0h9lndQ5+SfO9u1FykjXnREXl/5SM8XkcWNu8
-	 tCNvslsvLA4d21ic8MiMVYUc/pwLlGAChYPuDQkEOqSDwVl7BukCgWqAD/JOj2ZVXFH0y
-	 a7ntuTEWeTVmsEu6mME0R0FLqKlEJ04Ydd/EtoWIi/K+Rv/7ivAoTNWPA5ElpoNPvZA==
+	t=1796048312;
+	b=f9VSPRW2lEWx1da7zb/GEZBU4ep662zBubcBg+koB/pz4Y4cympgyIy4iIt9cngxFF0O
+	 cw4hpebpIVhYPdd1K2MabPQpci7ohSaawY8Ck4pDot/czynKEB7yXIqCq/6H7GCn17L3I
+	 niivLF589T3g4vw3Shb4MnXly3/H7x9S3wCi7fnk25aPYH9fNq9pUdsUiDac7CsySemVV
+	 vNXawiH/0lYWC2wZDTiqkpyocErXIS4se65mj5bXTdU3wNLQgLtxm7lwppJ6zF//HWlFc
+	 4P3U3aiZvlQHG5QuDEemU2MycVld2iX3Tmg7N8x11oLLqN7nn9aUhK+6zFwn3WhGdSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048153;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=PLl39tTVrDhqCuqMDLNKnTy4tBWMpO0WFmtdSNxv6Es=;
-	b=IzvxEVmSecVBS/myZ85PFxCWjqQmgqef/FUXti9AlRg2dcdLfUGan8KKYtvejgWMtC4A
-	 Yvp0HwlH1hhXIbXR2D6R3cKz+pJynQxzvKV5XG1IrdBg3iUzhHp+e9gGL6/PTcRZMAeg3
-	 5FbC+Oe5nNhz9E+FSXxAAgCRU83Ii/EeOci8GFIXT7fdV7YAiDUOpTiI37hb7bSYMN0H9
-	 jErYxFrSFaAL4bodWHak14FnpT0DdF42KfVG5l3YpvOSLNztBmKNvkHq+vxd9OXqqyVsf
-	 tT2Ng4nSKEPHWvY6quY/yPZKL1NFDWtmmvsR/L6K3YZpUPmiwWeqK7inekhkXucEMaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048312;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=+w/KdTgpa022Y4dgL6Mic2tnctVuk3cIr/+rDkZaeWo=;
+	b=N5LQ0vvjH82Js9w51bYDQLLKENZUIYpU6SIguNdBfpvUvxChL1owQfDA5U5DYTxpIVRb
+	 OxgaY0Zih2qY+wtH5G+pUX+THZyMBjK3heckCEUHHMbpUoPSw+pWlNQ+fG4UvHl+4lbV/
+	 Zxb0UK1phx5fc314keweIGbl7x26BZgexj51F7BbUS3PhdmU6UuU+1kf32K00le5iiIQS
+	 bxX5ABlIoS/6MBnrTlMar7AVUIJ2wr0QphSESjdDXUro/TVgxwo24zGzXx4j9dBXIzYEY
+	 mkIu/F2aOmEY6u43UQya+Y9QdAUr3/D++1Po6e7TimaKpVOzL42zZGe5PZC7qMmZPsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EDlSTScz;
-	arc=none smtp.remote-ip=209.85.221.70
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TUswfYNI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E07606A32E
-	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 14:15:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E07606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B095606A325;
+	Mon, 30 Nov 2026 14:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EDlSTScz
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4c6ed3aad4cso454601f8f.1
-        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 06:15:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796048152; x=1796652952; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PLl39tTVrDhqCuqMDLNKnTy4tBWMpO0WFmtdSNxv6Es=;
-        b=EDlSTScz2avMO759kHc9c1iIvqsGCKu82SsjJ+EUWHvSLG3en+J/zi7MnDGgUjckrp
-         8oh0yXHQEg4xdF6IMcv9XW5DHGZfVnvtKRnprJtnJuH6C1hDN4ObsHtowQfUhT5q3jbV
-         H1JgN+jfnx1qzbcJJsqhB7xnOtgpukt404uQzkea6yy0nlJgapiISl8mWaVbKcCQJYcj
-         DZtbzku6QkcqsqNulYSphkpbbbsHYdDaMuMB2QoKOGPZnpa2Dyh0GIBtRcBvSjilOu27
-         m/5GXj2Bq2mt4xZercXp/bfVYATq20gctugafS6gw7ZsxPbsbdRctkHks8i3XNXiM3a0
-         02NA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796048152; x=1796652952;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PLl39tTVrDhqCuqMDLNKnTy4tBWMpO0WFmtdSNxv6Es=;
-        b=VCwRuhpY2+EhQW/PBeCuQFOHxW2nfl1/3ZQh8lrTfsQmp5w6tnX0krH5y8XUQ6Fbr2
-         cSv0Vlv18j/CMRpBUiQU/qFodIODSHPrtEW9ys6Ntl2+D5USxD5Ypnv+/qDv4SdcIeM+
-         y0U0pgko4g+W+4PVstsMNkFSBK44L6JCoU2JPQXqA8S2SDaOrWVN1CFRuktyQsbOYmAy
-         sU4WjeUkpFSbGXI3Re14zL/PrDWSIoCkOlU36ujre4SVArZBpJR0k5hwPo58f444SLWy
-         TjyRbzWIg1w4Oy8KNuWxPuFj34LCS5YJZR4TgfHWV8EpPCLJKU7OO2yNrgvrMOXCDi50
-         rZOA==
-X-Forwarded-Encrypted: i=1; AL+hErHm4Yn0vNXKjMcVoYNlN690h08ml2MzTsk2U4XSmRH/7RgB0GgwlYWE6C+fpM7nEwvRbzOMNSpxkgG9dYAyqg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8fcE0DUYXBuDwuqvySSm4oMYhtA7HGpjPUmLoN87JZ6hBrBuGq
-	TMJWTXKaBjVrPkIzH64qURy0KwrwbzhbjfziC0kys0dhcmOSLycE+XfUWmLTSjpIE/rTtIoVLpH
-	vseO82XBwRkWNZyJ60w==
-X-Received: from wrbdq7.prod.google.com ([2002:a05:6000:cc7:b0:4b8:b996:1728])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a5d:5f42:0:b0:4a3:8b21:51c1 with SMTP id ffacd0b85a97d-4abb9de7e00mr72214761f8f.53.1796048144628;
- Mon, 30 Nov 2026 06:15:44 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:15:43 +0000
-In-Reply-To: <20261126145257.192636-1-mbkchelofficialdev@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TUswfYNI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E8E1F00898;
+	Mon, 30 Nov 2026 14:18:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796048312;
+	bh=+w/KdTgpa022Y4dgL6Mic2tnctVuk3cIr/+rDkZaeWo=;
+	h=From:Date:Subject:To:Cc;
+	b=TUswfYNIIz5e6U+6FK0fmN9RxllSVzmqXha0t0OJjiWakOxx/0k9TOJqze3evwzzl
+	 ewXh4dm2BbyDkAQxzckc6HOsenBqrIh1oE1JapL5VqLxenQc8alGtweZPOLPfYw2Z9
+	 xBaWS1nneTGypYuyTKAL43iP3kirq18LoHXy3KP9qDWF+/nZhoWQXF8znhd4r1QpMY
+	 dG9wXM1eJpAjfdBKVo/XDGy2vOwY5Yfbd9l8abFDwJ88oIN1E1QbTBMDnXYa4nFo/+
+	 eNGS7w9zi4i12+qyimKOTG6DUQ8dc7RtwVbJ7cMqnC5YzjbVyH1B/AnMMJDk20nXZC
+	 Khe5cz4nuPZCw==
+From: Gary Guo <gary@kernel.org>
+Date: Mon, 30 Nov 2026 14:18:27 +0000
+Subject: [PATCH] rust: num: remove narrowing `uX_into_uY` functions
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -78,56 +51,141 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261126145257.192636-1-mbkchelofficialdev@gmail.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130141543.3699023-1-aliceryhl@google.com>
-Subject: Re: [PATCH v3] rust: mm: warn once on invalid VMA range
-From: Alice Ryhl <aliceryhl@google.com>
-To: Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
-Cc: Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>, 
-	"Liam R . Howlett" <liam@infradead.org>, FUJITA Tomonori <fujita.tomonori@gmail.com>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	"=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	"=?UTF-8?q?Onur=20=C3=96zkan?=" <work@onurozkan.dev>, 
-	"=?UTF-8?q?Nicol=C3=A1s=20Antinori?=" <nico.antinori.7@gmail.com>, linux-mm@kvack.org, 
-	rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-dev-num-v1-1-a1b907bfd440@garyguo.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM2wrCMBBEf6Xss4tJlYL+iviQy8auYJTdpBRK/
+ 91EXwbOcGY2UBImheuwgdDCyu/cwB4GCLPLD0KOjWE042TtyWCkBXN9obGUznG6JG8dNPsjlHj
+ 9Pd3uf9bqnxRKn3fDOyX04nKYeyVVy7EHZloL7PsXn+Ktt4wAAAA=
+X-Change-ID: 20261130-dev-num-01ef4d69fb1a
+To: Alexandre Courbot <acourbot@nvidia.com>, 
+ Yury Norov <yury.norov@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>
+Cc: rust-for-linux@vger.kernel.org, linux-pci@vger.kernel.org, 
+ Gary Guo <gary@garyguo.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796048308; l=4125;
+ i=gary@garyguo.net; s=20221204; h=from:subject:message-id;
+ bh=zoVM6PdV4w6EvnM+iKH0v0wsIej0fuJCE8GOrHCEir0=;
+ b=IJTW328cVyr2jx8+A/d2UdNNiYUFZXtoO4fOFhI5/N8II4XUCV+YLQ5Et+FbJroM//W2PjzWd
+ wl7JOu5ylZ7Cy1I9glTmMSBmnzF8fEL3IeVwiQzz4itcjTEZEm7xzgl
+X-Developer-Key: i=gary@garyguo.net; a=ed25519;
+ pk=vB3uIX95SM4eVrIqo1DWNWKDKD2xzB+yLLLr0yOPYMo=
 
-On Thu, Nov 26, 2026 at 04:52:57PM +0200, Ivan Tverdokhleb wrote:
-> Use `debug_assert!()` and `pr_warn_once!()` in
-> `Vma::zap_vma_range()` to report invalid ranges.
->
-> Signed-off-by: Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
+From: Gary Guo <gary@garyguo.net>
 
-(Minor nit: the struct is `VmaRef`, not `Vma`.)
+Their functionality has been superseded by the `cv!` macro. Thus remove
+them.
 
-> --- a/rust/kernel/mm/virt.rs
-> +++ b/rust/kernel/mm/virt.rs
-> @@ -115,8 +115,10 @@ pub fn end(&self) -> usize {
->      #[inline]
->      pub fn zap_vma_range(&self, address: usize, size: usize) {
->          let (end, did_overflow) = address.overflowing_add(size);
-> +        debug_assert!(!did_overflow && address >= self.start() && self.end() >= end);
->          if did_overflow || address < self.start() || self.end() < end {
-> -            // TODO: call WARN_ONCE once Rust version of it is added
-> +            #[cfg(CONFIG_DEBUG_VM)]
-> +            crate::pr_warn_once!("Attempt to zap invalid VMA range\n");
->              return;
->          }
+Signed-off-by: Gary Guo <gary@garyguo.net>
+---
+ rust/kernel/num/casts.rs | 56 ------------------------------------------------
+ rust/kernel/pci/cap.rs   |  2 +-
+ 2 files changed, 1 insertion(+), 57 deletions(-)
 
-I agree with Gary's reply on v1 [1] that we actually want `warn_on_once!()`
-here rather than `debug_assert!()` + `pr_warn_once!()`.
+diff --git a/rust/kernel/num/casts.rs b/rust/kernel/num/casts.rs
+index 7e6c7dec747d..85966c570dcb 100644
+--- a/rust/kernel/num/casts.rs
++++ b/rust/kernel/num/casts.rs
+@@ -20,10 +20,6 @@
+ //! - Two extension traits, [`FromSafeCast`] and [`IntoSafeCast`], providing conversion methods
+ //!   similar to [`From`] and [`Into`] for conversions that are safe to perform in the kernel, but
+ //!   not supported by the standard library.
+-//! - Another series of const functions (e.g. [`u64_into_u8`]) supporting the conversion of a const
+-//!   value from a larger type into a smaller one, provided the value fits into the destination
+-//!   type. This is useful if a constant is defined as a larger type, but needs to be used as a
+-//!   smaller one.
+ //! - An [`arch`] sub-module, defining more conversion functions that are only guaranteed to be
+ //!   lossless for a given pointer size. These can only be used in code that is specific to a
+ //!   given pointer size.
+@@ -182,58 +178,6 @@ fn into_safe_cast(self) -> T {
+     }
+ }
+ 
+-/// Implements lossless conversion of a constant from a larger type into a smaller one.
+-macro_rules! impl_const_into {
+-    ($from:ty => { $($into:ty),* }) => {
+-        $(
+-        $crate::macros::paste! {
+-            #[doc = ::core::concat!(
+-                "Performs a build-time safe conversion of a [`",
+-                ::core::stringify!($from),
+-                "`] constant value into a [`",
+-                ::core::stringify!($into),
+-                "`].")]
+-            ///
+-            /// This checks at compile-time that the conversion is lossless, and triggers a build
+-            /// error if it isn't.
+-            ///
+-            /// # Examples
+-            ///
+-            /// ```
+-            /// use kernel::num::casts;
+-            ///
+-            /// // Succeeds because the value of the source fits into the destination's type.
+-            #[doc = ::core::concat!(
+-                "assert_eq!(casts::",
+-                ::core::stringify!($from),
+-                "_into_",
+-                ::core::stringify!($into),
+-                "::<1",
+-                ::core::stringify!($from),
+-                ">(), 1",
+-                ::core::stringify!($into),
+-                ");")]
+-            /// ```
+-            #[inline]
+-            pub const fn [<$from _into_ $into>]<const N: $from>() -> $into {
+-                // Make sure that the target type is smaller than the source one.
+-                $crate::static_assert!($from::BITS >= $into::BITS);
+-                // CAST: we statically enforced above that `$from` is larger than `$into`, so the
+-                // `as` conversion will be lossless.
+-                $crate::const_assert!(N >= $into::MIN as $from && N <= $into::MAX as $from);
+-
+-                N as $into
+-            }
+-        }
+-        )*
+-    };
+-}
+-
+-impl_const_into!(usize => { u8, u16, u32 });
+-impl_const_into!(u64 => { u8, u16, u32 });
+-impl_const_into!(u32 => { u8, u16 });
+-impl_const_into!(u16 => { u8 });
+-
+ /// Conversions that are only lossless for the current architecture.
+ ///
+ /// # Portability
+diff --git a/rust/kernel/pci/cap.rs b/rust/kernel/pci/cap.rs
+index 62f263ada1b3..803b18862bb5 100644
+--- a/rust/kernel/pci/cap.rs
++++ b/rust/kernel/pci/cap.rs
+@@ -28,7 +28,7 @@
+ 
+ impl ExtCapId {
+     /// Single Root I/O Virtualization.
+-    pub const SRIOV: Self = Self(casts::u32_into_u16::<{ bindings::PCI_EXT_CAP_ID_SRIOV }>());
++    pub const SRIOV: Self = Self(cv!(bindings::PCI_EXT_CAP_ID_SRIOV));
+ 
+     /// Returns the raw PCIe extended capability ID.
+     #[inline]
 
-The TODO in `zap_vma_range()` specifically exists because we want a real
-`WARN_ON_ONCE` here. Fujita mentioned on v1 that he already has a
-`warn_on_once!()` patch that works across all architectures (including UML,
-ARM, and LoongArch), so I'd prefer to wait for `warn_on_once!()` and use
-that directly instead of this change.
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261130-dev-num-01ef4d69fb1a
 
-[1] https://lore.kernel.org/r/DN59EXEWINPV.3UUBOIK6EROAC@garyguo.net
+Best regards,
+--  
+Gary Guo <gary@garyguo.net>
 
-Alice
