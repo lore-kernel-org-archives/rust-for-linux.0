@@ -1,127 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033130;
-	b=QFEe8h1XSFQJBWaLTYsDH4R5W3591ifq4RrUaH95D5tvV7zGdZEaKu53lb4e//VrzL6f
-	 y/yyelU2tykhc9Pkfn2EyZ9bRWj/IDwPau5XxSqNJMIns/H3rC41Qk6tD5D7w3yUO9RZB
-	 KRAU5yFz0R+W/VmDl7eVAMUpU68DeRSOxanm76OY/RWpi3iXgMBI8zxE7c6HkSeWBTPS8
-	 vk0KMXpLzeG6ThZEbnUw1cB6uaZxryB6g6b8ssXm08TsqFlwVxfz3lEzjopD8aFgGGj7F
-	 +insBRJVtYjywJvfEvEnUvvCF9k05VNtHi+nLFnLf2satifN7D5Bss12k9fW0Y4kPog==
+	t=1796033878;
+	b=kScb+vSeBWDT1HGlmgYNXi/V/msYgyYTUOfy0xwxDH5LLMz69N6c7XB3pMMJYMhMcGPL
+	 h1H8Q/HNQyq/YtHe+13YT04Ltw+85mlUpFiDo5pwpKcesYpnAnMbedTXWAQUrnip7MRFt
+	 AhmXQbtw/qlXkAEL2zB7MzNZ0oKcM9sjZQC5JSWRlqvx4+yhmccGKsKoQv1gSvn34NdLP
+	 YlxbXXinJCUU5FdVFZ0A+/dtrnGIK1ChLS20IFQLxmicNi+l8Y/nP0Z6LfAStnCJqyNHq
+	 2Nm+uolWdk/o1mboLbGpAo5RGzkm6Llvwt76iBGgL4RvG7AZr8zMorY6KIZOtoQyXag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033130;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=b/7nIflNikA3PED+bV5+J2gd8Ej/Z8IYrzp+0Mh/Fno=;
-	b=NagmZSCxr1sB65Oqt1e9PsxoW0pDEKb4LTqDNqaljO6GTqzaYfMwT7rh4sGz7LI+tz+y
-	 WUjCb25NDQVduW0ZcBzqLDl+5HHgShBb/SGn1BIsK/NDAIWZzcWVo4p5PvrdyCLPPhsuM
-	 SJzIjM0yP14rrJRh0Pj45TCZQkE1Mf85FHoNaDCC+gPF7XXlEAWiYwBW7uDuTlHaKcOOS
-	 30F5rrTYbENO1KL6/m9n9uZzNc8w+oASaQYPZK8CAY3NG/C/Q2k7svLk0dR4w/cKDalLb
-	 j/i83lJPX3vKRpz3FOeHHCSIoIeY9bQyrXuPHkUyuKAnctHIA8lhF+1qm19OZF4N1mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033878;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=h0OiR11dYFQOB/WpsN0w7IvYSqdSwf8KJHuB5UZ5IxY=;
+	b=Vga67Ad4QeaDQROzpk3ax5DfQhhWoD3dYigajk3rqCbMtDf0TQ6lhPmMN7v/lu76cybh
+	 jkYLF3Lzu4CSERi9ACMJfb0t+xUIoQrB5eu641E/blys9c4s+X8Y9SfNXrAPXyzarf/E4
+	 QOUvidRwUojTstcc/aiej20VMs7dL6eVBiZqYzLVp2vWEGY4F3gsOMeQvlROgos0I/2TU
+	 wvewIMH9+rdFQAgRQP6v5vf7OQ1+OnQ7BlviPpBWx1rJ+GrEStOlX/zq5+pOPtB6oCnaO
+	 U6gijFsPo7SuwcSqP8AfwezWZmb28XbBJ+LxL3DPaOOAB0AjPR5ax2Nf15/zpHVv5KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=lLxPrGtW;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=DQeUfkE2;
-	arc=none smtp.remote-ip=202.12.124.153
-Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PJ4cwhZZ;
+	arc=none smtp.remote-ip=209.85.221.71
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com [209.85.221.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B104606A31C
-	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 10:05:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B104606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C0D606A696
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 10:17:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C0D606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=lLxPrGtW;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=DQeUfkE2
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 76F8D7A03AD
-	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 05:05:29 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Mon, 30 Nov 2026 05:05:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796033126;
-	 x=1796119526; bh=b/7nIflNikA3PED+bV5+J2gd8Ej/Z8IYrzp+0Mh/Fno=; b=
-	lLxPrGtWo/SND273iHD1zck2fK21rM6oxcNJM2OaGguOKw9JPgTrZ7JkzdbA5Oz6
-	9Q2L+XMEiMZUk5m3rynRCGIqIZjoVjhaI9khHmRt09hE9T/RrKrjYvAcRcrVIn8t
-	zb47jWLroBct/R/HzvKFeipJ6e6sdsikSMgrd82cjfauLmBvuD/nSaTet63FhIDU
-	4kujI/J8Q3QSfmeYOhIU0GNLTjqeCppMUBb/K9afULJPXz1tCq2jd8DANUZKnayn
-	RVa7aAYHO1OwIjUNCvkbJbFDdCO3Flb0zrMZ28HSl0KJWnrosVUgm4nRNTp6Cnx9
-	qLvfejHClO8UTdcZj8BHlQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796033126; x=
-	1796119526; bh=b/7nIflNikA3PED+bV5+J2gd8Ej/Z8IYrzp+0Mh/Fno=; b=D
-	QeUfkE2Li0IrR2Og8ie79OFkbZY1RdqZ/chapGleFkR92kB1CPZa48gHA2sM+/v3
-	0vSwqo0GYo6udkOLEFqdCkFr0jKUaAfmoGrAXOLOKJkfx2tLrnbbI+wcHEzNcvjK
-	tKz0Nc2xi7gUbl+kiWG+VudAWhPjHCXiz1vPnVy0egkymSnKwOPtXr2T4HVkMJhS
-	A0oJAAT2D+L6pp0UGBGmn6QJOeUwcbMNNb2inMu7OwY451VZGkqaWR9WoFpkppLc
-	fP8QbyRalps33E7b7QY4MnzG6hl94EXT5fX2Hlble3hx2MAvrs7xcSGD4QTX9kxq
-	Gz0ka37IPOR6LiAAaJDXQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796033126; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:ZDrMke93E4N/oRZdfCl55T4Es3qTB9naTLiIKVeTl8vppxS
-	sFqUfmjJ3PHrW705tmRXXThcVq2zdXCcJQlVfcbnwPq9REdnnMayQfZvAL5qbtSE
-	sq9CTOAqH5M6p2+MWMZm7lIiqG6q+TTu331ltud6rqWTvCtViLmySsPbG5dSB9RG
-	58irrMSrufOByTzecBjFIuypVPPMW1VHbtk0raZfcVZs3lbNEV2MLPPFMPdGPJbE
-	zXysC6jkhsC3vm16iWRfObWQle7l+3akwj8xzLrAUn0ZQz7Xp8jeoqNcx8XkNqom
-	CFpgzPOshJ+gQrlbIGwdJGMyUS5vFeDOINKq3TQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:0tpZtb8Jlclk2dD07iMvKK1i0Hy8coXVejM6kNUN9Pk=:0bKrKgJRUTS5jI6bq/WD+YuN3cpK4x7IJGoZjqdBAc0=;
-X-ME-Sender: <xms:ZUoNa1T-wb_xRiLrnpH8-ptWeEybxiT2bvfJnF-clPsg06ik-vqlOg>
-    <xme:ZUoNa_J1lwcaC916xvBpoGfI2VppPcAtHH02I7e6_UW1uTsenffSt1mUw0GlrahQg
-    VeT2ySiFyg8Kj12U48squj2DgaMLakXlE27Ptr2cEWTA9pcD1PFVG8t>
-X-ME-Received: <xmr:ZUoNa7-xRmX4HyXE5lxXiA4q81JI7ygbF_e4ZbmsdjY59JBsqffMAcF-_tacgfjzYuRdE9bUUlcIFFrnC7kq_SaA>
-X-ME-Proxy-Cause: dmFkZTFlkRBpssvgBF9LuEq90B2B2haoUjvvCqgEKn/IWXbibvEEEo3+E007IxZ3BjljGR
-    w3YtuFgrkXgnWUCVbA/QjEd4mvIWY/X9tR2Cg6vj41kDE7qIyeFhjty9WPvpr7wV/Doc2J
-    QYqEpsO79EG+0Z/ekWX5kHvKsK3qNzbmWO08NLcrqeyw/PCksjF6hJf2Ft0/Nja0s4isVd
-    jN3GHzttDPfnvrpkc8WgoWahOLc6w8K9P58nPb06Smxqkx/rG9l1mxW/R+kRtRToh53PBZ
-    alPv1UJdVmoOeCXV72HjpNJATYG1zmJciJPaZf/IhlYiphh0zXKLTHOA87J1J60LEmeqP4
-    zruLvPiTpA9uVF6/XhfEKCn6tZ35Kv3jOJnlnqHsSdLuVdSIGGLsFtjW1ENiSsFDbGJKz2
-    ziI39qM922Om34XXL+joSvNp/YtEtO971MbwyH4s8EGTqZJmWAbCwQG5XwrVqLx9Jz6tjU
-    8UUsmfVpGsW8JmbxLik0QjF/DCA0GSoeScDu1z0N9T7DAs9njHKyLPBV3+Tmmsc6wyVuyI
-    yea7itgYyNXrCSLBJk4JxpnCzuOKqblAEfemRTcGqX9kBw6kthvhZCbglJAe3HixILnlKA
-    rrCDXLA7Awi5IgXgjlXRE8q6wEee8MH2eoWPeeDpOGHklZSJKXLpD/L3Qkmg
-X-ME-Proxy: <xmx:ZUoNa5D5sL78dLlTCA_qps9xTw52_BmaSHq74giHWHT5CVTUOAaf-A>
-    <xmx:ZUoNa9qmgL3iYXDU2-j1LDhtTYWnx9No-IUKfQvSPUMzP2LFwHXw-A>
-    <xmx:ZUoNa6KOYs1laG3A4ywvrPtAfc44J5oZ8-4ggEnx4egltgekFVOwOQ>
-    <xmx:ZUoNa3LkmT4V0QsXQIZKp8okitW0dN7g2beg8PrcWjyHFhvIdltK_g>
-    <xmx:ZkoNa1K5C0VWX1INJUTZb2Eg6mjCW-eNKo2Xv0dGBVrA21jtSvVQcW0v>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 05:05:21 -0500 (EST)
-Date: Mon, 30 Nov 2026 19:05:18 +0900 (JST)
-Message-Id: <20261130.190518.1422116437979434220.tomo@flapping.org>
-To: a.hindborg@kernel.org
-Cc: ojeda@kernel.org, tomo@flapping.org, acourbot@nvidia.com,
- aliceryhl@google.com, anna-maria@linutronix.de, bjorn3_gh@protonmail.com,
- boqun@kernel.org, dakr@kernel.org, daniel.almeida@collabora.com,
- frederic@kernel.org, gary@garyguo.net, jstultz@google.com,
- lossin@kernel.org, lyude@redhat.com, sboyd@kernel.org, tamird@kernel.org,
- tglx@kernel.org, tmgross@umich.edu, work@onurozkan.dev,
- rust-for-linux@vger.kernel.org, fujita.tomonori@gmail.com
-Subject: Re: [PATCH v1] rust: time: add #[track_caller] to Delta division
- and remainder
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <179570237815.3865922.5425805498685614983.b4-ty@b4>
-References: <20261118230708.2599659-1-tomo@flapping.org>
-	<179570237815.3865922.5425805498685614983.b4-ty@b4>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PJ4cwhZZ
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so6179150f8f.1
+        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 02:17:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796033876; x=1796638676; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=h0OiR11dYFQOB/WpsN0w7IvYSqdSwf8KJHuB5UZ5IxY=;
+        b=PJ4cwhZZLQ3POqO9rFLL/PwSPYc6rfeEwQfRej32jHVLoY1WKxNbp1cCbZcrBKFyWK
+         X5r85jmVzXGRR1Y43FJWisVzdZ/2frZQadTo1Nc0vxuymP/rk3qkrt4GwC4C1gTlkEvM
+         yMiqObgZMCbxSXk7auv+ArI65rge0vCfb4j61r/rmY5t4bsaIbSglgEkicQijaC03o5c
+         DSm0cPrPgG0Ld/v7DGhZBGpl5FBe17omqqQI7ZQhWH/PMb3ZRQESe1MR/Aby1k8T7DSl
+         b0iCf6lP05C/gxlHcPixem3dbU1h238A+lqDi/JGCJ8tQ4JGcSWiGNEKuBCJ1wdBs3ZJ
+         O8og==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796033876; x=1796638676;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=h0OiR11dYFQOB/WpsN0w7IvYSqdSwf8KJHuB5UZ5IxY=;
+        b=YOlkTAsnNQ/dPxkpSzkylv4WA/i4OWKnXOl0PNGsVZ07FniX+s2nabeNIyMz5WApxK
+         9R1XEa65pw6ocLjkC9nfB/zHRcuXfLSBHVgFnhg6UZmBnqQAjXzN665YusCmsTI9e8iL
+         mB5kl/pvKDR9o417CG25nlyFUrWNThor2mxkqs5zTW28hOPbISTxm8egw2jXL3Oqir2K
+         veD+OaeBf6HLmpj7xDokaexHFhrY8Ssf58Ti7ZKszpVozlnlMDPGT8+e4ZeUKl7z2B9p
+         1ZQqadZVbVxNZlp1LUHp+GEn8Vd+UqN6hxUz0PFbmkd/RCQKU/slqUXeKpwx0XBUPbl+
+         jkTA==
+X-Forwarded-Encrypted: i=1; AL+hErGG0SF8L2Fm/gON/kfgJoVji2xt4FSayZB0AduwjLrTC/26BYCURV3UhMAQ/YU/agen71vBZxbbae7xoTzDEg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/k7t67rUPQ40jMzXqH23RkxIk7Y4J4rNf/W9+Cc7QoIEg+u/s/
+	unpGABMloo8+csS4MefKbmZUj+zDeef1nVvaqkHQvX8mMO+ibVOdU4TvcH/Sdg+Nxvp+dI+5ZF+
+	4HFXkfDv5RSUypatKAQ==
+X-Received: from wrup12.prod.google.com ([2002:a5d:638c:0:b0:4b8:ac9c:7ce7])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:adf:e00f:0:20b0:48e:932:aefa with SMTP id ffacd0b85a97d-4abb27268e7mr45609103f8f.26.1796033875788;
+ Mon, 30 Nov 2026 02:17:55 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:17:43 +0000
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -131,27 +77,56 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEhNDWsC/x3MTQ5AQAxA4atI15qYIYqriIWfoglDOohE3N3E8
+ lu894BnFfZQRQ8oX+JlcwEmjqCfWzcxyhAMNrG5MZZw0BVl648FlY9THUpqMaOioC4lyssRQro rj3L/27p53w+2aa5pZgAAAA==
+X-Change-Id: 20261127-drm-ioctl-return-i32-47887b37769f
+X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
+X-Developer-Signature: v=1; a=openpgp-sha256; l=732; i=aliceryhl@google.com;
+ h=from:subject:message-id; bh=5YO3Hmn7yp44keQzosdPN9wwDPvLioxy7aEJaJF5sUQ=;
+ b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrDU1OaP2QTx2P+EpReErd3K2NMr/XqbC5XlRSQ
+ SDOQsZle9KJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaw1NTgAKCRAEWL7uWMY5
+ Rue8D/9DlK8EyFjCtBXZ5yhhhKqbXxtXfVL7ZtEt6zDM6y643lsTssJyRgvgLKyFdBn5eusmxrH
+ hsWWu7oLonC16826xTC7YJgd3Tz0Li/wJLVcJpN26Yc99wMpslsKUUlS7pz58uzy4REfdqSpaw4
+ M16jXuxRKIpZ26EBSWk1tBkJWYx5eo/55WREDVYXFgG7l24/DyPBTO2CUgcCsZuwhMPlXCFBwnh
+ /2IdUEph3gWoR5mUtDxZ2ckZo0jthnEk7P2iDxaAkwMDwu0Z4y06rZH7BH+2H8mh0ldQk+IURl/
+ nJJZq9grlJQ0fThtwIEv5PEmWt3ANVpPhohkY3Hjqgsv2jb7n5HSi/46DEmYIMPQwiTHtCVSFcy
+ Vv39bD5DAZ38B7yRVTEqddFoolTQ+OF3/T9+DXb7fel2vz+Wihb6lo4W2re2HewTH6RVUWnG2Ng
+ shc/4DF4kIOB1iRs9sJSl7fH14kNRQhBDspHxmlnDY1RdGfGDlef01ZBJJhtElQhKJd9qZww6TF
+ tou6CPsKq2Li1C6gu/hjYbnx0XC2KU87FHISRw8VvpKqcxBKd2mkTRxew7NATqvKddOa92SvuDX
+ AzvpPxwhsi+hWaUoKO/M8RCn+WKQ0pCQgk6h6rnuqikwNlighmwpy7KMmuvbWRZCAMwazDeEFpm bNqk9zRKrrH/bEw==
+X-Mailer: b4 0.14.3
+Message-ID: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
+Subject: [PATCH 0/2] rust: drm: ioctl: make DRM ioctls easier to understand
+From: Alice Ryhl <aliceryhl@google.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Daniel Almeida <daniel.almeida@collabora.com>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	"=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, nova-gpu@lists.linux.dev, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, Alice Ryhl <aliceryhl@google.com>
+Content-Type: text/plain; charset="utf-8"
 
-On Thu, 26 Nov 2026 15:12:58 +0100
-Andreas Hindborg <a.hindborg@kernel.org> wrote:
+Two small improvements to `declare_drm_ioctls!` motivated by questions
+and feedback from teaching my Rust for Linux course.
 
-> On Thu, 19 Nov 2026 08:07:08 +0900, FUJITA Tomonori wrote:
->> Delta's div() and rem_nanos() panic if the divisor is zero, or if
->> i64::MIN is divided by -1. In these cases the caller passed a wrong
->> value, but the panic message shows a line in time.rs.
->> 
->> Add #[track_caller] so that the panic message shows the caller's
->> location instead.
->> 
->> [...]
-> 
-> Applied, thanks!
-> 
-> [1/1] rust: time: add #[track_caller] to Delta division and remainder
->       commit: 6d614de4288dd9738557b5bbc5be90851bf27701
+Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+---
+Alice Ryhl (2):
+      rust: drm: ioctl: return Result<i32> from ioctl handlers
+      rust: drm: ioctl: document declare_drm_ioctls! arguments and assertions
 
-Thanks! I can't find commit 6d614de4288d in timekeeping-next yet. The
-head is still 091dbd126927 ("rust: time: add KUnit tests for Delta
-boundaries"). Maybe it was not pushed?
+ drivers/gpu/drm/nova/file.rs |  6 ++---
+ drivers/gpu/drm/tyr/file.rs  |  2 +-
+ rust/kernel/drm/ioctl.rs     | 57 ++++++++++++++++++++++++++++++++++----------
+ 3 files changed, 48 insertions(+), 17 deletions(-)
+---
+base-commit: abfb640b2374e26de8ff81d488c39d8254db538e
+change-id: 20261127-drm-ioctl-return-i32-47887b37769f
+
+Best regards,
+-- 
+Alice Ryhl <aliceryhl@google.com>
+
