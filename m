@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033878;
-	b=kScb+vSeBWDT1HGlmgYNXi/V/msYgyYTUOfy0xwxDH5LLMz69N6c7XB3pMMJYMhMcGPL
-	 h1H8Q/HNQyq/YtHe+13YT04Ltw+85mlUpFiDo5pwpKcesYpnAnMbedTXWAQUrnip7MRFt
-	 AhmXQbtw/qlXkAEL2zB7MzNZ0oKcM9sjZQC5JSWRlqvx4+yhmccGKsKoQv1gSvn34NdLP
-	 YlxbXXinJCUU5FdVFZ0A+/dtrnGIK1ChLS20IFQLxmicNi+l8Y/nP0Z6LfAStnCJqyNHq
-	 2Nm+uolWdk/o1mboLbGpAo5RGzkm6Llvwt76iBGgL4RvG7AZr8zMorY6KIZOtoQyXag==
+	t=1796033879;
+	b=z6JEectdU43zloQuVBhR8YBnP9kGphSWDeEbFOy2J7Cvf1xzrY2cdT/1KM8LMeFriLGs
+	 4GrGsSKp12eeRWHqqqdbxt9gYrnmV+kIZq7yK4fB4F30U2QwZ0+TEyskTcr4n4UsUY/ta
+	 4Q4a8jRjZkq6+fv2jlbBXqXenK+H4uhdnBUDaKFIbpK+kFQu9EquCKp0/yWdRUnC+2K8s
+	 XoNNQqe65pOqDdHywEXW7Szks+q1i9teNW4GsgvoKMDr0KRAfZeM0cZrNlVD0wZIexHIn
+	 a1IezpBApfGotoJS00KiGrsJQcQSK8jHcwzcTPPdnUcS5HywEvnZ12Rcv/G5tUA2nCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033879;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=h0OiR11dYFQOB/WpsN0w7IvYSqdSwf8KJHuB5UZ5IxY=;
-	b=Vga67Ad4QeaDQROzpk3ax5DfQhhWoD3dYigajk3rqCbMtDf0TQ6lhPmMN7v/lu76cybh
-	 jkYLF3Lzu4CSERi9ACMJfb0t+xUIoQrB5eu641E/blys9c4s+X8Y9SfNXrAPXyzarf/E4
-	 QOUvidRwUojTstcc/aiej20VMs7dL6eVBiZqYzLVp2vWEGY4F3gsOMeQvlROgos0I/2TU
-	 wvewIMH9+rdFQAgRQP6v5vf7OQ1+OnQ7BlviPpBWx1rJ+GrEStOlX/zq5+pOPtB6oCnaO
-	 U6gijFsPo7SuwcSqP8AfwezWZmb28XbBJ+LxL3DPaOOAB0AjPR5ax2Nf15/zpHVv5KA==
+	bh=/B2otBkUYK3lYWrr78YJIlrs3ENGXOU2ZXpZflmEmW4=;
+	b=2LB5+gSSYt9QXDHv6BVJasIq4t41z/vFUspGSACq0paY05EgoXgmvzinHX4UnRxt8muq
+	 BqzeC+j11+1736iA1PWe8svoGU54XkEdcpk/8eiFUZVn4JcX4KyHMpcwkJY54vOIqdFC3
+	 LN0/4mvFPdYF85G4xzwmUHw6CEl5fVq907BBiO8PcnfSxgeyEOrAigCAE+gAWiUJkLirc
+	 82zVunXVuZREwSd1sjQ2KSObucbKKorCQrY4yPFIQPnuefFjr1eqZbIiesbnpFsCWhqNU
+	 Xj50S4AwjBlNvUuPUViJusTQKmgtB5PKZLbSijMD0lhKd98A+z4pN9Uh/yLhqpYKInA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PJ4cwhZZ;
-	arc=none smtp.remote-ip=209.85.221.71
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com [209.85.221.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PeRgwk57;
+	arc=none smtp.remote-ip=209.85.128.69
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C0D606A696
-	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 10:17:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C0D606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230C260A2606
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 10:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 230C260A2606
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PJ4cwhZZ
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so6179150f8f.1
-        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 02:17:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PeRgwk57
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4b764ffc014so86430485e9.0
+        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 02:17:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796033876; x=1796638676; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h0OiR11dYFQOB/WpsN0w7IvYSqdSwf8KJHuB5UZ5IxY=;
-        b=PJ4cwhZZLQ3POqO9rFLL/PwSPYc6rfeEwQfRej32jHVLoY1WKxNbp1cCbZcrBKFyWK
-         X5r85jmVzXGRR1Y43FJWisVzdZ/2frZQadTo1Nc0vxuymP/rk3qkrt4GwC4C1gTlkEvM
-         yMiqObgZMCbxSXk7auv+ArI65rge0vCfb4j61r/rmY5t4bsaIbSglgEkicQijaC03o5c
-         DSm0cPrPgG0Ld/v7DGhZBGpl5FBe17omqqQI7ZQhWH/PMb3ZRQESe1MR/Aby1k8T7DSl
-         b0iCf6lP05C/gxlHcPixem3dbU1h238A+lqDi/JGCJ8tQ4JGcSWiGNEKuBCJ1wdBs3ZJ
-         O8og==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796033876; x=1796638676;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796033877; x=1796638677; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h0OiR11dYFQOB/WpsN0w7IvYSqdSwf8KJHuB5UZ5IxY=;
-        b=YOlkTAsnNQ/dPxkpSzkylv4WA/i4OWKnXOl0PNGsVZ07FniX+s2nabeNIyMz5WApxK
-         9R1XEa65pw6ocLjkC9nfB/zHRcuXfLSBHVgFnhg6UZmBnqQAjXzN665YusCmsTI9e8iL
-         mB5kl/pvKDR9o417CG25nlyFUrWNThor2mxkqs5zTW28hOPbISTxm8egw2jXL3Oqir2K
-         veD+OaeBf6HLmpj7xDokaexHFhrY8Ssf58Ti7ZKszpVozlnlMDPGT8+e4ZeUKl7z2B9p
-         1ZQqadZVbVxNZlp1LUHp+GEn8Vd+UqN6hxUz0PFbmkd/RCQKU/slqUXeKpwx0XBUPbl+
-         jkTA==
-X-Forwarded-Encrypted: i=1; AL+hErGG0SF8L2Fm/gON/kfgJoVji2xt4FSayZB0AduwjLrTC/26BYCURV3UhMAQ/YU/agen71vBZxbbae7xoTzDEg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/k7t67rUPQ40jMzXqH23RkxIk7Y4J4rNf/W9+Cc7QoIEg+u/s/
-	unpGABMloo8+csS4MefKbmZUj+zDeef1nVvaqkHQvX8mMO+ibVOdU4TvcH/Sdg+Nxvp+dI+5ZF+
-	4HFXkfDv5RSUypatKAQ==
-X-Received: from wrup12.prod.google.com ([2002:a5d:638c:0:b0:4b8:ac9c:7ce7])
+        bh=/B2otBkUYK3lYWrr78YJIlrs3ENGXOU2ZXpZflmEmW4=;
+        b=PeRgwk57nBthZjyHuXWGbHN44KGlFG7/i2R7bLQhkLg7sM6v6R3jZ4mRIfm0D+VOg8
+         DnU2FV2jczMvWXtr0pk7Z7d0YtL2kMp20OQE3y9gBWbSkIvby+xjCB1ZLgMfPD3PZ2mR
+         Zq47rDX/ezP86g7EiJfaJzyJeLUxtiUzU9hjaMyJlT5Jw+W19jZaaQPCNtc5qmBmsxFa
+         Hy4x1ultgVFKKTKDS/nfIIYu+dHzlcMmTN+WxPChXl8kCuEDaxpxN198NRfPnGHyBZ8j
+         yogJ9b3qDUOmLb13Tr7Oq1b37qIPIaZktgPKn0nqgfO9RV9+f7Ql/3GczedX5OqLTIqR
+         RblQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796033877; x=1796638677;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/B2otBkUYK3lYWrr78YJIlrs3ENGXOU2ZXpZflmEmW4=;
+        b=Spm/RLCoCO4thBIwaOS7jEtlz85nGWNqZQoyunYTGvzsl5lmlPI1fDh4IGCTthk6b9
+         UBUvqRIkUWk5fozD2ppvBmssscoafsfYanqw8MB+0tBpuTNa9ArvI/YyM6wJ5EJXwcHU
+         PfgFY76MLKyxwAYSAjIXkRgmediOxPCyZ9h2EnM2zi5sLl5iekPmDyx7fpgu2PLvBozb
+         WU2VofXHbA9I9T8D8V/605XXh/XLGZcnXmEiDEvSUHpNHidVNA7RuYCQTEXltYuPjy+D
+         fajR590QhqcZDNZdNd9w9Ai6TNjMmvEzehB7QyZmqxA3U8/TEr0nuTKSGi+bApJZvwq3
+         sm3w==
+X-Forwarded-Encrypted: i=1; AL+hErHK/6YYbwAZW+rYcxVrfy9zS2BPx5OcV/IY8AWnbCK22XSvz4hdx1c11AOGoyvkBAEeMoyOWt7+Qz/NcjAFbw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/M07iADfztoDoPmg+oxLf7wLQEetEif7yv7RvgHOwg21NhJfs/
+	QnN40o9DSqYPomZjWNt0AKiHPVMrf2x6DKItY6RGTN2BRWK9lssK+oE5LWtFsskjNZLmlA+mrFg
+	PLdlBktU10eF9axKBCQ==
+X-Received: from wrva18.prod.google.com ([2002:a5d:5712:0:b0:4b8:5e5b:92ea])
  (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:adf:e00f:0:20b0:48e:932:aefa with SMTP id ffacd0b85a97d-4abb27268e7mr45609103f8f.26.1796033875788;
- Mon, 30 Nov 2026 02:17:55 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:17:43 +0000
+ 2002:a05:600c:a08e:b0:4a1:fae5:f2e2 with SMTP id 5b1f17b1804b1-4bb887e0682mr676105935e9.4.1796033877370;
+ Mon, 30 Nov 2026 02:17:57 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:17:44 +0000
+In-Reply-To: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -77,26 +79,24 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAEhNDWsC/x3MTQ5AQAxA4atI15qYIYqriIWfoglDOohE3N3E8
- lu894BnFfZQRQ8oX+JlcwEmjqCfWzcxyhAMNrG5MZZw0BVl648FlY9THUpqMaOioC4lyssRQro rj3L/27p53w+2aa5pZgAAAA==
-X-Change-Id: 20261127-drm-ioctl-return-i32-47887b37769f
+References: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
 X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=732; i=aliceryhl@google.com;
- h=from:subject:message-id; bh=5YO3Hmn7yp44keQzosdPN9wwDPvLioxy7aEJaJF5sUQ=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrDU1OaP2QTx2P+EpReErd3K2NMr/XqbC5XlRSQ
- SDOQsZle9KJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaw1NTgAKCRAEWL7uWMY5
- Rue8D/9DlK8EyFjCtBXZ5yhhhKqbXxtXfVL7ZtEt6zDM6y643lsTssJyRgvgLKyFdBn5eusmxrH
- hsWWu7oLonC16826xTC7YJgd3Tz0Li/wJLVcJpN26Yc99wMpslsKUUlS7pz58uzy4REfdqSpaw4
- M16jXuxRKIpZ26EBSWk1tBkJWYx5eo/55WREDVYXFgG7l24/DyPBTO2CUgcCsZuwhMPlXCFBwnh
- /2IdUEph3gWoR5mUtDxZ2ckZo0jthnEk7P2iDxaAkwMDwu0Z4y06rZH7BH+2H8mh0ldQk+IURl/
- nJJZq9grlJQ0fThtwIEv5PEmWt3ANVpPhohkY3Hjqgsv2jb7n5HSi/46DEmYIMPQwiTHtCVSFcy
- Vv39bD5DAZ38B7yRVTEqddFoolTQ+OF3/T9+DXb7fel2vz+Wihb6lo4W2re2HewTH6RVUWnG2Ng
- shc/4DF4kIOB1iRs9sJSl7fH14kNRQhBDspHxmlnDY1RdGfGDlef01ZBJJhtElQhKJd9qZww6TF
- tou6CPsKq2Li1C6gu/hjYbnx0XC2KU87FHISRw8VvpKqcxBKd2mkTRxew7NATqvKddOa92SvuDX
- AzvpPxwhsi+hWaUoKO/M8RCn+WKQ0pCQgk6h6rnuqikwNlighmwpy7KMmuvbWRZCAMwazDeEFpm bNqk9zRKrrH/bEw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4160; i=aliceryhl@google.com;
+ h=from:subject:message-id; bh=LVt2ZMfI9rZqyPhYRQ9+UYDqO2w8o9T0ByHGLfJcHPs=;
+ b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrDU1S7ZdvXCiHkMwMeXfGW5P78xneQ9uIY9dRn
+ k6xrIpKSqeJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaw1NUgAKCRAEWL7uWMY5
+ RhYPD/4zu4236X4h1FZ/4nAnrSAIOqLWakP8IhjqGZ89BGZ/maWNAVOQ9fBWKt4n1CG5B32tAcB
+ /dEDdzmmLoZTm6R6q/X2D4XqhTrs/AG8CGFRXNiQL+r/dCu8ZuE3eejYolBnrobUAcAHQEO59L4
+ In5xVBqh1jOrWZdUDRDfKxO0Q30RGx47XFGKMnjaL8q8bvCSRzzTS8gOEq+TLBpi5SJhGuZg88I
+ RldyrE2Vieb5ligEUzc6BG9ZpML9N8O+jQyvAxoTTAyzVrroCfmXE8hHEdyXQbeFEMTu4XI8NFo
+ EXkXPlPrpFtIjG1fdAXhJMWY1sugZoCiAdN4BwUiCIj9G9ErknLuCjO6ht+ugcnej06k4O0X+Lc
+ Y3JM2a/TZDtMx5jIEbCrn5lXr/zgcuNPv5HXDuc07yfwaF4WxO1BN6aVm2eO8AYvslESB2ayqgD
+ mzdQWzFF/y/z9ayqOv2b/wisVLv4zZMqSlssn7iNss+Cz4PoEPxCvxl0LcgpNNcv5Smd/2/3UZe
+ /sQYG8LztR5H26JsK+eQ695duWURzpcLzX17mM4AixApQsOjs+6Wz5kEQNEoW3HN/wly2dFQ6Ov
+ j7OY+AQeUYIAvjl9iF/xfzzr5EIk+JctYOS/YbtKC1WomKuQlGN82+jt3XBeI0Q9QIyko0VNXRP LeM6a+PX/+qGsoQ==
 X-Mailer: b4 0.14.3
-Message-ID: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
-Subject: [PATCH 0/2] rust: drm: ioctl: make DRM ioctls easier to understand
+Message-ID: <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com>
+Subject: [PATCH 1/2] rust: drm: ioctl: return Result<i32> from ioctl handlers
 From: Alice Ryhl <aliceryhl@google.com>
 To: Danilo Krummrich <dakr@kernel.org>
 Cc: Daniel Almeida <daniel.almeida@collabora.com>, Miguel Ojeda <ojeda@kernel.org>, 
@@ -109,24 +109,102 @@ Cc: Daniel Almeida <daniel.almeida@collabora.com>, Miguel Ojeda <ojeda@kernel.or
 	rust-for-linux@vger.kernel.org, Alice Ryhl <aliceryhl@google.com>
 Content-Type: text/plain; charset="utf-8"
 
-Two small improvements to `declare_drm_ioctls!` motivated by questions
-and feedback from teaching my Rust for Linux course.
+Currently drm ioctl handlers return a Result<u32> where errors are
+translated to negative numbers and values are converted to a
+non-negative i32. The values above i32::MAX are considered erroronous
+and mapped to -ERANGE.
+
+While teaching the Rust for Linux course, we ended up discussing the
+above after a student found it confusing and asked about this return
+value. Of course, the students knew that the C side returns a signed
+integer, so it's not clear what values about i32::MAX would mean.
+
+Based on this discussion, I'm suggesting here that we change the return
+value to Result<i32>. This means that there are two ways of returning a
+negative value to userspace (either Err(err) or Ok(-x)), and that
+userspace cannot distinguish whether the driver did one or the other.
+But in the course, people generally thought this was less confusing.
+
+Thus, change `declare_drm_ioctls!` and its in-tree handlers in `nova`
+and `tyr` to return `Result<i32>`.
+
+Note this matches miscdevice's ioctl API that already behaves like this.
 
 Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 ---
-Alice Ryhl (2):
-      rust: drm: ioctl: return Result<i32> from ioctl handlers
-      rust: drm: ioctl: document declare_drm_ioctls! arguments and assertions
+ drivers/gpu/drm/nova/file.rs | 6 +++---
+ drivers/gpu/drm/tyr/file.rs  | 2 +-
+ rust/kernel/drm/ioctl.rs     | 5 ++---
+ 3 files changed, 6 insertions(+), 7 deletions(-)
 
- drivers/gpu/drm/nova/file.rs |  6 ++---
- drivers/gpu/drm/tyr/file.rs  |  2 +-
- rust/kernel/drm/ioctl.rs     | 57 ++++++++++++++++++++++++++++++++++----------
- 3 files changed, 48 insertions(+), 17 deletions(-)
----
-base-commit: abfb640b2374e26de8ff81d488c39d8254db538e
-change-id: 20261127-drm-ioctl-return-i32-47887b37769f
+diff --git a/drivers/gpu/drm/nova/file.rs b/drivers/gpu/drm/nova/file.rs
+index 8b800f821e2c..e001bd814764 100644
+--- a/drivers/gpu/drm/nova/file.rs
++++ b/drivers/gpu/drm/nova/file.rs
+@@ -117,7 +117,7 @@ pub(crate) fn gem_create(
+         _reg_data: &DrmRegData<'_>,
+         req: &mut uapi::drm_nova_gem_create,
+         file: &drm::File<NovaDriver>,
+-    ) -> Result<u32> {
++    ) -> Result<i32> {
+         let obj = NovaObject::new(dev, req.size.try_into()?)?;
+ 
+         req.handle = obj.create_handle(file)?;
+@@ -131,7 +131,7 @@ pub(crate) fn gem_info(
+         _reg_data: &DrmRegData<'_>,
+         req: &mut uapi::drm_nova_gem_info,
+         file: &drm::File<NovaDriver>,
+-    ) -> Result<u32> {
++    ) -> Result<i32> {
+         let bo = NovaObject::lookup_handle(file, req.handle)?;
+ 
+         req.size = bo.size().try_into()?;
+@@ -145,7 +145,7 @@ pub(crate) fn info(
+         reg_data: &DrmRegData<'_>,
+         info: &mut uapi::drm_nova_info,
+         _file: &drm::File<NovaDriver>,
+-    ) -> Result<u32> {
++    ) -> Result<i32> {
+         match info.id {
+             uapi::DRM_NOVA_INFO_GPU => write_info(info, GpuInfo::new(reg_data)?)?,
+             _ => return Err(EINVAL),
+diff --git a/drivers/gpu/drm/tyr/file.rs b/drivers/gpu/drm/tyr/file.rs
+index 9030e535b7d0..f328f4706b5e 100644
+--- a/drivers/gpu/drm/tyr/file.rs
++++ b/drivers/gpu/drm/tyr/file.rs
+@@ -75,7 +75,7 @@ pub(crate) fn dev_query(
+         reg_data: &TyrDrmRegistrationData<'_>,
+         devquery: &mut uapi::drm_panthor_dev_query,
+         _file: &TyrDrmFile,
+-    ) -> Result<u32> {
++    ) -> Result<i32> {
+         if devquery.pointer == 0 {
+             match devquery.type_ {
+                 uapi::drm_panthor_dev_query_type_DRM_PANTHOR_DEV_QUERY_GPU_INFO => {
+diff --git a/rust/kernel/drm/ioctl.rs b/rust/kernel/drm/ioctl.rs
+index 0ed7dfaac851..b2e7244bd5c0 100644
+--- a/rust/kernel/drm/ioctl.rs
++++ b/rust/kernel/drm/ioctl.rs
+@@ -98,7 +98,7 @@ pub const fn __dev_ctx_cast<T: crate::drm::Driver>(
+ ///        reg_data: &Self::RegistrationData<'_>,
+ ///        data: &mut uapi::argument_type,
+ ///        file: &kernel::drm::File<Self>,
+-/// ) -> Result<u32>
++/// ) -> Result<i32>
+ /// ```
+ /// where `Self` is the drm::drv::Driver implementation these ioctls are being declared within.
+ ///
+@@ -201,8 +201,7 @@ macro_rules! declare_drm_ioctls {
+                                 $func(&*guard, reg_data, data, file)
+                             }) {
+                                 Err(e) => e.to_errno(),
+-                                Ok(i) => i.try_into()
+-                                            .unwrap_or($crate::error::code::ERANGE.to_errno()),
++                                Ok(i) => i,
+                             }
+                         }
+                         Some($cmd)
 
-Best regards,
 -- 
-Alice Ryhl <aliceryhl@google.com>
+2.56.1.839.g22a8290db9-goog
 
