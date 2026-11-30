@@ -1,75 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.212
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795991111;
-	b=cHVTNAtJ2OnSvxj4GBA2nZ37LHe48fJ4AWhqvpWaOIP5bBsUxK6jGixfNJ5XfbzVxXqU
-	 7IL2QNheXOEBa+QaV60M+oNkBgbob8Babakf2OqsVfvNtgdiurHKKcC1wZ8711vLlPXH3
-	 PfXt6gNP5JvJvCSjpI6EMLbpft/DuhgwAId/N7YNlvZWAzJ70RwxLxtHzqVTxlsK43CnF
-	 PLy2BQVXSxQUSaLIHyMxtU+HymZDAk7QCsUPrKOPtpFkbIxRDWcoKzU7rBu5dcICDscQj
-	 NshKVUDOmB6rQnPZc98877N25lGuyGCsRSR/ET+uxDuY11U6ZyEF9idH+fOW/wKgKWQ==
+	t=1796010066;
+	b=gNq2+f4eKwEnJCnz9GzJEISZOE1g/S6ghqfivzBVppObjiceSi3AFMP422/eDviPe9fQ
+	 sQeLTYc/VF+LZgHrhXrx8DPgUAqgUnRF+QdKi3b0Jfh+lM1kmblvZto4kYFRn5PDZ1dpR
+	 2OB/W+znQnj15+5ib1xZYzJv9EQNe9x5c9tgcr+O60APl3CZ2Bm7ZRvguudmxOghleG0x
+	 kdkkv078tF3CzecugBh3T8zb23JKVE9vBeR7fXFGLeyZ9ti/BCpsT0giTfqRZuUttfbw8
+	 +2OKe6oJJL1Hhx5WBJfewzqovswOENjmprfZ4Aa5OJGNYKdkA9kzLAUETHDF1StTZrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991111;
-	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mMFqxoHQHynXvVCY99KKkqW4LprcHwR3ktx11P9QvaM=;
-	b=ElMUdML4+oNqGXRi3flgdcdqidS4Lu01+08uaTUMWtIDXhTT1vMI18HPprVbIjJqS2SD
-	 hS3WI2btu/KDvG79cU/F18iJgfBoy65pJDuSYLMN3PzcbywFeMwQktl83qUH8LcGkYopa
-	 trZLSkHA9gQFMzaTWuAulNvNAx3wT30OruLGGwsWY+0iewLDUMAU/KpllmjUDvfqExeQd
-	 MlI2n+eSI0U9bNGSchC1bR+/EG2p2lSIf5w92sPVxtR1n62uLgUWXII5XammZm6bhVlq2
-	 OxFc5dP5nT4maVKVIj7lPjoib7PhHCe3keKv7gghWnxmY+xdZHsEq4SA6zFStJzXgEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010066;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=mKEod3NywjmA360GuG2TSBZsafPGFU1/lmvqUrmhPYE=;
+	b=D/eAcPBNLK+rcLS7cGk5yBK+bvqMJGJoL1g+iwTV3bJ69JoRu6FW/F/fHBI3uspLDJOL
+	 y/phI1fWnuYcwjbz4g4NO3Yr78R5fHQCaNKxk2UEILqgcLubyNnMdkVjKEnZoHb122XU+
+	 1h2U3BQAsjTX9EdYqiUhU1Rya3xyn6pOVzWvdtDnbil6XmH6+FB3I/PK6XzlUc0Q3f0oh
+	 SHeODVs6zil3iXJGosg+Slo+xngiYHRG/kWJyo2eMvYdiuetWq4v8H3tIOav7FZLaYt+R
+	 2+K+2eKC6k//YgvRmSZvozTx1ZYc8yR2R9DXkuPCwEAZHs6NH/eKKwCKX8h1TMBVAIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=matt3o12.de;
-	spf=pass smtp.mailfrom=matt3o12.de;
-	dkim=pass header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=AYp4f7Vd;
-	arc=none smtp.remote-ip=91.216.248.212
-Received: from bulk0.mail-out.lima-city.de (bulk0.mail-out.lima-city.de [91.216.248.212])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RpbG6+qx;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gIqGlEyp;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B3B9606A6A0;
-	Sun, 29 Nov 2026 22:25:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B3B9606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=matt3o12.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=matt3o12.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23886606A327
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 03:41:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23886606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=AYp4f7Vd
-From: Matteo Kloiber <kernel@matt3o12.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=matt3o12.de;
-	s=securedbylima-20230709; t=1795991101;
-	bh=CMr8y4A2HQiBx5FsG5pGUHJ/nhlY1npmeUFeXhNyfeA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=AYp4f7Vd4BrjP9djHHeFRX0gQPECfdVZANpX+6vE8EzMCc8mfj2QV7PFYIDGMjkCO
-	 EvNTtv7F8X9SSAcA5x033HGv+HfHRotArrtx8s8EmDYgptVGqq75ao0U7i3kolosJN
-	 zf7CP2mywu81FSiYrDkkz19pyaxacWX2xFdR4ikcZcia3+MwV1KVBCtrxg67Uzqk+5
-	 MH3zAR/eNGSp/Z5weolX5kQmzmmBV5bPYiiyQzmBAWCR17NzsR4sM9GGnbonq80F1M
-	 ILcHbDhnN5231OUgMhZzPeJmAPiDKJ67nGRU2nAeHjDa0z3Y7ZcASZjIElddGcTRmJ
-	 xZTuAoR0hF58w==
-To: Danilo Krummrich <dakr@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Abdiel Janulgue <abdiel.janulgue@gmail.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Gary Guo <gary@garyguo.net>
-Cc: Daniel Almeida <daniel.almeida@collabora.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	dri-devel@lists.freedesktop.org,
-	nova-gpu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Matteo Kloiber <kernel@matt3o12.de>
-Subject: [RFC PATCH v2 06/10] rust: dma: require a Handle for coherent allocations
-Date: Sun, 29 Nov 2026 23:24:25 +0100
-Message-ID: <20261129222429.2380652-7-kernel@matt3o12.de>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <20261129222429.2380652-1-kernel@matt3o12.de>
-References: <20261129222429.2380652-1-kernel@matt3o12.de>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RpbG6+qx;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gIqGlEyp
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU0k1No1238950
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 03:41:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	mKEod3NywjmA360GuG2TSBZsafPGFU1/lmvqUrmhPYE=; b=RpbG6+qx5AQ0QNxc
+	LSWLhzWmjENvBWoKuG+B8F5zYWYmVTrROToRjv3nSctj5VHHbBFkXDVfBMHmkZB1
+	t0TGOCxxX+kb4B1mQ6ToIxhlXAg/MaJ20CMv8tHZyfyO0XSCM3bS4OZTQNXUyP84
+	ygPBJ7D4DWMMNBHI7kgo/u7+5eHFmsLj0SAwFqc/z0pswJP6nGlvL5VPVPjH+yO+
+	t0HAEnSJPPY5sLSri6S9CRjePIVBJejHllenK+WNaECVw7SSHISrlj0EefU6VXv3
+	GvlxXgnFz+5ktHFe/fuLSwxtatJvuCDBSgMumF+pTFj6qeHYX33CaUvsL075W2iq
+	9+pmnw==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7q1u4g0b-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 03:41:04 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8b7614e9762so7056906b3a.2
+        for <rust-for-linux@vger.kernel.org>; Sun, 29 Nov 2026 19:41:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796010064; x=1796614864; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mKEod3NywjmA360GuG2TSBZsafPGFU1/lmvqUrmhPYE=;
+        b=gIqGlEyp7Hjwg1izU5YAaph0ke0QTIeig8yt87d6hK+/TW/w4Yn+ZlQVyJ7snF4QLz
+         tXLbLlWRIUcNr/7j6ei6+rZY35RbJBoCXte/xdUX4oo4UPSQY2WC8yvTAJZNykEgNZXQ
+         vkk8cteRkJcBEdFGdt97mTWw63Y545slnBuOIvKsaumh2TH4IGF19EZYhnb69DJBwosT
+         OAjh6ZgUl4OGtRB1fcCxYcCQB1YRf7Twwtmesbtzvsn6w04+Uk4OtlPWmlkmoU0UdPUU
+         r16r4ACRYA9HD5Ik3EzGJkDXPWA5GCTHdrJRO8zgOQALTFpR9pkOzESLngCMfHMNcswV
+         kqDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796010064; x=1796614864;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mKEod3NywjmA360GuG2TSBZsafPGFU1/lmvqUrmhPYE=;
+        b=G+xLfztBaBEWB9jbtEzAVkwg/17gaVoC8KpFy8a4B5SWQMVlDq1IJOjfbRTb76lAJh
+         qfJB4p8moYYMeinujzBzrTI7iFQ3k2qsXa3DZFLUzV7VzTJo/HTSG1Gw1tuiUGzPm2cX
+         ErB7f2VOPoszI9vzHTfnhDm3nHHATBdpm20nNMlat2YQdM0cRoIaL0rkXez1whFQqUu7
+         h50b/bKyog0MPPxH/g5FO0Z48540EuXBhdERBw9SQ7/oXs+g9tRXi9BD5iBLzAjkuSLd
+         2ytU+IOVz5AwZRsygyVGS4dJOCYVtiON8U3znx1JGJ6Ns9Ipf55gQyiP6+PwHx+oZeOq
+         fvYA==
+X-Forwarded-Encrypted: i=1; AL+hErGXEe8+MciVOujHVNgEFEG0wxk58+mI1yPjJyaMWtx5LYWsmZC1oFtpCWHsiY+JuhDVRM0lOLWSLMi8um5vLQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/5dRtfDjfqU/XqwCJnpDasLGnJ9pcUv3yKbAQBg0JC8wfp5Qpc
+	6PdTMi8sYpdf8h4CH8tYsUhHHaEDYzNpwaRkJGDLlGqmreMXjO1KrI4vMh3Fx/MUmPThK1uS8/Q
+	ccC2Rqls3gjNxvD1DoFmmxdDPaoMDXh84A57ZYkZxSIwFMU3zGZYOSQLDho0YNDTQ4wtK8Zge8l
+	hH8+7G
+X-Gm-Gg: AZFdTZcpUFTeUDeyIEKb75kfYDm/T5/N81vQlb+Eep9pnkaIAvZWD46rgJ0N1UY8S2X
+	ZMap+bd340YXKSIkpvW33L2+6miKKtuTFKi9lGi9nrkFve6CZXHGYi5Dbw/e5mz6sfiO3LV49tO
+	ryeKOOft7ABghfeY3i6MFqdbdAOZ82bBJcBaEwh6UtTIhzHTAiavKWuJeMw6CPcWPBAunyTwgiK
+	aXmFVjMw0rqi8YZ+LsP4LIMmQOMcgljUS0ntMherTEn9+0Pig4eDYJ3yzu9NoDuly7ylWsOLPbm
+	oJXTNuWGZ75lsOyeazgvBn6w+Um3kKwL58HEEM3V3F02fSX5grIC0OsoQZeWp6aDmjbvePajL5M
+	FRISMsWzv8TzIoPKN3k3GUa/mGubWQw+OSZlhQ4LX3WpDQsJXlzXVikjhuBvwzNuLM+6twnAHAZ
+	O3g9d5mBo7zaZn2uPZU6x/h7Qv3MEHOwdXUMRVcibeTLcm
+X-Received: by 2002:a05:6a00:4299:b0:89e:9560:fc7a with SMTP id d2e1a72fcca58-8c87c38b456mr27619705b3a.29.1796010063962;
+        Sun, 29 Nov 2026 19:41:03 -0800 (PST)
+X-Received: by 2002:a05:6a00:4299:b0:89e:9560:fc7a with SMTP id d2e1a72fcca58-8c87c38b456mr27619684b3a.29.1796010063484;
+        Sun, 29 Nov 2026 19:41:03 -0800 (PST)
+Received: from [10.133.33.226] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c05fsm16908488b3a.17.2026.11.29.19.41.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 19:41:03 -0800 (PST)
+Message-ID: <4e89e29a-ac24-488d-bad8-782c12ffdf1c@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 11:40:59 +0800
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -79,731 +117,122 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] rust: cpufreq: mark Policy::data() as unsafe
+To: Bilal Hashim <AeeSec@126.com>, Viresh Kumar <viresh.kumar@linaro.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+        linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <20261128140253.1927-1-AeeSec@126.com>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <20261128140253.1927-1-AeeSec@126.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAxNCBTYWx0ZWRfX71qvi39QOL5M
+ JsLeBBRfz8Y8Zy4k7D2c0hibgJj3Tz4Jhs/ifX4ZOC9fDBdp4fIPAAV4bEVkkrXP0JskIvXAkJE
+ e2VfJyZrizG9curX70F2sa6+GiGiaCIFLrTGCvOsvUw4qlK2mIbVv7feh+sP/A97kA5e1DQ7kGC
+ PcHVLkl2FWa+htCGe1XRgaDtdNADm2CPQ2LBenBBshk7tWdvKN0r7rAiaOQKXAoO7PFb2mXHQ4d
+ 5zZRSI37cSm8urwG2o58F+efpRbflmysWdhNiWB7kd0fBKX5VvJlZwIa05D6bATWx6KK7VRC4x7
+ Uo4ti5UUL8WaNDB0ps8vq6nl1r4e9xyZq3bu0Zwe2lxTeQmIQD+f8rwANrckOkqstg67dcijDCZ
+ ciC21ED3ZqjAkqv0fb0viRNoMeAT5FBpU9yHng7VXr1V1DvEpFUFXRuD2X0Dm+Es8YRI1PxhAuU
+ TxIpbOGWuvxdEbyZTTA==
+X-Authority-Analysis: v=2.4 cv=Dv3Da2/+ c=1 sm=1 tr=0 ts=6b0cf050 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=gnbuhwpKAAAA:8 a=aqzBIk_FKxqTBtLDkqwA:9 a=QEXdDO2ut3YA:10
+ a=IoOABgeZipijB_acs4fv:22 a=HL_VsaX-4L8esMsM0cMV:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAxNCBTYWx0ZWRfX2aZuLymQu9KB
+ leH9sS/IxDoY0TDdqjJ1vdKtLaK++lyVNoMi6pGs6mHpEC9jxxty96N+A1OynVYqnmK18cUkMDm
+ yotNhQT2Fhqd+cFtIXM5CFQoqUYYC0c=
+X-Proofpoint-GUID: pOxteu9W2NbT-jrATW61YfYL02O8EVef
+X-Proofpoint-ORIG-GUID: pOxteu9W2NbT-jrATW61YfYL02O8EVef
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_01,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 malwarescore=0 adultscore=0 bulkscore=0
+ phishscore=0 clxscore=1015 lowpriorityscore=0 impostorscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300014
 
-Coherent, CoherentBox and CoherentHandle allocate for a plain bound
-device, so nothing ties an allocation to a completed DMA configuration.
+On 11/28/2026 10:02 PM, Bilal Hashim wrote:
+> Policy::data<T: ForeignOwnable>(&mut self) is currently a safe public
+> method that casts the untyped C pointer `policy->driver_data` via
+> `T::borrow(...)` for any caller-chosen type `T`.
+> 
+> Because `Policy` is not parameterized by `Driver::PData` and performs no
+> runtime type verification, any safe Rust caller with `&mut Policy` can
+> invoke `policy.data::<WrongType>()` and reinterpret `driver_data` as an
+> arbitrary `ForeignOwnable` type, causing type confusion and undefined
+> behavior in safe Rust.
+> 
+> Mark Policy::data() as `unsafe`, document the safety precondition that
+> `T` must match the exact `ForeignOwnable` type previously stored in the
+> policy's `driver_data`, and update the in-tree caller in
+> drivers/cpufreq/rcpufreq_dt.rs.
+> 
+> Fixes: 6ebdd7c93177 ("rust: cpufreq: Extend abstractions for policy and driver ops")
+> Signed-off-by: Bilal Hashim <AeeSec@126.com>
+> ---
+> Changes in v2:
+> - Update caller in drivers/cpufreq/rcpufreq_dt.rs to wrap
+>    policy.data::<Self::PData>() in an unsafe block with a SAFETY comment.
+> - Add Fixes: tag.
+> ---
+> --- a/drivers/cpufreq/rcpufreq_dt.rs
+> +++ b/drivers/cpufreq/rcpufreq_dt.rs
+> @@ -178,7 +178,9 @@ impl cpufreq::Driver for CPUFreqDTDriver {
+>       }
 
-Make their constructors take a dma::Handle and store it in place of the
-device reference. A handle only exists after Setup::configure(), so
-coherent memory can no longer be allocated before the DMA parameters
-are set.
+The patch does not apply:
 
-Convert nova-core and the DMA sample. Both already hold a handle, so
-they pass it directly instead of dma.device().
+$ git apply 0001-...patch
+error: corrupt patch at line 43
 
-Signed-off-by: Matteo Kloiber <kernel@matt3o12.de>
----
- drivers/gpu/nova-core/falcon.rs               |   2 +-
- drivers/gpu/nova-core/fb.rs                   |   2 +-
- .../nova-core/firmware/fwsec/bootloader.rs    |   2 +-
- drivers/gpu/nova-core/firmware/gsp.rs         |   3 +-
- drivers/gpu/nova-core/firmware/gsp_fmc.rs     |   2 +-
- drivers/gpu/nova-core/firmware/radix3.rs      |   2 +-
- drivers/gpu/nova-core/firmware/riscv.rs       |   2 +-
- drivers/gpu/nova-core/fsp.rs                  |   2 +-
- drivers/gpu/nova-core/gsp.rs                  |   4 +-
- drivers/gpu/nova-core/gsp/cmdq.rs             |   2 +-
- drivers/gpu/nova-core/gsp/hal/gh100.rs        |   2 +-
- drivers/gpu/nova-core/gsp/hal/tu102.rs        |   2 +-
- drivers/gpu/nova-core/gsp/logbuffer.rs        |   2 +-
- rust/kernel/dma.rs                            | 161 ++++++++----------
- samples/rust/rust_dma.rs                      |   2 +-
- 15 files changed, 85 insertions(+), 107 deletions(-)
+The first hunk header is wrong:
 
-diff --git a/drivers/gpu/nova-core/falcon.rs b/drivers/gpu/nova-core/falcon.rs
-index c9ffda0208b0..9de2b5880630 100644
---- a/drivers/gpu/nova-core/falcon.rs
-+++ b/drivers/gpu/nova-core/falcon.rs
-@@ -649,7 +649,7 @@ fn dma_load<F: FalconFirmware<Target = E> + FalconDmaLoadable>(&self, fw: &F) ->
-             // DMA copies are done in chunks of `MEM_BLOCK_ALIGNMENT`, so pad the length
-             // accordingly and fill with `0`.
-             let mut dma_obj = CoherentBox::zeroed_slice(
--                self.dma.device(),
-+                self.dma,
-                 fw_slice.len().next_multiple_of(MEM_BLOCK_ALIGNMENT),
-                 GFP_KERNEL,
-             )?;
-diff --git a/drivers/gpu/nova-core/fb.rs b/drivers/gpu/nova-core/fb.rs
-index a2505da09a79..164e14a8b6fc 100644
---- a/drivers/gpu/nova-core/fb.rs
-+++ b/drivers/gpu/nova-core/fb.rs
-@@ -62,7 +62,7 @@ pub(crate) fn register(
-         bar: Bar0<'sys>,
-         chipset: Chipset,
-     ) -> Result<Self> {
--        let page = CoherentHandle::alloc(dma.device(), kernel::page::PAGE_SIZE, GFP_KERNEL)?;
-+        let page = CoherentHandle::alloc(dma, kernel::page::PAGE_SIZE, GFP_KERNEL)?;
- 
-         hal::fb_hal(chipset).write_sysmem_flush_page(bar, page.dma_address())?;
- 
-diff --git a/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs b/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs
-index 49651a404286..d504c33d789f 100644
---- a/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs
-+++ b/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs
-@@ -80,7 +80,7 @@ pub(crate) fn new(
- 
-             (
-                 align_padding,
--                Coherent::from_slice(dma.device(), firmware_obj.as_slice(), GFP_KERNEL)?,
-+                Coherent::from_slice(dma, firmware_obj.as_slice(), GFP_KERNEL)?,
-             )
-         };
- 
-diff --git a/drivers/gpu/nova-core/firmware/gsp.rs b/drivers/gpu/nova-core/firmware/gsp.rs
-index e5fce91337a8..aafa6c583421 100644
---- a/drivers/gpu/nova-core/firmware/gsp.rs
-+++ b/drivers/gpu/nova-core/firmware/gsp.rs
-@@ -54,8 +54,7 @@ pub(crate) fn new(dma: dma::Handle<'a>, chipset: Chipset) -> impl PinInit<Self,
-             let filename = CString::try_from_fmt(fmt!("nvidia/{chip_name}/gsp/{file}"))?;
-             firmware::request_into_buf(&filename, dev, fw_vvec.as_mut_slice())?;
- 
--            let signatures =
--                Coherent::from_slice(dma.device(), tlv.get_bytes(b"SIGN")?, GFP_KERNEL)?;
-+            let signatures = Coherent::from_slice(dma, tlv.get_bytes(b"SIGN")?, GFP_KERNEL)?;
- 
-             Ok(try_pin_init!(Self {
-                 radix3 <- Radix3::new(dma, fw_vvec),
-diff --git a/drivers/gpu/nova-core/firmware/gsp_fmc.rs b/drivers/gpu/nova-core/firmware/gsp_fmc.rs
-index 230d631beaf4..6c52eb2dbed9 100644
---- a/drivers/gpu/nova-core/firmware/gsp_fmc.rs
-+++ b/drivers/gpu/nova-core/firmware/gsp_fmc.rs
-@@ -62,7 +62,7 @@ pub(crate) fn new(dma: dma::Handle<'a>, chipset: Chipset) -> Result<Self> {
-         );
- 
-         let fmc_image_data = tlv.get_bytes(b"BLOB")?;
--        let fmc_image = Coherent::from_slice(dma.device(), fmc_image_data, GFP_KERNEL)?;
-+        let fmc_image = Coherent::from_slice(dma, fmc_image_data, GFP_KERNEL)?;
- 
-         Ok(Self {
-             fmc_image,
-diff --git a/drivers/gpu/nova-core/firmware/radix3.rs b/drivers/gpu/nova-core/firmware/radix3.rs
-index 5e10263e8313..a00a583f7351 100644
---- a/drivers/gpu/nova-core/firmware/radix3.rs
-+++ b/drivers/gpu/nova-core/firmware/radix3.rs
-@@ -77,7 +77,7 @@ pub(crate) fn new(dma: dma::Handle<'a>, data: VVec<u8>) -> impl PinInit<Self, Er
-                     // Create level 0 page table data and fill its first entry with the level 1
-                     // table.
-                     let mut level0 = CoherentBox::<'_, [u64]>::zeroed_slice(
--                        dma.device(),
-+                        dma,
-                         GSP_PAGE_SIZE / size_of::<u64>(),
-                         GFP_KERNEL
-                     )?;
-diff --git a/drivers/gpu/nova-core/firmware/riscv.rs b/drivers/gpu/nova-core/firmware/riscv.rs
-index ce0da2efe34e..f78af9bba740 100644
---- a/drivers/gpu/nova-core/firmware/riscv.rs
-+++ b/drivers/gpu/nova-core/firmware/riscv.rs
-@@ -44,7 +44,7 @@ pub(crate) fn new(dma: dma::Handle<'a>, fw: &Firmware) -> Result<Self> {
-         let manifest_offset = tlv.get_u32(b"MFOF")?;
-         let app_version = tlv.get_u32(b"APPV")?;
- 
--        let ucode = Coherent::from_slice(dma.device(), tlv.get_bytes(b"BLOB")?, GFP_KERNEL)?;
-+        let ucode = Coherent::from_slice(dma, tlv.get_bytes(b"BLOB")?, GFP_KERNEL)?;
- 
-         Ok(Self {
-             ucode,
-diff --git a/drivers/gpu/nova-core/fsp.rs b/drivers/gpu/nova-core/fsp.rs
-index 17da2efbf0e0..9675d3941ed5 100644
---- a/drivers/gpu/nova-core/fsp.rs
-+++ b/drivers/gpu/nova-core/fsp.rs
-@@ -372,7 +372,7 @@ pub(crate) fn new(
- 
-         Ok(Self {
-             chipset,
--            fmc_boot_params: Coherent::init(dma.device(), GFP_KERNEL, init)?,
-+            fmc_boot_params: Coherent::init(dma, GFP_KERNEL, init)?,
-             resume,
-             _wpr_meta: wpr_meta,
-             _libos: libos,
-diff --git a/drivers/gpu/nova-core/gsp.rs b/drivers/gpu/nova-core/gsp.rs
-index 908ecfbcd2aa..e218a1628646 100644
---- a/drivers/gpu/nova-core/gsp.rs
-+++ b/drivers/gpu/nova-core/gsp.rs
-@@ -126,10 +126,10 @@ pub(crate) fn new(dma: dma::Handle<'gsp>, bar: Bar0<'gsp>) -> impl PinInit<Self,
-             // kgspSetupLibosInitArgs_IMPL (creates pLibosInitArgs[] array)
-             Ok(try_pin_init!(Self {
-                 cmdq <- Cmdq::new(dma, bar),
--                rmargs: Coherent::init(dma.device(), GFP_KERNEL, GspArgumentsPadded::new(&cmdq))?,
-+                rmargs: Coherent::init(dma, GFP_KERNEL, GspArgumentsPadded::new(&cmdq))?,
-                 libos: {
-                     let mut libos = CoherentBox::zeroed_slice(
--                        dma.device(),
-+                        dma,
-                         GSP_PAGE_SIZE / size_of::<LibosMemoryRegionInitArgument>(),
-                         GFP_KERNEL,
-                     )?;
-diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
-index d34174998f3d..e442d956ce19 100644
---- a/drivers/gpu/nova-core/gsp/cmdq.rs
-+++ b/drivers/gpu/nova-core/gsp/cmdq.rs
-@@ -180,7 +180,7 @@ fn new(dma: dma::Handle<'a>, bar: Bar0<'a>) -> Result<Self> {
-         const MSGQ_SIZE: u32 = cv!(size_of::<Msgq>());
-         const RX_HDR_OFF: u32 = cv!(mem::offset_of!(Msgq, rx));
- 
--        let mut gsp_mem = CoherentBox::<'_, GspMem>::zeroed(dma.device(), GFP_KERNEL)?;
-+        let mut gsp_mem = CoherentBox::<'_, GspMem>::zeroed(dma, GFP_KERNEL)?;
-         gsp_mem.cpuq.tx = MsgqTxHeader::new(MSGQ_SIZE, RX_HDR_OFF, MSGQ_NUM_PAGES);
-         gsp_mem.cpuq.rx = MsgqRxHeader::new();
- 
-diff --git a/drivers/gpu/nova-core/gsp/hal/gh100.rs b/drivers/gpu/nova-core/gsp/hal/gh100.rs
-index f194df6656aa..aad4a6b222aa 100644
---- a/drivers/gpu/nova-core/gsp/hal/gh100.rs
-+++ b/drivers/gpu/nova-core/gsp/hal/gh100.rs
-@@ -155,7 +155,7 @@ fn boot<'gpu>(
-         dev_dbg!(dev, "{:#x?}\n", fb_sizes);
- 
-         let wpr_meta = Coherent::init(
--            ctx.dma.device(),
-+            ctx.dma,
-             GFP_KERNEL,
-             GspFwWprMeta::from_sizes(gsp_fw, &fb_sizes),
-         )?;
-diff --git a/drivers/gpu/nova-core/gsp/hal/tu102.rs b/drivers/gpu/nova-core/gsp/hal/tu102.rs
-index 44a758335118..ca92b0d66e51 100644
---- a/drivers/gpu/nova-core/gsp/hal/tu102.rs
-+++ b/drivers/gpu/nova-core/gsp/hal/tu102.rs
-@@ -272,7 +272,7 @@ fn boot<'gpu>(
-         // Declared before the unload guard so that if Booter fails while running, SEC2 is reset
-         // by the guard before this allocation is freed.
-         let wpr_meta = Coherent::init(
--            dma.device(),
-+            dma,
-             GFP_KERNEL,
-             GspFwWprMeta::from_ranges(gsp_fw, &fb_ranges),
-         )?;
-diff --git a/drivers/gpu/nova-core/gsp/logbuffer.rs b/drivers/gpu/nova-core/gsp/logbuffer.rs
-index 57d063c15502..2b3494470a83 100644
---- a/drivers/gpu/nova-core/gsp/logbuffer.rs
-+++ b/drivers/gpu/nova-core/gsp/logbuffer.rs
-@@ -52,7 +52,7 @@
- impl<'a> LogBuffer<'a> {
-     /// Creates a new `LogBuffer` mapped on the device.
-     fn new(dma: dma::Handle<'a>) -> Result<Self> {
--        let obj = Self(Coherent::zeroed(dma.device(), GFP_KERNEL)?);
-+        let obj = Self(Coherent::zeroed(dma, GFP_KERNEL)?);
- 
-         let start_addr = obj.0.dma_address();
- 
-diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
-index 9c3cbce77ce9..456ae9f90602 100644
---- a/rust/kernel/dma.rs
-+++ b/rust/kernel/dma.rs
-@@ -69,7 +69,7 @@
- ///     max_seg_size: Some(NonZeroU32::MAX),
- /// })?;
- ///
--/// let _buf = Coherent::<u64>::zeroed(dma.device(), GFP_KERNEL)?;
-+/// let _buf = Coherent::<u64>::zeroed(dma, GFP_KERNEL)?;
- /// # Ok::<(), Error>(()) }
- /// ```
- pub struct Params {
-@@ -158,6 +158,12 @@ impl<'bound> Handle<'bound> {
-     pub fn device(self) -> &'bound device::Device<Bound> {
-         self.dev
-     }
-+
-+    /// Returns the raw `struct device` pointer of the handle's device.
-+    #[inline]
-+    pub(crate) fn as_raw(self) -> *mut bindings::device {
-+        self.dev.as_raw()
-+    }
- }
- 
- /// Trait to be implemented by DMA capable bus devices.
-@@ -329,13 +335,12 @@ pub const fn value(&self) -> u64 {
- /// # Examples
- ///
- /// ```
--/// # use kernel::device::{Bound, Device};
- /// use kernel::dma::{attrs::*, Coherent};
- ///
--/// # fn test(dev: &Device<Bound>) -> Result {
-+/// # fn test(dma: kernel::dma::Handle<'_>) -> Result {
- /// let attribs = DMA_ATTR_FORCE_CONTIGUOUS | DMA_ATTR_NO_WARN;
- /// let c: Coherent<'_, [u64]> =
--///     Coherent::zeroed_slice_with_attrs(dev, 4, GFP_KERNEL, attribs)?;
-+///     Coherent::zeroed_slice_with_attrs(dma, 4, GFP_KERNEL, attribs)?;
- /// # Ok::<(), Error>(()) }
- /// ```
- #[derive(Clone, Copy, PartialEq)]
-@@ -492,17 +497,13 @@ fn from(direction: DataDirection) -> Self {
- /// `CoherentBox<T>`:
- ///
- /// ```
--/// # use kernel::device::{
--/// #     Bound,
--/// #     Device,
--/// # };
- /// use kernel::dma::{attrs::*,
- ///     Coherent,
- ///     CoherentBox,
- /// };
- ///
--/// # fn test(dev: &Device<Bound>) -> Result {
--/// let mut dmem: CoherentBox<'_, u64> = CoherentBox::zeroed(dev, GFP_KERNEL)?;
-+/// # fn test(dma: kernel::dma::Handle<'_>) -> Result {
-+/// let mut dmem: CoherentBox<'_, u64> = CoherentBox::zeroed(dma, GFP_KERNEL)?;
- /// *dmem = 42;
- /// let dmem: Coherent<'_, u64> = dmem.into();
- /// # Ok::<(), Error>(()) }
-@@ -512,17 +513,13 @@ fn from(direction: DataDirection) -> Self {
- ///
- ///
- /// ```
--/// # use kernel::device::{
--/// #     Bound,
--/// #     Device,
--/// # };
- /// use kernel::dma::{attrs::*,
- ///     Coherent,
- ///     CoherentBox,
- /// };
- ///
--/// # fn test(dev: &Device<Bound>) -> Result {
--/// let mut dmem: CoherentBox<'_, [u64]> = CoherentBox::zeroed_slice(dev, 4, GFP_KERNEL)?;
-+/// # fn test(dma: kernel::dma::Handle<'_>) -> Result {
-+/// let mut dmem: CoherentBox<'_, [u64]> = CoherentBox::zeroed_slice(dma, 4, GFP_KERNEL)?;
- /// dmem.fill(42);
- /// let dmem: Coherent<'_, [u64]> = dmem.into();
- /// # Ok::<(), Error>(()) }
-@@ -533,22 +530,22 @@ impl<'a, T: AsBytes + FromBytes> CoherentBox<'a, [T]> {
-     /// [`CoherentBox`] variant of [`Coherent::zeroed_slice_with_attrs`].
-     #[inline]
-     pub fn zeroed_slice_with_attrs(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         count: usize,
-         gfp_flags: kernel::alloc::Flags,
-         dma_attrs: Attrs,
-     ) -> Result<Self> {
--        Coherent::zeroed_slice_with_attrs(dev, count, gfp_flags, dma_attrs).map(Self)
-+        Coherent::zeroed_slice_with_attrs(dma, count, gfp_flags, dma_attrs).map(Self)
-     }
- 
-     /// Same as [CoherentBox::zeroed_slice_with_attrs], but with `dma::Attrs(0)`.
-     #[inline]
-     pub fn zeroed_slice(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         count: usize,
-         gfp_flags: kernel::alloc::Flags,
-     ) -> Result<Self> {
--        Self::zeroed_slice_with_attrs(dev, count, gfp_flags, Attrs(0))
-+        Self::zeroed_slice_with_attrs(dma, count, gfp_flags, Attrs(0))
-     }
- 
-     /// Initializes the element at `i` using the given initializer.
-@@ -584,22 +581,21 @@ pub fn init_at<E>(&mut self, i: usize, init: impl Init<T, E>) -> Result
-     /// ```
-     /// use core::ops::Deref;
-     ///
--    /// # use kernel::device::{Bound, Device};
-     /// use kernel::dma::{
-     ///     attrs::*,
-     ///     CoherentBox
-     /// };
-     ///
--    /// # fn test(dev: &Device<Bound>) -> Result {
-+    /// # fn test(dma: kernel::dma::Handle<'_>) -> Result {
-     /// let data = [0u8, 1u8, 2u8, 3u8];
-     /// let c: CoherentBox<'_, [u8]> =
--    ///     CoherentBox::from_slice_with_attrs(dev, &data, GFP_KERNEL, DMA_ATTR_NO_WARN)?;
-+    ///     CoherentBox::from_slice_with_attrs(dma, &data, GFP_KERNEL, DMA_ATTR_NO_WARN)?;
-     ///
-     /// assert_eq!(c.deref(), &data);
-     /// # Ok::<(), Error>(()) }
-     /// ```
-     pub fn from_slice_with_attrs(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         data: &[T],
-         gfp_flags: kernel::alloc::Flags,
-         dma_attrs: Attrs,
-@@ -608,7 +604,7 @@ pub fn from_slice_with_attrs(
-         T: Copy,
-     {
-         let mut slice = Self(Coherent::<T>::alloc_slice_with_attrs(
--            dev,
-+            dma,
-             data.len(),
-             gfp_flags,
-             dma_attrs,
-@@ -623,15 +619,11 @@ pub fn from_slice_with_attrs(
-     /// Performs the same functionality as [`CoherentBox::from_slice_with_attrs`], except the
-     /// `dma_attrs` is 0 by default.
-     #[inline]
--    pub fn from_slice(
--        dev: &'a device::Device<Bound>,
--        data: &[T],
--        gfp_flags: kernel::alloc::Flags,
--    ) -> Result<Self>
-+    pub fn from_slice(dma: Handle<'a>, data: &[T], gfp_flags: kernel::alloc::Flags) -> Result<Self>
-     where
-         T: Copy,
-     {
--        Self::from_slice_with_attrs(dev, data, gfp_flags, Attrs(0))
-+        Self::from_slice_with_attrs(dma, data, gfp_flags, Attrs(0))
-     }
- }
- 
-@@ -639,17 +631,17 @@ impl<'a, T: AsBytes + FromBytes> CoherentBox<'a, T> {
-     /// Same as [`CoherentBox::zeroed_slice_with_attrs`], but for a single element.
-     #[inline]
-     pub fn zeroed_with_attrs(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         gfp_flags: kernel::alloc::Flags,
-         dma_attrs: Attrs,
-     ) -> Result<Self> {
--        Coherent::zeroed_with_attrs(dev, gfp_flags, dma_attrs).map(Self)
-+        Coherent::zeroed_with_attrs(dma, gfp_flags, dma_attrs).map(Self)
-     }
- 
-     /// Same as [`CoherentBox::zeroed_slice`], but for a single element.
-     #[inline]
--    pub fn zeroed(dev: &'a device::Device<Bound>, gfp_flags: kernel::alloc::Flags) -> Result<Self> {
--        Self::zeroed_with_attrs(dev, gfp_flags, Attrs(0))
-+    pub fn zeroed(dma: Handle<'a>, gfp_flags: kernel::alloc::Flags) -> Result<Self> {
-+        Self::zeroed_with_attrs(dma, gfp_flags, Attrs(0))
-     }
- }
- 
-@@ -707,7 +699,7 @@ fn from(value: CoherentBox<'a, T>) -> Self {
- // constructors `unsafe` to prevent this is considered too restrictive for the common case; this
- // soundness hole is accepted for now.
- pub struct Coherent<'a, T: KnownSize + ?Sized> {
--    dev: &'a device::Device<Bound>,
-+    dma: Handle<'a>,
-     dma_addr: DmaAddress,
-     cpu_addr: NonNull<T>,
-     dma_attrs: Attrs,
-@@ -772,7 +764,7 @@ pub unsafe fn as_mut(&self) -> &mut T {
- impl<'a, T: AsBytes + FromBytes> Coherent<'a, T> {
-     /// Allocates a region of `T` of coherent memory.
-     fn alloc_with_attrs(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         gfp_flags: kernel::alloc::Flags,
-         dma_attrs: Attrs,
-     ) -> Result<Self> {
-@@ -784,10 +776,10 @@ fn alloc_with_attrs(
-         }
- 
-         let mut dma_addr = 0;
--        // SAFETY: Device pointer is guaranteed as valid by the type invariant on `Device`.
-+        // SAFETY: Device pointer is guaranteed as valid by the type invariant on `device::Device`.
-         let addr = unsafe {
-             bindings::dma_alloc_attrs(
--                dev.as_raw(),
-+                dma.as_raw(),
-                 core::mem::size_of::<T>(),
-                 &mut dma_addr,
-                 gfp_flags.as_raw(),
-@@ -798,9 +790,9 @@ fn alloc_with_attrs(
-         // INVARIANT:
-         // - We just successfully allocated a coherent region which is adequately sized for `T`,
-         //   hence the cpu address is valid.
--        // - `dev` is a valid reference to a bound device that outlives this allocation.
-+        // - `dma` is a configured DMA handle for a device that outlives this allocation.
-         Ok(Self {
--            dev,
-+            dma,
-             dma_addr,
-             cpu_addr,
-             dma_attrs,
-@@ -812,40 +804,36 @@ fn alloc_with_attrs(
-     /// # Examples
-     ///
-     /// ```
--    /// # use kernel::device::{
--    /// #     Bound,
--    /// #     Device,
--    /// # };
-     /// use kernel::dma::{
-     ///     attrs::*,
-     ///     Coherent,
-     /// };
-     ///
--    /// # fn test(dev: &Device<Bound>) -> Result {
-+    /// # fn test(dma: kernel::dma::Handle<'_>) -> Result {
-     /// let c: Coherent<'_, [u64; 4]> =
--    ///     Coherent::zeroed_with_attrs(dev, GFP_KERNEL, DMA_ATTR_NO_WARN)?;
-+    ///     Coherent::zeroed_with_attrs(dma, GFP_KERNEL, DMA_ATTR_NO_WARN)?;
-     /// # Ok::<(), Error>(()) }
-     /// ```
-     #[inline]
-     pub fn zeroed_with_attrs(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         gfp_flags: kernel::alloc::Flags,
-         dma_attrs: Attrs,
-     ) -> Result<Self> {
--        Self::alloc_with_attrs(dev, gfp_flags | __GFP_ZERO, dma_attrs)
-+        Self::alloc_with_attrs(dma, gfp_flags | __GFP_ZERO, dma_attrs)
-     }
- 
-     /// Performs the same functionality as [`Coherent::zeroed_with_attrs`], except the
-     /// `dma_attrs` is 0 by default.
-     #[inline]
--    pub fn zeroed(dev: &'a device::Device<Bound>, gfp_flags: kernel::alloc::Flags) -> Result<Self> {
--        Self::zeroed_with_attrs(dev, gfp_flags, Attrs(0))
-+    pub fn zeroed(dma: Handle<'a>, gfp_flags: kernel::alloc::Flags) -> Result<Self> {
-+        Self::zeroed_with_attrs(dma, gfp_flags, Attrs(0))
-     }
- 
-     /// Same as [`Coherent::zeroed_with_attrs`], but instead of a zero-initialization the memory is
-     /// initialized with `init`.
-     pub fn init_with_attrs<E>(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         gfp_flags: kernel::alloc::Flags,
-         dma_attrs: Attrs,
-         init: impl Init<T, E>,
-@@ -853,7 +841,7 @@ pub fn init_with_attrs<E>(
-     where
-         Error: From<E>,
-     {
--        let dmem = Self::alloc_with_attrs(dev, gfp_flags, dma_attrs)?;
-+        let dmem = Self::alloc_with_attrs(dma, gfp_flags, dma_attrs)?;
-         let ptr = dmem.as_mut_ptr();
- 
-         // SAFETY:
-@@ -870,19 +858,19 @@ pub fn init_with_attrs<E>(
-     /// with `init`.
-     #[inline]
-     pub fn init<E>(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         gfp_flags: kernel::alloc::Flags,
-         init: impl Init<T, E>,
-     ) -> Result<Self>
-     where
-         Error: From<E>,
-     {
--        Self::init_with_attrs(dev, gfp_flags, Attrs(0), init)
-+        Self::init_with_attrs(dma, gfp_flags, Attrs(0), init)
-     }
- 
-     /// Allocates a region of `[T; len]` of coherent memory.
-     fn alloc_slice_with_attrs(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         len: usize,
-         gfp_flags: kernel::alloc::Flags,
-         dma_attrs: Attrs,
-@@ -901,10 +889,10 @@ fn alloc_slice_with_attrs(
- 
-         let size = core::mem::size_of::<T>().checked_mul(len).ok_or(ENOMEM)?;
-         let mut dma_addr = 0;
--        // SAFETY: Device pointer is guaranteed as valid by the type invariant on `Device`.
-+        // SAFETY: Device pointer is guaranteed as valid by the type invariant on `device::Device`.
-         let addr = unsafe {
-             bindings::dma_alloc_attrs(
--                dev.as_raw(),
-+                dma.as_raw(),
-                 size,
-                 &mut dma_addr,
-                 gfp_flags.as_raw(),
-@@ -915,9 +903,9 @@ fn alloc_slice_with_attrs(
-         // INVARIANT:
-         // - We just successfully allocated a coherent region which is adequately sized for
-         //   `[T; len]`, hence the cpu address is valid.
--        // - `dev` is a valid reference to a bound device that outlives this allocation.
-+        // - `dma` is a configured DMA handle for a device that outlives this allocation.
-         Ok(Coherent {
--            dev,
-+            dma,
-             dma_addr,
-             cpu_addr,
-             dma_attrs,
-@@ -932,39 +920,35 @@ fn alloc_slice_with_attrs(
-     /// # Examples
-     ///
-     /// ```
--    /// # use kernel::device::{
--    /// #     Bound,
--    /// #     Device,
--    /// # };
-     /// use kernel::dma::{
-     ///     attrs::*,
-     ///     Coherent,
-     /// };
-     ///
--    /// # fn test(dev: &Device<Bound>) -> Result {
-+    /// # fn test(dma: kernel::dma::Handle<'_>) -> Result {
-     /// let c: Coherent<'_, [u64]> =
--    ///     Coherent::zeroed_slice_with_attrs(dev, 4, GFP_KERNEL, DMA_ATTR_NO_WARN)?;
-+    ///     Coherent::zeroed_slice_with_attrs(dma, 4, GFP_KERNEL, DMA_ATTR_NO_WARN)?;
-     /// # Ok::<(), Error>(()) }
-     /// ```
-     #[inline]
-     pub fn zeroed_slice_with_attrs(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         len: usize,
-         gfp_flags: kernel::alloc::Flags,
-         dma_attrs: Attrs,
-     ) -> Result<Coherent<'a, [T]>> {
--        Coherent::alloc_slice_with_attrs(dev, len, gfp_flags | __GFP_ZERO, dma_attrs)
-+        Coherent::alloc_slice_with_attrs(dma, len, gfp_flags | __GFP_ZERO, dma_attrs)
-     }
- 
-     /// Performs the same functionality as [`Coherent::zeroed_slice_with_attrs`], except the
-     /// `dma_attrs` is 0 by default.
-     #[inline]
-     pub fn zeroed_slice(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         len: usize,
-         gfp_flags: kernel::alloc::Flags,
-     ) -> Result<Coherent<'a, [T]>> {
--        Self::zeroed_slice_with_attrs(dev, len, gfp_flags, Attrs(0))
-+        Self::zeroed_slice_with_attrs(dma, len, gfp_flags, Attrs(0))
-     }
- 
-     /// Allocates a region of coherent memory of the same size as `data` and initializes it with a
-@@ -973,23 +957,22 @@ pub fn zeroed_slice(
-     /// # Examples
-     ///
-     /// ```
--    /// # use kernel::device::{Bound, Device};
-     /// use kernel::dma::{
-     ///     attrs::*,
-     ///     Coherent
-     /// };
-     ///
--    /// # fn test(dev: &Device<Bound>) -> Result {
-+    /// # fn test(dma: kernel::dma::Handle<'_>) -> Result {
-     /// let data = [0u8, 1u8, 2u8, 3u8];
-     /// // `c` has the same content as `data`.
-     /// let c: Coherent<'_, [u8]> =
--    ///     Coherent::from_slice_with_attrs(dev, &data, GFP_KERNEL, DMA_ATTR_NO_WARN)?;
-+    ///     Coherent::from_slice_with_attrs(dma, &data, GFP_KERNEL, DMA_ATTR_NO_WARN)?;
-     ///
-     /// # Ok::<(), Error>(()) }
-     /// ```
-     #[inline]
-     pub fn from_slice_with_attrs(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         data: &[T],
-         gfp_flags: kernel::alloc::Flags,
-         dma_attrs: Attrs,
-@@ -997,21 +980,21 @@ pub fn from_slice_with_attrs(
-     where
-         T: Copy,
-     {
--        CoherentBox::from_slice_with_attrs(dev, data, gfp_flags, dma_attrs).map(Into::into)
-+        CoherentBox::from_slice_with_attrs(dma, data, gfp_flags, dma_attrs).map(Into::into)
-     }
- 
-     /// Performs the same functionality as [`Coherent::from_slice_with_attrs`], except the
-     /// `dma_attrs` is 0 by default.
-     #[inline]
-     pub fn from_slice(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         data: &[T],
-         gfp_flags: kernel::alloc::Flags,
-     ) -> Result<Coherent<'a, [T]>>
-     where
-         T: Copy,
-     {
--        Self::from_slice_with_attrs(dev, data, gfp_flags, Attrs(0))
-+        Self::from_slice_with_attrs(dma, data, gfp_flags, Attrs(0))
-     }
- }
- 
-@@ -1036,7 +1019,7 @@ fn drop(&mut self) {
-         // `Coherent`.
-         unsafe {
-             bindings::dma_free_attrs(
--                self.dev.as_raw(),
-+                self.dma.as_raw(),
-                 size,
-                 self.cpu_addr.as_ptr().cast(),
-                 self.dma_addr,
-@@ -1103,7 +1086,7 @@ fn write_to_slice(
- /// - `dma_attrs` contains the attributes used for the allocation, always including
- ///   `DMA_ATTR_NO_KERNEL_MAPPING`.
- pub struct CoherentHandle<'a> {
--    dev: &'a device::Device<Bound>,
-+    dma: Handle<'a>,
-     dma_addr: DmaAddress,
-     cpu_handle: NonNull<c_void>,
-     size: usize,
-@@ -1118,7 +1101,7 @@ impl<'a> CoherentHandle<'a> {
-     ///
-     /// Returns `EINVAL` if `size` is zero, `ENOMEM` if the allocation fails.
-     pub fn alloc_with_attrs(
--        dev: &'a device::Device<Bound>,
-+        dma: Handle<'a>,
-         size: usize,
-         gfp_flags: kernel::alloc::Flags,
-         dma_attrs: Attrs,
-@@ -1129,10 +1112,10 @@ pub fn alloc_with_attrs(
- 
-         let dma_attrs = dma_attrs | Attrs(bindings::DMA_ATTR_NO_KERNEL_MAPPING);
-         let mut dma_addr = 0;
--        // SAFETY: `dev.as_raw()` is valid by the type invariant on `device::Device`.
-+        // SAFETY: `dma.as_raw()` is valid by the type invariant on `device::Device`.
-         let cpu_handle = unsafe {
-             bindings::dma_alloc_attrs(
--                dev.as_raw(),
-+                dma.as_raw(),
-                 size,
-                 &mut dma_addr,
-                 gfp_flags.as_raw(),
-@@ -1144,9 +1127,9 @@ pub fn alloc_with_attrs(
- 
-         // INVARIANT: `cpu_handle` is the opaque handle from a successful `dma_alloc_attrs` call
-         // with `DMA_ATTR_NO_KERNEL_MAPPING`, `dma_addr` is the corresponding DMA address,
--        // and `dev` is a valid reference to a bound device that outlives this allocation.
-+        // and `dma` is a configured DMA handle for a device that outlives this allocation.
-         Ok(Self {
--            dev,
-+            dma,
-             dma_addr,
-             cpu_handle,
-             size,
-@@ -1156,12 +1139,8 @@ pub fn alloc_with_attrs(
- 
-     /// Allocates `size` bytes of coherent DMA memory without creating a kernel virtual mapping.
-     #[inline]
--    pub fn alloc(
--        dev: &'a device::Device<Bound>,
--        size: usize,
--        gfp_flags: kernel::alloc::Flags,
--    ) -> Result<Self> {
--        Self::alloc_with_attrs(dev, size, gfp_flags, Attrs(0))
-+    pub fn alloc(dma: Handle<'a>, size: usize, gfp_flags: kernel::alloc::Flags) -> Result<Self> {
-+        Self::alloc_with_attrs(dma, size, gfp_flags, Attrs(0))
-     }
- 
-     /// Returns the DMA address for this allocation.
-@@ -1185,7 +1164,7 @@ fn drop(&mut self) {
-         // `cpu_handle` is the opaque handle from `dma_alloc_attrs` and is passed back unchanged.
-         unsafe {
-             bindings::dma_free_attrs(
--                self.dev.as_raw(),
-+                self.dma.as_raw(),
-                 self.size,
-                 self.cpu_handle.as_ptr(),
-                 self.dma_addr,
-diff --git a/samples/rust/rust_dma.rs b/samples/rust/rust_dma.rs
-index c84107e5b2c3..1233aac8fe23 100644
---- a/samples/rust/rust_dma.rs
-+++ b/samples/rust/rust_dma.rs
-@@ -96,7 +96,7 @@ fn probe<'bound>(
-             })?;
- 
-             let ca: Coherent<'_, [MyStruct]> =
--                Coherent::zeroed_slice(dma.device(), TEST_VALUES.len(), GFP_KERNEL)?;
-+                Coherent::zeroed_slice(dma, TEST_VALUES.len(), GFP_KERNEL)?;
- 
-             for (i, value) in TEST_VALUES.into_iter().enumerate() {
-                 io_project!(ca, [panic: i]).copy_write(MyStruct::new(value.0, value.1));
+@@ -178,7 +178,9 @@ impl cpufreq::Driver for CPUFreqDTDriver {
+
+This hunk removes one line and adds two, so the new side has 7 - 1 + 2 =
+8 lines, not 9.
+
+
+>   
+>       fn target_index(policy: &mut cpufreq::Policy, index: cpufreq::TableIndex) -> Result {
+> -        let Some(data) = policy.data::<Self::PData>() else {
+> +        // SAFETY: `policy`'s private data was initialized with `Self::PData` in `Self::init()`.
+> +        let Some(data) = (unsafe { policy.data::<Self::PData>() }) else {
+>               return Err(ENOENT);
+>           };
+>   
+> --- a/rust/kernel/cpufreq.rs
+> +++ b/rust/kernel/cpufreq.rs
+> @@ -648,9 +648,15 @@ impl Policy {
+>       /// Returns the [`Policy`]'s private data.
+> -    pub fn data<T: ForeignOwnable>(&mut self) -> Option<<T>::Borrowed<'_>> {
+> +    ///
+> +    /// # Safety
+> +    ///
+> +    /// The caller must ensure that `T` is the exact [`ForeignOwnable`] type previously stored in
+> +    /// this [`Policy`]'s `driver_data`.
+> +    pub unsafe fn data<T: ForeignOwnable>(&mut self) -> Option<<T>::Borrowed<'_>> {
+>           if self.as_ref().driver_data.is_null() {
+>               None
+>           } else {
+> -            // SAFETY: The data is earlier set from [`set_data`].
+> +            // SAFETY: The caller guarantees that `T` matches the type previously stored via
+> +            // [`set_data`].
+>               Some(unsafe { T::borrow(self.as_ref().driver_data.cast()) })
+>           }
+>       }
+> 
+> 
+
+
 -- 
-2.51.2
-
+Thx and BRs,
+Zhongqiu Han
