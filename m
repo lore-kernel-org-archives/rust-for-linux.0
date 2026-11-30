@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796026462;
-	b=Pr8apsnnROUCLvXz32QAGr5Uzq4TU+JOZP2CrWbyg4GMbvY1dJePykc9ssANqReohac5
-	 LDwf2mRGmzzZz+kGRPPG39XZ3XEgJ5I7AMvRIp4OrJnu4VPi4s0loE42cnwcvD97kiL5M
-	 oXojsPlpsyZkseuY0lCVqxl56YpzkL+OcVNlY1XptGzAWizA9+6kmdv1Ghgb/gToktd69
-	 RiE1b9Ezq81VD0m8k7DddUUgVF3m6HEJ8Xw04vNx5qCxEkjs6FEc2hhEZYm+jYfSliY23
-	 q2p0AyFHVbNONDqYJGaRud7n2A7KU8SHWDkxkK1FRNaeDAEkTs1trNKjC3/Gh78sclQ==
+	b=uDDhtFM9iMneWNQBFUWCOVpVB65/D8GuMVNQZddBIPxw/h4JFccH3fsqHhYz2K3GzHN7
+	 dNz8FpsrgkJrNvsQuhYcSsGJxcE+TUVJw0ZLzJOzfFKr57EO7NWTBkc4ZUgzZTlxIHvIX
+	 Dl1+3oDhkqOWnyRp7y2NY7y6X233BcRurCzLIogQlPigcBbrXAxxH1lnuhCxZQsLX6o2J
+	 1NqHwPlVKp5uP8ST2pNVzPiuYpI1WNA6p2yO8jWYmkpAVjF3Sr3d1oflt6YKQ+6xxiiBu
+	 v69V63UeKwNlFL5t0IBB2qGY3x09Hgq2VpJWHsyippuCUlpqXZDfsu8MhMoFWqk+YHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796026462;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=EqubnblqKH4vxnVwnYm2rRYVXauPbMNfUXD7kaW6WCM=;
-	b=Twi0jTHUSr3lD6gZvQXaBinIODHnHrOp1SJAqadtsWafYPSZfO74DVNJ5SDDg+j6aD7q
-	 C47iqn5mjo6c8wz1/QDowFp7VMKl0jC/xX/5cKNp7Yb3+tAbnEKT8hYnq1NUtwTVq70a7
-	 znXvjRZATKwwtzdkJLk4iGzgCwWTh6QXl7KmpL8fShzJiMUSwgxTmD5Hrq9dISXnqFmln
-	 cIszBPqjhlDgYD8oD87IP0EFu78y7xVwLBkHVDWZsTTkbmhFFj1rNZg1tqNJ3ZUDm9CRH
-	 4AhUNf/YVHxlLjlFVm4cTur2FXe3YUoOv36WEa6Q9WUWlfqQsATcSymtJTnLmNJSs5A==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=84PQhD6EIBO6Ap7UihycCYpmr5MEaG4XidWBIZXO4GM=;
+	b=EeRfllALXusTNf9wrrjC7AUPTiXyZ2/H7+api1uc+MeBg3mcHpm+z9+3ktmgbInVbBt5
+	 GMYvzoxjpCW+5nJorKiOIO1DMzXNUCmqUz5MvUnEPdG1Hue7Z8awlbCG8mCfK2pGi8R3/
+	 XgA+SkbdfD4F2f7o56RE14CzRWbojbIEavC+eMj5k/dBmprygjR/vgiuE+xp2zoRPkJos
+	 65LBE3VINsEuxJGKK8xiERQTcAqcdf4gjzqIdbLeITk0tJXTbQUcYESWtuhRPCxTBTlFN
+	 v7JKQum3LtiD+AaeZ4hgArFH4UOr18kIGqxM+YqOgbVMFRgjcmJNtsqdlP3EMEj/H9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nNTMTPgh;
-	arc=none smtp.remote-ip=209.85.222.172
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qp2LPrt1;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C9F606A31C
-	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 08:14:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5C9F606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B5F606A320
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 08:14:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2B5F606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nNTMTPgh
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-949664ee41cso1067043085a.3
-        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 00:14:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qp2LPrt1
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9495d543b91so617329785a.0
+        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 00:14:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796026459; x=1796631259; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EqubnblqKH4vxnVwnYm2rRYVXauPbMNfUXD7kaW6WCM=;
-        b=nNTMTPgh5FRZUNugn7v5Gq7dDfC4Q38GqZk7mobMVbMg/vI7spJchdFEyrqcS/ftjf
-         rmFRFf9r+SDRTEjRahhr0O2fA/UzkVD3NI2qftgRbcd8oHVjt+iYsyc0sOuXk0R6t+48
-         eE9kIeFkxGUF0u9D+nSenq5EhKq/5FQAAUmHS0tEERsxhPtiBdbQiV1uljUNBduJ4lsu
-         UelbYXIo/0tHhcZgtTN9XRXNxeozvxaNjDGvanG+45fKPYkeFHJLe4U5o8j6xOwihJFo
-         uYp7vHA+ooTp9oyrHg8+GzWWZfXS1men1a/vE06iRpCwSdDv+kQenVk3oMoAVnxeIFaW
-         Cw4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796026459; x=1796631259;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796026461; x=1796631261; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EqubnblqKH4vxnVwnYm2rRYVXauPbMNfUXD7kaW6WCM=;
-        b=i7aFFY58g3h9NpmPdUzBGgppRd+sl7WZfe8HIUnBZzx33iTUCkZhbqGJSOdzQsU1Gd
-         lngW712y9HOX3a6i9QqbRQO5BPo+z4qdYzwpxmimiolmaofO5zs0C1e/I+yJNafdwN56
-         hhXvwdxLDMx02iu0ME05wV3CfTYaBeEjAroEjS5Bxe35I1NF7TC4JGiDgReQS75Y1ZDu
-         Gkn1YEIYkFPnmmg6/NktvUCU0sR8TD0m29aX5b3Zm9+CaKkx8cwkI5NxFHEP6SmJcR4J
-         0gkwFAueqDBGN6vxvkU3u2Qg/UexIErDUrID9oqkppHO50IF7CSkAiP8g2n+TmJPWU9+
-         ekkA==
-X-Gm-Message-State: APuU4Z9p8jjwdVKSywvQ0AW/3W9VaQ83wgzPKpOESYo6ymniwIeawjBV
-	28qFrkyCTsvDLcxa2Ec5NfjNP6IY3WH0sRfTg7jWqZaE5u+h9RH9feWf5kNWykh8
-X-Gm-Gg: AZFdTZcxSJrruItSydVBRjpLDzQuiCtyvFQofRdPio4p5DrgL6o7esbhqeksONjSV7D
-	VBjCAtTDZ/khhE73D/u5NGN+y0zHIUapq5AGaONRUAqDBTfZu+5x+UUO0ItoW8eAMLzOqQGYw1M
-	66pyRbwwra873JPB/MBdqO5XVODSirzzrlFXaW1WC34vUCRDop3ZcyfTAMcsfmnBi4qDCKuw0R6
-	ou+PjsCEmLD5j8nr941HGfTgm5jLPTjzT7VFfBbe3DWVW0/dyky2UUuK/XdWArM0o7yOxZZvghH
-	N61yULETHmI2NBjndAWM1Yp/xO1psWShrqwZtsUpYdtOTcHpMaAeaCi8f3nPe80Souk/RrC9CPN
-	jswPR7TZwo0UVOGPiF2nOF4ZTw6mKUn8zprZzX2iVF7OvN8Utk9at4lp3ZGWI6iAsbdDb+v7Cz6
-	D7eU8WUdW9gCNpiqOxHees8Xxj0LXICN7hPvtAJ0wvYBzBQcQ/HoPQK76Z+nBw+qKS7CeXK09ww
-	xplEMt2zVB5FQAP6Re9QqUkSP96rI09jQEo/gXer4CtLuE7dh4Mdvj0uVTlKGAHpFS9uZHbaVow
-	sjbt2UqyiB4DSW/3BE9HweJtSBFqCKKtR0n9MbsC52NvhryHN/XgzOQUHT9ZKLMt5E7ZDfSwGAq
-	2ar4wYyoNILRs+NMXbiM7c1wFNcMgudA24jjtVsgyWMWl9dnO9kktDm7IfI9L5EYfEN8=
-X-Received: by 2002:a05:620a:4446:b0:949:6574:f367 with SMTP id af79cd13be357-949bac8c5a9mr5875759985a.80.1796026458787;
-        Mon, 30 Nov 2026 00:14:18 -0800 (PST)
+        bh=84PQhD6EIBO6Ap7UihycCYpmr5MEaG4XidWBIZXO4GM=;
+        b=Qp2LPrt1FIQojSvZ6BxY4r3SGxtyWiZC3CctJJDA43/Epjm/cssQIm6FnUvBt84MmN
+         5WxjY1mBNmfhxT/zcfg/cdoNPA2E9k4Rjw6y2DwUy++B0QEugZXgJc40VScH9jHJ1Fbj
+         vch4FSL8O2QeUYwI8LiDa/aoxlXjKzgwQNMefHEnZTtBlMHbWat3BXnAUk3+jaxij8Y4
+         FuBJ3f45uqC1KixoSO0+XSdhbf+Z5C12syPBDOezPYHVVcwFM4zQQOSSb86VuF3WiFnx
+         df/zxxdr/kQKzruuwRRWRVh6q/96BKEnBUj106E2mjJTsqenlXl4o0ziI3NaOiITKIhn
+         Hipw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796026461; x=1796631261;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=84PQhD6EIBO6Ap7UihycCYpmr5MEaG4XidWBIZXO4GM=;
+        b=dWHIchomryhpX5EUdUoaB82Fr8fE7rtqtzUUj/t619RvQCV4rYtyUjWps6rlcfE5xt
+         YJiZwWh4pZU8iLmPTt0/JQjXQcy1wG/Vo72s6px2ztDDNb/V7SMavisSkSJnZFCz0MAI
+         Xty8TyLGyXY9uSk7drUJqumwvxmfGwn3K1X1YNApOtILPqvbNTodKaKu0OW4tp173h/I
+         fYRAhg9XLBMMEvuUOFdu4QP7SWZo/pH/YVbsIfDipPectToqsgIJ2t+Qaz5mE9lEP2Rt
+         b10mjXR7N132AgJVdb41q8yGiamZyb/bHexlvLkW2PX/nrIJidzatb0hWNz5VQLBv0Q+
+         V0Eg==
+X-Gm-Message-State: APuU4Z8mEdd+00SuFVTzEutYLnbQ9JB2hzfa71cMwDtjHlEa/2yncIhN
+	xgz5kLyoUKp5LrrCnzi3Nl+vlgxHelImdv0gXEoet1exZhwEcy8fxJ/GSIVBQ0se
+X-Gm-Gg: AZFdTZe4cKP9MrdM22az6XBXb8UOZwmEoM7jIEuMieCZFzDIZDu8+GbtbGQKfRRDssG
+	FwJGfyedvkgD96PJEbz0VnkiF8nnEzyyeD5E2hlqAThlTKBZth1RyYI7R49UT7acSBGKoBVrXJ0
+	KmyBY3Tzys4igPRCImFqNuxypj3xSJP2dMjhvBoVwXDfJjR+bjOlBdnhXu1cgZiAFFN+vO4r6C3
+	GeJ0sLDjbkvoG164p/38ttW8hkZ3g5XhedfiqiBVznbnQXtRNsPxR7BNmRYelNGXTS4k8dK1+vH
+	25iVuIDfo19h83LfPb/U4YICcvSUELmE1AQw1+OcDJgBAh9wh2EW+q7LM5DIj4jsrIqTrvA7C+J
+	rGet1XBW4FhsoWQfweYXk2nVUDNDzpTHc4xIb0SO4t1aaEsW2EfTpWwBCoYqi+VqAtN8ZtvY0Bx
+	3gvyjdrZOH9TMNVCmDRpQq2XthgE/uojrCOf+UHPnV72wTzguJRH0myiFNe4+djL50SkBLJlOOt
+	NNEifUYbZnt72tY1Ac0KNBAFY9iDkkS+WuLFjCMXyjONS7boNQae03nR+q72QlsXj/B8Ufgo4X6
+	gBBgibNi1hCDJatfxkMffplg629w4df/TYZXcm5Kiclrp1L9kGA101+gv+uISo36wgQYmKA0aIp
+	Y2q8IJOJuF5Roo/sWKLfP3OXeiA17U0H9V0SzAWw8zlPyeQ==
+X-Received: by 2002:a05:620a:29cd:b0:93a:2611:270f with SMTP id af79cd13be357-949ba9baae6mr5896277785a.13.1796026460871;
+        Mon, 30 Nov 2026 00:14:20 -0800 (PST)
 Received: from ArchDesktop.local (w-md-584f3aa9d2-143172-1.tingfiber.com. [64.98.249.166])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb424fa6sm2457456485a.40.2026.11.30.00.14.18
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb424fa6sm2457456485a.40.2026.11.30.00.14.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:14:18 -0800 (PST)
+        Mon, 30 Nov 2026 00:14:20 -0800 (PST)
 From: Boming Kong <michaelkongboming@gmail.com>
 To: rust-for-linux@vger.kernel.org
 Cc: Boming Kong <michaelkongboming@gmail.com>,
@@ -94,10 +96,12 @@ Cc: Boming Kong <michaelkongboming@gmail.com>,
 	Tamir Duberstein <tamird@kernel.org>,
 	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
 	driver-core@lists.linux.dev
-Subject: [RFC PATCH 0/2] rust: Add compile-time overlap checking for bitfield! and register!
-Date: Mon, 30 Nov 2026 03:13:56 -0500
-Message-ID: <20261130081359.158313-1-michaelkongboming@gmail.com>
+Subject: [RFC PATCH 1/2] rust: bitfield: added optional overlap argument for bitfield!
+Date: Mon, 30 Nov 2026 03:13:57 -0500
+Message-ID: <20261130081359.158313-2-michaelkongboming@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130081359.158313-1-michaelkongboming@gmail.com>
+References: <20261130081359.158313-1-michaelkongboming@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -109,65 +113,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This RFC proposes adding optional compile-time overlap checking for
-bitfield! and register! to reject overlapping fields.
+Implement bit range overlap check inside bitfield!, set default to
+true to stay the same as current implementation
 
-Currently, register! does not check whether user-defined bitfield
-overlap. Accidental overlaps may lead to unintended modification of
-other fields and introduce driver bugs. For example:
+Signed-off-by: Boming Kong <michaelkongboming@gmail.com>
+---
+ rust/kernel/bitfield.rs | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-register! {
-    base: Region<0x1000>;
-    pub CONFIG(u32) @ 0x100 {
-        7:0 mode;
-        11:4 index;
-    }
-}
-
-Modifying either field may unintentionally affect the other, as they
-share bits 7:4.
-
-I propose adding optional overlap checking to bitfield! and enabling
-it by default in register!, while keeping it disabled by default in
-bitfield!. Users can explicitly enable or disable the check like:
-
-
-// This code will not compile
-register! {
-    base: Region<0x1000>;
-    pub CONFIG(u32, overlap=false) @ 0x100 {
-        7:0 mode;
-        11:4 index;
-    }
-}
-
-The validation would reuse the existing field masks and be performed
-entirely at compile time, introducing no runtime overhead.
-
-Although some hardware registers intentionally provide multiple
-interpretations of the same register, these could be represented
-using register aliases. Mixing different interpretations within a
-single register definition may make the code more error-prone.
-
-Do you think this is a useful feature to add?
-
-Prior discussion:
-Overlapping fields were previously discussed and confirmed to be an
-intentional feature [1]. This proposal preserves that functionality
-while allowing accidental overlaps to be detected if user request for
-overlapping check.
-
-[1] https://lkml.iu.edu/hypermail/linux/kernel/2510.0/05029.html
-
-
-Boming Kong (2):
-  added optional overlap argument for bitfield!
-  implemented overlap flag inside register!
-
- rust/kernel/bitfield.rs    | 26 +++++++++++++++++++++++---
- rust/macros/io/register.rs | 24 +++++++++++++++++-------
- 2 files changed, 40 insertions(+), 10 deletions(-)
-
+diff --git a/rust/kernel/bitfield.rs b/rust/kernel/bitfield.rs
+index 8d7d781753..9d9852a7fe 100644
+--- a/rust/kernel/bitfield.rs
++++ b/rust/kernel/bitfield.rs
+@@ -292,12 +292,12 @@
+ macro_rules! bitfield {
+     // Entry point defining the bitfield struct, its implementations and its field accessors.
+     (
+-        $(#[$attr:meta])* $vis:vis struct $name:ident($storage:ty) { $($fields:tt)* }
++        $(#[$attr:meta])* $vis:vis struct $name:ident($storage:ty $(, overlap = $overlap:literal)?) { $($fields:tt)* }
+     ) => {
+         $crate::bitfield!(@core
+             $(#[$attr])* $vis $name $storage
+         );
+-        $crate::bitfield!(@fields $vis $name $storage { $($fields)* });
++        $crate::bitfield!(@fields $vis $name $storage $(, overlap = $overlap)? { $($fields)* });
+     };
+ 
+     // All rules below are helpers.
+@@ -358,7 +358,7 @@ unsafe impl $crate::mem::AsReprMut for $name {}
+ 
+     // Definitions requiring knowledge of individual fields: private and public field accessors,
+     // and `Debug` implementation.
+-    (@fields $vis:vis $name:ident $storage:ty {
++    (@fields $vis:vis $name:ident $storage:ty $(, overlap = $overlap:literal)? {
+         $($(#[doc = $doc:expr])* $hi:literal:$lo:literal $field:ident
+             $(?=> $try_into_type:ty)?
+             $(=> $into_type:ty)?
+@@ -379,6 +379,7 @@ impl $name {
+         }
+ 
+         $crate::bitfield!(@debug $name { $($field;)* });
++        $crate::bitfield!(@lohi_chk $name $storage $(, overlap = $overlap)? { $($field;)* });
+     };
+ 
+     // Private field accessors working with the exact `Bounded` type for the field.
+@@ -554,6 +555,25 @@ fn fmt(&self, f: &mut ::kernel::fmt::Formatter<'_>) -> ::kernel::fmt::Result {
+             }
+         }
+     };
++
++    (@lohi_chk $name:ident $storage:ty { $($field:ident;)* }) => {};
++    (@lohi_chk $name:ident $storage:ty, overlap = $overlap:literal { $($field:ident;)* }) => {
++        ::kernel::macros::paste!(
++        const _: () = {
++            let overlap: bool = $overlap;
++            if !overlap {
++                let masks: &[$storage] = &[$($name::[<$field:upper _MASK>]),*];
++                let mut used: $storage = 0;
++                let mut i = 0;
++                while i < masks.len() {
++                    ::core::assert!(used & masks[i] == 0, "bitfields overlap");
++                    used |= masks[i];
++                    i += 1;
++                }
++            }
++        };
++        );
++    };
+ }
+ 
+ #[cfg(CONFIG_RUST_BITFIELD_KUNIT_TEST)]
 -- 
 2.56.1
 
