@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796059889;
-	b=W7GYmv7wDgeYNJhLY8eo240RumxJSD52Hv04odj0qL+mFLSY95o7qbpah101xafPZKkF
-	 mhVSvOIfW040lg/qQMYblUxjnuvxN0k9y+guZnYGQKZF/mNWtYMb+NHNKGPMSyekOHIXo
-	 S/UTaTU0zx0OPOF5TQdfsbIoRZcMm6zxcr52awqOe3eCwFtbc/vBwSJ+DCFDnt6DSVQkG
-	 h/yW5YWWIiIJCc3d35/ZvFwZDWnSjr/xbkzHLcFD0ivrNGxhQY6e9+hkpEGedAoDCQrLL
-	 lq9ttRQT8HYVT8A13iz4xlJwU9BebnKneK821k4zdokU88TM7xKjwFsEuR5lFLuJMUA==
+	t=1796061757;
+	b=esGG3NWl43eEB1LbGj3fcc3ibLgu6yIk3RjUcl9fgwCIEAgMCmU8Ki5TnpbpuXujzZAP
+	 +/gcSgaW0ldA7v5TADHrIg8qi26Y/e37o7bdKYxW2IqjIrVHLG4l1GSh5BSxagNITc0om
+	 NtNxhGdmKdA/8BqkACP0FIXVFOxMqFOog1t9YHKXIJHXKgIgdoDOTmnJewWdPO0ZTb4G5
+	 pVoA1TnCSYjXf27KeRvm4dZGXE0rxx8+0hTpJszjNY8WX3s9/eS/RlnPkpsODEpJnTDao
+	 OmbWE6q3PBe4DxcXU7bzRxlu4ZMRdOFefyk6MwnDs6Iyl7KnGlHRqBVQdR4PFKUSq0A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061757;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BcRVMOisJAxv3bIhi4sP+Zd7F0lxSv3pGE6fdEUv7FQ=;
-	b=iw/QWhkOeGVzVo0dQBWDb4oRV2B98HNOEFqk5pOIKpTi9tuQvpZmS3YSMLg9oC1Za4z7
-	 C8n24QXlwulTDTUhAfoXHLzwQSZwC1pvHlDE1W8W5cH8ojFmMub5us0sogsAExdPr3j+f
-	 au5vN13O7dKMhFbeO1zF49CJ3ABQ/hAwJHEBcsTHiu7SC1BVBOsFOLcEvbGholAnteE27
-	 zavhh1MxP5A1PMOzsFbcmpt9PyyZVKum6CviwXRoABbz8qGtLfow3Avo1daIIgZ+maJia
-	 ZE9KqeK9Cn6RWdD83hfqsMpdj1th/DkYVtz+DM02JP/scNnRKuVf9PJDzPNjbuZEeIA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=NHy7c1x4HGBK0+2hu6BFybeQM5ITO46codzEXAAUMIA=;
+	b=ORoFKbUAwCwPt4AGBXVd3KAVy19BE+F4k8t3vjQsbMeFnVIY98zrNmdYEx9TQubzGnv9
+	 BqsRbXRFcWoYmcEy8VJtDsRvdGN86fXCKx3McP2sdRubHOXK11UGcfABKlR42p5j7aCli
+	 qAyta1f9UPq27wLczguf08cMyDBNggNM8l+2GOa49xvXa8taZNnsSn41c7i5Uz9gNp6rR
+	 +j7jlXKR56TAQoJTQZYzIXb5prNQnK7OijjG+5JtH3azHyWGP33/laYZIg2TPIXUOHxoC
+	 x1f5Zdy1k7PvFzhAJUIzndDU2YudQXVKET4ISAvnBOX7UE7ExRLg61auGHwduQXPgeQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fzNl36TO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dmarc=pass header.from=uci.edu;
+	spf=pass smtp.mailfrom=uci.edu;
+	dkim=pass header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=HL3NSwch;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28815606A31C
-	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 17:31:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28815606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E96606A31C
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 18:02:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E96606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uci.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uci.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fzNl36TO
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so4650892a91.2
-        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 09:31:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796059888; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=HL3NSwch
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso4394393a91.0
+        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 10:02:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796061757; cv=none;
         d=google.com; s=arc-20260327;
-        b=IaPKUfYVncL/7Z2vq6dw2PABMtzXoylrK+ZkrNGsEMS1LwU19TDWobriScReEsHEvy
-         pEv/cINilgcQS0b775BUuRPyPOZaVMeCOyxWetASRsZ65b6YpvKRn/8uxplCgZ4lrqGK
-         3Nfi8PoZ5Py7cN4aqA1eZDIhksH08HWg19LiN2H10um65U1/KiuC3XOzyJHQ0biZrhyR
-         EWPy68oDWP0vtdJHA6+FaqYt8mxJibyAIKh76aUiO0hQT1vm750Ve/fIkwSw0FZR0qk0
-         ah+3qtCH/+BhIYBTt5yESV3jzBXawDR3RvktxlB7KpFq8pvrz/VXscI1c+rabkxaIrZc
-         Sh7Q==
+        b=MFyUFOsWx/D1TEWeq4WTzwh1J5rUXYVGZykcwR2hlJeUa0olhdWQq/25vFnpKkTXGh
+         +VX/DrTDPHB1L/hyHuOxCWin5jzUwLTae19L0nlACrtrSvMOpKAG7BM4a1W+Za06AFr1
+         GNFYSrnhYPc8p/n8c58GR4ai52A7c8sMr0pYFAmSwJTz/ioQJi7cdW9oJqTtdByzqLkh
+         s+wyLI3m00Uf+xfSRwC6otjyjbAnB3L5OaTWUDd8AKZiS+sE1McF10jIND5p4vWEnjs2
+         OtMXiz/RSlM4LMznm3J8fCMxaUi4x8NMjFPqt8fD5ynVBeYb0vTi1UG88NiBm4+1gkW1
+         D22g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=BcRVMOisJAxv3bIhi4sP+Zd7F0lxSv3pGE6fdEUv7FQ=;
-        fh=XS9xaVDZwH1gArTVLO5B0EUoK+kn4DwQYvcV0uEOm1M=;
-        b=bwrK+pPj4ZEkLIbgdZRTTprHLEF/WCZqw8jkntL2onleIagw7Qw0q0EUDarfa8TFkB
-         0FEmQtHlLwFlsEYt3a9FJ/SxUEHI996neo9Al+mToc0qleEXyT3WeUJfKmpDvk8gqKs1
-         y89SGiKB87bJQfOTcSNCapkxO2G5Cy7VEAz1zpMU7vJXR1Idi29t1/KHmn1E5agO/WA5
-         cr6ttrybpk48dn4uTxxBXdLBcZ5htKOMEXEr0KyLETDvN/7Lm5D8aremeuc+jxlQLSWz
-         3oHc/mOZjimiLOxpuXSNPe+CeztzIvtkTBpWwQYx0kDxTORD4OPhlOj4fhEMdFDv1GHE
-         d5OQ==;
+        bh=NHy7c1x4HGBK0+2hu6BFybeQM5ITO46codzEXAAUMIA=;
+        fh=SHYAfMPG6STIZs4kcqHmMdPohagl3fA1M0bLnSwZWNg=;
+        b=SZTKM+3sVMNIsA74q7W0ROyhAUHJ8D6DgvcT9zNwbsP3KTA7Z2ChSdvSTCHlpD0YiL
+         eLgPVTGb8HgmEWDSpf2skYXwTIL/4i2rFltAEw1GtTZ0UynwNJ9WLV1Abqgi8ioGLm8J
+         0WPSX8u9LeBzwlHxaee5792eYysDlE1f9dBStInJEpQLjeeJNYfuswwimsZ59HICWZkw
+         mEz++CO3d4+qxht/FNW/P4PBaQmT3xk/l5E9yNNqlTAIAMpzh2u15FKQ2XAHazJq5T2t
+         DUmkgJz2Wm8IG6mFL8d7NhzveMWbdE+cJDuunziu7XKH54EfL5jcDD4+U430lmyzyhCe
+         j/kw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796059888; x=1796664688; darn=vger.kernel.org;
+        d=uci.edu; s=google; t=1796061757; x=1796666557; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=BcRVMOisJAxv3bIhi4sP+Zd7F0lxSv3pGE6fdEUv7FQ=;
-        b=fzNl36TOwIfWvhiNnJvtCYHET0kio/T+81InMWWiRvdSL0DmKD5TJn9hnlV2MVE1sP
-         r7zTr5hQe6jrcPHmBunnNQCbC0J1AEo7U14fB+GGtRnhnoOMRrYpThrFPPIfFOwzFkcM
-         oCk5z9dIuEN7zThsGHySYy+7CA6aMtl/oE0rqYAqVfjHtkiri3ePjIe+aGuCpWA9+4Co
-         2IZd09Iytr57obAYcbzOgRB9blaJcAusK4Ee+FOM1g01kcH4sH8EaCJ/slPQtS1EvgQQ
-         /X4Nt2JNJu3m7y45KJ4WVGgKfhTY+HePctGVPo8FOQvKjZcA9Waxaw5gVLoNOoWpr2xy
-         GQwQ==
+        bh=NHy7c1x4HGBK0+2hu6BFybeQM5ITO46codzEXAAUMIA=;
+        b=HL3NSwchQAvtZkoKUvgduV4rNHBys0/tLy7+rEbBu0kbraIPZmkilvNY9UaV76R8TT
+         /MxmLEjNSUMyzgHfORYaRrxCwdkhNatWX36zmSqFjfZyHEPRUJH37Fuq7h6smfsvnbGD
+         UHpKbgx+EsG1f8ouxWOq6wNKsf8qjyUOl3YBgf+DV3tB6KcK5MpVZGTo+MHQCsSeCeuc
+         +J1FmEGe/kfOhFukLL1vSpyXhkWV3DpSVE2HYLsdzS80N1cznYehBEf+pofCg197Pub8
+         QyGwhy66s+4Z4/Il8ZYTrMZohV4bIt3xqSdSmnW+GV0WTTitOctdvnYK3JcF+Gj/TgRq
+         sQfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796059888; x=1796664688;
+        d=1e100.net; s=20260707; t=1796061757; x=1796666557;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BcRVMOisJAxv3bIhi4sP+Zd7F0lxSv3pGE6fdEUv7FQ=;
-        b=u3O2L7IBlnhMjsci5S+nyFTjqHsfojKW9z5iKJ9FdcNGRmi3+jTMWK7K8G5bG78O60
-         8gDmwevLTLV2NLnTCnjW5bc0xhZFo3KZCGfIQjw+NTlPUbau87IwIwA/sjsqmYSgpMKQ
-         KEgk/Meb39T5e0JeLjXVTurpU7aXmWWN+A+QpjNBVx6FeQ2XtAGDwqIEyWnUVjaHewaR
-         WBe3MZ0C66Ng+v9M166xlHI4ashr/xrKUEgKggPVYfV+TRufazimrnPsm0sfVlyQ1kJt
-         aCRTuwEB7WaX3tzYfkontYctHm766roJuMFfDnU0yJHU+qkwOB2U/tcCqNtz8omtGawC
-         xufA==
-X-Gm-Message-State: APuU4Z+y3Lr/yuRaajAkJx3a7hyG7Vmbbd216lK7OzUY/zRWkIzanqd0
-	Kgbfa0xcYRWVv94IU2sAPjiZaKLH/nRi2kCjupXj20Y3vJiP3mlM8GBTQallusKxkeRSS91i1xx
-	aOUB4eN5Jqxgy9VlDxrF8WVTjOwOj9Dk=
-X-Gm-Gg: AZFdTZc39VYNUIsqhiHiKqEubADeIsg37W5Xrh13mD9epFdzUOuyG/3+y8QH4KmCje5
-	hxvZoQ5A2eLfMff6p9vJ7sQvUslLkCEHMf26YSBEtz+Tzrgi8L6S/uOtKQiBWPssArGeOPhryfl
-	/95kijVB6OpaNVChv09V9oGDdt8OT482HR6Fve/7XVGgoId6Iuc6HrayyspyzqISgN3gUPJAgYf
-	tbdMvm2LP0uuBlgY9lZ0D/CVgXQdHtobaRscXw6YZcOraprFePmiiW/yxPqiu21CFyqm2SVLYuC
-	yxhrlz1aILhWqMZUo0me9j+/i07vxp/fxDQkJXuHpmhUIPzliBD3Fsujm5VP3Lljn8+sJOBEZY+
-	gdBKNA6Bez2gEq72RmrdEIpzj4JMnsZqGakWNPNBa4OHMnoIaXGxXu/aqPUsvhEnEwV8s
-X-Received: by 2002:a17:90b:288e:b0:3ac:7556:8eda with SMTP id
- 98e67ed59e1d1-3b41c9cf219mr31037397a91.26.1796059888106; Mon, 30 Nov 2026
- 09:31:28 -0800 (PST)
+        bh=NHy7c1x4HGBK0+2hu6BFybeQM5ITO46codzEXAAUMIA=;
+        b=Qc++K79toSIWNmMClsaqSr/JsDr9/rMNEbM3UULJcw/WZMY7WygWpCxmjmQCzQWiQF
+         GTvn6sxdaPzUpDYCIHrlsxNitANf0DJ8TKAZIaa1LMTIpfpXR69ftlCYO3HuMiPItgfC
+         xcr+AxX4U2mnwSc/fubAywjfZ0xfPqeVM5VUf+NM7z8f4DMNE13H7+RwuWj9JnYr06qP
+         KjPFG77e3PWHUlqGGUVlCl5lcYzwnAH0bv8XYbAnhymyHoflTWi78UpOur8U0E6DeAox
+         zHbp/lC7GloG2+YkHT9M1ihF/a+l8srpEgBcwLqTZjjBDy/iRgTRwGZLjf03LEvOgiHf
+         ujqA==
+X-Forwarded-Encrypted: i=1; AL+hErElp1+WKSLQfiDuE7yK2FtPD/z1SaJNw0lIaPOl7vUi0pXkYLv16KI8/0e/VNUoMaIomuol3+dBWifFceK5BA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9GYCuBAMP8OXws4eZjE/t94TiroG5BCbTVOWS/5a6Ysb33N+Fk
+	UCid3bUDnqN2zbvC86sZflEQffk0sQ6FmYBfHCK7A9gWtj0lgbrrRFkgb08vFqTatMnunWLWuNy
+	bfNnsiR8mtTXXP1gb5X/NPkmVvlNybk70y2YagaFxag==
+X-Gm-Gg: AZFdTZeop1wMqw2d3+gtEsTAfyEWB0+9aIhdczy6WDnxYpCL7hDPlkmGKHjIvQ6X8eH
+	VSPIfy4fTWHaWDQOIhw8auPsKL23U3Gtg0jotTmwrY4gOpPdjm1gnVIHNpo6NFzIEouD9Y/325p
+	ALNixVPbXLLiKYOg6F/emqb1mU7iun7eappK+TrQDCB/+yo3/WBKUO9I/3jMvWalnLAm0e8Qy38
+	V9Sh5M8tmZ5pvTKef8ja1ql2DuSOpWIdLnyzhGAri7Y1Q5fStN2ciueGC7G4nXpJwjUo0sWXpxA
+	XaPhxj+gXvjQYax2k/WwU2MszmKMdI7QkRw3ctDW6mqJMFCG5QV338vE9pLiRa98VtW0G75GVK/
+	NvQ/PhUTtTyMXPdGN9b/iUrih7j8riEKAqGS6hVDO6eFxGq95SNbWFDthWt4B5SUi2YVDaQ==
+X-Received: by 2002:a17:90b:164a:b0:3b5:a3:442f with SMTP id
+ 98e67ed59e1d1-3b500a34654mr18190140a91.41.1796061756538; Mon, 30 Nov 2026
+ 10:02:36 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -103,99 +104,28 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130081359.158313-1-michaelkongboming@gmail.com> <CANiq72nDMi8K6cMww6kGx=jOQy5DsMU0cQUZna41yOcZjZKPMA@mail.gmail.com>
-In-Reply-To: <CANiq72nDMi8K6cMww6kGx=jOQy5DsMU0cQUZna41yOcZjZKPMA@mail.gmail.com>
-From: Boming Kong <michaelkongboming@gmail.com>
-Date: Mon, 30 Nov 2026 12:31:16 -0500
-X-Gm-Features: Aa3M54q84WF9NS9K67t0BMyaxPegv6_6wvYP5C9JX_Sau77m6T7TnbERgKqz-P4
-Message-ID: <CAPmuOwD=Rnp763aKKbY+pgt-FVLpGCS3eFt6wLtWy8PqdZKhyQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/2] rust: Add compile-time overlap checking for
- bitfield! and register!
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: rust-for-linux@vger.kernel.org, Alexandre Courbot <acourbot@nvidia.com>, 
-	Yury Norov <yury.norov@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	driver-core@lists.linux.dev
+References: <20261128032029.9516-1-pgovind2@uci.edu> <DN6YYRN9LCNA.2B6TA03Z7L33G@garyguo.net>
+In-Reply-To: <DN6YYRN9LCNA.2B6TA03Z7L33G@garyguo.net>
+From: Priya Bala Govindasamy <pgovind2@uci.edu>
+Date: Mon, 30 Nov 2026 10:02:24 -0800
+X-Gm-Features: Aa3M54oGJnud1hOCjUov4rhF3GUDK2_D5Ohvv_mUCmOSN7_o8pAC9MFlxeGnvjE
+Message-ID: <CAPPBnEa7jG9jMJaF1irnQmBQY1LOs3y3ZARAtnKm_AZzUOjceg@mail.gmail.com>
+Subject: Re: [PATCH v2] rust: pwm: reject over-aligned driver data in `Chip::new()`
+To: Gary Guo <gary@garyguo.net>
+Cc: m.wilczynski@samsung.com, ojeda@kernel.org, ukleinek@kernel.org, 
+	boqun@kernel.org, bjorn3_gh@protonmail.com, lossin@kernel.org, 
+	a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, 
+	dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, 
+	acourbot@nvidia.com, work@onurozkan.dev, elle@weathered-steel.dev, 
+	linux-pwm@vger.kernel.org, rust-for-linux@vger.kernel.org, ardalan@uci.edu, 
+	zhiyunq@cs.ucr.edu, dzueck@uci.edu
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-(Resending as plain text, the list rejected my previous reply as html.
-Sorry for the duplicate.)
-> Hmm... Why would we keep it disabled by default for `bitfield!`?
->
-> Alexandre said it is a feature, but how common is overlapping expected
-> to be? That is what should drive the decision, I would say.
+On Sat, Nov 28, 2026 at 8:03=E2=80=AFAM Gary Guo <gary@garyguo.net> wrote:
+> align_of is in the kernel prelude.
 
-Hi Miguel,
+Thanks for pointing that out. I'll fix that in v3.
 
-Thanks for having a look.
-
-I checked by temporarily enabling the check for all `bitfield!` and
-`register!` uses and builds the tree with the Rust drivers and samples
-enabled. The only place with intentionally overlapping fields is in
-drivers/gpu/nova-core/mm/pagetable/ver2.rs, where:
-
-// Page Directory Entry (PDE) for MMU v2 - 64-bit entry at levels 0-2.
-...
-53:8    table_frame_sys =3D> Pfn;
-/// Table frame number for video memory.
-32:8    table_frame_vid =3D> Pfn;
-
-I also found a kunit test in rust/kernel/bitfield.rs called
-test_overlapping_fields() which explicitly tests overlapping fields. I
-assume it's the intended default behavior, so I kept the check off by
-default to stay consistent with it. But I agree the check should be on
-by default, since the majority of bitfield definition don't use
-overlapping fields. I will do this in v2, and opt out the `Pde`
-definition in ver2.rs and the corresponding KUnit test.
-
-> Please use lore.kernel.org for mailing list archive links, and add
-> some context of this context to the commit(s) implementing it, ideally
-> including Link, e.g.
->
-> Link: https://lore.kernel.org/rust-for-linux/DDBW1JYMK8Y7.37R0EJR5VFEO4@n=
-vidia.com/
-
-Will do, thanks.
-
-On Mon, Nov 30, 2026 at 5:35=E2=80=AFAM Miguel Ojeda
-<miguel.ojeda.sandonis@gmail.com> wrote:
->
-> On Mon, Nov 30, 2026 at 9:14=E2=80=AFAM Boming Kong <michaelkongboming@gm=
-ail.com> wrote:
-> >
-> > I propose adding optional overlap checking to bitfield! and enabling
-> > it by default in register!, while keeping it disabled by default in
-> > bitfield!
->
-> Hmm... Why would we keep it disabled by default for `bitfield!`?
->
-> The commit says it is because it is the current behavior, but if the
-> check makes sense to have by default to avoid mistakes, then it can be
-> changed at the same time.
->
-> Alexandre said it is a feature, but how common is overlapping expected
-> to be? That is what should drive the decision, I would say.
->
-> > Overlapping fields were previously discussed and confirmed to be an
-> > intentional feature [1]. This proposal preserves that functionality
-> > while allowing accidental overlaps to be detected if user request for
-> > overlapping check.
-> >
-> > [1] https://lkml.iu.edu/hypermail/linux/kernel/2510.0/05029.html
->
-> Please use lore.kernel.org for mailing list archive links, and add
-> some context of this context to the commit(s) implementing it, ideally
-> including Link, e.g.
->
-> Link: https://lore.kernel.org/rust-for-linux/DDBW1JYMK8Y7.37R0EJR5VFEO4@n=
-vidia.com/
->
-> Thanks!
->
-> Cheers,
-> Miguel
+Best regards,
+Priya
