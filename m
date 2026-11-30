@@ -1,80 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796036707;
-	b=CYUk1sAnUY9ho/ECOeac4ZNBeHPd1Wz1+ezDTzrhdpue8D5vF/7zudF51K4UB+lC3++6
-	 obrLdW73JlqznLZxas0YXKgC63BMPxVQDPibSK02PBciXcRl8Nzu/yg3rqs2QrTFaO0+K
-	 LFpNpVFi2qS30pg1/R+0MG/3gDKVgwX48lJbolPZJR8K9rgQI6tECWZvLcmYrL/R+4Bd6
-	 7B7GKPIlKh4xIcs207kwlD2iaVmq/qQcXeEX3+PG0RlIMC7xSPhilUk389muZOncVrHR0
-	 ZSxDpPSRX6onkc5fSV8/ti8KdC6wPp4kpKmuzoEw6IassvRGT+VCSTWPGfWqcHIMPyQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036707;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=GJdlLwYDSA35X0xibJejdNA4J3lPq1AFa7HXoHP+bD4=;
-	b=L6ZrUz3MImdDVfhqXAzdiE8Ds+KskCXw8bnHJYS9tP7uGQatsfWMUpfJzKF+RR8cSTAU
-	 gsdtrJUnx05cidhn/BkBNXX0k4uCHu+NE6vSHfyFHYjqvcNtnynqC8JYOsVklwB0zQ0HN
-	 tWlmtPzMVAhjg3wno3lIGw635sCbTAvDypfYJGCdvYj7Dn+fOXEa7DAxwctgonP4l4D2R
-	 bWGMAiUdeKOwr/84dYSd8aDqA24HsdgExpHOXp1timgdf0T33gvMexI6miqq2Y1pCmAWr
-	 /KvXRq3UsJN+o2yU0sDbKKV8P5m0Pm2FYEre6S66nhrDmzkaCuVyjXa8VhLGExbYnEA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+NCW70M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88139606A686;
-	Mon, 30 Nov 2026 11:05:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+NCW70M
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796036707;
-	b=F2EazZfE7yehhKyVxaMLE+vQCLbA+eKWKOGLTntmnwZiyLfNc3hXEt0vtrfP+niMUtGc
-	 mDl1acebZkIduz8OWDWqgxmtzEGzqF1pLQAlDu/bzTZRUtBdVNkQgqP8ibRlIN5Gvs+NT
-	 erFYj5Bhr1JD5Jx0rRrBLmMV/6n9S/iBa2u0vyGXp9LQPFvKx167ZaVuwaYBuX/tgPu3Y
-	 54nvCliG7pCVrZafo7z4dxj3yB3gekbMqcPij6o3irxOan7W2UC5ROYvabIHJNVSbirC8
-	 fdI88+10JyePCbZ1KjaMXy1KQF3+GqSJ0syAWeC80/QVnHbDjsQxwja0EXV/cSN3Xew==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796036707;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=GJdlLwYDSA35X0xibJejdNA4J3lPq1AFa7HXoHP+bD4=;
-	b=bA7vivi5fdPJw+ZErl4YHwkS6swAAxi6TlKyz87MooJ+OK9PQBZAkPdlwF6h/qGD/uL3
-	 bSw8noSNf0dfXmMKTne2fXGQOcQ+6R+JATif6vJ81QxhuylBhjckWYgs+xwrAyfS87grI
-	 b6rOtftM62pkD2Z0UPTVwoVSeglxBZuxIQkOgjQ7rOEkA4fCGB+tOXmd9qMV5EaiiBzaW
-	 40kvO+W6gbJFp8borVw++SEPwdWxRaoTdJcARAedq88BQG5dAtV+we506nSHtE1U//pTv
-	 IxXOkOcimtAT3rF4QSwPhRaUxQ+3VJejKLu4LthxcrYok3rtEQN4qQ+HtsFy0EPALrA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796036852;
+	b=XW85l1CyQyFb5by3vEihxEvs+Ft8tA93VBZUSbcbbTWB+go6dcbnFqN1JtZVUnu6pdJc
+	 ormGuOcWD7ESVbvzGR4KEkZgvdSRmoAUGYbu3ocGZe7KxvXIWaUNy/MolsajaJp0jGJr3
+	 w1iEtxVwAZ9Ag2y7bQ4PGJwx4wRwaUInPHtL6t2kXycg0Y9WfJyX8SoeMW/etADM3kKuK
+	 ThK/wICisRPdiKLr5CKEwxyOGxo+b6lqPSuQtk5naB4tKnbKKm3dutIn5KqXzlqlTInnZ
+	 l0EbXX16l8x1g3CcMLUblS7Rtb2vsUwovb4dgnLQA2OZgqDRjLhfkERkIqbHzgGxm+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036852;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=hn2oBzoa6hweM/B1RRLvaFDxqDHaionK4om2KQ7hPcs=;
+	b=4lq4RGFulViK/sXYFvJ8f08B82w1Y8TPPJ2OXB+QAvEzJOJl55ebOoxBXGaHdu2f8kOH
+	 84XzlNb4uUNlErKE6b0yrfQZZhrS3arnNSUkwVIgohFEjzf9xiLTaxDdqW96p5h71hWMS
+	 zb2Ms25uXTLuMaMmIcab70ymMQoPPugriV20wocuJTaV0C45VZwhxeb3lV16JPD7Lo6XX
+	 8rlgREebQEhEsoVVWR0TUqhWyCTALlZjORDxJ6ToyPRG05sRsxnkCx0+l1N/IhlEjfKBx
+	 TbhvkSLVXl2jV9lLUqx99jhZPuAQ7U/Pff0hL+TSgr9UCc8QwzFiylcGByB1Emr0SKA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="WHh/65oL";
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 982EE1F00924;
-	Mon, 30 Nov 2026 11:04:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036706;
-	bh=GJdlLwYDSA35X0xibJejdNA4J3lPq1AFa7HXoHP+bD4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=R+NCW70MTfeotMDTO305L7Jgt9mt89PhnTiQn/NTPZKeLRXOnQFIDeQA4ZflGiUc0
-	 soMRKN6MUN/qUSscPavBMuh7WPgOCY+Etwy9Xit3DdTOOconS13uwjfhzQIhyEBI70
-	 FMrdcxLOA3ogzGNTi5+l/yAtWn/VGxpaPIKUwdZGIh868NfKhm3vDNI0V7mp3fDEKM
-	 hVdwHs6vSMmEbQa52XEMItSOrS0dmeg99IkDcZUJPOzS93EDtmIy+/StsRbYsgA6e+
-	 iR7FKwpIqO33rIWpeX9zmAp+CrQzszVhmCX9oErWyUmymn1zF9ayqKeesOTR6iZyuU
-	 m5J+w6pG8CAHA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EFAFB4E7D3;
-	Mon, 30 Nov 2026 11:04:55 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Subject: [PATCH RFC v2 0/2] block: rnull: Fix hole reads and uncached
- discard coverage
-Date: Mon, 30 Nov 2026 12:04:46 +0100
-Message-Id: <20261130-fix-rnull-memory-backed-correctness-v2-0-250755ece813@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B59606A31C
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 11:07:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50B59606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WHh/65oL
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c4163a5400eso920232166b.1
+        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 03:07:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796036851; x=1796641651; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hn2oBzoa6hweM/B1RRLvaFDxqDHaionK4om2KQ7hPcs=;
+        b=WHh/65oL9w1J7ahKOCqLsooVCteEc4Aa3qvFcY2z6tqTmvYm4jWxAaWZ9xwO73auVH
+         2ojc7dYUHbm0Vm19AXNgyMbDcQ3RLEcKZy4I4V8D0HDqgip95ktVtSvLDwm1ly9HKrza
+         ZmB+k8NQW6iIjdNr4gmA/UkaTyBN0FA9aTBtshn8i1pOglsaZZiGPvgWPNOPqv+PtXxU
+         2uONgkvAF3+DttLtgK7iaH28AHZ8XwBNv96aoElQ4QNwUtSkrmaqonh4DxjSgYtTImry
+         ZGp6zm/cqCE4kowa6xOUI5sqSmLUNXELQ5PWAFqYeCqws4rn+JOoc+jEmlSutxx3oXi/
+         npow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796036851; x=1796641651;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hn2oBzoa6hweM/B1RRLvaFDxqDHaionK4om2KQ7hPcs=;
+        b=GOPw/HOvhOYSpwhqRplNiPoiq96PtR5Cc0sLlY7YCwo3LM/pjcdZ3YvhxafXV/ugl0
+         LXg8tUY+0ybbee3Dx9Nzhs/DkhUFjJbF6Yai25TGUgdGMoIvDcg12WJmKFvLwp4s9fEg
+         nRXf4hBwMx1+4RCWbJ0lUdFlhcto+1Z3o6Cd/nRSIkozO/9Mg5L9bX/djWjG85mUI3o8
+         vT02vs/f9qmv1j5oauBi+Hq9JDARAyaZSYofpji9SQfzNGID5wiAOl744KDshtUkOt+a
+         /LTTr1ibnhdz9S7Y+1BQ9cV12xqhRLRKDXFENKZ0co1hWg0EjXhPUBo7ox7ATNqg+5Lf
+         1gYg==
+X-Forwarded-Encrypted: i=1; AL+hErG5PT2UG9FqnMH6ZqQcsWPJUuXSy6m1KhUofgCQo4WtYVvjBywcQbLgTRYNqfmYHzeUjh1+n/l7FeqzwGJ1qg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8CYJiu6PIIVKBE/gAg1myRUNe9y4Ntp8KQAWOG7TuCRlRbGik/
+	OlM49PZfNuPliO91CZlz9n23s3ij1WNPTyy8UzIaekabwBsPSmbo9T+1JxefkIzT2ZM7Lv3/fqI
+	IuYjczk9Ds8t2P7QgWg==
+X-Received: from wrva18.prod.google.com ([2002:a5d:5712:0:b0:4b8:5e5b:92ea])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:907:c0a:b0:c51:5589:31dd with SMTP id a640c23a62f3a-c5155898474mr2484523666b.22.1796036850459;
+ Mon, 30 Nov 2026 03:07:30 -0800 (PST)
+Date: Mon, 30 Nov 2026 11:07:29 +0000
+In-Reply-To: <20261123171042.62348-2-ardb@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -83,69 +78,33 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAE5YDWsC/5WOwU7DQAxEf6XyGZdsKFmVExISH8AV9eB1nGYhu
- 6nsNAJV+Xc26RdwnNHMvLmBiUYxeNndQGWOFsdcRP2wA+4pnwVjWzTUVd0491RhF39Q83UYMEk
- a9RcD8be0yKOq8JTFDMm3x+euOVDwAmXpolJqG+UTPt7f4HQ37Rq+SmfdX2OBTDAoZe5XK8lEd
- iGWxztv9vsDKtdrtI82Ffh2e3bb7r8ezg5LsHPN0fvGVVy9nhPFYc9jgtOyLH9pHIMeGAEAAA=
- =
-X-Change-ID: 20261130-fix-rnull-memory-backed-correctness-a7d95f64ab7e
-To: Andreas Hindborg <a.hindborg@kernel.org>, Jens Axboe <axboe@kernel.dk>
-Cc: Boqun Feng <boqun@kernel.org>, linux-block@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036695; l=1534;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=X1fD7TBGLI8TyzzF/Xe2vK1oaFhZOi3CENFvRVqg7NU=;
- b=lMCTKjl5besbZbVtxkCg33621nnn7oE47plY+c62E9n8zmcRu7Jcz11SjhRdVrK65MNY6v5Jx
- ZYdxzBL7ABvCdm1X3Il5UjQmkv2oseN+M+Euy0yNmtolFG2kb2cv62Q
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
+Mime-Version: 1.0
+References: <20261123171042.62348-2-ardb@kernel.org>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130110729.3387838-1-aliceryhl@google.com>
+Subject: Re: [PATCH] rust: Omit visibility pragma when calling bindgen
+From: Alice Ryhl <aliceryhl@google.com>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Alice Ryhl <aliceryhl@google.com>, rust-for-linux@vger.kernel.org, 
+	linux-efi@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-This RFC is based on Andreas Hindborg's rnull-v7.4-rc2 feature
-branch at 9c0fceca4feed.
+On Mon, Nov 23, 2026 at 06:10:43PM +0100, Ard Biesheuvel wrote:
+> bindgen is used to create Rust FFI definitions from Linux kernel
+> headers, so that Rust code can call into C code.
+>
+> bindgen is a generic tool that is typically used on C library headers in
+> user space, where hidden ELF symbols are never part of the public
+> library API, and therefore ignored.
+>
+> The situation in the kernel is different: hidden visibility is used when
+> using PIC codegen, to force the compiler to omit GOT slots for
+> references to symbols with global linkage (and to allow the "i" inline
+> asm constraint to be used with global objects).
+>
+> So withhold the #pragma when __BINDGEN__ is defined, so that bindgen
+> does not disregard the kernel's hidden symbols.
+>
+> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 
-A read that starts in an unwritten backing page can return zeroes
-for data in the next page. Stop the zero fill at the backing-page
-boundary and look up the next page.
-
-A configfs device can retain its backing storage across a logical
-block size change. Track uncached occupancy in 512-byte sectors so
-partial discards preserve data outside the discarded range and free
-each page when its last occupied sector is discarded.
-
----
-OpenAI Codex assisted with coding and testing.
-
----
-Changes in v2:
-- Drop the cached discard stride change from patch 2 after Sashiko
-  pointed out the mismatch with cached occupancy tracking. Patch 2
-  now addresses uncached discard coverage only.
-- v1: https://lore.kernel.org/rust-for-linux/20261130-fix-rnull-memory-backed-correctness-v1-0-ff16977610c0@gmail.com/
-
----
-Peder Bergan (2):
-      block: rnull: stop zero-filling at the backing page boundary
-      block: rnull: track uncached discard coverage by sector
-
- drivers/block/rnull/disk_storage.rs      | 40 +++++++++++++++++++++++++-------
- drivers/block/rnull/disk_storage/page.rs | 16 +++++++++++++
- drivers/block/rnull/rnull.rs             | 39 +++++++++++++++++--------------
- 3 files changed, 69 insertions(+), 26 deletions(-)
----
-base-commit: 9c0fceca4feed5f1056f55abe9c7c70731402776
-change-id: 20261130-fix-rnull-memory-backed-correctness-a7d95f64ab7e
-
-Best regards,
---  
-Peder Bergan <peder.bergan@gmail.com>
-
-
+Tested-by: Alice Ryhl <aliceryhl@google.com>
