@@ -1,107 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026464;
-	b=XzARCHfE+5VH92/3TB3RNvCnf2hgSAAHCWxPrERuYYtDCfOhko8vDP73xUvaho/9EfuZ
-	 nVGJc74bKBtupc/ywfPSJI7m6GuL3rcV793IHVs+BQyD6muP7puOjvMIvgjzXok31LQLt
-	 HbPkbTwKbarlfkIRKVX7k8Co1mJmauR6pvYIiKVMvXuVE5PuUE8NeRBNDsaCiNp5AU2nH
-	 mu13MqN60C2gaSAL6txb31FtdNIgBN9IYVGjxEK2V/SQUZfvRUi+SrP2R2AJOBVB0MiH6
-	 +c4d9/5akU7wclZCNa52ItRJfnDinGmX/cHNuOGG7ixURpbFctQgTh/Z8G86yQ4A8sw==
+	t=1796027012;
+	b=TPw/hMowEUsOJvjmXpXOqIKo+Qx8s1Qw/KKCNwOV2nyk6tdHGDWjiS/p5qs69G6j+0v2
+	 m+/DvMzkDkisuACNjKLi3PbLXMrM6Z9RSuZnhoL7+S1gT+oXVgmlSCrMgIo8mf3WF1opY
+	 ERzM+joAbUpAyRNbAYiESgjJy4N07OMs6Z0RpFDgBH2LT+Z3jC6WbhpeVTDhpH2uj7JyV
+	 SYKRfyPmiYM36I4+rvvp6WKzC/9mpLHYOp1xeVuRq2AaHFRyyIpJnAYO5uwrAK06N7jc7
+	 XAAUTnz5XtAdQzscbeyPr1gC4I9MToFWismjIvU+F/Ir79ok3f4hySgsFpP5FAh6jMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026464;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=D7QO5lOgk9XEYJL7llWrofB03LylzFG2W9+WX54ElRQ=;
-	b=ptxoLA/16MV/o15YLaVlP/zEpCJ7kub64Hs5gfcxAF7wSokWsgpveJs4GxGEcop3kxea
-	 GUDbUH5Xzk1HSjBtxS1xMdBdwtyoLrw9BFFxakYBHOe11YOgC2FTx2hUjP7Wl5i+cPo/7
-	 bpenLikz+Q2mo+TOBSNkaPPcT5oIu551sbfEC2PysMwKVzzkIkuuFg7Xo18rre6MPn61i
-	 Vve1WSCK59HPJmB3ENsfJal/3sAtDMNhAmP9eeAPWqZGPG783et/1BjG1YTSfz2zRv1uo
-	 8BbIabJPpGJPu0BCHsxUbHEnxqA/nspFntvfKhpRF/rQye1pz9wfxEouCVdtzeAk29A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027012;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=e1QE24q17l7ddvwJ4c14esYoVC5GNFKLbiMkUIAlZA0=;
+	b=dtkH110TWvgrL/3Ja1FpqxR0zt1oSgd7cJ4Y1t9k7ZaXJO8aKJ5KnAqHU/HV2ufo2xW4
+	 ps+ZFVhVmH9vF1/AFCxrYyPyJhaxVwWEyaWaeCBabDN+sHLuTFESjys1/z786e/iX+RNn
+	 v/PA1LNzAFWG35LzYzRi8BL6VKydaoAgr6y50ykNRdo9ALh7lilTAbLdqwF08K1pKIeUh
+	 2tX1vgKTh/6PEJm+6tlGTNErci6kswY68IxbSG2awWMKrVRfEyfGbaYKTfuSjdxMlcDMo
+	 RutFAKZnn8mhif5/qgfFIomD86RZ7xqTGPdyAiZWdMTCqWfHQ3rNVYo1QhvQwknUcOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HUS74twr;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DUFUtm8l;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h51puMR1;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB484606A31C
-	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 08:14:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB484606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC457606A337
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 08:23:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC457606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HUS74twr
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-93f22a8515eso874351785a.2
-        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 00:14:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DUFUtm8l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h51puMR1
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GN3g1808482
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 08:23:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	e1QE24q17l7ddvwJ4c14esYoVC5GNFKLbiMkUIAlZA0=; b=DUFUtm8lUnPDm3wJ
+	yB1pJ53flkc2m6v1AUL5GoGIkPFIF6V7HdSyjtyo7aivHfYFLo6Zdf1sc7rwMr5/
+	t4yzTrR6k++VouvCfgi0gaPn18uZ9ePrbuGFcRJpOkSV+6jjF0bu/1WGEj8jQTJ5
+	vAqd0PplUXRM+oNaXWUqWI+fOmbkfVMbYigQxh1JSsgDPQVR/7eqWsK4yF819LCD
+	KZ5QZWXUp7O6nA+MkxlHMuCUM8xh+rAbrxMmer9AUMy1Eb3i6kJK5sozRIII/I0C
+	j/aUZj7LG8xeQo9lQxcobi9PULBIBaLbafVYeVmssWhWfV7dqQvjAe12viM3HvRu
+	qHgk/Q==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7q1u5cae-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 08:23:30 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb45b4ed6bso4469407a12.3
+        for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 00:23:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796026463; x=1796631263; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D7QO5lOgk9XEYJL7llWrofB03LylzFG2W9+WX54ElRQ=;
-        b=HUS74twrDrRwkHhjfDGa0bNL1thvcmSxBrlyPgYq/eApzwxuu2c56i1aqEVOY8TCgM
-         lfb+OBFAQuU72bz58KbdoUvrp4koJokMFW3oLDHGSwDCWJy6TS6T+qEKz2Oj+vOGl+H5
-         SyQsj+1O6E0bVRr2KA5rYI8Xk71P9Y3PWFnP71PQalkaJFSG4FaY+uuSBTudJj4hdz0C
-         rKdK/4PAGk0dcKQdex2prQzP972VNeDK7d9WaVDYjKilYwI8l0jAZVt6jAMJt1SrrCfn
-         jmQ/SaWwO5rxoGAV/dtDvdO/Nphl7uNjRZf0RvW6xoS1X48QHvHTuuU6LwOgFc6jomtD
-         egKg==
+        d=oss.qualcomm.com; s=google; t=1796027009; x=1796631809; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e1QE24q17l7ddvwJ4c14esYoVC5GNFKLbiMkUIAlZA0=;
+        b=h51puMR1bym+dxgZe1md/CNFTL8gNinQ/4aV5Er9OeN7nSvZvnh3/QKbi2u4LoMACU
+         s00SVGhxv9mkwuryDY3A7NChqhrXmXtgKBxHRqrPghx/msR5jpfZ3l7h4WqUIMwVLanC
+         CAVHop6D9OxF7ihoV5pRFZ5tR7bimBwPxJ42gAPKQXItEo/ynYBSqeu0Yo40Ed2QKduo
+         /30Gmm3u52CLN0NRcNay/2uPe6H3khMrDATn9dEQ/2jpwU3OI6D2BUSzEbrEeEYyJ1ln
+         rfDO2TCOaF7Q7zUCDKj2zxVEYhAyPDjIVXYMs0vIIraLhHOdFt8HOVhEkKy6c0GzkAzr
+         zktA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796026463; x=1796631263;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D7QO5lOgk9XEYJL7llWrofB03LylzFG2W9+WX54ElRQ=;
-        b=fA8njR9FsOjDdgZBuRiMZyNyNNbQbVY8SdJwxYB1u6KeyEZ1mBL12yclbSicblDWPT
-         f8UDI3dR09oQwi3gssBKHNUvgRxN9SzRw+z9M/IzP9jhNstAAvKWgaqaC9GPD6xq2tT9
-         stPFakPrhE1kuPavBe+jZe6thgAFzXdaYhN8Uz/cfhiVMor8WrIWz02GRBuMnXRQL2hg
-         ND1wZPyTz4eu2vXOKfp6rNznlZnoQgK1/YeqxzR+PlUEiZZbTQzxc4Pea76nXhqVUoXg
-         ipRpJh/Vl/rqpg0YlVjkM0oE1lP/p03i8aAG1VkUHPfHcShBL6weeUn1iwfynIqkih4j
-         mQ3w==
-X-Gm-Message-State: APuU4Z99u0GZOfJvUlLMDk8+IE/GvdAW56dmy0SGGEwVP+TvBMdv2KvC
-	NTqIqisqcQfIDVQrtsL9Y4UgbvetKVzcfCf9GOS+WaIczuTN4cnUBx0APPA2MjPs
-X-Gm-Gg: AZFdTZcQiKA9TDNWOUGTzms3PveMZagwd0AJkG+P74nVTC3NpYnugLt4YSscRcO9kzG
-	b7XERI5pYzJjZTXuddKqcKV1pUDYU87gzanmcID7yvSy61InYPinqacfKG/O8Jjw4YBzNvszyMy
-	rj29wd5tIMtKSnrNF8BpyEVfDRm+lD+dH2SkZjxXnjqU7qMDHcHt8HGIgM/j/RoyArF+73sRQ/N
-	qGwM7w7pJ8JO2+qHrydUuryiKoX+JXEH5CHLIHek8WSxuLlDexYpRk9Jq61s8nJ74v1rTdYAn3F
-	kc622f5+9uwM2IwKC3Tb4nY9Ww5baiJ8uPhM0B/NRGQAdC5DskS6cAAsW5o07yhYQQPGJApli97
-	tNZaKE/T2E/0iHGOcBzUhrXkN/Ye5WlfepBgPyFTdxq1gpxE13HXgbrY3U62Lv98JEhINqFdhAU
-	ROjmG7jZrBEG7Up7tjjnM0pO+ZoS24lZp8Oh5M/tDXOIkx11RQs8A57AIQJ+RskChppe9wAHQ6E
-	KZBpgB6ZAhLEKhERKm6R/Q0KOY3ciKm9kRiNj43AoGUo/MZOxujI9xK73LJdwO3DqeCzzbshkdH
-	1+pzVG9UT7oxqv/wm7E3l5qVdngnbcYUFjQU4x6EoaHaF7UwtIilbnBPazuMHb0V4A3CPnil8DT
-	fIa8T9TIw8PF4IaePVcK+GDYObNvyH4NLDiiX5/xMAuv33Q==
-X-Received: by 2002:a05:620a:414c:b0:949:2ac0:2a32 with SMTP id af79cd13be357-949ba96e760mr6411915485a.26.1796026462880;
-        Mon, 30 Nov 2026 00:14:22 -0800 (PST)
-Received: from ArchDesktop.local (w-md-584f3aa9d2-143172-1.tingfiber.com. [64.98.249.166])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb424fa6sm2457456485a.40.2026.11.30.00.14.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:14:22 -0800 (PST)
-From: Boming Kong <michaelkongboming@gmail.com>
-To: rust-for-linux@vger.kernel.org
-Cc: Boming Kong <michaelkongboming@gmail.com>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Yury Norov <yury.norov@gmail.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	driver-core@lists.linux.dev
-Subject: [RFC PATCH 2/2] rust: io: register: implemented overlap flag inside register!
-Date: Mon, 30 Nov 2026 03:13:58 -0500
-Message-ID: <20261130081359.158313-3-michaelkongboming@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130081359.158313-1-michaelkongboming@gmail.com>
-References: <20261130081359.158313-1-michaelkongboming@gmail.com>
+        d=1e100.net; s=20260707; t=1796027009; x=1796631809;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e1QE24q17l7ddvwJ4c14esYoVC5GNFKLbiMkUIAlZA0=;
+        b=u/ZaeyN5E9eDRVqrP53HJgjDVSLnBceETfVR22+A6zYQQltrKOH1U7Oo9Jrzw+9PKy
+         xV/7YWtefsfHBe9ICV3zlNRNrwjrcQTsL4g//YwS3alDab6ITDU+3zOOfr3fXQG5wGt9
+         BxcDzTFUB/GA6xfTnnsMXwmnuBW0ofzBHiLB/8SCkotL6X9+UiSQB+HgH+OSAdMTCstL
+         07UXyviumg4rioRH5+7dTc/mzR8aYGwkoZ2Bc9dWV4fnL3Q6q8gZR87YsgzscHNRoh8j
+         XPvk2vBYVs7O/y4Zg3vS1Zl3HF2il6JS9PZ2vPgmmbGxGKQzdAtAOkjc/MGT54ne9V4L
+         A0mQ==
+X-Forwarded-Encrypted: i=1; AL+hErEne4pv5dT2X+k/nMAkPSaMoSGb2Oawy2sy10kGrZqn+2mV5lb/7PF5a29+QaQCVDlhomf4ve2NJ0CR98op+w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+T2XuZMKk2WC3G4dst/sUvP7l+kbn6M/YhxZtm3mLFHNgO6NwN
+	aKA7PZUthTx+NqJhtdHElDBHMu1KbcwQyZUy+6V0pTT9/dzGLaUEcpl9s1yOjd8+LueQdSoM/ch
+	LFYjoxsdSDSjZB8CkcGA1QOsjo/7h4qja+bKHxSq+2cx/e6iYJ/dRVHtCvaiSvyCaFy2MBQ==
+X-Gm-Gg: AZFdTZehD0wdWKHp1/q8IKoXWFEdBfjSV1/uIumaxp4KXW5U1AZCoyzlk36OoTYxg8o
+	JAIyUV7bw18ZEj3JxGQGHYr9Rk/shwo6stemSoukpX1s+TFiIiNY1U1Nb7jV5E5dRMZ5Q/BUaUa
+	OqX1HX4b9Yu3SmKH0EIp7NEcsAc0GSfFC4HYTlxorUAvamJkZjdDcv1Z8IDBwn8Og711tAQ1yq5
+	a92WBvtJD+NYiFeCrb9wpPkhE4rzPBK97umqPPDKHRmYOAil9VNXETQ7mLnd9P5Yin/JeCeibqY
+	iyWstiC0P+1qeLyxMXGmYXo5fPu4R0r+zEjD3JjzuU3e6PDfWQCXJRJB8kBNG2V0dBDQUVhqRId
+	V/kLXFfw0e1tCkengfuBXae18cOS4nERhh1IzJq/awnn6OmmqdaXwV3N5z05rqrwMl8cCN70vy+
+	6DoxcMNfKG453307WdBjp3BIF7o+fWko6AburdpZpxNrex
+X-Received: by 2002:a05:6a20:6a0e:b0:3de:b120:bba0 with SMTP id adf61e73a8af0-4014d4579acmr38280480637.36.1796027009094;
+        Mon, 30 Nov 2026 00:23:29 -0800 (PST)
+X-Received: by 2002:a05:6a20:6a0e:b0:3de:b120:bba0 with SMTP id adf61e73a8af0-4014d4579acmr38280448637.36.1796027008468;
+        Mon, 30 Nov 2026 00:23:28 -0800 (PST)
+Received: from [10.133.33.226] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d05782asm16640183a12.24.2026.11.30.00.23.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 00:23:28 -0800 (PST)
+Message-ID: <e3b35f70-bfee-4308-8794-6f23a1a2f460@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 16:23:24 +0800
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -111,106 +116,112 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cpufreq: rcpufreq_dt: avoid dangling policy->freq_table
+ on init error
+To: Bilal Hashim <AeeSec@126.com>, Viresh Kumar <viresh.kumar@linaro.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>
+Cc: linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <20261127124018.972-1-AeeSec@126.com>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <20261127124018.972-1-AeeSec@126.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfX+tmsAYJiwd33
+ VScTcW2ZxbYey0Eevu/D8hC5wgf4pLS6iO5tr0Cv14eeQJxWCXHwF/JZnXGtyt5QotmbEHPAV1N
+ MBHemmN8LlZoc+DsMGsN24nN36umScrB/Z5CpKwi9ym0eRRFreS7GrhGUlXMdxBfcacjbxDqj8n
+ OW8WdV3jhA7BmIbhgqKqP7laqy/7UkJG6tuzpg5wl8eLoWnIFRpMC9OAInZq3JYrja5/fOSHoGi
+ C9zcYMCTxouMaPf1Z5h8AvJcAie2GQo5njAziy2vGiAU9+E/uYmkX/w4uVemuRBie0CWoijtabZ
+ FfM7nI+sulNqbcQP5QiFf1PxkSRKU480ABw7XdBGr1I24TC7+LsmsMsrGN7C0yX97NIJaBte5fD
+ bPPjMvleL/R02OKFp0IPZVJR9XhXbyaVOKRmLU+fWPy4cJaaLFKcMEMf1VfRxJ4RnmvNlh6PpjB
+ PPvEoijI2TqrjFyROdw==
+X-Authority-Analysis: v=2.4 cv=Dv3Da2/+ c=1 sm=1 tr=0 ts=6b0d3282 cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=gnbuhwpKAAAA:8 a=9PHvzMhqFhntmdE_RmMA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22 a=HL_VsaX-4L8esMsM0cMV:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfX+6E4Kdlq2ZCd
+ e7jws06Pl9s4+G5OTqdZTc1A1Bt2AeVNodcEhj1KSzxenwFBLayu9tx0pB1rL7JNSlwMSzAt/sK
+ IIAj5f9x06wME9ayr0+7jQVndnKVoMo=
+X-Proofpoint-GUID: bMY25TiGak1cqZHGCacrnrXUv1qzAhEp
+X-Proofpoint-ORIG-GUID: bMY25TiGak1cqZHGCacrnrXUv1qzAhEp
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 malwarescore=0 adultscore=0 bulkscore=0
+ phishscore=0 clxscore=1015 lowpriorityscore=0 impostorscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300033
 
-Added overlap flag inside register parser so it can generate bitfields!
-with overlap=false to trigger bitfields check. register! default use
-overlap=false but user can still change it back if overlapping is
-intended.
+On 11/27/2026 8:40 PM, Bilal Hashim wrote:
+> In CPUFreqDTDriver::init(), policy.set_freq_table(&freq_table) stores a
+> raw pointer to `freq_table` inside `policy->freq_table` before
+> policy.set_clk() and Arc::new() are called.
+> 
+> If either policy.set_clk() or Arc::new() fails, Rust drops `freq_table`
+> (freeing it via dev_pm_opp_free_cpufreq_table()), while the C cpufreq
+> core's `out_clear_policy:` error path in cpufreq_online() only clears
+> `policy->cpus` and does not reset `policy->freq_table`. When a policy is
+> reused on subsequent CPU online attempts, `policy->freq_table` retains a
 
-Signed-off-by: Boming Kong <michaelkongboming@gmail.com>
----
- rust/macros/io/register.rs | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+This should not be a real issue: a policy whose ->init() fails is freed
+by cpufreq_online() right away and is never reused, so nothing
+dereferences the stale policy->freq_table.
 
-diff --git a/rust/macros/io/register.rs b/rust/macros/io/register.rs
-index 420c3ad052..4422095787 100644
---- a/rust/macros/io/register.rs
-+++ b/rust/macros/io/register.rs
-@@ -23,6 +23,7 @@
-     Error,
-     Expr,
-     Ident,
-+    LitBool,
-     Path,
-     Result,
-     Token,
-@@ -32,6 +33,7 @@
- 
- mod kw {
-     syn::custom_keyword!(base);
-+    syn::custom_keyword!(overlap);
-     syn::custom_keyword!(stride);
- }
- 
-@@ -67,7 +69,7 @@ struct Reg {
-     ty: Type,
-     array: Option<RegArrayDef>,
-     offset: RegOffset,
--    bitfield: Option<(Type, Group)>,
-+    bitfield: Option<(Type, Group, bool)>,
- }
- 
- impl Parse for Reg {
-@@ -77,7 +79,7 @@ fn parse(input: syn::parse::ParseStream<'_>) -> Result<Self> {
-         let name = input.parse()?;
- 
-         let lh = input.lookahead1();
--        let (unique, ty, bitfield_storage) = if lh.peek(Token![:]) {
-+        let (unique, ty, bitfield_storage, overlap) = if lh.peek(Token![:]) {
-             let _: Token![:] = input.parse()?;
- 
-             let mut attrs = input.call(Attribute::parse_outer)?;
-@@ -89,14 +91,22 @@ fn parse(input: syn::parse::ParseStream<'_>) -> Result<Self> {
-                 Err(Error::new_spanned(&attrs[0], "unexpected attributes"))?
-             }
- 
--            (unique, input.parse()?, None)
-+            (unique, input.parse()?, None, false)
-         } else if lh.peek(token::Paren) {
-             let content;
-             parenthesized!(content in input);
-             let bitfield_storage = Some(content.parse()?);
-+            let is_overlap = if content.peek(Token![,]) {
-+                let _: Token![,] = content.parse()?;
-+                let _: kw::overlap = content.parse()?;
-+                let _: Token![=] = content.parse()?;
-+                content.parse::<LitBool>()?.value
-+            } else {
-+                false
-+            };
- 
-             // For bitfields, bitfield macro will generate a type with the same name as `name`.
--            (true, parse_quote!(#name), bitfield_storage)
-+            (true, parse_quote!(#name), bitfield_storage, is_overlap)
-         } else {
-             Err(lh.error())?
-         };
-@@ -151,7 +161,7 @@ fn parse(input: syn::parse::ParseStream<'_>) -> Result<Self> {
-             } else {
-                 Err(lh.error())?
-             };
--            Some((storage, args))
-+            Some((storage, args, overlap))
-         } else {
-             let _: Token![;] = input.parse()?;
-             None
-@@ -230,13 +240,13 @@ pub(crate) fn register(def: RegDef) -> Result<TokenStream> {
-             }
-         };
- 
--        if let Some((storage, args)) = &bitfield {
-+        if let Some((storage, args, is_overlap)) = &bitfield {
-             outputs.extend(quote_spanned!(span =>
-                 ::kernel::bitfield!(
-                     // `#[allow(non_camel_case_types)]` is added since register names typically use
-                     // `SCREAMING_CASE`.
-                     #[allow(non_camel_case_types)]
--                    #(#attrs)* #vis struct #name(#storage) #args
-+                    #(#attrs)* #vis struct #name(#storage, overlap=#is_overlap) #args
-                 );
-             ));
-         }
+If kept as a cleanup, please reword the commit message, drop the "reused
+policy" claim, and consider handling policy->clk in a similar way.
+
+
+> dangling pointer to freed memory.
+> 
+> Allocate the `Arc<CPUFreqDTDevice>` before installing `freq_table` into
+> `policy` so that `policy->freq_table` is only set once `init()` cannot
+> fail.
+> 
+> Signed-off-by: Bilal Hashim <AeeSec@126.com>
+> ---
+> --- a/drivers/cpufreq/rcpufreq_dt.rs
+> +++ b/drivers/cpufreq/rcpufreq_dt.rs
+> @@ -134,15 +134,13 @@ impl cpufreq::Driver for CPUFreqDTDriver {
+>               .set_transition_latency_ns(transition_latency);
+>   
+>           let freq_table = opp_table.cpufreq_table()?;
+> -        // SAFETY: The `freq_table` is not dropped while it is getting used by the C code.
+> -        unsafe { policy.set_freq_table(&freq_table) };
+>   
+>           // SAFETY: The returned `clk` is not dropped while it is getting used by the C code.
+>           let clk = unsafe { policy.set_clk(dev, None)? };
+>   
+>           mask.copy(policy.cpus());
+>   
+> -        Ok(Arc::new(
+> +        let data = Arc::new(
+>               CPUFreqDTDevice {
+>                   opp_table,
+>                   freq_table,
+> @@ -151,7 +149,12 @@ impl cpufreq::Driver for CPUFreqDTDriver {
+>                   _clk: clk,
+>               },
+>               GFP_KERNEL,
+> -        )?)
+> +        )?;
+> +
+> +        // SAFETY: `data` owns `freq_table` and will not be dropped while in use by the C code.
+> +        unsafe { policy.set_freq_table(&data.freq_table) };
+> +
+> +        Ok(data)
+>       }
+>   
+>       fn exit(_policy: &mut cpufreq::Policy, _data: Option<Self::PData>) -> Result {
+> 
+> 
+
+
 -- 
-2.56.1
-
+Thx and BRs,
+Zhongqiu Han
