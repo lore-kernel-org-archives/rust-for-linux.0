@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796144575;
-	b=q9wJ7az0XYcVLpPy9xHjTSYa0ywoAhiaUabrgeGpWhlIoiuwHMbNuYnwDYr2qFBSsePo
-	 uG4CE7Beu03CxTT5gXJJb9/ZqBRuKDPa81PrreW25z/1zQFoWUYh73CJ68U2Klzi1iR9l
-	 lOS989yxJacd3pDxiRvYDPh6m9Qdtp1mqRF1vYb1HSDXnGAp5X4JWRsoMkQPUmPPE9hIP
-	 OS/EfRjvJI/5P3FyaqVvA18tA18rsIEnGEF9NMfDg4XpjSl7S/QvqpEbXBs4fpyYDAVR2
-	 +vv9Fz04Tz6qh3XdEoEzqr0pLjtm/JriXiNi65jEWQA3/KfS9y9AR3gseCxYXwXjXpg==
+	t=1796144590;
+	b=DRF0Ta8MyJe19BWU8WKJFrkjiCUPQv04uSr9cJh+0c5HmGzEiGNUmhY/udi2Qh43QNaP
+	 YmZtk3TS5ZRsLB6oTx22RI712966CoqR25EPtWijH/nc+OcdOF+zA1VPTu/uE0pCwOpnX
+	 J8maXLVeNpS4AInaRrGvgBy7udorDnKmdzLhtZ+VUIRR1x/3wqlbZDXEo2+STdrU5/KIG
+	 4PFOvzaQYC3QWFu0mIjChRi0uW4PCoDik9WS5MnAJij1HRdwgeFl88nIGtBa+JkczC5hH
+	 vDoX5FCMvcIoCGxx5I0USTpssZxjBZJWrkNg+baPpJ4tt/a4joGWpn+MIKnMrOK6Ejg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144590;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gEkgGOfcI7xU/jpS0xowPzvTneQEToO0pRifwKIcRKo=;
-	b=WSripek48C06RcDRxW3I+WhigiItCX7XI4svNxvvwUnzFnwT+MCAb8+jRmxYBl0ZTvlr
-	 +ah/kQeY5hai9GdzrrFjUB9770V4tBpB7eZ/MYupKEtp1BMl6N3ZovCIuA4GY4YMV8YHR
-	 oIx36i1pSzDX7Xr2zwbuOUw/0XBCr1ukcHGBgKmW58PmIHoiviqxiRUpbu2DIlPlkosjT
-	 Qf+MrtpQQTSKyeikBtfJykvrFzzZAQr3QHAatGNO1qWAxBnH2fR3pjllTiOJ/3Bv6I2vI
-	 71Hl3XO2177oXGcBBUKt7rGi8J5jwyeZytzJcTAPy3V6dvI5g9yaa/xWI4JZL7hdd5g==
+	bh=0VlXEBmHZ1NuHCH3uMVduwI49etGL0OZfr4Zfw1zuI8=;
+	b=KtYDDORvxJROkWeX0nF5Sx0l9AQTUERPww1ZqdCqPOJFn+/Hy2lDE/YNvixAQW6JbakD
+	 RL8pasMPBF0sO/19bfax0SUwaM3NlgvYtX6MDwbRMaQVUYaLvyA5Yk0nwYAVyPdjpeyQv
+	 s35g0YH98KGMQ2V7rGltzlUEvZiHsL5EgDVkjpwy9rFplZHPtZWPPcz5outfUoGPIigJa
+	 nktYAZP30dwj6mT/bh53eW7y70Q/QF7x9tB+vDz2RGBeO0i+fT+SrWqeZpRc8rS8zty99
+	 6jjKLmqXYlbz9OE3zI+S+d2lv7ilknT5G5RzRSSzgNMdkqKXa5WmKZ/dC/k2QWCuxLQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xzPmUwh6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mtuloFyk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD17606A31A
-	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 17:02:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BD17606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77223606A320
+	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 17:03:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77223606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xzPmUwh6
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c0f0e04628so1047984e87.1
-        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 09:02:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796144573; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mtuloFyk
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ab30d04674so12148231fa.2
+        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 09:03:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796144588; cv=none;
         d=google.com; s=arc-20260327;
-        b=A93bRRHxepOLGONYAjL9+EiGlw4gbUyNB6mWvwwIWacDDaHmi0iYCJDFacOJPOgGJj
-         9yZQIo9aaJC/Gx2S/GqY42yKaaqKpyteH8uBWn8dBHnEaFf0qxdJiNOgwOYGkcPvlX1p
-         LSZ8ab5z+cCQrI2kh4hVg9r2lwveY5QlQDsrEPeL9LxYwIarRSw63FIz8kMjz02RZ5co
-         09dVL6Tbh6ma8Tz+kAn1BigX07ZZahYQ80ExAurkv98TMgWHF7swB6L7zTik3NY8OznE
-         OYwOHGmUvJPQMf/eEJGH5JYOj7HXbs06fgaHYNdMgBMfH2ETlZCK+WdGnTAP5/5KJucs
-         zorg==
+        b=LCT2dqDiYQcOAf+i2uMO2OOlhKiynyJ54iXRS7kEkgJ6CVhiizO1pOmpQDYenFsvcH
+         XZz0YsBsbueMS3OGw33fw7mE6LXPp8Wm/5j6G4w/TvzN46g2BFq0W4kavvLwveRqkzGU
+         Ybd+4fpY0jK+MAcFyGZTeize88EsToXaYJRfQmHOnYvlZ5mWG+w5jvRYi20Ghu6L8GK+
+         etMhwxTiZYHZy4ewGeHW7SjHcVQzucnxvgCBwIV7SO2iYqGI2G1N5JAahb0xoF6J/eXs
+         b9Kpc+prHsG4cDr55FfA0Bx1XKPQtx2K72MQLULsRLN/EJXvqymPMTiUilk9az7p0wBe
+         ILow==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=gEkgGOfcI7xU/jpS0xowPzvTneQEToO0pRifwKIcRKo=;
-        fh=I3n7kmEHKIxcvavep8mJojo4soAU6BNN0PESwiZK6zc=;
-        b=YToWgG6khHbK+W6Jk6Do1byTolTbL8Tj9aVTZL9XJp5+5m78aq9kUJZtmd+9dRNHCC
-         FNA0DSjrz+MshZDQcNzjTLSkz/M7qqpoEE0OGbX6NlQf/orW3Y6J5YUVyYtOMLo6dzt3
-         QIlNiYPO3X79i5g1IZTQiaw8DgZjz3usvtwH4GI2oPXjtj8hGHIjjchC9use/QdNEDDO
-         vK/SqZIExN5SMZuDNo93G3i3aZs5k0wey3DdRcAKedJV7yYadps6RNUTwC+f4jv58oin
-         1o7V7Y0eYW5e/00CIqbgRJUqRvx0k5H/ZdGeJFJP+rJ60CrCrNxznaG3c70GndxsWpJH
-         p8YA==;
+        bh=0VlXEBmHZ1NuHCH3uMVduwI49etGL0OZfr4Zfw1zuI8=;
+        fh=37ifhZp5EHOnRnh/lKhNeEV4PpEq5vIoWqZNLP8u790=;
+        b=XCamVW0r6SwBmrOJJ6nrnPNho0Mgzzn36uS/4qH62y9FsAuP1nKjrmHIRSi9S9Frgf
+         tvE/BHH87KVpx+dMWVxvnpv91UemilhVt9KFXtd3SLtZVs0DBGa++Cag3JjhqnVVA5bH
+         qec0/BHVIs0iyG/4Wma3bA2sOS1bHCzq7Is/pDqX9U62lbhRHLjeahsVBu0Aq2PuuvSD
+         7hfTNqgyIMaCW6MVM/c+kyBf9x1lRSJUTOW5DLzEAWjFDMaMeRtr2eLvQOEJ3pfWRetk
+         fxSXzV3KeHl4aUSYsjvCLb8rPf1BB1xHY02cwrpdtv8Vz/H2lC2IzG1dA9BFgoLdPD7A
+         bOrg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796144573; x=1796749373; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796144588; x=1796749388; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=gEkgGOfcI7xU/jpS0xowPzvTneQEToO0pRifwKIcRKo=;
-        b=xzPmUwh6nK2jUe1orHwYOV8gaEMkQY6DSAGInOby+1oDc9FUMrLcQryuCLz6fCVWnu
-         4PTGtz/EypZ1JnAPB32qSf9hjgjiVjP+gEWSLwQn527IPWgvZCfc83HjYXcXI0diDsFo
-         tvyYOIz2BwB9gs4PLUd5ctEXxE2uMnIsbp5vseWDs6oRzkS5uHveKauS7J/Ebez+ZAko
-         TZdMjBwDOtUSDwA1ruX2JMx9cxxvzKgZJ6UDSVA8+kHqAWwupNE3A0oi7lOmv1FOuHQj
-         Q3lbyjzCt15/ugP9+Kn/Jz1sSutIQaias0WrizwbcUGNxyoT1IqX3i1bAk3oRMTV21CE
-         JFbg==
+        bh=0VlXEBmHZ1NuHCH3uMVduwI49etGL0OZfr4Zfw1zuI8=;
+        b=mtuloFykxwUbNQYjzijZIxMhHb74RUc4kUQkyUSkNteFeqJPanDnPW1O8ixopYfeRD
+         sbOhOxh8JCj3/TuF60VcMVItob2ro1M7nCKms+4EYkc4VnQkh1QQr0enSfGs8GNp+i0b
+         5B+ZNbcFrCyyNgCBK5fvwRhY35WcTA/ODoSZx0gchqwv2OFPyEvRn7sxslLqp3f2t4Y5
+         U4F6MiuipaVLJVXkIrWzwzj+tRMLHYBRWFAM0QUfdQiLymi+YCrcRKTy7QQtZQ/0We9B
+         RmDgSNrmBKGISuUPnad2DNkf1TiKFM+pJg6W2rptrB+CZlcUU9KGY3EPZZBW1MHNps6o
+         ZY1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144573; x=1796749373;
+        d=1e100.net; s=20260707; t=1796144588; x=1796749388;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gEkgGOfcI7xU/jpS0xowPzvTneQEToO0pRifwKIcRKo=;
-        b=aXmJ01jUkdWp/sCw/R37siy8BhwQParYoz4mGJvYQ4ea2GWnpEy9BMv6AoGja+srKN
-         RDzirnNLNnF7v44rM8X0lkhODr7cQCK9DUi5jKGuIbEXFS5uJku+2W9/fZyJUf8vxzxy
-         6Dg07oRc3bJ+RtjMUAr3Qia6BnQf8ooK7yxqzUIl42aNZkP5ED6qC40Qyxd2lvK8IGTr
-         XSbSIv2pPeI/xwu2ZUP27Go9GiPezWM1tNuofJmXvAVLdN2j/D5vVxrIaSI5/LHQqmN5
-         RnPWvymNWEsRSpmC7JtiHm+VPLNd91O/n5XM4z8UHRZfnxORBbftaeg3EodmlWGc/d8O
-         hP2Q==
-X-Forwarded-Encrypted: i=1; AL+hErEu8jxDD+mUVANOHHTuOwg84rZOCv5ZD4QyN5gb5gABFVz2p+Bo/9KmkfiW0B5fNsBcC22xN3fiH9nY99T7IQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9r16dFQA6b0+Gp95Ee0Z+ZabOnzBEP2Jdqlng6WIXVUKHCsf8d
-	YiqFb7U82y26nwK5jmcWmCnGcwmko31+eSxCYhnNkeM7MHozYRuk4izGgSEOUaor1PsIXdQCWzF
-	8jzREBCzlBJ3AmsAQtifwBo2QlddCTSA=
-X-Gm-Gg: AZFdTZdmrhZ+bdEQHZDdVT8Ip5tbp6moWGRAK0WfpFzhgjm3nG0gExkD0daUvZ+8dOA
-	ckm2CBJqKRZ4KiuS4JJ6tOjpAGzo7zQbVrlaIxZ9aJi4zduF3GaOmKZKvQ8xtavTGr6wVIG/DFv
-	BmJ2CoM9HU0yu/t3tLrs50/nUseqX0wJLN/FnLIN+CPkHYqK8zQE1mL6fdOyDazb/g8thbM3RkJ
-	gVZfEnvvqFcMW7kYc6x8Uo59n9Y9A4F/xDVYOWaWPGaZFBqGXCny21X8Fg3Cy4LGTNEiUoMC2St
-	5+u4uOJ1TDOfx3+rFzW1yRkEEcuiyk1Bc4p1wgrAE6cpMS+jmhuwBqH1eCb1h9uQiuYuU2u2ATj
-	f3RC0qdxZ9qGjpLMk3QInE3w9y0j6UhNjxRRY21IKeKivLqokvrC6jxk+XAMJRee6hfUtCW1S6y
-	5/xgmvYbzj/YlxMzZzGab26hNFt+AWF729A8UflaHhhLpWceoVkqDLTYiepRMQg5rd6I5lIKzEl
-	SB6PvUcSIcAPDcbT4GeVfmAx7J3HnDVrbBw7mFEUpK7cLtj50h2wUd7M93kGj0/uGZ4e8Wr
-X-Received: by 2002:a05:6512:31d5:b0:5bf:f87e:3d25 with SMTP id
- 2adb3069b0e04-5c1bc6b22b3mr14014953e87.2.1796144572695; Tue, 01 Dec 2026
- 09:02:52 -0800 (PST)
+        bh=0VlXEBmHZ1NuHCH3uMVduwI49etGL0OZfr4Zfw1zuI8=;
+        b=2YEfQFKQLx9JZGvWHW6yfCacQAMHRJj2CoPDYUmkLayx1rqUKqFNs1e48Jq+4DbdRW
+         O4d6Y33zS9dcpKlvB0ogVL0qOCY3WD11FuygIbpOEHNSm5H19gtIRXGMxe3fTQUaNGT/
+         SbjKiSA3UN5oRk2FmP4LmUSMMYS1prKWvIA8ebsjH4VXG24qN/irlyF0mtk+pSfbUnk3
+         THRDz/cZxfZRmdiEPc8QGq3kMxAd/gIpXD2Jf3/7lxAyk9gC8arTILB3POwiCYJ8ZYl9
+         QYZKRtHkCw6f3xK1gRwRiASZYMAQ5Hf89ZO9u0UCehg2TTCK8iA7niqP1rvkks7CikiE
+         Gbkg==
+X-Forwarded-Encrypted: i=1; AL+hErE5A06mKkcoTl5WU80/FKHVujuRYBwZOfWypO0bKgJFwoQymWciPY9RNGCChEBjLhp6CWgmnRAejFidwzyg1w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+K8jVg7tI+LDY3tz6I/6EAhOUQXGtnR7x4H3B+pTW2NK8dDM6m
+	Rd/5s3vmvibSiryn4mukY4V0zWE5S0AyrdYpsCGDz6vXjvKSU7mJxjUvBu/QGbcY3FNA0UAxe96
+	aiOrKwG1cCbDC2Q2Uo8rNGXerkOYDvybI6G/L
+X-Gm-Gg: AZFdTZcAu/bhIKeC2VjtOzcIHEJOMQP7nbsPQWRuQKmlKjTBj7Bi+wsMkhAuSoXRtK5
+	Mtia2L2KAb+GDkiNMkde4V950kNko4n1vksZ8kq1NMdisYR8tYsYI/+E9X9JxLJA4MocItmbYdG
+	MQU9E1LmcZAWX63JcvP6eC68bHyBQujGyFeus05Y4nH9QbhZY60T+Vpe+wZ+46+1BhdCxIpUDIb
+	r2QNwMeg/Z1biuDBumRtP7vTSUdjV2zgin+OB0Lx9SLrdZZZ+FKexTjNG1fscMNiOHVBmvwTTV5
+	pB7MZruPtC943wiavreadyeNFoOjh11lUvP6uXE5RC9+k9IiSDtFNzHBBZftCzbm0ozaAsZH7eA
+	jlpVHw72hM5y1LIQ7ehwZqecQTQQJ8wC61rDetBsrlqejUEI8xbm+2dLiako3iOJ9pc7RYu5VH8
+	4EU/RuRr22B3V3E0opxC0sDJolhGXIlFq/P9aA2V8rTz7yZTKE7mL96m2/qpHu1ShvJtBCs7sY/
+	mMHKXR03tc9ZZLEyhn/6b2DdnS56FtX4Bm3tBMwh93828a8UyDVtSW75NC+/mQ2Pr7MVWUX
+X-Received: by 2002:a05:6512:12c7:b0:5bf:a48b:7827 with SMTP id
+ 2adb3069b0e04-5c1bc6bf385mr13252526e87.2.1796144586132; Tue, 01 Dec 2026
+ 09:03:06 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -106,39 +106,34 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117125332.2293479-1-tomo@flapping.org>
-In-Reply-To: <20261117125332.2293479-1-tomo@flapping.org>
+References: <20261117233901.2212899-1-cmllamas@google.com>
+In-Reply-To: <20261117233901.2212899-1-cmllamas@google.com>
 From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Tue, 1 Dec 2026 18:02:40 +0100
-X-Gm-Features: Aa3M54oYWmu3sGBgzukIwjamq1HGFMob-1zHjceTPrMji6WCM-rQ7eIAjxV3hWw
-Message-ID: <CANiq72nApmbvD8E1Bm_kxMpb=s3HAZsm0fPtuFCjWiy8qVVfKg@mail.gmail.com>
-Subject: Re: [PATCH v10] rust: workqueue: take a Delta<Jiffy> for the enqueue delay
-To: FUJITA Tomonori <tomo@flapping.org>
-Cc: dakr@kernel.org, ojeda@kernel.org, tj@kernel.org, a.hindborg@kernel.org, 
-	acourbot@nvidia.com, aliceryhl@google.com, bjorn3_gh@protonmail.com, 
-	boqun@kernel.org, daniel.almeida@collabora.com, gary@garyguo.net, 
-	jiangshanlai@gmail.com, lossin@kernel.org, tamird@kernel.org, 
-	tmgross@umich.edu, work@onurozkan.dev, rust-for-linux@vger.kernel.org, 
-	FUJITA Tomonori <fujita.tomonori@gmail.com>
+Date: Tue, 1 Dec 2026 18:02:55 +0100
+X-Gm-Features: Aa3M54pIDFZTMhGhDJGSORq3GGh2-ROb1KlOT02MNs_A9iUjxCeS5rGZdcS41Dk
+Message-ID: <CANiq72muAdzV7tQsm852saQjuCOCR=GfAwjwLXnjg9qoaNMPOg@mail.gmail.com>
+Subject: Re: [PATCH] MAINTAINERS: add rust-for-linux list to binder
+To: Carlos Llamas <cmllamas@google.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, kernel-team@android.com, linux-kernel@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Nov 17, 2026 at 1:53=E2=80=AFPM FUJITA Tomonori <tomo@flapping.org>=
- wrote:
+On Wed, Nov 18, 2026 at 12:39=E2=80=AFAM Carlos Llamas <cmllamas@google.com=
+> wrote:
 >
-> From: FUJITA Tomonori <fujita.tomonori@gmail.com>
+> Now that the legacy C binder driver has been dropped in commit
+> fd2bc059ed46 ("binder: rm -f binder.c"), drivers/android/ consists
+> of only the rust binder so add rust-for-linux@vger.kernel.org to the
+> ANDROID DRIVERS entry.
 >
-> enqueue_delayed() takes the delay as a raw Jiffies, which is a c_ulong
-> alias. The type does not show the unit, so callers pass a bare integer.
->
-> Take the delay as Delta<Jiffy> instead. A caller that already has a
-> value in jiffies passes it without conversion. A caller that has a
-> Delta in nanoseconds converts it with Delta::to_jiffies_timeout(),
-> which rounds up, so a short delay does not become zero.
->
-> Reviewed-by: Gary Guo <gary@garyguo.net>
-> Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-> Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+> Signed-off-by: Carlos Llamas <cmllamas@google.com>
 
 Applied to `rust-next` -- thanks everyone!
 
