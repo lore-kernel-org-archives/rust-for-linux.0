@@ -1,68 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796159934;
-	b=bLQfNPJH1EbQHdIYJU4iyEG/qiNavSDPaxrlcgI+406THHLhLhX2KnrUg/YlqJBc0h9t
-	 ZOWH0YghEbwlQN2tLgFwkMzM/lhaqx6B1WM3atkPgHpV2kgEDDYGoaA1rBQMNYXV+7MOt
-	 51CffCwrxnNPZ1gKxmPhgdfkhofj9SbK2hucvgfsZoc/C2amr7bDt/8nx22+4vvtmYDRb
-	 fQKutHnvPC3Jv5OldLd2HUB8Q7ByDdVKF0O7GCub7hnw7SMGIl7wwp7udhZet6Gj1AXiP
-	 +N6RS7IlxESh7RD0XbQF1mI00ZgryzkS0XDPzh2ikgej32+k9fFahl6jxHqTcvxOeGw==
+	t=1796161080;
+	b=yajMIL1STWKKiKuGYtWLGIZbh/KdxgeOzQ3TnDtYxb72Zglk9XvMKeR8TBbsR3xEbI0Y
+	 6EhJdiIh5/ZVoqObLJYnao9NtHZDtVTYukEFnH+/vD7VLlZB0T8DXNnHgyr6qZFEuU3ml
+	 mPv0qYZJOZuNqb4qGSlVgSTKM2ngj5TiuygZtMjcP/R3hS+GkrR/sRqYlYn5ilAChbuZG
+	 FLEv5Acyd/FcN61OyxM3tc+GovCI+hxTeu+FM28DxyWrDLRRgQqhlX18wuY8GyCAZM+xA
+	 tTZmYPFJTBTbJ/5nNkqdThzp6EUfr01OD63czuwg5CqZ5heH3l+SJTZr3XYn6reaiNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796159934;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LRd5LVQ7KPKGGjHe5c9lZSlqHUNvI/irlw+CnF+c5Lk=;
-	b=F8fSR0LRYdXqS30Ki7b6sVpcEJOrXb3nuBxff24z5NN+krXcFX8oVtcsXUtHcGq2w6wP
-	 7H0PJnoaAS5YV8CC9OqVtESNpD1UPZm1vfZhVYzpxDzOavsSkFiRrcpooQGhPRUApdlOv
-	 PNJb7PKe610AcVFaWplg+8UACKMHDU0SIEecGCyJ3sJ4oJ63cWVuOhTd23xQ+fsLn7rky
-	 m6Wzl8y/R3oCVgur8E7f+Kw0YYbyJZfHTB9OQJ2a3mvY7nyf5uW0ZqO+u4J5jXVGogLvs
-	 zNVhCQx11MI91AritoNWEePLBGzD0ssAbilGL8PBEi9k2D0FR05gnI7yuxDYL6vI6hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796161080;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=QlrIrpj5BNz4t/+W1jvJtSXmku7wsIHk9m7XxJjfrx4=;
+	b=0HC5ClJPgOj5LzOkpzGgYudVVX/NgslJQFLAtHW6UWljyl4SEf+wa9A8dwca4cXYGVYe
+	 yDsec9MWnqFRQ6NYDTQKDQhAptH+J3C3XtGO5c5VnRlF2jCYjr4jktz5U76XxWlD8XNyZ
+	 ZaG+Urt/Rk7Aj795DLoU4BiKFi9ZgeenpQ8q1bccBAAuc+CaNQilyV+bLpPLv0zeAeH3a
+	 R/BXfO9o+7lmWn+KmoTtfHe8Wr5otnpv3ngqtJE1J+/6Tliubyi90NSXZWNbdtmYf0sOE
+	 0UxoYUCP84qkpeQ4okzSjxBC6VeCgAhxOQNZQ+u1guHHLCWfLj6wUxiy0mqx9I+Kz8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReddFqBI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=tVZuK6RT;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA8B606A31A;
-	Tue,  1 Dec 2026 21:18:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FC4606A322;
+	Tue,  1 Dec 2026 21:37:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50FC4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReddFqBI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7704B1F00893;
-	Tue,  1 Dec 2026 21:18:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796159933;
-	bh=LRd5LVQ7KPKGGjHe5c9lZSlqHUNvI/irlw+CnF+c5Lk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ReddFqBIrMgU8nwD372HcFQ5eODEgnul3+ElY7F1WerOVmA6lGSKtke68Ttt/rR2u
-	 2oTiJTYH0s/8vRUTvECBB8133dKMoFaOA5G79gqwc9M6FQNzINWo2mWpx4Xl5CpB+u
-	 Sz4/mxgDgFfzJV9EAzjU/ISLOVKZFN2XB18f0JZzLap7n1shlNk3ZXdDDmcOQ7wfKH
-	 X1W/PdICrFzHNZD7eCrvXxGxspn7e3BzFZ4BKW1hxnR62Ef+BdEoKkabKOjgpNx2tR
-	 JG27AVuUdtdzW6svazdSjroD4W8rn1TvLlQxSuqgjJe7ZprK9lt+4J0maBdF/SvhAy
-	 V/KedPHuxg/Dw==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: acourbot@nvidia.com
-Cc: a.hindborg@kernel.org,
-	airlied@gmail.com,
-	aliceryhl@google.com,
-	bjorn3_gh@protonmail.com,
-	boqun@kernel.org,
-	dakr@kernel.org,
-	daniel.almeida@collabora.com,
-	gary@garyguo.net,
-	linux-kernel@vger.kernel.org,
-	lossin@kernel.org,
-	ojeda@kernel.org,
-	rust-for-linux@vger.kernel.org,
-	simona@ffwll.ch,
-	tamird@kernel.org,
-	tmgross@umich.edu,
-	work@onurozkan.dev,
-	yury.norov@gmail.com
-Subject: Re: [PATCH] rust: bitfield: add conversions to Bounded of matching width
-Date: Tue,  1 Dec 2026 22:18:40 +0100
-Message-ID: <20261201211840.12778-1-ojeda@kernel.org>
-In-Reply-To: <20261127-bitfield-conversions-v1-1-2f0b127c0857@nvidia.com>
-References: <20261127-bitfield-conversions-v1-1-2f0b127c0857@nvidia.com>
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=tVZuK6RT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1796161076;
+	bh=KLM4MM6bs+npOiy5qUDXyMbCBfIO9Ii7VvKL8FBtdq0=;
+	h=From:Date:Subject:To:Cc:From;
+	b=tVZuK6RTM0vqH0xHr3QvjppOu1Ofn91SB2cisXbGbVwZZXglsd9cKyDoJH5NZgaIy
+	 aeDt8oYEJjP9y+wGIie/M8Tjpf61f0XXK7tihnJ1VIMhEO6zI7J3fsZS0XVHRZgoal
+	 zbEBl242/z9J0gSyMGSdcW9hjC5sYC+6aHgB/wJg=
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Date: Tue, 01 Dec 2026 22:37:33 +0100
+Subject: [PATCH v2] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in
+ recursive kbuild
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -72,37 +53,89 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261201-rust-x86-rethunk-rebuilds-v2-1-ea701ba5400f@weissschuh.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OwQ6CMBBEf4X0bE27IKIn/8NwgHa1VVO02yKG8
+ O8WNPHqafImszM7MkJvkdg+G5nH3pLtXAJYZUyZxp2RW52YgYBSCplzHynwoSq5x2CiuyZto71
+ p4hUoIcUu35QaWLq/ezzZYek+1h+m2F5Qhbnwm/D4iGk0/GLGUuj8a/mol7P7z3gvueQaRAHNF
+ spCtIcnWiJSJpq1w8DqaZrefO6HXO4AAAA=
+X-Change-ID: 20261013-rust-x86-rethunk-rebuilds-82c0109356d2
+To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796161075; l=2350;
+ i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
+ bh=KLM4MM6bs+npOiy5qUDXyMbCBfIO9Ii7VvKL8FBtdq0=;
+ b=kJZNBpXKenF7H3IVzvAd0uuVbrijbkybsrUdpUhDxdi/y6PgO2g36QqQYVV/6ZAGqIzlSjnpI
+ 4b1g9O6tZK8BJJH4MH6dT6c+DqAJ6WkohACRnLUcHvHMKoR7WBizqlt
+X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
+ pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
-On Fri, 27 Nov 2026 21:05:40 +0900 Alexandre Courbot <acourbot@nvidia.com> wrote:
->
-> `From`/`Into` implementations already exist between a bitfield type and
-> its storage type, but these are not enough to support nested bitfields,
-> since every field is a `Bounded`. This resulted in some ad-hoc
-> implementations to enable this kind of declaration:
->
->     bitfield! {
->         pub struct Version(u8) {
->             7:4 major;
->             3:0 minor;
->         }
->     }
->
->     bitfield! {
->         pub struct Id(u16) {
->             15:8 vendor;
->             7:0 version => Version;
->         }
->     }
->
-> Generate these conversions automatically through the `bitfield!` macro,
-> as these tend to be useful.
->
-> Tyr had such ad-hoc implementations, so remove them to avoid conflicts.
->
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+Currently the initial modificiation of REPTOLINE_RUSTFLAGS is an append.
+There is no initial (re)set of the value.
 
-Applied to `rust-next` -- thanks everyone!
+When kbuild is invoked recursively, for example through a top-level
+`make pacman-pkg` invocation, then the inner instance of kbuild will
+inherit the value from the outer one and append the same values again.
 
-Cheers,
-Miguel
+Switching between recursive and non-recursive invocations of kbuild in
+the same build tree changes the Rust compilation command line and Rust
+code is rebuilt. While this is harmless, it is slow and unnecessary.
+
+Replace the initial append operation with a regular assignment. This
+avoids the duplicated values in a recursive kbuild invocation and
+therefore also the spurious rebuilds.
+
+RETPOLINE_CFLAGS is not affected as it is always reset to a fixed value
+further up in the Makefile.
+
+Fixes: d7868550d573 ("x86/rust: support MITIGATION_RETHUNK")
+Fixes: 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds")
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+---
+Changes in v2:
+- Rebase on rust/rust-next.
+- Adapt to 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds")
+- Link to v1: https://patch.msgid.link/20261013-rust-x86-rethunk-rebuilds-v1-1-d2042a72640b@weissschuh.net
+---
+This is the only instance of this problem in my kernel configuration.
+---
+ arch/x86/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/x86/Makefile b/arch/x86/Makefile
+index 83b07961b850..873ad2f79b93 100644
+--- a/arch/x86/Makefile
++++ b/arch/x86/Makefile
+@@ -21,7 +21,7 @@ RETPOLINE_CFLAGS	:= -mretpoline-external-thunk
+ RETPOLINE_VDSO_CFLAGS	:= -mretpoline
+ endif
+ RETPOLINE_CFLAGS	+= $(CONFIG_CC_OPT_INDIRECT_BRANCH_CS_PREFIX)
+-RETPOLINE_RUSTFLAGS	+= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
++RETPOLINE_RUSTFLAGS	:= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
+ 
+ ifdef CONFIG_MITIGATION_RETHUNK
+ RETHUNK_CFLAGS		:= -mfunction-return=thunk-extern
+
+---
+base-commit: 82d8023ec40420ed61d7a96a173ef862741f1753
+change-id: 20261013-rust-x86-rethunk-rebuilds-82c0109356d2
+
+Best regards,
+--  
+Thomas Weißschuh <linux@weissschuh.net>
+
