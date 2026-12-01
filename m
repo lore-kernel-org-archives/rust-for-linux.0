@@ -1,54 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796082474;
-	b=f0ED26XXvYdNdwL3rHLdCvV+1OoZ5RjUbJEoK5hCJVTNSnCvhyixxS74Wo4MbSrW1daJ
-	 wSIzUkHbkBYJ3/X8PmMW7/ajYZzr6M64KCyCWcRNmzMNK25un9YBSfoCBq182UWGgKu3N
-	 icsW/HmWygBBSEat5R3d9DPzUDMSeIqAFE/Eos2NHTdN5q5iAqhNhLjgPFfNfbO6wTDcr
-	 5ungBL7ms3nZ6k+mz0O2m/gohiQppUHjWVI6beg0SN0AifUMui3VQ9cZT/y15yakUXJoA
-	 dAaCA0VUuh1xs7vKwx+NvhDZ2ns1xWN5iSIutppt9Q+WDS2y9U9Xi5cJT5MmzG7PrLQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796082474;
-	h=DMARC-Filter:DKIM-Signature:Received:Content-Type:Mime-Version:
-	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-ZohoMailClient;
-	bh=6ojIzA09UVDKypAzddsVemY7xn0nQqidfmQtOQNZ/BQ=;
-	b=XbKv0NNo2veia/hXT4BU0Cavm3fhOcbCimcoqoUQ1el3QBlOSJE+Mg3ZZCH2wsAztoWS
-	 iTSIF278HP/WTa1DmT3tVhEGOu3ZRspxstnsogys6ekvP+9FmuIEzlFKxB7m1OZ3/X9vV
-	 lUuRtBD317AAjyi/ITJIaIyN3q0N9SfrNANHd/C5bdkUx+wHKpRuVxon58EkXJwQFscbF
-	 +khr3SGC7R1CrRWQmzzzF9xvLfnAd9MNatmkKZyCf0mlii9yzcya2OnDHeRjZ1T4/Qvv7
-	 ull+nYRQju+NkkJUpoKpQCgcNGVVBruayDFx1eGhqisn4ACg18e7/KQ14C5bCQGiuOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=bWFLV21V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796090816;
+	b=bJzLEdEUKr0cWzxOKbwn1vI2LJyhh8xF4+AvkVYwNRm4I9BpBlBAJof6ylXDTa2FlEsR
+	 Fk51YEyxvlmBBA1JXUS8aMNwXERHs85atkNjIW/lwifRNm/seoksHNpnqhAU3PElbBKKX
+	 sFwcRDygwe6oiIoHiRdXIl+iXpYeNtk8+FNbMD3brpVWjJUt1Uzghi2k1fvtlzTyMt1OP
+	 JECKthq2mODCOx1i5KZ5lNzCINN/S6fFF78fA5ZP1k9pXeZmbLFfNmXfiRHp4xWB+95oH
+	 okxox4C1GbDIt5hPv69xxT8Omnf/wpAIDTd/D1EbgLWLLKb7FUuTTINUD7E0HVd1EeA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796090816;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding;
+	bh=oASwwe7CmOQVkPBWJ3/uwA2ARMDcyuDvGn9KbIPeAds=;
+	b=R8aCWjEmze5ocOuQT4b0eHEDqm/DdBw3kd7RMPCL+yVkaiw82955avG4JqqSjRfplD1u
+	 XsqjjzF5jM9tsWVvTO1M+FSejbHP2KsMas2vziB9zadKY+iS340VlhmEK+QJTA020V3by
+	 Iz+boT/tRqBMyL/E9dfPlfurMlwFzMejjtv+RLq0fDHXAbaLt2CuoHnBf5l+y89PqHa/L
+	 OWrIHFVuMuqoQZBnxB/NmWqnJIbzSrc/SbUB10uHVWUHSDOl+v+ipiBqWI3Ub4/vW8zYA
+	 QPEZOSKJz9UodalrOpXLu3LIv2SPoUcaEFkOsluROPPjonEXMgVvu/pzpN1gwoomXRQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=flapping.org;
+	spf=pass smtp.mailfrom=flapping.org;
+	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=Eb3kDZaq;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=JCe3K6iu;
+	arc=none smtp.remote-ip=202.12.124.148
+Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF8F4606A680
-	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 23:47:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF8F4606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE5F606A320
+	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 02:06:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE5F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=bWFLV21V
-ARC-Seal: i=1; a=rsa-sha256; t=1796082456; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=muumx3ZCQwfkC5GogJthLTlyzsl2yTm3NwXwO3rfQVFAvhPaEX8BHUBP4QcXQo6MXjRdkYmgsNJj0emG8oKWqcP4YuERtt/JcWoQ2rlWur+Hz3mqtZR5uSxdHWFSyV1FTD4pseN5gHmVK+SohjALgWOwnaresEp0Y/aZsGDubIw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796082456; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=6ojIzA09UVDKypAzddsVemY7xn0nQqidfmQtOQNZ/BQ=; 
-	b=kJKOC5OSaz0jMs+dZvg80EOgft1l6OsMGKxcVCJ8ubItUuRiGVdaBPog6/UptCblWRVefzup4jZuFIinX/ZLtHix9oxSG3B3SgVMhzxUw2HinWebUVRkt7QFoXPzQ+7D8cJbWUbwmbRZXcUp5k29UXmPqFLk4MxqoBnerpb5HjU=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
-	dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=bWFLV21VzgXwFARf6tZcQe3MMPtYsNuwpNXfQsip6NwIdqahEK/dWKbM4kuYR8QV2Ypq358Dhr3eBSNk1A2Fp9UJaIB++ZOxb/LZwQJE3uRxABlbdPFKhbgx+1NX4P8V87VPkVy0IeK5ccCwTjNQmd2z+JE/hMcQdWqe97CNk6k=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=6ojIzA09UVDKypAzddsVemY7xn0nQqidfmQtOQNZ/BQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796082453654381.34219774286544;
-	Mon, 30 Nov 2026 15:47:33 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=Eb3kDZaq;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=JCe3K6iu
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.stl.internal (Postfix) with ESMTP id 88DF31D00466
+	for <rust-for-linux@vger.kernel.org>; Mon, 30 Nov 2026 21:06:54 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Mon, 30 Nov 2026 21:06:54 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796090811;
+	 x=1796177211; bh=oASwwe7CmOQVkPBWJ3/uwA2ARMDcyuDvGn9KbIPeAds=; b=
+	Eb3kDZaq2F1bglxAFnXzfp7Dv07oF/89yszgCmpzHGGjBu6aCHKWqCmUmQTou03B
+	/wphgryOuqOhMlRKSmTTNR2XAGg7Ha1PcDcAwFN6txb+WjNWbM9NXk5E0iSKVL0P
+	lG6api0Z4OW5k2zQ6UdIKanWb9HGvDu7uqjKQq5/IxzoF4PunDvtrbTvoeHvt9+Y
+	gSMsOa/J/ICnshfSiz5PlLrgbJaCuzaRIjhY9IpJ2PEFaNiAYmOrdTi7Y3EGoQ5q
+	+3wttBodErHUjdIkfjDGrEdTKotjzTiKCgOdvRWKhqcrvw7V0Gni4nCshogYLFyW
+	4AXw61jI7br/ZvytgZHrNw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796090811; x=
+	1796177211; bh=oASwwe7CmOQVkPBWJ3/uwA2ARMDcyuDvGn9KbIPeAds=; b=J
+	Ce3K6iueu3Al4BVWb4pvMcPpmtgzrL+5B20KsefQDgzGcd/tj13Nvrxj8GS5Ezjl
+	dJBme7670ci2St9FKsTtu/h+5vW/Nq0N1JCE0l2hKY2K7aOSfFKQrLOi/qwYnQGG
+	+/McDAsDCunhMONLkg8W4pxnMhS6FeGz+/cpXYJVF8fYtyhwFRm9BNN58xRRsAF+
+	LHzTOJT53AoN9WEYfRBuOfqOy/SvGnowO55qT79mO3qF5/fOUf/+qqdvmoimfv+G
+	Ur8jXibVOTzquJGkxYbenQzq7PxnfH+JTCYZi4Pw9OrZSG4pc02Vn5zWCH8VaY4J
+	3K0n49JS25sA8bfT6lozg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flapping.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796090811; d=flapping.org;
+	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
+	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
+	s=fm2:rsa-sha256:KuWez8ZQ9N27JvsQUsABYeGjwb/+5idM+P91JOiSZiWEztb
+	bt2muz7TUZlsCc0kW9FJ6zL/t7KR6py5BhuTAwezL8sNWEgMq8NL/Kx6wweBKrZH
+	aoCw9E0Zb2UqdoBbaiAhOjV6wSm+7AMmlQB1KSWyigUF83lg1yez6o2BgzXIVQRS
+	jkJIkUsHzCFAfyQ7fMwtfp/70eKIkCSjRxSuB8/n2sKLPSYRf2ZugX8VLP53z2J+
+	dYSKJy7jzSMRw2D+VoeMm0zNBskK+3wLdi1H+yM7UKrViwD7317IiwcI/q9EK/RQ
+	zye2L07LY2v4S23qzYT4SCJqV8cdPdepkm44B/A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:BXlVZ7L9l9yNjhH2CP1d/3yvc7GdFYPoPNDEDA6tyPM=:qZetpIB++megP9y7cXvXHO6sys8ZSPDL9YMwzifggMA=;
+X-ME-Sender: <xms:uysOa5QcJY2niKgwztihhyThfCt1NK5dsGKpZ7nvD0lFDB9slNuzbw>
+    <xme:uysOa7i-Er63z-u8uZy0iT3rwRSu4PgUnTJhn4a2ZHKSqRBnYPrA98uU39882xeSI
+    fx9L2Ban8Ju8EZwUD17lljr8hz_4mSK8NJwzMZTQmz-NEIRKmk2yhHs>
+X-ME-Received: <xmr:uysOa9ijk3E5kgJUdHi81Nn1QUzjYb1Q0E39aVYxHO2O68wPQpoVzX9g3u8_wPIfWDzdqRjGByMFN-c-tT5wzE8s>
+X-ME-Proxy-Cause: dmFkZTFr6lxIZ5EJxbaXR4ziAtb/A16nne3o2gnHCum4BQu2xXWasE+GnQbPtDstOnsrO/
+    BHbIYBrGik6ZxegOF8s41PJztkrR5/GKHuZZhw6qFnLMDrNAyMfmB6wjDnyqkZuCZxIe0K
+    ogdVfF64VS6OyOhpGw6LV1rmi4otY7+krA8EwpJ7mPYf4Hrxvbldc50MEPESFSmcODZfx8
+    76MSN2J+peKsnza43p0NYIcjsSZdYVzXGLCmGtqDlOlhobzX7EM1k8MjUYjaW9SZ6ypu/U
+    enzzNoafi2MsmTSFoz330U38gR2uOAtA4bUXnCj3V2zFt2lSSW8jWCNviYBQOmvMyUcsPP
+    ymEvtUtk72GhW+sE5GLW9Fyd9E+mYHf8U0njYbs1GrgPSv+hdjINDpY6w6pYe9GC/VStWP
+    PDY/2AQXnqwoTaJC4AwHEICkBzUkKXxLxdlfBKpXSjK8fbPwgJ+P5aTIZHfP7B0pW//gtf
+    ebLv39N7qlzZdQN3HpOrexNuEnMp/xvjwpJTlKmITTSMx6hljaR4J6kQgjyPK7RlewLyRL
+    Up6kDVmDlg4Bxg5GBb/AYzabq4nnWE0GK1bOme3NTu9DpQ1xBLFER2pd0xRFcptHrRKNFv
+    0F7hcT6rinDURNGEXVXTQ7Y0pNOj1FLVw0lA92EptIVFzr9GtN5U44945NBQ
+X-ME-Proxy: <xmx:uysOazZqS76Fkv-5YiC_Gvs8GFel70cI4QrMfz6pOZVJHDG_nvrTWA>
+    <xmx:uysOa2V8ByEhYJKNsyYYLVQebb_POuDT7TGtUAnQlmf2E6PKd7wD6Q>
+    <xmx:uysOa6hrBRHMVsEvbxU51q8f8A5YZAC11JRdi7-OupNdAFhw0UUUMg>
+    <xmx:uysOaxnQjSLa7XlTlQLY_HRoCB0a9xT_wdK51uMLrVPSnsoULi6PSw>
+    <xmx:uysOa59d_WLQKzndW3IUz2Opwdic816tmVLyE1e0mY11IEwB67bXxBwE>
+Feedback-ID: i51fe4b43:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 21:06:46 -0500 (EST)
+Date: Tue, 01 Dec 2026 11:06:43 +0900 (JST)
+Message-Id: <20261201.110643.1613182710699989646.tomo@flapping.org>
+To: aliceryhl@google.com
+Cc: mbkchelofficialdev@gmail.com, ojeda@kernel.org, liam@infradead.org,
+ fujita.tomonori@gmail.com, boqun@kernel.org, gary@garyguo.net,
+ bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
+ tmgross@umich.edu, dakr@kernel.org, daniel.almeida@collabora.com,
+ tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
+ nico.antinori.7@gmail.com, linux-mm@kvack.org,
+ rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH v3] rust: mm: warn once on invalid VMA range
+From: FUJITA Tomonori <tomo@flapping.org>
+In-Reply-To: <20261130141543.3699023-1-aliceryhl@google.com>
+References: <20261126145257.192636-1-mbkchelofficialdev@gmail.com>
+	<20261130141543.3699023-1-aliceryhl@google.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -57,57 +129,53 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v7 09/10] drm/tyr: support write-combine BO mappings
-From: Daniel Almeida <daniel.almeida@collabora.com>
-In-Reply-To: <sashiko-outbox-227955@kernel.org>
-Date: Mon, 30 Nov 2026 20:47:17 -0300
-Cc: Alvin Sun <alvin.sun@linux.dev>,
- dri-devel@lists.freedesktop.org,
- ojeda@kernel.org,
- gary@garyguo.net,
- rust-for-linux <rust-for-linux@vger.kernel.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <6EF744C0-A85C-487B-840F-CCBEDFC75CDE@collabora.com>
-References: <20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev>
- <20261122-tyr-ioctls-v7-9-3a2af624b992@linux.dev>
- <sashiko-outbox-227955@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-ZohoMailClient: External
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
+On Mon, 30 Nov 2026 14:15:43 +0000
+Alice Ryhl <aliceryhl@google.com> wrote:
 
->=20
-> [Severity: Medium]
-> Should bo.sg_table(pdev) only be called when map_wc is true?
->=20
-> When map_wc is false (for example with DRM_PANTHOR_BO_WB_MMAP), =
-calling
-> bo.sg_table(pdev) here eagerly pins all backing pages and runs
-> dma_map_sgtable() at BO creation time even though CPU accesses use =
-cached
-> mappings.  Because shmem::Object::sg_table() caches the result in a =
-SetOnce,
+> On Thu, Nov 26, 2026 at 04:52:57PM +0200, Ivan Tverdokhleb wrote:
+>> Use `debug_assert!()` and `pr_warn_once!()` in
+>> `Vma::zap_vma_range()` to report invalid ranges.
+>>
+>> Signed-off-by: Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
+> 
+> (Minor nit: the struct is `VmaRef`, not `Vma`.)
+> 
+>> --- a/rust/kernel/mm/virt.rs
+>> +++ b/rust/kernel/mm/virt.rs
+>> @@ -115,8 +115,10 @@ pub fn end(&self) -> usize {
+>>      #[inline]
+>>      pub fn zap_vma_range(&self, address: usize, size: usize) {
+>>          let (end, did_overflow) = address.overflowing_add(size);
+>> +        debug_assert!(!did_overflow && address >= self.start() && self.end() >= end);
+>>          if did_overflow || address < self.start() || self.end() < end {
+>> -            // TODO: call WARN_ONCE once Rust version of it is added
+>> +            #[cfg(CONFIG_DEBUG_VM)]
+>> +            crate::pr_warn_once!("Attempt to zap invalid VMA range\n");
+>>              return;
+>>          }
+> 
+> I agree with Gary's reply on v1 [1] that we actually want `warn_on_once!()`
+> here rather than `debug_assert!()` + `pr_warn_once!()`.
+> 
+> The TODO in `zap_vma_range()` specifically exists because we want a real
+> `WARN_ON_ONCE` here. Fujita mentioned on v1 that he already has a
+> `warn_on_once!()` patch that works across all architectures (including UML,
+> ARM, and LoongArch), so I'd prefer to wait for `warn_on_once!()` and use
+> that directly instead of this change.
 
-Yeah, I=E2=80=99d rather favor uniformity. In any case, this cost would =
-be paid for as
-soon as you bind the BO. So moving this cost to creation time doesn=E2=80=99=
-t really
-change much.
+I posted warn_on_once!():
 
-> consuming that one-shot dma_map_sgtable() call before userspace writes =
-to
-> the write-back mapping also means the later sg_table() call in
-> GpuVmData::sm_step_map() during VM_BIND returns the cached table =
-without
-> flushing dirty CPU cache lines.
+https://lore.kernel.org/rust-for-linux/20261130230914.739923-1-tomo@flapping.org/
 
-The whole point is that the initial flush happens during creation =
-instead.
-Any other flushes need to be done by userspace, either through the =
-platform's
-ISA (i.e.: DC CIVAC) or through the BO_SYNC ioctl, which ultimately =
-boils down
-to platform-specific code too.
+With the current Rust Binder, a bug in user space could trigger
+WARN_ON_ONCE() here. If a process unmaps the tail of its Binder
+mapping, the shrinker looks up the vma with inner.vma_addr and calls
+zap_vma_range() with an address outside the vma. I reproduced this on
+QEMU.
 
-=E2=80=94 Daniel=
+Shouldn't this be fixed first, so that only a kernel bug can trigger
+the warning?
