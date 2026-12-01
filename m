@@ -1,92 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.136
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796138350;
-	b=zoN4Ju2ZGCOTZFD/AKkhtTQ+XTF0OUxsOcRk/AjfQdXmkEAM6L0+Z4bjORSghyrXEyCY
-	 5Tpu+KvSojtadUO3qLOSz50tZJeSBvZtAm1DEv17VKqdgUucY6y2SgOKAGD1yJom64bup
-	 awoxa3QoolfmHNtaQS3+/katMk1ltMiI4lzvpxuOQLrDKihTJUg7jqkJBNSp+oeyjFNx3
-	 uo+BYW79zxzFCvKgV2GvaAJHrw+nLdY+uY2R5Kq7HYgcHeYsGKFu7QXwsXG5Bs6/AXkdd
-	 qNzXeyOkgJbFuqMHQi0LcpGJamVlqF9zZButaQPc5OvW2JnJ4sokwPGw55Ezl2JQZig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138350;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=TPY28oB7GFms16obZj1l43+tUTA3iY3ygEICLC6I8vc=;
-	b=HiVhV84mqbxbbh6xgEoFJV0xVtM3gNCp3Xxs+809mmTuifR9z5XQFeI6RVaTnKgd9idP
-	 nMIpCqfql8Kiz+b6drP9jawG4fV5dRkvjxDjBnZdWych0DO5MiIlt8cdMBUoRJH51gY19
-	 JK15Di12QyMFQ32KVH1hLJFvRMa11eACjfuqcJwWFRKOk1wVTOiBHeEL12etuzww9k/sI
-	 rukBJRT8UEUz/iK29pwaeizc2XeHMs52PmZG3+gPApPyGlANh2utYI9MEe6euKe7CfZfD
-	 4qckKTFy0GCOPF0iNh5oI3N3WAOVMcdx6tAIQFTPbdGyy3EzNkrtlPzigQTjplkWHqQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=fkHSKOTJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.136
-Received: from LO2P265CU024.outbound.protection.outlook.com (mail-uksouthazon11021136.outbound.protection.outlook.com [52.101.95.136])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796141574;
+	b=KTQSLVwgZAZP+9QPbHUzF2DBdhQ0n/l2iWoRJ12phNGLq8b3NEQp9osXTrPytgtpg1IJ
+	 ZOul6WDghm7jvK5CBHXGcR7J1BNWmxI0uqvKiCFpbuP3soIx8Vr14xUnPhwE1vKstq4yB
+	 OHuug8gRDJ3LxejyMO1DkxcSZJb3Tdsao+QhGtyQZOTYn3LH8R9WdbIDeRzUisbV57FD7
+	 E9RigXoj+FQQWNvgFkK0XULEY6/3Bn1OLquJRPxPGkcn80Nwju2cVxjikEp6UWm6NOHPh
+	 pY3JlUtSy6Yaj7H4flPXkI7V5YH+CbMLsp6AugtU+oholR1l5jQ8IhU9LE0+WIsg+HA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141574;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=eYOcz1bEzsm1mEO+PmR+qNJMET0jAR8Q9z15vERMi5Q=;
+	b=gqqKh6p0r1SerEs+K55BxG+bVDUF1WXQFZI4bBgRbkG2IV5oB4xjwI4kDy+mms7/k2Pu
+	 Iw870MxIHPbGhwE4NkS57oeMQdwL/znSKtxusGUA1U/AJ+OwIA2T1M9+fkHS36g/jB295
+	 X4Lu9Y59iaErikowMuGGYY6rjOW8K8x9Z7rHCCeOvENn7XA1Cx3jTQlskAkD1Gc/01Nq3
+	 2FLnAWdKz0CeVwmnXeC5EbQcBeZhaaEJg1gfLfLn33rHGkFe5mjQVkUNEIxkVVU/nhKs7
+	 9nkJ3A6dDBcC7BzRGupLr3IpCLO+5nR2nMLPxiufP24PYPePyYfpG5/j5rgb8wxsFag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TM6uDL2m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D2E2606A331
-	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 15:19:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D2E2606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CC2606A31A;
+	Tue,  1 Dec 2026 16:12:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=fkHSKOTJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HLysGe+fSZwXMRGIFzFyXM9uHa5wPhrVDieMW/UmBUrGO+CmEbAZZfyelyCrN4HqtzeFW1FgHjMKisfiCHhulP+ghssCN90CbUwcA8yALAQec9YS1zLBUTByn0brb2IPxvq/JpBwPh+ujMM+7SWCpEzvfGFcXkXomy+/67Yla4ZB74OxsF7qK6t1JklhWXXidduoU/soZTGRj48tv3qHOmgaH6CdzWahXbTwoBys2+fqeUruHH2GLDxCTxK+xokjTxgHoU+mkJDONo2seYdKkkTSKyHS3WIsRnQV5KDClBSCHwXClWFfJ7KdAETevG38T1gPtZOkrxGar7YCfI7GPw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TPY28oB7GFms16obZj1l43+tUTA3iY3ygEICLC6I8vc=;
- b=auFG6GHtl8MvlFpyBj3HVu8AqT26zfVxTTkOsWGbjE5ZhteCGdvVPj37CpYik+ViL/sZCHBbu6zpjCgXSgzQpUiDqz3m74FS7vsdwQB0GKKI40lS77z+EkaM8Q4zSszsWVoBAxkrVYP+xBkvyV1ZTDJ8iPTsqzxjjSafmbYTbtDDUs9azn7v60AsxbJixpUJbdlDek5zWmtvqkw6kV+rhf8I1qZUfrHmKZsSO9pteiOjdgbg/kqDbqBzULEgCoByl87ZNEo+a9l6WVv8S8FinDAZ4EadIkm1zMJ34HG/SSaD+FEiXzY3Mq+y5IxMIPhAXNp/qVDtehDDch+0exmtdA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TPY28oB7GFms16obZj1l43+tUTA3iY3ygEICLC6I8vc=;
- b=fkHSKOTJsWwkILINtPF87TxT8/5u2+tbS4HCgnMIhycW5ZdL3wWd2u1T+6mOxJ+klqIfjeD5wH5Xcds0a9OWpwuYSTopWTj9vD2zHx0ksuu9IJ53IUa6mb8yMzy+D9En2IY+Wbre5Ls9bkgjYNZ2S5nWSv37x9ZOPSqWxD+RE+k=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LOVP265MB8630.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:4a7::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 15:19:05 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 15:19:05 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 15:19:04 +0000
-Message-Id: <DN9HWKFH73XE.2QBO5RYJ8IQSO@garyguo.net>
-Cc: <ojeda@kernel.org>, <rust-for-linux@vger.kernel.org>
-Subject: Re: [PATCH] rust: pin-init: remove `pin_init_internal` from rustdoc
-From: "Gary Guo" <gary@garyguo.net>
-To: <sashiko-reviews@lists.linux.dev>, "Benno Lossin" <lossin@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261201-dev-init-doc-v1-1-ae25195f7880@garyguo.net>
- <sashiko-outbox-243543@kernel.org>
-In-Reply-To: <sashiko-outbox-243543@kernel.org>
-X-ClientProxiedBy: LN2PEPF00020274.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:608:1::558) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TM6uDL2m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A1B1F00897;
+	Tue,  1 Dec 2026 16:12:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796141573;
+	bh=eYOcz1bEzsm1mEO+PmR+qNJMET0jAR8Q9z15vERMi5Q=;
+	h=From:Date:Subject:To:Cc;
+	b=TM6uDL2mnSpp95TQoFsiIG09BvUssH84CR3svdz4OHPOwPeYO1WjXVUVhq3xV+bh2
+	 7RcJl7ljXjPTvp6cpuLR7A3T8DblER9/NeX2YjVCeaXPBzo3skYyIR5MGx2ydERE1g
+	 6qwKstSyb3pUqrkYkY7Xy9Ks8ouj8+kkYdXNztZrdQUYKcgzNMy40qqIyIusxRP9yk
+	 u5vwh3QlAz4McNZpH0VHScKpkkmDLh/hdW+97gpo5lysbRCPnYYl4wzP46Q4zQG3kn
+	 boxXX+AxdVtf+hEqMmrgfOPm/IQUstpXbyNRRzUlMCxmr4D3467MqrUa7Y6lxcRNRj
+	 6wuluHPQFmnJQ==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Date: Tue, 01 Dec 2026 17:08:45 +0100
+Subject: [PATCH v4] fault-inject: rust: add a Rust API for fault-injection
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -96,138 +52,331 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LOVP265MB8630:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8ed873bc-2f70-4582-8ef5-08df4fbe7000
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|10070799003|376014|56012099006|10067099003|261026140227099003|261026121527099003|261028144727099003|261102123227099003|261021121427099003|261022105027099003|261102130727099003|261009223027099003|18002099003|22082099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	lBg+JyR+toyuQ8xy49NF7N9sNFWSv5fk4a3E8SRXjlse1sW0/4lFXXvKaz7umchBSoFugniZHGOyPdbp+vqTYvmN1NruxF9UVQrCrj9OeKe05KQR32WhiTM3Vo33OqrynGlsixBGMCPqaiH7xhkWY9Zov/D2qVH0PF7JI3U24zNY6EebLz1BdxSX/6ewtP7XX/3H1Gm3MFbtFFU64gcKwpItiw9pjiEJPomyiP+ppCIAd39bch0VjKl4aZQ//z+uOA6hTDEKjBD7KG1PzmX4GR9aVV1LO7ZfHw4gU78R3tLuzsLJf8eeBJ9ut4D5m+g+2oxdJ/VGAOLZdD52Y78z2z/dKDaSudkBAYWwVp06ZWUl8JP6xWGnEhxLd7kpw5ABViFpHNZQyFk25covoEBkW6ePr7/DF+uEy6GI2jjxbvIC+tnirqpEQ8wCZYWlgnCyn2RdQwYNZprCD5fduAMD2fjjNuSFT3V+sKNTjIeEBU4HdlaP76lToFFWo7+ZqdjCLitjWxzytik2QWtSNC4tZPrRtj0ZarRUgI6vjzz3eLyQITlUB8WfwzwjLqqTCtvi3a1diVBwidJPP1y+kVeL/VT6fOAI5RqbvCW4979/EovmPkcHYoEl8Rc7eHGhPlC3yT7v6Rl7wNv6emgm1YwsRhyjjTxibJHX0Rmwqe8SQ18=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(10070799003)(376014)(56012099006)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022105027099003)(261102130727099003)(261009223027099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ejNJSDM2QnFraHNBZExwMGdLZjhGeFF2OTRxUDEzNStYazJZQUhwaW1pR2Nn?=
- =?utf-8?B?dlVoZkd1Sm55NC9mbXVSckdQYnVWVUZzeThMbXNsd2JaTTVaV1VXQmYrU25L?=
- =?utf-8?B?b0Z5eDVYbFQ5SEE1bjZsazJYS1BiVXVEM3FQd1crdVY2NkJtTU95bHozbkNK?=
- =?utf-8?B?dnRvQ3EzQzg2MHpxUGVDLzRIL2xvRHN2eFNnT09iemRteHNEOGY2aGxWOFhU?=
- =?utf-8?B?VlVnUXFPeWgxemR3dXhSZ1N0aXRXdmRrZnBMeWVtMCtxVVFJTWdyZFp6Wmtk?=
- =?utf-8?B?aHQ4WGlZdUpNU0R1RTRlMytXTHlzSzlhemFGempVQkNKKytEdUZ3ZVRsZEdX?=
- =?utf-8?B?TEZlYXYrbUQ4Z1JBZUVJUzZSMVAxK1g0eWdjckFNQ2xYNHpJWHF3RFd3NnZr?=
- =?utf-8?B?UTc0YVY5MER3OWgwT01Va0hkUVFiSHg0bXFqb2czMFVkNmNPTk9lUTJZZzdQ?=
- =?utf-8?B?TjdxRWxsWG1LN250dXlvTnVDeHFDei9oemlYckxQQXVQdVU2YnFKNkc3Sk05?=
- =?utf-8?B?RDk0YnExM3RwUVFteFphWGY2WnlIM01CNVE3SlBkRGRqbUR4QmF5Y1Y3T3dE?=
- =?utf-8?B?L1NnVGpqWGd3alE0TFZPUUQzOUc4RGpOVzNrdUdzMVp0RGlHaXRLSjQwR1Nr?=
- =?utf-8?B?bFFBeW1qeDlVUkRzbFlVYmtHd3FubHY1OGJSRjArUmx4ZVFHaVJ0Z1VtL3Jt?=
- =?utf-8?B?QTF6dFg1cGh4enJmOVhyUTdDSVZ0ZjlOSjRISnFaeXBXdk5hSi96blZDS0tL?=
- =?utf-8?B?MlRreVorT1FNUnBLQTFCTlFSRlF5MWtPajFIMDJFQXlsV0xtYjJkOXQ4TmQx?=
- =?utf-8?B?eXVGOTQ1SmJnSzkwWUNiMG5YVU4xdFhnVTA1V1NmeWZCVU9paHNpU3RmdDda?=
- =?utf-8?B?cW1yeFdNcm9jK0FadE82YVk5RkVpTlliZEJzdnE2UHFJaVQ1d09OSmh4aEtY?=
- =?utf-8?B?enZEQkw2YmpGME1PZDdCS1B3Y0tNRnVkbXZnZjRuMUh3WWx4clUwa0sreEhS?=
- =?utf-8?B?YzdMRzdmQTJiaTc2L1g4clBNZURrcHpncjh6bjU5M01uVjZ5K09wYm51ZXdU?=
- =?utf-8?B?S05uWEl4amJ0dnMrMnRjTnZWeU9EUWZnL01qT3VpVVVqdEFvRmNvaUJGZ284?=
- =?utf-8?B?RWRTRVh5YzBucklwcVRWSXE1dTRjN3FvdkVDcjI1T2xjSWpNZHUwbi9qV2hQ?=
- =?utf-8?B?Y1JoQXhaZFR3R3k3Y1J0WVJ3cGpwaVVnSGhadlBWMWRRdUx2SXl3OC9rVmll?=
- =?utf-8?B?c2VUU0RWL1dDa09GZzJncGYwVXZ3aTBVK1Fub21jenZoTHZLWUxOYlVjclBO?=
- =?utf-8?B?SmVnTHY0Z1VLVDAwUTFIRFIyMy9tTVc5blBTcUZ1dXRma210TmRtaUIySUor?=
- =?utf-8?B?d0EzN1hBckVtRituLzNFbEN4ODlpQjlYTTlwR3NvWEdaVDl3enJmMWlsL3Fv?=
- =?utf-8?B?cE81ZlA1bnhtZkVid1IrVDB6aDBOLzlEQmV3dXlTcmlPS290UlVUY1ZlcWFr?=
- =?utf-8?B?YzVHWWVwMTNVSmJNUEUxQUxuVUhLVHJMdTdQUUkwZFloNkwxTTQzeFJJcVcv?=
- =?utf-8?B?WVdSMHV4TDVBTGNnL2VQcncxQkFoekFIMXIzYWRDVHNDb0RnajZwbzRCTGpn?=
- =?utf-8?B?NjV1TXhXczBXU1VUZFVtWEtpa2VPVVNNdXBHeitPdE5TNkJwTmFiSlhBcGRP?=
- =?utf-8?B?ZGx5MGZXVnRGNlN4bW16MWsrNERnOGwzSDBsbmNvVFlrenh1a1NueWtPZkQ4?=
- =?utf-8?B?TEtBMGZrWVRVYlgzU2VCekRIOWVxZWk1NXArMVduZE9Lblk1bWZiTHhYUzI4?=
- =?utf-8?B?T2ZNZUxIa0NkUkR1YWwvKzhtM1BZNnp6Q0E5cGlRdzYyRVI3VDFmMmUzTCsw?=
- =?utf-8?B?UmJ1OU8rQmxWaE9sc2sxUklYYTBOS3c1VitmMUVJS0V3TXpoYkNvSmw2WE9n?=
- =?utf-8?B?cXdnb0hFbSs3NjREOXB3MEhvbnVLNFVKZVlKbkNTV214Q3hYTFdrNVNadzNN?=
- =?utf-8?B?SDk5cDFncWVLdHdkZFNCQ2pwLy93MVMweWV4cWFXUWltQzJxRm9PMUxNY2Vs?=
- =?utf-8?B?c3JsbHNqVzdIOHp1aS9yN1lSdUZtSyt6UzcwcU9oWXZiNXRNQjhqcnNrdUQ3?=
- =?utf-8?B?bWVFUEVzYjVINDE1RlFEL3UyK0pIUTI5T3F4MndJOWFwSXpMbFpOYlBQNzlK?=
- =?utf-8?B?RmliMnFOWWgyNjEwNkFna1c3bWgzNS93aXJ0azUyUGg5WGlKdk82WVcwOEhl?=
- =?utf-8?B?ck1yQ0pETitUcnJLY1lvMERLNS9tMHVycGw3TFVqOFJSc0JsaVdzZzRGZFRP?=
- =?utf-8?B?VnJRaHNNQlZlalhHSG1DZkx3UkYwNFI1b1ovMHB1QlpDOHc4OE1RUT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8ed873bc-2f70-4582-8ef5-08df4fbe7000
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:19:05.2980
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bhbOQpDXge6tivdSj7Njm5AcDzQun2BcDjWzCo7tgrxnA2AORCQRXWXuMp2eKiUkB/HXHxTZiKvIzhINUU/W8w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOVP265MB8630
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-rust-fault-inject-v4-1-ebe48c72cc34@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAA3xDmsC/33P307DIBiH4VtpOJaFf2Vdj7wP4wF8fHToViZQo
+ ll679Y2mRoXD38kPC9cScYUMJO+uZKENeQQx2Woh4bA0YwD0uCWTQQTmgne0jTlQr2ZToWG8QW
+ hUAtaeM462TJBlnuXhD68r+bT87YTvk0LXbZDYk1GCvF8DqVv6n6naAJOfib75haEOPow+EyBO
+ tzCQ4rTJVPrLDNKaSmN7qsiX7FjyCWmj/U/la+1f55eOeVUI6j2ALYFsI+vmEY87WIaVq6Kb0K
+ zu4RYCGP8Yd91nQQQfwh5Izjn8h4hF8J11gnFvBAOfhHzPH8CYzCBJqYBAAA=
+X-Change-ID: 20260215-rust-fault-inject-bc62f1083502
+To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+ Akinobu Mita <akinobu.mita@gmail.com>, 
+ Andreas Hindborg <a.hindborg@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13509;
+ i=a.hindborg@kernel.org; h=from:subject:message-id;
+ bh=6EBtM03JM8nV4VEYHD1jJiuCh7D6CmbevmuPJslYWtA=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrDvEQeII7r/61PJOWLQOsZY5kksawTuk+30kFU
+ l7iws4FuA2JAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaw7xEAAKCRD6UCkIqsW9
+ 0HRaD/0ZEfI4tmAYl3lbwS5QTXjaO8F93QzYgO4p+1xlntxXjo8VGkBw+Fnt8q3Ys4fCgcuhmpB
+ XCyR2l3XzohkPEFSsfdminYP3+41zcNl12pXV1+3LH/LRQb2vjs3kQZcwKVohgm5eLXBTy1VpAA
+ NXI7bkziJnB9JlzXzOdFr2q0nMs3p4IDFpMt2c/c12HVNlJdpVQk0yJmhK/+rH25WCkNOX8qq1T
+ k7dLCMMYI+C3YN20MTfYVlouAI6oRDkOj5Z8iFwAs8rSGe/Hx9rf6JTvw0gtwuHsSj8sap0RaTT
+ 7MPVYVIcrGykPMuJaSHzlbR7eSXJVaMwU4Gp5ZHjarGXSVKVJYqBSDOliHT7tXApxNUuik7WVHc
+ TcToVLsqNxAA2p/MDsGj5AoY87EHHwY16kxY29JN4uqgmB/rYraOqU2pU98wnjjQcDhm8YetHtM
+ TscVPRPNJ0MuPRED9WC3WsmYfIB1btPihhHfLSWYdprVS9Sw5E4/hZvyX8n1FMh1wL+cfsPIzje
+ 32a8tYaMQ/qxZvcKZ3O3U9PzboFKCNBnobYqouwVwucIg68mUIdqdQMpvuhgFwp8/eHa9zSRolp
+ zx4QHL55vg7KH+UeV2/DfiK3BmrvALGitrYh5zrUeNjmG9q9nWoGJnTXXPQRAHKyJ4yFkqLgeNL
+ BQBUdUBocuylnLw==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-On Tue Dec 1, 2026 at 3:01 PM GMT, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] rust: unupdated pin_init::pin_init intra-doc links in
->   rust/kernel/sync/
-> --
->
-> commit f9d343231a3cdd9ae9202fa683bedfb32478a878
-> Author: Gary Guo <gary@garyguo.net>
->
-> rust: pin-init: remove `pin_init_internal` from rustdoc
->
-> This commit removes the rustdoc target for pin_init_internal from
-> rust/Makefile and updates intra-doc links to pin_init macros in
-> rust/kernel/init.rs to use relative HTML paths to the pin_init crate.
->
->> diff --git a/rust/kernel/init.rs b/rust/kernel/init.rs
->> index a8df7b6a27493..fcd4270542e33 100644
->> --- a/rust/kernel/init.rs
->> +++ b/rust/kernel/init.rs
->> @@ -23,7 +23,7 @@
->>  //!
->>  //! [`Opaque<T>`]: crate::types::Opaque
->>  //! [`Opaque::ffi_init`]: crate::types::Opaque::ffi_init
->> -//! [`pin_init!`]: pin_init::pin_init
->> +//! [`pin_init!`]: ../../pin_init/macro.pin_init.html
->>  //!
->>  //! # Examples
->>  //!
->> @@ -218,7 +218,7 @@ fn init<E>(init: impl Init<T, E>, flags: Flags) -> e=
-rror::Result<Self>
->>  /// ```
->>  ///
->>  /// [`Infallible`]: core::convert::Infallible
->> -/// [`init!`]: pin_init::init
->> +/// [`init!`]: ../pin_init/macro.init.html
->>  /// [`try_pin_init!`]: crate::try_pin_init!
->>  /// [`Error`]: crate::error::Error
->>  #[macro_export]
->> @@ -271,7 +271,7 @@ macro_rules! try_init {
->>  /// ```
->>  ///
->>  /// [`Infallible`]: core::convert::Infallible
->> -/// [`pin_init!`]: pin_init::pin_init
->> +/// [`pin_init!`]: ../pin_init/macro.pin_init.html
->>  /// [`Error`]: crate::error::Error
->>  #[macro_export]
->>  macro_rules! try_pin_init {
->
-> [Severity: Low]
-> Should the intra-doc links to pin_init::pin_init in CondVar
-> (rust/kernel/sync/condvar.rs), Mutex (rust/kernel/sync/lock/mutex.rs),
-> and SpinLock (rust/kernel/sync/lock/spinlock.rs) also be updated to
-> relative HTML paths?  Without that, rustdoc still resolves those links to
-> the unrendered pin_init_internal crate instead of
-> pin_init/macro.pin_init.html.
+Add a way for Rust code to create fault-injection control points. The
+control points can be attached to a configfs tree as default groups and
+controlled from user space. On the kernel side, provide a `should_fail`
+method to query if an operation should fail.
 
-Hmm, probably better to do something like
+Cc: Akinobu Mita <akinobu.mita@gmail.com>
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+---
+This patch is a dependency for the rust null block driver fault
+injection feature.
+---
+Changes in v4:
+- Initialize the embedded `struct fault_attr` in `FaultConfig::new()` to
+  the values of C `FAULT_ATTR_INITIALIZER`, and initialize its ratelimit
+  state with `ratelimit_state_init()`. The attributes were left zeroed, so
+  the ratelimit lock was never initialized, and with
+  `CONFIG_FAULT_INJECTION_STACKTRACE_FILTER` enabled `should_fail()`
+  returned false until userspace wrote `require-end` (Sashiko).
+- Use the vertical import style (Sashiko).
+- Mark `FaultConfig::new()`, the `PinnedDrop` implementation and
+  `CDefaultGroup::group_ptr()` as `#[inline]` (Sashiko).
+- Link to v3: https://msgid.link/20261113-rust-fault-inject-v3-1-d8bd240f22dc@kernel.org
 
-    /// Proper doc-comments
-    #[macro_export]
-    macro_rules! pin_init {
-        ($($args:tt)*) =3D> {
-            $crate::__internal::pin_init!($($args)*)
-        };
-    }
+Changes in v3:
+- Sort the `fault-inject.h` include in `bindings_helper.h` (Miguel).
+- Use backticks for `FaultConfig` and `self` in code comments (Miguel).
+- Link to [`true`] in the `should_fail` rustdoc (Miguel).
+- Replace the stale `INVARIANT` comment that referred to a no longer
+  existing `ffi_init` call (Miguel).
+- Add a `PinnedDrop` for `FaultConfig` that releases the reference on the
+  embedded `struct config_item` acquired by `fault_config_init`. Nothing
+  released it before, so creating a `FaultConfig` and dropping it leaked
+  the resources configfs associated with the item, including the name
+  allocation for names of 20 bytes or more.
+- Implement `CDefaultGroup` as an unsafe trait, following the configfs
+  change, and document why `FaultConfig` meets the requirements.
+- Document the remaining `CDefaultGroup` safety requirement, that
+  the implementer never attaches the group itself.
+- Say what the `Send` and `Sync` impls rely on instead of claiming
+  that `struct fault_attr` applies internal synchronization.
+- Add an example for the module.
+- Link the module documentation to `UnattachedGroup` and
+  `Group::new`.
+- Gate the module on `FAULT_INJECTION_CONFIGFS` alone, merge the
+  two `impl FaultConfig` blocks and drop a `cast_mut`.
+- Link to v2: https://msgid.link/20260605-rust-fault-inject-v2-1-aaf978883cc2@kernel.org
 
-then. Really hope that this could be solved by rustdoc...
+Changes in v2:
+- Mark `should_fail` as `#[inline]` (Gary).
+- Expand `should_fail` rustdoc to describe the `size` parameter,
+  including the negative-`size` replenish semantics, and link to the
+  fault injection documentation (Gary).
+- Link to v1: https://msgid.link/20260215-rust-fault-inject-v1-1-6ec459cb5ccb@kernel.org
+---
+ rust/bindings/bindings_helper.h |   1 +
+ rust/kernel/fault_injection.rs  | 186 ++++++++++++++++++++++++++++++++++++++++
+ rust/kernel/lib.rs              |   2 +
+ 3 files changed, 189 insertions(+)
 
-Best,
-Gary
+diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
+index 3791af0aadc7..08a10a7214b0 100644
+--- a/rust/bindings/bindings_helper.h
++++ b/rust/bindings/bindings_helper.h
+@@ -58,6 +58,7 @@
+ #include <linux/dma-resv.h>
+ #include <linux/errname.h>
+ #include <linux/ethtool.h>
++#include <linux/fault-inject.h>
+ #include <linux/fdtable.h>
+ #include <linux/file.h>
+ #include <linux/firmware.h>
+diff --git a/rust/kernel/fault_injection.rs b/rust/kernel/fault_injection.rs
+new file mode 100644
+index 000000000000..4ae76787f1f9
+--- /dev/null
++++ b/rust/kernel/fault_injection.rs
+@@ -0,0 +1,186 @@
++// SPDX-License-Identifier: GPL-2.0
++
++//! Fault injection capabilities infrastructure.
++//!
++//! This module provides a Rust API for the kernel fault injection framework. Fault injection allows
++//! simulation of failures in kernel code paths to test error handling.
++//!
++//! [`FaultConfig`] represents a fault injection control point that can be:
++//!
++//! - Attached to a configfs tree as a default group, allowing userspace control of fault injection
++//!   parameters. Wrap it in an [`UnattachedGroup`] and pass that to [`Group::new`].
++//! - Queried via [`FaultConfig::should_fail`] to determine if an operation should be simulated as
++//!   failing.
++//!
++//! Please see the [fault injection documentation] for details on configuring and using fault
++//! injection from userspace.
++//!
++//! C header: [`include/linux/fault-inject.h`](srctree/include/linux/fault-inject.h)
++//!
++//! # Examples
++//!
++//! ```
++//! use kernel::configfs::UnattachedGroup;
++//! use kernel::fault_injection::FaultConfig;
++//!
++//! // The token grants permission to attach the control point to a `configfs::Group` as a
++//! // default group. Pass it to `configfs::Group::new`.
++//! let control_point = UnattachedGroup::new(FaultConfig::new(c"timeout_inject"), GFP_KERNEL)?;
++//!
++//! // Keep a handle for querying the control point from the code path under test.
++//! let timeout_inject = control_point.clone_arc();
++//!
++//! // A control point does not inject failures until userspace sets a non-zero probability.
++//! assert!(!timeout_inject.should_fail(1));
++//! # Ok::<(), Error>(())
++//! ```
++//!
++//! [fault injection documentation]: srctree/Documentation/fault-injection/fault-injection.rst
++//! [`UnattachedGroup`]: kernel::configfs::UnattachedGroup
++//! [`Group::new`]: kernel::configfs::Group::new
++
++use crate::{
++    prelude::*,
++    types::Opaque, //
++};
++
++/// A fault injection control point.
++///
++/// This type wraps a `struct fault_config` from the C fault injection framework. It provides a way
++/// to create controllable fault injection points that can be configured via configfs.
++///
++/// When attached to a configfs subsystem as a default group, userspace can configure fault
++/// injection parameters through the configfs interface. The kernel code can then query
++/// [`FaultConfig::should_fail`] to determine whether to simulate a failure.
++///
++/// # Invariants
++///
++/// - `self.inner` is always a valid `struct fault_config`.
++/// - `self` owns the reference on the `struct config_item` embedded in `self.inner.group` that
++///   `fault_config_init` acquired.
++#[pin_data(PinnedDrop)]
++pub struct FaultConfig {
++    #[pin]
++    inner: Opaque<bindings::fault_config>,
++}
++
++#[pinned_drop]
++impl PinnedDrop for FaultConfig {
++    #[inline]
++    fn drop(self: Pin<&mut Self>) {
++        // SAFETY: By type invariant, `self.inner` is a valid `struct fault_config`, so the embedded
++        // `struct config_item` is initialized, and `self` owns the reference that
++        // `fault_config_init` acquired on it.
++        //
++        // `fault_config_type` does not install a `release` operation, so this does not free the
++        // allocation backing `self`. It only releases the resources that configfs associated with
++        // the item.
++        unsafe { bindings::config_item_put(&raw mut (*self.inner.get()).group.cg_item) };
++    }
++}
++
++impl FaultConfig {
++    /// Create a new [`FaultConfig`].
++    ///
++    /// If attached to a configfs group, this [`FaultConfig`] will appear as a directory named
++    /// `name`.
++    ///
++    /// The fault attributes start out with the same values as a C `struct fault_attr` defined with
++    /// `DECLARE_FAULT_ATTR`. In particular, `probability` is zero, so the control point does not
++    /// inject failures until userspace configures it.
++    #[inline]
++    pub fn new(name: &CStr) -> impl PinInit<Self> + use<'_> {
++        pin_init!(Self {
++            // INVARIANT: The allocation is zeroed. The closure then initializes `attr` to the
++            // values of C `FAULT_ATTR_INITIALIZER`, and `fault_config_init` initializes the
++            // embedded `struct config_group`, so `self.inner` is a valid `struct fault_config`.
++            inner <- Opaque::zeroed().chain(|inner| {
++                let ptr: *mut bindings::fault_config = inner.get();
++
++                // These are the values of the C `FAULT_ATTR_INITIALIZER`, which `bindgen` cannot
++                // expand. `ratelimit_state` is initialized separately below.
++                let attr = bindings::fault_attr {
++                    interval: 1,
++                    times: bindings::atomic_t { counter: 1 },
++                    require_end: c_ulong::MAX,
++                    stacktrace_depth: 32,
++                    verbose: 2,
++                    ..pin_init::zeroed()
++                };
++
++                // SAFETY: `ptr` points to a `struct fault_config` that is valid for writes, and
++                // nothing else can access it until this initializer returns.
++                unsafe { (&raw mut (*ptr).attr).write(attr) };
++
++                // The C macro `FAULT_ATTR_INITIALIZER` uses the static initializer
++                // `RATELIMIT_STATE_INIT_DISABLED` here. That initializer does not assign a lockdep
++                // key to the lock, which lockdep only accepts for locks in static storage. Use the
++                // runtime initializer with the same interval and burst instead.
++                //
++                // SAFETY: `ptr` points to a `struct fault_config` that is valid for writes, and
++                // nothing else can access it until this initializer returns.
++                unsafe {
++                    bindings::ratelimit_state_init(
++                        &raw mut (*ptr).attr.ratelimit_state,
++                        0,
++                        kernel::ratelimit::Ratelimit::DEFAULT_BURST,
++                    )
++                };
++
++                // SAFETY: `ptr` points to a `struct fault_config` whose embedded `struct
++                // config_group` is zeroed, and `name` is a null terminated string.
++                unsafe { bindings::fault_config_init(ptr, name.as_char_ptr()) };
++                Ok(())
++            }),
++        })
++    }
++
++    /// Query for failure.
++    ///
++    /// Returns [`true`] if the operation should fail.
++    ///
++    /// `size` is the amount of the resource consumed by the operation. It is subtracted from the
++    /// configured `space` budget on each call, and failure injection is suppressed while `space` is
++    /// greater than `size`. For allocation-style users this is typically the number of bytes; users
++    /// that inject based on the number of operations performed pass `1`. A negative `size`
++    /// replenishes the `space` budget by `-size` (i.e. grows the budget) and suppresses the failure
++    /// for that call.
++    ///
++    /// See the `space` field in the [fault injection documentation] for
++    /// details.
++    ///
++    /// [fault injection documentation]: srctree/Documentation/fault-injection/fault-injection.rst
++    #[inline]
++    pub fn should_fail(&self, size: isize) -> bool {
++        // SAFETY: By type invariant, `self` is always valid.
++        let attr = unsafe { &raw mut (*self.inner.get()).attr };
++
++        // SAFETY: By type invariant, `self` is always valid.
++        unsafe { bindings::should_fail(attr, size) }
++    }
++}
++
++// SAFETY: `fault_config_init` initializes the embedded `struct config_group` with
++// `config_group_init_type_name`, and by type invariant `self.inner` stays a valid `struct
++// fault_config` in place for as long as `self` is live. `group_ptr` returns a pointer to a field of
++// `self.inner`, so it returns the same pointer on every call. By type invariant, `self` owns the
++// reference on the embedded `struct config_item` and releases it when dropped. No method of
++// `FaultConfig` adds the group as a default group of any group.
++unsafe impl kernel::configfs::CDefaultGroup for FaultConfig {
++    #[inline]
++    fn group_ptr(&self) -> *mut bindings::config_group {
++        // SAFETY: By type invariant, `self.inner` is valid.
++        unsafe { &raw mut (*self.inner.get()).group }
++    }
++}
++
++// SAFETY: `FaultConfig` has no task affinity. The only operation it performs outside of
++// `should_fail` is the `config_item_put` in `PinnedDrop`, which may run in any task.
++unsafe impl Send for FaultConfig {}
++
++// SAFETY: The only method taking `&self` is `should_fail`, which the C fault injection framework
++// supports calling concurrently from any task. The `times` and `space` counters it updates are
++// atomics, and the verbose reporting path is serialized by `attr.ratelimit_state`. The remaining
++// fields of `struct fault_attr` are plain integers that C races against concurrent configfs
++// stores by design: they are statistical knobs and an inexact call counter.
++unsafe impl Sync for FaultConfig {}
+diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
+index 1ab41129d557..156074709ed1 100644
+--- a/rust/kernel/lib.rs
++++ b/rust/kernel/lib.rs
+@@ -73,6 +73,8 @@
+ #[cfg(CONFIG_DRM = "y")]
+ pub mod drm;
+ pub mod error;
++#[cfg(CONFIG_FAULT_INJECTION_CONFIGFS)]
++pub mod fault_injection;
+ pub mod faux;
+ #[cfg(CONFIG_RUST_FW_LOADER_ABSTRACTIONS)]
+ pub mod firmware;
+
+---
+base-commit: bc71431221f5ba8bb33918399552636e059c2c45
+change-id: 20260215-rust-fault-inject-bc62f1083502
+prerequisite-change-id: 20260215-configfs-c-default-groups-bdb0a44633a6:v4
+prerequisite-patch-id: 54d13c089786f6c33633e3df846ae2a573542dd6
+
+Best regards,
+--  
+Andreas Hindborg <a.hindborg@kernel.org>
+
+
