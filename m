@@ -1,66 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123474;
-	b=rtxEPbEdWHNOTbXvH/EZagYRat+aIQkfhvfonHMbTMCWoJL4Om4ZCzx9YDQ1yqK1VNjL
-	 NfXH33bmSvsPQK2f0RM6yqYTS2MhZDisQQgwTlpqFnTOHT0daC6np0vIvEXZ72qL+mnDE
-	 iVpTUJ064NcUpKVDcTTk3pd2Qx1oX14wi26mVkgpkiR0HhdtTBdzojqJuttq4mEUrXblv
-	 HmfSluhxfaExkQueI2RRQd+q8Qs7Aeib/b0bbpMsUM5GIUv93Ynqv36lXfUKlEipeoP9l
-	 ibXpQ1WdkHZ0l9gy0sgFpsPln/uqao1pSbMaAOhRVsOPTpx8wsVPJqKZlW2xi1ZhRMA==
+	t=1796124127;
+	b=M+OBeD8Yyy1q+aa/z+lOk0/mz4/NCf/eeX6XnRJedjsfAhDbYG/AllCi1QLhjGblZV12
+	 7xOMgsPOTl8bVp+y2cZAvVaxCL5B1HJWlFN1vEAq1mwj0w0Ay4CHl3eRI6W7rlb29T7is
+	 M8rnL4ZhUvdz4lHg0nsInxTsFcowmqQgKJwbZ6AoKzB8JL6IJyBvOo1UZCZ0rmW4nwEnK
+	 R4q9lVZ/7j3e2tslrleM6kZNp0GOLFBQtGQOdI31IHNOZ8x22vp8Nsq2jP8ToSs+tHNjE
+	 xuKyNM2lCoSSUolIlu2Si6OvyCXA35lxjb48pwimLsPoi0Chu8Njxl5iPC3iIZlRSBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123474;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=olVKQcZmUli7IepwSup59gYgnsa70ItguDUTcJvRcPI=;
-	b=SaO85/jtkUYMapN0yhJpZxoWXEv+AYOzSWcfOXjpJR5RkMBlUIrT50o1iihFD9lyLhK3
-	 o2u7IqzBxDobwM4rlUKYeiWNSkQ8Ooh9bCHvxqEP93CJIRKTBaDsLQ/bwlUVERSqc8zPt
-	 1vNcMjQ2eQWXeh6orZxCFBi0BwKCtfidjwidUuGuab2KSPvdrHRDEYVCcEJgEzC79j9je
-	 vVBIBMihkOnLz4rWet2TJgXPuCnF2cJrPUIegRIu6+2bS1f+O9xhDusC62HNhEZOy8RuW
-	 pWjXOFrNrXQ5FTw0HYoCzIUQWfYFM1K4IasH7ixxhX8MFjtZOmkajjH5Uo+xfD2tflQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124127;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=tnYZauqi2L7KPRkoO/Do+Gz+DBf1JDRpiBsHZFKg/Ko=;
+	b=fGkNsDnpSDmHkl654MMLnquMwUNpatoysAQA3puKDGyWUDBRsLEHSEZ8BdMC9lYcqJ+u
+	 piQGQjJid5yoJ7bjRBGmeGhjezimJrKnAXWEVz2CQNZA2QcqD/3g2NQV/3Rt7hONTVtR5
+	 2N3W8ahP40gHlM6OTD6PsWZt1BFoNhWZ7yWhbGc+OFJP4aHPXamZE6hAINY0JAtqs7LB/
+	 giKLtyj55PBDWW8kxNQe4J7ThtHpLEuLvG+7pIhe/36WJabL3O1AcB/ZAuRM0wvU1Wvfs
+	 JN1xFLvHIn6OqHGg5lxOzHA3lEL5+tIbeX9adO03dDd3kkkBIJuuyfnnY11VNG8OfOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Otp2vnyY;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 895CE606A320
-	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 11:11:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 895CE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=M+HleBXw;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E513606A327;
+	Tue,  1 Dec 2026 11:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E513606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Otp2vnyY
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 22B551570
-	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 03:11:10 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 9DFB43F7D8
-	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 03:11:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796123472; bh=dDYkld4cnbgevi6lKSq2CvGnRremyG6AmbiGdqetofU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Otp2vnyYcoXOIm0Fq4pDt4RQaQpV8/u0FAVsHRRcy9GOfwP8B1fnGKdTcIMn0Rlyx
-	 3qo0C4ZkbVBa/SD5doFmkpvy04yNPf1pa6qQ4aK0p9f1koVhpEVvwYckrf+YpVZbh1
-	 LkqcLOkXg5etwextRTqw30eJRccsKzlT1PUoW2aY=
-Date: Tue, 1 Dec 2026 11:10:55 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Karunika Choo <karunika.choo@arm.com>
-Cc: dri-devel@lists.freedesktop.org, nd@arm.com,
-	Boris Brezillon <boris.brezillon@collabora.com>,
-	Steven Price <steven.price@arm.com>, linux-kernel@vger.kernel.org,
-	Akash Goel <akash.goel@arm.com>,
-	Lukas Zapolskas <lukas.zapolskas@arm.com>,
-	Chris Diamand <chris.diamand@arm.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>, rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH v5 9/9] drm/panthor: Add Mali v15 hardware support
-Message-ID: <aw6rPw_Tih_Zw81l@e142607>
-References: <20261124161952.1053586-1-karunika.choo@arm.com>
- <20261124161952.1053586-10-karunika.choo@arm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=M+HleBXw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796124125;
+	bh=tINdENL/e8S1zxmrliEqD0H4Ab36IYfq9EomIEAlvS8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=M+HleBXwiuBBY6i7+TNpL2RO9uV/WyDDZM1Pf3cQ1AFM5t8u11nb5Kcvd5GwUNNb3
+	 jAw/7bF42F8qY1gZAhaJ++YemKevN3ZGDfv/7xK1JvswBE4G9mos7j9THz2fH+bYkf
+	 ZK6L50OfDALkQaFclJFgWAtxeqv4Sf+hBSvP5VMw1AZDkYC8c5bhpV6R9agAjJ15R7
+	 yWhMhpDujqHxX/Hmp/e33x6XyxI1SqyfWUgkgceB9lhHy3/sT4siECqDCgKhV9DstA
+	 fmfKLLCnndf6Nk7b2nOqc1uHxR8TQFKAiM/o23uwQsOnZrRkZjjgtRKEMSo+srQS2C
+	 +ZoYKWJKSfdyQ==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 53A7E17E0564;
+	Tue, 01 Dec 2026 12:22:04 +0100 (CET)
+Date: Tue, 1 Dec 2026 12:21:57 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Ketil Johnsen <ketil.johnsen@arm.com>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
+ <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Daniel Almeida
+ <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH v5 11/13] drm/panthor: Support FW init of protm
+Message-ID: <20261201122157.49f72e97@fedora1.home>
+In-Reply-To: <20261116112601.3483649-12-ketil.johnsen@arm.com>
+References: <20261116112601.3483649-1-ketil.johnsen@arm.com>
+	<20261116112601.3483649-12-ketil.johnsen@arm.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -70,531 +79,345 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261124161952.1053586-10-karunika.choo@arm.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Nov 24, 2026 at 04:19:47PM +0000, Karunika Choo wrote:
-> Add the panthor hardware description for Mali v15 GPUs and hook it into
-> device matching.
-> 
-> This includes the v15 register map and product identification needed to
-> populate the GPU information exposed by the driver and its uAPI, as well
-> as add compatibility string for v15 GPUs.
-> 
-> Mali v15 also exposes a 64-bit GPU_ID register with a different field
-> layout from earlier GPUs. Add the register definitions and decoding
-> helpers for the new format, read GPU_ID_WIDE when the compatibility
-> value indicates a v15 GPU, and populate both the cached GPU_ID fields
-> and the uAPI gpu_id_wide field.
-> 
-> Bump drm minor to 10.
-> 
-> Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
-> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
+On Mon, 16 Nov 2026 12:25:59 +0100
+Ketil Johnsen <ketil.johnsen@arm.com> wrote:
 
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-
-Best regards,
-Liviu
-
+> From: Boris Brezillon <boris.brezillon@collabora.com>
+> 
+> The Mali GPU FW needs some protected memory when executing in protected
+> mode. This FW memory section is assigned a VA during device init.
+> A user space process with the needed privileges (CAP_SYS_MODULE) must
+> provide a suitable memory buffer before the Mali GPU is capable of
+> executing in protected mode.
+> 
+> Adds user query of FW protm state, min FW section size and min protm
+> suspend buffer size.
+> Adds user initiated init of FW protm section.
+> 
+> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+> Co-developed-by: Ketil Johnsen <ketil.johnsen@arm.com>
+> Signed-off-by: Ketil Johnsen <ketil.johnsen@arm.com>
+> 
 > ---
+> 
 > v5:
-> - Picked up R-b from Boris.
+> - Ditched the lockless approach, now using a simpler mutex.
+> - Handle potential races reported by Sashiko.
+> - Do not write to protected FW section memory (during GPU reset).
+> - No longer mix guard() and goto error handling in panthor_fw_protm_init()
+> 
 > v4:
-> - squashed 64-bit GPU_ID decoding into this patch. Resetting R-bs as
->   a result.
-> v2:
-> - check as_count is non-zero before generating as_present mask per
->   sashiko's comment.
-> - Link: https://lore.kernel.org/all/20260922205812.C473B1F000FF@smtp.kernel.org/
-> - clean up l2_features value assignment.
-> - removed duplicated GPU_FEATURES macro definitions
-> - Picked up R-b from Liviu
-> v1:
-> - make COHERENCY_FEATURES register read use cached gpu_info values.
-> - Added Mali-G2 name variants and NX aware model identification.
-> - fix premature reading of l2_features gpu_info field during
->   panthor_hw_info_init().
-> - build as_present using GENMASK.
-> 
-> 64-bit GPU_ID:
-> v3:
-> - Fix the missing blank line after declarations in GPU_ID decoding.
-> v2:
-> - Picked up R-b from Liviu.
-> - Rename the register macro from GPU_WIDE_ID to GPU_ID_WIDE.
-> - Rename the uAPI field from gpu_wide_id to gpu_id_wide.
-> - Print the upper 32 bits of GPU_ID_WIDE as the logged 'id' for v15 and
->   later GPUs. Keep the existing output for earlier GPUs. Continuation
->   fix for previous sashiko comment.
-> - Link: https://lore.kernel.org/all/20260922205659.3C4F21F000FF@smtp.kernel.org/
-> v1:
-> - Decode selected GPU_ID format after checking compatibility value.
-> - Document GPU_DISCOVER and GPU_CONTROL register offset differences
->   between GPUs.
-> - Fix mask generation in panthor_gpu_discover_regs.h
-> 
->  drivers/gpu/drm/panthor/panthor_drv.c         |   9 +-
->  drivers/gpu/drm/panthor/panthor_fw.c          |   1 +
->  drivers/gpu/drm/panthor/panthor_gpu.c         |   3 +-
->  .../drm/panthor/panthor_gpu_discover_regs.h   |  42 +++++
->  drivers/gpu/drm/panthor/panthor_heap.c        |   3 +-
->  drivers/gpu/drm/panthor/panthor_hw.c          | 159 ++++++++++++++++--
->  drivers/gpu/drm/panthor/panthor_hw.h          |  13 ++
->  include/uapi/drm/panthor_drm.h                |  23 ++-
->  8 files changed, 230 insertions(+), 23 deletions(-)
->  create mode 100644 drivers/gpu/drm/panthor/panthor_gpu_discover_regs.h
+> - First version of this change as a separate commit
+> ---
+>  drivers/gpu/drm/panthor/panthor_drv.c |  21 +++-
+>  drivers/gpu/drm/panthor/panthor_fw.c  | 146 ++++++++++++++++++++++++--
+>  drivers/gpu/drm/panthor/panthor_fw.h  |   5 +
+>  include/uapi/drm/panthor_drm.h        |  75 +++++++++++++
+>  4 files changed, 238 insertions(+), 9 deletions(-)
 > 
 > diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-> index b4d3d339b04b4..94320799d5d75 100644
+> index 7edb8d329a705..ffea1eef134f5 100644
 > --- a/drivers/gpu/drm/panthor/panthor_drv.c
 > +++ b/drivers/gpu/drm/panthor/panthor_drv.c
-> @@ -1788,6 +1788,8 @@ static void panthor_debugfs_init(struct drm_minor *minor)
->   * - 1.8 - extends DEV_QUERY_TIMESTAMP_INFO with flags
->   * - 1.9 - adds DRM_PANTHOR_DEV_QUERY_MMU_INFO query
->   *       - adds DRM_PANTHOR_VM_BIND_OP_MAP_SPARSE flag
-> + * - 1.10 - adds thread_num_active_granularity, gpu_rev_wide, l2_features_wide,
-> + *          and gpu_id_wide to drm_panthor_gpu_info
->   */
->  static const struct drm_driver panthor_drm_driver = {
->  	.driver_features = DRIVER_RENDER | DRIVER_GEM | DRIVER_SYNCOBJ |
-> @@ -1801,7 +1803,7 @@ static const struct drm_driver panthor_drm_driver = {
->  	.name = "panthor",
->  	.desc = "Panthor DRM driver",
->  	.major = 1,
-> -	.minor = 9,
-> +	.minor = 10,
->  
->  	.gem_prime_import_sg_table = panthor_gem_prime_import_sg_table,
->  	.gem_prime_import = panthor_gem_prime_import,
-> @@ -1880,10 +1882,15 @@ static const struct panthor_soc_data soc_data_mediatek_mt8196 = {
->  	.asn_hash = { 0xb, 0xe, 0x0, },
->  };
->  
-> +static const struct panthor_soc_data soc_data_gen5_am = {
-> +	.devfreq_disabled = true,
-> +};
-> +
->  static const struct of_device_id dt_match[] = {
->  	{ .compatible = "mediatek,mt8196-mali", .data = &soc_data_mediatek_mt8196, },
->  	{ .compatible = "rockchip,rk3588-mali" },
->  	{ .compatible = "arm,mali-valhall-csf" },
-> +	{ .compatible = "arm,mali-gen5-am", .data = &soc_data_gen5_am, },
->  	{}
->  };
->  MODULE_DEVICE_TABLE(of, dt_match);
-> diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
-> index 679ea1d233d53..1449d9a66302e 100644
-> --- a/drivers/gpu/drm/panthor/panthor_fw.c
-> +++ b/drivers/gpu/drm/panthor/panthor_fw.c
-> @@ -1563,3 +1563,4 @@ MODULE_FIRMWARE("arm/mali/arch11.8/mali_csffw.bin");
->  MODULE_FIRMWARE("arm/mali/arch12.8/mali_csffw.bin");
->  MODULE_FIRMWARE("arm/mali/arch13.8/mali_csffw.bin");
->  MODULE_FIRMWARE("arm/mali/arch14.8/mali_csffw.bin");
-> +MODULE_FIRMWARE("arm/mali/arch15.8/mali_csffw.bin");
-> diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
-> index ab54119314da0..2e1b00e86cdea 100644
-> --- a/drivers/gpu/drm/panthor/panthor_gpu.c
-> +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
-> @@ -503,8 +503,7 @@ int panthor_gpu_coherency_init(struct panthor_device *ptdev)
->  	/* Check if the ACE-Lite coherency protocol is actually supported by the GPU.
->  	 * ACE protocol has never been supported for command stream frontend GPUs.
->  	 */
-> -	if ((gpu_read(ptdev->gpu->iomem, GPU_COHERENCY_FEATURES) &
-> -		      GPU_COHERENCY_PROT_BIT(ACE_LITE))) {
-> +	if ((ptdev->gpu_info.coherency_features & GPU_COHERENCY_PROT_BIT(ACE_LITE))) {
->  		ptdev->gpu_info.selected_coherency = GPU_COHERENCY_ACE_LITE;
->  		return 0;
->  	}
-> diff --git a/drivers/gpu/drm/panthor/panthor_gpu_discover_regs.h b/drivers/gpu/drm/panthor/panthor_gpu_discover_regs.h
-> new file mode 100644
-> index 0000000000000..05e90950ec6ad
-> --- /dev/null
-> +++ b/drivers/gpu/drm/panthor/panthor_gpu_discover_regs.h
-> @@ -0,0 +1,42 @@
-> +/* SPDX-License-Identifier: GPL-2.0 or MIT */
-> +/* Copyright 2026 ARM Limited. All rights reserved. */
-> +
-> +#ifndef __PANTHOR_GPU_DISCOVER_REGS_H__
-> +#define __PANTHOR_GPU_DISCOVER_REGS_H__
-> +
-> +#include <linux/bits.h>
-> +
-> +#define GPU_ID_WIDE					0x0
-> +#define   GPU_WIDE_COMPAT				0xF
-> +#define   GPU_WIDE_ARCH_MAJOR(x)			(((x) & GENMASK_U64(63, 56)) >> 56)
-> +#define   GPU_WIDE_ARCH_MINOR(x)			(((x) & GENMASK_U64(55, 48)) >> 48)
-> +#define   GPU_WIDE_ARCH_REV(x)				(((x) & GENMASK_U64(47, 40)) >> 40)
-> +#define   GPU_WIDE_PROD_MAJOR(x)			(((x) & GENMASK_U64(39, 32)) >> 32)
-> +#define   GPU_WIDE_VER_MAJOR(x)				(((x) & GENMASK_U64(23, 16)) >> 16)
-> +#define   GPU_WIDE_VER_MINOR(x)				(((x) & GENMASK_U64(15, 8)) >> 8)
-> +#define   GPU_WIDE_VER_STATUS(x)			((x) & GENMASK_U64(7, 0))
-> +
-> +#define DISCOVER_REVIDR					0x8
-> +#define DISCOVER_GPU_FEATURES				0x20
-> +#define   GPU_FEATURES_VARIABLE_RATE_SHADING		BIT(0)
-> +#define   GPU_FEATURES_SIMD_STATE			BIT(1)
-> +#define   GPU_FEATURES_CROSS_STREAM_SYNC		BIT(3)
-> +#define   GPU_FEATURES_LD_LEA_TENSOR_INSTRUCTIONS	BIT(6)
-> +#define DISCOVER_MCU_FEATURES				0x40
-> +#define DISCOVER_PRFCNT_FEATURES			0x50
-> +#define   PRFCNT_FEATURES_COUNTER_BLOCK_SIZE(x)		(((x) & GENMASK(7, 0)) << 8)
-> +#define DISCOVER_DOORBELL_FEATURES			0x60
-> +#define DISCOVER_MEM_FEATURES				0x100
-> +#define DISCOVER_MMU_FEATURES				0x108
-> +#define   MMU_FEATURES_AS_COUNT(x)			(((x) & GENMASK(23, 16)) >> 16)
-> +#define DISCOVER_AMBA_FEATURES				0x120
-> +
-> +#define DISCOVER_L2_FEATURES				0x128
-> +#define DISCOVER_TILER_FEATURES				0x200
-> +#define DISCOVER_CORE_FEATURES				0x300
-> +#define DISCOVER_THREAD_FEATURES			0x320
-> +#define DISCOVER_THREAD_MAX_THREADS			0x330
-> +#define DISCOVER_THREAD_NUM_ACTIVE_GRANULARITY		0x334
-> +#define DISCOVER_TEXTURE_FEATURES			0x360
-> +
-> +#endif /* __PANTHOR_GPU_DISCOVER_REGS_H__ */
-> diff --git a/drivers/gpu/drm/panthor/panthor_heap.c b/drivers/gpu/drm/panthor/panthor_heap.c
-> index 99311abdf1e91..afb7d68abc874 100644
-> --- a/drivers/gpu/drm/panthor/panthor_heap.c
-> +++ b/drivers/gpu/drm/panthor/panthor_heap.c
-> @@ -11,6 +11,7 @@
->  #include "panthor_gem.h"
->  #include "panthor_gpu_regs.h"
->  #include "panthor_heap.h"
-> +#include "panthor_hw.h"
->  #include "panthor_mmu.h"
->  
->  /*
-> @@ -105,7 +106,7 @@ struct panthor_heap_pool {
->  
->  static int panthor_heap_ctx_stride(struct panthor_device *ptdev)
->  {
-> -	u32 l2_features = ptdev->gpu_info.l2_features;
-> +	u64 l2_features = panthor_hw_get_l2_features(ptdev);
->  	u32 gpu_cache_line_size = GPU_L2_FEATURES_LINE_SIZE(l2_features);
->  
->  	return ALIGN(HEAP_CONTEXT_SIZE, gpu_cache_line_size);
-> diff --git a/drivers/gpu/drm/panthor/panthor_hw.c b/drivers/gpu/drm/panthor/panthor_hw.c
-> index 593bf6743d6df..fc81fabbe62fd 100644
-> --- a/drivers/gpu/drm/panthor/panthor_hw.c
-> +++ b/drivers/gpu/drm/panthor/panthor_hw.c
-> @@ -1,13 +1,16 @@
->  // SPDX-License-Identifier: GPL-2.0 or MIT
->  /* Copyright 2025 ARM Limited. All rights reserved. */
->  
-> +#include <linux/bits.h>
->  #include <linux/nvmem-consumer.h>
->  #include <linux/platform_device.h>
-> +#include <linux/wordpart.h>
->  
->  #include <drm/drm_print.h>
->  
->  #include "panthor_device.h"
->  #include "panthor_gpu.h"
-> +#include "panthor_gpu_discover_regs.h"
->  #include "panthor_gpu_regs.h"
->  #include "panthor_hw.h"
->  #include "panthor_pwr.h"
-> @@ -73,6 +76,29 @@ static struct panthor_hw panthor_hw_arch_v14 = {
->  	},
->  };
->  
-> +static struct panthor_hw panthor_hw_arch_v15 = {
-> +	.ops = {
-> +		.soft_reset = panthor_pwr_reset_soft,
-> +		.l2_power_off = panthor_pwr_l2_power_off,
-> +		.l2_power_on = panthor_pwr_l2_power_on,
-> +	},
-> +	.regs = {
-> +		.gpu_control = {
-> +			.offset = 0x3000,
-> +		},
-> +		.mcu_control = {
-> +			.offset = 0x3100,
-> +		},
-> +		.pwr_control = {
-> +			.offset = 0x3800,
-> +		},
-> +		.mmu_as_control = {
-> +			.offset = 0x2800,
-> +			.stride = 0x80,
-> +		},
-> +	},
-> +};
-> +
->  static struct panthor_hw_entry panthor_hw_match[] = {
->  	{
->  		.arch_min = 10,
-> @@ -84,6 +110,11 @@ static struct panthor_hw_entry panthor_hw_match[] = {
->  		.arch_max = 14,
->  		.hwdev = &panthor_hw_arch_v14,
->  	},
-> +	{
-> +		.arch_min = 15,
-> +		.arch_max = 15,
-> +		.hwdev = &panthor_hw_arch_v15,
-> +	}
->  };
->  
->  static int panthor_hw_set_power_tracing(struct device *dev, void *data)
-> @@ -151,8 +182,11 @@ static char *get_gpu_model_name(struct panthor_device *ptdev)
->  						gpu_id->prod_major);
->  	const bool ray_intersection = !!(ptdev->gpu_info.gpu_features &
->  					 GPU_FEATURES_RAY_INTERSECTION);
-> +	const bool neural_present = !!(ptdev->gpu_info.gpu_features &
-> +				       GPU_FEATURES_NX);
->  	const u8 shader_core_count = hweight64(ptdev->gpu_info.shader_present);
->  
-> +
->  	switch (product_id) {
->  	case GPU_PROD_ID_MAKE(10, 2):
->  		return "Mali-G710";
-> @@ -195,6 +229,18 @@ static char *get_gpu_model_name(struct panthor_device *ptdev)
->  		return "Mali-G1-Premium";
->  	case GPU_PROD_ID_MAKE(14, 3):
->  		return "Mali-G1-Pro";
-> +	case GPU_PROD_ID_MAKE(15, 0):
-> +		return "Mali-G2-Ultra-NX";
-> +	case GPU_PROD_ID_MAKE(15, 1):
-> +		if (neural_present)
-> +			return "Mali-G2-Premium-NX";
-> +
-> +		return "Mali-G2-Premium";
-> +	case GPU_PROD_ID_MAKE(15, 3):
-> +		if (neural_present)
-> +			return "Mali-G2-Pro-NX";
-> +
-> +		return "Mali-G2-Pro";
->  	}
->  
->  	return "(Unknown Mali GPU)";
-> @@ -218,7 +264,7 @@ static int overload_shader_present(struct panthor_device *ptdev)
->  	return 0;
->  }
->  
-> -static int panthor_gpu_info_init(struct panthor_device *ptdev)
-> +static void panthor_gpu_info_v10_init(struct panthor_device *ptdev)
->  {
->  	unsigned int i;
->  
-> @@ -259,31 +305,86 @@ static int panthor_gpu_info_init(struct panthor_device *ptdev)
->  		ptdev->gpu_info.tiler_present = gpu_read64(gpu_iomem, GPU_TILER_PRESENT);
->  		ptdev->gpu_info.l2_present = gpu_read64(gpu_iomem, GPU_L2_PRESENT);
->  	}
-> +}
-> +
-> +static void panthor_gpu_info_v15_init(struct panthor_device *ptdev)
-> +{
-> +	void __iomem *pwr_iomem = ptdev->iomem + ptdev->hw->regs.pwr_control.offset;
-> +	u64 texture_features;
-> +	u32 as_count;
-> +
-> +	ptdev->gpu_info.gpu_rev_wide = gpu_read64(ptdev->iomem, DISCOVER_REVIDR);
-> +	ptdev->gpu_info.l2_features_wide = gpu_read64(ptdev->iomem, DISCOVER_L2_FEATURES);
-> +
-> +	texture_features = gpu_read64(ptdev->iomem, DISCOVER_TEXTURE_FEATURES);
-> +	ptdev->gpu_info.texture_features[0] = lower_32_bits(texture_features);
-> +	ptdev->gpu_info.texture_features[1] = upper_32_bits(texture_features);
-> +
-> +	ptdev->gpu_info.thread_features = gpu_read(ptdev->iomem, DISCOVER_THREAD_FEATURES);
-> +	ptdev->gpu_info.max_threads = gpu_read(ptdev->iomem, DISCOVER_THREAD_MAX_THREADS);
-> +	ptdev->gpu_info.thread_num_active_granularity =
-> +		gpu_read(ptdev->iomem, DISCOVER_THREAD_NUM_ACTIVE_GRANULARITY);
-> +
-> +	/* The upper 32-bits of following registers do not contain any information (yet) */
-> +	ptdev->gpu_info.gpu_features = gpu_read64(ptdev->iomem, DISCOVER_GPU_FEATURES);
-> +	ptdev->gpu_info.mem_features = gpu_read(ptdev->iomem, DISCOVER_MEM_FEATURES);
-> +	ptdev->gpu_info.mmu_features = gpu_read(ptdev->iomem, DISCOVER_MMU_FEATURES);
-> +	ptdev->gpu_info.coherency_features = gpu_read(ptdev->iomem, DISCOVER_AMBA_FEATURES);
-> +	ptdev->gpu_info.tiler_features = gpu_read(ptdev->iomem, DISCOVER_TILER_FEATURES);
-> +	ptdev->gpu_info.core_features = gpu_read(ptdev->iomem, DISCOVER_CORE_FEATURES);
-> +
-> +	/* AS_PRESENT register removed on v15+ create virtual mask from MMU_FEATURES.AS_COUNT */
-> +	as_count = MMU_FEATURES_AS_COUNT(ptdev->gpu_info.mmu_features);
-> +	if (as_count)
-> +		ptdev->gpu_info.as_present = GENMASK(as_count - 1, 0);
-> +
-> +	ptdev->gpu_info.l2_present = gpu_read64(pwr_iomem, PWR_L2_PRESENT);
-> +	ptdev->gpu_info.tiler_present = gpu_read64(pwr_iomem, PWR_TILER_PRESENT);
-> +	ptdev->gpu_info.shader_present = gpu_read64(pwr_iomem, PWR_SHADER_PRESENT);
-> +}
-> +
-> +static int panthor_gpu_info_init(struct panthor_device *ptdev)
-> +{
-> +	if (panthor_hw_has_gpu_discover(ptdev))
-> +		panthor_gpu_info_v15_init(ptdev);
-> +	else
-> +		panthor_gpu_info_v10_init(ptdev);
->  
->  	return overload_shader_present(ptdev);
->  }
->  
->  static int panthor_hw_info_init(struct panthor_device *ptdev)
->  {
-> -	u32 major, minor, status;
-> +	u64 l2_features;
-> +	u32 prod_id, major, minor, status;
->  	int ret;
->  
->  	ret = panthor_gpu_info_init(ptdev);
->  	if (ret)
->  		return ret;
->  
-> +	/*
-> +	 * The logged 'id' contains four 4-bit architecture and product fields
-> +	 * in pre-v15 GPUs. In v15+ GPUs, this is now four 8-bit fields.
-> +	 * Preserve the pre-v15 format for compatibility. Tools decoding these
-> +	 * fields must handle the wider format for v15+ GPUs.
-> +	 */
-> +	if (ptdev->gpu_id.arch_major < 15)
-> +		prod_id = upper_16_bits(ptdev->gpu_info.gpu_id);
-> +	else
-> +		prod_id = upper_32_bits(ptdev->gpu_info.gpu_id_wide);
-> +
->  	major = ptdev->gpu_id.ver_major;
->  	minor = ptdev->gpu_id.ver_minor;
->  	status = ptdev->gpu_id.ver_status;
-> +	l2_features = panthor_hw_get_l2_features(ptdev);
->  
-> -	drm_info(&ptdev->base,
-> -		 "%s id 0x%x major 0x%x minor 0x%x status 0x%x",
-> -		 get_gpu_model_name(ptdev), ptdev->gpu_info.gpu_id >> 16,
-> -		 major, minor, status);
-> +	drm_info(&ptdev->base, "%s id 0x%x major 0x%x minor 0x%x status 0x%x",
-> +		 get_gpu_model_name(ptdev), prod_id, major, minor, status);
->  
->  	drm_info(&ptdev->base,
-> -		 "Features: L2:%#x Tiler:%#x Mem:%#x MMU:%#x AS:%#x",
-> -		 ptdev->gpu_info.l2_features,
-> +		 "Features: L2:%#llx Tiler:%#x Mem:%#x MMU:%#x AS:%#x",
-> +		 l2_features,
->  		 ptdev->gpu_info.tiler_features,
->  		 ptdev->gpu_info.mem_features,
->  		 ptdev->gpu_info.mmu_features,
-> @@ -323,18 +424,42 @@ static int panthor_hw_bind_device(struct panthor_device *ptdev)
->  static int panthor_hw_gpu_id_init(struct panthor_device *ptdev)
->  {
->  	struct panthor_gpu_id *gpu_id = &ptdev->gpu_id;
-> -	ptdev->gpu_info.gpu_id = gpu_read(ptdev->iomem, GPU_ID);
-> +	u32 gpu_id32 = gpu_read(ptdev->iomem, GPU_ID);
->  
-> -	if (!ptdev->gpu_info.gpu_id)
-> +	if (!gpu_id32)
->  		return -ENXIO;
->  
-> -	gpu_id->arch_major = GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id);
-> -	gpu_id->arch_minor = GPU_ARCH_MINOR(ptdev->gpu_info.gpu_id);
-> -	gpu_id->arch_rev = GPU_ARCH_REV(ptdev->gpu_info.gpu_id);
-> -	gpu_id->prod_major = GPU_PROD_MAJOR(ptdev->gpu_info.gpu_id);
-> -	gpu_id->ver_major = GPU_VER_MAJOR(ptdev->gpu_info.gpu_id);
-> -	gpu_id->ver_minor = GPU_VER_MINOR(ptdev->gpu_info.gpu_id);
-> -	gpu_id->ver_status = GPU_VER_STATUS(ptdev->gpu_info.gpu_id);
-> +	if (GPU_ARCH_MAJOR(gpu_id32) == GPU_WIDE_COMPAT) {
-> +		/*
-> +		 * GPU_DISCOVER register block always starts at offset zero,
-> +		 * so does the GPU_CONTROL register block on pre-v15 GPUs.
-> +		 */
-> +		void __iomem *discover = ptdev->iomem;
-> +		u64 gpu_id64 = gpu_read64(discover, GPU_ID_WIDE);
-> +
-> +		if (!gpu_id64)
-> +			return -ENXIO;
-> +
-> +		ptdev->gpu_info.gpu_id_wide = gpu_id64;
-> +
-> +		gpu_id->arch_major = GPU_WIDE_ARCH_MAJOR(gpu_id64);
-> +		gpu_id->arch_minor = GPU_WIDE_ARCH_MINOR(gpu_id64);
-> +		gpu_id->arch_rev = GPU_WIDE_ARCH_REV(gpu_id64);
-> +		gpu_id->prod_major = GPU_WIDE_PROD_MAJOR(gpu_id64);
-> +		gpu_id->ver_major = GPU_WIDE_VER_MAJOR(gpu_id64);
-> +		gpu_id->ver_minor = GPU_WIDE_VER_MINOR(gpu_id64);
-> +		gpu_id->ver_status = GPU_WIDE_VER_STATUS(gpu_id64);
-> +	} else {
-> +		ptdev->gpu_info.gpu_id = gpu_id32;
-> +
-> +		gpu_id->arch_major = GPU_ARCH_MAJOR(gpu_id32);
-> +		gpu_id->arch_minor = GPU_ARCH_MINOR(gpu_id32);
-> +		gpu_id->arch_rev = GPU_ARCH_REV(gpu_id32);
-> +		gpu_id->prod_major = GPU_PROD_MAJOR(gpu_id32);
-> +		gpu_id->ver_major = GPU_VER_MAJOR(gpu_id32);
-> +		gpu_id->ver_minor = GPU_VER_MINOR(gpu_id32);
-> +		gpu_id->ver_status = GPU_VER_STATUS(gpu_id32);
-> +	}
->  
->  	return 0;
->  }
-> diff --git a/drivers/gpu/drm/panthor/panthor_hw.h b/drivers/gpu/drm/panthor/panthor_hw.h
-> index f93a6b16df2af..8d61a1099aa5e 100644
-> --- a/drivers/gpu/drm/panthor/panthor_hw.h
-> +++ b/drivers/gpu/drm/panthor/panthor_hw.h
-> @@ -105,4 +105,17 @@ static inline bool panthor_hw_is_devfreq_disabled(struct panthor_device *ptdev)
->  	return data->devfreq_disabled;
->  }
->  
-> +static inline bool panthor_hw_has_gpu_discover(struct panthor_device *ptdev)
-> +{
-> +	return ptdev->gpu_id.arch_major >= 15;
-> +}
-> +
-> +static inline u64 panthor_hw_get_l2_features(struct panthor_device *ptdev)
-> +{
-> +	if (panthor_hw_has_gpu_discover(ptdev))
-> +		return ptdev->gpu_info.l2_features_wide;
-> +
-> +	return ptdev->gpu_info.l2_features;
-> +}
-> +
->  #endif /* __PANTHOR_HW_H__ */
-> diff --git a/include/uapi/drm/panthor_drm.h b/include/uapi/drm/panthor_drm.h
-> index a2ff0f4ec6915..da9f8f82413cf 100644
-> --- a/include/uapi/drm/panthor_drm.h
-> +++ b/include/uapi/drm/panthor_drm.h
-> @@ -371,11 +371,30 @@ struct drm_panthor_gpu_info {
->  	/** @core_features: Used to discriminate core variants when they exist. */
->  	__u32 core_features;
->  
-> -	/** @pad: MBZ. */
-> -	__u32 pad;
-> +	/** @thread_num_active_granularity: Granularity of number of active threads */
-> +	__u32 thread_num_active_granularity;
->  
->  	/** @gpu_features: Bitmask describing supported GPU-wide features */
->  	__u64 gpu_features;
-> +
-> +	/**
-> +	 * @gpu_id_wide: 64-bit GPU ID for v15 and later GPUs. @gpu_id is 0 when
-> +	 * this is populated.
-> +	 */
-> +	__u64 gpu_id_wide;
-> +#define DRM_PANTHOR_WIDE_ARCH_MAJOR(x)		(((x) >> 56) & 0xff)
-> +#define DRM_PANTHOR_WIDE_ARCH_MINOR(x)		(((x) >> 48) & 0xff)
-> +#define DRM_PANTHOR_WIDE_ARCH_REV(x)		(((x) >> 40) & 0xff)
-> +#define DRM_PANTHOR_WIDE_PRODUCT_MAJOR(x)	(((x) >> 32) & 0xff)
-> +#define DRM_PANTHOR_WIDE_VERSION_MAJOR(x)	(((x) >> 16) & 0xff)
-> +#define DRM_PANTHOR_WIDE_VERSION_MINOR(x)	(((x) >> 8) & 0xff)
-> +#define DRM_PANTHOR_WIDE_VERSION_STATUS(x)	((x) & 0xff)
-> +
-> +	/** @gpu_rev_wide: 64-bit GPU revision for v15 onwards */
-> +	__u64 gpu_rev_wide;
-> +
-> +	/** @l2_features_wide: 64-bit L2_FEATURES for v15 onwards */
-> +	__u64 l2_features_wide;
->  };
+> @@ -177,11 +177,13 @@ panthor_get_uobj_array(const struct drm_panthor_obj_array *in, u32 min_stride,
+>  		 PANTHOR_UOBJ_DECL(struct drm_panthor_mmu_info, page_size_bitmap), \
+>  		 PANTHOR_UOBJ_DECL(struct drm_panthor_timestamp_info, current_timestamp), \
+>  		 PANTHOR_UOBJ_DECL(struct drm_panthor_group_priorities_info, pad), \
+> +		 PANTHOR_UOBJ_DECL(struct drm_panthor_protm_info, pad), \
+>  		 PANTHOR_UOBJ_DECL(struct drm_panthor_sync_op, timeline_value), \
+>  		 PANTHOR_UOBJ_DECL(struct drm_panthor_queue_submit, syncs), \
+>  		 PANTHOR_UOBJ_DECL(struct drm_panthor_queue_create, ringbuf_size), \
+>  		 PANTHOR_UOBJ_DECL(struct drm_panthor_vm_bind_op, syncs), \
+> -		 PANTHOR_UOBJ_DECL(struct drm_panthor_bo_sync_op, size))
+> +		 PANTHOR_UOBJ_DECL(struct drm_panthor_bo_sync_op, size), \
+> +		 PANTHOR_UOBJ_DECL(struct drm_panthor_protm_init, pad))
 >  
 >  /**
-> -- 
-> 2.43.0
-> 
+>   * PANTHOR_UOBJ_SET() - Copy a kernel object to a user object.
+> @@ -934,6 +936,8 @@ static int panthor_ioctl_dev_query(struct drm_device *ddev, void *data, struct d
+>  	struct drm_panthor_dev_query *args = data;
+>  	struct drm_panthor_timestamp_info timestamp_info;
+>  	struct drm_panthor_group_priorities_info priorities_info;
+> +	struct drm_panthor_protm_info protm_info;
+> +
+>  	int ret;
+>  
+>  	if (!args->pointer) {
+> @@ -958,6 +962,10 @@ static int panthor_ioctl_dev_query(struct drm_device *ddev, void *data, struct d
+>  			args->size = sizeof(ptdev->mmu_info);
+>  			return 0;
+>  
+> +		case DRM_PANTHOR_DEV_QUERY_PROTM_INFO:
+> +			args->size = sizeof(protm_info);
+> +			return 0;
+> +
+>  		default:
+>  			return -EINVAL;
+>  		}
+> @@ -991,6 +999,10 @@ static int panthor_ioctl_dev_query(struct drm_device *ddev, void *data, struct d
+>  	case DRM_PANTHOR_DEV_QUERY_MMU_INFO:
+>  		return PANTHOR_UOBJ_SET(args->pointer, args->size, ptdev->mmu_info);
+>  
+> +	case DRM_PANTHOR_DEV_QUERY_PROTM_INFO:
+> +		panthor_fw_query_protm_info(file, &protm_info);
+> +		return PANTHOR_UOBJ_SET(args->pointer, args->size, protm_info);
+> +
+>  	default:
+>  		return -EINVAL;
+>  	}
+> @@ -1584,6 +1596,12 @@ static int panthor_ioctl_bo_query_info(struct drm_device *ddev, void *data,
+>  	return 0;
+>  }
+>  
+> +static int panthor_ioctl_protm_init(struct drm_device *ddev, void *data,
+> +				    struct drm_file *file)
+> +{
+> +	return panthor_fw_protm_init(file, data);
+> +}
+> +
+>  static int
+>  panthor_open(struct drm_device *ddev, struct drm_file *file)
+>  {
+> @@ -1660,6 +1678,7 @@ static const struct drm_ioctl_desc panthor_drm_driver_ioctls[] = {
+>  	PANTHOR_IOCTL(SET_USER_MMIO_OFFSET, set_user_mmio_offset, DRM_RENDER_ALLOW),
+>  	PANTHOR_IOCTL(BO_SYNC, bo_sync, DRM_RENDER_ALLOW),
+>  	PANTHOR_IOCTL(BO_QUERY_INFO, bo_query_info, DRM_RENDER_ALLOW),
+> +	PANTHOR_IOCTL(PROTM_INIT, protm_init, DRM_RENDER_ALLOW),
+>  };
+>  
+>  static int panthor_mmap(struct file *filp, struct vm_area_struct *vma)
+> diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
+> index b565b362f401f..af86b1844ead8 100644
+> --- a/drivers/gpu/drm/panthor/panthor_fw.c
+> +++ b/drivers/gpu/drm/panthor/panthor_fw.c
+> @@ -13,8 +13,10 @@
+>  #include <linux/mutex.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/pm_runtime.h>
+> +#include <linux/capability.h>
+>  
+>  #include <drm/drm_drv.h>
+> +#include <drm/drm_file.h>
+>  #include <drm/drm_managed.h>
+>  #include <drm/drm_print.h>
+>  
+> @@ -267,6 +269,18 @@ struct panthor_fw {
+>  		struct delayed_work ping_work;
+>  	} watchdog;
+>  
 
--- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+	/** protm: Protected mode related fields. */
+
+otherwise sphinxdoc complains.
+
+> +	struct  {
+> +		/** @protm.init_lock: Used to serialize protm initialization. */
+> +		struct mutex init_lock;
+> +
+> +		/** @protm.inited: set to true when protm.section is initialized */
+> +		bool inited;
+
+		bool initialized;
+
+But also, do we really need this field, can't it be inferred from
+protm::section::mem != NULL?
+
+> +
+> +		/** @protm.section: The protected mode section. */
+> +		struct panthor_fw_section *section;
+> +
+
+nit: Drop the extra blank line.
+
+> +	} protm;
+> +
+>  	/**
+>  	 * @req_waitqueue: FW request waitqueue.
+>  	 *
+> @@ -460,7 +474,7 @@ static int panthor_fw_binary_sub_iter_init(struct panthor_device *ptdev,
+>  static void panthor_fw_init_section_mem(struct panthor_device *ptdev,
+>  					struct panthor_fw_section *section)
+>  {
+> -	bool was_mapped = !!section->mem->kmap;
+> +	bool was_mapped;
+>  	struct sg_table *sgt;
+>  	int ret;
+>  
+> @@ -468,6 +482,14 @@ static void panthor_fw_init_section_mem(struct panthor_device *ptdev,
+>  	    !(section->flags & CSF_FW_BINARY_IFACE_ENTRY_ZERO))
+>  		return;
+>  
+> +	if (section->flags & CSF_FW_BINARY_IFACE_ENTRY_PROT)
+> +		return;
+> +
+> +	if (!section->mem)
+> +		return;
+> +
+> +	was_mapped = !!section->mem->kmap;
+> +
+>  	ret = panthor_kernel_bo_vmap(section->mem);
+>  	if (drm_WARN_ON(&ptdev->base, ret))
+>  		return;
+> @@ -637,12 +659,6 @@ static int panthor_fw_load_section_entry(struct panthor_device *ptdev,
+>  		return -EINVAL;
+>  	}
+>  
+> -	if (hdr.flags & CSF_FW_BINARY_IFACE_ENTRY_PROT) {
+> -		drm_warn(&ptdev->base,
+> -			 "Firmware protected mode entry is not supported, ignoring");
+> -		return 0;
+> -	}
+> -
+>  	if (hdr.va.start == CSF_MCU_SHARED_REGION_START &&
+>  	    !(hdr.flags & CSF_FW_BINARY_IFACE_ENTRY_SHARED)) {
+>  		drm_err(&ptdev->base,
+> @@ -694,7 +710,22 @@ static int panthor_fw_load_section_entry(struct panthor_device *ptdev,
+>  	section->size = section_size;
+>  	section->va = hdr.va.start;
+>  
+> -	if (section_size) {
+> +	if (hdr.flags & CSF_FW_BINARY_IFACE_ENTRY_PROT) {
+> +		guard(mutex)(&ptdev->fw->protm.init_lock);
+> +
+> +		if (ptdev->fw->protm.section) {
+> +			drm_err(&ptdev->base,
+> +				"Only one protected section supported\n");
+> +			return -EINVAL;
+> +		}
+> +
+> +		ptdev->fw->protm.section = section;
+> +	}
+> +
+> +	/* Defer the section->mem creation if this is a protected entry.
+> +	 * This will be populated when DRM_IOCTL_PANTHOR_PROTM_INIT is called.
+> +	 */
+> +	if (section->size && !(hdr.flags & CSF_FW_BINARY_IFACE_ENTRY_PROT)) {
+>  		u32 vm_map_flags = section_vm_map_flags(section);
+>  
+>  		section->mem = panthor_kernel_bo_create(
+> @@ -1610,6 +1641,101 @@ int panthor_fw_protm_exit(struct panthor_device *ptdev, u32 timeout_ms)
+>  	return panthor_fw_protm_exit_wait(ptdev, timeout_ms);
+>  }
+>  
+> +int panthor_fw_protm_init(struct drm_file *file,
+> +			  struct drm_panthor_protm_init *args)
+> +{
+> +	struct panthor_file *pfile = file->driver_priv;
+> +	struct panthor_device *ptdev = pfile->ptdev;
+> +	ssize_t vm_pgsz = panthor_vm_page_size(ptdev->fw->vm);
+> +	struct panthor_fw_section *protm_section;
+> +	struct panthor_kernel_bo *mem;
+> +	struct drm_gem_object *obj;
+> +	u32 vm_map_flags;
+> +	int cookie, ret = 0;
+> +
+> +	if (!capable(CAP_SYS_MODULE))
+> +		return -EPERM;
+> +
+> +	if (args->pad)
+> +		return -EINVAL;
+> +
+> +	mutex_lock(&ptdev->fw->protm.init_lock);
+
+	guard(mutex)(&ptdev->fw->protm.init_lock);
+
+and you can kill the out_unlock label.
+
+> +
+> +	protm_section = ptdev->fw->protm.section;
+> +
+> +	if (!protm_section || !protm_section->size) {
+> +		ret = -EINVAL;
+> +		goto out_unlock;
+> +	}
+> +
+> +	if (ptdev->fw->protm.inited)
+> +		goto out_unlock;
+> +
+> +	if (!drm_dev_enter(&ptdev->base, &cookie)) {
+> +		ret = -ENODEV;
+> +		goto out_unlock;
+> +	}
+> +
+> +	obj = drm_gem_object_lookup(file,
+> +				    args->fw_protected_sections_bo_handle);
+> +	if (!obj) {
+> +		ret = -ENOENT;
+> +		goto out_dev_exit;
+> +	}
+> +
+> +	if (obj->size < ALIGN(ptdev->fw->protm.section->size, vm_pgsz)) {
+> +		ret = -EINVAL;
+> +		goto out_gem_put;
+> +	}
+> +
+> +	vm_map_flags = section_vm_map_flags(protm_section);
+> +
+> +	mem = panthor_kernel_bo_create_from_gem(
+> +		ptdev, panthor_fw_vm(ptdev), to_panthor_bo(obj), vm_map_flags,
+> +		protm_section->va, protm_section->size);
+> +	if (IS_ERR(mem)) {
+> +		ret = PTR_ERR(mem);
+> +		goto out_gem_put;
+> +	}
+> +
+> +	protm_section->mem = mem;
+> +
+> +	ptdev->fw->protm.inited = true;
+> +
+> +out_gem_put:
+> +	drm_gem_object_put(obj);
+> +
+> +out_dev_exit:
+> +	drm_dev_exit(cookie);
+> +
+> +out_unlock:
+> +	mutex_unlock(&ptdev->fw->protm.init_lock);
+> +
+> +	return ret;
+> +}
+> +
+> +bool panthor_fw_protm_is_inited(struct panthor_device *ptdev)
+> +{
+> +	guard(mutex)(&ptdev->fw->protm.init_lock);
+> +	return ptdev->fw->protm.inited;
+> +}
+> +
+> +void panthor_fw_query_protm_info(struct drm_file *file,
+> +				 struct drm_panthor_protm_info *arg)
+> +{
+> +	struct panthor_file *pfile = file->driver_priv;
+> +	struct panthor_device *ptdev = pfile->ptdev;
+> +	ssize_t vm_pgsz = panthor_vm_page_size(ptdev->fw->vm);
+> +
+> +	guard(mutex)(&ptdev->fw->protm.init_lock);
+
+	if (!ptdev->fw->protm.section) {
+		*args = (struct drm_panthor_protm_info){};
+		return;
+	}
+
+or you might end up with a NULL deref if the FW doesn't expose a protm section.
+I know it's not supposed to happen, but the FW parsing logic let it through,
+so we either have to deal with it here, or fail the FW load early on when
+the protm section is missing.
+
+> +
+> +	memset(arg, 0, sizeof(*arg));
+> +	arg->state = ptdev->fw->protm.inited ? DRM_PANTHOR_PROTM_INITIALIZED : 0;
+> +	arg->group_protected_suspend_buf_size = ptdev->fw->protm_suspend_size;
+> +	arg->fw_protected_sections_size =  ALIGN(ptdev->fw->protm.section->size,
+> +						 vm_pgsz);
+
+	*args = (struct drm_panthor_protm_info) {
+		.state = ptdev->fw->protm.section->mem ? DRM_PANTHOR_PROTM_INITIALIZED : 0,
+		.group_protected_suspend_buf_size = ptdev->fw->protm_suspend_size,
+		.fw_protected_sections_size =  ALIGN(ptdev->fw->protm.section->size, vm_pgsz),
+	};
+
+> +}
+> +
+
