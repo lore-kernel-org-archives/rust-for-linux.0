@@ -1,126 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130469;
-	b=lu5pNzHoisphwr9NLgN6DDp526t+CvLTEeMoXTkFMnlVaO802nmHddRqCKtbHVffdydC
-	 P8U1PdaY2lJJo/4nZHFWTRVULJAKPDdX/tctvve24ytjkcnGeRHJZQ+q3THLujKNJOinV
-	 fK1FNBRNmvIvVuZlg8eNTq3FakeP+UXDrPylW4Ob/RhgSblXrt4bZOxC3vP27HvNGZ0UP
-	 BLzDL4GQ9iYBJbwVD0EmaXyv9puBA+QIBwWK8fx1XVZnb1EodLGEw0MEpFGefxsvHY5zr
-	 JAFRkqukmgHNcJfciPa8KALsSKqL/HJxuXABUvxKZH9CwKVGBDSHpSC1eeNY2XDLzJQ==
+	t=1796131932;
+	b=wGitBOGapO3VOzq9w+2Kyj4bRmFFyg+8KMQgLRoS5jnZCt5NusAeTAgBFxxky7wxy6+i
+	 s06Zi+zOrMya5aSnS7Bcg853boMLf9SyfzorOBU4K7tQVJCmMigQjRC2sjsEehBn5BH74
+	 ukafB4UjysG1qI2IXHGmP44CTrS+60+hZ5gtIqkH9hAwAnOlDD9ciP3QdWDAo78Wu10JJ
+	 2UGMsgaGZdRWdpkfoaOYDJrbkVTdsN27AixoZXYZj+eeksjbEnP1+j8gNAqoIB0Xm31oS
+	 ltdwPolss1JxsG4GMW9XPtEmi0qAlRSVmgjNG7EsIDu4Byxqk/54oUpKFakldK+fCpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130469;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FJj1NFKPu+rw7HUxNF2vXBXsWYvIVccJzU7JXo9yh+4=;
-	b=tRlBkbGaV56Z+VEWZuc4IleRXZbQ1q/UhHn0v3p/xektASnxg6KY9hFVlLLQ3qr34ei1
-	 V7xgexqRgHx26aNanqTjm0HJiGR3OX/X5dvJ62KoaKPxOqd61ZY6lCKKHw2r3nl8pQzzJ
-	 2w+9bvWFYrxFCAOhIEMecLgywTku1X3YNkdyJCGzmwosdK5qLDJxoj8xBUv/4Cq7bQjz5
-	 Oqh8guyycUqM565QvSLasUS61GioI0gZjCIeB5yDrY6YaMfVBIACfRRGvrcx19l1bvx2p
-	 aiSYbPb1+heTUGYN6zPMxyZWeBDv0zk1N463fVwQAoIj9UgK25GKTKQC7Z4Skx20tow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131932;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=HGSuzjCD14jry0omidbKDRD5Zjb1e8mTGFgMCQdOr1M=;
+	b=sNV+o76PERDZ3OXtxaY7tpev9maEsk1cYQwuktrEE0oLriiX69TRsG/WpjIIg/k4JJOf
+	 0kgzpu5rI/592hRy58Ke8I2RNshMXcw/xqILHJGtchqpcO0XVADaM8u+hqbheFEyhvreV
+	 3RiZCrCRyEks4WmynFSXTDfsHGDyTCBxou1q/9/ToRujaiRtNU/97I0Bmg3jICqE4Fg5+
+	 ny3lHKby8UviDVqvw+k3rSGNR9xGXg/bbGV4DHnV5n8rtfcEPGbmYu6LKoWdy3/3EAqmk
+	 LA7Zrvbb6y6o4iXusBfj8V/Xr6LMz3fuvKBnk8DGy0X+t43UwhDX9SULCk25ksLfxgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=Zye+BU8R;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="JSyJNgS/";
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PWTzbssv;
+	arc=none smtp.remote-ip=209.85.128.69
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C171A606A320
-	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 13:07:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C171A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1830D606A320
+	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 13:32:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1830D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=Zye+BU8R;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=JSyJNgS/
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id 215231D004A0
-	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 08:07:48 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Tue, 01 Dec 2026 08:07:48 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796130465;
-	 x=1796216865; bh=FJj1NFKPu+rw7HUxNF2vXBXsWYvIVccJzU7JXo9yh+4=; b=
-	Zye+BU8RHhgy46JcewRAdV+LYsnwjXuKaOIkVOleljrnZYZoaCiofCX+lIxtN34u
-	bNlapm5E+9xoPCH0pNlS2DW2DdBfDHbBob88BKMtzv6hXQdn54FaBGOWi03jPlA3
-	a/LBsEiaJ1NwgvIu38B32f2xX6uBAro+VfBcmvs5H4xwd2Zh2mIur99+YWJER1R5
-	IVoExbUcsv9kFMnMZssUu3OKhBjOU3JaKVsrlsleGYJJiuFxuncMK3L25nRQ5E2f
-	IGBNv59Obv0WNUyZu92SRPofkQL1v7SbvRSM02yFz9HlJKCr/uM4Vyno9ctYjcc6
-	TxevRVv7CYeguWuZKLk90g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796130465; x=
-	1796216865; bh=FJj1NFKPu+rw7HUxNF2vXBXsWYvIVccJzU7JXo9yh+4=; b=J
-	SyJNgS/lKoId5qEubmC0HFCzO0vlYAyGgTMUeUw3tzc1wCboV/i8oK0LyFW+USVB
-	Rri8prDd/XvJW2K19sZRb9MzjL6oyeJq7shw4AVq8C7+rdOow5iUmCxGizxhTw+7
-	IyvjVYD2T4RgJOCDJH6a6hWAdjQMpROnjeSOlK6pV01xQXqOcfvIFH6wei7JYB/Y
-	z3VcgcpiHvMa5/0AijOMUs257yQacidNIVSckB7suJ+2fHn3u4pP1963ooqPRHg2
-	sjMkTEFJcFhCFeTcctkol/ZAb75V7+TLuFP1cN5hECGYckwApSjXaYid3oQP0cZh
-	gPstgePZCUNO6V4pGufqQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796130465; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:HMPRlP9kZ0C4473x7CoI5zPjS0xJAu0fQe6NyjR3LY6kU91
-	heWda/hDszfzW9/K6a89wSHXfbaQGi8/i9Mo9/YG6JzW1VTdgojHphjYaYbjHYpu
-	CtyJEPrM1MWaHjjFMEJHr81vtgXzcbWqI3ce9irJFSnOg9pxTXAi8nUiJqn7LtiZ
-	yK0bNQ+jXXE7+9PcdF+yruYP1/Di7YNl1lX0I0Nc+hXGeg+RuVDi4rwvxSdEOSKI
-	3uDmRFybWQAQYyljmu1YKMZO/L4SYq7yMCQIajfQfWp2ULDChjZ+tJerE7F/S5ml
-	tgjiQ7rjA1OLNM+ttqe8ivqrnVF3ImWDRSTC2+A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:GFhl6VvkfjF8EFe80UjvDgthRtrrbwg+yUPnNxkeSfg=:xUuQmwc9Uk4jFamJPS1JPG6r8XZKRvr0Tl+YrFWmxMI=;
-X-ME-Sender: <xms:ocYOa-1-2TsCxop5IrbzHXzZpEl2MAUJEVhPt2qDyjZbUR_xfFVTFQ>
-    <xme:ocYOa78UHOLn1ZwRxPNLhaK9ZSFQz3AVVv8BOP8a9rIcAEEquVB3A10JFWLCTSEeg
-    -oQhTwEQ5Nb-b-7-_SejbiC2R-aDHgoX-99XzJ1rRdZkTF5VII02g>
-X-ME-Received: <xmr:ocYOaxG7EhRdj57ITHXOWbKc4DyS526SkRIiIzIjq95_XQZ299jpdLwU7r4oY9I2Km-uCF-mLzj9ggk7v4Qm8OiV>
-X-ME-Proxy-Cause: dmFkZTGsi4yhS9Z/PAORCI/5e2NT8dPmGhT/tjDrAQfy62g+LyOcV9U4uwB3zimPqG/sVH
-    twU5QOJ/+An+ikdb7jhoTLpz9C35RWEiuzktKh7/rHRzm9oQXdeQBVjs+yaAM84ihWrf9A
-    5Lv81+Wl6JaTFsrtn72YZZU2tZhj8AvuKMDXid6KlIbhwUUWln0GMRz0AHiwQEWxJWbpiX
-    b/CRDpHVvITBPuB4DTFvhuWYRYTNR5E59dYzMxSEgxM7o8LsffQLR4iOf5MuwoiWJ3mLZO
-    HAgSbo9XO7WXdsM7yeJV3MUwHu8eUhRUC2n+gU262c0p4TVgbs8VfSDedK42Pt/j2GDHoC
-    HGP9fPWJqW/EVcWy5SWalF5b3ei+zA8su6YAX1Gz+6D49MSR/7/bs1VYXFDvGKIlza9qEc
-    5qobY610bwXcGcjf51b1OLQGQAs5r7DL91ILaWvOweNWOG/WWk3Mgfr6YKEkWoWkasyIba
-    gDKjlbBoBP/3AniqEsHJNA3p8eX3q2uQ/FeoS3DF8I41/ODL+qrfAiiTB3WV9erQsZYKau
-    ZHA0/qhCW6kKXWra7QMgNVV+qwnwxuxi6Y3ikmsm26U8Z74fqii7VM4q4L+frFQ8BdZayg
-    w52MaFnBJiDOcLfWZfsBVfVH+MgXBrfZRjSsB+Jfh40VPfw5BFCL6hPpb9kQ
-X-ME-Proxy: <xmx:ocYOaxgqtmEkZPHPXqTY4PoE1tEPu0fqJ3UNDEgMEBKU5Dl4lyAnkA>
-    <xmx:ocYOa2_6uR6Kwntwhkt46JL7UXi9w3WjVd-HJqRW_l2xq--Ic1IJwA>
-    <xmx:ocYOaxZhMCtqO1egfavc0tt-XrmjE6dE-DsX1VR2gCWIwgrbCvVPEg>
-    <xmx:ocYOa0vknByjcuo9xAJC0akp3mdX_i8ITDSIJKeF5O0rEiB5oW3NeQ>
-    <xmx:ocYOaw07sw4I2s5vp6-j2OE-xFcGGbU8d4bR96RX2p4bCc-BSP58kdSz>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 08:07:41 -0500 (EST)
-Date: Tue, 01 Dec 2026 22:07:38 +0900 (JST)
-Message-Id: <20261201.220738.1651547911672493849.tomo@flapping.org>
-To: gary@garyguo.net
-Cc: tomo@flapping.org, aliceryhl@google.com, ojeda@kernel.org,
- a.hindborg@kernel.org, acourbot@nvidia.com, bjorn3_gh@protonmail.com,
- boqun@kernel.org, dakr@kernel.org, daniel.almeida@collabora.com,
- lossin@kernel.org, mbkchelofficialdev@gmail.com, tamird@kernel.org,
- tmgross@umich.edu, work@onurozkan.dev, rust-for-linux@vger.kernel.org,
- fujita.tomonori@gmail.com
-Subject: Re: [PATCH v1 1/2] rust: bug: make warn_flags! take a once flag
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <DN9EON332NQD.1FXSQA8GSUFCT@garyguo.net>
-References: <20261130230914.739923-1-tomo@flapping.org>
-	<20261130230914.739923-2-tomo@flapping.org>
-	<DN9EON332NQD.1FXSQA8GSUFCT@garyguo.net>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PWTzbssv
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4ba078abd78so81735105e9.1
+        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 05:32:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796131930; x=1796736730; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HGSuzjCD14jry0omidbKDRD5Zjb1e8mTGFgMCQdOr1M=;
+        b=PWTzbssvRoAQER1FjEf41GXGumW2LxdK+Z6/zKSZN/ki97QWUJVTrEPYzqqQiNztic
+         +kWVfIdLxxtfyFHBVHP6GdkMeD4QYw5IL50EoFbC7yb0bRsBKHCqYcqBiQkope0+qm7P
+         1xsixqlhHy7wkxBsTaiuZwQ1YAjPoUHRuOUnyZshkbGqIFWZ4H0XvIbkM9xKCK/AVBxu
+         RV2E507pUyRKnIGMbRuIkuO6xHcJ5x11l0471gj3kluHCe2J4rHJH3OINjBJdAaReLf7
+         QBbUsEdkk7/HmgcSOJkkDFbbikJeiMakCbGjFytv0Pwz4tVNiZljTFeQDjem8+2x42f2
+         zDUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796131930; x=1796736730;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HGSuzjCD14jry0omidbKDRD5Zjb1e8mTGFgMCQdOr1M=;
+        b=xzsJFkOSMVxMX42Zs/QnZ+rrkEVp4EUAAwhIo8C9sqXejVVxE39zhLw7q4Nt9xM7E3
+         ptg2+g6R6ryJoOCLS/H7foinnO6kZgRWJN2kCEF0UkU64JaYVuXEeZ8Vc4FDEieTX34I
+         Du1Sm+b/rLRNyZO0tDZi65l7ELkbfWNKX6Mmect2sx+nWIFcc2DjEw4TFoJveOJfs+31
+         chRdTiVzErRsGLkIhlPZ4u+IHaGnbu+1hGaLa2SJ58ugF8tYgmHw5xU0Dqp68pZtGkGo
+         yUhG4IY0Hhi8TD2WcN8WHU7iW/Qn1xr/ON2NJfEN9cghL9Emr67KIYxpxCudaQVGRzEP
+         /b5g==
+X-Forwarded-Encrypted: i=1; AL+hErGCyLsB2+RN1A3FsyBJLq+ayB8Tc/7FLYIUmRBie7rD6gdNgigVarKtT2PYjPKLthIfKUc3jk4kMBYx5YDZnA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Wgm0bMLklYbT/Fm6/70F0iIWq+gm95kluU2xWDytTeDsSUsdu
+	wcvSldPl3kDPco9PVCP8IoxCs6dTytth35Td1EnVyY8/6941i+mWBMR1LrIdQjIw26IkCa1NtNY
+	VDO3fVPiodKTDDA9Iyw==
+X-Received: from wmbe17.prod.google.com ([2002:a05:600c:5911:b0:4a1:f90b:d923])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:3ba9:b0:4a2:1050:aff with SMTP id 5b1f17b1804b1-4bb8881c741mr869123965e9.6.1796131930200;
+ Tue, 01 Dec 2026 05:32:10 -0800 (PST)
+Date: Tue,  1 Dec 2026 13:32:09 +0000
+In-Reply-To: <20261121131618.909529-1-jfern@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -130,66 +79,33 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+References: <20261121131618.909529-1-jfern@kernel.org>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201133209.2156799-1-aliceryhl@google.com>
+Subject: Re: [PATCH] rust: rbtree: remove redundant comparison in find_best_match
+From: Alice Ryhl <aliceryhl@google.com>
+To: Joel Fernandes <jfern@kernel.org>
+Cc: Alice Ryhl <aliceryhl@google.com>, linux-kernel@vger.kernel.org, 
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	"=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	"=?UTF-8?q?Onur=20=C3=96zkan?=" <work@onurozkan.dev>, rust-for-linux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 01 Dec 2026 12:47:40 +0000
-"Gary Guo" <gary@garyguo.net> wrote:
+On Sat, Nov 21, 2026 at 08:16:18AM -0500, Joel Fernandes wrote:
+> In the Less arm of find_best_match(), the current node was recorded as
+> the best match only if its key was smaller than the key of the best
+> match found so far. That test can never fail, so remove it. It saves a
+> comparison and reduces lines of code.
+>
+> Signed-off-by: Joel Fernandes <jfern@kernel.org>
 
-> On Mon Nov 30, 2026 at 11:09 PM GMT, FUJITA Tomonori wrote:
->> From: FUJITA Tomonori <fujita.tomonori@gmail.com>
->>
->> Prepare for warn_on_once!, the Rust version of C WARN_ON_ONCE().
->>
->> warn_flags! now takes a bool for "once" instead of bug flags. The once
->> state is kept as C does:
->>
->> - When warn_flags! uses the bug table (x86_64, arm64, riscv and s390),
->>   set BUGFLAG_ONCE in the bug entry. warn_bugflags(), which replaces
->>   bugflag_taint(), builds the flags.
->>
->> - On UML and ARM, use do_once_lite!, as C does with DO_ONCE_LITE_IF().
->>   LoongArch uses it too, since Rust calls a C helper there. A
->>   WARN_ON_ONCE() helper would share one once state among all Rust
->>   callers.
-> 
-> I think it's better to spelt this out a bit. Something like "WARN_ON_ONCE"
-> cannot be defined as a C helper as doing so would cause ..." perhaps?
+Looks good to me! Since each `Ordering::Less` branch descends into the
+left subtree, every subsequent candidate key is strictly smaller than the
+previous best match by the BST invariant.
 
-I will change it to the following in v2:
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
 
-- On UML, ARM and LoongArch, use do_once_lite!. A WARN_ON_ONCE() C
-  helper does not work. The helper would have only one once state, and
-  all Rust callers would share it. After one Rust caller warns, no
-  other Rust caller would warn.
-
->> @@ -108,14 +129,21 @@ macro_rules! warn_flags {
->>  #[cfg(not(testlib))]
->>  #[cfg(all(CONFIG_BUG, any(CONFIG_LOONGARCH, CONFIG_ARM)))]
->>  macro_rules! warn_flags {
->> -    ($file:expr, $flags:expr) => {
->> +    ($file:expr, $once:expr) => {
->>          if false {
->>              _ = $file;
->> -            _ = $flags;
->>          }
->>  
->> -        // SAFETY: It is always safe to call `WARN_ON()`.
->> -        unsafe { $crate::bindings::WARN_ON(true) }
->> +        let warn = || {
->> +            // SAFETY: It is always safe to call `WARN_ON()`.
->> +            unsafe { $crate::bindings::WARN_ON(true) };
->> +        };
->> +
->> +        if $once {
->> +            $crate::do_once_lite!(warn())
-> 
-> It feels to me that it's better to split this path. We shouldn't turn a
-> compile-time known value into an additional branch and rely on optimizer to then
-> fold it out. Especially that the case here you will generate an additioanl
-> STATIC and rely on LLVM to figure out that it's unused and get removed.
-> 
-> It's better to just have a once-variant that expands to
-> `$crate::do_once_lite!(warn_flags!($file, $flags))` internally.
-
-Agreed. I'll fix the UML path too.
+Alice
