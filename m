@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124127;
-	b=M+OBeD8Yyy1q+aa/z+lOk0/mz4/NCf/eeX6XnRJedjsfAhDbYG/AllCi1QLhjGblZV12
-	 7xOMgsPOTl8bVp+y2cZAvVaxCL5B1HJWlFN1vEAq1mwj0w0Ay4CHl3eRI6W7rlb29T7is
-	 M8rnL4ZhUvdz4lHg0nsInxTsFcowmqQgKJwbZ6AoKzB8JL6IJyBvOo1UZCZ0rmW4nwEnK
-	 R4q9lVZ/7j3e2tslrleM6kZNp0GOLFBQtGQOdI31IHNOZ8x22vp8Nsq2jP8ToSs+tHNjE
-	 xuKyNM2lCoSSUolIlu2Si6OvyCXA35lxjb48pwimLsPoi0Chu8Njxl5iPC3iIZlRSBA==
+	t=1796128167;
+	b=s8gRtt3DsB5sR/T0hayosAC94INv4y3AH+QfldegE4j/HNPs6LpEIm2tGPNaYO4sJAoz
+	 6tp2Q6+GAYYHGrWi0+MLpBv2lADWDkPlYlYUYu4EtiBku85CaqU6yjfYW3057t/Mt1rEH
+	 2UHJaf6zktW6jnkMdEmnBrKkMdZGukjpDgx36QH0L+m9w2xvyIglgLxS4w3IPwMqQ2l3j
+	 I3G77/uozKRd98Ocut6i3UZfpzbJ0sHrGDNp3/3q5iHZHbDYnyXZ4xZfb3Wp/jRuRyNAs
+	 0YWFsZ13v/tW4DK18iJ8NRaBxDyGhS1nlfzAiHYQ/s0BtWx2oAaIaMqnG9oXRJI8sMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124127;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=tnYZauqi2L7KPRkoO/Do+Gz+DBf1JDRpiBsHZFKg/Ko=;
-	b=fGkNsDnpSDmHkl654MMLnquMwUNpatoysAQA3puKDGyWUDBRsLEHSEZ8BdMC9lYcqJ+u
-	 piQGQjJid5yoJ7bjRBGmeGhjezimJrKnAXWEVz2CQNZA2QcqD/3g2NQV/3Rt7hONTVtR5
-	 2N3W8ahP40gHlM6OTD6PsWZt1BFoNhWZ7yWhbGc+OFJP4aHPXamZE6hAINY0JAtqs7LB/
-	 giKLtyj55PBDWW8kxNQe4J7ThtHpLEuLvG+7pIhe/36WJabL3O1AcB/ZAuRM0wvU1Wvfs
-	 JN1xFLvHIn6OqHGg5lxOzHA3lEL5+tIbeX9adO03dDd3kkkBIJuuyfnnY11VNG8OfOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128167;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=X/dc+hnSG2y5CQWOLrK0ZkT6joxeHmaVmNZwI9oN1p0=;
+	b=RhaHadJcx0lBAbFT7SYvLjwldLu47kPujHVKy8SI7qCPK0vfQu7bsE/VLNv+x5NLfaK1
+	 ORGzjtfm+kUXbGy8PYuSngVHC2KA27jZIsK/DrwPhk4ca+yrUeCwfCyhkn2GZGA2MRHZN
+	 i7L3mwnQ23K3H6aW7RzWWNMDumZ0kDnu6ZTSF0eG61JiMQOfcwq+j/o/93qHYp6U5Cbpl
+	 FViziQdz4nHfgJ3Aioq0Efo2AyiIhisDzqxR25q2hhmGaEC7Naa6NCqzjMjmFmBrwpiUD
+	 HqzTAYVIB8C8gfOMpWRkCFQqypCwqdXJaHc38IJE4ccFmWVkBMGNk6TIXDwiNBZJjqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=M+HleBXw;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0EnuVCu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E513606A327;
-	Tue,  1 Dec 2026 11:22:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E513606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE949606A31A;
+	Tue,  1 Dec 2026 12:29:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=M+HleBXw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796124125;
-	bh=tINdENL/e8S1zxmrliEqD0H4Ab36IYfq9EomIEAlvS8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=M+HleBXwiuBBY6i7+TNpL2RO9uV/WyDDZM1Pf3cQ1AFM5t8u11nb5Kcvd5GwUNNb3
-	 jAw/7bF42F8qY1gZAhaJ++YemKevN3ZGDfv/7xK1JvswBE4G9mos7j9THz2fH+bYkf
-	 ZK6L50OfDALkQaFclJFgWAtxeqv4Sf+hBSvP5VMw1AZDkYC8c5bhpV6R9agAjJ15R7
-	 yWhMhpDujqHxX/Hmp/e33x6XyxI1SqyfWUgkgceB9lhHy3/sT4siECqDCgKhV9DstA
-	 fmfKLLCnndf6Nk7b2nOqc1uHxR8TQFKAiM/o23uwQsOnZrRkZjjgtRKEMSo+srQS2C
-	 +ZoYKWJKSfdyQ==
-Received: from fedora1.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 53A7E17E0564;
-	Tue, 01 Dec 2026 12:22:04 +0100 (CET)
-Date: Tue, 1 Dec 2026 12:21:57 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Ketil Johnsen <ketil.johnsen@arm.com>
-Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
- <chris.diamand@arm.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Daniel Almeida
- <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH v5 11/13] drm/panthor: Support FW init of protm
-Message-ID: <20261201122157.49f72e97@fedora1.home>
-In-Reply-To: <20261116112601.3483649-12-ketil.johnsen@arm.com>
-References: <20261116112601.3483649-1-ketil.johnsen@arm.com>
-	<20261116112601.3483649-12-ketil.johnsen@arm.com>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0EnuVCu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E51C1F000C1;
+	Tue,  1 Dec 2026 12:29:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796128167;
+	bh=X/dc+hnSG2y5CQWOLrK0ZkT6joxeHmaVmNZwI9oN1p0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=P0EnuVCuZcPEjvtuIw7NGX6GDVGH3G6fmOPHaXRpeldzzmmu60+k+Y5H1Q9Xk13HK
+	 GRDyPeVPeI8UbETNeuz0ypjsWd2A8h6/cGQCeeSMGaV7fAe+98gPZTVhdenp+f7A8f
+	 0egvigo4IaeGIMpU1+9YqbYdUwklMbN8jM0nV0o1X+Xcrr1/hjGM+beyZ2EyGushfE
+	 Jghss4bgSJP+WLfLE/SQRDa1E+h1rS488l78M1m5O8qZmVyRQL/CnzpKx1s2ASFENj
+	 uefYHm7Jzz0G8FiAYAkombGX3QrR9N/oW9PM12mWW9t6H3jH46yWlCygbGUkJiFzx+
+	 8u4apLIR2uoyA==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: lyude.paul@maintainer.cc,
+	Lyude Paul <lyude@redhat.com>
+Cc: linux-kernel@vger.kernel.org,
+	ojeda@kernel.org,
+	rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH] rust: Update my email in MAINTAINERS
+Date: Tue,  1 Dec 2026 13:29:19 +0100
+Message-ID: <20261201122919.291240-1-ojeda@kernel.org>
+In-Reply-To: <20261130231409.332971-1-lyude.paul@maintainer.cc>
+References: <20261130231409.332971-1-lyude.paul@maintainer.cc>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -79,345 +59,18 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 16 Nov 2026 12:25:59 +0100
-Ketil Johnsen <ketil.johnsen@arm.com> wrote:
+On Mon, 30 Nov 2026 18:14:06 -0500 Lyude Paul <lyude.paul@maintainer.cc> wrote:
+>
+> Update the email address I use for various rust subsystems, since I'm no
+> longer using my redhat.com email address.
+>
+> Signed-off-by: Lyude Paul <lyude.paul@maintainer.cc>
 
-> From: Boris Brezillon <boris.brezillon@collabora.com>
-> 
-> The Mali GPU FW needs some protected memory when executing in protected
-> mode. This FW memory section is assigned a VA during device init.
-> A user space process with the needed privileges (CAP_SYS_MODULE) must
-> provide a suitable memory buffer before the Mali GPU is capable of
-> executing in protected mode.
-> 
-> Adds user query of FW protm state, min FW section size and min protm
-> suspend buffer size.
-> Adds user initiated init of FW protm section.
-> 
-> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
-> Co-developed-by: Ketil Johnsen <ketil.johnsen@arm.com>
-> Signed-off-by: Ketil Johnsen <ketil.johnsen@arm.com>
-> 
-> ---
-> 
-> v5:
-> - Ditched the lockless approach, now using a simpler mutex.
-> - Handle potential races reported by Sashiko.
-> - Do not write to protected FW section memory (during GPU reset).
-> - No longer mix guard() and goto error handling in panthor_fw_protm_init()
-> 
-> v4:
-> - First version of this change as a separate commit
-> ---
->  drivers/gpu/drm/panthor/panthor_drv.c |  21 +++-
->  drivers/gpu/drm/panthor/panthor_fw.c  | 146 ++++++++++++++++++++++++--
->  drivers/gpu/drm/panthor/panthor_fw.h  |   5 +
->  include/uapi/drm/panthor_drm.h        |  75 +++++++++++++
->  4 files changed, 238 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-> index 7edb8d329a705..ffea1eef134f5 100644
-> --- a/drivers/gpu/drm/panthor/panthor_drv.c
-> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
-> @@ -177,11 +177,13 @@ panthor_get_uobj_array(const struct drm_panthor_obj_array *in, u32 min_stride,
->  		 PANTHOR_UOBJ_DECL(struct drm_panthor_mmu_info, page_size_bitmap), \
->  		 PANTHOR_UOBJ_DECL(struct drm_panthor_timestamp_info, current_timestamp), \
->  		 PANTHOR_UOBJ_DECL(struct drm_panthor_group_priorities_info, pad), \
-> +		 PANTHOR_UOBJ_DECL(struct drm_panthor_protm_info, pad), \
->  		 PANTHOR_UOBJ_DECL(struct drm_panthor_sync_op, timeline_value), \
->  		 PANTHOR_UOBJ_DECL(struct drm_panthor_queue_submit, syncs), \
->  		 PANTHOR_UOBJ_DECL(struct drm_panthor_queue_create, ringbuf_size), \
->  		 PANTHOR_UOBJ_DECL(struct drm_panthor_vm_bind_op, syncs), \
-> -		 PANTHOR_UOBJ_DECL(struct drm_panthor_bo_sync_op, size))
-> +		 PANTHOR_UOBJ_DECL(struct drm_panthor_bo_sync_op, size), \
-> +		 PANTHOR_UOBJ_DECL(struct drm_panthor_protm_init, pad))
->  
->  /**
->   * PANTHOR_UOBJ_SET() - Copy a kernel object to a user object.
-> @@ -934,6 +936,8 @@ static int panthor_ioctl_dev_query(struct drm_device *ddev, void *data, struct d
->  	struct drm_panthor_dev_query *args = data;
->  	struct drm_panthor_timestamp_info timestamp_info;
->  	struct drm_panthor_group_priorities_info priorities_info;
-> +	struct drm_panthor_protm_info protm_info;
-> +
->  	int ret;
->  
->  	if (!args->pointer) {
-> @@ -958,6 +962,10 @@ static int panthor_ioctl_dev_query(struct drm_device *ddev, void *data, struct d
->  			args->size = sizeof(ptdev->mmu_info);
->  			return 0;
->  
-> +		case DRM_PANTHOR_DEV_QUERY_PROTM_INFO:
-> +			args->size = sizeof(protm_info);
-> +			return 0;
-> +
->  		default:
->  			return -EINVAL;
->  		}
-> @@ -991,6 +999,10 @@ static int panthor_ioctl_dev_query(struct drm_device *ddev, void *data, struct d
->  	case DRM_PANTHOR_DEV_QUERY_MMU_INFO:
->  		return PANTHOR_UOBJ_SET(args->pointer, args->size, ptdev->mmu_info);
->  
-> +	case DRM_PANTHOR_DEV_QUERY_PROTM_INFO:
-> +		panthor_fw_query_protm_info(file, &protm_info);
-> +		return PANTHOR_UOBJ_SET(args->pointer, args->size, protm_info);
-> +
->  	default:
->  		return -EINVAL;
->  	}
-> @@ -1584,6 +1596,12 @@ static int panthor_ioctl_bo_query_info(struct drm_device *ddev, void *data,
->  	return 0;
->  }
->  
-> +static int panthor_ioctl_protm_init(struct drm_device *ddev, void *data,
-> +				    struct drm_file *file)
-> +{
-> +	return panthor_fw_protm_init(file, data);
-> +}
-> +
->  static int
->  panthor_open(struct drm_device *ddev, struct drm_file *file)
->  {
-> @@ -1660,6 +1678,7 @@ static const struct drm_ioctl_desc panthor_drm_driver_ioctls[] = {
->  	PANTHOR_IOCTL(SET_USER_MMIO_OFFSET, set_user_mmio_offset, DRM_RENDER_ALLOW),
->  	PANTHOR_IOCTL(BO_SYNC, bo_sync, DRM_RENDER_ALLOW),
->  	PANTHOR_IOCTL(BO_QUERY_INFO, bo_query_info, DRM_RENDER_ALLOW),
-> +	PANTHOR_IOCTL(PROTM_INIT, protm_init, DRM_RENDER_ALLOW),
->  };
->  
->  static int panthor_mmap(struct file *filp, struct vm_area_struct *vma)
-> diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
-> index b565b362f401f..af86b1844ead8 100644
-> --- a/drivers/gpu/drm/panthor/panthor_fw.c
-> +++ b/drivers/gpu/drm/panthor/panthor_fw.c
-> @@ -13,8 +13,10 @@
->  #include <linux/mutex.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
-> +#include <linux/capability.h>
->  
->  #include <drm/drm_drv.h>
-> +#include <drm/drm_file.h>
->  #include <drm/drm_managed.h>
->  #include <drm/drm_print.h>
->  
-> @@ -267,6 +269,18 @@ struct panthor_fw {
->  		struct delayed_work ping_work;
->  	} watchdog;
->  
+I can take this -- Cc'ing the original address.
 
-	/** protm: Protected mode related fields. */
+By the way, you may want to update the `.mailmap` too.
 
-otherwise sphinxdoc complains.
-
-> +	struct  {
-> +		/** @protm.init_lock: Used to serialize protm initialization. */
-> +		struct mutex init_lock;
-> +
-> +		/** @protm.inited: set to true when protm.section is initialized */
-> +		bool inited;
-
-		bool initialized;
-
-But also, do we really need this field, can't it be inferred from
-protm::section::mem != NULL?
-
-> +
-> +		/** @protm.section: The protected mode section. */
-> +		struct panthor_fw_section *section;
-> +
-
-nit: Drop the extra blank line.
-
-> +	} protm;
-> +
->  	/**
->  	 * @req_waitqueue: FW request waitqueue.
->  	 *
-> @@ -460,7 +474,7 @@ static int panthor_fw_binary_sub_iter_init(struct panthor_device *ptdev,
->  static void panthor_fw_init_section_mem(struct panthor_device *ptdev,
->  					struct panthor_fw_section *section)
->  {
-> -	bool was_mapped = !!section->mem->kmap;
-> +	bool was_mapped;
->  	struct sg_table *sgt;
->  	int ret;
->  
-> @@ -468,6 +482,14 @@ static void panthor_fw_init_section_mem(struct panthor_device *ptdev,
->  	    !(section->flags & CSF_FW_BINARY_IFACE_ENTRY_ZERO))
->  		return;
->  
-> +	if (section->flags & CSF_FW_BINARY_IFACE_ENTRY_PROT)
-> +		return;
-> +
-> +	if (!section->mem)
-> +		return;
-> +
-> +	was_mapped = !!section->mem->kmap;
-> +
->  	ret = panthor_kernel_bo_vmap(section->mem);
->  	if (drm_WARN_ON(&ptdev->base, ret))
->  		return;
-> @@ -637,12 +659,6 @@ static int panthor_fw_load_section_entry(struct panthor_device *ptdev,
->  		return -EINVAL;
->  	}
->  
-> -	if (hdr.flags & CSF_FW_BINARY_IFACE_ENTRY_PROT) {
-> -		drm_warn(&ptdev->base,
-> -			 "Firmware protected mode entry is not supported, ignoring");
-> -		return 0;
-> -	}
-> -
->  	if (hdr.va.start == CSF_MCU_SHARED_REGION_START &&
->  	    !(hdr.flags & CSF_FW_BINARY_IFACE_ENTRY_SHARED)) {
->  		drm_err(&ptdev->base,
-> @@ -694,7 +710,22 @@ static int panthor_fw_load_section_entry(struct panthor_device *ptdev,
->  	section->size = section_size;
->  	section->va = hdr.va.start;
->  
-> -	if (section_size) {
-> +	if (hdr.flags & CSF_FW_BINARY_IFACE_ENTRY_PROT) {
-> +		guard(mutex)(&ptdev->fw->protm.init_lock);
-> +
-> +		if (ptdev->fw->protm.section) {
-> +			drm_err(&ptdev->base,
-> +				"Only one protected section supported\n");
-> +			return -EINVAL;
-> +		}
-> +
-> +		ptdev->fw->protm.section = section;
-> +	}
-> +
-> +	/* Defer the section->mem creation if this is a protected entry.
-> +	 * This will be populated when DRM_IOCTL_PANTHOR_PROTM_INIT is called.
-> +	 */
-> +	if (section->size && !(hdr.flags & CSF_FW_BINARY_IFACE_ENTRY_PROT)) {
->  		u32 vm_map_flags = section_vm_map_flags(section);
->  
->  		section->mem = panthor_kernel_bo_create(
-> @@ -1610,6 +1641,101 @@ int panthor_fw_protm_exit(struct panthor_device *ptdev, u32 timeout_ms)
->  	return panthor_fw_protm_exit_wait(ptdev, timeout_ms);
->  }
->  
-> +int panthor_fw_protm_init(struct drm_file *file,
-> +			  struct drm_panthor_protm_init *args)
-> +{
-> +	struct panthor_file *pfile = file->driver_priv;
-> +	struct panthor_device *ptdev = pfile->ptdev;
-> +	ssize_t vm_pgsz = panthor_vm_page_size(ptdev->fw->vm);
-> +	struct panthor_fw_section *protm_section;
-> +	struct panthor_kernel_bo *mem;
-> +	struct drm_gem_object *obj;
-> +	u32 vm_map_flags;
-> +	int cookie, ret = 0;
-> +
-> +	if (!capable(CAP_SYS_MODULE))
-> +		return -EPERM;
-> +
-> +	if (args->pad)
-> +		return -EINVAL;
-> +
-> +	mutex_lock(&ptdev->fw->protm.init_lock);
-
-	guard(mutex)(&ptdev->fw->protm.init_lock);
-
-and you can kill the out_unlock label.
-
-> +
-> +	protm_section = ptdev->fw->protm.section;
-> +
-> +	if (!protm_section || !protm_section->size) {
-> +		ret = -EINVAL;
-> +		goto out_unlock;
-> +	}
-> +
-> +	if (ptdev->fw->protm.inited)
-> +		goto out_unlock;
-> +
-> +	if (!drm_dev_enter(&ptdev->base, &cookie)) {
-> +		ret = -ENODEV;
-> +		goto out_unlock;
-> +	}
-> +
-> +	obj = drm_gem_object_lookup(file,
-> +				    args->fw_protected_sections_bo_handle);
-> +	if (!obj) {
-> +		ret = -ENOENT;
-> +		goto out_dev_exit;
-> +	}
-> +
-> +	if (obj->size < ALIGN(ptdev->fw->protm.section->size, vm_pgsz)) {
-> +		ret = -EINVAL;
-> +		goto out_gem_put;
-> +	}
-> +
-> +	vm_map_flags = section_vm_map_flags(protm_section);
-> +
-> +	mem = panthor_kernel_bo_create_from_gem(
-> +		ptdev, panthor_fw_vm(ptdev), to_panthor_bo(obj), vm_map_flags,
-> +		protm_section->va, protm_section->size);
-> +	if (IS_ERR(mem)) {
-> +		ret = PTR_ERR(mem);
-> +		goto out_gem_put;
-> +	}
-> +
-> +	protm_section->mem = mem;
-> +
-> +	ptdev->fw->protm.inited = true;
-> +
-> +out_gem_put:
-> +	drm_gem_object_put(obj);
-> +
-> +out_dev_exit:
-> +	drm_dev_exit(cookie);
-> +
-> +out_unlock:
-> +	mutex_unlock(&ptdev->fw->protm.init_lock);
-> +
-> +	return ret;
-> +}
-> +
-> +bool panthor_fw_protm_is_inited(struct panthor_device *ptdev)
-> +{
-> +	guard(mutex)(&ptdev->fw->protm.init_lock);
-> +	return ptdev->fw->protm.inited;
-> +}
-> +
-> +void panthor_fw_query_protm_info(struct drm_file *file,
-> +				 struct drm_panthor_protm_info *arg)
-> +{
-> +	struct panthor_file *pfile = file->driver_priv;
-> +	struct panthor_device *ptdev = pfile->ptdev;
-> +	ssize_t vm_pgsz = panthor_vm_page_size(ptdev->fw->vm);
-> +
-> +	guard(mutex)(&ptdev->fw->protm.init_lock);
-
-	if (!ptdev->fw->protm.section) {
-		*args = (struct drm_panthor_protm_info){};
-		return;
-	}
-
-or you might end up with a NULL deref if the FW doesn't expose a protm section.
-I know it's not supposed to happen, but the FW parsing logic let it through,
-so we either have to deal with it here, or fail the FW load early on when
-the protm section is missing.
-
-> +
-> +	memset(arg, 0, sizeof(*arg));
-> +	arg->state = ptdev->fw->protm.inited ? DRM_PANTHOR_PROTM_INITIALIZED : 0;
-> +	arg->group_protected_suspend_buf_size = ptdev->fw->protm_suspend_size;
-> +	arg->fw_protected_sections_size =  ALIGN(ptdev->fw->protm.section->size,
-> +						 vm_pgsz);
-
-	*args = (struct drm_panthor_protm_info) {
-		.state = ptdev->fw->protm.section->mem ? DRM_PANTHOR_PROTM_INITIALIZED : 0,
-		.group_protected_suspend_buf_size = ptdev->fw->protm_suspend_size,
-		.fw_protected_sections_size =  ALIGN(ptdev->fw->protm.section->size, vm_pgsz),
-	};
-
-> +}
-> +
-
+Cheers,
+Miguel
