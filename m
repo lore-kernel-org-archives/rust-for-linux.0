@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120385;
-	b=FjG+G/U6FyfiQtBZjiJyR92hgjwn+8HorsPPe+jA3Xf7MMqhsLpZ5WzvFmA5gJuGM1F1
-	 Q8DRBcp0Gheqx+//SXum1UtcZSSF7paAek6fmT2ZtwAVFyo/x4vHz5iMffavMu18ifW1Y
-	 N0nZrvx7DVwk6Ppg/zh4Rlh0iSewuIQ2iZqT6R81WmACvo1VjR2blAsgt4/REFQBdEZyZ
-	 aI9/0SRkpIovvxFuHqa4XBMccQIGexCjpwK0wxKbZsj4mXQ5jeuqgmNijC61LXOdGqNOU
-	 QFHVPcjNIqccjgaKnMgTOl53CbnhcnmG9Nn66W0likRxz9JcIJTAL8XPzqh927xHvnw==
+	t=1796120700;
+	b=oiWvon4LDzr4hvnuIXuDldyqWuWXluEgDPMXLQkHAa7wHLQWUKgp+Qzd3wJi4yIVovAu
+	 QNP0EMTLZZQn7ojiaLEOx6sfzN7bD51OU6obGX8s24N6eWzUN7pG0NuUE3e/05sAleLtL
+	 PR+LZyMWtH4wFvTfkRgoMJimw3s+e4k315ZUvEcOBB5KbTlcW4xef/6YVObUZ30VmZlbb
+	 W5r2c88GNSmyl8v3E1DkaOXdXhkhw7ZB/W6dxMiABdzhLALYm/PGznhvcAjxXzMAZOKi3
+	 hWjiY2W6VxPpM7YWkTrGGskUUUB8+6/3H7h8yCs36a3FDOZXOamnRXIsqL9lJKemOOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120700;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=2LoEHZi4+2tq/aemTmGSrEYkDR+4FznBr4ZjBC6mgcA=;
-	b=jXY2Pu8g+BJmgPuFS7XsEUy8av+toWd6YiiVeckAvnxn/l0jvsrqU3mloFsFLuwKcu4e
-	 GW+N2ljELHAk7JQetpYOTKTFvHs9Iedl8v6qQOkCeGGLaME0Jt8e/Myvh14OvabWDdevY
-	 /8rbWxg/19hvMgQCuSWvFZMvidVQUayVjvJCPv5H+7WBb2NF5esa6QWNtellTmvZAwT1Z
-	 M38AEOgQicE+O4FQfjG+befSOHJiuAWGGdsadWi2J2XXc8q2yhYoQHRkigWmcYgCx1hyA
-	 mPWKg4G50TwPVJKacFJOueYrwsQb+BdWFBpsRaf13eqdoD5rmKTNCQQQ4qlfVBRHIpw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=EnLCFMmBLGv1O7bBgrzCEx58mEFhc13SmxP5aIQGIYg=;
+	b=icNehFuxmoiZEr9eCXg+pUd1SXn0DEqN/yO7WoZxFxXysIrUtdS/7WkMptXJuWBE+ihP
+	 9/6vZ6mEO9qFauKqYr4ONfWEllNi9wrLHJioaZwDxGlyj7K4R0AtBQJjqDpNOZfoOd2oz
+	 eHfqaideVYvYUBJvvBPBZ4jHkLY6izijTRSYB9Om1cK9CvZLzCdZ2MvmWGQE83dyfA9DT
+	 k/KUmtDkgE/ZNtbNheV5cx3EL6ob+oZWkx/pE8QUlhbmlO8eLea3EPhKdC1fhHh3wEwZ8
+	 V6Sr1qw9ORbHmRJdX0KWWbviFL9PLdq3zNnQjs33Q+QBN0o2y7mLZku5cPIj20q0Y0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WziI2KpD;
-	arc=none smtp.remote-ip=209.85.221.71
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com [209.85.221.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WvpiILg6;
+	arc=none smtp.remote-ip=209.85.128.69
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50D7606A320
-	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 10:19:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D50D7606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2237606A31A
+	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 10:24:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2237606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WziI2KpD
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-49090fde23aso6755106f8f.2
-        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 02:19:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WvpiILg6
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a1fdde384cso84659815e9.3
+        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 02:24:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796120383; x=1796725183; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2LoEHZi4+2tq/aemTmGSrEYkDR+4FznBr4ZjBC6mgcA=;
-        b=WziI2KpDixrrfhB+E0p2Ux00/7Vl06GYq1hNLn3+q9U+z0+laTSBgppVd7CExFv2Bv
-         3IIQKyo3g/BpUg9dn9siFSQI09Ad6+BbrvRHFZv6njmOPA9yLmnxJxfssC0XZOwstIUC
-         Ua8fJOC1ExXX/AHhFhCBW3mylsQ/A6rWarnDsYLMR3paroH6pOXUoUbZbJfsPEG+nNUg
-         0htRE5Kzux2pabG1rkcvUUy/b0yrXjAFzS5XR4Wh0AUvDqo5WnFj4KG8pZYDkv6ZsRr9
-         mweWdBymBCseUjYJb5LnKeFcupBX3Wygy9+5VZ0/+MHxz6yR7vpBQpW4tEe/bG7jHti1
-         bAFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796120383; x=1796725183;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796120698; x=1796725498; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2LoEHZi4+2tq/aemTmGSrEYkDR+4FznBr4ZjBC6mgcA=;
-        b=X/GgzZc/kL5gQzeqt939KthLCdGTpK79N9LiS11WvA63e8peB6ew9uHVYtWdJyWQ00
-         LywIcWfmjsKr9IsvgJ374z2ydGTavB43JXqb9KKX1KgctWhqLLkQECc1bkHSp0tIbdzv
-         vl6w7XMbRvigTdqDt0iK6nZmLTNTjfwQTyR2SlWtQHzw5oOFIC48HlWbg0SJNa0BiSqD
-         q3wJnck2dafj/PqjAQk4x1ta+rqlaoPDt4H4lqx1tMz7X/pEm62qtiITt1j19KRaUJv2
-         4lzVjidAwsXFFTVTDwLOQ8rldce5JjDl3gqdb9nFbDdZos+yPK3khJMGfHYoNsCibOnZ
-         Pd7A==
-X-Forwarded-Encrypted: i=1; AL+hErECql43ikBEd9jLnDyj3QiCWfRo4AAQCnMrTqXI+NM0z18fU6CFi/Hcjk859ly9dh7enOEVf8L8u1lX3tqo3w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/H67hoxXnhqHwlXAGl1QjHTl/gPm2b34RHwaBPZ3Qee9VN6hmo
-	NNz9giJmnsoeesbjQDKZk4KQGSPACr7y0A6kQpUAW5YG+OEZzkC2sy66RYCpBUEikvErVjDoOr5
-	tnI8mCeq0xcOCfnalMA==
-X-Received: from wmgp9.prod.google.com ([2002:a05:600c:2049:b0:4bb:5ea0:79c])
+        bh=EnLCFMmBLGv1O7bBgrzCEx58mEFhc13SmxP5aIQGIYg=;
+        b=WvpiILg6ff1Hrby7AWrCrlJCWNQ4SmAow+/oL0gEopDkuxmrBoFW0glqQluUBFHM+o
+         +RaEytJp5kk7Qk5mezvBgPH7MrR6MhEQKvcqyG0el1VuALoMpC8wEZGYrfbRnJfok1wW
+         KymqHnPzNVe1ymuGvezGPvwenZHq/uiZ4XP72FRIVF9qlsTQb79kYFTr3jqoy6Ir9Pom
+         cYhJ5QugOezi81tLnNZKy6swC9+SEv+tF9snIfpgTNSm73p0TrWqj+OBzreMqiYkky8G
+         8HDuxnMlVuThdzM3hwda4heRAXPH8c1tP87Jf6GRoscAJxS5nTQ/PVThTXdGBzFrwYQB
+         afzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796120698; x=1796725498;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EnLCFMmBLGv1O7bBgrzCEx58mEFhc13SmxP5aIQGIYg=;
+        b=Wixjb8TR+UntKm7Z8tvtANfzqJo4AgZL0JgRRToObosdTaRweAQUODZCkLbAIEpwBh
+         nCu2Am+yyaeukRb2pno0Sc7u28UheUsnFoAj6nnXpRlubqCzyZvSxn7/74wuSsPErO+A
+         kEHtgm/lIBGVwkRl8OauyfrJ3hxxoPkqcWND5LOYFUV8qehLgcrol2cE2FirHb8iwWvM
+         +HqSEYRaRgGCsng+1xbkfCIp0SND5M7f4nYnTCzbj0uT0v6mJwCzmyGbapWGFd5JOCvy
+         kHuUn2LGhFvSZ2HK1mKOopXK6s3LDcmZFOQftuR5Y9Zt+dbPE3Vxq7o80dfR6rk+eGMt
+         HWUA==
+X-Forwarded-Encrypted: i=1; AL+hErGCgavtG09N7kwxjUwhppmGFWhaimim4enXWcoJ01e9UO5N1vAbeduZtWrhuFJDNmiBa/zazyMj37fvklM+ig==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4eo+ksDRbZMWkLnVdkzcLKN3i2sBhRptu/dPHO5VrobWt5ZvV
+	rtGIHKYVGArmfRJOlT/aTX0vLlm4iRzLEAxHDvsuJYSX5eFBntba5INtB0a15vDSg6lwRFmaXhT
+	gHbXOZUnLaVgfpobx+A==
+X-Received: from wmcn22.prod.google.com ([2002:a05:600c:c0d6:b0:4a1:f1e1:c6d6])
  (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:e40b:b0:4bb:9a6c:8712 with SMTP id 5b1f17b1804b1-4bb9a6c8724mr448774785e9.12.1796120382585;
- Tue, 01 Dec 2026 02:19:42 -0800 (PST)
-Date: Tue, 01 Dec 2026 10:19:27 +0000
+ 2002:a05:600d:18:b0:4bb:abe2:bbce with SMTP id 5b1f17b1804b1-4bbabe2bcc5mr271560705e9.29.1796120697677;
+ Tue, 01 Dec 2026 02:24:57 -0800 (PST)
+Date: Tue,  1 Dec 2026 10:24:56 +0000
+In-Reply-To: <20261201.110643.1613182710699989646.tomo@flapping.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -77,84 +79,46 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAC+fDmsC/x3MMQqAMAxA0atIZgNtBEGvIg5qoga1lRZFKN7d4
- viG/xNECSoR2iJBkFujepdhywKmdXCLoHI2kKHakrE4qmMJeB8D7t5v14mTNEwkY8VcQ+7OILM +/7Pr3/cDwg1tDWMAAAA=
-X-Change-Id: 20261201-binder-vma-lookup-ce9d22eb3dd6
-X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2072; i=aliceryhl@google.com;
- h=from:subject:message-id; bh=mSgaEjrpP65jdqONUb+e32O78Um+hLQbAQUexq5wkXo=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrDp83mGd65tU3DgO/u5HQC+xWo5e8C8WhFO29U
- SyKK3JvmIqJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaw6fNwAKCRAEWL7uWMY5
- RgZyD/9keyLL5y+l8qfZtV6NPlNt5rJdktXDkC+lcROwnIZyxikyw7IW2nGz1obnWMsuwe2ZpE2
- 3M+R0bAmAkukbLxY+xekgA5vQIaP0mU4UTqirLG/O2Z5c3VVIQxb0No/mpItdU0o1S6XYJcUWg4
- J/ic6yArUYtpAKaZ9H3xSMMvD8mt61FKh8/XSxNv/P9c3Wk2U3ySGn3mqGPNFLlcd11+mkCedhi
- DqDm3ZjsM1PtwXnJxVPfaJNWRYUtKaP7QRfT1bamxgo0DJ3zldJDumTkzyCWLamG+0wqDZ46T9w
- j4iGIorDa6FE/enDi1t9tTVSn4n++ezU4wE0T+dQYTjLo25QP7JKSEbHnwrzGWKQRk15ffIFOu2
- jeCF+3ETT8S9UM77htpSurjLa1kHMRz5deTZGZYMrxw3mzQs18VAtNqFseviwff7NawVMjp6r4Q
- GV+n+2vSGvPkh50TZEj3AoVDSfqH1ZwB2GrUx9Jq31SeFZPmqRgeOIuVxJptdwUgj1XHrMh7WuA
- WL0pMyEoyAx/ZJW6gMYO3t9OcFt67lJgBumpjNfzYYXb1H7yQH6C570al/oRndo6Ozkeb/z07b4
- scMLEPqz7mSsGOzMQl4shBB7au5e366cnD9HAdyNl0mZtMKgxmjNbS1Qsm79CYpZl0+9tTV+sT6 +ggUp1Aw1Il7X8A==
-X-Mailer: b4 0.14.3
-Message-ID: <20261201-binder-vma-lookup-v1-1-5e8b1150975b@google.com>
-Subject: [PATCH] rust_binder: check VMA bounds before calling zap_vma_range()
+References: <20261126145257.192636-1-mbkchelofficialdev@gmail.com>
+ <20261130141543.3699023-1-aliceryhl@google.com> <20261201.110643.1613182710699989646.tomo@flapping.org>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201102456.1906311-1-aliceryhl@google.com>
+Subject: Re: [PATCH v3] rust: mm: warn once on invalid VMA range
 From: Alice Ryhl <aliceryhl@google.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>, 
-	FUJITA Tomonori <tomo@flapping.org>, Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+To: FUJITA Tomonori <tomo@flapping.org>
+Cc: Alice Ryhl <aliceryhl@google.com>, Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>, 
+	Miguel Ojeda <ojeda@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, 
+	FUJITA Tomonori <fujita.tomonori@gmail.com>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, 
+	"=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	"=?UTF-8?q?Onur=20=C3=96zkan?=" <work@onurozkan.dev>, 
+	"=?UTF-8?q?Nicol=C3=A1s=20Antinori?=" <nico.antinori.7@gmail.com>, linux-mm@kvack.org, 
+	rust-for-linux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-If userspace partially unmaps the tail of a binder VMA, the shrinker
-still finds the shortened VMA at `vma_addr` and passes an out-of-bounds
-`user_page_addr` to zap_vma_range().
+On Tue, Dec 01, 2026 at 11:06:43AM +0900, FUJITA Tomonori wrote:
+> I posted warn_on_once!():
+>
+> https://lore.kernel.org/rust-for-linux/20261130230914.739923-1-tomo@flapping.org/
+>
+> With the current Rust Binder, a bug in user space could trigger
+> WARN_ON_ONCE() here. If a process unmaps the tail of its Binder
+> mapping, the shrinker looks up the vma with inner.vma_addr and calls
+> zap_vma_range() with an address outside the vma. I reproduced this on
+> QEMU.
+>
+> Shouldn't this be fixed first, so that only a kernel bug can trigger
+> the warning?
 
-Currently this out-of-bounds operation leads to zap_vma_range() printing
-a warning and doing nothing. However, this warning has a TODO to replace
-it with a WARN_ONCE(), which must not be reachable from userspace.
-Another patch series has been posted [1] to fix this TODO, thus, check
-that the page falls within the vma before calling zap_vma_range().
+Good catch, thanks for finding and reproducing that!
 
-Note that Binder doesn't really support remapping or punching holes in
-its VMA, so we accept that pages in the VMA aren't reachable for removal
-by the shrinker when this occurs. But we must still ensure that it
-cannot be used to trigger a WARN_ON() or other bad behavior.
+I just sent a fix for Rust Binder to check `user_page_addr < vma.end()`
+before calling `zap_vma_range()` [1]. I think it's fine to land the fix
+separately from your series, so your series should be good to go now.
 
-Reported-by: FUJITA Tomonori <tomo@flapping.org>
-Closes: https://lore.kernel.org/r/20261201.110643.1613182710699989646.tomo@flapping.org
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/rust-for-linux/20261130230914.739923-1-tomo@flapping.org/ [1]
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
----
- drivers/android/binder/page_range.rs | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+[1] https://lore.kernel.org/r/20261201-binder-vma-lookup-v1-1-5e8b1150975b@google.com
 
-diff --git a/drivers/android/binder/page_range.rs b/drivers/android/binder/page_range.rs
-index b0c797523bc2..422ceff7e887 100644
---- a/drivers/android/binder/page_range.rs
-+++ b/drivers/android/binder/page_range.rs
-@@ -750,7 +750,9 @@ fn drop(self: Pin<&mut Self>) {
- 
-     if let Some(vma) = check_vma(&vma_read, range_ptr) {
-         let user_page_addr = vma_addr + (page_index << PAGE_SHIFT);
--        vma.zap_vma_range(user_page_addr, PAGE_SIZE);
-+        if user_page_addr < vma.end() {
-+            vma.zap_vma_range(user_page_addr, PAGE_SIZE);
-+        }
-     }
- 
-     drop(vma_read);
-
----
-base-commit: 89f33682b2c34b12b3a7a549ba94a808f0c7c98d
-change-id: 20261201-binder-vma-lookup-ce9d22eb3dd6
-
-Best regards,
--- 
-Alice Ryhl <aliceryhl@google.com>
-
+Alice
