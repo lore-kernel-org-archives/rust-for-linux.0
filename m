@@ -1,99 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796144991;
-	b=Gr8eIRX+U0CJW+RvUkQEzQtBhiSLawU+yMFaWCa70LvdgbPrOxHwCOCn7Rq6xG0raQdB
-	 iqP4LrnzQRuBEeIkMR/Eo6/dHPyM0ybztpRw0XvdO64Fj6kLQPF/d6ZSg5Ca+gsCRKAsg
-	 UaJg2SzACm4nnNigNo4UORIi8rmTsrZtFAtgjmgPZ7qgt/YD7XCl+KBbvBJu0oKzNKTzW
-	 VKa2XOvcJsCl0/dEd8nQBkHLQ4xM+8D6pnAys/DVVjJjkZ5ZZAXPmu1ynqtrWo9C2HsDf
-	 8PgpPC1CYkoNkg6/R5MJ8Cy4vLThglLNC/DkWeZ0r356yw5R/ItGn86VPsCNz2gduyw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144991;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ncSIIapfceSvajJH6/9wE7gyTcJL8O97pcQ9FCBxRB8=;
-	b=wMdAMdxi0qsBTKcBt9xE2RmhbkPPTDnRN4OFsyLu7oKZBgSo6DzfUdhNHiJtYltABwsX
-	 bQY7IrFKzAg3edIr6AdxD2wCoQrzoR4BqArqOaztnntLt2oZJ8zi2m8IfsyZmoxjoOkqi
-	 TecOZt4iNt32oKwxLx2DHKNQwYV+awMVZ/17WJZ9C8BTGN71W4685aGRVH6Z+4BgGklDu
-	 Ivwzv1c6oD054jkg4o1LWOLRj75GYqHJZcpHYIw390VtNra3SW8EF9IHAWuhwACyHlZMi
-	 Zv8WHtpKFXxXXxy9vvkxunfM2cpF7MBwKmSlrpeJebHoJcS8INvKGCX/Xqe2Q++xOLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2NoJ2bl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796146868;
+	b=r4Ls4vwvJLg370aNtKPAKjtnhbGp+laUfFlEAQDS/4eFNvujZ/PeAw4meUzqVKkM83tS
+	 oAtmoHlrExiMJ+JVp9Du6et62a3mkFWHuT4LTwn2bp4XFhcTTCUlf2V09vsuEgWulxvqq
+	 0K1IfP8LeBHYUsfhRore8kxuJ/r0NCI8m6udDuygZGFZ0lMWd1rwCacLbzEf24cWGx+77
+	 Ii5Cd9UwcZICWIZqYhLYbJI4d8ZmkxH+AkfVq6xnzh6UzrByGSQI7LeWwbanOq+TiN9lY
+	 SCO5dPDfA46guI2u47sAM/fC6AbVZw0qxhzlZMDghjnkvInIC6hZz9o2GMxOW/2kbYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146868;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP;
+	bh=WptSph7+Kfi0tr9CtN6nxh627RTgrZdyAcDbeS7YcDs=;
+	b=IGzNasORpbFMTQP//8bRzPTUnn1oSw5VDlKIKIMnteelFordbyn5CvkebydOVPzT9wkf
+	 pgslt0Z/SVkzTczcBJ+HntQDQzyh/JGVHjakGW+5i0eoltb3Uw9Fs8Rhwjx3VHYHtwbPl
+	 jT+upueE4dhPpV93I1ez/0GkOJxVWykifyQRmqqPkee3G5lVMKdr3Uxydf6HlFMk2dfD+
+	 zV3Vu0NFXMyP04Of+o6c1v/GprHzxFftCy1bGzFITTBt86SCHfqtU7IYXsegPQzoOCOJz
+	 NOjnrUkNktByiZJYz64+g5Ys10Lod8fd40RxSDelpxpQjKeWAA06XEL8Twk0u3P2cEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=eKC1qJbD;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC228606A330
-	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 17:09:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC228606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0007606A68E
+	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 17:41:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0007606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2NoJ2bl
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c14f7768acso9859284e87.3
-        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 09:09:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796144989; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iQs7kD2Q/aD7iaR/sUODC46mEnD/FeyG8/S22RocciXuQE9g0SBcuffpN+dDNFjWU5
-         8db8HcFuoezCrkn1LEQFFCBCWyghXKCx99gqcNHoTg1dC6DK+AMO2HXD9Aq6/C8WCqTT
-         buJGYd84DgrGffc8EN3ta1xxRyLrzmT/EJPs/16XC/JA+ZUjBG0yGxW96hC85h3VbzWh
-         3LhXQWoRK71KHv84L9Aq35pz0SMX1xY7Xma59yRAy3vlnmnK6o8ZGMa1HKLkEA/t7NNA
-         HBPB/FfnjrdJhViVGOhNI+GkAzzPUFTWyLa70IW/oc++rmz5N6jxE7aX+cGlljxBvFda
-         TgCQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ncSIIapfceSvajJH6/9wE7gyTcJL8O97pcQ9FCBxRB8=;
-        fh=YlNNsm5bPGXh+C9tCAPI+857pW0Ec29v9D7GcmJtj+Q=;
-        b=IVj9dXFrC30MRnj1Xp/jWXDdPMU45XTxHFYXTFptTPlYncXJhh2j9ZgQb4/F+zeM5h
-         HoKs31vVLdW3gfG9kr9UCDmdKW/QKc3+GIqQQRil8sHqbeCJVJ/AD+4W9GdQDUF0BmTh
-         CXamv9wAOGdkq12qthE9xjhlxg41r4sPmnQ7EUV+IKzlFI0Dm0odcSrE833xBa3a+bxo
-         2khUflUWexV03GKN9pF5qKwRz/aUlrQH9gejGsJkv5M0hByPZhmUoGAmz3mi8WLWu0xL
-         aCWugi4sq7TfkNCCRPAcn3ECXH/pfDG08HU072MhUGbyMcU/4mPfmHXaRDf+uqkBgtVt
-         EuGQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796144989; x=1796749789; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ncSIIapfceSvajJH6/9wE7gyTcJL8O97pcQ9FCBxRB8=;
-        b=V2NoJ2blKFCgnidm1NAmp1qI9vC9ohy+sy8SzCov3aZ0eq44NpOnuclimRUEo/krnU
-         oeGrkGIjHc9MRPPwEIsMdCfit/WTaTk8ryuO6Jquwn5scdYK14uWyt4SUecs8yU2NY2e
-         yx3PV7fsPr9fyIPcL12XkvwQ07abNA9ppP+/xPli/eWQTShSEGmFewkbFyt7cMIGogtT
-         Pc917o2piUoyqPtg5gc0BGPcNQ5xaRk7KVRVkjICHGffkMtmcnbW+p3K404Smqnj6XYM
-         9MjW5AOE797f8mDusP99bZRkdGhNCiUS6JWHb7s+5i2GP35A3e8yAI19GUui/EXvT8xN
-         ixJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144989; x=1796749789;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ncSIIapfceSvajJH6/9wE7gyTcJL8O97pcQ9FCBxRB8=;
-        b=hf/00ANW6RGd9rRgYCYTcI7HbofhnB5WYJkblBG/uiTE1juZFyRgq3eV1xsgLJcDoh
-         QWWtNVgxoYZGu3krX5ajUpaYRhboCyHgezDo32oZugiwwa4N/2NbhARuIfBSokk/1ITU
-         ckeFN9SI0F94WwhMM7EqMOTFAhjR875ulgsrxEveRRw8OhBed8g0R9IJw9gIeBagg3ss
-         O7pcIlYCAQ5iBeUGyCJFa98hbCAmXXHlojdubvgyvyOKeewggJBKZFOXzn9ieI0sv3HB
-         4WzgPbTC7TxdYivoUo3nrCNNfTOrLcjn8YxeuxBH875sKHdOw5aKOTPO9ZMd1LiigEJf
-         lS7w==
-X-Forwarded-Encrypted: i=1; AL+hErEMWTmGNE+KO8fZSqX3FqIQttWF29dHjzNfbx5bsHaswOAUlDvdtwxnkUjuuzmtrtK+EGIfFEQFhpTLleLs1Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+OTB6yBOsqPtP6n7zXONJkK7BuqVh65TOUW/iR5+gmMRkdJ3yr
-	KQV+WVajNOnxuVtPzg+DNm6InII7njeGpoSpspT6eZTtFnSQ1hhNBW9Q69NwaSFfaX+5OCfhs2/
-	MVsC6+VqfD7oGdegwbmgAUYQLU2JtVjY=
-X-Gm-Gg: AZFdTZfDU5jQjY5RRrW/Rcen39+sbj5qojjWzvF5Tu8m4dU54ddBTBTdtqbcS63LE8G
-	oyX/ISeStR4eZMWCx9NeNKxIxxfc5uPs2FtByu/82j05/29OgmkcVEvW61ewQd1ImH4Vt2UDdLZ
-	vfY38KwxXnDWSPeuODQCR03qlEMddw/QpyPVrBPbVj6/zt4phU83XzvZy76p4Ze0WMUK9MTU79+
-	0kixsfum1YdtL8d/AJmkqB6H7rYE0z9z4U8RYQgDGCplsBycxB39F38Tba/tgWOQitU3IS18pDR
-	hJRJq3DD+q2gXVajyaMX5hWaTda5UZZvVBbFR/RfR+KtdmtcyG50pOcovKgf9lH4tSk8bkplqaf
-	axJ6obpLBb9TY2YXPVPl536IlyN+1nriJz+TM
-X-Received: by 2002:a05:6512:3054:b0:5c3:4bd9:3910 with SMTP id
- 2adb3069b0e04-5c34bd939c7mr3191831e87.44.1796144988778; Tue, 01 Dec 2026
- 09:09:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=eKC1qJbD
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 4A665240104
+	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 18:40:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796146859;
+	bh=WptSph7+Kfi0tr9CtN6nxh627RTgrZdyAcDbeS7YcDs=;
+	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP:From;
+	b=eKC1qJbDut2S5H/AoYNM8EHaLpGbm+nLc8jbRCOBbM+wK4ccETbQJKxbMUO0g3CMb
+	 Ux83cjTDXflF3MQsA/cMW4emaAOtdXQRmSY6pZXq1j53qR8ONxoJRiPI92A5H4xEH4
+	 7+Ghtr7bq6mR14EZxJ5CUqZ/PtAqdzqH7uq28w2f7y5ZiCuyV10a4lcH8vsPFDx7Lo
+	 DxyRvlhBP8784zZ7XAOYC7QkUjEUOpDpfnmHFNhK5yutuymi6KhSw5YPx+mQBf648g
+	 JjQUhIjxKBrNktnrL2pwDxbBj5Az0pdoK39IZPwthxq+StrkldwDH/pxHdiDS/ZdJm
+	 BbqKGv8eFE10Q==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jf7Th5d1sz6v4W;
+	Tue,  1 Dec 2026 18:40:56 +0100 (CET)
+Message-ID: <11115845d6cf228b1d9cc5ae629ea3a27dfe0550.camel@posteo.de>
+Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
+From: Markus Probst <markus.probst@posteo.de>
+To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>, Jonathan Cameron
+	 <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Igor Korotin
+	 <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?ISO-8859-1?Q?S=E1?=	
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Andi Shyti	
+ <andi.shyti@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>, Joshua
+ Crofts <crofts@kernel.org>,  Shuai Liu <847807867@qq.com>,
+ linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 17:40:58 +0000
+In-Reply-To: <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
+References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+	 <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+ keydata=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
+ jfGillcaQOqFZ3WwVqyzG1BUfTow==
+Content-Type: multipart/signed; micalg="pgp-sha256";
+	protocol="application/pgp-signature"; boundary="=-u8T5H15PbDNXOJNzl1RC"
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -103,48 +123,234 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com> <d644f5de-42e4-481e-a2d6-799f5bd1fb3d@kernel.org>
-In-Reply-To: <d644f5de-42e4-481e-a2d6-799f5bd1fb3d@kernel.org>
-From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-Date: Wed, 2 Dec 2026 00:09:36 +0700
-X-Gm-Features: Aa3M54ou8Jekbr048mk-L1KbZkRTYM1R8WaIZBEMfwKN1Wzl1ieFrKImazr32ek
-Message-ID: <CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
-Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams AS5600
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-	Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Alice Ryhl <aliceryhl@google.com>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Mark Brown <broonie@kernel.org>, 
-	Andi Shyti <andi.shyti@kernel.org>, Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+
+
+--=-u8T5H15PbDNXOJNzl1RC
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 30 Nov 2026 at 18:42, Joshua Crofts <crofts@kernel.org> wrote:
->
-> On 09-Nov-26 16:57, Muchamad Coirul Anwar wrote:
-> >  create mode 100644 drivers/iio/position/as5600.rs
-> >  create mode 100644 rust/kernel/iio.rs
->
-> How about adding entries to MAINTAINERS for the driver and for the abstraction?
-> Would be good for you to get Cc'd on Rust related stuff for IIO.
+On Tue, 2026-12-01 at 23:55 +0700, Muchamad Coirul Anwar wrote:
+> Add a fallible I/O capability for backends whose accesses may fail
+> independently of address validation.
+>=20
+> Route try_read, try_write, try_write_reg, and try_update through the
+> fallible capability. Provide a blanket implementation for infallible
+> IoCapable backends so existing users retain their current behavior.
+>=20
+> This allows transport-backed implementations such as I2C to expose only
+> fallible access while keeping infallible operations unavailable.
+>=20
+> Link: https://lore.kernel.org/all/DJVQ852J7SOH.26YBIJTQ9B66G@kernel.org/
+> Suggested-by: Danilo Krummrich <dakr@kernel.org>
+> Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+> ---
+>  rust/kernel/io.rs | 62 ++++++++++++++++++++++++++++++++++-------------
+>  1 file changed, 45 insertions(+), 17 deletions(-)
+>=20
+> diff --git a/rust/kernel/io.rs b/rust/kernel/io.rs
+> index a877df11a03e..b93a540c28da 100644
+> --- a/rust/kernel/io.rs
+> +++ b/rust/kernel/io.rs
+> @@ -356,6 +356,31 @@ pub trait IoCapable<T>: IoBackend {
+>      fn io_write<'a>(view: Self::View<'a, T>, value: T);
+>  }
+> =20
+> +/// I/O backend capability for operations that may fail independently of=
+ address validation.
+> +///
+> +/// Infallible backends implementing [`IoCapable`] also support fallible=
+ operations. Backends
+> +/// implementing only this trait cannot use the infallible [`Io`] access=
+ors.
+> +pub trait FallibleIoCapable<T>: IoBackend {
+> +    /// Read from `view`, returning a transport error if the operation f=
+ails.
+> +    fn io_try_read<'a>(view: Self::View<'a, T>) -> Result<T>;
+> +
+> +    /// Write `value` to `view`, returning a transport error if the oper=
+ation fails.
+> +    fn io_try_write<'a>(view: Self::View<'a, T>, value: T) -> Result;
+> +}
+> +
+> +impl<B: IoCapable<T>, T> FallibleIoCapable<T> for B {
+> +    #[inline(always)]
+> +    fn io_try_read<'a>(view: Self::View<'a, T>) -> Result<T> {
+> +        Ok(Self::io_read(view))
+> +    }
+> +
+> +    #[inline(always)]
+> +    fn io_try_write<'a>(view: Self::View<'a, T>, value: T) -> Result {
+> +        Self::io_write(view, value);
+> +        Ok(())
+> +    }
+> +}
+> +
+>  /// Trait indicating that an I/O backend supports memory copy operations=
+.
+>  pub trait IoCopyable: IoBackend {
+>      /// Copy contents of `view` to `buffer`.
+> @@ -759,7 +784,7 @@ fn copy_to_slice(self, data: &mut [u8])
+>      fn try_read8(self, offset: usize) -> Result<u8>
+>      where
+>          usize: IoLoc<Self::Target, u8>,
+> -        Self::Backend: IoCapable<u8>,
+> +        Self::Backend: FallibleIoCapable<u8>,
+>      {
+>          self.try_read(offset)
+>      }
+> @@ -769,7 +794,7 @@ fn try_read8(self, offset: usize) -> Result<u8>
+>      fn try_read16(self, offset: usize) -> Result<u16>
+>      where
+>          usize: IoLoc<Self::Target, u16>,
+> -        Self::Backend: IoCapable<u16>,
+> +        Self::Backend: FallibleIoCapable<u16>,
+>      {
+>          self.try_read(offset)
+>      }
+> @@ -779,7 +804,7 @@ fn try_read16(self, offset: usize) -> Result<u16>
+>      fn try_read32(self, offset: usize) -> Result<u32>
+>      where
+>          usize: IoLoc<Self::Target, u32>,
+> -        Self::Backend: IoCapable<u32>,
+> +        Self::Backend: FallibleIoCapable<u32>,
+>      {
+>          self.try_read(offset)
+>      }
+> @@ -789,7 +814,7 @@ fn try_read32(self, offset: usize) -> Result<u32>
+>      fn try_read64(self, offset: usize) -> Result<u64>
+>      where
+>          usize: IoLoc<Self::Target, u64>,
+> -        Self::Backend: IoCapable<u64>,
+> +        Self::Backend: FallibleIoCapable<u64>,
+>      {
+>          self.try_read(offset)
+>      }
+> @@ -799,7 +824,7 @@ fn try_read64(self, offset: usize) -> Result<u64>
+>      fn try_write8(self, value: u8, offset: usize) -> Result
+>      where
+>          usize: IoLoc<Self::Target, u8>,
+> -        Self::Backend: IoCapable<u8>,
+> +        Self::Backend: FallibleIoCapable<u8>,
+>      {
+>          self.try_write(offset, value)
+>      }
+> @@ -809,7 +834,7 @@ fn try_write8(self, value: u8, offset: usize) -> Resu=
+lt
+>      fn try_write16(self, value: u16, offset: usize) -> Result
+>      where
+>          usize: IoLoc<Self::Target, u16>,
+> -        Self::Backend: IoCapable<u16>,
+> +        Self::Backend: FallibleIoCapable<u16>,
+>      {
+>          self.try_write(offset, value)
+>      }
+> @@ -819,7 +844,7 @@ fn try_write16(self, value: u16, offset: usize) -> Re=
+sult
+>      fn try_write32(self, value: u32, offset: usize) -> Result
+>      where
+>          usize: IoLoc<Self::Target, u32>,
+> -        Self::Backend: IoCapable<u32>,
+> +        Self::Backend: FallibleIoCapable<u32>,
+>      {
+>          self.try_write(offset, value)
+>      }
+> @@ -829,7 +854,7 @@ fn try_write32(self, value: u32, offset: usize) -> Re=
+sult
+>      fn try_write64(self, value: u64, offset: usize) -> Result
+>      where
+>          usize: IoLoc<Self::Target, u64>,
+> -        Self::Backend: IoCapable<u64>,
+> +        Self::Backend: FallibleIoCapable<u64>,
+>      {
+>          self.try_write(offset, value)
+>      }
+> @@ -958,9 +983,12 @@ fn try_read<T, L>(self, location: L) -> Result<T>
+>      where
+>          T: AsReprMut,
+>          L: IoLoc<Self::Target, T>,
+> -        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
+> +        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
+>      {
+> -        Ok(io_read!(self, try: location))
+> +        let view =3D io_project!(self, try: location);
+> +        Ok(T::from_repr(Self::Backend::io_try_read(io_view_as_repr(
+> +            view,
+> +        ))?))
+>      }
+> =20
+>      /// Generic fallible write with runtime bounds check.
+> @@ -991,10 +1019,10 @@ fn try_write<T, L>(self, location: L, value: T) ->=
+ Result
+>      where
+>          T: AsRepr,
+>          L: IoLoc<Self::Target, T>,
+> -        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
+> +        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
+>      {
+> -        io_write!(self, try: location, value);
+> -        Ok(())
+> +        let view =3D io_project!(self, try: location);
+> +        Self::Backend::io_try_write(io_view_as_repr(view), T::into_repr(=
+value))
+>      }
+> =20
+>      /// Generic fallible write of a fully-located register value.
+> @@ -1037,7 +1065,7 @@ fn try_write_reg<T, L, V>(self, value: V) -> Result
+>          T: AsRepr,
+>          L: IoLoc<Self::Target, T>,
+>          V: LocatedRegister<Self::Target, Location =3D L, Value =3D T>,
+> -        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
+> +        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
+>      {
+>          let (location, value) =3D value.into_io_op();
+> =20
+> @@ -1071,12 +1099,12 @@ fn try_update<T, L, F>(self, location: L, f: F) -=
+> Result
+>      where
+>          T: AsReprMut,
+>          L: IoLoc<Self::Target, T>,
+> -        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
+> +        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
+>          F: FnOnce(T) -> T,
+>      {
+>          let view =3D io_project!(self, try: location);
+> -        view.write_val(f(view.read_val()));
+> -        Ok(())
+> +        let value =3D T::from_repr(Self::Backend::io_try_read(io_view_as=
+_repr(view))?);
+> +        Self::Backend::io_try_write(io_view_as_repr(view), T::into_repr(=
+f(value)))
+>      }
+> =20
+>      /// Generic infallible read with compile-time bounds check.
 
-Hi Joshua,
+Tested-by: Markus Probst <markus.probst@posteo.de>
 
-That sounds interesting, and I am available to maintain the Rust IIO
-abstractions and the AS5600 driver, though I am not sure where to add
-them in MAINTAINERS.
+Thanks
+- Markus Probst
 
-What do the other IIO maintainers think? Maybe they could give some
-guidance on whether these entries should go under the existing IIO entry
-or a separate [RUST] section, and whether I should list myself as M: or
-R:.
 
-I've also Cc'd you on v8.
+--=-u8T5H15PbDNXOJNzl1RC
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
 
-Thanks,
-Coirul
+-----BEGIN PGP SIGNATURE-----
 
-> Kind regards,
-> Joshua Crofts
->
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsPBqMbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSzFAP/j/VGMB2AV5WQwN8+Fez
+hurFynCS4y5flwZyqmHUeWZ6qD19YOEOWMTsksuwofTq/5SmttDkqYS+9S0SYV1O
+Dawq02U5LL22UjYw6/VRDqvV9TC3b9NSvlEOEGzZIszFzNdxze6HCFvOVzQZPLuj
+MPk76xw+XLq+HxtId5EcknpygEswh+XLLJP2Q9yUNOhorl5DSOMb30/yWcucmUO9
+LgTyAkDSjnsu6rFOHCRNZk2/xwJXIJDOYw+U8yvq4xIr7fLVlNFf9aYDhnBEBjeL
+K5j+V9d2bB1yUrdoLVYrc3W6EOezLVPWEUEMVx6iB7JqlNBbjOiDmYccIhGe56M3
+HIYupnuhl2JvbUfaj9kwpcdjKy/50N2Ig9dd3lqHyrP8ghGPGsKaBwki86jS9nDf
+e1okNyIk82GY+nJ0uWZ9iAWHFVnTvUxKb0OBtJ89E/YGeYzylfGX+hqnWWcGYeHA
+KQGch9IbEo4dZadBjfofN6mOToc6whyNXrfk9kRqsvnm3VmFLzNW+OAfVOldyqrw
+NzZDo3IfP3LEIca+u1B7uBqU4tVgXM0EP6Rx7p6PYmhNY7xlm4AKkYRqEuOaWwnB
+j+nZfWzVFXaJxRLpw+JLMdoRIRRBrdB53NP3Wyedd+bFx7zwqLMUdpBH7d67jFfI
+r42cdcC1MYtu3Q/yapGrEYy6
+=Jxla
+-----END PGP SIGNATURE-----
+
+--=-u8T5H15PbDNXOJNzl1RC--
