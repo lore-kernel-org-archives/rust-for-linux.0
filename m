@@ -1,108 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.128
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796129443;
-	b=ibsayxyWY9JQdyjeXBLQtekXxM69PCCt1u77mrZZKjqGwv8QgD6igsBjMQtdlgolF6LA
-	 JojSrP1SM+NGtpLW/4Jbw40eLyZHnqAFS9YV/jFHwv0PK+kqO/zqpPVOH79CJd5ZH+mvf
-	 X/OwA6/V19dp2AAuH4iCjvm4586WM/Zp3tLdH+EqsLY7VFCBzmylCDEzw2LCE2ppPv9Vn
-	 7XK8vGqNLCpurJl8hdbllEzezutd9zcbUgXye5KcLl5W88Q2P3opMytHQVgGqNTtpZ2KI
-	 aIe+bD+laTBwa6+TlZ2hjlyq2paPxKwRprr8Qql+Ut7QdXktqWTHsAFtQJMNr3vC57A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129443;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
-	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=NJckCITiTg7mCEkXVS5Q9P2OEvk02oVUkSEBi9MGbO4=;
-	b=iFcsi/75Tfn4PBv4g35ywDOiH6t52M99g216ey9LUSxBhbOATp+TXMnxn1+xfX97nCIn
-	 gNnkLsAX5kj9o8JSsF+6p0QHrEmeJC8wr3ptdekeNJcw7DkBVUH+NlG6oX/WamWrtiZMh
-	 H8xzA4wxaJRR9kSGXAgJblJME6cCQsJacfo+OGKEXzU47SX+IcSus1OlNj9HNFxzDdmhw
-	 lg20cB3s0NIOvHzHJNKpwdLa0jFCUfRbTsSWZ+cCk+Lx4IF0mn0aX82OgnXCyKmUgwwW/
-	 OmK7dE2FNTp8eFRKs7aU7Vcs2v7LQgvGa6F+0dgg1wEspDTg9pqm8e8jfG9ckMG4hpw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=DhjAxGQV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.128
-Received: from CWXP265CU009.outbound.protection.outlook.com (mail-ukwestazon11021128.outbound.protection.outlook.com [52.101.100.128])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796130469;
+	b=lu5pNzHoisphwr9NLgN6DDp526t+CvLTEeMoXTkFMnlVaO802nmHddRqCKtbHVffdydC
+	 P8U1PdaY2lJJo/4nZHFWTRVULJAKPDdX/tctvve24ytjkcnGeRHJZQ+q3THLujKNJOinV
+	 fK1FNBRNmvIvVuZlg8eNTq3FakeP+UXDrPylW4Ob/RhgSblXrt4bZOxC3vP27HvNGZ0UP
+	 BLzDL4GQ9iYBJbwVD0EmaXyv9puBA+QIBwWK8fx1XVZnb1EodLGEw0MEpFGefxsvHY5zr
+	 JAFRkqukmgHNcJfciPa8KALsSKqL/HJxuXABUvxKZH9CwKVGBDSHpSC1eeNY2XDLzJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130469;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FJj1NFKPu+rw7HUxNF2vXBXsWYvIVccJzU7JXo9yh+4=;
+	b=tRlBkbGaV56Z+VEWZuc4IleRXZbQ1q/UhHn0v3p/xektASnxg6KY9hFVlLLQ3qr34ei1
+	 V7xgexqRgHx26aNanqTjm0HJiGR3OX/X5dvJ62KoaKPxOqd61ZY6lCKKHw2r3nl8pQzzJ
+	 2w+9bvWFYrxFCAOhIEMecLgywTku1X3YNkdyJCGzmwosdK5qLDJxoj8xBUv/4Cq7bQjz5
+	 Oqh8guyycUqM565QvSLasUS61GioI0gZjCIeB5yDrY6YaMfVBIACfRRGvrcx19l1bvx2p
+	 aiSYbPb1+heTUGYN6zPMxyZWeBDv0zk1N463fVwQAoIj9UgK25GKTKQC7Z4Skx20tow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=flapping.org;
+	spf=pass smtp.mailfrom=flapping.org;
+	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=Zye+BU8R;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="JSyJNgS/";
+	arc=none smtp.remote-ip=202.12.124.147
+Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47271606A325;
-	Tue,  1 Dec 2026 12:50:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47271606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C171A606A320
+	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 13:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C171A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=DhjAxGQV
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ncTkxEByzoF97hUlKjNNqtm0c/02Ek3JSsmFLpq24RrRKbZimX4Ah4FzzknpIhS+U9w3EXzRdfStrAaaP4mYX2ZPUKCfmHbgnJjFKiPcs6oHX7qRW6lCrYoCpJwysa+5SdVg0wVdZXWtHJvhX1acuWrygXx3frgyPwDUWWzGowIm5cyF45yEdqump+g1UOTDbS9HA/+nxjnZ1z1gqiBY6NS8aK4gJras4muInvun9lzhEoFq9a7nZaGwHdVNbPl7v/5pD5osniDjeCKH/pRNf2dVSflHUIevNRCz1wwBn833CPgzsE9T+6E4VmoK6fb/JSNbA1FU4vw4KNDkdw/UYg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NJckCITiTg7mCEkXVS5Q9P2OEvk02oVUkSEBi9MGbO4=;
- b=kAhPOFDF6Mokqyc6g9MkRUaUcmqJhsJ58pKc0o6eIO2ibeUiBuO7ooZN5gToq35s7muKZOKSOAaMajYTf5tuo8SL1iYbd0STy0w+N8fTaPtGqm5Huq0d13GG81TsiMk8vTFdZ3Eo0H2/MJLnmhDa5n0392/brXVZFGBy5B7Eqj/eGASNh4ajUdV1gj5rLCoaWMbFUrF3OOU6F4n2gOl2lzgRGG4hQDPqtO6NbF/PcfsqwuWQNmUG8ZqGg3Z6AOAFij1DDwILoSVcAs85Cdq3maeibHd6jGwXRVKeqHd6EwsI8UeFDZl+PMySgxTVoi9JUJfqZF5eQYljb+EXOWfeXQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NJckCITiTg7mCEkXVS5Q9P2OEvk02oVUkSEBi9MGbO4=;
- b=DhjAxGQVLfbXKoHPJzQFl3z72wnEa+gfN7itmtxHFeJeJOUlMnqoSXHpStbgaNBDW8Bbyhpz2Ql3h5GbasJ3GTdjBDWkEY0RAlGYajwfOmJn0cgwmgy6hPtOOAgUdL9pckzdurf137JT2b7Dfh2Fg5Jzzou8avFGXyhIpb+Xtpg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO0P265MB8972.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:49f::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 12:50:39 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 12:50:39 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 12:50:38 +0000
-Message-Id: <DN9EQX0MND6O.23ZKF82ZM5UTP@garyguo.net>
-From: "Gary Guo" <gary@garyguo.net>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Yury Norov"
- <yury.norov@gmail.com>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
- <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
- Krummrich" <dakr@kernel.org>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Bjorn Helgaas"
- <bhelgaas@google.com>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?=
- <kwilczynski@kernel.org>, "Alistair Popple" <apopple@nvidia.com>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>,
- "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
- <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-pci@vger.kernel.org>
-Subject: Re: [PATCH v3 3/3] gpu: nova-core: gsp: send the PCI domain, bus
- and device to GSP-RM
-X-Mailer: aerc 0.22.0
-References: <20261201-nova-gsp-dbd-v3-0-3ec5deeaed2e@nvidia.com>
- <20261201-nova-gsp-dbd-v3-3-3ec5deeaed2e@nvidia.com>
-In-Reply-To: <20261201-nova-gsp-dbd-v3-3-3ec5deeaed2e@nvidia.com>
-X-ClientProxiedBy: LO6P123CA0060.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:310::20) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=Zye+BU8R;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=JSyJNgS/
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id 215231D004A0
+	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 08:07:48 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Tue, 01 Dec 2026 08:07:48 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796130465;
+	 x=1796216865; bh=FJj1NFKPu+rw7HUxNF2vXBXsWYvIVccJzU7JXo9yh+4=; b=
+	Zye+BU8RHhgy46JcewRAdV+LYsnwjXuKaOIkVOleljrnZYZoaCiofCX+lIxtN34u
+	bNlapm5E+9xoPCH0pNlS2DW2DdBfDHbBob88BKMtzv6hXQdn54FaBGOWi03jPlA3
+	a/LBsEiaJ1NwgvIu38B32f2xX6uBAro+VfBcmvs5H4xwd2Zh2mIur99+YWJER1R5
+	IVoExbUcsv9kFMnMZssUu3OKhBjOU3JaKVsrlsleGYJJiuFxuncMK3L25nRQ5E2f
+	IGBNv59Obv0WNUyZu92SRPofkQL1v7SbvRSM02yFz9HlJKCr/uM4Vyno9ctYjcc6
+	TxevRVv7CYeguWuZKLk90g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796130465; x=
+	1796216865; bh=FJj1NFKPu+rw7HUxNF2vXBXsWYvIVccJzU7JXo9yh+4=; b=J
+	SyJNgS/lKoId5qEubmC0HFCzO0vlYAyGgTMUeUw3tzc1wCboV/i8oK0LyFW+USVB
+	Rri8prDd/XvJW2K19sZRb9MzjL6oyeJq7shw4AVq8C7+rdOow5iUmCxGizxhTw+7
+	IyvjVYD2T4RgJOCDJH6a6hWAdjQMpROnjeSOlK6pV01xQXqOcfvIFH6wei7JYB/Y
+	z3VcgcpiHvMa5/0AijOMUs257yQacidNIVSckB7suJ+2fHn3u4pP1963ooqPRHg2
+	sjMkTEFJcFhCFeTcctkol/ZAb75V7+TLuFP1cN5hECGYckwApSjXaYid3oQP0cZh
+	gPstgePZCUNO6V4pGufqQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flapping.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796130465; d=flapping.org;
+	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
+	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
+	s=fm2:rsa-sha256:HMPRlP9kZ0C4473x7CoI5zPjS0xJAu0fQe6NyjR3LY6kU91
+	heWda/hDszfzW9/K6a89wSHXfbaQGi8/i9Mo9/YG6JzW1VTdgojHphjYaYbjHYpu
+	CtyJEPrM1MWaHjjFMEJHr81vtgXzcbWqI3ce9irJFSnOg9pxTXAi8nUiJqn7LtiZ
+	yK0bNQ+jXXE7+9PcdF+yruYP1/Di7YNl1lX0I0Nc+hXGeg+RuVDi4rwvxSdEOSKI
+	3uDmRFybWQAQYyljmu1YKMZO/L4SYq7yMCQIajfQfWp2ULDChjZ+tJerE7F/S5ml
+	tgjiQ7rjA1OLNM+ttqe8ivqrnVF3ImWDRSTC2+A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:GFhl6VvkfjF8EFe80UjvDgthRtrrbwg+yUPnNxkeSfg=:xUuQmwc9Uk4jFamJPS1JPG6r8XZKRvr0Tl+YrFWmxMI=;
+X-ME-Sender: <xms:ocYOa-1-2TsCxop5IrbzHXzZpEl2MAUJEVhPt2qDyjZbUR_xfFVTFQ>
+    <xme:ocYOa78UHOLn1ZwRxPNLhaK9ZSFQz3AVVv8BOP8a9rIcAEEquVB3A10JFWLCTSEeg
+    -oQhTwEQ5Nb-b-7-_SejbiC2R-aDHgoX-99XzJ1rRdZkTF5VII02g>
+X-ME-Received: <xmr:ocYOaxG7EhRdj57ITHXOWbKc4DyS526SkRIiIzIjq95_XQZ299jpdLwU7r4oY9I2Km-uCF-mLzj9ggk7v4Qm8OiV>
+X-ME-Proxy-Cause: dmFkZTGsi4yhS9Z/PAORCI/5e2NT8dPmGhT/tjDrAQfy62g+LyOcV9U4uwB3zimPqG/sVH
+    twU5QOJ/+An+ikdb7jhoTLpz9C35RWEiuzktKh7/rHRzm9oQXdeQBVjs+yaAM84ihWrf9A
+    5Lv81+Wl6JaTFsrtn72YZZU2tZhj8AvuKMDXid6KlIbhwUUWln0GMRz0AHiwQEWxJWbpiX
+    b/CRDpHVvITBPuB4DTFvhuWYRYTNR5E59dYzMxSEgxM7o8LsffQLR4iOf5MuwoiWJ3mLZO
+    HAgSbo9XO7WXdsM7yeJV3MUwHu8eUhRUC2n+gU262c0p4TVgbs8VfSDedK42Pt/j2GDHoC
+    HGP9fPWJqW/EVcWy5SWalF5b3ei+zA8su6YAX1Gz+6D49MSR/7/bs1VYXFDvGKIlza9qEc
+    5qobY610bwXcGcjf51b1OLQGQAs5r7DL91ILaWvOweNWOG/WWk3Mgfr6YKEkWoWkasyIba
+    gDKjlbBoBP/3AniqEsHJNA3p8eX3q2uQ/FeoS3DF8I41/ODL+qrfAiiTB3WV9erQsZYKau
+    ZHA0/qhCW6kKXWra7QMgNVV+qwnwxuxi6Y3ikmsm26U8Z74fqii7VM4q4L+frFQ8BdZayg
+    w52MaFnBJiDOcLfWZfsBVfVH+MgXBrfZRjSsB+Jfh40VPfw5BFCL6hPpb9kQ
+X-ME-Proxy: <xmx:ocYOaxgqtmEkZPHPXqTY4PoE1tEPu0fqJ3UNDEgMEBKU5Dl4lyAnkA>
+    <xmx:ocYOa2_6uR6Kwntwhkt46JL7UXi9w3WjVd-HJqRW_l2xq--Ic1IJwA>
+    <xmx:ocYOaxZhMCtqO1egfavc0tt-XrmjE6dE-DsX1VR2gCWIwgrbCvVPEg>
+    <xmx:ocYOa0vknByjcuo9xAJC0akp3mdX_i8ITDSIJKeF5O0rEiB5oW3NeQ>
+    <xmx:ocYOaw07sw4I2s5vp6-j2OE-xFcGGbU8d4bR96RX2p4bCc-BSP58kdSz>
+Feedback-ID: i51fe4b43:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 1 Dec 2026 08:07:41 -0500 (EST)
+Date: Tue, 01 Dec 2026 22:07:38 +0900 (JST)
+Message-Id: <20261201.220738.1651547911672493849.tomo@flapping.org>
+To: gary@garyguo.net
+Cc: tomo@flapping.org, aliceryhl@google.com, ojeda@kernel.org,
+ a.hindborg@kernel.org, acourbot@nvidia.com, bjorn3_gh@protonmail.com,
+ boqun@kernel.org, dakr@kernel.org, daniel.almeida@collabora.com,
+ lossin@kernel.org, mbkchelofficialdev@gmail.com, tamird@kernel.org,
+ tmgross@umich.edu, work@onurozkan.dev, rust-for-linux@vger.kernel.org,
+ fujita.tomonori@gmail.com
+Subject: Re: [PATCH v1 1/2] rust: bug: make warn_flags! take a once flag
+From: FUJITA Tomonori <tomo@flapping.org>
+In-Reply-To: <DN9EON332NQD.1FXSQA8GSUFCT@garyguo.net>
+References: <20261130230914.739923-1-tomo@flapping.org>
+	<20261130230914.739923-2-tomo@flapping.org>
+	<DN9EON332NQD.1FXSQA8GSUFCT@garyguo.net>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -111,98 +129,67 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO0P265MB8972:EE_
-X-MS-Office365-Filtering-Correlation-Id: e0153f89-f0a9-48fd-7680-08df4fa9b3c8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|7416014|376014|921020|10067099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261021121427099003|261021123027099003|261026140227099003|261022105027099003|261009223027099003|18002099003|22082099003|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	amXAeVjaCU3PMrc0f6cB3RUZer/34CJ1SdEanmh2AUkW9bdCL7b44Sj3dDynsl9P2sYRAQ3E2YbMJAnbqL5Ot4Y9maHwJ8VMkUvNhlnBd+gBdnxCbHT8gh/anhOk2dDH2cnugJco+P/rjLiXL7U6XxDf7RdaxuZYe3n7E8LalXruVSW915LdPwLWykXRTBpU7QCIOjSrV/EBpSIuI7wlxZYN7r7YvoEPicGNAUk8jJ6PD2CoX2iaJCj4CscPdCXhZDyx0qc1uFtLLtA3GuNTYkUIFQi/saRygWyxloX4Z7CFiA5KKYKzknuwsudkV7jGFn734ITU1ovqfS6UPpIsA+3h5FO5qu3ELXyn/dJPuSmaQI4wtCDlTvUbghvMSiyOYzfnxI0RYaT6i3Dsedl7UuhHyiqKL1abNM5YGwjEXlrMYwIATMKbun26eI2/puovD/4gRJH2eOBlQZAQ+zaHvDWCa35moBb0HeQHuiwxlLVBu1QqN6msYZ9m5b96lOyDdxdYOqlo0LXOPbe7LBK2Z0yiFWegltED0B2gHiPaAw5o4nxF0KJz06mqC4WHlvwLV4NonI9RJOO+WCKyPzbfTm6FCzgCP4LEXK7c5ZVL1PPeO1gztLegBhXjNAHP//XkngxhGXaY4SNvEut5JtXam8eY/6aChO2NtN16dLdh81OIARZf7DU2KuUzAu1P2Ji5yNki8fjLRsUcvOzCFE/Zgw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(7416014)(376014)(921020)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261021121427099003)(261021123027099003)(261026140227099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VmNrMEVBa3VNMWVYU2VqWDNJWHFFN0FlWW5INFpTeUZQaFhRZnFRS05kNUQv?=
- =?utf-8?B?bjVqeE83dEZDYUs4THNuVW1pTWdzMGlRZmllOWZEZG9TTkN5cStnZ2Q1djBG?=
- =?utf-8?B?Wk5yWjc2bFM4MUFzV0JnVkVIZ1BQcW9VNzBTUmJjdXdxY1Y0QzNPY3pBNTNj?=
- =?utf-8?B?OUt6U01ablc1eGlKM2paV3lpaGZYNk1pNk1WWUZRcVdCejRtQll1cWJ4L2ox?=
- =?utf-8?B?VFhVYTNPZFNER1RKY3FVUm9nRFNqSitiUjNxS0V3eERudExvczNvZ3VORFR6?=
- =?utf-8?B?YlYzNEtWTXUwY08wZHBpUWhLUk9VU0xVbGN2ekVmUXlhNUh5SUNNRDZxYnZv?=
- =?utf-8?B?Tit0UGFheFJZRloyQjhtSWQrdFplbHY1cEhTQjRRQlUrRmVrK1NjS0lXRzVE?=
- =?utf-8?B?YTVJWEdNZitONk1xSjRjYUhuWlJvR2J3NjJTKytjUkF1ajF1NDRYVVZZSVR5?=
- =?utf-8?B?blZQNnZyd1lNNkhYOEdTWWNQOHUwc0dOUUdhcWE0QloyTmtYeStoNnBJZXlJ?=
- =?utf-8?B?L1pHbnNJcFhhaWdpT2prYUIxdG1QRy9GcjFHYUR1aEVOSWxTWWxDbkU1Q1J3?=
- =?utf-8?B?cjlnR0lwakRrdEVmUFlWWGZuWHZORHk4b3hJUG1iUW5QajZrKzBCS2lNeXVl?=
- =?utf-8?B?ZThWTzJ5SFNHVng0VUNwTStleENzQzJuZDNaaXJqWGtpWjB4VmVJcEtpMmdr?=
- =?utf-8?B?eTBYb291bHAwN2hDeWRIOXBwNHlBbTh1eHpMYjNybTdENkhyVTJrSS9oaGMy?=
- =?utf-8?B?c2lyMGw3dlFtS0puaTUxU29kTExWVVVDUjRpMkQ1VHZhV0hKT1FSUWlFcXkw?=
- =?utf-8?B?SjNaRnBCcE8rM2hDekZaOHFzQW1NeURiREZKc29uTmplSW5OeWwwbU1JUitD?=
- =?utf-8?B?U1VLWnRZYjFnSVo4cHhxWmF2THplem83b2IrazFYdWhjNTM5UndZcjRqNkRJ?=
- =?utf-8?B?SXJRUjZncjFYMnBUQTJua2dLNU1vVU5iYU8wL2E3RU5xdUdxNlBuNXBaQ2o2?=
- =?utf-8?B?RWQzRDRIMGJKUkc0V3k5WVJpTDNXVkpqY0w5bVQ3Q3hsUU85SXk3R1gwZjFI?=
- =?utf-8?B?K1lROGM1VnBLR1ZKUFdOQVltd1E1VFhoY29tMXM1eFVHVVhTaUIwbC9lK1Z0?=
- =?utf-8?B?UkZjN051MEc2UUpOMVppYnB2MnFSSEV5dVVITDUrOUcyU3M2K2lxY1RLZ3Zr?=
- =?utf-8?B?STJhL3Y0aS9ZTmxDcjQwNGNpVUJDTUxSWFoybGw2RmwxRndOUDBNZTJIRmw5?=
- =?utf-8?B?MlEwQU9MbVM0OVR6ajcrUENzMmpMWENWaEdOOXlZc1Y3Ynlza3FSNGZlL2F2?=
- =?utf-8?B?L2F1UXY5cTViQkIzQ2lSYk5KRnZrQVljMUxaeldRS1VWaGllTEdlei9jbkRN?=
- =?utf-8?B?Yzg5WmxvTHJmZWRTWmZVeHR5bWhYTit3ZEhKdEZQRXJpTVUxR2tBa3BJOFNO?=
- =?utf-8?B?Rm1EZEdZVjBPRzJIVUx6Z1hFUCtyaWNHRnJBbURNU0NhNk1ycFJxWHBpdFB0?=
- =?utf-8?B?d3ZpWFozZFpCK21teG81MkV1eE1sR0Y4TUE4akx1RDRpSUNNUE4vUVdiTThP?=
- =?utf-8?B?c25WdjNzOWVYNXJRMW4wcmNicmIwOWFkVUpqMjYxTW1oaTB3cEc3eml2dFND?=
- =?utf-8?B?TU5OZXVCZUxIcVgxaWdTcG1NZGhrT1YxUHVscUkreDc0cUdtRkJ0a2Nra0FO?=
- =?utf-8?B?enl6YjdNcHZjMlZvUTZIVmtub1BQd1JmcEFZOVN3UUFaam9MM1BGbklIWjRB?=
- =?utf-8?B?clZMSG82b3VDSndVMjVGZWh1ellqOWh5dHZOQXlqeEJ2UURSWFV0NkFtdTBR?=
- =?utf-8?B?K2NpVXJTaWZoTXp1b1dEL2wzd3VXUkxYOENYcXJhcmdJaGtld3FVd1BWdjEx?=
- =?utf-8?B?UU1DTXpFbEhOcitLRWovZ0FVaXdrbElGYmdMcG5HazNHdEYzaDdkTGs0dWZK?=
- =?utf-8?B?RE1wVk9GeUxKVk1uMndnNnhEMm9lWVZ5OGJTOWZjTUU3emdORDRMc3NhVEl0?=
- =?utf-8?B?dWt3eXFCRWZCaU1TNnVaMmpSODVyWG43c1MvQkpJb2haQm9FZkRZUy9hRStY?=
- =?utf-8?B?ZHJHay9LWUpXOHNRQWlhN1lhckNsQUc2TDhuZ005VzAxcE5zZEs5bG5NMWlu?=
- =?utf-8?B?Lyt6NDRmeTI5Ujh0aXlWcjIyVGJMOGZRSmdHUUgzUmQ1WXBTajlhdDdRbWZI?=
- =?utf-8?B?ditKQ0g5dXZUbnNqcUdjVC84RUUweWlsME5hcEZBTGdBeGk3RXRmNG9JUW9H?=
- =?utf-8?B?Q09JWDBNUTV6VnM0d25RNlJWbnhnU0JEem1pN0tuTHdzZ3NGZHp1eVVBVHFJ?=
- =?utf-8?B?MkhicHlKWGkvekd6RkRJeVorZm1NVmh2bGNyZVlwZXhxWUxBZVljZz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: e0153f89-f0a9-48fd-7680-08df4fa9b3c8
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 12:50:39.5602
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6trziVQHoQHTxatZ659Vlw0vxRwTFoXvKExMy1RYxXWRhuiimQv5EWelF1C4FxJYxB6qi44F1woGIP6gYIZeTA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO0P265MB8972
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-On Tue Dec 1, 2026 at 7:16 AM GMT, Alexandre Courbot wrote:
-> From: John Hubbard <jhubbard@nvidia.com>
->=20
-> Open RM sends the PCI location of the GPU to GSP-RM as one word, which
-> gpuEncodeDomainBusDevice() builds: the domain in bits 63:32, the bus
-> number in bits 15:8 and the device number in bits 7:0.
->=20
-> Nova-core's system-info command sends the PCI device ID in that word
-> instead: the bus number, the device number and the function number, with
-> no domain. The two words are equal only for a GPU at device 0, function
-> 0 of domain 0, so GSP-RM receives a wrong location for a GPU anywhere
-> else.
->=20
-> Send the domain, the bus number and the device number instead, in the
-> layout that Open RM uses.
->=20
-> Fixes: edcb134264f7 ("gpu: nova-core: gsp: Add SetSystemInfo command")
-> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-> Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
-> Reviewed-by: Danilo Krummrich <dakr@kernel.org>
+On Tue, 01 Dec 2026 12:47:40 +0000
+"Gary Guo" <gary@garyguo.net> wrote:
 
-Reviewed-by: Gary Guo <gary@garyguo.net>
+> On Mon Nov 30, 2026 at 11:09 PM GMT, FUJITA Tomonori wrote:
+>> From: FUJITA Tomonori <fujita.tomonori@gmail.com>
+>>
+>> Prepare for warn_on_once!, the Rust version of C WARN_ON_ONCE().
+>>
+>> warn_flags! now takes a bool for "once" instead of bug flags. The once
+>> state is kept as C does:
+>>
+>> - When warn_flags! uses the bug table (x86_64, arm64, riscv and s390),
+>>   set BUGFLAG_ONCE in the bug entry. warn_bugflags(), which replaces
+>>   bugflag_taint(), builds the flags.
+>>
+>> - On UML and ARM, use do_once_lite!, as C does with DO_ONCE_LITE_IF().
+>>   LoongArch uses it too, since Rust calls a C helper there. A
+>>   WARN_ON_ONCE() helper would share one once state among all Rust
+>>   callers.
+> 
+> I think it's better to spelt this out a bit. Something like "WARN_ON_ONCE"
+> cannot be defined as a C helper as doing so would cause ..." perhaps?
 
-> ---
->  drivers/gpu/nova-core/gsp/fw/commands.rs | 30 ++++++++++++++++++++++++++=
-+++-
->  1 file changed, 29 insertions(+), 1 deletion(-)
+I will change it to the following in v2:
 
+- On UML, ARM and LoongArch, use do_once_lite!. A WARN_ON_ONCE() C
+  helper does not work. The helper would have only one once state, and
+  all Rust callers would share it. After one Rust caller warns, no
+  other Rust caller would warn.
+
+>> @@ -108,14 +129,21 @@ macro_rules! warn_flags {
+>>  #[cfg(not(testlib))]
+>>  #[cfg(all(CONFIG_BUG, any(CONFIG_LOONGARCH, CONFIG_ARM)))]
+>>  macro_rules! warn_flags {
+>> -    ($file:expr, $flags:expr) => {
+>> +    ($file:expr, $once:expr) => {
+>>          if false {
+>>              _ = $file;
+>> -            _ = $flags;
+>>          }
+>>  
+>> -        // SAFETY: It is always safe to call `WARN_ON()`.
+>> -        unsafe { $crate::bindings::WARN_ON(true) }
+>> +        let warn = || {
+>> +            // SAFETY: It is always safe to call `WARN_ON()`.
+>> +            unsafe { $crate::bindings::WARN_ON(true) };
+>> +        };
+>> +
+>> +        if $once {
+>> +            $crate::do_once_lite!(warn())
+> 
+> It feels to me that it's better to split this path. We shouldn't turn a
+> compile-time known value into an additional branch and rely on optimizer to then
+> fold it out. Especially that the case here you will generate an additioanl
+> STATIC and rely on LLVM to figure out that it's unused and get removed.
+> 
+> It's better to just have a once-variant that expands to
+> `$crate::do_once_lite!(warn_flags!($file, $flags))` internally.
+
+Agreed. I'll fix the UML path too.
