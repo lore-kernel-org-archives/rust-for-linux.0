@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144129;
-	b=jnudpnTrN1RbeittZcG1W8v/6eT0XSTELCbMdpGnN1Ti67ZRl2iX0DJzV986qMqH5CsC
-	 cTzetAD2lAX8nArQNMviFkL7ZaqgvH41EX4BpDnYuPLTxrxAFuZxF+bV+gvSwg8j9OnWA
-	 agQF0MaXEiS7if8jj5PnOpCpiKXI5PhkLgKIY3xb1QphNtgiPIZrdlumIwmi0jJnkGBy5
-	 8yw2XijhdTMnXRw1H8DKZl4CbFqWte4jbhagZOO4bU8XP/yq745DoSQYAsKyzsbehcxLJ
-	 2sxdqul5Bl32qy2My7UE9y9iz0+G8riSPAfbXHNO2gX+O7ytTwBKUfEzy2V6qgmjfHw==
+	t=1796144136;
+	b=JHnT4ZKQQg3GrgOiO6DlUEuBFYedQiZWBH07v8KQ4vdfZWgDKmSYra1dAIXFVRDdRtpQ
+	 wDncTeopxh5Qt5u1lhbrGP1paZyj7puBlJifVAkl4BbdNoRGAyI/nH07qyuDk92CAptfv
+	 axD15nEWIevJiSISh6cNhxpPh/I7LkOxO4vu0uLhoKyYnZf2llUt4PHoqotFBrivDpmKj
+	 Oy27RUwH05Bf3r6ESKXXL6x6yiYbnkf38RHgav9FJ0ejm/UIYE1/jLjq7dsFtVfDVdOkT
+	 LRTIYahsQK/8HexZnJXpc3KvRwfpApNeqJrAB6ihfH18ltggQHKFF6NMrZz2V1u9LZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144136;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1TM4I69yvvmWjCJqZLD5ta5VdIAfZbpVKAEW1xg3N4w=;
-	b=kHpEdVlEIiLhGJ+5trdxQWlQOVXXNcijTJ3pTmJHXBC+T+V7D1Hriqd5nIrEXDHykmfu
-	 Z5O7546pW4bIsmjZFr3rgvYZaD11ujo/EnbVJwGPr5STDfpb9YBHCNcyc1xvMy9favFou
-	 /yP/7cRLAr9E5xooCzmp5xut5oR+EiPkrNe21C974QF3kFWpHQ0EIVtXp1+nu/xPDpQmR
-	 DppmtqgZnrcs6r7C3YaZmsadjoKWGG9we9y1/aalwNSRqNjg/vulPOgk2rPQXIEDw3xUc
-	 MmfdTJySeKQMvxznF1vt7guGVlloU4QHrl8PrEmOEo8Bed84MOnRQOJ77kxZKcZUE9Q==
+	bh=+ZiZY8eRJeol/P6Cm2zfcon817KlgiPZf8ZceJNp1PM=;
+	b=Ixm25fjRnaXGk81SA+mFJcStY61iXMzpF4mAq7jC6CLtfargknFdmDn1A0nzvqT4lV7Z
+	 47enu6kd3NJpt4trEKbyQHjNPeNvDftNesBtvU8pKgvp+6HkkMIGXwGHmoL21N2h9a+Ic
+	 wxzazJmFv8eL4G64tDRmZZZ0dpq/GGOJVIFZbRML6329lfovKTBbPwoQAflIgs25dG/fg
+	 /nLWoesFXqbCFwZPaSVvKCm5HC7HVzZPBWa/yzEToBvw33xasNe/YB8dINmHhbDtrp0Fk
+	 plAREV+FGLhaS6C1MTNVpCpbVtWXXggMNTw4rfW/DuV9TR2KEml/qIb/S7SDd2zLnWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T8M8z6nC;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7DqpAuq;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70443606A331
-	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 16:55:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70443606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FEB5606A32C
+	for <rust-for-linux@vger.kernel.org>; Tue,  1 Dec 2026 16:55:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FEB5606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T8M8z6nC
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cdb684859cbso6959030a12.1
-        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 08:55:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7DqpAuq
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso5875439a91.3
+        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 08:55:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796144129; x=1796748929; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796144134; x=1796748934; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1TM4I69yvvmWjCJqZLD5ta5VdIAfZbpVKAEW1xg3N4w=;
-        b=T8M8z6nCmk0ZOed8Rt9GgsGzNyZeCYO9L/en0VIU0vgi1RtGdbMJAEtPGHfuKQKWZG
-         SCpquRLij7579P/rCYXx58IZaVK9ESLhWXJom+KWjuSq01Uzv4a7tq0qM1x4tKmOcXxB
-         JrAMIewFfne/C4PUoihkpLpX8y/M7a2ha9DSgsVfO/kQcj3XmmfRN4tQ7IwiUoTObdlS
-         XcrATv2PYhwe4z82B3tZs/wzWYolqrmbjp5wD47Vh9zqXoJs+ET6pZa1MuQOgi80ajZ/
-         C7dtdrZNTBQ5c3kaK3vFH6lH75KDyajynzzebjs2QF/Us1WqnKRU9trA5laknl+q/ZWn
-         37VQ==
+        bh=+ZiZY8eRJeol/P6Cm2zfcon817KlgiPZf8ZceJNp1PM=;
+        b=z7DqpAuqDY/VEe1a/l7ZbMt0o786izkbtvfE0+2HDYoCY7qdgvQNuNERokVSebGXMB
+         2dpU50D46iS1WD/2HBtAgGJ7njArw4PLXbcgvxW03XrNBEg0G0QcKc5DbHJaQZcqoKpY
+         jp2fCE0Pf4sSZ17u+9e8FUSzKYXY/IaJgxfwayBSIyPRglt8VS4nOiM9Ltxwz9B3S/XP
+         ldIYI8uN8gZWi3IOwu5nvgTyBtYVeeoOYpWaLoE9GRSr2djkaLclKRh2VzFDg9kdPXIU
+         +2GrDGj/pw3A5+UnW5hnyADorsHmVDBmMUqxvApFbLrAl1fJdn8xOmCGXHPEIUbl+m9N
+         8irQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144129; x=1796748929;
+        d=1e100.net; s=20260707; t=1796144134; x=1796748934;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1TM4I69yvvmWjCJqZLD5ta5VdIAfZbpVKAEW1xg3N4w=;
-        b=LD7f9fBm7FUXBzzmPHM2k0eD6+BxfK2s7KdcBGha3TbWrSnPNyGTePItxykrRGTyiD
-         KZcwIaVYY6KwJAhoRIcZq3fIYnDEvAi6vxIIUDipq5CsLpTQVff8D7IHCgxohSlFqS8H
-         5OZE8fqfY3ucDykM3DZwhR0/ZTwQ1Y/UpZfOhBu8t6G1DlLjdAUz7GD93yxuchpldG9t
-         C+JkWoa+snT3+xjGSX/h5jMAxWs8zt6CePLLUq9/Rb72aAMVBSCpn6lwP12A5uvkALYy
-         NinB9btwyn9AzOMoX6hTSWc+QaE/MIrs+EU57vi/Hh9ti9vErQBM64b2acxT/l6WIm7o
-         vApA==
-X-Forwarded-Encrypted: i=1; AL+hErE3OHs83hV7w5ATPZPANzyN+pk4SbUcZS4eDP48WOnibQ6u2yM1iaUufdBFQ2y7Qf+YPi4kAEKU4O+JlyKxSw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9SZoiPF2Uu+AaXht08wZlvamJXRl8vskAKalGmVexncirLO7JF
-	Yre043qwbQZZujlf6iNeStCIhzfP20sNtN/G84FZT7MlUFFQEmGaua8e
-X-Gm-Gg: AZFdTZeQ42h/EIioDC98urt+TCdZPTeGy+qtV6lqFVa2w1xtqdSGgZnM9WWKznC9nSD
-	DdKkhf9HHMH1FZreViAo0O1c2GlG4YjV/XWD4dwCe5LjJheO/6VJES7DpXgha8GAP0Y8camR2xF
-	0DJdFnx3/ep0kza1HJKyBMWk3bXNR7nBVMdV1vvhaa05oYIH2uyQ7yh2BpXue/ElrEWTgHhys6p
-	fZMmpFkGVeFkUDKYBIa0pBNy3rlbsHwuBlwuCZOTL5wKaSc01Yn+/I7EXzgqfHp6HIcZy4EUXyP
-	Sx3TbMWxcTJGlCDrZ7zx3+nmtZYLMhuIdU/DK3bGGyW6YrXsroXZJeEmhCecjoLZ36LpcQ7XWjm
-	yE2vZV3CoNBK43X4796PSlNKlcQBlZsGKrrGcWwzgw3tpP4vXI0hTDMQxTPT3TWMr9LCtMwc19w
-	zogTjleqxhe4i3ITgkV3uryEopoBLPZxv5j9SuLU6IItTnJ4cc7RH+aX3UA1qqiNyO/dd7qh/oL
-	EG8FWBVyHBBbljNb6vH2st/ho3MtkGaZDZoDN9N+fWpLP5dQyHOUIBQVug/jbOoV/tKvCtDkhkz
-	L4h6Hz1BOIaBHxl1tC43yeq4Ov06TEMwCmVYriSm1MvcwrXeUQGFET8v4fLcEt30mY5x
-X-Received: by 2002:a17:90b:4c07:b0:3b4:f92:ade7 with SMTP id 98e67ed59e1d1-3b41cb20eb8mr39928047a91.52.1796144128512;
-        Tue, 01 Dec 2026 08:55:28 -0800 (PST)
+        bh=+ZiZY8eRJeol/P6Cm2zfcon817KlgiPZf8ZceJNp1PM=;
+        b=jd8BLYlGO8Qlt7rXrdjQdfQl/A9Iay1Ff1BjFSPfF94X+L+Ixi+WzU+CjNV3yIOCdR
+         zj+rvvI8YdmMkyeSz50RD++n9xXSg3Nmg53D8WtrMi0QXqG0CbZ9za8Nd1p8XBKLg0nM
+         JDE/z9bCRBf49XkITeGhBXsAI9KMYEI0M+E2yaj4Xl5OLCqNKjZdaaGvesibr+GYim91
+         UyymoVLQhobD+AgKjDKKdTfIi4C3xo3v/ED5unsOfibKopQ+7jWYkfltEJ3APtVc1EfT
+         kZ2XCpZJMKIL5BeA0LZHH11yZEGzStNfQ0YST0VttXOVlGcAGut22Z3MEaAyzEDjp6+C
+         gDMA==
+X-Forwarded-Encrypted: i=1; AL+hErEGepArkjOv5O5Amf7cDtHmMRPM95hGv+8BmXLKY+wSxIdAwx2SA+B93ZbL2AegZ1c5TdVxWwkTwMBGbEfs3A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8oJmmSF7C0MEMuhyw9gocAGkp8N4IVmc2LGyKKeVohp9Gx8Pep
+	ppFhXQIqisYXrDqkbqZEmUXy+nrq2yYA81k4+wYRh4pg37bP6zRixd2t
+X-Gm-Gg: AZFdTZc2Nu1wRGR72IbQ4w3SYzDXttdquit+oQqqC+CzdM0JnAROlGCtdYYFFI+YplK
+	tjFZNt/QXvNdKHu76Yg9H5VmAKJYKviMOeYNWaHbqUUQvLg1lBRQOcATMKOZCheFys3fzNIHcJD
+	3zQLt7lBCJ8brC+RGdesNN+GkE2cKBOGfvTV3mL5D9msA9HLzkfHNQGdYGFROvP3odfJ0+fIcst
+	9EHXpvqr7MIJxB1OdU4VjWZ/62CqX0tSDeVYqW/CSp1khRo4yfRZgsrQ4tJZth1Gzj1tpTiLuzZ
+	41upz7zr5tld7i3zQWI7njTEa7GrSD6M1dnrwkcvyv2TfDzScBjpY3RvL63ZhTZMRWgYe5lLqpL
+	E3SKXEeyf2Y+d0WAiURqQNw8DIo1+g84cjKQrQlFN7PbdfBnfPmy7LdQDuMm6aCpD0PHUTkTLQ4
+	3JVfXNWqbaduYM2vY4BkSVIb5Bque1ZvTKJdBZ+wk7GbkJD+rRgkroQ9LTKcYUgHsvlaQQJ1D7R
+	itTeDc3epGrVV2D4Vp3WaEC6o5k8mSZX796KnNGFpPBbWyiyLu3Kk+yj7oBJTUGBv79Wop8LGgE
+	qQSybQ5yXQ3L1QkEc4Es4X4q+LT8h/BVXMNrrIopyojg7HIDjfZ/P3ztcrvgS4CX57AY
+X-Received: by 2002:a17:90b:4a48:b0:3b3:c675:d923 with SMTP id 98e67ed59e1d1-3b41c908109mr34943136a91.28.1796144134024;
+        Tue, 01 Dec 2026 08:55:34 -0800 (PST)
 Received: from localhost.localdomain ([36.68.98.203])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b73b2b3sm29159174a91.2.2026.12.01.08.55.23
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b73b2b3sm29159174a91.2.2026.12.01.08.55.28
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 08:55:27 -0800 (PST)
+        Tue, 01 Dec 2026 08:55:33 -0800 (PST)
 From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>,
 	Miguel Ojeda <ojeda@kernel.org>,
@@ -98,9 +98,9 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	rust-for-linux@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v8 2/4] i2c: rust: implement SMBus access via IoBackend
-Date: Tue,  1 Dec 2026 23:55:06 +0700
-Message-ID: <20261201165508.39336-3-muchamadcoirulanwar@gmail.com>
+Subject: [RFC PATCH v8 3/4] rust: add minimal IIO subsystem abstractions
+Date: Tue,  1 Dec 2026 23:55:07 +0700
+Message-ID: <20261201165508.39336-4-muchamadcoirulanwar@gmail.com>
 X-Mailer: git-send-email 2.50.0
 In-Reply-To: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
 References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
@@ -115,306 +115,615 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Implement fallible SMBus byte and word access for bound I2C clients
-using the generic I/O backend infrastructure.
+Add minimal Rust abstractions needed to register direct-mode IIO
+devices exposing read_raw channel information.
 
-I2C transactions may fail due to NACK, arbitration loss, or timeout, so
-use FallibleIoCapable rather than the infallible IoCapable interface.
-Propagate errors returned by the I2C core to callers.
+Provide a type-safe IioChanInfo selector, IioVal return types, and an
+IioDriver trait. Add a C callback trampoline that validates the channel
+information selector, invokes the Rust driver, and converts IioVal into
+the representation expected by the IIO core.
 
-Provide smbus_io() for byte-addressed register access and standalone
-word helpers for layouts not represented by the Region-based view.
-Also provide smbus_read_word_swapped() for devices that transmit the
-high byte of a multi-byte value first.
+Use typestate to distinguish unregistered and registered devices.
+Registration is unsafe because callers must not leak the returned device
+(e.g. via mem::forget). It returns an owned registered device bound to
+the parent lifetime, whose destructor unregisters it before destroying
+its Rust private data and releasing the allocation reference.
 
-Restrict these operations to I2cClient<Bound>, ensuring that bus I/O is
-only available while the client remains bound, and implement Sync for
-I2cClient<Bound> since its exposed SMBus operations serialize through the
-I2C core bus lock.
+Allow private data to borrow resources tied to the bound parent
+lifetime. This lets drivers capture bus-specific resources during probe
+and use them directly from subsystem callbacks without recovering them
+from a generic parent device.
+
+Accept only INDIO_DIRECT_MODE. Other modes require additional state and
+teardown handling not provided by this initial abstraction.
+
+The initial abstraction intentionally supports read_raw only. It does
+not expose write_raw, buffers, triggers, events, extended attributes, or
+available-value attributes.
 
 Suggested-by: Shuai Liu <847807867@qq.com>
 Link: https://lore.kernel.org/all/tencent_173B7731E90B9624F9F82613DC3031B70907@qq.com/
-Suggested-by: Markus Probst <markus.probst@posteo.de>
-Link: https://lore.kernel.org/all/947615fd284c416891ac6de5d16cdd00ec5267ab.camel@posteo.de/
+Link: https://lore.kernel.org/all/179286358623.55649.5397316745104390556@linux.dev/
+Link: https://lore.kernel.org/all/179538281024.9825.4132712997497273037@linux.dev/
+Co-developed-by: Igor Korotin <igor.korotin@linux.dev>
+Signed-off-by: Igor Korotin <igor.korotin@linux.dev>
 Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
 ---
-Igor reviewed this patch in v7, but since I added `Sync` on
-`I2cClient<device::Bound>` and updated some docs afterward, I did not
-carry his `Reviewed-by:` tag forward. Another review would be
-appreciated.
+ include/linux/iio/iio.h         |   6 +-
+ rust/bindings/bindings_helper.h |   2 +
+ rust/kernel/iio.rs              | 519 ++++++++++++++++++++++++++++++++
+ rust/kernel/lib.rs              |   2 +
+ 4 files changed, 527 insertions(+), 2 deletions(-)
+ create mode 100644 rust/kernel/iio.rs
 
- rust/kernel/i2c.rs | 243 ++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 242 insertions(+), 1 deletion(-)
-
-diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
-index b4ff25c830fc..25a8fa2f6329 100644
---- a/rust/kernel/i2c.rs
-+++ b/rust/kernel/i2c.rs
-@@ -13,8 +13,15 @@
-     devres::Devres,
-     driver,
-     error::*,
-+    io::{
-+        FallibleIoCapable,
-+        IoBackend,
-+        IoBase,
-+        Region, //
+diff --git a/include/linux/iio/iio.h b/include/linux/iio/iio.h
+index 9b63785d5aec..e2ffb2b35126 100644
+--- a/include/linux/iio/iio.h
++++ b/include/linux/iio/iio.h
+@@ -450,8 +450,10 @@ struct iio_trigger; /* forward declaration */
+  * @read_raw:		function to request a value from the device.
+  *			mask specifies which value. Note 0 means a reading of
+  *			the channel in question.  Return value will specify the
+- *			type of value returned by the device. val and val2 will
+- *			contain the elements making up the returned value.
++ *			type of value returned by the device. val and val2
++ *			point to writable integer storage valid for the
++ *			duration of the callback. The return value determines
++ *			which outputs contain meaningful data.
+  * @read_raw_multi:	function to return values from the device.
+  *			mask specifies which value. Note 0 means a reading of
+  *			the channel in question.  Return value will specify the
+diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
+index 3791af0aadc7..c2e2fb32ebe3 100644
+--- a/rust/bindings/bindings_helper.h
++++ b/rust/bindings/bindings_helper.h
+@@ -64,6 +64,8 @@
+ #include <linux/fwctl.h>
+ #include <linux/fs.h>
+ #include <linux/i2c.h>
++#include <linux/iio/iio.h>
++#include <linux/iio/types.h>
+ #include <linux/interrupt.h>
+ #include <linux/io-pgtable.h>
+ #include <linux/ioport.h>
+diff --git a/rust/kernel/iio.rs b/rust/kernel/iio.rs
+new file mode 100644
+index 000000000000..4fb9959f6ee6
+--- /dev/null
++++ b/rust/kernel/iio.rs
+@@ -0,0 +1,519 @@
++// SPDX-License-Identifier: GPL-2.0
++// Copyright (C) 2026 Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
++//! IIO subsystem abstractions.
++//!
++//! Provides [`Device`] for allocating and registering an IIO device, and
++//! [`IioDriver`] for implementing `read_raw` callbacks. Implementing the
++//! trait requires validating the raw channel specifications.
++
++use crate::{
++    bindings::{
++        __iio_device_register,
++        iio_chan_spec,
++        iio_dev,
++        iio_device_alloc,
++        iio_device_free,
++        iio_device_unregister,
++        iio_info,
++        INDIO_DIRECT_MODE, //
 +    },
-     of,
-     prelude::*,
-+    ptr::KnownSize,
-     sync::aref::{
-         ARef,
-         AlwaysRefCounted, //
-@@ -520,9 +527,15 @@ fn as_ref(&self) -> &device::Device<Ctx> {
- unsafe impl Send for I2cClient {}
- 
- // SAFETY: `I2cClient` can be shared among threads because all methods of `I2cClient`
--// (i.e. `I2cClient<Normal>) are thread safe.
-+// (i.e. `I2cClient<Normal>`) are thread safe.
- unsafe impl Sync for I2cClient {}
- 
-+// SAFETY: `I2cClient<Bound>` exposes only thread-safe `&self` operations:
-+// SMBus transfers serialize via the I2C core bus lock and read only immutable
-+// client fields (`adapter`, `addr`, `flags`), and dereferencing to
-+// `I2cClient<Normal>` or `AsRef<Device<Bound>>` inherits their `Sync` impls.
-+unsafe impl Sync for I2cClient<device::Bound> {}
++    device::{
++        self,
++        Bound, //
++    },
++    error::{
++        code::*,
++        to_result,
++        Result, //
++    },
++    prelude::*,
++    ThisModule, //
++};
 +
- /// The registration of an i2c client device.
- ///
- /// This type represents the registration of a [`struct i2c_client`]. When an instance of this
-@@ -573,3 +586,231 @@ unsafe impl Send for Registration {}
- // SAFETY: `Registration` offers no interior mutability (no mutation through &self
- // and no mutable access is exposed)
- unsafe impl Sync for Registration {}
++use core::{
++    marker::PhantomData,
++    mem::{
++        forget,
++        size_of, //
++    },
++    num::NonZeroI32,
++    ptr::drop_in_place, //
++};
 +
-+/// I/O backend for SMBus register access via I2C.
++/// IIO value type: single integer (`IIO_VAL_INT`).
++pub const IIO_VAL_INT: c_int = crate::bindings::IIO_VAL_INT as c_int;
++
++/// IIO value type: integer plus micro part (`IIO_VAL_INT_PLUS_MICRO`).
++pub const IIO_VAL_INT_PLUS_MICRO: c_int = crate::bindings::IIO_VAL_INT_PLUS_MICRO as c_int;
++
++/// IIO value type: integer plus nano part (`IIO_VAL_INT_PLUS_NANO`).
++pub const IIO_VAL_INT_PLUS_NANO: c_int = crate::bindings::IIO_VAL_INT_PLUS_NANO as c_int;
++
++/// IIO value type: fractional (`IIO_VAL_FRACTIONAL`).
++pub const IIO_VAL_FRACTIONAL: c_int = crate::bindings::IIO_VAL_FRACTIONAL as c_int;
++
++/// Generates a Rust enum wrapper for C `enum iio_chan_info_enum`.
 +///
-+/// This backend implements only [`FallibleIoCapable`] and not
-+/// [`crate::io::IoCapable`], because I2C/SMBus transactions can fail
-+/// regardless of address validity. The infallible [`crate::io::Io::read`],
-+/// [`crate::io::Io::write`], and [`crate::io::Io::update`] methods are
-+/// therefore unavailable for this backend.
-+pub struct I2cBackend;
++/// This macro creates a type-safe enum with automatic `TryFrom<u32>`
++/// conversion. Drivers match directly on `IioChanInfo` variants in
++/// `read_raw`, and the compiler enforces match exhaustiveness.
++/// Additional variants can be added as drivers require them.
++macro_rules! build_iio_chan_info_enum {
++    (
++        $(
++            $(#[$meta:meta])*
++            $rust_name:ident = $c_const:ident
++        ),* $(,)?
++    ) => {
++        /// Channel information selector for [`IioDriver::read_raw`].
++        ///
++        /// Wraps supported C `enum iio_chan_info_enum` values identifying
++        /// the requested channel information.
++        ///
++        /// Conversion from an unsupported value returns `EINVAL`.
++        #[repr(u32)]
++        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
++        pub enum IioChanInfo {
++            $(
++                $(#[$meta])*
++                $rust_name = bindings::$c_const,
++            )*
++        }
++        impl TryFrom<u32> for IioChanInfo {
++            type Error = Error;
 +
-+/// An SMBus view associated with a bound I2C client.
++            #[inline]
++            fn try_from(value: u32) -> Result<Self, Self::Error> {
++                match value {
++                    $( bindings::$c_const => Ok(IioChanInfo::$rust_name), )*
++                    _ => Err(EINVAL),
++                }
++            }
++        }
++    };
++}
++
++build_iio_chan_info_enum! {
++    /// Raw unprocessed value from the channel (`IIO_CHAN_INFO_RAW`).
++    ///
++    /// For sensors, this is typically the ADC reading or register value
++    /// before any scaling or offset correction.
++    Raw = iio_chan_info_enum_IIO_CHAN_INFO_RAW,
++
++    /// Scale factor for converting raw values to channel units
++    /// (`IIO_CHAN_INFO_SCALE`).
++    ///
++    /// Apply any offset before scaling: `(raw + offset) * scale`.
++    /// The unit is defined by the IIO ABI for the channel type.
++    Scale = iio_chan_info_enum_IIO_CHAN_INFO_SCALE,
++}
++
++/// Represents the return value of a `read_raw` operation.
 +///
-+/// The pointer encodes a command offset and is never dereferenced as
-+/// memory. Its type and, for dynamically sized targets, metadata describe
-+/// the extent of the view.
++/// Each variant corresponds to an `IIO_VAL_*` constant and tells the
++/// IIO core how to format `val` and `val2` for userspace.
++pub enum IioVal {
++    /// A single integer value.
++    Int(i32),
++
++    /// A fractional value represented as `val / val2`.
++    /// The denominator is `NonZeroI32` to prevent division-by-zero in
++    /// `iio_format_value()`.
++    Fractional(i32, NonZeroI32),
++
++    /// An integer part and a fractional part in millionths
++    /// (`IIO_VAL_INT_PLUS_MICRO`).
++    ///
++    /// For negative values, put the sign on the integer part, or on the
++    /// fractional part when the integer part is zero. For example,
++    /// `IntPlusMicro(-1, 500_000)` represents -1.5, and
++    /// `IntPlusMicro(0, -500_000)` represents -0.5.
++    IntPlusMicro(i32, i32),
++
++    /// An integer part and a fractional part in billionths
++    /// (`IIO_VAL_INT_PLUS_NANO`).
++    ///
++    /// Uses the same sign convention as [`IioVal::IntPlusMicro`].
++    IntPlusNano(i32, i32),
++}
++
++/// Trait implemented by IIO driver private data.
++///
++/// # Safety
++///
++/// The channel specifications returned by `channels()` must satisfy the
++/// IIO core's requirements. Channel types, modifiers, strings, and
++/// pointer/count pairs must be valid. Referenced storage must remain
++/// valid for every access by the IIO core. In particular, `type_` and
++/// (when `modified` is set) `channel2` must be valid enum discriminants,
++/// as the IIO core indexes name tables with them without bounds checks.
++///
++/// Channels must not expose events, buffers, extended attributes,
++/// available-value attributes, parent channel links (`parent`), or
++/// `has_ext_scan_type` / `ext_scan_type`. All unsupported pointer and flag
++/// fields must be null/zero. This abstraction currently supports only
++/// channel information handled by its `read_raw` callback.
++pub unsafe trait IioDriver: Send + Sync {
++    /// Called by the IIO core to read channel information.
++    ///
++    /// `chan` identifies the channel, and `info` selects the requested
++    /// information, such as its raw value or scale. Implementors must
++    /// capture bus-specific resources during initialization rather than
++    /// deriving them from a generic parent reference.
++    fn read_raw(&self, chan: *const iio_chan_spec, info: IioChanInfo) -> Result<IioVal>;
++
++    /// Returns the channel specifications for this driver.
++    ///
++    /// An empty slice is rejected by `Device::build_device()`.
++    fn channels(&self) -> &'static [iio_chan_spec];
++}
++
++/// C-compatible trampoline for the `iio_info.read_raw` callback.
++///
++/// # Safety
++///
++/// Callers must ensure that:
++/// - `indio_dev` points to a valid `iio_dev` allocated with space for `T`.
++///   Its private data contains an initialized `T` that remains valid and
++///   may be shared for the duration of this callback.
++/// - `chan` points to a valid channel specification for `indio_dev`.
++/// - `val` and `val2` are non-null, properly aligned pointers to writable
++///   `c_int` storage valid for the duration of this callback.
++/// - The parent of `indio_dev` remains bound for the entire callback.
++///   Registration ownership and callback teardown must enforce this.
++unsafe extern "C" fn read_raw_callback<T: IioDriver>(
++    indio_dev: *mut iio_dev,
++    chan: *const iio_chan_spec,
++    val: *mut c_int,
++    val2: *mut c_int,
++    info: c_long,
++) -> c_int {
++    // SAFETY: `indio_dev` is valid and was allocated with space for `T` in its
++    // private data area. The `priv_` field was initialized in `Device::build_device()`.
++    let priv_ptr = unsafe { (*indio_dev).priv_.cast::<T>() };
++
++    // SAFETY: The callback contract guarantees that `priv_ptr` points to an
++    // initialized `T` that remains valid for the duration of this callback.
++    let driver = unsafe { &*priv_ptr };
++
++    // `info` is `long` from C. Negative values and values > u32::MAX
++    // are unsupported iio_chan_info variants; both map to EINVAL.
++    let info_enum = match u32::try_from(info)
++        .ok()
++        .and_then(|value| IioChanInfo::try_from(value).ok())
++    {
++        Some(info) => info,
++        None => return EINVAL.to_errno(),
++    };
++
++    match driver.read_raw(chan, info_enum) {
++        Ok(IioVal::Int(v)) => {
++            // SAFETY: `val` is valid per the function's Safety contract above.
++            // `val2` is not written; `IIO_VAL_INT` signals to the IIO core
++            // that only `val` carries meaningful data.
++            unsafe {
++                *val = v;
++            }
++            IIO_VAL_INT
++        }
++        Ok(IioVal::Fractional(v, v2)) => {
++            // SAFETY: both `val` and `val2` are valid per the Safety contract.
++            unsafe {
++                *val = v;
++                *val2 = v2.get();
++            }
++            IIO_VAL_FRACTIONAL
++        }
++        Ok(IioVal::IntPlusMicro(v, v2)) => {
++            // SAFETY: both `val` and `val2` are valid per the Safety contract.
++            unsafe {
++                *val = v;
++                *val2 = v2;
++            }
++            IIO_VAL_INT_PLUS_MICRO
++        }
++        Ok(IioVal::IntPlusNano(v, v2)) => {
++            // SAFETY: both `val` and `val2` are valid per the Safety contract.
++            unsafe {
++                *val = v;
++                *val2 = v2;
++            }
++            IIO_VAL_INT_PLUS_NANO
++        }
++        Err(e) => e.to_errno(),
++    }
++}
++
++// Device<T, State>: IIO device wrapper with typestate.
++
++/// Marker type for an unregistered IIO device.
++pub struct Unregistered;
++
++/// Marker type for a registered IIO device.
++pub struct Registered;
++
++/// An initialized IIO device awaiting registration.
++///
++/// The device borrows its parent for `'parent`. This keeps the parent valid
++/// from allocation through registration and until this wrapper is destroyed.
++pub struct UnregisteredDevice<'parent, T: IioDriver> {
++    device: Device<'parent, T>,
++}
++
++/// An owned IIO device with in-place initialized driver data.
++///
++/// Dropping a registered device unregisters it before destroying the driver
++/// data. Dropping either state then releases the allocation reference with
++/// `iio_device_free`.
 +///
 +/// # Invariants
 +///
-+/// The view is derived from the client's SMBus command region.
-+/// Projections preserve the bounds of the source view.
-+/// `client` remains valid and bound for the lifetime of the view.
-+pub struct I2cView<'a, T: ?Sized> {
-+    client: &'a I2cClient<device::Bound>,
-+    ptr: *mut T,
++/// - `indio_dev` points to an `iio_dev` allocated by `iio_device_alloc`,
++///   and this wrapper owns its allocation reference.
++/// - Its private storage contains exactly one initialized `T` that remains
++///   at a fixed address until destroyed.
++/// - The parent used for allocation remains valid and bound for `'parent`.
++/// - `registered` is true exactly when this wrapper owns a successful
++///   registration that has not been undone.
++/// - While registered, the private data, callback code, vtable, channel
++///   specifications, names, and their referenced storage satisfy the
++///   publication contract of `UnregisteredDevice::register`.
++/// - Registered destruction revokes supported callback access before
++///   destroying `T`.
++pub struct Device<'parent, T: IioDriver, State = Unregistered> {
++    indio_dev: *mut iio_dev,
++    registered: bool,
++    _parent: PhantomData<&'parent device::Device<Bound>>,
++    _data: PhantomData<(T, State)>,
 +}
 +
-+impl<T: ?Sized> Copy for I2cView<'_, T> {}
++// SAFETY:
++// - moving the wrapper does not move the separately allocated `iio_dev`
++//   or its pinned private `T`;
++// - `IioDriver` requires `T: Send`;
++// - ownership of registration, private-data destruction, and allocation
++//   release moves together with the wrapper;
++// - the parent borrow remains valid for `'parent`.
++unsafe impl<'parent, T: IioDriver, State> Send for Device<'parent, T, State> {}
 +
-+impl<T: ?Sized> Clone for I2cView<'_, T> {
-+    #[inline]
-+    fn clone(&self) -> Self {
-+        *self
-+    }
-+}
++// SAFETY:
++// - `IioDriver` requires `T: Sync` for shared callback access;
++// - the wrapper exposes no mutable projection of `T` or `iio_dev`;
++// - shared operations are performed through the IIO core and the
++//   synchronization required by the driver's `T` implementation;
++// - the parent borrow remains valid for `'parent`.
++unsafe impl<'parent, T: IioDriver, State> Sync for Device<'parent, T, State> {}
 +
-+impl IoBackend for I2cBackend {
-+    type View<'a, T: ?Sized + KnownSize> = I2cView<'a, T>;
++impl<'parent, T: IioDriver, State> Drop for Device<'parent, T, State> {
++    fn drop(&mut self) {
++        if self.registered {
++            // SAFETY: `__iio_device_register` succeeded.
++            //
++            // iio_device_unregister() deletes the character device, disables
++            // buffers, clears `info` while holding `info_exist_lock`, and removes
++            // the remaining buffer sysfs state. Device removal also removes and
++            // drains its sysfs files. In-kernel read helpers that use
++            // `info_exist_lock` cannot race this `info` teardown.
++            //
++            // Any callback path not covered by those mechanisms requires a
++            // separate teardown proof before this abstraction can expose it.
++            unsafe { iio_device_unregister(self.indio_dev) };
++        }
 +
-+    #[inline]
-+    fn as_ptr<'a, T: ?Sized + KnownSize>(view: Self::View<'a, T>) -> *mut T {
-+        view.ptr
-+    }
-+
-+    #[inline]
-+    unsafe fn project_view<'a, T: ?Sized + KnownSize, U: ?Sized + KnownSize>(
-+        view: Self::View<'a, T>,
-+        ptr: *mut U,
-+    ) -> Self::View<'a, U> {
-+        // INVARIANT: Per safety requirement.
-+        I2cView {
-+            client: view.client,
-+            ptr,
++        // SAFETY: `priv_` was fully initialized in `build_device` via
++        // `pin_init::raw_try_init`. `drop_in_place` runs `T`'s destructor
++        // (including any pinned fields like Mutex). After that, `iio_device_free`
++        // calls `put_device` which decrements the kref. The underlying `iio_dev`
++        // memory is only freed when kref reaches 0.
++        unsafe {
++            let priv_ptr = (*self.indio_dev).priv_.cast::<T>();
++            drop_in_place(priv_ptr);
++            iio_device_free(self.indio_dev);
 +        }
 +    }
 +}
 +
-+impl FallibleIoCapable<u8> for I2cBackend {
-+    #[inline]
-+    fn io_try_read<'a>(view: I2cView<'a, u8>) -> Result<u8> {
-+        // By `I2cView`'s invariant, `addr() + 1 <= 256`, so `addr()` is at most
-+        // 255 and the `as u8` cast is lossless.
-+        let reg = Self::as_ptr(view).addr() as u8;
-+        view.client.smbus_read_byte(reg)
-+    }
++impl<'parent, T: IioDriver> Device<'parent, T> {
++    // All remaining fields are optional pointers or callback slots initialized
++    // to NULL via `pin_init::zeroed()`, which the IIO core checks before use.
++    const VTABLE: iio_info = iio_info {
++        read_raw: Some(read_raw_callback::<T>),
++        ..pin_init::zeroed()
++    };
 +
-+    #[inline]
-+    fn io_try_write<'a>(view: I2cView<'a, u8>, value: u8) -> Result {
-+        // By `I2cView`'s invariant, `addr() + 1 <= 256`, so `addr()` is at most
-+        // 255 and the `as u8` cast is lossless.
-+        let reg = Self::as_ptr(view).addr() as u8;
-+        view.client.smbus_write_byte(reg, value)
-+    }
-+}
-+
-+/// The `Region<256>` view is byte-addressed. Consequently, its generic
-+/// 16-bit operations reject odd command bytes and command byte `0xFF`.
-+/// Devices whose command bytes each select an independent 16-bit register
-+/// should use [`I2cClient::smbus_read_word`] or
-+/// [`I2cClient::smbus_read_word_swapped`] directly.
-+impl FallibleIoCapable<u16> for I2cBackend {
-+    #[inline]
-+    fn io_try_read<'a>(view: I2cView<'a, u16>) -> Result<u16> {
-+        // By `I2cView`'s invariant, `addr() + 2 <= 256`, so `addr()` is at most
-+        // 254 and the `as u8` cast is lossless.
-+        let reg = Self::as_ptr(view).addr() as u8;
-+        view.client.smbus_read_word(reg)
-+    }
-+
-+    #[inline]
-+    fn io_try_write<'a>(view: I2cView<'a, u16>, value: u16) -> Result {
-+        // By `I2cView`'s invariant, `addr() + 2 <= 256`, so `addr()` is at most
-+        // 254 and the `as u8` cast is lossless.
-+        let reg = Self::as_ptr(view).addr() as u8;
-+        view.client.smbus_write_word(reg, value)
-+    }
-+}
-+
-+impl<'a, T: ?Sized + KnownSize> IoBase<'a> for I2cView<'a, T> {
-+    type Backend = I2cBackend;
-+    type Target = T;
-+
-+    #[inline]
-+    fn as_view(self) -> I2cView<'a, T> {
-+        self
-+    }
-+}
-+
-+// SAFETY: The bound client borrow remains valid when the view is moved
-+// between threads. The view exposes only SMBus transactions, which use
-+// the I2C core's bus locking, and pointer projections that never
-+// dereference the encoded address as memory. `T: Sync` preserves the
-+// shared-view restriction.
-+unsafe impl<T: ?Sized + Sync> Send for I2cView<'_, T> {}
-+
-+// SAFETY: Sharing a view permits concurrent SMBus transactions, which
-+// use the I2C core's bus locking. The bound client remains valid for
-+// the view's lifetime, and the encoded pointer is never dereferenced
-+// as memory. `T: Sync` preserves the shared-view restriction.
-+unsafe impl<T: ?Sized + Sync> Sync for I2cView<'_, T> {}
-+
-+impl I2cClient<device::Bound> {
-+    /// Returns an I/O handle for SMBus register access on this I2C client.
++    /// Allocates an unregistered IIO device and initializes its driver data
++    /// in place.
 +    ///
-+    /// The returned handle provides fallible read and write methods for the
-+    /// SMBus command byte range (`0x00..=0xFF`). A command byte is a data byte which
-+    /// often selects a register on the device. The 7-bit device address is handled
-+    /// separately by the I2C core.
++    /// `parent` becomes the IIO device's parent. `name` supplies its name.
++    /// Only `INDIO_DIRECT_MODE` is supported.
 +    ///
-+    /// [`crate::io::Io::try_read16`] and
-+    /// [`crate::io::Io::try_write16`] on the returned handle reject
-+    /// odd offsets because the [`Region`]-based bounds check requires
-+    /// `offset % 2 == 0`. This model does not cover every SMBus register layout,
-+    /// including layouts where auto-increment or auto-decrement results in command
-+    /// bytes that appear unaligned. Use [`Self::smbus_read_word`] or
-+    /// [`Self::smbus_read_word_swapped`] for word access at an odd command byte.
-+    #[inline]
-+    pub fn smbus_io(&self) -> I2cView<'_, Region<256>> {
-+        // INVARIANT: The view borrows this bound client and covers the 256-byte
-+        // SMBus command region.
-+        //
-+        // The provenance-free pointer encodes a command offset rather than a
-+        // memory address. Its initial address is zero, and the region metadata
-+        // supplies the length used for bounds checks. Projections select command
-+        // offsets; SMBus accessors extract those offsets without dereferencing
-+        // the pointer.
-+        I2cView {
-+            client: self,
-+            ptr: Region::<256>::ptr_from_raw_parts_mut(core::ptr::without_provenance_mut(0), 256),
++    /// Returns `EINVAL` if `modes` is not `INDIO_DIRECT_MODE`, if the
++    /// private-data size or channel count cannot be represented by the
++    /// corresponding C type, if `T` is zero-sized, if the channel list is
++    /// empty, or if the private storage is not suitably aligned.
++    /// Allocation and initialization errors are propagated.
++    ///
++    /// Call [`UnregisteredDevice::register`] to register the device.
++    pub fn build_device<E>(
++        parent: &'parent device::Device<Bound>,
++        name: &'static CStr,
++        modes: u32,
++        init: impl PinInit<T, E>,
++    ) -> Result<UnregisteredDevice<'parent, T>>
++    where
++        Error: From<E>,
++    {
++        if modes != INDIO_DIRECT_MODE {
++            return Err(EINVAL);
 +        }
-+    }
 +
-+    #[inline]
-+    fn smbus_read_byte(&self, reg: u8) -> Result<u8> {
-+        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
-+        // pointer as guaranteed by the type invariant of `I2cClient`.
-+        // `i2c_smbus_read_byte_data` accepts any u8 command byte.
-+        let ret = unsafe { bindings::i2c_smbus_read_byte_data(self.as_raw(), reg) };
-+        to_result(ret)?;
-+        Ok(ret as u8)
-+    }
++        let modes = c_int::try_from(modes).map_err(|_| EINVAL)?;
 +
-+    #[inline]
-+    fn smbus_write_byte(&self, reg: u8, value: u8) -> Result {
-+        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
-+        // pointer as guaranteed by the type invariant of `I2cClient`.
-+        // `i2c_smbus_write_byte_data` accepts any u8 command byte and value.
-+        let ret = unsafe { bindings::i2c_smbus_write_byte_data(self.as_raw(), reg, value) };
-+        to_result(ret)
-+    }
++        let priv_size = c_int::try_from(size_of::<T>()).map_err(|_| EINVAL)?;
++        if priv_size == 0 {
++            return Err(EINVAL);
++        }
 +
-+    /// Reads the 16-bit SMBus word value returned for a command.
-+    ///
-+    /// Wraps `i2c_smbus_read_word_data`. The `reg` parameter is the SMBus
-+    /// command byte (`0x00..=0xFF`), a data byte which often selects a register on
-+    /// the device. SMBus transmits the low byte first.
-+    ///
-+    /// Use [`Self::smbus_read_word_swapped`] for devices that transmit the
-+    /// high byte of a multi-byte value first.
-+    ///
-+    /// Returns `Err` if the bus transaction fails, for example because of a
-+    /// NACK, arbitration loss, or timeout.
-+    #[inline]
-+    pub fn smbus_read_word(&self, reg: u8) -> Result<u16> {
-+        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
-+        // pointer as guaranteed by the type invariant of `I2cClient`.
-+        // `i2c_smbus_read_word_data` is safe to call with any valid client
-+        // pointer and any u8 command byte.
-+        let ret = unsafe { bindings::i2c_smbus_read_word_data(self.as_raw(), reg) };
-+        to_result(ret)?;
-+        Ok(ret as u16)
-+    }
++        // SAFETY: `parent.as_raw()` returns a valid `struct device` pointer.
++        // `iio_device_alloc` allocates an `iio_dev` with `sizeof(T)` bytes of
++        // private data. Returns NULL on failure.
++        let indio_dev = unsafe { iio_device_alloc(parent.as_raw(), priv_size) };
++        if indio_dev.is_null() {
++            return Err(ENOMEM);
++        }
 +
-+    #[inline]
-+    fn smbus_write_word(&self, reg: u8, value: u16) -> Result {
-+        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
-+        // pointer as guaranteed by the type invariant of `I2cClient`.
-+        // `i2c_smbus_write_word_data` accepts any u8 command byte and u16 value.
-+        let ret = unsafe { bindings::i2c_smbus_write_word_data(self.as_raw(), reg, value) };
-+        to_result(ret)
-+    }
++        // SAFETY: `indio_dev` is non-null and was just successfully allocated by
++        // `iio_device_alloc`. Accessing `priv_` yields a pointer to zeroed
++        // memory (kzalloc'd) sized for `T`.
++        let priv_ptr = unsafe { (*indio_dev).priv_.cast::<T>() };
++        if !priv_ptr.is_aligned() {
++            // SAFETY: `indio_dev` was allocated by `iio_device_alloc` and `priv_`
++            // has not been initialized, so no destructor needs to run.
++            unsafe { iio_device_free(indio_dev) };
++            return Err(EINVAL);
++        }
 +
-+    /// Reads a 16-bit word from an SMBus command and swaps its two bytes.
-+    ///
-+    /// Wraps `i2c_smbus_read_word_data` and applies [`u16::swap_bytes`] to the
-+    /// result. The `reg` parameter is the SMBus command byte (`0x00..=0xFF`), a data
-+    /// byte which often selects a register on the device.
-+    ///
-+    /// SMBus transmits the low byte first. This method swaps the returned bytes
-+    /// for devices that transmit the high byte of a multi-byte value first.
-+    ///
-+    /// Returns `Err` if the bus transaction fails, for example because of a
-+    /// NACK, arbitration loss, or timeout.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```no_run
-+    /// use kernel::{device::Bound, i2c::I2cClient, prelude::*};
-+    ///
-+    /// # fn test(client: &I2cClient<Bound>) -> Result<u16> {
-+    /// // Read a word from a device that transmits its high byte first.
-+    /// client.smbus_read_word_swapped(0x0c)
-+    /// # }
-+    /// ```
-+    #[inline]
-+    pub fn smbus_read_word_swapped(&self, reg: u8) -> Result<u16> {
-+        self.smbus_read_word(reg).map(u16::swap_bytes)
++        // SAFETY: `priv_ptr` is aligned and points to exclusively owned storage
++        // large enough for `T`. The private data remains at a fixed address in
++        // the separate IIO allocation until it is dropped. On initialization
++        // failure, the error path only frees the allocation.
++        let init_result = unsafe { pin_init::raw_try_init(priv_ptr, init) };
++        if let Err(e) = init_result {
++            // SAFETY: `pin_init` guarantees partial-init rollback internally.
++            // `priv_` memory was not fully initialized, so we only free the
++            // container without running `T`'s destructor.
++            unsafe { iio_device_free(indio_dev) };
++            return Err(Error::from(e));
++        }
++
++        // INVARIANT:
++        // - `indio_dev` points to an allocation returned by `iio_device_alloc`;
++        // - this wrapper owns one allocation reference;
++        // - its private storage contains one fully initialized, pinned `T`;
++        // - `_parent` records the bound parent borrow used for allocation;
++        // - `_data` records ownership of `T` and the unregistered typestate;
++        // - registration has not succeeded, so `registered` is false.
++        let device = Self {
++            indio_dev,
++            registered: false,
++            _parent: PhantomData,
++            _data: PhantomData,
++        };
++
++        // SAFETY: `priv_ptr` points to the initialized `T` owned by `device`.
++        // It remains valid for this shared borrow.
++        let channels = unsafe { (*priv_ptr).channels() };
++        if channels.is_empty() {
++            return Err(EINVAL);
++        }
++
++        let num_channels = c_int::try_from(channels.len()).map_err(|_| EINVAL)?;
++
++        // SAFETY: `priv_ptr` is now fully initialized. We set up the IIO
++        // device fields:
++        // - `name` and `channels` provide static storage references.
++        // - The caller of `register()` must uphold the publication lifetime
++        //   requirements for module-backed metadata and its referenced storage.
++        // - The reference to `VTABLE` is promoted to static storage.
++        // - `modes` was checked to be `INDIO_DIRECT_MODE`, so registration
++        //   does not expose unsupported buffer or trigger paths.
++        // - `T`'s `IioDriver` safety contract guarantees that the channel
++        //   specifications and their referenced storage satisfy the IIO
++        //   core's requirements.
++        unsafe {
++            (*indio_dev).name = name.as_char_ptr();
++            (*indio_dev).info = &Self::VTABLE;
++            (*indio_dev).channels = channels.as_ptr();
++            (*indio_dev).num_channels = num_channels;
++            (*indio_dev).modes = modes;
++        }
++
++        Ok(UnregisteredDevice { device })
 +    }
 +}
++
++impl<'parent, T: IioDriver> UnregisteredDevice<'parent, T> {
++    /// Registers the IIO device.
++    ///
++    /// The returned owner unregisters the device when dropped.
++    ///
++    /// Dropping the returned [`Device`] calls `iio_device_unregister()`, which
++    /// drains sysfs callbacks (`device_del()` / `kernfs_drain()`) and clears
++    /// `indio_dev->info` under `info_exist_lock` so synchronized in-kernel
++    /// `read_raw` consumers cannot race private-data teardown. Note that some
++    /// preexisting C `inkern.c` metadata helpers do not take `info_exist_lock`
++    /// or a reference on `driver_module`; this abstraction relies on the same
++    /// module-lifetime assumptions as C IIO drivers.
++    ///
++    /// # Safety
++    ///
++    /// The caller must guarantee all of the following:
++    ///
++    /// - The returned [`Device`] must not be passed to `core::mem::forget()` or
++    ///   otherwise leaked; its destructor must run before `'parent` ends and
++    ///   before any resource borrowed by `T` becomes invalid or unbound.
++    ///   Note that some buses (such as I2C via `devres_release_group()` in
++    ///   `i2c_device_remove()`) release bus-managed devres resources during
++    ///   `remove()` before `post_unbind_rust` drops driver data; drivers whose
++    ///   callbacks rely on such resources must ensure the [`Device`] is
++    ///   dropped (or access revoked) before those resources are released.
++    /// - `module` must be the module that defines `T`, its `IioDriver`
++    ///   implementation, `name`, and the channel specifications returned by
++    ///   `T::channels()`, and the module must not be unloaded while this
++    ///   registration remains active (i.e. the returned [`Device`] must be
++    ///   dropped during driver unbind / module exit).
++    /// - No other code path may unregister or destroy the underlying `iio_dev`.
++    #[inline]
++    pub unsafe fn register(
++        self,
++        module: &'static ThisModule,
++    ) -> Result<Device<'parent, T, Registered>> {
++        let Self { device } = self;
++
++        // SAFETY:
++        // - `device.indio_dev` is fully initialized and owns its allocation reference;
++        // - its parent remains valid through the borrow recorded by `device`;
++        // - name, channels, modes, and the read callback have been installed;
++        // - the caller upholds this method's publication and lifetime requirements.
++        to_result(unsafe { __iio_device_register(device.indio_dev, module.as_ptr()) })?;
++
++        // INVARIANT:
++        // - `__iio_device_register` succeeded exactly once;
++        // - ownership of the allocation and initialized `T` transfers from
++        //   `device` to `registered`;
++        // - the parent borrow and private-data ownership are preserved;
++        // - this wrapper exclusively owns unregister, destruction of `T`, and
++        //   release of the allocation reference;
++        // - `registered` is true exactly while that successful registration is
++        //   owned by this wrapper.
++        let registered: Device<'parent, T, Registered> = Device {
++            indio_dev: device.indio_dev,
++            registered: true,
++            _parent: PhantomData,
++            _data: PhantomData,
++        };
++        forget(device);
++
++        Ok(registered)
++    }
++}
+diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
+index 1ab41129d557..ebd22ebdf796 100644
+--- a/rust/kernel/lib.rs
++++ b/rust/kernel/lib.rs
+@@ -85,6 +85,8 @@
+ #[cfg(CONFIG_I2C = "y")]
+ pub mod i2c;
+ pub mod id_pool;
++#[cfg(CONFIG_IIO = "y")]
++pub mod iio;
+ #[doc(hidden)]
+ pub mod impl_flags;
+ pub mod init;
 -- 
 2.50.0
 
