@@ -1,98 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796170887;
-	b=EhBLlismYd3iIoPeWUZPQ5eDc2E6cvZ8qsIRsd+XCLRitXiIEHFkOLRZpMZIgZz1IIQE
-	 KVA7vlwKNDm7N4AJhJk3zlmr3xHFqV0/VMur0IMX1x5fOLrko5wogM6Qk+qLaoAyVUw/2
-	 WutWBOcDRj9mM9En/2ZR4KJyJ0ig1Q4gj+w9Ie+9vF58ur1XsRg7C8Js3fi/9IgbVD33V
-	 a8WP8YP4Asv0/0odoekDrCvQPG14VvtG4p6LCcBiNx98JZJ8isYLHLMROeeQYKsfaFwed
-	 lAtXPh/mPvmKtWM74GgPnHIvmPZ4JX+u2KAO6HAbvVQdihXpNUgF0eot9wdZ7cCGLRg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170887;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=8hulmioixsZGn2GTTl323wZJ8kD7NhHaUMycAee2FBo=;
-	b=pF2AsZASrX3oU6flPKytIljII09pf0ridkKql4ibR4Gh5jpSCGR/rt5WvE9LM5GNdOfK
-	 g68muZ6f/gbERge057zdpc/PJixE/MBB4pjfG2zTVqMFCnUElmfDJI32SO2tKb+UkoMBM
-	 IIxlYBDTrFh+GBCwM9afzhktRfxKKss9eQOJZVmhs4PuW106H0dwM+AbLTbs+JWFSIM9R
-	 gv3EDItiOQsmb7ov/mAG0WipxVEiON8o3Orp+i1JNx0Iub7uhP/rludgrabK4Hv9CTkh9
-	 VTcmqh8S7d8cucfzf/0G04D5bddzJoi3GLf1QKuWi0J/Zkhdsne8iCuaZBjn4Tnue8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=j+fNq0tD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.66
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012066.outbound.protection.outlook.com [40.107.200.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796171330;
+	b=AKwhKXPlCKH0vi4MQ45+XFF4UWearmhL4upX1Wyq3hNUFedfHFLeRnpQ4qrYuxbUGC30
+	 05S2+oy2Xy13PWVzda0U2Gw/DXR3jjaTJDIXM4hiGNm3w4p5UCUWaJc42S1Weqeutffir
+	 tOIB3D4R71HNqXhvqReHwikk6LcNUF3ynRaXK0gRpAjuPHTvGkBU9V8vs3satvChP0LSL
+	 cO46h7jSkiGMj1eg7dj5ZHaBUIslwtqxBXQadDMGnKpEOlhNj32tog4ZC9aIoFKE2CyYU
+	 gnCmA34ugft+VE8BZ6nG1IMIveeogsvEKb2q8iLKxiF1LtBVjcxDnv4Dg/BrxTKtUnA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171330;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=H/jwEBfYCYn7M0YSsdA0/wwMJEZQekuoy11kZpUH0TM=;
+	b=VoKuDjA1gVBf0ebkmsJ2bYLEM9HKYlxnih1ADYGZqvz+t6451Y+BaIaT0c6RATVyepxG
+	 HsiRYCLDy0frbpLMAgRtvgIFEnlCL4ahOgEMjaxE0y/kiEXVMeYEtYkV2JFS41IueqBQL
+	 Sl8AGfQqM6+337XpZawuxQ2N/Ani23IqTPjKOmyavGhtPfHwuqMPewOMwbMyVmHCe4JxR
+	 eOHko7G+PFCDa0iTCohaRh5lcq7LsLmfg8QZhnG0xtNgjC783a7ZDGHC5SyvFIozSVNz2
+	 4jgtymSjIbNOnRk/btNZvgV//Npcdk3XmatJ8k43u2J6JUJR1fhWlmpUpPrs0e9R71g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uci.edu;
+	spf=pass smtp.mailfrom=uci.edu;
+	dkim=pass header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=DoTJNNA+;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0244606A31A;
-	Wed,  2 Dec 2026 00:21:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0244606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58FDA606A31A
+	for <rust-for-linux@vger.kernel.org>; Wed,  2 Dec 2026 00:28:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58FDA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uci.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uci.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=j+fNq0tD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GTmUAWBw1YzfLU0sGGg+EnjYETv8tMM9E0HJpMF3A0ET8e0Z3ITT+TuTVzIT+oODmWLiLV6K5oz8GWTwNiMqQUxdrbY8YHPgnkhtJDAYrACdFjfzFI0jC27N17s8vV1YOrPT4fvtB1jcHNVD9uAYW+uCaLujHvpmX89NLKK5f8YG6JqwKp5cbIxl3/O2z2sd/npgE6jWUP2bF/vdMpRUs6MRLOprMLacBymHh9ecnF17VwGlHahk1DXXHf4MsTAbe7wxAxS2c7CrbJCT/9OrWuYJH/o+9gTCSZbRx5ud2F0CwRxUkUIE3qAldpnmjAImOMPmpKOMQQyStMV+idHMlQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8hulmioixsZGn2GTTl323wZJ8kD7NhHaUMycAee2FBo=;
- b=XpyFhTxo+/MmSBg+sn09a6lzPa0FZw1SXkoP8zCIyq0e1Ut3m720JnMfrIkiWqJ1138h6YFE1rfIhJDCkvjTJm71uwKs1VttgeqM8zg9+ivmo+qH55XzrFDZrkRga/evqX3io3VV7xaXn3l1bAEes6TZYveqTQhXrB/5z6wuK2gqshrqalZZ7270CWHOibir3BUEEMwj5Q0hFdNh7V4xw4QfUFzph1ZIP9aHXs67DWxWI3Mn9Xo3tvEb4+BjqaBw88/5U+gkXZNZY+XoN6HdbNDwv3TrvWUfM6HdR7OPVlBKOw5QM1AScnETXoTCiABI231tXDZ8enHgZdDetPyrgQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8hulmioixsZGn2GTTl323wZJ8kD7NhHaUMycAee2FBo=;
- b=j+fNq0tDM1DApAmXVaEsqa5BOXbXojRFlnuLZf/jhQOETSy6Lq2sr2OV5N94EC5kc+6OcCr2ihpKJ8MGbxi2VOEodoRNuTaOA18fT5JaHW/RDGeLjxvbqINTnTBmRhMeOnOwktPfN/GwF/gmdi5mzJfnz61P7iTCMfHgFbO7lG+bHmwJ0gblBSpAfaMcm9Pe4XxC4+vVMZdEnB2I3ZaTMeTwMODpylAmNzo7Fj0Broa7o9/uzvIw3N5avD7v3nsmBFW3oum9uTsbhyasbRPgv/BZ2dsqvF4pSZkkhwiEICnbyuO8ir/YXC27+y8KLEnbhwZ9klueBqMfqrbfBfoOJw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by DSVPR12MB999191.namprd12.prod.outlook.com (2603:10b6:8:496::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
- 2026 00:21:22 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Wed, 2 Dec 2026
- 00:21:22 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 09:21:19 +0900
-Message-Id: <DN9TFQTNX1MR.1PSGP4CSESEFF@nvidia.com>
-Cc: <a.hindborg@kernel.org>, <airlied@gmail.com>, <aliceryhl@google.com>,
- <bjorn3_gh@protonmail.com>, <boqun@kernel.org>, <dakr@kernel.org>,
- <daniel.almeida@collabora.com>, <gary@garyguo.net>,
- <linux-kernel@vger.kernel.org>, <lossin@kernel.org>,
- <rust-for-linux@vger.kernel.org>, <simona@ffwll.ch>, <tamird@kernel.org>,
- <tmgross@umich.edu>, <work@onurozkan.dev>, <yury.norov@gmail.com>
-Subject: Re: [PATCH] rust: bitfield: add conversions to Bounded of matching
- width
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Miguel Ojeda" <ojeda@kernel.org>
-References: <20261127-bitfield-conversions-v1-1-2f0b127c0857@nvidia.com>
- <20261201211840.12778-1-ojeda@kernel.org>
-In-Reply-To: <20261201211840.12778-1-ojeda@kernel.org>
-X-ClientProxiedBy: TY4PR01CA0100.jpnprd01.prod.outlook.com
- (2603:1096:405:378::6) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	dkim=pass (2048-bit key, unprotected) header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=DoTJNNA+
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a2af4c8d00so1559063c88.0
+        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 16:28:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=uci.edu; s=google; t=1796171329; x=1796776129; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H/jwEBfYCYn7M0YSsdA0/wwMJEZQekuoy11kZpUH0TM=;
+        b=DoTJNNA+CYUGnH3GaGxiUZzFr6N5BkQTbzy8USj2msL9KDsAwMt4ex31lAtzlQ+lsj
+         9Efnk2tjeBYAjRIzgGJLfC1WpIy35+Dn1hStAx2/Cd/HNZamvAoC+dOIBY+RpIVVhoNW
+         2EX6Y0jhXMvqll6jEY0InYO4mTVWu02+yVTOuX5cYDPltTnbnW6lpsX77cTjiAleWffU
+         xnegWPofGkJLmIprFKNGDoI3HPl+Zf/VuAofih2Y9zw4aKZ6GoBQhlX4Eha39whPnoTd
+         Zfb062nqaw8DHb088FaDzH225JenV0ArFyzgH/FJ86JmN4W9C1gV6g66NSMTv0V167Kq
+         TINQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796171329; x=1796776129;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H/jwEBfYCYn7M0YSsdA0/wwMJEZQekuoy11kZpUH0TM=;
+        b=QQ94qf9F830me2WvFdtRm/x819ftMDMcjHvtZJ4p3zZz+Xl7slsItNu552vR/RPqGx
+         OaQ5A5kfKQl638AVbnAlgBtjReVE+LeRgmhrF2187+aVPlHVsT+MoyiKtd3ZaaU11y7L
+         2CZ7K+A5SkAx2hcWtWNvabQtSHlRAKD0yHwilOzVkK3tTxc4vs0fU+7aujZAhbJHfOle
+         SPp/tQ1UhSggQQ/MJIdqw+ogMqrHLj689ByDKRjrel7p8N2i+NkcPjLojE6qw8p5aes5
+         SQwITFtI3ioAFXebXIWsDxCTlzxGA+PqMk9JKAU1hc6ZZwZkhA5BmU3LWyL0IFVfG6DI
+         J79A==
+X-Forwarded-Encrypted: i=1; AL+hErEXcjofyxrNgMbV7fsGyZ57x+gCFQJTl5PON9q9S+QOdoTe6Q4MQZNj/ucOK/2+67+Lq0nOn5Q47G3CHhwEsQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9yhESbi5EXwiY5vyl9eXX4KcteyixW6mftdfpo4bv8J7YklPXp
+	+b+flrWOZrQgozbenrNf7YVZQmu4idYpboYkbKt05beEnhQTXCBpkhsnnRErCCx0BUs=
+X-Gm-Gg: AZFdTZc0C0C6LW4HlbEAVw5hTPjZXYct1h4iE139wnNn31jCdWfmvrNJOHIHQDxj4uz
+	rNi3bdSuaouFLdmIWM3JdPRLajf7yV1xsDIDtobGFFBTc0kHTexl6fOJWqQal8bYwral2PATA5u
+	thVLgQrVHUrsqxR/wkxKbRxOkjECNLLa4uIRREj0EAXJb2ZUjLgomZWfLOGfPprPS7hZXAS9qVw
+	2km+nIwH+xA1IzzUBXyNW0WKPx/ZM6YEk0SJGKOd9JRUqYFT/LMmTLiYQ8FZeMdPRS4mnxB0YEV
+	MKUjPJSyQc4kS7mqwFEvz7GEjSCkKbG28S6GF4W4jvwRJ3RZ/heETvwJ8owfDk8/Lx9cF6SfgxX
+	viHvb6cC2z/7u4/MxwcAcHyMeEn9Z0C0eeYBOyRTdAMAW157VrETOHcUZu1gd2NSV41L9RowKs0
+	l+j3uvSFu1pL/DlvbRa3Zp9035cKvii5+TDSyPJKFAbFIuSBKyP+yOkaulyCi9WlwH+aBKB74Rc
+	49ZWHJnpcZJDiSeG2+imKJ6E9iqz+z898lQLuxf5w1A0R2wuG3VSFsVttGu+OyLr7LUtqSCdibi
+	sGEqZPjNsLbzWNBQ0EsM8WO44LtRPZto6GXh5ycX5+MlnjpxU5ZzPLm5RvdiLO49C3O/
+X-Received: by 2002:a05:7022:23aa:b0:1b0:166c:6a94 with SMTP id a92af1059eb24-1b5568e5983mr50198512c88.28.1796171329476;
+        Tue, 01 Dec 2026 16:28:49 -0800 (PST)
+Received: from guest1.. (charm.ics.uci.edu. [128.195.4.118])
+        by smtp.googlemail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm138884772c88.14.2026.12.01.16.28.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 16:28:49 -0800 (PST)
+From: Priya Bala Govindasamy <pgovind2@uci.edu>
+To: rafael@kernel.org,
+	viresh.kumar@linaro.org,
+	ojeda@kernel.org,
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
+	dakr@kernel.org,
+	daniel.almeida@collabora.com,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev,
+	nm@ti.com,
+	sboyd@kernel.org
+Cc: linux-pm@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	ardalan@uci.edu,
+	zhiyunq@cs.ucr.edu,
+	dzueck@uci.edu,
+	pgovind2@uci.edu
+Subject: [PATCH 0/1] rust: cpufreq: Add Send bound for Driver::PData
+Date: Wed,  2 Dec 2026 00:28:47 +0000
+Message-Id: <cover.1796073594.git.pgovind2@uci.edu>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -102,110 +114,234 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|DSVPR12MB999191:EE_
-X-MS-Office365-Filtering-Correlation-Id: f9dcddeb-6ae4-4332-63d3-08df500a318c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|23010399003|1800799024|366016|376014|7416014|11063799006|4143699003|18002099003|22082099003|261026121527099003|10067099003|56012099006|261028144727099003|261022105027099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	jusQQRzuMuzyWO52EU/yGaunGWjGi2ZbIxuBk22bMFOgnje8rv8Vx7oxXvv40iWZOU6JesUw8zy0XxvjAADQn0uYKcOdWI0xyxHwCsM/zSCsQ49AvzNSK1EHgZk95vlL8pA6BzZmUEQgRjZEpVMrU4nUNbJNrzONLknB1fWGaMUWIVAeBaNZRh6RELkdYioZ8cRkBMWI+mmCEp6lLD+Xj1SagnZeLNX82Xg4Nf050rGY5lkiApTx9C3OcWmUqQ+nH/6FMBgIZQpH8bCCF6CnP5UK5v40yPuv7aiTKvPxfHKtz3boQo+CYVMidNorV5d6haPsVSb3NiRnsY6I3Q60AhYZxmKb5jo/eI/VVx8mp7e+MJC8A4G9+vVUIZ5y0qLfitpcpO4Bab/nH1TjHr9AwtkFmtBMdZJUSslAhBroYiQ3PaAGEvoZ/wglDDfdv5vtd/0w0U0n68eesMYvKP1riVpfzDOmzMnglVr5WlCl9Sjlh8aNYnWrkZoxemfSGAYOOZk1ulHbpSNq4l06tG1vHu0aPC3ruIMMGPqwzEpbq5inD6GVJNQD719Q7dJ68Ofd5kdCxkrKuVYL3iGVj05jxzpjkdVySjkXZFw7Qun4MrHbW0gDLi97i1wVgbXrBl3sQZ6LiwGnLPY4bOTIErLxAwJRdIAMPcUlPaXhBQJh1HI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(1800799024)(366016)(376014)(7416014)(11063799006)(4143699003)(18002099003)(22082099003)(261026121527099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cUJyekVZRjRKS1cvT1dyTit3ZDZMTUNXcmQ2MEk4Y2RHQlJJV0Uwd2lZY3ZD?=
- =?utf-8?B?bXcxV1l3T2tGTXhGQWhYMWJ5VFFtalNRSW05VVBCNG4vZmJDeCtFRzU3dW9a?=
- =?utf-8?B?Nk9mSW9EeU82eHV6RTZHbjBXV2k0cVVmVjNTSkFtRm9QclphODlWRFAvWjRy?=
- =?utf-8?B?T3ZjNVpORnM2R29GdWxjdWxtNHJka2ZRZHphakVnRHc1VEtEMElFTDJOMnlj?=
- =?utf-8?B?YXJXaW1iOUZTazM5RUp5dHlzTHV0Nm45a2M5TkZEMTcvUXBGbU55Yzdhanh2?=
- =?utf-8?B?S1FlOGRUNjJ1blVkRWZXcHlsRURrWkpoQ2ZydVRDWGdsOHdjanc3VnVTamFt?=
- =?utf-8?B?U1RoZ2hqWFBiMWRrTFI2SDlrRmFFeS92WitSMHdFNHdxWFZTK1hUbEFXR09S?=
- =?utf-8?B?YWUzNEtXbW0vZkhvWkMyL1dnZHFQak9SNk95MTBVMUtRNStsM0NrOUI3S3Aw?=
- =?utf-8?B?cGREWmNCOWFLOXNQbzVpbXpONWtsL0o5eW5qcmM3VnpOTEt0dmg5QURtdU9u?=
- =?utf-8?B?ajZPc0ZNQmZBbnBaWXl6REw1Y3pBQ291c0lSVlhrd2ZoaWtmbkcyK0xIMkxI?=
- =?utf-8?B?REl3ZThsWEN2Z0hrK1JoYjBEOENtbTVpRUZQclY5ajRhbmZDUGZSMUs2Q0tF?=
- =?utf-8?B?RXVkRXlxZndhdk5HcEE5VTYzaDlVa29mRmtaUkdMN3Evb0prLzZrRE82RmhQ?=
- =?utf-8?B?MDRiWi9MekVQZmx3eklNaitxVHp2V3FIREVRNldUSHZPdEQvdWlFa0hHbnA1?=
- =?utf-8?B?d21iSVBLbTg3MytaQ2NBc2U0QmtQclQvQ3JscGxKeGtOK0lWa1prSjh1Zmpw?=
- =?utf-8?B?czlQdUovR2U4TVpTRkhCSDFsaFVMYXFVbnUyd2xBeEIrL29ndXJvOGpiNmxH?=
- =?utf-8?B?TUJiVVNBT3lQZjV0d2lhdTl0d2JoVXFUakJaMUhJTk04RDNKYzRhZURhVkx2?=
- =?utf-8?B?YWxoQlJ0dS9yWm42emFsTGFvV2hwNlNvRTYvbmI4Znd4MUdnbTFPK0ZDS290?=
- =?utf-8?B?ei9hQzJDV2w1eGF1MFFmUXNrMW9tZ0taMWU1RVpjSGppay9xTVZDQlpER1Zm?=
- =?utf-8?B?S1VPZFk5T1cxaFRPOGdoNGlUc1JYVW5nZnZPL3g5RTB4ZnY1SzhRSkk4dEMv?=
- =?utf-8?B?NUZMYTcyZlorZ3NzZ1V0WldkT2pZMnRrbitXMlBKdGhuazhLZWNhMTNxVEtR?=
- =?utf-8?B?cEJTNTc4dkpxaGpIdk1kMjg5TC93R2JNZzRSYjdHUTNvejRZQzh1RmFZdk1H?=
- =?utf-8?B?ZHJ0Z0lWYVV1dXN4eFpRZC9yNENpQlhVS1IxU01yREhKbG9GWTlMRFdkajE5?=
- =?utf-8?B?TGZqb3pnODJXNWV4TW1SNERVS2F6NW5kYTdQMCtObXZNNWJpUnJjVEkyT1VF?=
- =?utf-8?B?WTZrclZwZnVDT1U2RnBpQ29Sdmg1STBIbmFuT2lFUFNINWZHc2VCS3VZTWlE?=
- =?utf-8?B?ZlVzcTYraDE0a0R4ZUJCZU5IZUNUTzVPT2UvV2ZsRElWNk5pc2lidThuWjdN?=
- =?utf-8?B?bTBIQUx4OHlQWmw1VEo4WnVLWVNBMWlXZ2ZXNWlHSGpQKzFLTWVaSngxNTh2?=
- =?utf-8?B?QTZWdk9QYXRBRFBZNFc3QS91T1RIZnRVajlHOGVueWtWT0VzQzBQZ040RVpZ?=
- =?utf-8?B?aDRnSkxZQi83OTMrUU51Q283bjZXZldFQ0F3eGRNb0J5cHNYbU9xR2N6eHpK?=
- =?utf-8?B?T28waFBabjZxMkhLUkcrM0pvZUFMWUpTZk1sUXQwUERldzhrWFBNZlYwWnVx?=
- =?utf-8?B?UG8wejFRQU5iNWNpa0N3aGNCYkRrVnZhVXgxV1Z4NUZiQkZJVXVrNnpXVEVw?=
- =?utf-8?B?dVdHQjlDc09Xc2I4VjNUcmNibE96STFmQWFtVm94KzJoQTBSU2ZuYlJKaUtH?=
- =?utf-8?B?anVGZk15MUVHVFBQc29ZR3MvNDNGb1AyL2dLOXJlMERZVHNDRFE4ZzFhQU1y?=
- =?utf-8?B?TlAyakZ6VVRwT2VhM3owVWJVNExzdmNRZDg1UFNtT1VMRHBTWEU2YWZnbVdj?=
- =?utf-8?B?YzNlT1NjbTBXM3B2ODNIdWxRQm9OSml2N0JkRmtneWtNSmYxZ0FJQjQ0OXBj?=
- =?utf-8?B?eE1Va3p2L3ZlV2FZck9KWHBIa0dyOFZhQ25hQ2NROWt4RXBIdzJ0dVVPOGpP?=
- =?utf-8?B?b2FmbWMxRVVMTnB0UW9HZDlpdVBpdk5vYlhOZW50cEVFbktNQzFXOVI5aHNR?=
- =?utf-8?B?Vy9HVUxBTG9xc1M4aXdZSnFMVi9lYWdEcnZNMVdkQ0YyMTZRUnpBTlJUbjR0?=
- =?utf-8?B?S3FrclFITTBoNG9GWFVRNVFWbGdiaTdXaGw5OFkxUXZIa2xodWNicDB2SXZ6?=
- =?utf-8?B?L1BRamNTeWp3WDlZTnQxaFVtQnhyVlZET0ZkcmJHQ1ZGM3VzZnRlVWhZMysx?=
- =?utf-8?Q?0CRtXxnxz/HEowPijRsP2WiYVfd8c3B1ijGOEHtM1GKlm?=
-X-MS-Exchange-AntiSpam-MessageData-1: V/aY1h86xCT+Tg==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f9dcddeb-6ae4-4332-63d3-08df500a318c
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 00:21:22.4189
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wsgngibpWd1EQIrmKo7JRgwFu8oeurP7ivB6LWSURW4E9QYoRjAHnYzT4L5rZxEoSvBqdd7dfgNzx8ViqDuoLg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB999191
+Content-Transfer-Encoding: 8bit
 
-On Wed Dec 2, 2026 at 6:18 AM JST, Miguel Ojeda wrote:
-> On Fri, 27 Nov 2026 21:05:40 +0900 Alexandre Courbot <acourbot@nvidia.com=
-> wrote:
->>
->> `From`/`Into` implementations already exist between a bitfield type and
->> its storage type, but these are not enough to support nested bitfields,
->> since every field is a `Bounded`. This resulted in some ad-hoc
->> implementations to enable this kind of declaration:
->>
->>     bitfield! {
->>         pub struct Version(u8) {
->>             7:4 major;
->>             3:0 minor;
->>         }
->>     }
->>
->>     bitfield! {
->>         pub struct Id(u16) {
->>             15:8 vendor;
->>             7:0 version =3D> Version;
->>         }
->>     }
->>
->> Generate these conversions automatically through the `bitfield!` macro,
->> as these tend to be useful.
->>
->> Tyr had such ad-hoc implementations, so remove them to avoid conflicts.
->>
->> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
->
-> Applied to `rust-next` -- thanks everyone!
+Dear Linux kernel maintainers,
 
-Note that this is going to create a merge conflict with `drm-rust-next`,
-some of the Tyr code has been updated concurrently. It's a single one
-though, and taking "theirs" should solve it, so more trivial than I
-expected.
+We are developing a tool called FerroLens to detect potential unsound
+behavior in Rust code in the Linux kernel. The tool internally uses an
+LLM to detect bugs. We then perform manual analysis to verify these
+reports. FerroLens reported the following bug in rust/kernel/cpufreq.rs:
 
-Which makes me think, there are more patches affecting `num` than I
-initially expected, would it help if I maintained a tree and sent you
-PRs, timed to avoid such conflicts when possible?
+`Driver::PData` is required to implement `ForeignOwnable`, but currently
+is not required to implement `Send`.
+
+The `Registration` type is `Send`. During registration, the `init_callback`
+obtains `PData` and transfers it to the C-owned `cpufreq_policy`. While
+`Registration` does not itself directly contain `PData`, moving the
+`Registration` to a different thread could then allow the other thread to
+run `Registration`'s `Drop` implementation. The `Drop` implementation
+calls `cpufreq_unregister_driver` which may invoke Rust's `exit_callback`,
+which can lead to gaining ownership of the `PData` on another thread and
+passing it `Driver::exit`. Therefore, `PData`, a type which may not
+implement `Send` could be accessed from a different thread and potentially
+dropped there. This is unsound.
+
+Below is a PoC kernel module that demonstrates the issue. `SampleDevice`
+is not `Send`, due to the presence of the `NotThreadSafe` marker, but is
+used as `Driver::PData`. This module registers a cpufreq driver and then
+moves the registration to a worker thread. The worker thread then drops
+the registration, which invokes the `exit_callback` and accesses the
+`SampleDevice` instance from a different thread, which is unsound.
+
+---
+  use core::sync::atomic::{AtomicU32, Ordering};
+  use kernel::{
+      cpufreq,
+      macros::vtable,
+      clk::Hertz,
+      sync::{Arc, Completion},
+      str::CStr,
+      workqueue,
+      prelude::*,
+      types::NotThreadSafe,
+  };
+
+  module! {
+      type: CpuFreqPocModule,
+      name: "cpufreq_poc",
+      authors: ["Priya Govindasamy"],
+      description: "PoC cpufreq driver for the Rust Driver::Pdata bug",
+      license: "GPL",
+  }
+
+  struct CpuFreqPocModule {
+      worker: Arc<WorkerState>,
+  }
+
+  #[pin_data]
+  struct WorkerState {
+      #[pin]
+      started: Completion,
+      #[pin]
+      stop: Completion,
+      #[pin]
+      stopped: Completion,
+  }
+
+  struct SampleDevice{
+      table: cpufreq::TableBox,
+      current_freq_khz: AtomicU32,
+      marker: NotThreadSafe,
+  }
+
+  impl Drop for SampleDevice {
+      fn drop(&mut self) {
+          pr_info!("cpufreq_poc: SampleDevice dropped on pid {}\n", kernel::current!().pid());
+      }
+  }
+
+  #[derive(Default)]
+  struct CpuFreqPocDriver;
+
+  const LOW_FREQ: Hertz = Hertz::from_mhz(1000);
+  const HIGH_FREQ: Hertz = Hertz::from_mhz(2000);
+
+  #[vtable]
+  impl cpufreq::Driver for CpuFreqPocDriver {
+      const NAME: &'static CStr = c"cpufreq-sample";
+      const FLAGS: u16 = cpufreq::flags::NEED_INITIAL_FREQ_CHECK | cpufreq::flags::IS_COOLING_DEV;
+      const BOOST_ENABLED: bool = true;
+
+      type PData = Arc<SampleDevice>;
+
+      fn init(policy: &mut cpufreq::Policy) -> Result<Self::PData> {
+          let mut builder = cpufreq::TableBuilder::new();
+          builder.add(LOW_FREQ, 0, 0)?;
+          builder.add(HIGH_FREQ, 0, 1)?;
+          
+          let table = builder.to_table()?;
+          policy.cpus().setall();
+          policy
+              .set_min(LOW_FREQ)
+              .set_max(HIGH_FREQ)
+              .set_cpuinfo_min_freq(LOW_FREQ)
+              .set_cpuinfo_max_freq(HIGH_FREQ)
+              .set_suspend_freq(LOW_FREQ)
+              .set_transition_latency_ns(cpufreq::DEFAULT_TRANSITION_LATENCY_NS);
+
+          // SAFETY: The table is valid and will live until cpufreq teardown.
+          unsafe { policy.set_freq_table(&table) };
+
+          Ok(Arc::new(SampleDevice {
+              table,
+              current_freq_khz: AtomicU32::new(HIGH_FREQ.as_khz() as u32),
+              marker: NotThreadSafe,
+          }, GFP_KERNEL)?)
+      }
+
+      fn exit(_policy: &mut cpufreq::Policy, _data: Option<Self::PData>) -> Result {
+          Ok(())
+      }
+
+      fn suspend(policy: &mut cpufreq::Policy) -> Result {
+          policy.generic_suspend()
+      }
+
+      fn verify(data: &mut cpufreq::PolicyData) -> Result {
+          data.generic_verify()
+      }
+
+      fn target_index(policy: &mut cpufreq::Policy, index: cpufreq::TableIndex) -> Result {
+        let Some(data) = policy.data::<Self::PData>() else {
+              return Err(ENOENT);
+          };
+
+          let table = &data.table;
+          let freq = table.freq(index)?;
+          let freq_khz = freq.as_khz() as u32;
+
+          data.current_freq_khz.store(freq_khz, Ordering::Relaxed);
+          Ok(())
+      }
+
+      fn get(policy: &mut cpufreq::Policy) -> Result<u32> {
+          let Some(data) = policy.data::<Self::PData>() else {
+              return Err(ENOENT);
+          };
+
+          let freq = data.current_freq_khz.load(Ordering::Relaxed);
+
+          Ok(freq)
+      }
+  }
+
+  impl kernel::Module for CpuFreqPocModule {
+      fn init(_module: &'static ThisModule) -> Result<Self> {
+          fn assert_send<T: Send>(_: &T) {}
+
+          let driver = match cpufreq::Registration::<CpuFreqPocDriver>::new() {
+              Ok(driver) => driver,
+              Err(err) => {
+                  pr_err!(
+                      "cpufreq_poc: cpufreq driver registration failed: errno={}\n",
+                      err.to_errno()
+                  );
+                  return Err(err);
+              }
+          };
+          assert_send(&driver);
+
+          let worker = Arc::pin_init(
+              pin_init!(WorkerState {
+                  started <- Completion::new(),
+                  stop <- Completion::new(),
+                  stopped <- Completion::new(),
+              }),
+              GFP_KERNEL,
+          )?;
+          let worker_task = worker.clone();
+
+          pr_info!(
+              "cpufreq_poc: moving registration from pid {} to a worker thread\n",
+              kernel::current!().pid()
+          );
+
+          workqueue::system_long().try_spawn(GFP_KERNEL, move || {
+              // Moving `driver` into this `Send + 'static` closure is the point of the PoC.
+              // The registration remains owned by this worker until module unload.
+              pr_info!(
+                  "cpufreq_poc: registration is now owned by worker pid {}\n",
+                  kernel::current!().pid()
+              );
+              worker_task.started.complete_all();
+              worker_task.stop.wait_for_completion();
+
+              drop(driver);
+              pr_info!("cpufreq_poc: registration dropped by worker thread\n");
+              worker_task.stopped.complete_all();
+          })?;
+
+          // Do not finish loading until the worker has actually taken ownership.
+          worker.started.wait_for_completion();
+
+          Ok(Self { worker })
+      }
+  }
+
+  impl Drop for CpuFreqPocModule {
+      fn drop(&mut self) {
+          self.worker.stop.complete_all();
+          self.worker.stopped.wait_for_completion();
+          pr_info!("cpufreq_poc: unloaded\n");
+      }
+  }
+
+Output:
+[664276.708338] cpufreq_poc: cpufreq_poc: moving registration from pid 102668 to a worker thread
+[664276.710582] cpufreq_poc: cpufreq_poc: registration is now owned by worker pid 68702
+[664280.102311] cpufreq_poc: cpufreq_poc: SampleDevice dropped on pid 68702
+[664280.106921] cpufreq_poc: cpufreq_poc: registration dropped by worker thread
+[664280.107033] cpufreq_poc: cpufreq_poc: unloaded
+
+Priya Bala Govindasamy (1):
+  rust: cpufreq: Add Send bound for Driver::PData
+
+ drivers/cpufreq/rcpufreq_dt.rs |  7 ++-----
+ rust/kernel/cpufreq.rs         | 10 +++++++---
+ rust/kernel/opp.rs             |  5 +++++
+ 3 files changed, 14 insertions(+), 8 deletions(-)
+
+-- 
+2.34.1
 
