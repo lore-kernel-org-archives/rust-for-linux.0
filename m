@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.172
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796196847;
-	b=5IOxhp8pj6/36eLVIp5U/P/bUnhtjxyIlkWS55QbxUXPSIGV85uAljx9Ps2oIhnAThXY
-	 MofmDQTjMtU93W3pX+E+c5vRG3n+v6+PFGVTVNUCGKxYZc+WZscRAOm2rDlh3XmivzzCH
-	 tFE3kZ+RGrsme3Huz4Z3vpxJeOL3UysJEpfs+InyaqdxKTQ6MjTxePnuekbqPjyA0F/xE
-	 j/0tMIPZzZ9M/l57RtICGs630453SJsRwr1ky/GE21V0Utt/cBtMZzY8L0ElK4hotd+xu
-	 +WtxFGqC2qXwtI2Ywaur9ZvOd9BsC9shYaXZZPkWQWpOy599ItdY71Cc/kACUF3EevA==
+	t=1796197068;
+	b=VjlqKel/dpMi9W3RbMYGeAVxSBW4kMGgoOthY5jlrhP9iD61ezdeNcwwrK1c9MzqjGE6
+	 /Dtn6Bj7fyEdFPnGAQ7wJODuIqjNsgQ4lyJQTvLVlYdvm1tFKtg6jJSqBzxpx9MQInO7c
+	 6Up1pqGVw2+7ukhbtFhQ54rgSIzssrQE0DpWQ//2eesxPVRVWEyIQacmn8nCRbv8blD/0
+	 +WQsMUyaezpf1KNRqKYqelUJlaN8IWEPOZVNsl/u8ieCOhCW8dZN1iNWTXJ2q+wqEmOVB
+	 CWJ9x0s1cne3q3e5gOwjT3KMcAAcdDuEVzPyy0w6QLBNhiwVCP5BOqjCnEqibXI2ubw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796197068;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kRz4f7PpJuJncNoaj/VrLOuUVR97kwLaPHvj4RbCkLE=;
-	b=nln4GWk3mqVFo3crv6aHjCR1or0uf6lV14o5x2CYeLI+x/Z1depzTCuJAO+TE2Sa7A7Y
-	 8t+qbLDNj7fdmPJp1IcycLHI5Zb+lKm9IYfWxl/nYKjXMqoDd3h0/xqfkwkGHXCd4pnUo
-	 JB3md3V8MzjQcLJbg4tAU6gMM1VMgwQs8fQDlL03fZV6z6m3LazJJRa8FmlGy86zgbKkK
-	 vbVcOPkzkdyjuRAaEQlIA0f31+sjSM3hoM/lBlgIQPQc/9m8FMhrE5MQgSTpbZ0qMQbm/
-	 aoWVz5RedVCbnwb98rMSy+Ix7CNwcSFbN5yM/WV7h5bEww0Z+nNaDU566Nz92/K6Wow==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=flDAmizYFGkqEh8MRJRVIhZQ03Ywe4C2wpKfIyuXcq8=;
+	b=1Yw3hg3MNtMWMwftYUZcgIPJMd3s3zv8edzpIavZZ1EH/LkRKXLjCtEE7Goy4gSpGSI8
+	 +bTYAWdpyyj52s+A3fWyy6TjcRehAH99t3oDJvBjNpZssq27vJ8cULZGSkrcgHtO/G8rb
+	 royhzFE0Cyn2gIT3c3fh7OhEH5ZJd6tBasZD84H/OUI5BWsgc2N9NSiLQ9dFelDUF8P0k
+	 BOw4/YMr3DfQK2iaagr1Xc+CM4LLqghx8GxT88GkhXqQ61OM50IEm5hN2Kx5/+qH/aPiV
+	 XmUAL0HKFTXrbOE8vnPQaxsvSgS838qXwCy3BLSSw5WzilvkrpdQbQlikaagDG9NdUw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pa+5rcFM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.172
-Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com [209.85.167.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ldB2JDiK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B4F7606A322
-	for <rust-for-linux@vger.kernel.org>; Wed,  2 Dec 2026 07:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B4F7606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D90606A323
+	for <rust-for-linux@vger.kernel.org>; Wed,  2 Dec 2026 07:37:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D90606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pa+5rcFM
-Received: by mail-oi1-f172.google.com with SMTP id 5614622812f47-57e45405af6so3245541b6e.0
-        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 23:34:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796196846; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ldB2JDiK
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so8058199f8f.2
+        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 23:37:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796197066; cv=none;
         d=google.com; s=arc-20260327;
-        b=r25kSdxUleVd5EztY/jWJZpK69nYOffe8DqzNgGfTN4+TFNd4iS1a9Oi+YNt04lZyu
-         yrAHd46lUNhF0Dz5xhTouZe1d1HWsBTncMMFWwkoqAtPnmzXEhosaKANAWLyq4JQsD5+
-         ifKDcxK8Pl7nPJZho4ZtP54w+n6/G0eCGngcJuRdrXYx97P7y566jMtht/rB70yWfLlY
-         5fa72E8sapniTqR1JW09loZIR1wL2bb2+KBWT6sryVNvePv9npd3pR/qyedvRyoETmcj
-         mifsj3T336Ed2G46esiDwsHCUl7a30PptfKdtOwSRElpG3B2+LNyLup4ep1ri2j6M6TK
-         I/Bw==
+        b=Vsv3r6j1CwaZmhvA8aeEbdRpmKivJTT1oYuQHNj/MhliVrJfI0sAtIkdQbR+HCGWTM
+         e9IUqhtoOjm0W1IVg2ka9pp0mK7HD9ubMMaO9YZm3t43MAAEe/3QyrrAkITf8rQF6Mp8
+         vL+rVlgpfJxa3ZG8maQPcFfI0B9frMRfymgeu98oDBoiz7NqXovNS78nSBivd/2p4Q5Z
+         PeS9BiyReVa/4cY6GRBtXk2U7HJKGJ/BB+Do15LES3zVwgS4ZFWD3wxwBhdqsaoixj8l
+         h6Vy1dTNP03XyaQ1eGRHMDwXyeom/nAQzNiAONn6KtMVvngWKw8mNwwTeEYR3iuq5ofb
+         qxmA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kRz4f7PpJuJncNoaj/VrLOuUVR97kwLaPHvj4RbCkLE=;
-        fh=3ct3o3XikJoNO3e/FPWvLWYnfZNJegvpEonHemt1U4s=;
-        b=kIWp5peqTwK//WKatBrZ09vWDLfvvwENaa+ZBJAR/ZEpqduGoX3Lsq5KEtmcGqgvb+
-         6ghL+M3IMj6GWkjIQ3lNXJfV7yuGzagFhBSS29Tnw0B6gV3LlgZC1ssshaQVyHXyD7iw
-         K2L4HSTso4lF7jKksREkGgqJezF5A9k1Vebp604+XYzaRQ1oiuhoe8o2dHTOB6andHZl
-         jRBq5Ea7Eze1DG/QacfooHS8QPCWJWMH9gcSrjgoYmGyKfiiyc9+3ZHGKYrbKGWxamly
-         brGa0c54m6uePKkFD7+GTMNPh3ypcLPgQorytrHwiSuSelR6Bq70oN0fygKt5v7OT7u8
-         8Qug==;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=flDAmizYFGkqEh8MRJRVIhZQ03Ywe4C2wpKfIyuXcq8=;
+        fh=aWF/9dPSU9A49b0OS/dML7r4oN7nmPpj1pw8jBJTjtA=;
+        b=G9IsaP8PB2zR99ekqFwE4dTkLwWuWX8i2ub/KkPFvCVYED+bQmABFo/7W0i2wM6OLH
+         hEBcNkpTc8vzf7JbriY6uEGJ2g1O72vKP8Oqm+Ma9UkAiT1By1lsmBNN668E7EpUWuSy
+         m5er+99rDPgxuiiEzi5tcQqv3TqJzHprYLNTfZZTa91TXlfJpSssi+bL06rcSVgk5VK0
+         9ydbdvv83hNmm++Am0sBYv3x1PtPDSjarsi8hHXiotdHQee1vbjWdvj8Bxy5wRy9wfKw
+         a9+dIHm3E+XGXfD+LEoQpAnMG3ADDLbtr7VfeB9I4BLjdpL+9YTfGi/Wnh64nw9td+YS
+         C1ZA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796196846; x=1796801646; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kRz4f7PpJuJncNoaj/VrLOuUVR97kwLaPHvj4RbCkLE=;
-        b=Pa+5rcFMbybkc+PUE8i4CspBkpCg5GCkmNOX69KSSXC7LtMqsXCaB5ZF+AI39SVdVa
-         /YY5Nz+iEvCVVFfw9KG3EF0CMycopiyMPjlm5RLLRHYPJf/gMvFJVOG0H+lipw7ZckNV
-         lZLCDFqixKF5GMlSeneqXbCzcK05F+RAtwFDU5SuYAJIwv9rvfGPuOJay4AlPJL6Twn9
-         weTWzk6HXKmn0gJvlDm9/blFcaC9Mdry8qGV96P5W3KCJbraXfOR9PYy+qV4HLMyx5TO
-         t8kxir8Weu5d1MjNm3ofb81YimeOW9KCSr1fZWVWJ6TanpTZL8py4eJo2B7zwzJqFHR9
-         eBug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796196846; x=1796801646;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796197066; x=1796801866; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kRz4f7PpJuJncNoaj/VrLOuUVR97kwLaPHvj4RbCkLE=;
-        b=asDfxJqWCh5yV1OM6HwT2ubqPTTaZXUFm4LmT/o8cUhxl/Yz9pmmOLiYm5ICXIUH3X
-         4JWhUUsPFJXQgTAmpuZJ28nlLP/ghwzmsEG3ccqVvBpT9+L3LmK6bejB49flLRPK/BhR
-         r9I+RamkCp+3LMdfsSpaoTG011iGINcVeIGamaVJnPriXM7o08I4gxwrUIjOGnfFWnkZ
-         7TTzBiI3QNXr94O7VqhGWtSyCRQ27rYf2gS03ArIwg1k+4hNv9gvegsqgc+DLYBErKw5
-         qAvUYVrYuD0sHbJCib2QFlu+/g9Y1Udz5uGZS74hEw0SwAtYBYZVWuUROdubBzmzBfcy
-         uBpA==
-X-Forwarded-Encrypted: i=1; AL+hErEl5jonj6yWT8DCmBFt0LcR2Rq5armWUyDeAf7N3nZRBPuvFsnLDN4qc/kJ8zGSjuRceDvLdF7F4t3MqO3M/Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z83SBYaJMW3SW08EP1JzolRHlMPwztf48jNNxhTwZBT94PUwQiG
-	q/OP9VPj0wNV5SuYnLlWnH4WU6jTqQbhG38HygUgWDtA+1HlGS8csFZS2cmI5SJKSMRifYkU9nT
-	YuQN3hX+/l2LCi0YvqWjP/KQ1qENkN1w=
-X-Gm-Gg: AZFdTZf9xiGwj2GLt9fg6PFFcYIFQktqs+Dhar34P4f6nhkRFm878wdwyRD4XW6fhmK
-	zMwEf/yz4qRxF7xNEaAnYlSUpjpiQehosIAV177aBfKlecXgtHTpfphshQ/jTv2+XRa5b8f7lHI
-	nFOE1gowBZGBUIzdFs+SS71EAtIbdEFBj+wqGxKGDe8MzVyb7Ty+f9ip6abbv1K5kQdR6ZG31q9
-	WeFrcrtFUxEkY8419cs9QQAVuptFTXb+uQR9gcwGwg5scBJ1/oS0ykIkYFutXObXiQuNjqzJnkU
-	TlJtQuYjDR8sXINX3x5LG/7aZ3PQcHmNrc+1MZDvWIe2/DeDTQmqwtAASnkUQAA62QHqicl4cLn
-	JCFE5U0xVJTE87fR+8dhZs/NpOwX3V5q0DCOFALxhA7EhjWfFAUZeoUhLFIn6wUrduEBp
-X-Received: by 2002:a05:6808:6711:b0:4c4:9f7e:92ce with SMTP id
- 5614622812f47-57a0af38396mr44209628b6e.38.1796196846500; Tue, 01 Dec 2026
- 23:34:06 -0800 (PST)
+        bh=flDAmizYFGkqEh8MRJRVIhZQ03Ywe4C2wpKfIyuXcq8=;
+        b=ldB2JDiKvUkboVwtoTqA2pX9ow+cp2PoQm2sltlg8krfp2R7I6ksmTRFXcVRC8wJca
+         y9+ICvNOy8BJNmizteJwaYsFmPC4MVBTut641SiZaZpfSATf5zzD2ejY4yX47r1Blskz
+         bB2fAEwTKFo0IRNsenXwgswbvmv35eF6Fm6PRo9O9fyzspJAnLAlNyJmObRsFWCiJQDF
+         ZP02AVgEB6HoIBQJWXM7J2mCD4cLtOcT/nCCsyg/Sb7IDuYGTPVx/wXmtESetBqwoQsM
+         orC63fF5DqJBO4pq6w7ImIYmDL6ZKB48HIOvgokCWPfX8KnGLstMj9MRV4PAkT6hLrGB
+         zeTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796197066; x=1796801866;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=flDAmizYFGkqEh8MRJRVIhZQ03Ywe4C2wpKfIyuXcq8=;
+        b=je54SIQ6Oy9XYYeErNCuIoR6mWVuZArJMjSCNCtuaTeEmzgLFNh9hD0im4IzDBoi9S
+         OLcxq4cZdmF+fHUP/xwGOmQRsZm1nEyOA8N2yFogwLkKOrzVaqwEpiUz5/D8UMNW+WTn
+         xJczbisxrJSFHpC19mkKghelReYirmo1XtbXi5/QeyImy2gfmggxtKjYWA2by0vv7o/1
+         WHARpVVOJsGZZEresf0wG+RTaoCs9aWcSC1nYCTxHbJq9xFtG2K4MIeSxVPgqvIUCUPv
+         p6ftyQjVJ3XFDAkVHBqJW2/s/rDBJiA3jLLPhhqGj2u1ODZd025giGXKDP/W7tLo6itp
+         uV6A==
+X-Forwarded-Encrypted: i=1; AL+hErGZNkmnp7M2SWutZEzQOU9OiPX2jNcv/6AqNVBPU5jhNNktpPbWmFMXvG2pcuYDeo3pV19o8kExVuuLs8p6dg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+XjuQHZrds77ZUmyA26YBeYN+TO5vwXYyLs4BNo+5BN0VasHa
+	0IVVvk659g+w4TS+QpIhgdvm6eRVbmRvOr7Tt6MAWJQzX+vSc/s1YGpsp6RsgsJ/liPoetFKq0O
+	98FA3A9TxNNGVKlZoY4Qs/dFPagNSuQk=
+X-Gm-Gg: AZFdTZfM0ETtY7PCwzmPOJCWmdrHnhH6+1C6FNRtxF1rQ/uLFqcUqCis0nfKmsItoxq
+	XmU/XJEaE/m9A0umjPR6AuCKPkpt0NpxgcxJUZ2/JmfzOgg2o/Ch5NZGfvmhO37TKVFcxDlRcao
+	pvUyd/2D0KCatj+AVaX7MPWRkxHFCQ8yyQ3X/3kxBt6/4blfnPG4Cgz0IMyAKtmE6t4mPbWwb9N
+	LZo2yPma7qJMT0MnKmM3gbqgxcrTI0VUvAxEfjzOtVIrsUnREhLSTQoT9W/GtqmxgT7SgZdAoi/
+	mfQOESIpNLe0pq0PwB9MHEfyKkaZ6/9q0yRMk8yTMbONC27IGoz5UfTji7f3YqOaG6R3CErQBkY
+	yMFZDNKUksGERqc/iYb45nHb1hYMH3H8/jqwWlNUimL71UohNAlU0vdKJJ++tmjMsXDx0O66m
+X-Received: by 2002:a05:6000:298e:20b0:488:7496:15b5 with SMTP id
+ ffacd0b85a97d-4abb4c7ab74mr54689278f8f.47.1796197066022; Tue, 01 Dec 2026
+ 23:37:46 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 2 Dec 2026 02:37:45 -0500
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -104,70 +105,135 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130081359.158313-1-michaelkongboming@gmail.com>
- <CANiq72nDMi8K6cMww6kGx=jOQy5DsMU0cQUZna41yOcZjZKPMA@mail.gmail.com> <DNA14YJRDLGO.246ZA6IZKS1M7@nvidia.com>
-In-Reply-To: <DNA14YJRDLGO.246ZA6IZKS1M7@nvidia.com>
-From: Boming Kong <michaelkongboming@gmail.com>
-Date: Wed, 2 Dec 2026 02:33:55 -0500
-X-Gm-Features: Aa3M54o2QBAu73uLUJ96XlqhwvVoJ56s0sd1ZPmLVP442AHfeWenvq9QnqcQdHs
-Message-ID: <CAPmuOwA_6ay+VjV=QeQ3S=zb5bHX+cr+K8nxGCJYb=aapjo89Q@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/2] rust: Add compile-time overlap checking for
- bitfield! and register!
-To: Alexandre Courbot <acourbot@nvidia.com>
-Cc: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>, rust-for-linux@vger.kernel.org, 
-	Yury Norov <yury.norov@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	driver-core@lists.linux.dev
+From: Poil Zero <poilandgginchi@gmail.com>
+In-Reply-To: <25793eb0-8693-4357-9e27-e57d8560edaa@oss.qualcomm.com>
+References: <CAGdLfDcMMwScX1wxirX_nyk2aR7NU1AqZ2XrG-5Xb_hcbc8EdA@mail.gmail.com>
+ <25793eb0-8693-4357-9e27-e57d8560edaa@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 02:37:45 -0500
+X-Gm-Features: Aa3M54ptmhH1qgBb_C4rE-z1tMn5qoHhAFp-y9O3iCEAWTdSEOplKlOMVHSj-_Q
+Message-ID: <CAGdLfDcVrW8_ynwBf-pGby5c8q-UHgV-vU7bCOtyWiqdjx3+EA@mail.gmail.com>
+Subject: Re: [PATCH] cpufreq: rcpufreq_dt: implement software boost support
+To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Cc: Viresh Kumar <viresh.kumar@linaro.org>, "Rafael J. Wysocki" <rafael@kernel.org>, linux-pm@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-> Boming, do you think you could produce a v2 that does this,
-> and turn the overlap check on by default after updating the couple of
-> bitfields that need an exception?
+Hi Zhongqiu,
 
-Hi Alexandre,
+> Did you use git send-email or b4 send to send this patch?
 
-Sure, I can do that.
+Thanks for catching the wrapped FLAGS line. I sent v1 directly through
+the Gmail API. For v2 I used git send-email to prepare the message and
+the Gmail API to deliver it. The code is unchanged.
 
-The syntax off top of my head would looks like this:
+I sent v2 to myself first and ran git am on the raw email from my inbox
+in a test tree with the original patch context. It applied cleanly, and
+the FLAGS line was intact. I've sent v2 to the list and copied you.
 
-#[overlapping]
-53:8    table_frame_sys =3D> Pfn;
-#[overlapping]
-32:8    table_frame_vid =3D> Pfn;
+v2 Message-ID:
+<CAGdLfDfUTJSAgto=vyRONaF-pUxa_axi5ymo5SL8yxSSTiRRfw@mail.gmail.com>
 
-where table_frame_sys and table_frame_vid would escape checks.
+Thanks,
+Poil Zero
 
-On Wed, Dec 2, 2026 at 1:23=E2=80=AFAM Alexandre Courbot <acourbot@nvidia.c=
-om> wrote:
->
-> On Mon Nov 30, 2026 at 7:34 PM JST, Miguel Ojeda wrote:
-> > On Mon, Nov 30, 2026 at 9:14=E2=80=AFAM Boming Kong <michaelkongboming@=
-gmail.com> wrote:
-> >>
-> >> I propose adding optional overlap checking to bitfield! and enabling
-> >> it by default in register!, while keeping it disabled by default in
-> >> bitfield!
+On Wed, 02 Dec 2026 14:10:32 +0800, Zhongqiu Han
+<zhongqiu.han@oss.qualcomm.com> wrote:
+> On 12/2/2026 11:51 AM, Poil Zero wrote:
+> > rcpufreq_dt advertises boost support but its set_boost() callback returns
+> > success without updating the policy limits. As a result, enabling boost
+> > can leave boost frequencies outside the policy's usable range.
 > >
-> > Hmm... Why would we keep it disabled by default for `bitfield!`?
-> >
-> > The commit says it is because it is the current behavior, but if the
-> > check makes sense to have by default to avoid mistakes, then it can be
-> > changed at the same time.
-> >
-> > Alexandre said it is a feature, but how common is overlapping expected
-> > to be? That is what should drive the decision, I would say.
+> > Use cpufreq_boost_set_sw() through a Rust Policy wrapper so the callback
+> > updates the frequency limits and QoS request. Start with driver-level
+> > boost disabled, as cpufreq-dt does.
 >
-> Overlapping is clearly the exception (currently 0 overlapping register
-> definitions, and only 2 bitfields) so having a safety mechanism enabled
-> by default does make sense to me.
 >
-> Ideally the escape hatch should be per-bitfield rather than for the
-> entire structure. Also some syntax like `#[overlapping]` would be more
-> idiomatic. Boming, do you think you could produce a v2 that does this,
-> and turn the overlap check on by default after updating the couple of
-> bitfields that need an exception?
+> The checkpatch.pl reports the following error:
+>
+> ERROR: patch seems to be corrupt (line wrapped?)
+> #30: FILE: drivers/cpufreq/rcpufreq_dt.rs:62:
+> cpufreq::flags::IS_COOLING_DEV;
+>
+> total: 1 errors, 0 warnings, 54 lines checked
+>
+> Did you use git send-email or b4 send to send this patch?
+>
+>
+> >
+> > Signed-off-by: Poil Zero <poilandgginchi@gmail.com>
+> > ---
+> >   drivers/cpufreq/rcpufreq_dt.rs |  8 +++++---
+> >   rust/kernel/cpufreq.rs         | 15 ++++++++++++++-
+> >   2 files changed, 19 insertions(+), 4 deletions(-)
+> >
+> > diff --git a/drivers/cpufreq/rcpufreq_dt.rs b/drivers/cpufreq/rcpufreq_dt.rs
+> > index 2b1f18b..e0e1814 100644
+> > --- a/drivers/cpufreq/rcpufreq_dt.rs
+> > +++ b/drivers/cpufreq/rcpufreq_dt.rs
+> > @@ -60,7 +60,9 @@ impl opp::ConfigOps for CPUFreqDTDriver {}
+> >   impl cpufreq::Driver for CPUFreqDTDriver {
+> >       const NAME: &'static CStr = c"cpufreq-dt";
+> >       const FLAGS: u16 = cpufreq::flags::NEED_INITIAL_FREQ_CHECK |
+> > cpufreq::flags::IS_COOLING_DEV;
+> > -    const BOOST_ENABLED: bool = true;
+> > +    // Keep the initial driver level boost state disabled and let the
+> > userspace enable it if
+> > +    // required, like the C driver does.
+> > +    const BOOST_ENABLED: bool = false;
+> >
+> >       type PData = Arc<CPUFreqDTDevice>;
+> >
+> > @@ -190,8 +192,8 @@ impl cpufreq::Driver for CPUFreqDTDriver {
+> >           policy.generic_get()
+> >       }
+> >
+> > -    fn set_boost(_policy: &mut cpufreq::Policy, _state: i32) -> Result {
+> > -        Ok(())
+> > +    fn set_boost(policy: &mut cpufreq::Policy, state: i32) -> Result {
+> > +        policy.set_boost_sw(state)
+> >       }
+> >
+> >       fn register_em(policy: &mut cpufreq::Policy) {
+> > diff --git a/rust/kernel/cpufreq.rs b/rust/kernel/cpufreq.rs
+> > index f316711..ad01387 100644
+> > --- a/rust/kernel/cpufreq.rs
+> > +++ b/rust/kernel/cpufreq.rs
+> > @@ -544,6 +544,16 @@ impl Policy {
+> >           Ok(unsafe { bindings::cpufreq_generic_get(u32::from(self.cpu())) })
+> >       }
+> >
+> > +    /// Provides a wrapper to the generic software boost routine.
+> > +    ///
+> > +    /// This recomputes the policy's `cpuinfo` limits from its
+> > frequency table, taking the
+> > +    /// current driver and per-policy boost state into account.
+> > +    #[inline]
+> > +    pub fn set_boost_sw(&mut self, state: i32) -> Result {
+> > +        // SAFETY: By the type invariant, the pointer stored in
+> > `self` is valid.
+> > +        to_result(unsafe {
+> > bindings::cpufreq_boost_set_sw(self.as_mut_ref(), state) })
+> > +    }
+> > +
+> >       /// Provides a wrapper to the register with energy model using
+> > the OPP core.
+> >       #[cfg(CONFIG_PM_OPP)]
+> >       #[inline]
+> > @@ -741,7 +751,10 @@ pub trait Driver {
+> >       /// Driver's flags.
+> >       const FLAGS: u16;
+> >
+> > -    /// Boost support.
+> > +    /// Initial state of the driver level boost support.
+> > +    ///
+> > +    /// This maps to `cpufreq_driver.boost_enabled`. Boost support
+> > itself is advertised to the
+> > +    /// core by implementing [`Driver::set_boost`].
+> >       const BOOST_ENABLED: bool;
+> >
+> >       /// Policy specific data.
+>
+>
+> --
+> Thx and BRs,
+> Zhongqiu Han
