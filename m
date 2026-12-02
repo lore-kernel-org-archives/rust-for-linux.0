@@ -1,80 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171330;
-	b=AKwhKXPlCKH0vi4MQ45+XFF4UWearmhL4upX1Wyq3hNUFedfHFLeRnpQ4qrYuxbUGC30
-	 05S2+oy2Xy13PWVzda0U2Gw/DXR3jjaTJDIXM4hiGNm3w4p5UCUWaJc42S1Weqeutffir
-	 tOIB3D4R71HNqXhvqReHwikk6LcNUF3ynRaXK0gRpAjuPHTvGkBU9V8vs3satvChP0LSL
-	 cO46h7jSkiGMj1eg7dj5ZHaBUIslwtqxBXQadDMGnKpEOlhNj32tog4ZC9aIoFKE2CyYU
-	 gnCmA34ugft+VE8BZ6nG1IMIveeogsvEKb2q8iLKxiF1LtBVjcxDnv4Dg/BrxTKtUnA==
+	t=1796171332;
+	b=qwKAObJObA5ZYCLh87a07jI4b7sq7awaRB5X7ln8TATBqUNkDI8bHuc3SFakGepQjBOU
+	 //imVbyocaIrvXcnt2TpLgusZubsdZVatw5i2c1HBNxEQsfRugAHxHSA1HYOp9EuSBmop
+	 i/TZFE4OyAX8M28dnTtzLDJH3Ty3I0gwSvq7ah8tEDd64zY4pE5ixp6nTXDOr5O3eW0+o
+	 5XxtCyIckdVKMUtUvuHTiNsKLXw44NMbSwfUTqv6bA4k1N/Zo5MHJxeru7Y35YVUjwCiy
+	 fQBCbnAewzUaRYJ0RicSsP2Qa9gpZBlxN2xpQejzJ6Ut/2dAoLOQcAPfPugnMTlZrQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171332;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=H/jwEBfYCYn7M0YSsdA0/wwMJEZQekuoy11kZpUH0TM=;
-	b=VoKuDjA1gVBf0ebkmsJ2bYLEM9HKYlxnih1ADYGZqvz+t6451Y+BaIaT0c6RATVyepxG
-	 HsiRYCLDy0frbpLMAgRtvgIFEnlCL4ahOgEMjaxE0y/kiEXVMeYEtYkV2JFS41IueqBQL
-	 Sl8AGfQqM6+337XpZawuxQ2N/Ani23IqTPjKOmyavGhtPfHwuqMPewOMwbMyVmHCe4JxR
-	 eOHko7G+PFCDa0iTCohaRh5lcq7LsLmfg8QZhnG0xtNgjC783a7ZDGHC5SyvFIozSVNz2
-	 4jgtymSjIbNOnRk/btNZvgV//Npcdk3XmatJ8k43u2J6JUJR1fhWlmpUpPrs0e9R71g==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0QYXVES11sJ1g1ZbeiMrd5SkAktiIviDHV7+oerS/hc=;
+	b=MgSOKrOa1zikM5eofpuuHn1joTBp78eMRP+I5AwML/XxFq9L0BgM3BXgLbsJtZHVhseo
+	 RUgEkrVJL8Pe99SdspHJWBYdjgP8+RljYQwlYkwPlwJsfg5k9Wuvg8pt7u+lM7ehg3fEi
+	 uUXOjwebvpYPkpshoKecbBNDwbt8cQkE0/xqwnowYzVf1u4Kkj8n5zOOi01nJYkjbLMCM
+	 7fYGbv38mH0IKIlO/Z1BzJ62i0Ism1EIwna1gEPnEfyn6Qshbxr+tkIEz+CNlYbIqyTx6
+	 wySjIMXfyP9wv9ez7MeC9XBmHpthZWcg9LX3RpTkMXpzIRNro97ooY6EXv5jLXFwEgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=uci.edu;
 	spf=pass smtp.mailfrom=uci.edu;
-	dkim=pass header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=DoTJNNA+;
+	dkim=pass header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=WR6U2Pld;
 	arc=none smtp.remote-ip=74.125.82.42
 Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58FDA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BFF8606A327
 	for <rust-for-linux@vger.kernel.org>; Wed,  2 Dec 2026 00:28:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58FDA606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BFF8606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uci.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uci.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=DoTJNNA+
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a2af4c8d00so1559063c88.0
+	dkim=pass (2048-bit key) header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=WR6U2Pld
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5b93bdc2dso3744111c88.0
         for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 16:28:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=uci.edu; s=google; t=1796171329; x=1796776129; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H/jwEBfYCYn7M0YSsdA0/wwMJEZQekuoy11kZpUH0TM=;
-        b=DoTJNNA+CYUGnH3GaGxiUZzFr6N5BkQTbzy8USj2msL9KDsAwMt4ex31lAtzlQ+lsj
-         9Efnk2tjeBYAjRIzgGJLfC1WpIy35+Dn1hStAx2/Cd/HNZamvAoC+dOIBY+RpIVVhoNW
-         2EX6Y0jhXMvqll6jEY0InYO4mTVWu02+yVTOuX5cYDPltTnbnW6lpsX77cTjiAleWffU
-         xnegWPofGkJLmIprFKNGDoI3HPl+Zf/VuAofih2Y9zw4aKZ6GoBQhlX4Eha39whPnoTd
-         Zfb062nqaw8DHb088FaDzH225JenV0ArFyzgH/FJ86JmN4W9C1gV6g66NSMTv0V167Kq
-         TINQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796171329; x=1796776129;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=uci.edu; s=google; t=1796171330; x=1796776130; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=H/jwEBfYCYn7M0YSsdA0/wwMJEZQekuoy11kZpUH0TM=;
-        b=QQ94qf9F830me2WvFdtRm/x819ftMDMcjHvtZJ4p3zZz+Xl7slsItNu552vR/RPqGx
-         OaQ5A5kfKQl638AVbnAlgBtjReVE+LeRgmhrF2187+aVPlHVsT+MoyiKtd3ZaaU11y7L
-         2CZ7K+A5SkAx2hcWtWNvabQtSHlRAKD0yHwilOzVkK3tTxc4vs0fU+7aujZAhbJHfOle
-         SPp/tQ1UhSggQQ/MJIdqw+ogMqrHLj689ByDKRjrel7p8N2i+NkcPjLojE6qw8p5aes5
-         SQwITFtI3ioAFXebXIWsDxCTlzxGA+PqMk9JKAU1hc6ZZwZkhA5BmU3LWyL0IFVfG6DI
-         J79A==
-X-Forwarded-Encrypted: i=1; AL+hErEXcjofyxrNgMbV7fsGyZ57x+gCFQJTl5PON9q9S+QOdoTe6Q4MQZNj/ucOK/2+67+Lq0nOn5Q47G3CHhwEsQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9yhESbi5EXwiY5vyl9eXX4KcteyixW6mftdfpo4bv8J7YklPXp
-	+b+flrWOZrQgozbenrNf7YVZQmu4idYpboYkbKt05beEnhQTXCBpkhsnnRErCCx0BUs=
-X-Gm-Gg: AZFdTZc0C0C6LW4HlbEAVw5hTPjZXYct1h4iE139wnNn31jCdWfmvrNJOHIHQDxj4uz
-	rNi3bdSuaouFLdmIWM3JdPRLajf7yV1xsDIDtobGFFBTc0kHTexl6fOJWqQal8bYwral2PATA5u
-	thVLgQrVHUrsqxR/wkxKbRxOkjECNLLa4uIRREj0EAXJb2ZUjLgomZWfLOGfPprPS7hZXAS9qVw
-	2km+nIwH+xA1IzzUBXyNW0WKPx/ZM6YEk0SJGKOd9JRUqYFT/LMmTLiYQ8FZeMdPRS4mnxB0YEV
-	MKUjPJSyQc4kS7mqwFEvz7GEjSCkKbG28S6GF4W4jvwRJ3RZ/heETvwJ8owfDk8/Lx9cF6SfgxX
-	viHvb6cC2z/7u4/MxwcAcHyMeEn9Z0C0eeYBOyRTdAMAW157VrETOHcUZu1gd2NSV41L9RowKs0
-	l+j3uvSFu1pL/DlvbRa3Zp9035cKvii5+TDSyPJKFAbFIuSBKyP+yOkaulyCi9WlwH+aBKB74Rc
-	49ZWHJnpcZJDiSeG2+imKJ6E9iqz+z898lQLuxf5w1A0R2wuG3VSFsVttGu+OyLr7LUtqSCdibi
-	sGEqZPjNsLbzWNBQ0EsM8WO44LtRPZto6GXh5ycX5+MlnjpxU5ZzPLm5RvdiLO49C3O/
-X-Received: by 2002:a05:7022:23aa:b0:1b0:166c:6a94 with SMTP id a92af1059eb24-1b5568e5983mr50198512c88.28.1796171329476;
-        Tue, 01 Dec 2026 16:28:49 -0800 (PST)
+        bh=0QYXVES11sJ1g1ZbeiMrd5SkAktiIviDHV7+oerS/hc=;
+        b=WR6U2Pldnf2N5lQ8sTaeABoKX3KyMJcZd8fnymgjGFPLzD2PK45nnm8EqQfOf74Cv2
+         HUZTqbLMTjxcGaYKnIjR2g4nZlg44lkmKd5EIz9I5oPDZWBHUi44kKvTXbeJy53pK0r4
+         tUMAgYKXpmT/5W+72exhieQA5hMBxadvnNCz8/EP+jLMD/WeGcqHBJZ4A1mJEvzK+Il8
+         qgft13IM44RBX4kjtkrn0cNdVxLG8ZMI0Kx+jjQdrd2PDXWDsTs3uhQZz45Gjdv/Gz/4
+         YdDGWI0Sh746h4646+1A+AlBgTUIu7CZuW+wmTh+4KA0Ho7cGfr0bq4YhjkRfqrIJx4V
+         5dUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796171330; x=1796776130;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0QYXVES11sJ1g1ZbeiMrd5SkAktiIviDHV7+oerS/hc=;
+        b=228KWoqHW9egzODrff67NLPKemS3nSDgwGcXTJ4Gnisnlx6ZavGHOuwZFwalHCXNYO
+         tlvh7PdV4yH2pjN29Ykj/YmapIrSgAL+FwwtPKcQRxnXrgkMloWtsdUk8jNSOnQcSfgc
+         gqOwnK6kP8FLrGFl1ql7KFnyk+v8NRu8af0tVv9Hi+jbdYeXFLuT0hj4DnVSzvfJKdLp
+         wP64pQbl54COW3tZUyPsyGT/5Z1bXBHoFAH3YLQQf0UclXVAYWBo0Dhlcp+JHJHq3J0G
+         cy9J8PH7rHZn8vOAPH5gR/rWiICn1azQ30/Op5GKQbZ6wLRg00ce1zu/JJZFGuScQBVN
+         i0ng==
+X-Forwarded-Encrypted: i=1; AL+hErHzWH0ZPHSZ2//IKJ7Yk14BVkgqsn1WbItT3+CQUgmwra7WALeGm4k8E/3367sHCdU5XaF881FrMkzRRRGBcg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+6Bk1Jx4uocni9yHPmM4V5QdUn3WfO6c25J4c0e2qoaRy20WGc
+	QyrtvdJilmWjUZqv7htG0gElsLQnMN6zSlcZ5FWY2X3yIOgxHIOc08ZZJjfpRGqtdO4=
+X-Gm-Gg: AZFdTZePGXJr0ddFQrNse7muK4kDKfWcdrn948JcsmMpMjrd4aLkn68+dzlFdtl9zfG
+	o+q+zLtsO91Nrkz8GHqDdC7ClYWsakPgBgdM5DG7RNsJofcnm6EeQI0k3MWsPM5lCsF4zPUDYLU
+	GrxhvpVpTXg8JRaMioG0eYDlaNiDBTIrd71mc3A1lcSMXXpeMSgetzOX9ao/veLTpCdxBiWa0ry
+	HYDhrrSP7C2XlQEHdxmwVK0B9fkAigLDmbs0He/M/QX+NQIhkExePN9tXxPhfqJSPiU8QVAmzDQ
+	9+CyGxsgnh3IOPeFSVy91lxIS3oQeoNaCOYgMFOANq0EloIAFUieDr5T9y//DFzkWnt62lytiCg
+	K0jH6n5gSaZfYlwr6wkgmuuaE/OqfEEsb5ermuO1Y88hiAKGeo9HZaD53d3YcsKlJ7NwXc4UMK4
+	jzGHuMNR4yoHH+H9Sl7S5N/aWimzxiQFzxi4ptNmlMW5X5wHfQOtKIs3tip+S1M8+VLXKb/k7sl
+	OJ4GYEqoY6k0OZA5Mcf6H9kDW3u/nZNOezam6X2lROrZuSmJ+cC6/ZdTtNyF49qr4Xlc+NxlHpC
+	gg/VeAsj5wa0vd2A7t2SK92u7k8WlPxeYIKoL7qFzovKHnS0EA8fpDCugqwfev39t7W0
+X-Received: by 2002:a05:7022:3f07:b0:19a:8e3e:530e with SMTP id a92af1059eb24-1b5568650c0mr40884632c88.8.1796171330170;
+        Tue, 01 Dec 2026 16:28:50 -0800 (PST)
 Received: from guest1.. (charm.ics.uci.edu. [128.195.4.118])
-        by smtp.googlemail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm138884772c88.14.2026.12.01.16.28.48
+        by smtp.googlemail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm138884772c88.14.2026.12.01.16.28.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Tue, 01 Dec 2026 16:28:49 -0800 (PST)
 From: Priya Bala Govindasamy <pgovind2@uci.edu>
@@ -101,10 +102,12 @@ Cc: linux-pm@vger.kernel.org,
 	zhiyunq@cs.ucr.edu,
 	dzueck@uci.edu,
 	pgovind2@uci.edu
-Subject: [PATCH 0/1] rust: cpufreq: Add Send bound for Driver::PData
-Date: Wed,  2 Dec 2026 00:28:47 +0000
-Message-Id: <cover.1796073594.git.pgovind2@uci.edu>
+Subject: [PATCH 1/1] rust: cpufreq: Add Send bound for Driver::PData
+Date: Wed,  2 Dec 2026 00:28:48 +0000
+Message-Id: <10e19c83b81a221cfe2f01b3756e530b9742bf84.1796073594.git.pgovind2@uci.edu>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <cover.1796073594.git.pgovind2@uci.edu>
+References: <cover.1796073594.git.pgovind2@uci.edu>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -116,232 +119,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Dear Linux kernel maintainers,
+`Driver::PData` is required to implement `ForeignOwnable`, but
+currently is not required to implement `Send`. The init callback
+transfers it to the C cpufreq policy, and the exit callback later
+recovers it and passes it to `Driver::exit`. These callbacks may
+be executed on different threads. Therefore, `PData`, a type which
+may not implement `Send` could be accessed from a different thread.
 
-We are developing a tool called FerroLens to detect potential unsound
-behavior in Rust code in the Linux kernel. The tool internally uses an
-LLM to detect bugs. We then perform manual analysis to verify these
-reports. FerroLens reported the following bug in rust/kernel/cpufreq.rs:
+This is a soundness issue and no known failure is currently
+triggered by any in-tree users.
 
-`Driver::PData` is required to implement `ForeignOwnable`, but currently
-is not required to implement `Send`.
+Fix this by requiring that `Driver::PData` implement `Send`. Additionally,
+for rcpufreq_dt, remove the unused `CpumaskVar`, implement `Send` for
+`FreqTable`, and use `KBox<CPUFreqDTDevice>` instead of
+`Arc<CPUFreqDTDevice>` for its `Driver::PData` type. `Arc<T>` is `Send`
+only if `T: Send + Sync` but `KBox` requires only `T: Send`.
 
-The `Registration` type is `Send`. During registration, the `init_callback`
-obtains `PData` and transfers it to the C-owned `cpufreq_policy`. While
-`Registration` does not itself directly contain `PData`, moving the
-`Registration` to a different thread could then allow the other thread to
-run `Registration`'s `Drop` implementation. The `Drop` implementation
-calls `cpufreq_unregister_driver` which may invoke Rust's `exit_callback`,
-which can lead to gaining ownership of the `PData` on another thread and
-passing it `Driver::exit`. Therefore, `PData`, a type which may not
-implement `Send` could be accessed from a different thread and potentially
-dropped there. This is unsound.
-
-Below is a PoC kernel module that demonstrates the issue. `SampleDevice`
-is not `Send`, due to the presence of the `NotThreadSafe` marker, but is
-used as `Driver::PData`. This module registers a cpufreq driver and then
-moves the registration to a worker thread. The worker thread then drops
-the registration, which invokes the `exit_callback` and accesses the
-`SampleDevice` instance from a different thread, which is unsound.
-
+Fixes: 6ebdd7c93177 ("rust: cpufreq: Extend abstractions for policy and driver ops")
+Reported-by: Dylan Zueck <dzueck@uci.edu>
+Signed-off-by: Priya Bala Govindasamy <pgovind2@uci.edu>
 ---
-  use core::sync::atomic::{AtomicU32, Ordering};
-  use kernel::{
-      cpufreq,
-      macros::vtable,
-      clk::Hertz,
-      sync::{Arc, Completion},
-      str::CStr,
-      workqueue,
-      prelude::*,
-      types::NotThreadSafe,
-  };
-
-  module! {
-      type: CpuFreqPocModule,
-      name: "cpufreq_poc",
-      authors: ["Priya Govindasamy"],
-      description: "PoC cpufreq driver for the Rust Driver::Pdata bug",
-      license: "GPL",
-  }
-
-  struct CpuFreqPocModule {
-      worker: Arc<WorkerState>,
-  }
-
-  #[pin_data]
-  struct WorkerState {
-      #[pin]
-      started: Completion,
-      #[pin]
-      stop: Completion,
-      #[pin]
-      stopped: Completion,
-  }
-
-  struct SampleDevice{
-      table: cpufreq::TableBox,
-      current_freq_khz: AtomicU32,
-      marker: NotThreadSafe,
-  }
-
-  impl Drop for SampleDevice {
-      fn drop(&mut self) {
-          pr_info!("cpufreq_poc: SampleDevice dropped on pid {}\n", kernel::current!().pid());
-      }
-  }
-
-  #[derive(Default)]
-  struct CpuFreqPocDriver;
-
-  const LOW_FREQ: Hertz = Hertz::from_mhz(1000);
-  const HIGH_FREQ: Hertz = Hertz::from_mhz(2000);
-
-  #[vtable]
-  impl cpufreq::Driver for CpuFreqPocDriver {
-      const NAME: &'static CStr = c"cpufreq-sample";
-      const FLAGS: u16 = cpufreq::flags::NEED_INITIAL_FREQ_CHECK | cpufreq::flags::IS_COOLING_DEV;
-      const BOOST_ENABLED: bool = true;
-
-      type PData = Arc<SampleDevice>;
-
-      fn init(policy: &mut cpufreq::Policy) -> Result<Self::PData> {
-          let mut builder = cpufreq::TableBuilder::new();
-          builder.add(LOW_FREQ, 0, 0)?;
-          builder.add(HIGH_FREQ, 0, 1)?;
-          
-          let table = builder.to_table()?;
-          policy.cpus().setall();
-          policy
-              .set_min(LOW_FREQ)
-              .set_max(HIGH_FREQ)
-              .set_cpuinfo_min_freq(LOW_FREQ)
-              .set_cpuinfo_max_freq(HIGH_FREQ)
-              .set_suspend_freq(LOW_FREQ)
-              .set_transition_latency_ns(cpufreq::DEFAULT_TRANSITION_LATENCY_NS);
-
-          // SAFETY: The table is valid and will live until cpufreq teardown.
-          unsafe { policy.set_freq_table(&table) };
-
-          Ok(Arc::new(SampleDevice {
-              table,
-              current_freq_khz: AtomicU32::new(HIGH_FREQ.as_khz() as u32),
-              marker: NotThreadSafe,
-          }, GFP_KERNEL)?)
-      }
-
-      fn exit(_policy: &mut cpufreq::Policy, _data: Option<Self::PData>) -> Result {
-          Ok(())
-      }
-
-      fn suspend(policy: &mut cpufreq::Policy) -> Result {
-          policy.generic_suspend()
-      }
-
-      fn verify(data: &mut cpufreq::PolicyData) -> Result {
-          data.generic_verify()
-      }
-
-      fn target_index(policy: &mut cpufreq::Policy, index: cpufreq::TableIndex) -> Result {
-        let Some(data) = policy.data::<Self::PData>() else {
-              return Err(ENOENT);
-          };
-
-          let table = &data.table;
-          let freq = table.freq(index)?;
-          let freq_khz = freq.as_khz() as u32;
-
-          data.current_freq_khz.store(freq_khz, Ordering::Relaxed);
-          Ok(())
-      }
-
-      fn get(policy: &mut cpufreq::Policy) -> Result<u32> {
-          let Some(data) = policy.data::<Self::PData>() else {
-              return Err(ENOENT);
-          };
-
-          let freq = data.current_freq_khz.load(Ordering::Relaxed);
-
-          Ok(freq)
-      }
-  }
-
-  impl kernel::Module for CpuFreqPocModule {
-      fn init(_module: &'static ThisModule) -> Result<Self> {
-          fn assert_send<T: Send>(_: &T) {}
-
-          let driver = match cpufreq::Registration::<CpuFreqPocDriver>::new() {
-              Ok(driver) => driver,
-              Err(err) => {
-                  pr_err!(
-                      "cpufreq_poc: cpufreq driver registration failed: errno={}\n",
-                      err.to_errno()
-                  );
-                  return Err(err);
-              }
-          };
-          assert_send(&driver);
-
-          let worker = Arc::pin_init(
-              pin_init!(WorkerState {
-                  started <- Completion::new(),
-                  stop <- Completion::new(),
-                  stopped <- Completion::new(),
-              }),
-              GFP_KERNEL,
-          )?;
-          let worker_task = worker.clone();
-
-          pr_info!(
-              "cpufreq_poc: moving registration from pid {} to a worker thread\n",
-              kernel::current!().pid()
-          );
-
-          workqueue::system_long().try_spawn(GFP_KERNEL, move || {
-              // Moving `driver` into this `Send + 'static` closure is the point of the PoC.
-              // The registration remains owned by this worker until module unload.
-              pr_info!(
-                  "cpufreq_poc: registration is now owned by worker pid {}\n",
-                  kernel::current!().pid()
-              );
-              worker_task.started.complete_all();
-              worker_task.stop.wait_for_completion();
-
-              drop(driver);
-              pr_info!("cpufreq_poc: registration dropped by worker thread\n");
-              worker_task.stopped.complete_all();
-          })?;
-
-          // Do not finish loading until the worker has actually taken ownership.
-          worker.started.wait_for_completion();
-
-          Ok(Self { worker })
-      }
-  }
-
-  impl Drop for CpuFreqPocModule {
-      fn drop(&mut self) {
-          self.worker.stop.complete_all();
-          self.worker.stopped.wait_for_completion();
-          pr_info!("cpufreq_poc: unloaded\n");
-      }
-  }
-
-Output:
-[664276.708338] cpufreq_poc: cpufreq_poc: moving registration from pid 102668 to a worker thread
-[664276.710582] cpufreq_poc: cpufreq_poc: registration is now owned by worker pid 68702
-[664280.102311] cpufreq_poc: cpufreq_poc: SampleDevice dropped on pid 68702
-[664280.106921] cpufreq_poc: cpufreq_poc: registration dropped by worker thread
-[664280.107033] cpufreq_poc: cpufreq_poc: unloaded
-
-Priya Bala Govindasamy (1):
-  rust: cpufreq: Add Send bound for Driver::PData
+This issue was detected by FerroLens, an LLM-assisted analysis tool.
 
  drivers/cpufreq/rcpufreq_dt.rs |  7 ++-----
  rust/kernel/cpufreq.rs         | 10 +++++++---
  rust/kernel/opp.rs             |  5 +++++
  3 files changed, 14 insertions(+), 8 deletions(-)
 
+diff --git a/drivers/cpufreq/rcpufreq_dt.rs b/drivers/cpufreq/rcpufreq_dt.rs
+index 2b1f18b7a1e7..ae36140bff15 100644
+--- a/drivers/cpufreq/rcpufreq_dt.rs
++++ b/drivers/cpufreq/rcpufreq_dt.rs
+@@ -19,7 +19,6 @@
+     platform, //
+     prelude::*,
+     str::CString,
+-    sync::Arc,
+ };
+ 
+ /// Finds exact supply name from the OF node.
+@@ -45,7 +44,6 @@ fn find_supply_names(dev: &Device, cpu: cpu::CpuId) -> Option<KVec<CString>> {
+ struct CPUFreqDTDevice {
+     opp_table: opp::Table,
+     freq_table: opp::FreqTable,
+-    _mask: CpumaskVar,
+     _token: Option<opp::ConfigToken>,
+     _clk: Clk,
+ }
+@@ -62,7 +60,7 @@ impl cpufreq::Driver for CPUFreqDTDriver {
+     const FLAGS: u16 = cpufreq::flags::NEED_INITIAL_FREQ_CHECK | cpufreq::flags::IS_COOLING_DEV;
+     const BOOST_ENABLED: bool = true;
+ 
+-    type PData = Arc<CPUFreqDTDevice>;
++    type PData = KBox<CPUFreqDTDevice>;
+ 
+     fn init(policy: &mut cpufreq::Policy) -> Result<Self::PData> {
+         let cpu = policy.cpu();
+@@ -142,11 +140,10 @@ fn init(policy: &mut cpufreq::Policy) -> Result<Self::PData> {
+ 
+         mask.copy(policy.cpus());
+ 
+-        Ok(Arc::new(
++        Ok(KBox::new(
+             CPUFreqDTDevice {
+                 opp_table,
+                 freq_table,
+-                _mask: mask,
+                 _token: token,
+                 _clk: clk,
+             },
+diff --git a/rust/kernel/cpufreq.rs b/rust/kernel/cpufreq.rs
+index f31671129c98..811dbc4ebbd8 100644
+--- a/rust/kernel/cpufreq.rs
++++ b/rust/kernel/cpufreq.rs
+@@ -746,9 +746,13 @@ pub trait Driver {
+ 
+     /// Policy specific data.
+     ///
+-    /// Require that `PData` implements `ForeignOwnable`. We guarantee to never move the underlying
+-    /// wrapped data structure.
+-    type PData: ForeignOwnable;
++    /// Require that `PData` implements `ForeignOwnable` so that ownership can be transferred
++    /// to the C `cpufreq_policy`.
++    /// Require that `PData` implements `Send` because policy teardown may recover and drop
++    /// it on a different thread from the one that initialized it.
++    /// We guarantee to never move the underlying wrapped data structure while it is owned
++    /// by the C `cpufreq_policy`.
++    type PData: ForeignOwnable + Send;
+ 
+     /// Driver's `init` callback.
+     fn init(policy: &mut Policy) -> Result<Self::PData>;
+diff --git a/rust/kernel/opp.rs b/rust/kernel/opp.rs
+index 62e44676125d..8fbdbcf857da 100644
+--- a/rust/kernel/opp.rs
++++ b/rust/kernel/opp.rs
+@@ -35,6 +35,11 @@ pub struct FreqTable {
+         ptr: *mut bindings::cpufreq_frequency_table,
+     }
+ 
++    // SAFETY: `FreqTable` owns the allocation referenced by `ptr`. The allocation
++    // may be freed from any thread.
++    // `dev` is an `ARef<Device>`, which is `Send`.
++    unsafe impl Send for FreqTable {}
++
+     impl FreqTable {
+         /// Creates a new instance of [`FreqTable`] from [`Table`].
+         pub(crate) fn new(table: &Table) -> Result<Self> {
 -- 
 2.34.1
 
