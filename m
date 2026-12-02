@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.120
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.82
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796227125;
-	b=Lmd0JCmo2P+7UCjrQXV0pD2Liz+TNZfMy74AdziKDlt61BWjMilfSB4wd6iSLIMY9ai4
-	 iInU+3BrU/uZtf9whSoMRcalUQOiftoMNLv6gEqe3RwBGU+JvFmDRzaNKMn3WKf9tqORm
-	 lU5FX/EJo3EQPzKykS4ou/9+8AyyfWBvOPQuBRWO3xGmIcDzyw9YTiAXPxlQwbs2huSSS
-	 XUztObBkyjvvyoOnxxPTaTy0Q13Zn1RAuDOUovcCCMi6WY9wRuid3viZv7oxBIHuDCnKA
-	 kpWW36O4UsAjyPvuAPbEKoACKSC8DCLOBlCnUNKszxDCLSnZK3Ez6uoAK7WsUuX7x+Q==
+	t=1796228393;
+	b=QNbcSv9LiMH/oxwNjNfNdD7NvFN4h2JW+095IkGhNjVHgAfqxx20ZtWHhKgR/IPAE7e2
+	 As01Vj6te+S5FTlU9TrC4zfOnsAcIcvKlJMg/84W7z7c9L8JzD5pn6U6xtzRFqoBvfSY/
+	 7Q+819fY0tlrnGGrF7LH/T09EiO50okySdZcTh3gdX5eX6ZxtrcViXbvIwKzPW95Kzbkm
+	 5ONeejsjEQUrBAhGIk+1iCxy8vAESJLSuaZX7ajtvngSEdtWdlDe6+YiWEUy4CGRh1/DG
+	 hOSQ5ehBq4Z9sMODymSfjBZGCiJfgYCSyaE1KbTfkchgTzV1CD68v0c8NHY1muizxZQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228393;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
 	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
@@ -24,74 +24,74 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lGt4vHzDQv5crnRiQuirKxeQ0ng2IBVMApihO2EYJnU=;
-	b=hSOE6Xh3RQKD/5ToiaJ1xsHygQDSxs84jOb1xJ7ue1xzzKPhA+5EB18pEb/SdkQNoQts
-	 Uu+yI94sGRHoeoN4ma9yBdzlknNI6H8BirGqDqhw4QvVIBh7QdpnHjfkf7MY6KWs94JfO
-	 xpReX9n3HxfdxpX+uI/VfLeFuJwuRXtWHJBfWuKNhRir9NX8u57C5cLmVbe3P74XSQlgy
-	 O8DyHRcsAJjqhRn1lZN/+/i+UpSx5IWlww5tL2zFy9bIu4Dvy+T0tcO9GdlUmueIQI2PY
-	 /g0uez2lgfCUtQLCO55Gg7GjECRLfWVM3F4sDKxOI17nVDR/j8qr+cZ+XexbLTiAdSQ==
+	bh=nHD81jToijdm7C9Mmdc2IfpcyMlCeou40ImlFHajj84=;
+	b=RxKmWEsgNB3YjDblkq9EoOykdqPOMDslXoGuHp8uAwlTvKWlHIS7ymT++JLXD0Q7JxgV
+	 Qlo0Xd+59JYUZ7VEo0g6mg9DOlqn8uOshL56e3bMYY7XuqixSondcAWGbH27gFYXIYCl4
+	 0cahT4z0fWMeqHUzOcq77YZKz8wWUDT2MtGyQsjpGxCiPcwsva50+SouPfS6sLlJ4PRSJ
+	 KBpIXRAyUDkLkkViSklIKno5RthfH598l78sTfZK6UaSJxie8h1FIxl4b4G62eKDnF9ko
+	 tzJm0JG8XhhhMl0N5/K+xApd6T/1p4gHc5eBT4jmmQLi13xDyOlV1dnXC5o4y3i4S6g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=garyguo.net;
 	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=IvmMO041;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.120
-Received: from LO2P265CU024.outbound.protection.outlook.com (mail-uksouthazon11021120.outbound.protection.outlook.com [52.101.95.120])
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=rtaHsncJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.82
+Received: from LO2P265CU024.outbound.protection.outlook.com (mail-uksouthazon11021082.outbound.protection.outlook.com [52.101.95.82])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B82606A322;
-	Wed,  2 Dec 2026 15:58:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71B82606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26715606A322;
+	Wed,  2 Dec 2026 16:19:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26715606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=IvmMO041
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=rtaHsncJ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PLSBQ8D2Xl7GigqnadGqtqBI4R+KmWeMy04lrUWbccPMza29KjN3D75z2v4qgjgy/Y2ukcE7c+rfAA5gIULjHAsNiirLgUf7IMv7n6chJNkOB6Fq1uG4ZoXpra9xtASfJpr/Rp9pBZs6YCggoVycMDu5pWS1FOHowLnPLCBSeLYUH1JoY9MVWcJxvyWwvuFWo9UbzWURxCD1v0S+yemn0oUIPHIg6m4Gzr5YL01XGOaDIXP9j0f3jNTuYBmRaNiZ4eJ2samM3xlkkWA9zbnQ38KjJAXG+BguQuAr8/297ytOzw6cdtNjw0C9rBsyQpdyKsh26cB9P/s64rVEptLozg==
+ b=ZNgK9Za4vxfxPAvGAx5MqBzG4HkXGmLZk7oQLd5kO/I/khO8fCSdh4H+Dp69qQAABmalywcCR9OnomkoYgJ0WVvHvzrjFoPbctEYxGITwOHQvKn6tgBL0GKwXYOcUgTzxdNlLoqhTJDpvUyYU8Gs/4+YbYjyPZA/ynKDhaFXNEEgkaOcY2QJhbrm1I1H2uHnv6HXv97Np1SosB88C7PQKdj1bZ5GApLwc21jEJpv/3BsMXOlYvjr0UVRr8m0zdxd2NKWkSYWXf7+2/B6sAM3F/U1vVoaAOOCIFhJCl7Z6TRiNWbwxfvX1wat8WkOckqiU+oIxWycU9LrP/7YQQpTvA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lGt4vHzDQv5crnRiQuirKxeQ0ng2IBVMApihO2EYJnU=;
- b=vWLPoyk4xUhXVLGwZI48Zg300L46gKkyzRv6GsQZkFhsRCls3KyP/Wf/5j4pLxHywcscV/+iO/8Z44GuMN0Y9c2c1GDy6aPXJ+nFHI8dR8cAsvK0twr64Kbt52dTofPf+QM1LILTCPecv1bDwE4qZDA7HCEM+fvpXftp/jkIVlLU+Of4PpAeX96OGnxR9uXUbNAJQHSXYStyIKUL73OlEQOAFjSHjxfx0RVnDsgn+3ZjWAEAcZmXIE6bGLkrH1/28vUJcc/aK+ytIghEyZAvAb2Hbc8TRTiONKiCbtTQSYHvP6X/l8b8prqJQprOdwy2hNoYxTildzaqalVpE9Futw==
+ bh=nHD81jToijdm7C9Mmdc2IfpcyMlCeou40ImlFHajj84=;
+ b=YCA6Ap2X1myh5LWHIkmyN6EodNg+7SFwhSP1Zhme1fLythT99YraZs9V2Zg+JvVtpBjSui2K2L7hTj6+o0WAil9EKtJcjL6x8HHQjg8j51ujJdugjUDQ7hFCdVx0k7uKvSG1Ce92FV77QmIdLHfOW5YEYc1EAf1shUB5w3ep95x5sen5OWM6KJ2ss+h2FQbWbWhyfdxKFMjChgwvWd/DHumtTczsruQZzQ5b+oaDck4KwrqNb83nymdIIW3k9aq6zauSL5zqcZQJIUxJrNQmnDd3WEuZA4g36vlQ6g48nsw7IrEzHXslC3Um+LWu13pIassts0ft/JcNLhY5Ro836Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
  dkim=pass header.d=garyguo.net; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lGt4vHzDQv5crnRiQuirKxeQ0ng2IBVMApihO2EYJnU=;
- b=IvmMO0413CKhrHSWBphZ+MsmKWdu89OvzdqxukDEe3vdWsaPU/GjspiyDBOFnUTSwJKMLrGAt+YNAQLV2OttwaUux7K5jZ3REHYM9u9dr5VsoL9wfOvrbb30/VTcB/3hYmiKH1F4evKrO+vWWLteBFEjj22mdbJbv1HYAQa6XRc=
+ bh=nHD81jToijdm7C9Mmdc2IfpcyMlCeou40ImlFHajj84=;
+ b=rtaHsncJOIbsuxvqg086bOtw025a7nnbG3q0epF0JYZWEtmWOfjeJabYQQ3z7PnSSczTJHtmIH0B/JEnAl/u8fLibwSP7UeIW5vqefo0hgNtwzi11wSTK4ySQ9wuHYAX8cwHam2qLC+YMRHzgr9RAfIU6OuZyvylbr1ulsKCtXU=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=garyguo.net;
 Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO2P265MB2814.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:178::11) with
+ by CWYP265MB9334.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:29b::7) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 15:58:38 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 16:19:48 +0000
 Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
  ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
  ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 15:58:38 +0000
+ 16:19:48 +0000
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 15:58:37 +0000
-Message-Id: <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
-Cc: "Zhi Wang" <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
- <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
- <ljs@kernel.org>
-Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
+Date: Wed, 02 Dec 2026 16:19:47 +0000
+Message-Id: <DNADTLFKJ1RK.3926JZRGLFCG3@garyguo.net>
+Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+ <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+ <tmgross@umich.edu>, <jhubbard@nvidia.com>, <ecourtney@nvidia.com>,
+ <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+ <alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+ <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
+Subject: Re: [PATCH v4 3/5] rust: vfio: add PCI variant driver abstractions
 From: "Gary Guo" <gary@garyguo.net>
 To: "Simon Song" <xinmengs@nvidia.com>, <dakr@kernel.org>,
  <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
@@ -99,10 +99,10 @@ To: "Simon Song" <xinmengs@nvidia.com>, <dakr@kernel.org>,
  <linux-pci@vger.kernel.org>
 X-Mailer: aerc 0.22.0
 References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <20261127224928.1511382-2-xinmengs@nvidia.com>
-In-Reply-To: <20261127224928.1511382-2-xinmengs@nvidia.com>
-X-ClientProxiedBy: LO6P265CA0026.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:2ff::16) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ <20261127224928.1511382-4-xinmengs@nvidia.com>
+In-Reply-To: <20261127224928.1511382-4-xinmengs@nvidia.com>
+X-ClientProxiedBy: LO4P265CA0274.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:37a::6) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
  (2603:10a6:400:1cb::9)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
@@ -114,800 +114,899 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO2P265MB2814:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3b3a485e-efe3-42df-cbc3-08df508d20f8
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWYP265MB9334:EE_
+X-MS-Office365-Filtering-Correlation-Id: a0c8cb07-a215-4eb3-e215-08df509015e7
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|10070799003|7416014|23010399003|366016|4143699003|5023799004|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261028144727099003;
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|10070799003|4143699003|5023799004|18002099003|6133799003|261009223027099003|3023799007|22082099003|260925021911599003|56012099006|10067099003|260925022911599003|260925021311599003|261102130727099003|261021123027099003|261026121527099003|261102123227099003|261021121427099003|261028144727099003|261022113327099003|261022105027099003|261022075727099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	batty1DIm+rLcmzmE4LMq+WroQtQIAzZymuBd9DHmnLRjjuICkgD/yNIN78d/FQn0OcxBcW8kJlmbLZFe+Og627VuMYLZ0kvIQDmVP0ZOy/wcry30Co4h03RjCeFTUN/csZKR2lcRGTw4XhBa4ew9sUkmCaDc63oIcmZ0/v3cBziOQBE9aYNK1gbSU5xj/hgiC3bHw0etGs0Lnnz2jk9542jt+QZPz+mrniPpvpiF4ac54yzjS2xgHBWHCmY83ZuG3+mGxoXPR9SG9MOnZxsl/h61+TsiHS1NMG8MNcsyrk+2j/vEZu6uJY/qvRTaCVz8CEtJkozpFiAyvYO/h5T31UiwFFXihSCA39YIakxC5RhrUJNMAz6IdRtUDnCHJzjKjx9HZaS/wTycSmW5cAHQ6EiszctPz0IUXcd5oiS8oUEF0+bEPGuZpBWvYxgQTa6arMzvWB4ebXphuWBlupOeWqlc/fN90Us/h3Fra2oX/ygtQfE1v8/z7JBFJhMNET9UeU6JiL/yeRp/6MHNrBc/lwHTtgGYIT7f9a8tvNO75vsgcqw7unfrx3jeBF2Upu44m6Cu6MDtpRwRZyiEjcqmAx7SYrwXWzADiwjp4X4eqfzyB8GnqDae37whX+kh3f0UQGCe95z9jWOwY0szv4ijykuYAwSBQD3WgKNAWlR9sY=
+	p529jj35DY/x8Tddg0/18Zams0ZubjH39XKRIPl5bfrPxCxtnsZ5Quq+DbNTQ9Xj7G6mSW8y3xYlPhTI8TY9+nx+vusIfV0YFdHcxudCljXcrFfAsGa3Nt5O+32TvVJmZ1rVIjGyOSe9+QJCWIJFQPobem3Q0gxdpWNv95oKnZJ+F545tMhKa8xn5bKq/3CTLfL927u9++TNcYpp08f6QPrr8/UYBOo3RocQgEc4bcRt8FlalDUpC/CkvQNcUoZDuacyup0Nc1rao8UpuNgSHA6qq6ZuKPz+9hH/hytJLrxZugqJShkP+d37iuKM45+HFLNRbP/dNj7tEuApyVoTOqm6tIocc76sg10xlwLseM1WoMnjJQyd/XkZC032f3+Xxa/XtveU2HwLnOtI5rvIOsr5As/b5i/5Y+WgEnrsPoCviHjueLwYX0QdBZsQwPyXW1Rjp1j3EBGpHjH7HujXAjAdH1LXEooBjfpeoNOK9Io+Ygr0vIbsUwA1zLeKKHLVTypNi8XJWM/HliHtSuNDR7tuWB2EG1youct79dokXjLtPuaWPQG94xHPPVs21v8NXLjHREATibIjb5dvRUKT7Qjte9sQ6v7RHSh1HHEHMvxJhcSuooxrOaqn/xMCVpBS5CmkGzIuR2gkkTR3yjCeAMJQ5bSEuD24jmSLiR02IQ0=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(10070799003)(7416014)(23010399003)(366016)(4143699003)(5023799004)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261028144727099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(10070799003)(4143699003)(5023799004)(18002099003)(6133799003)(261009223027099003)(3023799007)(22082099003)(260925021911599003)(56012099006)(10067099003)(260925022911599003)(260925021311599003)(261102130727099003)(261021123027099003)(261026121527099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261026140227099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?elN1SWJLYU81U2k1ZkJ3K3BlaEZGM0JBUnlsMHdYVG5jRU5OUWNKMGNPUXp1?=
- =?utf-8?B?S3k4UHloT1NML054WjBvbVZXNkJSa0EzSFQwMEJHcTg3dVpVckQ1TW9VNi8y?=
- =?utf-8?B?SXUyOUNIRDVxMkxyN29Iei9SbGFiNERyZC9RSXE3YnhjRXZtOEpLZHRFUmVs?=
- =?utf-8?B?RThCOTNpNjJ1VWMvVGpLMlYrenZHSngyRHVhdU5mVlk2Y1JiSFJ2NFYzZ1Vx?=
- =?utf-8?B?aTlBRlpPMHVrUEFjMGpYU2dRQ2FyQmRsS25Mb1ZDUlcxQ2R4WVdvSXNkUjhK?=
- =?utf-8?B?RzlJWnJWRzRnemtlRGxuZ3FvMUVlaHV4ZzRrMCtYc0NEam5JTnJudE8vWHhH?=
- =?utf-8?B?VkgzSWhYakhydzhGTG5URXdxR1F2bXlYUFlYZmR2Zk9ZUWc1eEx1a1poRmY1?=
- =?utf-8?B?NGlZWnQzUThJcnpwVjFuOWtLSy9oSUg2VVhkYTl5UjRyREI4VUxOeHFnYnBH?=
- =?utf-8?B?Y2hWMm84ZHZleDhYbW9FQ01iU3oreW5uRG4wL0JldWhMR0pVVXl4aWtoZEpq?=
- =?utf-8?B?cFVmRWMwRTNSTWJndUhLdHJZN0xKN0FEVXZLbUYzS20zWjQrc1RmVDBwZW4v?=
- =?utf-8?B?dWcySUhwSFdmQTBndTRKSjgvcCs1TDVyVHNLak5HTGpYd29FUG1qNUJabmFj?=
- =?utf-8?B?ZUw0Yyt4alVMM1JhcURKd2xQc2tQVmpabU9oTml4dU13RG9zMzEwODZoekhL?=
- =?utf-8?B?Qi9yU0N2anVPcjFiRXJYeUVmQWZTcjlEZEZFVGdpa1FhVmZkL28zdjRZbTJQ?=
- =?utf-8?B?em9JNVdNaXJNUFVCL2t0aFdKOHpBS2U2NTJscGFsbjAzQTBZSlUrN3lqR3Jn?=
- =?utf-8?B?Z1RNRGxnN0g0WWcyT1hnY3JaSXYwUjNveDkyMHJtWUJYZmcwT24xVlprR1BE?=
- =?utf-8?B?elBsbG04Skc1YVBTYnpwTGREWkU2Q0p6QXFmUy9NdHBLWFl0aW5uTnArWmJw?=
- =?utf-8?B?Zm0yYjRRUGNVWFZHTTYvRlNFalY5bm1XWXJJOU44NmRxWkFCZTZVTUhrd3c0?=
- =?utf-8?B?R1RGQkZKUmVlU1hDVHA2dE1jYkFOTW5hSGlSR0kzWkp5NUh3MG5mcmlsUlVH?=
- =?utf-8?B?T2s4c09CTWcvd2laNlVNOUxQb2NvcS9nU0dWeW1oSi9IVWVYS3Qrbm1LT291?=
- =?utf-8?B?Vlp5aTc3djZ6R0J1bUdXOUR3bkNFM0NDdlYxYzRRMWtGZzNBOS9pbkRId2Yz?=
- =?utf-8?B?NkFFTHlXZ3JUTnJhQkFzVm5XVU5YbFpMY3daZ1dsa2Jjc1I1UUJDdUJsbldY?=
- =?utf-8?B?T2NIWjI1WCtnWC9oWlRQL0QrbENIUmI3d1Nma2pCbjZaTjdNWG4xa0pIakw1?=
- =?utf-8?B?Skw1OFgzMXNmYW1tMXhiQUNtdElHRmo0TkZpaHl4RmovWkZXd0RPTTZwWlMr?=
- =?utf-8?B?OUQ3MENGc1JCTm91RTlBa2xNalZ6Y3dpaGFPUS9RUlU0NGVlWW80RGx6cU9m?=
- =?utf-8?B?b0d3YU5GNmZqNE80WnhkYTh6eFFaMnREempwVCtrb2NwRktDb0drVnJwUW9D?=
- =?utf-8?B?L1drTzIycEUvdldGRFpubWIwY29pc0p5SW5EekExdTBzbSsyUDJIdFIwNDQ0?=
- =?utf-8?B?V0VuNS9uNlowNzZza1M0Wm1IZjRlSmp0OGJBVlFRWXJnd015V25USUFTOEhL?=
- =?utf-8?B?MElWWGZpdy9nZkcreE1KTFRvc3VPdU95dGdvR3ZDMUZmdWJGeFlxQzVjQXZM?=
- =?utf-8?B?ODhjd21KUjh6dnN5bEtEb1p3aGlUSElnR21RY0E1N3l1QXdxZ1IySm1ERGNn?=
- =?utf-8?B?UEdsR011TkRHNWQ4aDF3cHdBdU0vRTRxMEl2OG5vTnF2RkFWeCs2ZVdnUVdi?=
- =?utf-8?B?dE5Vdmk1NTZkc29HL3NMN0VPeFlTNFh4bGNLRkJTYWZYWnQ5S05seEVJSTVH?=
- =?utf-8?B?RlBJL0plY2FOR2RiNnRFYUpSVlp3NVNXNWN2eFArazlaQW1SMktkdEdNTG9q?=
- =?utf-8?B?VzRxRmhwOXhUOTQ2MXRmZFhENkJCQmpWbzBpcUsydEFnWllrN0NXMnlSMDQv?=
- =?utf-8?B?UVUwQWp3alpCUVdrYVVnK1NvZTZxM3lIMTg5dE1uYVdqVFlpYzRmK2N6cnk3?=
- =?utf-8?B?MS9BVFFWejE4QmJFSUEzYWs2UHpkYjlsZVcwMUJHRmdjcHhjQkpDL3V2ODA1?=
- =?utf-8?B?dFIxQmtoQzhSRWNxczVRUFV6MHBCYjM2YktUdDdwYzh4R0NYdm1JU3pxU0FG?=
- =?utf-8?B?VnlCOEtrcTJSc0F1dFB2YXozQVNGR0pmdGJwTDJGY0h5OVFGWndNQ3dCQUpJ?=
- =?utf-8?B?S050bG4yK2xDekVjWnBpQWdwSGwyZHpDajJpSE1BK3pLcGRzejAySm5VTG9k?=
- =?utf-8?B?Y0hZNncrczlkdVlJUHVMaG9XRnlKY0pBdkh2RUE3SEk1ZUwrUVBVUT09?=
+	=?utf-8?B?ZllzTXpMZmxtM2tJT01BUFhrUDJxelhtcjBqVjZZak9jdnJzU282YkpPOS9I?=
+ =?utf-8?B?VzZ1enp5MzJtR3VpM004VFY2S2VScXRJQTl5dkt5b2o2bjFZNkx1eHFSMi9L?=
+ =?utf-8?B?UG5RZTJIOTd1ZHd5bmI3ZmNZQlY4R2lRZVBSNHlVbUx5N0Z1cDErbkhpY0Ix?=
+ =?utf-8?B?aFFZVCtBNjdsSXRrSThiamc4dDRJNDB1b2hXU1VVUHF0TnNKVWVVQllqOW9q?=
+ =?utf-8?B?aVVMUmtpY0U1MWtsYXd5N3k5eUd1OTMrODJiWkx5NFJ1akR1VEJRcXZhNFdL?=
+ =?utf-8?B?UDh3U0RLRGlLNjVwb2w1dUU4OGF2NFBpaFYyOXk3S1hSOWZhOGFWRFlNTlpj?=
+ =?utf-8?B?ZU1QZWtYdlhkWXVWVU5xZkJYY0JESUtBUUVaL1JCTHROZUFzS0d5cmM5amdN?=
+ =?utf-8?B?c0txMkNwbW1DRkE1S2crQlV4ajhGYTg3Rjd4T1VZeERCeU1pTVhHdkljVHBV?=
+ =?utf-8?B?RCtUOEZ6TE1lVXpzb1pORWgxV3o1c2tZR2JDb0c0bUFXdEJxYTBNNlVvYldj?=
+ =?utf-8?B?Y1FCbWVHdzhqUVZBT0x5em04U2xZNG1Qdmp2QXpyZ1V2RTF1L3hrTkdJRkRE?=
+ =?utf-8?B?MHEwNzN2RFc0aU5uaTdpS0FXVjRkSk5ERmxjRDlaaHdkRWE2MDlrQXR2dDZi?=
+ =?utf-8?B?MHcxZHVSc3FxUE9QQmlwcmhZcWhGdGVEZVl5TlozRG1XZXlldTNkOGtycDJI?=
+ =?utf-8?B?TElFQ1VKM0FiVEY0cDNrSEs5VXhKSW52bW95TWVKSHBPMTJvaWVybUxVSnFp?=
+ =?utf-8?B?TUFmR3ZnTkcvQzNqNmFIQlVyZytPMGVaNnQvdE9MQUM3SEMyT29uRlR1dGVB?=
+ =?utf-8?B?Q1FMS1U2UVpTZmFubDFUQkd3SnNPNlRMRWlSejdhbU9BWlNEY29VV3RkOFVR?=
+ =?utf-8?B?SEJBdUN5bFdJWW9zR1ZTSnJhTWF4OWhlaXhYdUJrWE42MTdFbWNPVnVacVBz?=
+ =?utf-8?B?TkIrVnpOb1JNclVBV3gyb0Y2RlZDL0o0cVJBQ01wMC9OZXFGaXY4VHM4YVZW?=
+ =?utf-8?B?UkhYeHJQbjVRZEZqaU81cjMwRURwdWxZTFBqVDFvMit6eVVYTWErOTFPM3ND?=
+ =?utf-8?B?L1duOFFMSE4wUGVXWW9CVkpKQUdnWEdoZm1jaUplWVYyVVlxdHVPSzNUUm9R?=
+ =?utf-8?B?bHg4Q3NKVVJlWnpNWVZoQnVETG9uZWx4NEJtWXVFdmlnRUltQzVtVWV3VVlt?=
+ =?utf-8?B?QXVDSHBmTFNySnB6eUIrQ0xNMWdlNEZBMVRhOVdIL0tLVFV0QS9FYjJDZE1u?=
+ =?utf-8?B?RmFnaTRaUmZuT1MzSmN1MXdpVVlaYnI5VCt6R0ZpQnFHUXBuY3FQTzRXaisr?=
+ =?utf-8?B?UkhMZDZRVnFBb0wyVTdBcnZlM082UXBOY3FuSzJFTFVGMDJGU2pkZkRMM05p?=
+ =?utf-8?B?dEEvWXFjcGQ5L0dMNXA3SGYwbTR2QnZLTjVpMU03K0JadEdJc0N5WFFkMzY1?=
+ =?utf-8?B?bUFZcENLOUEyaWY0MCt0a2FkZVJCbllpOE4wYXAwMUNHVVFnOTdqYmxHUGhs?=
+ =?utf-8?B?VE05UlFqRXJCaCsybmlSZTh3MlpZV25tVkdBTjVwellqb3pSVVBvaTB0OVB0?=
+ =?utf-8?B?aWNUU3JhUjZKQ2ZXekxYRVdzUWc0cFdyRjdxS2M4Y253TGMxc3BlQ21XbFpw?=
+ =?utf-8?B?My9DS3BsQkpFRXkrMzFQVlVYeDlwb2d1NDJ6MUczNDFuRURpczJrY3hIRS9y?=
+ =?utf-8?B?cHdLbi9xMGdDL2JleDFvQlhXaEpXU0ZscVplOFhIeFA3ajZHWk9rYXdackRF?=
+ =?utf-8?B?eThicXRWaDZZUHIwcEtpY2M4VGtnOEd1Q3VmY05SOEh1WUhpanJPWWZocjFD?=
+ =?utf-8?B?ZU94U2ZLc3JPT2NMYThIam9pQ1VHcHRCQ2lTS0tKaUI3aFlFcndFNlNMWmU3?=
+ =?utf-8?B?eHZjL0pXUkNHdlF2OUpsOFM5YmY0Wm41SXdPTTJDTDlhTmdJYnF2K0ltUThG?=
+ =?utf-8?B?SWUwZzlVVm5ta3NmdGl4TGdZOWVOWXZmZmdmQlR6UXpnNXhSVzl5TXk3L2hW?=
+ =?utf-8?B?aWE5TFBpVSsxZ2pDZFdtR1BqK1RkV0xBbzNVWTZNODFJeUZKajNob0FxYk54?=
+ =?utf-8?B?VWIyekFGWUplVFN3cEZ2TTJpT1p5bk8vZWN0ME1TUkliY0xMWmMreUJvZm5U?=
+ =?utf-8?B?NmJkelY1MzJvRWE1QWgzbmdqbm52TDhoVlNKTzBycWxzcEk0Zm9GQmlkaVBJ?=
+ =?utf-8?B?dmxRY0J3SENueDl3WTY2SDR5cHZlRUtremlNMnFEUDRCKzZBbGNzQnl2dEFY?=
+ =?utf-8?B?Q2JxeFpDQzJHMElKbjlCalZkanY2OGZvNzQ1OXRWVHorMDMvQ2Z1OUkzMnM0?=
+ =?utf-8?B?b3pGZElTalQ2RTVhQnhqNlZ6ZmZFeFllTHEyZGg5Ym1CeHpUSVVadz09?=
 X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3b3a485e-efe3-42df-cbc3-08df508d20f8
+X-MS-Exchange-CrossTenant-Network-Message-Id: a0c8cb07-a215-4eb3-e215-08df509015e7
 X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:58:38.6148
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:19:48.4471
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Y/8H6vzOf1xgqsAED3wYDTG+jLRd5Qvhv+mcEsORai8CElKfxsr/wcDOaWsUuzBg4B5oSGs3Oj+r+B+mUPGltw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO2P265MB2814
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9b6LZksX0QLpFK+41NWEdYe7U65Eumazot9q7t8DltgPILaScpKtS7oJEL9qgtknoZoT36kd1EesX2sPErPA8w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWYP265MB9334
 
 On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
-> From: Zhi Wang <zhiw@nvidia.com>
+> From: Danilo Krummrich <dakr@kernel.org>
 >
-> A VFIO PCI device contains a VFIO device. Expose that relationship in
-> Rust so common device handling is independent of PCI resources.
+> Add Rust abstractions for PCI drivers that extend vfio-pci-core with
+> device-specific operations.
 >
-> Add vfio::DeviceBase, a C VFIO device structure followed by pointers to
-> callback data, and vfio::Device, its alias for struct vfio_device. The
-> data is registration data and data kept from the first successful open
-> until the last close, which can borrow the former. Share reference
-> counting and callback-data lifetime handling in vfio.
+> Provide Operations, Device and Registration with separate registration
+> and first-open/last-close data. Allow open data to borrow registration
+> data, undo PCI enablement if open fails, and drop open data before
+> closing the core device.
 >
-> The helpers are unused until the next patch adds the PCI abstraction.
+> Let a driver register its VFIO device with Registration::new(), for
+> example from its PCI probe callback, and unregister it by dropping the
+> Registration. Let drivers forward PCI reset and error callbacks through
+> the Registration. Let vfio-pci-core select its VGA arbitration
+> callbacks. Because runtime PM support follows in a separate patch
+> series, keep the device active while it is registered.
 >
+> Restrict core I/O helpers to their corresponding callback contexts. Add
+> region mapping helpers, and wire up VFIO core support for device
+> features, matching, IOMMUFD and PASID. Allow drivers to export physical
+> BARs as DMA buffers with per-region length limits.
+>
+> Add pci::ErsResult::from_raw() for the result of the VFIO PCI core's
+> error handler.
+>
+> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 > Signed-off-by: Zhi Wang <zhiw@nvidia.com>
 > Signed-off-by: Simon Song <xinmengs@nvidia.com>
 > ---
 >  rust/bindings/bindings_helper.h |   2 +
->  rust/kernel/lib.rs              |   2 +
->  rust/kernel/vfio.rs             | 454 ++++++++++++++++++++++++++++++++
-
-I'd prefer this to be placed in vfio/mod.rs so it's in the same directory a=
-s vfio/pci.rs.
-
->  3 files changed, 458 insertions(+)
->  create mode 100644 rust/kernel/vfio.rs
+>  rust/kernel/pci.rs              |  12 +
+>  rust/kernel/vfio.rs             |  24 +-
+>  rust/kernel/vfio/pci.rs         | 812 ++++++++++++++++++++++++++++++++
+>  4 files changed, 842 insertions(+), 8 deletions(-)
+>  create mode 100644 rust/kernel/vfio/pci.rs
 >
 > diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_hel=
 per.h
-> index 3791af0aadc73..a5781bc1ea85f 100644
+> index a5781bc1ea85f..b052f1e874e25 100644
 > --- a/rust/bindings/bindings_helper.h
 > +++ b/rust/bindings/bindings_helper.h
-> @@ -93,6 +93,7 @@
->  #include <linux/task_work.h>
+> @@ -94,6 +94,7 @@
 >  #include <linux/tracepoint.h>
 >  #include <linux/usb.h>
-> +#include <linux/vfio.h>
+>  #include <linux/vfio.h>
+> +#include <linux/vfio_pci_core.h>
 >  #include <linux/wait.h>
 >  #include <linux/workqueue.h>
 >  #include <linux/xarray.h>
-> @@ -115,6 +116,7 @@
->  const size_t RUST_CONST_HELPER_ARCH_SLAB_MINALIGN =3D ARCH_SLAB_MINALIGN=
-;
+> @@ -117,6 +118,7 @@ const size_t RUST_CONST_HELPER_ARCH_SLAB_MINALIGN =3D=
+ ARCH_SLAB_MINALIGN;
 >  const size_t RUST_CONST_HELPER_ARCH_KMALLOC_MINALIGN =3D ARCH_KMALLOC_MI=
 NALIGN;
 >  const size_t RUST_CONST_HELPER_PAGE_SIZE =3D PAGE_SIZE;
-> +const unsigned int RUST_CONST_HELPER_VFIO_DEVICE_RESET =3D VFIO_DEVICE_R=
+>  const unsigned int RUST_CONST_HELPER_VFIO_DEVICE_RESET =3D VFIO_DEVICE_R=
 ESET;
+> +const unsigned int RUST_CONST_HELPER_VFIO_DEVICE_PCI_HOT_RESET =3D VFIO_=
+DEVICE_PCI_HOT_RESET;
 >  const size_t RUST_CONST_HELPER_GENLMSG_DEFAULT_SIZE =3D GENLMSG_DEFAULT_=
 SIZE;
 >  const gfp_t RUST_CONST_HELPER_GFP_ATOMIC =3D GFP_ATOMIC;
 >  const gfp_t RUST_CONST_HELPER_GFP_KERNEL =3D GFP_KERNEL;
-> diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
-> index f7f720b9888a4..9f7789ce0db43 100644
-> --- a/rust/kernel/lib.rs
-> +++ b/rust/kernel/lib.rs
-> @@ -150,6 +150,8 @@
->  pub mod uaccess;
->  #[cfg(CONFIG_USB =3D "y")]
->  pub mod usb;
-> +#[cfg(CONFIG_VFIO =3D "y")]
-> +pub mod vfio;
->  pub mod workqueue;
->  pub mod xarray;
+> diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+> index 3fa6831fe34d8..d6f5b0a9dfc7f 100644
+> --- a/rust/kernel/pci.rs
+> +++ b/rust/kernel/pci.rs
+> @@ -428,6 +428,18 @@ pub enum ErsResult {
+>  }
 > =20
+>  impl ErsResult {
+> +    #[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
+> +    pub(crate) fn from_raw(result: bindings::pci_ers_result_t) -> Option=
+<Self> {
+> +        match result {
+> +            bindings::pci_ers_result_PCI_ERS_RESULT_NONE =3D> Some(Self:=
+:None),
+> +            bindings::pci_ers_result_PCI_ERS_RESULT_CAN_RECOVER =3D> Som=
+e(Self::CanRecover),
+> +            bindings::pci_ers_result_PCI_ERS_RESULT_NEED_RESET =3D> Some=
+(Self::NeedReset),
+> +            bindings::pci_ers_result_PCI_ERS_RESULT_DISCONNECT =3D> Some=
+(Self::Disconnect),
+> +            bindings::pci_ers_result_PCI_ERS_RESULT_RECOVERED =3D> Some(=
+Self::Recovered),
+> +            _ =3D> None,
+> +        }
+> +    }
+> +
+>      fn as_raw(self) -> bindings::pci_ers_result_t {
+>          match self {
+>              Self::None =3D> bindings::pci_ers_result_PCI_ERS_RESULT_NONE=
+,
 > diff --git a/rust/kernel/vfio.rs b/rust/kernel/vfio.rs
-> new file mode 100644
-> index 0000000000000..f49ff5931df56
-> --- /dev/null
+> index f49ff5931df56..ff8b17819ca58 100644
+> --- a/rust/kernel/vfio.rs
 > +++ b/rust/kernel/vfio.rs
-> @@ -0,0 +1,454 @@
+> @@ -3,7 +3,12 @@
+>  //! Virtual Function I/O (VFIO) devices and callback data.
+>  //!
+>  //! `DeviceBase` combines a C VFIO device structure with the data its ca=
+llbacks use.
+> -//! [`Device`] is an alias of it for `struct vfio_device`.
+> +//! [`Device`] and the bus-specific devices are aliases of it, such as
+> +#![cfg_attr(
+> +    CONFIG_VFIO_PCI_CORE =3D "y",
+> +    doc =3D "[`vfio::pci::Device`](kernel::vfio::pci::Device)."
+> +)]
+> +#![cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), doc =3D "`vfio::pci::Devi=
+ce`.")]
+>  //!
+>  //! C header: [`include/linux/vfio.h`](srctree/include/linux/vfio.h)
+> =20
+> @@ -28,6 +33,9 @@
+>      ptr::NonNull, //
+>  };
+> =20
+> +#[cfg(CONFIG_VFIO_PCI_CORE =3D "y")]
+> +pub mod pci;
+> +
+>  /// Reset the VFIO device.
+>  pub const DEVICE_RESET: u32 =3D bindings::VFIO_DEVICE_RESET;
+> =20
+> @@ -91,7 +99,7 @@ impl IoContext for GetRegionInfo {}
+> =20
+>  /// The data the driver of a [`Device`] shares with its callbacks.
+>  ///
+> -/// Bus-specific operations traits extend this trait.
+> +/// Bus-specific operations traits, such as `vfio::pci::Operations`, ext=
+end this trait.
+>  pub trait Operations: Sized + Send + Sync + 'static {
+>      /// Data owned by the registration and passed to VFIO callbacks.
+>      ///
+> @@ -127,7 +135,7 @@ struct CallbackData<T: Operations> {
+>  /// `raw` is the first field, so the `vfio_device` at the beginning of `=
+Raw` is also at the
+>  /// beginning of `Self`, as `vfio_alloc_device()` requires.
+>  ///
+> -/// Use the alias [`Device`].
+> +/// Use the aliases [`Device`] and `vfio::pci::Device`.
+>  ///
+>  /// # Invariants
+>  ///
+> @@ -148,7 +156,7 @@ pub struct DeviceBase<Raw, T: Operations, Ctx: Device=
+Context =3D Normal> {
+>  /// A VFIO device, wrapping `struct vfio_device`.
+>  pub type Device<T, Ctx =3D Normal> =3D DeviceBase<bindings::vfio_device,=
+ T, Ctx>;
+> =20
+> -#[expect(dead_code)]
+> +#[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
+
+There're so many of these attr.
+
+How about only enabling vfio abstraction if it's not going to be dead_code,=
+ or
+do a global `#![cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_cod=
+e)]`?
+
+>  impl<Raw, T: Operations, Ctx: DeviceContext> DeviceBase<Raw, T, Ctx> {
+>      /// Initializes the Rust fields of a newly allocated device.
+>      ///
+> @@ -193,7 +201,7 @@ fn as_raw_vfio(&self) -> *mut bindings::vfio_device {
+>      }
+>  }
+> =20
+> -#[expect(dead_code)]
+> +#[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
+>  impl<Raw, T: Operations> DeviceBase<Raw, T> {
+>      /// Publishes the registration data passed to callbacks.
+>      ///
+> @@ -240,7 +248,7 @@ unsafe fn close(&self) {
+>      }
+>  }
+> =20
+> -#[expect(dead_code)]
+> +#[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
+>  impl<Raw, T: Operations> DeviceBase<Raw, T, Open> {
+>      /// Creates the open data from the registration data.
+>      ///
+> @@ -284,7 +292,7 @@ unsafe fn open<'a, 'reg: 'a, I>(
+>      }
+>  }
+> =20
+> -#[expect(dead_code)]
+> +#[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
+>  impl<Raw, T: Operations, Ctx: IoContext> DeviceBase<Raw, T, Ctx> {
+>      /// Returns the registration data and the open data, for an I/O call=
+back.
+>      ///
+> @@ -345,7 +353,7 @@ unsafe impl<Raw, T: Operations> Sync for DeviceBase<R=
+aw, T> {}
+> =20
+>  /// Capability buffer supplied by VFIO for a region-info callback.
+>  pub struct InfoCap<'a> {
+> -    #[expect(dead_code)]
+> +    #[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
+>      raw: &'a mut bindings::vfio_info_cap,
+>  }
+> =20
+> diff --git a/rust/kernel/vfio/pci.rs b/rust/kernel/vfio/pci.rs
+> new file mode 100644
+> index 0000000000000..6805915414b55
+> --- /dev/null
+> +++ b/rust/kernel/vfio/pci.rs
+> @@ -0,0 +1,812 @@
 > +// SPDX-License-Identifier: GPL-2.0
 > +
-> +//! Virtual Function I/O (VFIO) devices and callback data.
+> +//! VFIO PCI variant driver abstractions.
 > +//!
-> +//! `DeviceBase` combines a C VFIO device structure with the data its ca=
-llbacks use.
-> +//! [`Device`] is an alias of it for `struct vfio_device`.
-
-`DeviceBase` is mentioned here in public-facing documentation while the typ=
-e
-itself is hidden.
-
+> +//! Provides Rust abstractions for writing VFIO PCI variant drivers (als=
+o known
+> +//! as "VFIO PCI core" drivers). A [`Registration`] struct registers the=
+ VFIO
+> +//! device and owns its registration data, tying resource lifetimes to t=
+he PCI
+> +//! driver's binding scope.
 > +//!
-> +//! C header: [`include/linux/vfio.h`](srctree/include/linux/vfio.h)
+> +//! C header: [`include/linux/vfio_pci_core.h`](srctree/include/linux/vf=
+io_pci_core.h)
+> +
+> +use super::{
+> +    DeviceBase,
+> +    InfoCap,
+> +    UserBuf, //
+> +};
+> +pub use super::{
+> +    DeviceContext,
+> +    GetRegionInfo,
+> +    IoContext,
+> +    Ioctl,
+> +    Mmap,
+> +    Normal,
+> +    Open,
+> +    Read,
+> +    Write, //
+> +};
 > +
 > +use crate::{
+> +    alloc::allocator::Kmalloc,
 > +    bindings,
-> +    prelude::*,
-> +    sync::aref::AlwaysRefCounted,
-> +    types::{
-> +        ForeignOwnable,
-> +        NotThreadSafe,
-> +        Opaque, //
+> +    device,
+> +    error::{
+> +        from_err_ptr,
+> +        from_result,
+> +        to_result, //
 > +    },
-> +    uaccess::{
-> +        UserPtr,
-> +        UserSlice, //
-> +    }, //
+> +    mm::virt::VmaNew,
+> +    pci,
+> +    prelude::*,
+> +    sync::aref::ARef,
+> +    types::NotThreadSafe,
+> +    uaccess::UserPtr, //
 > +};
 > +use core::{
-> +    cell::UnsafeCell,
-> +    marker::PhantomData,
-> +    ops::Range,
+> +    alloc::Layout,
 > +    ptr::NonNull, //
 > +};
 > +
-> +/// Reset the VFIO device.
-> +pub const DEVICE_RESET: u32 =3D bindings::VFIO_DEVICE_RESET;
+> +/// Reset the PCI slot or bus containing a VFIO device.
+> +pub const DEVICE_PCI_HOT_RESET: u32 =3D bindings::VFIO_DEVICE_PCI_HOT_RE=
+SET;
 > +
-> +/// The context in which a VFIO device reference is valid.
-> +///
-> +/// Callback views can only be borrowed from the corresponding VFIO tram=
-poline.
-> +/// They cannot be refcounted or shared across threads.
-> +pub trait DeviceContext: private::Sealed {}
-> +
-> +/// A callback context in which VFIO keeps the device open.
-> +///
-> +/// Registration data and open data are available throughout such a call=
-back.
-> +pub trait IoContext: DeviceContext {}
-> +
-> +/// An ordinary device reference, without callback-specific operations.
-> +pub struct Normal;
-> +
-> +/// The device is undergoing its exclusive first-open callback.
-> +pub struct Open;
-> +
-> +/// The device is borrowed for a VFIO ioctl callback on the current thre=
-ad.
-> +pub struct Ioctl;
-> +
-> +/// The device is borrowed for a VFIO read callback on the current threa=
-d.
-> +pub struct Read;
-> +
-> +/// The device is borrowed for a VFIO write callback on the current thre=
-ad.
-> +pub struct Write;
-> +
-> +/// The device is borrowed for a VFIO mmap callback on the current threa=
-d.
-> +pub struct Mmap;
-> +
-> +/// The device is borrowed for a VFIO region-info callback on the curren=
-t thread.
-> +pub struct GetRegionInfo;
+> +/// Index of the PCI configuration-space region.
+> +pub const CONFIG_REGION_INDEX: u32 =3D bindings::VFIO_PCI_CONFIG_REGION_=
+INDEX;
 
-That's a lot of type states. It looks like all of these are only used to en=
-sure
-only corresponding vfio_pci_core callbacks can be delegated to. Are these r=
-eally
-needed for soundness? I can understand that the `Open` one might be needed,=
- but
-the rest might be mergeable?
+Can these be new types?
 
 > +
-> +mod private {
-> +    pub trait Sealed {}
-> +
-> +    impl Sealed for super::Normal {}
-> +    impl Sealed for super::Open {}
-> +    impl Sealed for super::Write {}
-> +    impl Sealed for super::Mmap {}
-> +    impl Sealed for super::Ioctl {}
-> +    impl Sealed for super::Read {}
-> +    impl Sealed for super::GetRegionInfo {}
-> +}
-> +
-> +impl DeviceContext for Normal {}
-> +impl DeviceContext for Open {}
-> +impl DeviceContext for Write {}
-> +impl DeviceContext for Mmap {}
-> +impl DeviceContext for Ioctl {}
-> +impl DeviceContext for Read {}
-> +impl DeviceContext for GetRegionInfo {}
-> +
-> +impl IoContext for Write {}
-> +impl IoContext for Mmap {}
-> +impl IoContext for Ioctl {}
-> +impl IoContext for Read {}
-> +impl IoContext for GetRegionInfo {}
-> +
-> +/// The data the driver of a [`Device`] shares with its callbacks.
+> +/// The trait for VFIO PCI variant driver implementations.
 > +///
-> +/// Bus-specific operations traits extend this trait.
-> +pub trait Operations: Sized + Send + Sync + 'static {
-> +    /// Data owned by the registration and passed to VFIO callbacks.
-> +    ///
-> +    /// It can borrow resources of the driver's binding for `'reg`. Per-=
-device state lives here.
-> +    type RegistrationData<'reg>: Send + Sync + 'reg;
+> +/// Unimplemented I/O callbacks leave their corresponding VFIO hooks uns=
+et. To get the
+> +/// behavior of the PCI core, implement the callback and call the corres=
+ponding core helper of
+> +/// [`Device`].
+> +///
+> +/// # Lifetime of the callback data
+> +///
+> +/// [`Registration`] owns the [`RegistrationData`](super::Operations::Re=
+gistrationData), which
+> +/// borrows from the PCI binding scope, and each callback borrows it. Ca=
+llbacks are generic over
+> +/// the lifetime of the registration data, so they cannot store callback=
+-local references in it.
+> +#[vtable]
+> +pub trait Operations: super::Operations {
+> +    /// The name of the VFIO driver.
+> +    const NAME: &'static CStr;
 > +
-> +    /// Data shared by callbacks from the first successful open until th=
-e last close.
+> +    /// Called when the first file descriptor is opened for this device.
 > +    ///
-> +    /// It can borrow the registration data, of lifetime `'reg`, for `'o=
-pen`.
-> +    type OpenData<'open, 'reg: 'open>: Send + Sync + 'open;
+> +    /// `vfio_pci_core_enable()` has already succeeded; if this returns =
+an
+> +    /// error, `vfio_pci_core_disable()` is called automatically. The re=
+turned
+> +    /// open data is dropped before PCI core close on the last close.
+> +    ///
+> +    /// Exported DMA buffers do not keep the open data alive; PCI core c=
+lose
+> +    /// revokes them after the open data is dropped.
+> +    fn open_device<'a, 'reg: 'a>(
+> +        dev: &'a Device<Self, Open>,
 
-The lifetime here is confusing. `'open` is actually the lifetime borrowed f=
-rom
-`'reg`, and the `'reg` is lifetime borrowed (usually) from the device.
+As mentioned in patch 1, the lifetime here allows `dev` escaping into
+`Self::OpenData` (there's still `Send`/`Sync` bound preventing it, but the
+lifetime still isn't correct).
 
-> +}
+> +        reg_data: &'a Self::RegistrationData<'reg>,
+> +    ) -> impl PinInit<Self::OpenData<'a, 'reg>, Error> + 'a;
 > +
-> +/// Callback data stored after the C device structure.
-> +///
-> +/// The registration data and the open data of `T` are both written with=
- the placeholder
-> +/// lifetime `'static`, because the device has no lifetime to name.
-> +///
-> +/// # Invariants
-> +///
-> +/// `reg_data` is `None` until a registration publishes its data, and is=
- not changed again. The
-> +/// data is pinned and remains valid while the device is registered. Aft=
-er unregistration or a
-> +/// failed registration attempt, the pointer may dangle; its pointee mus=
-t never again be
-> +/// accessed through this device.
-> +/// `open_data` is `None` outside a successful first open, otherwise it =
-owns a pinned allocation
-> +/// until the last close. The bus-specific layer drains callbacks before=
- either is released.
-> +struct CallbackData<T: Operations> {
-> +    reg_data: UnsafeCell<Option<NonNull<T::RegistrationData<'static>>>>,
-> +    open_data: UnsafeCell<Option<NonNull<T::OpenData<'static, 'static>>>=
->,
-> +}
-> +
-> +/// A C VFIO device structure `Raw`, followed by the callback data of th=
-e driver `T`.
-> +///
-> +/// `raw` is the first field, so the `vfio_device` at the beginning of `=
-Raw` is also at the
-> +/// beginning of `Self`, as `vfio_alloc_device()` requires.
-> +///
-> +/// Use the alias [`Device`].
-> +///
-> +/// # Invariants
-> +///
-> +/// - `Raw` is a C structure that begins with its `struct vfio_device`.
-> +/// - The data stored is only valid as described for `CallbackData`.
-> +/// - `raw` is initialized and remains alive while borrowed. The referen=
-ce count of its embedded
-> +///   `vfio_device` owns the allocation.
-> +/// - For [`Open`] and [`IoContext`] references, registration data is pu=
-blished and remains
-> +///   valid for the reference's lifetime.
-> +#[doc(hidden)]
-> +#[repr(C)]
-> +pub struct DeviceBase<Raw, T: Operations, Ctx: DeviceContext =3D Normal>=
- {
-> +    raw: Opaque<Raw>,
-> +    data: CallbackData<T>,
-> +    _context: PhantomData<(T, Ctx, NotThreadSafe)>,
-> +}
-> +
-> +/// A VFIO device, wrapping `struct vfio_device`.
-> +pub type Device<T, Ctx =3D Normal> =3D DeviceBase<bindings::vfio_device,=
- T, Ctx>;
-> +
-> +#[expect(dead_code)]
-> +impl<Raw, T: Operations, Ctx: DeviceContext> DeviceBase<Raw, T, Ctx> {
-> +    /// Initializes the Rust fields of a newly allocated device.
+> +    /// Handle a VFIO ioctl.
 > +    ///
-> +    /// # Safety
+> +    /// The default `vfio_pci_core_ioctl()` is available via
+> +    /// [`Device::core_ioctl()`] for delegation.
 > +    ///
-> +    /// `this` must point to an allocation with the size and alignment o=
-f `Self`, whose `raw`
-> +    /// has been initialized. `Raw` must be a C structure that begins wi=
-th its
-> +    /// `struct vfio_device`. Nothing else may access the allocation dur=
-ing this call.
-> +    unsafe fn init(this: *mut Self) {
-> +        // SAFETY: The caller provides exclusive access to a suitable al=
-location.
-> +        // INVARIANT: No data is published, and no open data exists.
-> +        unsafe {
-> +            (&raw mut (*this).data).write(CallbackData {
-> +                reg_data: UnsafeCell::new(None),
-> +                open_data: UnsafeCell::new(None),
-> +            })
-> +        };
-> +        // SAFETY: By the same reasoning above, `_context` can be writte=
+> +    /// [`Device::core_ioctl()`]: Device#method.core_ioctl
+> +    #[optional]
+> +    fn ioctl<'reg>(
+> +        _dev: &Device<Self, Ioctl>,
+> +        _reg_data: &Self::RegistrationData<'reg>,
+> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
+
+If the API is from-scratch Rust design I'd actually make this two traits, w=
+ith
+these ioctls implemented on `OpenData` as a trait, and the `open_device` an=
+d
+other non-open-data methods only on `RegistrationData`.
+
+That said, this isn't too bad either so I guess it's okay.
+
+> +        _cmd: u32,
+> +        _arg: usize,
+> +    ) -> Result<isize>;
+> +
+> +    /// Read from the device.
+> +    ///
+> +    /// `buf` is a user-space buffer provided by the VFIO core. Use
+> +    /// [`Device::core_read()`] to delegate the default read, and
+> +    /// [`UserBuf::write_overlapping()`] to override specific bytes afte=
+rwards.
+> +    ///
+> +    /// [`Device::core_read()`]: Device#method.core_read
+> +    #[optional]
+> +    fn read<'reg>(
+> +        _dev: &Device<Self, Read>,
+> +        _reg_data: &Self::RegistrationData<'reg>,
+> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
+> +        _buf: &mut UserBuf,
+> +        _ppos: &mut Position<'_>,
+> +    ) -> Result<isize>;
+> +
+> +    /// Write to the device, delegating to [`Device::core_write()`] if a=
+ppropriate.
+> +    ///
+> +    /// [`Device::core_write()`]: Device#method.core_write
+> +    #[optional]
+> +    fn write<'reg>(
+> +        _dev: &Device<Self, Write>,
+> +        _reg_data: &Self::RegistrationData<'reg>,
+> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
+> +        _buf: &mut UserBuf,
+> +        _ppos: &mut Position<'_>,
+> +    ) -> Result<isize>;
+> +
+> +    /// Map a device region, delegating to [`Device::core_mmap()`] if ap=
+propriate.
+> +    ///
+> +    /// [`Device::core_mmap()`]: Device#method.core_mmap
+> +    #[optional]
+> +    fn mmap<'reg>(
+> +        _dev: &Device<Self, Mmap>,
+> +        _reg_data: &Self::RegistrationData<'reg>,
+> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
+> +        _mapping: &mut Mapping<'_>,
+> +    ) -> Result;
+> +
+> +    /// Prepare for PCI reset, including resets initiated during enable =
+or close.
+> +    fn reset_prepare(_reg_data: &Self::RegistrationData<'_>) {}
+> +
+> +    /// Finish PCI reset.
+> +    fn reset_done(_reg_data: &Self::RegistrationData<'_>) -> Result {
+> +        Ok(())
+> +    }
+> +
+> +    /// Fill in region info capabilities.
+> +    ///
+> +    /// The default `vfio_pci_ioctl_get_region_info()` is available via
+> +    /// [`Device::core_get_region_info()`] for delegation.
+> +    ///
+> +    /// [`Device::core_get_region_info()`]: Device#method.core_get_regio=
+n_info
+> +    #[optional]
+> +    fn get_region_info<'reg>(
+> +        _dev: &Device<Self, GetRegionInfo>,
+> +        _reg_data: &Self::RegistrationData<'reg>,
+> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
+> +        _info: &mut bindings::vfio_region_info,
+
+Don't expose raw bindings directly into abstracted API?
+
+> +        _caps: &mut InfoCap<'_>,
+
+This is double indirection as `InfoCap` isn't a transparent wrapper (also d=
+ouble
+lifetime).
+
+> +    ) -> Result;
+> +
+> +    /// Returns a limit on the length of a region that may be exported a=
+s a DMA buffer.
+> +    ///
+> +    /// `None` selects the length of the PCI resource, which also caps a=
+ returned limit. A
+> +    /// device without this callback does not support DMA buffer export.
+> +    #[optional]
+> +    fn dmabuf_len<'reg>(
+> +        _reg_data: &Self::RegistrationData<'reg>,
+> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
+> +        _region_index: u32,
+> +    ) -> Result<Option<u64>>;
+> +}
+> +
+> +/// A VFIO PCI file position, encoding a region index and an offset with=
+in that region.
+> +pub struct Position<'a> {
+> +    raw: &'a mut i64,
+> +}
+> +
+> +impl Position<'_> {
+> +    /// Commit a temporary position only after the operation succeeds.
+> +    ///
+> +    /// This preserves the original position if a read succeeds but a su=
+bsequent
+> +    /// user copy fails.
+> +    pub fn with_temporary<R>(
+> +        &mut self,
+> +        operation: impl FnOnce(&mut Position<'_>) -> Result<R>,
+> +    ) -> Result<R> {
+> +        let mut next =3D *self.raw;
+> +        let result =3D operation(&mut Position { raw: &mut next })?;
+> +        *self.raw =3D next;
+> +        Ok(result)
+> +    }
+> +
+> +    /// Returns the PCI region index.
+> +    pub fn region_index(&self) -> u32 {
+> +        ((*self.raw as u64) >> bindings::VFIO_PCI_OFFSET_SHIFT) as u32
+> +    }
+> +
+> +    /// Returns the byte offset within the current region.
+> +    pub fn region_offset(&self) -> u64 {
+> +        (*self.raw as u64) & ((1u64 << bindings::VFIO_PCI_OFFSET_SHIFT) =
+- 1)
+> +    }
+> +}
+> +
+> +/// Mapping metadata supplied by VFIO while the current thread holds the=
+ mmap lock.
+> +///
+> +/// The underlying VMA can only be passed back to the core mmap operatio=
 n.
-> +        unsafe { (&raw mut (*this)._context).write(PhantomData) };
+> +pub struct Mapping<'a> {
+> +    vma: &'a VmaNew,
+> +    _not_thread_safe: NotThreadSafe,
+> +}
+> +
+> +impl Mapping<'_> {
+> +    fn page_offset(&self) -> u64 {
+> +        self.vma.pgoff() as u64
 > +    }
 > +
-> +    /// Recovers `&Self` from the `vfio_device` VFIO passes to a callbac=
-k.
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// `vdev` must point to the `vfio_device` at the beginning of a `Se=
-lf` that remains alive
-> +    /// for `'a`. The caller must provide the guarantees of `Ctx` throug=
-hout the borrow.
-> +    unsafe fn from_raw_vfio<'a>(vdev: *mut bindings::vfio_device) -> &'a=
- Self {
-> +        // SAFETY: By the type invariants, `Raw` begins with its `vfio_d=
-evice`, and `raw` is the
-> +        // first field of `Self`. The caller guarantees validity.
-> +        // INVARIANT: The caller provides the guarantees of `Ctx`.
-> +        unsafe { &*vdev.cast() }
+> +    /// Returns the PCI region index encoded in the mapping offset.
+> +    pub fn region_index(&self) -> u32 {
+> +        (self.page_offset() >> (bindings::VFIO_PCI_OFFSET_SHIFT as usize=
+ - crate::page::PAGE_SHIFT))
+> +            as u32
 > +    }
 > +
-> +    fn as_raw(&self) -> *mut Raw {
-> +        self.raw.get()
+> +    /// Returns the byte offset within the PCI region.
+> +    fn region_offset(&self) -> u64 {
+> +        let mask =3D ((1u64 << bindings::VFIO_PCI_OFFSET_SHIFT) - 1) >> =
+crate::page::PAGE_SHIFT;
+> +        (self.page_offset() & mask) << crate::page::PAGE_SHIFT
 > +    }
 > +
-> +    fn as_raw_vfio(&self) -> *mut bindings::vfio_device {
-> +        // By the type invariants, `Raw` begins with its `vfio_device`.
-> +        self.as_raw().cast()
+> +    /// Returns the exclusive end of the requested mapping within the PC=
+I region.
+> +    pub fn region_end(&self) -> Result<u64> {
+> +        self.region_offset()
+> +            .checked_add(self.vma.size() as u64)
+> +            .ok_or(EOVERFLOW)
 > +    }
 > +}
 > +
-> +#[expect(dead_code)]
-> +impl<Raw, T: Operations> DeviceBase<Raw, T> {
-> +    /// Publishes the registration data passed to callbacks.
-> +    ///
-> +    /// Returns [`EBUSY`] if registration data has been published before=
-, so that a device can
-> +    /// be registered at most once.
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// The caller must serialize calls for this device. `data` must poi=
-nt to pinned data that
-> +    /// remains valid until the device has been unregistered or, if regi=
-stration fails, is not
-> +    /// accessed through this device.
-> +    unsafe fn publish_registration_data<'reg>(
-> +        &self,
-> +        data: NonNull<T::RegistrationData<'reg>>,
-> +    ) -> Result {
-> +        // SAFETY: The caller serializes publication, and callbacks only=
- read the slot.
-> +        if unsafe { (*self.data.reg_data.get()).is_some() } {
-> +            return Err(EBUSY);
+> +/// A VFIO PCI variant device, wrapping `struct vfio_pci_core_device`.
+> +///
+> +/// Callback contexts expose only their matching core helper and cannot =
+be
+> +/// refcounted or shared across threads.
+> +///
+> +/// # Invariants
+> +///
+> +/// In addition to the invariants of `DeviceBase`:
+> +///
+> +/// - The wrapped `vfio_pci_core_device` was initialized by `vfio_pci_co=
+re_init_dev()`.
+> +/// - The callback data follows the VFIO registration and first-open/las=
+t-close lifetimes.
+> +///   Open data is destroyed before PCI core close, and registration dat=
+a is
+> +///   released after PCI core unregistration has drained callbacks.
+> +pub type Device<T, Ctx =3D Normal> =3D DeviceBase<bindings::vfio_pci_cor=
+e_device, T, Ctx>;
+> +
+> +static_assert!(core::mem::offset_of!(bindings::vfio_pci_core_device, vde=
+v) =3D=3D 0);
+> +
+> +impl<T: Operations> Device<T> {
+> +    /// Allocate a VFIO PCI device for subsequent registration.
+> +    pub fn new(pdev: &pci::Device<device::Core<'_>>) -> Result<ARef<Self=
+>> {
+> +        let size =3D Kmalloc::aligned_layout(Layout::new::<Self>()).size=
+();
+> +
+> +        // SAFETY: The bound PCI device and static ops are valid. The al=
+location
+> +        // includes the full Rust wrapper with kmalloc-compatible size a=
+nd alignment.
+> +        let raw =3D from_err_ptr(unsafe {
+> +            bindings::_vfio_alloc_device(size, pdev.as_ref().as_raw(), &=
+Self::OPS)
+> +        })?;
+
+This doesn't make sure alignment is correct.
+
+> +        let this =3D NonNull::new(raw.cast::<Self>()).ok_or(ENOMEM)?;
+> +
+> +        // SAFETY: `vfio_pci_core_init_dev()` initialized the C device i=
+n this new allocation,
+> +        // which nothing else can access yet. `vfio_pci_core_device` beg=
+ins with its
+> +        // `vfio_device`, as asserted above.
+> +        // INVARIANT: The layout and the initialized `raw` are as just d=
+escribed.
+> +        unsafe { Self::init(this.as_ptr()) };
+> +
+> +        // SAFETY: No registration or callbacks can observe this allocat=
+ion yet.
+> +        unsafe { (*this.as_ref().as_raw()).pci_ops =3D &Self::PCI_OPS };
+> +
+> +        // SAFETY: `this` owns the initial VFIO device reference.
+> +        Ok(unsafe { ARef::from_raw(this) })
+> +    }
+> +}
+>
+> [snip]
+>
+> +
+> +/// Build the `vfio_device_ops` vtable for a variant driver `T`.
+> +///
+> +/// The open callback and the implemented I/O callbacks dispatch to `T`;=
+ unimplemented I/O
+> +/// callbacks are not installed. Other installed callbacks use VFIO core=
+ functions or wrappers.
+> +macro_rules! build_ops {
+> +    ($T:ty) =3D> {
+> +        bindings::vfio_device_ops {
+> +            #[allow(clippy::disallowed_methods)]
+> +            name: <$T>::NAME.as_ptr().cast_mut().cast(),
+> +            init: Some(bindings::vfio_pci_core_init_dev),
+> +            release: Some(bindings::vfio_pci_core_release_dev),
+> +            open_device: Some(open_device_cb::<$T>),
+> +            close_device: Some(close_device_cb::<$T>),
+> +            ioctl: if <$T>::HAS_IOCTL {
+> +                Some(ioctl_cb::<$T>)
+> +            } else {
+> +                None
+> +            },
+
+None here (and below) means returning EINVAL instead of forwarding to core
+callbacks. Is this what's whated? Most existing vfio pci variant drivers fo=
+rward
+un-implemented callbacks.
+
+Perhaps it's worth changing the C side to switch the meaning, but regardles=
+s we
+should consider what's actually the desired behaviour when people use Rust
+abstraction's trait "provided methods".
+
+> +            read: if <$T>::HAS_READ {
+> +                Some(read_cb::<$T>)
+> +            } else {
+> +                None
+> +            },
+> +            write: if <$T>::HAS_WRITE {
+> +                Some(write_cb::<$T>)
+> +            } else {
+> +                None
+> +            },
+> +            mmap: if <$T>::HAS_MMAP {
+> +                Some(mmap_cb::<$T>)
+> +            } else {
+> +                None
+> +            },
+> +            request: Some(bindings::vfio_pci_core_request),
+> +            get_region_info_caps: if <$T>::HAS_GET_REGION_INFO {
+> +                Some(get_region_info_cb::<$T>)
+> +            } else {
+> +                None
+> +            },
+> +            match_: Some(bindings::vfio_pci_core_match),
+> +            match_token_uuid: Some(bindings::vfio_pci_core_match_token_u=
+uid),
+> +            device_feature: Some(bindings::vfio_pci_core_ioctl_feature),
+> +            #[cfg(CONFIG_IOMMUFD)]
+> +            bind_iommufd: Some(bindings::vfio_iommufd_physical_bind),
+> +            #[cfg(not(CONFIG_IOMMUFD))]
+> +            bind_iommufd: None,
+> +            #[cfg(CONFIG_IOMMUFD)]
+> +            unbind_iommufd: Some(bindings::vfio_iommufd_physical_unbind)=
+,
+> +            #[cfg(not(CONFIG_IOMMUFD))]
+> +            unbind_iommufd: None,
+> +            #[cfg(CONFIG_IOMMUFD)]
+> +            attach_ioas: Some(bindings::vfio_iommufd_physical_attach_ioa=
+s),
+> +            #[cfg(not(CONFIG_IOMMUFD))]
+> +            attach_ioas: None,
+> +            #[cfg(CONFIG_IOMMUFD)]
+> +            detach_ioas: Some(bindings::vfio_iommufd_physical_detach_ioa=
+s),
+> +            #[cfg(not(CONFIG_IOMMUFD))]
+> +            detach_ioas: None,
+> +            #[cfg(CONFIG_IOMMUFD)]
+> +            pasid_attach_ioas: Some(bindings::vfio_iommufd_physical_pasi=
+d_attach_ioas),
+> +            #[cfg(not(CONFIG_IOMMUFD))]
+> +            pasid_attach_ioas: None,
+> +            #[cfg(CONFIG_IOMMUFD)]
+> +            pasid_detach_ioas: Some(bindings::vfio_iommufd_physical_pasi=
+d_detach_ioas),
+> +            #[cfg(not(CONFIG_IOMMUFD))]
+> +            pasid_detach_ioas: None,
+> +            dma_unmap: None,
 > +        }
-
-This looks quite strange.
-
-I believe this is only here so you can never call `Registration::new()` twi=
-ce.
-But this raises the question on why you'd want the user to create the devic=
-e
-first before giving it to the registration.
-
-I think this should be one of the either approach:
-
-- Never allow user to create the device directly. Create it inside registra=
-tion
-  and expose it to the user via registration only.
-
-- (drm approach) If there're some configuration needed on the device before
-  registering, create a `UnregisteredDevice` (or `UnpublishedRegistration`)
-  type. It is then converted to a `Registration`.
-
-Basically, here you're creating a runtime failure path that is ALWAYS a bug=
-.
-
-[  Both the suggested approach above should eventually allow getting rid of=
- the
-`RegistrationData` associated type. You can have the type implementing
-`Operations` itself becoming the type for RegistrationData, so you'd do
-
-    #[pin_data]
-    struct NovaVgpuReg<'a> {
-        pdev: &'a pci::Device<Bound>,
-        vgpu: Option<VgpuRegistration<'a>>,
-        fb_bar: Option<u32>,
-        #[pin]
-        state: Mutex<InstanceState>,
-        #[pin]
-        reset_done: CondVar,
-    }
-
-    // I picked vfio::Driver not vfio::Operations to align with other class
-    // devices.
-    // If you have any specific reason to pick Operations let me know.
-    impl<'a> vfio::Driver for NovaVgpuReg<'a> {
-        // Note that the bound becomes an conventional `Self: 'lt` bound.
-        type OpenData<'open> =3D NovaVgpuOpenData<'open, 'a> where Self: 'o=
-pen;
-    }
-
-    impl<'a> vfio::pci::Driver for NovaVgpuReg<'a> {
-        ...
-    }
-
-    // Construction
-    vfio::pci::Registration::new(
-        pdev,
-        try_pin_init!(NovaVgpuReg {
-            ...
-        })
-    )
-
-But I think this is currently not possible due to some limitation due to 's=
-tatic
-bounds. Probably I should introduce an unsafe lifetime-erasing feature in
-pin-init so people stop using `'static` to mean erased lifetimes. ]
-
-> +        // SAFETY: The slot is unpublished, so the device has not been r=
-egistered and no
-> +        // callback can read the slot.
-> +        // INVARIANT: The slot is written once; the caller keeps `data` =
-valid.
-> +        unsafe { *self.data.reg_data.get() =3D Some(data.cast()) };
-> +        Ok(())
-> +    }
-> +
-> +    /// Destroys the open data.
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// Call once after a successful [`DeviceBase::open`], with all I/O =
-callbacks drained and
-> +    /// the next first open excluded. Registration data and the resource=
-s the open data borrows
-> +    /// must remain alive.
-> +    unsafe fn close(&self) {
-> +        // SAFETY: The last close exclusively takes the allocation publi=
-shed by `open()`.
-> +        let raw =3D unsafe { &mut *self.data.open_data.get() }
-> +            .take()
-> +            .expect("VFIO OpenData is expected to be populated.");
-> +        // SAFETY: `raw` came from `into_foreign()` in `open()` and is n=
-ot used again. The
-> +        // allocation is destroyed without moving it.
-> +        drop(unsafe {
-> +            <Pin<KBox<T::OpenData<'static, 'static>>>>::from_foreign(raw=
-.as_ptr().cast())
-> +        });
-> +    }
+> +    };
 > +}
 > +
-> +#[expect(dead_code)]
-> +impl<Raw, T: Operations> DeviceBase<Raw, T, Open> {
-> +    /// Creates the open data from the registration data.
-> +    ///
-> +    /// The [`Open`] context guarantees an exclusive first open of a reg=
-istered device, whose
-> +    /// registration data remains valid until the last close.
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// - No open data may exist.
-> +    /// - The caller chooses `'a` and `'reg`; this function cannot tie e=
-ither to the time the
-> +    ///   data is valid. `init` must therefore use the registration data=
- parametrically, as a
-> +    ///   function generic over its lifetimes does: nothing borrowed fro=
-m it may escape, other
-> +    ///   than into the returned open data.
-> +    /// - `init` must not capture references that are only valid for the=
- callback and store
-> +    ///   them in the open data, which outlives the callback.
-> +    /// - The open data must be destroyed with [`DeviceBase::close`] at =
-the last close.
-> +    unsafe fn open<'a, 'reg: 'a, I>(
-> +        &'a self,
-> +        init: impl FnOnce(&'a T::RegistrationData<'reg>) -> I,
-> +    ) -> Result
-> +    where
-> +        I: PinInit<T::OpenData<'a, 'reg>, Error>,
-
-`Device<Open>` can escape into `T::OpenData` and break the invariants. You =
-need
-to change `pci::Operations::open_device` to give `dev` an anonymous lifetim=
-e.
-
-> +    {
-> +        // SAFETY: By the type invariants, an `Open` reference only exis=
-ts for a registered
-> +        // device, which has published registration data that nothing ch=
-anges anymore. The
-> +        // data remains valid until the last close.
-> +        let reg_data =3D unsafe { *self.data.reg_data.get() }
-> +            .expect("VFIO registration data is expected to be published.=
-");
-> +        // SAFETY: By the same reasoning above, the registration data is=
- valid; only its
-> +        // lifetime is named here.
-> +        let reg_data =3D unsafe { reg_data.cast::<T::RegistrationData<'r=
-eg>>().as_ref() };
-> +
-> +        // Allocate before calling the driver so allocation failure cann=
-ot follow open.
-> +        let data =3D KBox::pin_init(pin_init::pin_init_scope(|| Ok(init(=
-reg_data))), GFP_KERNEL)?;
-> +        // The stored type only differs in lifetimes, which do not affec=
-t the layout.
-> +        let raw =3D data.into_foreign().cast::<T::OpenData<'static, 'sta=
-tic>>();
-> +        // SAFETY: The first open is exclusive, and no I/O callback runs=
- before it returns.
-> +        // INVARIANT: The allocation is pinned and owned by the slot unt=
-il `close()`.
-> +        unsafe { *self.data.open_data.get() =3D NonNull::new(raw) };
-> +        Ok(())
-> +    }
-> +}
-> +
-> +#[expect(dead_code)]
-> +impl<Raw, T: Operations, Ctx: IoContext> DeviceBase<Raw, T, Ctx> {
-> +    /// Returns the registration data and the open data, for an I/O call=
-back.
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// The data is named with the placeholder lifetime `'static`, which=
- is not the time the
-> +    /// data is valid. The caller must use both parametrically, as a fun=
-ction generic over
-> +    /// their lifetimes does: nothing borrowed from them may outlive the=
- callback, and nothing
-> +    /// borrowed for the callback may be stored in them.
-> +    unsafe fn callback_data(
-> +        &self,
-> +    ) -> (
-> +        &T::RegistrationData<'static>,
-> +        Pin<&T::OpenData<'static, 'static>>,
-> +    ) {
-> +        // SAFETY: By the type invariants, an `IoContext` reference only=
- exists during an I/O
-> +        // callback on an open, registered device. VFIO excludes the las=
-t close and
-> +        // unregistration for its duration, so by the type invariants of=
- `CallbackData` both
-> +        // slots hold valid data that nothing changes, and the open data=
- is pinned.
-> +        let reg_data =3D unsafe { *self.data.reg_data.get() }
-> +            .expect("VFIO registration data is expected to be published.=
-");
-> +        // SAFETY: By the same reasoning above, nothing changes the open=
- data slot.
-> +        let open_data =3D unsafe { *self.data.open_data.get() }
-> +            .expect("VFIO OpenData is expected to be populated.");
-> +        // SAFETY: By the same reasoning above, the registration data is=
- valid for this callback.
-> +        let reg_data =3D unsafe { reg_data.as_ref() };
-> +        // SAFETY: By the same reasoning above, the open data is valid f=
-or this callback.
-> +        let open_data =3D unsafe { open_data.as_ref() };
-> +        // SAFETY: By the same reasoning above, the open data is pinned =
-until the last close.
-> +        (reg_data, unsafe { Pin::new_unchecked(open_data) })
-> +    }
-> +}
-> +
-> +// SAFETY: VFIO uses the embedded class device's refcount to own the ful=
-l allocation.
-> +unsafe impl<Raw, T: Operations> AlwaysRefCounted for DeviceBase<Raw, T> =
-{
-> +    fn inc_ref(&self) {
-> +        // SAFETY: A shared reference keeps the initialized VFIO device =
-alive.
-> +        unsafe { bindings::get_device(&raw mut (*self.as_raw_vfio()).dev=
-ice) };
-> +    }
-> +
-> +    unsafe fn dec_ref(obj: NonNull<Self>) {
-> +        // By the type invariants, `Raw` begins with its `vfio_device`, =
-and `raw` is the first
-> +        // field of `Self`.
-> +        let vdev =3D obj.as_ptr().cast::<bindings::vfio_device>();
-> +        // SAFETY: The caller owns the VFIO reference being released.
-> +        unsafe { bindings::put_device(&raw mut (*vdev).device) };
-> +    }
-> +}
-> +
-> +// SAFETY: VFIO serializes open/close transitions, and callback data is =
-`Send + Sync`.
-> +unsafe impl<Raw, T: Operations> Send for DeviceBase<Raw, T> {}
-> +
-> +// SAFETY: Shared access only changes the embedded class device's refere=
-nce count. I/O callbacks
-> +// share `Sync` data; VFIO excludes them from mutations of `open_data` d=
-uring first open and
-> +// last close, and registration data follows the registration lifetime. =
-Mutable C state is
-> +// managed by the VFIO core.
-> +unsafe impl<Raw, T: Operations> Sync for DeviceBase<Raw, T> {}
-> +
-> +/// Capability buffer supplied by VFIO for a region-info callback.
-> +pub struct InfoCap<'a> {
-> +    #[expect(dead_code)]
-> +    raw: &'a mut bindings::vfio_info_cap,
-> +}
-
-Any reason that this isn't
-
-    #[repr(transparent)
-    pub struct InfoCap {
-        raw: Opaque<bindings::vfio_info_cap>,
-    }
-
-?
-
-> +
-> +/// Opaque wrapper around a `char __user *` buffer from a VFIO read or w=
-rite callback.
+> +/// The registration of a VFIO PCI variant device.
 > +///
-> +/// Provides bounds-checked copying of kernel data into the user-space b=
-uffer.
-> +///
-> +/// This type cannot be constructed by driver code =E2=80=94 it is only =
-created by the
-> +/// callback trampoline.
-> +pub struct UserBuf {
-> +    ptr: UserPtr,
-> +    count: usize,
+> +/// Owns both the VFIO device reference and the registration data, tying
+> +/// resource lifetimes to the PCI binding scope `'a`. The device is regi=
+stered
+> +/// on construction and unregistered when the `Registration` is dropped.
+> +pub struct Registration<'a, T: Operations> {
+> +    dev: ARef<Device<T>>,
+> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
 > +}
+> +
+> +impl<T: Operations> Device<T> {
+> +    const OPS: bindings::vfio_device_ops =3D build_ops!(T);
+> +
+> +    const PCI_OPS: bindings::vfio_pci_device_ops =3D bindings::vfio_pci_=
+device_ops {
+> +        #[cfg(CONFIG_VFIO_PCI_DMABUF)]
+> +        get_dmabuf_phys: if T::HAS_DMABUF_LEN {
+> +            Some(get_dmabuf_phys_cb::<T>)
+> +        } else {
+> +            None
+> +        },
+> +        #[cfg(not(CONFIG_VFIO_PCI_DMABUF))]
+> +        get_dmabuf_phys: None,
+> +    };
+> +}
+> +
+> +impl<'a, T: Operations> Registration<'a, T> {
+> +    /// Register a previously allocated VFIO PCI device with its callbac=
+k data.
+> +    ///
+> +    /// `dev` must have been allocated for `pdev`, and can be registered=
+ only once. `D` is the
+> +    /// PCI driver bound to `pdev`.
+> +    ///
+> +    /// # Safety
+> +    ///
+> +    /// The returned `Registration` must be stored in the bus device pri=
+vate data of `D`, the
+> +    /// driver bound to `pdev`, and must not be leaked: it has to be dro=
+pped while that driver
+> +    /// is being unbound from `pdev`, or when its probe fails.
+> +    pub unsafe fn new<D: pci::Driver>(
+> +        pdev: &'a pci::Device<device::Core<'_>>,
+> +        dev: &Device<T>,
+> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
+> +    ) -> Result<Self> {
+> +        const_assert!(
+> +            D::DRIVER_MANAGED_DMA.is_some(),
+> +            "VFIO drivers must manage DMA ownership"
+> +        );
+> +        const_assert!(
+> +            !D::HAS_SRIOV_ENABLE && !D::HAS_SRIOV_DISABLE,
+> +            "VFIO PCI variant drivers do not support SR-IOV configuratio=
+n"
+> +        );
 
-No ad-hoc infrastructure for what's supposed to be in uaccess please. This =
-looks
-like like it should just be `User<[u8]>` (the generic user pointer type tha=
-t
-integrates with I/O projection); I have that in my plan and I can prioritiz=
-e it.
+D has no association with `pci::Device` at all so it can be completely arbi=
+trary
+and the checks here don't really serve any soundness purpose.
 
 Best,
 Gary
 
 > +
-> +impl UserBuf {
-> +    /// Returns the buffer length in bytes.
-> +    pub fn len(&self) -> usize {
-> +        self.count
-> +    }
-> +
-> +    /// Returns `true` when the buffer is empty.
-> +    pub fn is_empty(&self) -> bool {
-> +        self.count =3D=3D 0
-> +    }
-> +
-> +    /// Limit this callback's transfer to at most `count` bytes.
-> +    pub fn truncate(&mut self, count: usize) {
-> +        self.count =3D self.count.min(count);
-> +    }
-> +
-> +    /// Overwrite the part of `data` that overlaps a completed region re=
-ad.
-> +    ///
-> +    /// `read_offset` is the starting region offset and `read_len` is th=
-e number of
-> +    /// bytes returned by the read. `data_offset` locates `data` within =
-the same region.
-> +    pub fn write_overlapping(
-> +        &self,
-> +        read_offset: u64,
-> +        read_len: usize,
-> +        data_offset: u64,
-> +        data: &[u8],
-> +    ) -> Result {
-> +        if read_len > self.len() {
+> +        // SAFETY: `dev` holds a live VFIO allocation; only compare its =
+parent pointer.
+> +        if unsafe { (*dev.as_raw_vfio()).dev } !=3D pdev.as_ref().as_raw=
+() {
 > +            return Err(EINVAL);
 > +        }
-> +        let read_end =3D read_offset.checked_add(read_len as u64).ok_or(=
-EOVERFLOW)?;
-> +        let data_end =3D data_offset
-> +            .checked_add(data.len() as u64)
-> +            .ok_or(EOVERFLOW)?;
-> +        let start =3D read_offset.max(data_offset);
-> +        let end =3D read_end.min(data_end);
-> +        if start >=3D end {
-> +            return Ok(());
-> +        }
 > +
-> +        // These differences are bounded by `read_len` and `data.len()`.
-> +        let buf_offset =3D (start - read_offset) as usize;
-> +        let data_start =3D (start - data_offset) as usize;
-> +        let data_end =3D (end - data_offset) as usize;
-> +        self.write_at(buf_offset, &data[data_start..data_end])
+> +        let reg_data: Pin<KBox<T::RegistrationData<'a>>> =3D KBox::pin_i=
+nit(reg_data, GFP_KERNEL)?;
+> +        let ptr =3D NonNull::from(Pin::get_ref(reg_data.as_ref()));
+> +
+> +        // SAFETY: `dev` belongs to `pdev`, whose device lock serializes=
+ publication. The
+> +        // returned `Registration` keeps the pinned data alive until it =
+has unregistered `dev`;
+> +        // if registration fails below, `dev` remains unregistered and n=
+ever accesses the data.
+> +        unsafe { dev.publish_registration_data(ptr) }?;
+> +
+> +        // Registering `dev` allows runtime suspend of `pdev`. The VFIO =
+PCI core expects the PCI
+> +        // driver's runtime PM callbacks to call into it, which these ab=
+stractions do not provide
+> +        // yet, so keep `pdev` runtime active while `dev` is registered.
+> +        // TODO: Replace this with the runtime PM handling of the PCI bu=
+s once it is available.
+> +        //
+> +        // SAFETY: `pdev` is a valid device. This is `pm_runtime_get_syn=
+c()`, which takes a usage
+> +        // reference even if it fails.
+> +        #[cfg(CONFIG_PM)]
+> +        let ret =3D unsafe {
+> +            bindings::__pm_runtime_resume(pdev.as_ref().as_raw(), bindin=
+gs::RPM_GET_PUT as c_int)
+> +        };
+> +        #[cfg(not(CONFIG_PM))]
+> +        let ret =3D 0;
+> +
+> +        to_result(ret)
+> +            .and_then(|()| {
+> +                // SAFETY: `dev` is initialized, has published its regis=
+tration data and has not
+> +                // been registered before. The caller holds the PCI devi=
+ce lock of its parent.
+> +                to_result(unsafe { bindings::vfio_pci_core_register_devi=
+ce(dev.as_raw()) })
+> +            })
+> +            .inspect_err(|_| {
+> +                // SAFETY: `pdev` is a valid device, and the usage refer=
+ence taken above is
+> +                // dropped here. This is `pm_runtime_put()`.
+> +                #[cfg(CONFIG_PM)]
+> +                unsafe {
+> +                    bindings::__pm_runtime_idle(
+> +                        pdev.as_ref().as_raw(),
+> +                        (bindings::RPM_GET_PUT | bindings::RPM_ASYNC) as=
+ c_int,
+> +                    )
+> +                };
+> +            })?;
+> +
+> +        Ok(Self {
+> +            dev: dev.into(),
+> +            reg_data,
+> +        })
 > +    }
 > +
-> +    /// Copy the part of a pending region write that overlaps `data` int=
-o `data`.
-> +    ///
-> +    /// `write_offset` is the starting region offset of the write. `data=
-_offset` locates
-> +    /// `data` within the same region. Returns the range of `data` that =
-was filled.
-> +    pub fn read_overlapping(
-> +        &self,
-> +        write_offset: u64,
-> +        data_offset: u64,
-> +        data: &mut [u8],
-> +    ) -> Result<Range<usize>> {
-> +        let write_end =3D write_offset
-> +            .checked_add(self.len() as u64)
-> +            .ok_or(EOVERFLOW)?;
-> +        let data_end =3D data_offset
-> +            .checked_add(data.len() as u64)
-> +            .ok_or(EOVERFLOW)?;
-> +        let start =3D write_offset.max(data_offset);
-> +        let end =3D write_end.min(data_end);
-> +        if start >=3D end {
-> +            return Ok(0..0);
-> +        }
-> +
-> +        // These differences are bounded by `self.len()` and `data.len()=
-`.
-> +        let src =3D self.ptr.wrapping_byte_add((start - write_offset) as=
- usize);
-> +        let range =3D (start - data_offset) as usize..(end - data_offset=
-) as usize;
-> +        UserSlice::new(src, range.len())
-> +            .reader()
-> +            .read_slice(&mut data[range.clone()])?;
-> +        Ok(range)
+> +    /// Prepare the variant driver's state for a PCI reset.
+> +    pub fn reset_prepare(&self) {
+> +        T::reset_prepare(&self.reg_data);
 > +    }
 > +
-> +    /// Copy `data` to the user buffer at byte offset `offset`.
-> +    ///
-> +    /// Returns [`EFAULT`] if the copy fails, [`EINVAL`] if the write wo=
-uld
-> +    /// exceed the buffer bounds.
-> +    fn write_at(&self, offset: usize, data: &[u8]) -> Result {
-> +        let end =3D offset.checked_add(data.len()).ok_or(EOVERFLOW)?;
-> +        if end > self.count {
-> +            return Err(EINVAL);
-> +        }
-> +        let dest =3D self.ptr.wrapping_byte_add(offset);
-> +        let mut writer =3D UserSlice::new(dest, data.len()).writer();
-> +        writer.write_slice(data)
+> +    /// Complete the variant driver's state update after a PCI reset.
+> +    pub fn reset_done(&self) -> Result {
+> +        T::reset_done(&self.reg_data)
+> +    }
+> +
+> +    /// Signal the VFIO error interrupt and return the PCI recovery resu=
+lt.
+> +    pub fn error_detected(&self) -> pci::ErsResult {
+> +        // SAFETY: This owner keeps the initialized VFIO core device ali=
+ve.
+> +        let result =3D unsafe { bindings::vfio_pci_core_aer_err_detected=
+(self.dev.as_raw()) };
+> +        // The VFIO PCI core only returns results `pci::ErsResult` repre=
+sents.
+> +        pci::ErsResult::from_raw(result).unwrap_or(pci::ErsResult::None)
+> +    }
+> +}
+> +
+> +impl<T: Operations> Drop for Registration<'_, T> {
+> +    fn drop(&mut self) {
+> +        // SAFETY: `new()` registered the device. By its safety requirem=
+ents, this runs with the
+> +        // PCI device lock held, either from the PCI remove callback or =
+while probe fails.
+> +        // Unregistration drains the VFIO callbacks, the only users of t=
+he registration data
+> +        // besides this owner, before the data is released.
+> +        unsafe { bindings::vfio_pci_core_unregister_device(self.dev.as_r=
+aw()) };
+> +
+> +        // SAFETY: `new()` took the usage reference dropped here on the =
+parent device of `dev`.
+> +        // By the safety requirements of `new()`, that device is still b=
+ound, so the pointer is
+> +        // valid. This is `pm_runtime_put()`.
+> +        #[cfg(CONFIG_PM)]
+> +        unsafe {
+> +            bindings::__pm_runtime_idle(
+> +                (*self.dev.as_raw_vfio()).dev,
+> +                (bindings::RPM_GET_PUT | bindings::RPM_ASYNC) as c_int,
+> +            )
+> +        };
 > +    }
 > +}
 
