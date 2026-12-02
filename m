@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796197928;
-	b=D4RYXKLO7H5Vl/tn9A6xipN46JCfefq2mOZePMxiO5J+aJrPLK5/x704VKDnTRnK9mRU
-	 nsVbWMXb6/PFUTajStfDurv2w6gceSVLGXWy507IKjx+a0oQdNg51qAYz+d5KpEZwEC6W
-	 3OYVuP06/mOANfRWT8lmZYbDPzvUKYzzg2oP10MJapqX+pWHR2kLaboWOpS/1CX8+pJY8
-	 9SIymlrZfk56hSSrUSt5kQmdNYwMBQlO7ojlP8IBTPPokmk0H/LRE1NxDZYUgvUhKDOT6
-	 shhCrd3zHKKdmDQtmn3nfOrLGa4iP/T9yxKS/qVsRUzMZ85DVlBeilttOxUJ5XLBpxw==
+	t=1796197945;
+	b=vvGtxerz+jmagdpK1cUcPN0PSobWH1bj00Phha+sjWNn1amUPMpbV6fyFauHGy/BPWAK
+	 XRd/LqLZQw14gr+3dz6w1X3zxiQh+rIVPNOfB+N7+QOsnAb+RiZ1Fu5Syels8U91RGQdD
+	 Pd96zG3WMwjopVKB9J4Vcp/0zQ/7Kj8Z/lC5M6dMtK7J9OrT/nO3AJl0I+hiLLtuzPAm+
+	 9o/9ja0QJBKVYqkXT7JxgDJ4YSfrse62kSaVQ9nxnKVvA+SU3Q44gTlgnq2esmMZ49leS
+	 5j6hx681H22El63vCtt23g9hTYi3jcN4l4wU+BxKROG//lYDs6h5kN/MiOjRrJtGQyg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796197945;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4OL/bUKGGVsqaO3iu/Z8WyTjZE+D1et35D+rSow8aEs=;
-	b=YWgwaqGgX8EEReaq19j5L6WOdQBXf2cIkkb3hXxB6+DhjCdHTm2nqvTIoNRIQCKOcDDd
-	 3PH8n1WjT4xW27VWEgv6A9ALLWA3JKuKgQ1CDF/zeGbkyGuLcTuerl5DDJ3nOcwDF51Q5
-	 B/36t59Jm8Fe6R9nvvgpHvMgjL7Bwoh4Mf000JwMHoTzH1HO4PTHnP3nyBqNY3n7uZc54
-	 n2iRJ4Z0xphcfjdX+N2qnpaReYaCukBXdajwWmMu5C9LjuTqWZkGz4M8hpEkZ1Co2gJIE
-	 GpSgBH6MhSq1xZlFLPxdAFRn+YvUZpLCD92r/xbtPrJnrA+nOwXaSkvedF0eGJ0X/rw==
+	bh=m7Z+eTHLBRFQxU9RFvkWnEt9LYrX7APfnYDUUa4TGTE=;
+	b=TNd3s9IHfjQrxLfvlGTqKWoYdXUa090Wjntb4YOquig7i07RdV5KQpG59Axp3qPHPw7r
+	 Mbc40C9C8U4wj4Xr9W2YhJKAjmi/1MzvP+JSc45npmAbrBSN4pWu23Ht5+ihP3Iwn8Sdt
+	 589/493OfJT7mbT1LmYKB3dG8A89cetDee6ju3b+VRr/iRIUvAiB8xdJn0sW96Wc0o+QM
+	 RiCAdvUBa1Z/VAjP/veLE9G7eqAX/u6mjmr1miTYRKL4O0g/ouWay0stzBZjZomW9imZ0
+	 Mbo5/qpbTz998zM3E2KCQnlKa0Xmnmdgn2FTT5x4lfVpNdXyqZQ9omgk2NlvcPQjVxQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFC4eYNY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ySX5zyJ0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7580606A31A
-	for <rust-for-linux@vger.kernel.org>; Wed,  2 Dec 2026 07:52:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7580606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF39E606A31A
+	for <rust-for-linux@vger.kernel.org>; Wed,  2 Dec 2026 07:52:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF39E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFC4eYNY
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-9495e8ae239so1380803185a.2
-        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 23:52:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796197927; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ySX5zyJ0
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-92107df3f13so120095506d6.3
+        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 23:52:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796197944; cv=none;
         d=google.com; s=arc-20260327;
-        b=dL4hD+wRXjIvquYN0ioZOwoN5Cw72igYRl3ZIaGfG4sHno1n4/HCcKVfKFdh8xdjcn
-         fi/9mBgtvqzgy8DOxO6z1+z/JNuoh1Ac133ftBShYvIKVun1kqkcEnEgA87GwOAP8to3
-         HXCKekkuTqdJ6vD+e5uL/ORbUlefv5m1ewWqmQFK50MYgNuskNT6wjXwvRPpkH/Ttz8o
-         CSleouP/c+BQAuSHT3ux3mFUwe/SN4xrGdpExgMtmyuoGnV0AE2u955R7O+NIJJUZj/x
-         lNPwLpwqIwSB88FlZZlht1L4knsKdPEZYOQ9Yx3dTrm2PlWH5J/zTlybaDLAi2NddTqE
-         j94w==
+        b=KLqnX00WPPBood9chcfs8x7uFlGjJFP2yuCuDB53z4AV0ZT17aPFmMYaCjbo0OWVXC
+         JXl/dyc5EdHlTJmTTAuWbbWTUbvwfDIUrmVSsBDWJ11ZbG/d+sQRuOgsb/TVqA6LER9U
+         zNwGfz03mpZRahem585igT5LtMLMLQYihC0ac1lVhCKULBtXE25VmklOnUnoXVUAaiK+
+         +CA423b5NxJhejnv0Q9Gjf/BgmDa0Buqq2a6VngMhJ07LMH060dbl1AehbV3qh1qvvz1
+         NBl4oSlCLOtgFsAzI2qkPdPw8yS6kOiU4ItYvbZM9oMyQcQ1zKO3IUVro0MAoz0rID0r
+         Q8sA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=4OL/bUKGGVsqaO3iu/Z8WyTjZE+D1et35D+rSow8aEs=;
-        fh=I5vlGURwTRPZ5hWa6r97boWZTVSgmt3B23AcR3RgnPw=;
-        b=EVxGQIfgwMnJHlQN2xhdHU8Cb7bkPpmr8200mv0DuSlo4g7GUSzzYG7ssjekZClt0K
-         PSVq02xe6RJv7cdF3xaRRz4Xdr8RdDEWojgF1Qg63tH9fQdgi5EYRLmdvjAiqKmHHSzU
-         oWWp7OJWQkJYnT2iQfrTcuyuXEKjz4r1zF67PKdypO8hpLK9I7qAedwYR3HByNjPEJcA
-         RQJ8+J8lUPANJ9mLOYR3zWwdDGWEYnhNa7I354TrulbDOLRbmptfCTKq3vgQmWuY31p7
-         Q6EceKuLmm27sLCqueWCZ5sXPZNG7mSptCIcx7M51LI09RzpKb+nlpA0tAI1L9pjMSpb
-         j+rw==;
+        bh=m7Z+eTHLBRFQxU9RFvkWnEt9LYrX7APfnYDUUa4TGTE=;
+        fh=4safTukXkED8HOiMHygtdUkqR/qN8rAIl6wwMygr2IQ=;
+        b=FL9Cg2+ng+eDK4OxTH2Hy82n2CAVBjLAjtyXM6xMKujWGN6GQtrsntNLR9Z9KTjF1J
+         N5mvLFhOqIBDAN08K9xNq1kLRMiD5i0vBZoSmnLqB11i0q6Qdd0Brt/EkfCJX6fgDAEz
+         ddgvDi8oj19LdWTdD16jTeNYyodojeyvVPolbeov3zDkI2SwlwgUutCvqRxOcU1XS3qR
+         1CZ1jz6g3fw9aN666hUM6SoDuTPPRvrrUId+CL5ll9yxAtWew+PkFVA1hQlCup5t7MME
+         pj91VJYS2iDVGhlBCb8ppit7pyavX5TnbQF49683BDi9/G2kqKP8+/5a0JueqQydOaC+
+         kwJQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796197927; x=1796802727; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796197944; x=1796802744; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4OL/bUKGGVsqaO3iu/Z8WyTjZE+D1et35D+rSow8aEs=;
-        b=aFC4eYNY97kaGf7GqSsln06RKXuN2wStVKnBdCCBQ4C9L+71qMlqx6EB8lbyU9yneW
-         +p10BC53ieTyqh9VCoGVLeMWc/3kAHGLaWN7WXfWFK382GBI+CEioiWsO94YJjZKK9gY
-         kxcwx6mOf+wKTpTB+lA8zv/k1iYTmNN73uygfX/DSH3S2kpDtTmu+HSe0AwuwGMo20Ht
-         bZiSG1gTrWN0BEF8HCr5Rp3cwEnLROu9m65FHcEBsHNTM+sc+yH2aL60qpLYg+NMSYVr
-         N/Ctaf8LsWwGthIxbIgLlq3/lf9fm/yzXKf4u1dmFVkmrrr2KdQnuID8EfevbssNV1oi
-         HOMw==
+        bh=m7Z+eTHLBRFQxU9RFvkWnEt9LYrX7APfnYDUUa4TGTE=;
+        b=ySX5zyJ0BdKfIPDmavsHlJU5Bg3AmK+uxuoCUcd8mq/zUzUxwtSh27n4qOv0JP1fhv
+         q6gLdRwEBSJxLKAgYr8vX45mhOtX09zYRBQGFxOp+Jc8xIXDhWXMxz6Ud83/t76RGtX8
+         W26iuruLqQLK0v52ZAu5Z3NPMA5hURZGDn46UzS7s0WL7flHi5B7j8fh2XZ767yiGM30
+         qBJPsd+GPk1z6Td1MYpYFVtz7KbdV28f+SEzEBRkuLYnl3V5MnpGKu8faWeWGZ1zmma0
+         fHUIlWv8WvdPRqY0yniAhukYcXxvi8Teo71Fk6gWCmmoSUT1P7iOCOF4xHtQ3zNitPi2
+         pkiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796197927; x=1796802727;
+        d=1e100.net; s=20260707; t=1796197944; x=1796802744;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4OL/bUKGGVsqaO3iu/Z8WyTjZE+D1et35D+rSow8aEs=;
-        b=lUmuLd237Nq8Q1NPFfgeetZ34bms7OGhboFNaJwYIcGhjseVzUVgnD0HSx6pQWStl7
-         geflbPBDifwm+K6BvwWsEnFmXMGDiGc6ojEMJaSGqtZbDAZFSDehH0mjW0gx+WM6IWzK
-         JZnYYdxgrP5bhDs6HfxSVgoj6noozwSgClLKgWRFBcAUH1KuLnwQL6hY27A0ezPdY7WD
-         qsSElHKjhbqjgMo4Nc961ep8atJiX6r6UWQEI1qZKbTaw0mBFiaQMyf8n2Vyvr+B/w/f
-         Ao7ye/yVlyvxBQJKllUaflDF6AP3Vqx5Z7AcdS7pMJPbvvy6CUbhpwKkQh6zqtlL6Brb
-         bpKQ==
-X-Forwarded-Encrypted: i=1; AL+hErGGwogmuqy0h+VnUQY0xQjPUL5GQOk5hwFKqDLKz5mv3TPfKIou9NNuBWLxLQUql0H8W37jldvRKgA9Y8zxDw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/8usJv5N7HmqsjY5Nh2eWeyIh5P46qLwYhwYaIQpW4UC0PYtua
-	LZ3/YWMURTW2vFhoe1lDYFql0DPadSHRe2M34TMoaSJENqXo2G7Nc5Kf66OnJHonfKyMOMDAxlE
-	+kJjrcJuGRDkfoRKbsje7SVyzTr+4yQo=
-X-Gm-Gg: AZFdTZf7x3UrDt36WD8bFBRrKkBvQEZK3NVXD0ZXGi0SVYpbYo1vkquSA6uodLGHBci
-	3LuIgb13S+K1RKZCd1M6iLtzwpcsUPqAtU8lzNmttA9Q4hdyjkagNKGEIKVQ0xm3cWRXF4odmHU
-	h2MrHX/osDyGuZ8WOLgHyr+B/9hOotuGjQQNP3HfgOKk9bz8ChQAjSdj0oxP6zx4WD0Ju1CzM7W
-	phn3fDc2y4TCI5pd+ozAcHW+AfuuPqwcAiziD3UomvKFDmo9Vdy7l/IHUG7gs+5IT65kl0aOhmG
-	yUhJFLRILIjnZBRmbWXjaL6vUinCw/VW0eeTuq7J2aEyoDv3tW1y6abyCRGzLW05ofndvqXQ8OI
-	uVu0SelxpmyXQOtGW+artAdHfMhWOnaQwpMUT
-X-Received: by 2002:a05:620a:270d:b0:949:6d95:f63d with SMTP id
- af79cd13be357-949ba99cda0mr7378016085a.25.1796197926876; Tue, 01 Dec 2026
- 23:52:06 -0800 (PST)
+        bh=m7Z+eTHLBRFQxU9RFvkWnEt9LYrX7APfnYDUUa4TGTE=;
+        b=z9tpo2+qyFkfYUPc/Hu8LslGkwFgJa1ydTs+rDc/PxEjdtQeC1N1R7a7M8sTzMg39g
+         bJo2vJF38PmKvxUmP5JGlrafHxHHfGPjoYlsZn+lvAQpcGFnEPXN3C5Qdoc6XjmkbpRo
+         d2FpN7XkratT4Uk/Z6/63Avbl58HR/1VBmBvq+Iqt9FdeQe33YRCYIpz0u0x9U6UEBjE
+         n3EWARHK9xGVskTQB6SJxVuGyLoYeMfItKc309n8AbYyNrnpxnLri8p4g30EEwLVj4ed
+         /BIGHEHH51Ppf8uNJ/WJyyguqNkWgObO6ul1CuujxnDAF6KXvlK3SIuLH5sdWeobcRoy
+         1kzg==
+X-Forwarded-Encrypted: i=1; AL+hErEyi2+2WGLp0rU3cJznLF70FjZdp9u2SueoS6HXvOPNpICYtHBfW4GIEUAlyvSqA6625knB9/C2MMDVvVRF4Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HJLgtnYXhhJ31fwYSlMGaRJSekWHOGVJJTLL47JSuo6SwuJ7X
+	e+Y9qy924l8vZOyeYEgfhlNK8AxLKcB8NWM/Ju/73DEu4gFRPh9pe2EmxoaTBB1OtpSY9Qt5bUm
+	WUhTJXcP8D+X55PjfgSqnbhJ6yvz5dQ0=
+X-Gm-Gg: AZFdTZfGuCmLtAvj3fDhJLfJFCBDSARzr7FVCA3S1fI+53ukmock4eth8f0M8Ztvuis
+	cYSbZYuWPeyyfnZXUPk8Jp2V5TNEEMDlXTbh47ZL3Wvu4uano78VNznZEOB+lYj6Rsz8ki6gweA
+	cGMAjoA4bVXIkm+aRtG39XtRmXTpR9mV4HNh9AIWRovY+caEXbO5eOPMVauohNhFDCoiIcDz1iC
+	fIAneKEEBG/19+hx5sh3caIwCpAbf1EnY3rsw5HoNQLmF6A1mLWgoKe9I+YSWWgZ6lTL87mp1Er
+	uII6nZiz/F6PIZa35CZMbQdgU7HQZsFlNBab7765R79AORnWlRHbmPp6rhil8TKu0jS7Nwm/me1
+	KBYCRCzJrS4uZD7DiqYE9xWwMEsvf61UGykK+29kllq9VfHIb5ba0n5dGjw==
+X-Received: by 2002:ad4:5ca6:0:b0:921:c407:de43 with SMTP id
+ 6a1803df08f44-921c407e488mr57866446d6.28.1796197943807; Tue, 01 Dec 2026
+ 23:52:23 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -104,13 +104,13 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202010150.1202355-1-tomo@flapping.org>
-In-Reply-To: <20261202010150.1202355-1-tomo@flapping.org>
+References: <20261202010150.1202355-1-tomo@flapping.org> <20261202010150.1202355-2-tomo@flapping.org>
+In-Reply-To: <20261202010150.1202355-2-tomo@flapping.org>
 From: Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
-Date: Wed, 2 Dec 2026 09:51:55 +0200
-X-Gm-Features: Aa3M54qxfMDgqmkfSg7g0coOsB_11yHrcZ6KQ3rithkYtt3Tjv1hy8IskWHsmgI
-Message-ID: <CA+YDrKA+chUkPzbGMbcbaz1X8q3XYaek3Bzs671B6qKSO+Sssg@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] rust: bug: support WARN_ON_ONCE()
+Date: Wed, 2 Dec 2026 09:52:12 +0200
+X-Gm-Features: Aa3M54oCv9M6Kq1ulF9zRPU8k9XGCfLmxctFUO93eaY-pfx5iwGkd6YCd_Jj7f8
+Message-ID: <CA+YDrKCT2empJV1Q8H-V7Kw0sMmGQLzxGGHJK=TQ4eHHg+cbNQ@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] rust: bug: make warn_flags! take a once flag
 To: FUJITA Tomonori <tomo@flapping.org>
 Cc: aliceryhl@google.com, ojeda@kernel.org, a.hindborg@kernel.org, 
 	acourbot@nvidia.com, bjorn3_gh@protonmail.com, boqun@kernel.org, 
@@ -120,49 +120,162 @@ Cc: aliceryhl@google.com, ojeda@kernel.org, a.hindborg@kernel.org,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Fujita,
-
-I've tested v2 on x86_64: both `test_warn_on` and `test_warn_on_once` KUnit
-tests pass, and the patched kernel boots cleanly in QEMU.
-
-Tested-by: Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
-
-Best regards,
-Ivan
+ Tested-by: Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
 
 =D1=81=D1=80, 2 =D0=B4=D0=B5=D0=BA. 2026=E2=80=AF=D0=B3. =D0=B2 03:02, FUJI=
 TA Tomonori <tomo@flapping.org>:
 >
 > From: FUJITA Tomonori <fujita.tomonori@gmail.com>
 >
-> This series adds warn_on_once!, the Rust version of C WARN_ON_ONCE().
-> Alice asked for it for the TODO in VmaRef::zap_vma_range() [1].
+> Prepare for warn_on_once!, the Rust version of C WARN_ON_ONCE().
 >
-> Patch 1 makes warn_flags! take a once flag. Patch 2 adds warn_on_once!
-> and a KUnit test.
+> warn_flags! now takes a bool for "once" instead of bug flags. The once
+> state is kept as C does:
 >
-> Ran the KUnit test on x86_64, UML, ARM and LoongArch.
+> - When warn_flags! uses the bug table (x86_64, arm64, riscv and s390),
+>   set BUGFLAG_ONCE in the bug entry. warn_bugflags(), which replaces
+>   bugflag_taint(), builds the flags.
 >
-> [1] https://lore.kernel.org/r/20261130141543.3699023-1-aliceryhl@google.c=
-om
+> - On UML, ARM and LoongArch, use do_once_lite!. A WARN_ON_ONCE() C
+>   helper does not work. The helper would have only one once state, and
+>   all Rust callers would share it. After one Rust caller warns, no
+>   other Rust caller would warn.
 >
-> v2:
-> - Select the once path at macro expansion time instead of a runtime branc=
-h
->   (Gary)
-> - Explain why a WARN_ON_ONCE() C helper does not work (Gary)
-> v1: https://lore.kernel.org/all/20261130230914.739923-1-tomo@flapping.org=
-/
+> warn_on! passes false, so its behavior does not change.
 >
-> FUJITA Tomonori (2):
->   rust: bug: make warn_flags! take a once flag
->   rust: bug: add warn_on_once!
+> Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+> Tested-by: Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
+> ---
+>  rust/kernel/bug.rs | 47 ++++++++++++++++++++++++++++------------------
+>  1 file changed, 29 insertions(+), 18 deletions(-)
 >
->  rust/kernel/bug.rs | 92 ++++++++++++++++++++++++++++++++++++----------
->  1 file changed, 72 insertions(+), 20 deletions(-)
+> diff --git a/rust/kernel/bug.rs b/rust/kernel/bug.rs
+> index 3b40b0bd37b5..9efb63e00355 100644
+> --- a/rust/kernel/bug.rs
+> +++ b/rust/kernel/bug.rs
+> @@ -6,14 +6,28 @@
+>  //!
+>  //! C header: [`include/asm-generic/bug.h`](srctree/include/asm-generic/=
+bug.h)
 >
+> +#[doc(hidden)]
+> +#[cfg(not(testlib))]
+> +#[cfg(all(CONFIG_BUG, not(CONFIG_UML), not(CONFIG_LOONGARCH), not(CONFIG=
+_ARM)))]
+> +pub const fn warn_bugflags(once: bool) -> u32 {
+> +    // Same as `BUGFLAG_WARNING | BUGFLAG_TAINT(TAINT_WARN)` in C.
+> +    let flags =3D bindings::BUGFLAG_WARNING | (bindings::TAINT_WARN << 8=
+);
+> +
+> +    if once {
+> +        flags | bindings::BUGFLAG_ONCE
+> +    } else {
+> +        flags
+> +    }
+> +}
+> +
+>  #[macro_export]
+>  #[doc(hidden)]
+>  #[cfg(not(testlib))]
+>  #[cfg(all(CONFIG_BUG, not(CONFIG_UML), not(CONFIG_LOONGARCH), not(CONFIG=
+_ARM)))]
+>  #[cfg(CONFIG_DEBUG_BUGVERBOSE)]
+>  macro_rules! warn_flags {
+> -    ($file:expr, $flags:expr) =3D> {
+> -        const FLAGS: u32 =3D $crate::bindings::BUGFLAG_WARNING | $flags;
+> +    ($file:expr, $once:expr) =3D> {
+> +        const FLAGS: u32 =3D $crate::bug::warn_bugflags($once);
+>          const _FILE: &[u8] =3D $file.as_bytes();
+>          // Plus one for null-terminator.
+>          static FILE: [u8; _FILE.len() + 1] =3D {
+> @@ -52,8 +66,8 @@ macro_rules! warn_flags {
+>  #[cfg(all(CONFIG_BUG, not(CONFIG_UML), not(CONFIG_LOONGARCH), not(CONFIG=
+_ARM)))]
+>  #[cfg(not(CONFIG_DEBUG_BUGVERBOSE))]
+>  macro_rules! warn_flags {
+> -    ($file:expr, $flags:expr) =3D> {
+> -        const FLAGS: u32 =3D $crate::bindings::BUGFLAG_WARNING | $flags;
+> +    ($file:expr, $once:expr) =3D> {
+> +        const FLAGS: u32 =3D $crate::bug::warn_bugflags($once);
 >
-> base-commit: 82d8023ec40420ed61d7a96a173ef862741f1753
+>          if false {
+>              _ =3D $file;
+> @@ -82,10 +96,9 @@ macro_rules! warn_flags {
+>  #[cfg(not(testlib))]
+>  #[cfg(all(CONFIG_BUG, CONFIG_UML))]
+>  macro_rules! warn_flags {
+> -    ($file:expr, $flags:expr) =3D> {
+> +    ($file:expr, false) =3D> {
+>          if false {
+>              _ =3D $file;
+> -            _ =3D $flags;
+>          }
+>
+>          // SAFETY:
+> @@ -101,6 +114,9 @@ macro_rules! warn_flags {
+>              );
+>          }
+>      };
+> +    ($file:expr, true) =3D> {
+> +        $crate::do_once_lite!($crate::warn_flags!($file, false);)
+> +    };
+>  }
+>
+>  #[macro_export]
+> @@ -108,34 +124,31 @@ macro_rules! warn_flags {
+>  #[cfg(not(testlib))]
+>  #[cfg(all(CONFIG_BUG, any(CONFIG_LOONGARCH, CONFIG_ARM)))]
+>  macro_rules! warn_flags {
+> -    ($file:expr, $flags:expr) =3D> {
+> +    ($file:expr, false) =3D> {
+>          if false {
+>              _ =3D $file;
+> -            _ =3D $flags;
+>          }
+>
+>          // SAFETY: It is always safe to call `WARN_ON()`.
+>          unsafe { $crate::bindings::WARN_ON(true) }
+>      };
+> +    ($file:expr, true) =3D> {
+> +        $crate::do_once_lite!($crate::warn_flags!($file, false);)
+> +    };
+>  }
+>
+>  #[macro_export]
+>  #[doc(hidden)]
+>  #[cfg(any(testlib, not(CONFIG_BUG)))]
+>  macro_rules! warn_flags {
+> -    ($file:expr, $flags:expr) =3D> {
+> +    ($file:expr, $once:expr) =3D> {
+>          if false {
+>              _ =3D $file;
+> -            _ =3D $flags;
+> +            _ =3D $once;
+>          }
+>      };
+>  }
+>
+> -#[doc(hidden)]
+> -pub const fn bugflag_taint(value: u32) -> u32 {
+> -    value << 8
+> -}
+> -
+>  /// Report a warning if `cond` is true and return the condition's evalua=
+tion result.
+>  #[macro_export]
+>  macro_rules! warn_on {
+> @@ -148,9 +161,7 @@ macro_rules! warn_on {
+>          const COND_STR: &str =3D file!();
+>
+>          if cond {
+> -            const WARN_ON_FLAGS: u32 =3D $crate::bug::bugflag_taint($cra=
+te::bindings::TAINT_WARN);
+> -
+> -            $crate::warn_flags!(COND_STR, WARN_ON_FLAGS);
+> +            $crate::warn_flags!(COND_STR, false);
+>          }
+>          cond
+>      }};
 > --
 > 2.43.0
 >
