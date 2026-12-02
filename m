@@ -1,102 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796192609;
-	b=tqOSFIGJYJILq1lQl95zArrNCEc5X/CkjSk3UgTn7iA6svcA0EE6306J34k3ix8EejuK
-	 tEl5C3TgcVwOji+QlPSf7ME/aDKAc11ABPhMtaWYjbH0+d04a4MeYRVcBe8YEtT1rb5Nb
-	 rO6nRq0ZE7SWn1B41ooVDAhn/ALu0NwNM7fRJ6XBPecFIEhV7+dmwTpQS9l4LyTgJJxHY
-	 +yk7KjzWBNZMkHG80RhwrEZApc1SPwQc9PRAL7Pc0GqDCdk8OUhJagp3vLH1E2C3H9jlf
-	 rY3ZZ7vxA8uU5nbfQ736U+ZuJlhKDw3bKXhq9Qozb1hfvxzOuapNO8UCuNFOKzkTgNw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192609;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ERxbkVK1jfhfck3qrSbw7SuAKLwwWF8oedNOY6j2G5g=;
-	b=BS+HqEhorCe4kKfLVvDoFadF9pRKBKJ7MA1pCIj1sH27DzLzWDHXJj8S+mxHHDMagwy+
-	 ri6QzmpBQMgPjI7xx93k61XBOSm+QEqBfxxHXdTCtcMAL3bsCSQOdnCA6GGj3m5bRtIqQ
-	 zt4jN1cawR1f6OQJ5eyqZ0xnJDAdoX9V5s7JZYoV88pQu12H8lGI0qyJeggB8tF6/LeS9
-	 pYxzk9i+FgF2mTasod/p2+1MPnc5Pzjb0xP0HoMT/NV7+KTBXf6FEJpR+9SiEKKZV2dCG
-	 YdHCkBA+Zq1+Vu17fv48ZPT90CQVmWbO+KXGZISc5VMtg/iWiiycGWAvWp5cv/WK2Tg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sdOkKfWw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.33
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011033.outbound.protection.outlook.com [40.93.194.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796194461;
+	b=g3p37k5MAWDM+iAf3+cX7Ai0inUeCmISj2h67ykPitpR80FUxjuCJ99eQk1f7L2QdXhY
+	 jXxXnl9sQpntzZZPjIrE73iHbvH3xHaiiYTFUge1QA8zt13D9+7oZHX7cIbb1LF3A0PNM
+	 jwc+4lPoB6tWoY/qk67vzunKPGLJ+nDXGyJy+XNTEo8Yd2TZGq9Ca5O2YhMRjd+LHfpcr
+	 f8q+ScEfBKgP+5WJxthv1Acj3HpMW9JeRpAxHq1lGOYev3zz/N9mSYM26PtV9p3pne5MP
+	 iuizvbH42MzcTxKrpAvqoIL1O5n8k1FLCEW7cP4w4EsXWtWscQoBIKEMZNtkACZUFLA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796194461;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=3vdvXOdbxnd6rbdW6VkhwCS9bVu0RIUk0ra/VBej49c=;
+	b=DQgumtNZMVrU/369FcaTU3X/C+1TCAWl12Ad2Y6FKfoelPtmnia6S/3DYc4GBPe5waqz
+	 XBDmuhuhQTUnqf+aKQinqowiRPGGIr2+VTTnIGvx383xgpzdYzl9eGXfqt7gah6NowFSt
+	 1dlAhZ8YhscyJ1S9nRs8ScR4a8D8e1PZ4IFMh3VvDuDaD6+4GNerJMSLidNccUeLDvwIT
+	 3Nb4gkEDcTJ75c7cF54COMzTxmkI/YpJshu3jKPgt+sW3VdRQt+eLAMkgJCE9x1RzVoNe
+	 1Onb+CihahQ8P/OrFW8EQE/EFKUtEdYI+jTQrSajldYvocg8f9ppWrjSTUx4Dt1lzeQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kdo+XeyJ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NAnW5hjc;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0111606A31A
-	for <rust-for-linux@vger.kernel.org>; Wed,  2 Dec 2026 06:23:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0111606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A327F606A31A
+	for <rust-for-linux@vger.kernel.org>; Wed,  2 Dec 2026 06:54:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A327F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sdOkKfWw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=P3bgFMcSsxPp6yuCprlZ7GwMcz+TUDLJg6xmMhQu+RFG64owgO8tUYQOeSKEGgpVVhYMNwlrciYbSsrz5r7s7Nj2WnDf/WvRZOh/K+zvgdpthfMFfZzoV1BEcEQNOlsmLlHo1hma/67HPo4uvE7gp5bepb5xVK1dPhdyglJWClbgKVbHQ3Xvl9L4HvcMaiMDYRO2W52kk0HFS6q7y+TtcYrVM4yiXMGbwmbxwMpMz0whiHg0dap7151H/AUk1lbkXwvbfUgv9zdKzqj1ENKrDuir8KUC1RTEXc9d3SWg5pvlFFbR44nXdkRYxDb8p+na5mGnRBA/H/Car+1OrB2ACg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ERxbkVK1jfhfck3qrSbw7SuAKLwwWF8oedNOY6j2G5g=;
- b=JIBU1x5/uP8V3mAV1iMg1Q1iERWm8otiGO+dfFo0M/rzsIB/wTfbx5xGmlh+Zjls8DicOK3EtuFhRbwNGaicLUoFKfo4M/JOnEkLvuLt94aE5ntOkOU1XVIBnNY7orJSKIcyq7gx0/0HEKbrc9TE2Qy04gOx6WYl8/wRsuyltzqYGcsVHXeoJTar7+Qk0GCzyctDYM0VWmkxWJSs3+tHfBpS5sWvNKPtVIlFAI8i1aihQd3PuEs6xFt7QYzPCZFx5v8kz1teXDKaXKbe3RuGDa553Md67POt+83d9nKdFrSG+6WuRR2e9WL098Y4ZHqMbhEFgyXvHtL6AxIQeInSVA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ERxbkVK1jfhfck3qrSbw7SuAKLwwWF8oedNOY6j2G5g=;
- b=sdOkKfWwJwZmWaX2PIRhYSsY0RaobEHHWn2RR9F2xEhxmmwoLXwf7hPr7yaiKXl1bob5GlYXx9Pi/9yqM8rrdxv4UShSnpF+wpNkj2JwzudI7dgDxW288Cy9AEetkzx0egSkE/hvphbb3tam7jkUyXijJWCqekeAnYfB25+CPjtJNNjnLsL2CxPFcRq0gO5NKTEotrUOM6qTMFpEoGKkyAdo5XPksxKGpwzCv0gTclUvKb7+xHyfyUXuTWZqyFxXUgUmTPfSIEd12ytCCg02lTtfJltmLswr8OQZY8gOQwTao6H2Bot3J4+f8mFHd1wXchxH6vw6dMvlheJHzVgPJg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SN7PR12MB6862.namprd12.prod.outlook.com (2603:10b6:806:265::22)
- by SAAPR12MB370563.namprd12.prod.outlook.com (2603:10b6:802:303::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 06:23:26 +0000
-Received: from SN7PR12MB6862.namprd12.prod.outlook.com
- ([fe80::32e3:f2df:4b2d:fc11]) by SN7PR12MB6862.namprd12.prod.outlook.com
- ([fe80::32e3:f2df:4b2d:fc11%4]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
- 06:23:26 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 15:23:23 +0900
-Message-Id: <DNA14YJRDLGO.246ZA6IZKS1M7@nvidia.com>
-Cc: "Boming Kong" <michaelkongboming@gmail.com>,
- <rust-for-linux@vger.kernel.org>, "Yury Norov" <yury.norov@gmail.com>,
- "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary
- Guo" <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
- "Trevor Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- <driver-core@lists.linux.dev>
-Subject: Re: [RFC PATCH 0/2] rust: Add compile-time overlap checking for
- bitfield! and register!
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Miguel Ojeda" <miguel.ojeda.sandonis@gmail.com>
-References: <20261130081359.158313-1-michaelkongboming@gmail.com>
- <CANiq72nDMi8K6cMww6kGx=jOQy5DsMU0cQUZna41yOcZjZKPMA@mail.gmail.com>
-In-Reply-To: <CANiq72nDMi8K6cMww6kGx=jOQy5DsMU0cQUZna41yOcZjZKPMA@mail.gmail.com>
-X-ClientProxiedBy: TYCP301CA0051.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:400:384::16) To SN7PR12MB6862.namprd12.prod.outlook.com
- (2603:10b6:806:265::22)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kdo+XeyJ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NAnW5hjc
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p5M32201533
+	for <rust-for-linux@vger.kernel.org>; Wed, 2 Dec 2026 06:54:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	3vdvXOdbxnd6rbdW6VkhwCS9bVu0RIUk0ra/VBej49c=; b=kdo+XeyJuHgJNdd/
+	M4sV13c8DJZBMSfxia17i22YUUCjBu2iaI5MLXkhJ09qPDcRyblxcaBmKL3HVtXd
+	dCRx2ENS6AW178OD2bRFVr/2n5XsGfJys7pjQis0vD15YJI1jX/Vvj8UnFBrlpHr
+	mGesyQOaqwxj2sYFHSHOSbkyfE2SJGmEGlbFF6IsNa6ZtemQD4Ere5VjTqSKR1Xs
+	NpUQ+gI6Uy0iV2FaLPT5Nd0LkwJc4H33gZswYLQFlt+nlztXTgqFUy8O9r4tfCVE
+	5nlarQxNYpzn9yJ6O1KOa4ZHQgE+Q6w41o1G+rctG0bPXijMq47B9Ji63zRdR6xc
+	ZNNybw==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja7v3hf66-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <rust-for-linux@vger.kernel.org>; Wed, 02 Dec 2026 06:54:18 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f05b674e3eso103414275ad.0
+        for <rust-for-linux@vger.kernel.org>; Tue, 01 Dec 2026 22:54:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796194457; x=1796799257; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3vdvXOdbxnd6rbdW6VkhwCS9bVu0RIUk0ra/VBej49c=;
+        b=NAnW5hjcbtULnkNlBrIU5J8E+Zs1q5A3HRSwdCYPsTXeKkrliGtWZiNbf5/DgOfiZK
+         zxCFCEi0sKoIfZjS7kgeG4sXBubcpryx6vLb48o7zMcic+tFvVL4Tt7OX3xtrBHfFzQH
+         36xvKOl1Qj//vUL7rHlqNVTqpi/goO/tErPrprhFcTvrKWuUy3WskwhYKd9R9SVMpOcB
+         cPWXRfy4wgfro9UMXcSFCrb/m3EpHOjdep+enLhTB5FIk/9p9hMLYicdpsa37OzmvHB4
+         tWNdnacGDDPIOAPcSbRDMdGpw7AlV/4PqEzisAtJw53TwwgVLrgqj5w1yKQrIb54HcqC
+         3xug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796194457; x=1796799257;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3vdvXOdbxnd6rbdW6VkhwCS9bVu0RIUk0ra/VBej49c=;
+        b=1wdf2E7xpk4JEHQ+YgWfIgMUjOeWcH1E8KgMtWNqs5WFy4ZiXrPd0TDeEMDhn5GEQ0
+         qP+YisaGYyJJTFXbnM3NwGoo1EBqSnxY0NtxjbyI8Jm8ifyJl/IXB3L415LdTdBqEkv9
+         QCmvEJv04k2q1jRW5k7hOYZ2UWIWUpAtgDw4usTHp57YEvrrRdyAko0BomSNc31iDb8x
+         KJujEEI7O2JgEjfkcpcbn0V3mrlj588LKAkqaoak3kK6V5Bit/BNhLq/SS/jfrUkFk5a
+         rpuQtWDzv1ip1qWJvWDMq9j0hlypGQcoc8OjAnKw9EaJOXZg5Bmk945eRRLSowmOCdFw
+         grFg==
+X-Forwarded-Encrypted: i=1; AL+hErE/nQlOX/BEaiqKSMT5EWCa69Q9A1J6YsQDENorHAOJgdCTUrpa/3W5GBcj9fe7FeEzOyE7poxj8B+MBZDuQQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+aGEcikKwbcNPqLDXOia00M0/8cVGSr7LpFbWuSHRoXTMlSn9P
+	m0u+HLcW+Vfs/Oo65P+ice9lM7L6T8sZCQ12719HAbrr6kSqnRGtSLpKDloInwexPMFWmbKEA0M
+	ikZtAm+u0RJmhePYLU43TVKRrc3pcKkdgxTdZc+bkjWZttm8wSsgR/C+GVS98cHYGUbwrEQ==
+X-Gm-Gg: AZFdTZcCoEPoAygrWmFp1HwEyy7M3+lBameXQXcKvBVxzCVXPenY/P2Ih9xUj5hJsBo
+	fDHc3Uwga8YPo0yTKH7Z59IQLAKk+SQTjYTRnwj6Ex2kCKWVipoCwKaxqnIEHb/Q13NY3HTxoIb
+	ljzXgZ5CqWgH9YZxaAajlRp/gDGzsjr9xsR1Yoe/b1T/oxuxZr/ii9uhJCg4r4o1SBvfWlDf/0w
+	uh1EPj+FsJQQ1/daWg0gb6QLi+yChs4p15v40BscWvzUKALQEOKJ7kmHzldZnF20pqdd8kWwFd/
+	ls8QZdBBXpL/wuVjbju/1mD/YQhu0NKfS7hDrXsTyTA/61UVywbediSGfmMq/dOGXjpzEToMwEq
+	NI73mkIY5odiZverWuHtuwFzVK0ZcumCtEoyHngCTnS+OODxGnZYX/wnJmn8M07i0P88kX3k6hN
+	RuIXaI7fy+5ZHEXfshFkU5KlWy6aQ35HrmoJv/4bQaTmmH
+X-Received: by 2002:a17:90b:5543:b0:3a7:250:333e with SMTP id 98e67ed59e1d1-3b41c8dd197mr38501233a91.11.1796194457428;
+        Tue, 01 Dec 2026 22:54:17 -0800 (PST)
+X-Received: by 2002:a17:90b:5543:b0:3a7:250:333e with SMTP id 98e67ed59e1d1-3b41c8dd197mr38501197a91.11.1796194456854;
+        Tue, 01 Dec 2026 22:54:16 -0800 (PST)
+Received: from [10.133.33.245] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad48786sm60574851a91.9.2026.12.01.22.54.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 22:54:16 -0800 (PST)
+Message-ID: <3e112b82-0b41-4dac-b7fb-1d1d3b3e1530@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 14:54:09 +0800
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -106,95 +116,172 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN7PR12MB6862:EE_|SAAPR12MB370563:EE_
-X-MS-Office365-Filtering-Correlation-Id: 533f62c3-7272-46a9-6c40-08df503cc5f9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|10070799003|1800799024|366016|23010399003|11063799006|5023799004|4143699003|6133799003|22082099003|18002099003|56012099006|10067099003|261022075727099003|261022105027099003|261021121427099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	bCeJsrQ2H/aMvZoFQNsjGJKMchToYkZfItAd9oKRKuFivVJbPXuk9B7AEfQkuwgMf0PtdCVfGVNs+2ZIVW9lmH5c9IXfeMKA2v52WETgQAn/s3dYhavGu7ZdTaSQmbHoNq6nAM54Wu3xfrM2pYxrnAur2d+R1jfoIDFPl7U4Qe3MSUg5aDXgbsRvoVDMVUNvxgKWrBPfTh8DzIXXvSoehkQQwsACk8oBGgoaqjUATiAh5jvxhKa99KXu6GlSmZ6Du5wTWswGTNdphea3+Ji8xDRrwU7qTzt/hFcjQwD3FmPTr8vP+VZS+VpbfOZHRVsQ4+oq9kHraIowsuAcIe5a/FYViKnzMAoURQK5RvENFRRDNzntZhG0952eaNkNLRnqmO4yCQx3HAzRX/wlDPrsrSXBBYZhtbD1rRc7M4rzE7vTmLnVUTRZVb+BMRgS6khlhCOh2RPv2t6VBZPJfPXk+hSRAhY8saGNAS4DhGq9F+oKLWIStjz+05UmtHAsMK7RhcWwjVy+y2k/YY0790ygreUEnTDqRxhntFl98Ppn6XU1lbbvpZYjlrT9hoL1eNwZqfFI9wtl1qCbPZZecJuCvLEKVfMEK8/hZPcDKu0vbiLEGIKv04hqDXI5tAszXpyit8n86Pi2fjdXXo3V0cOKTAWEd+HLHbzAA5puwg/o+yI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN7PR12MB6862.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(10070799003)(1800799024)(366016)(23010399003)(11063799006)(5023799004)(4143699003)(6133799003)(22082099003)(18002099003)(56012099006)(10067099003)(261022075727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?b2RYTDlnbW5qR3JtYjNSS0tmYzdybG5qdTlzeVptQWh5d2hOS1A5R1NwQUtL?=
- =?utf-8?B?alhUbEZNWU1HalN4dmZQV0ZVaU5saHZBMWVNN1FoOUF4TURCbTdkSUVzY0oz?=
- =?utf-8?B?aDA3Q1ovY1pXZ0hZK2JBWnlxYUowTSt1Qllna1dpSU5vMzdiZHlLWHVaU1hN?=
- =?utf-8?B?R2ZOek93b1lONDV5RUJyRStUY2RMTGphUjl4K3FJdFdYbCtqRmwwbnhKRHM1?=
- =?utf-8?B?ajNGdEY3cWZleCtmZlBFbDFCVXRVVFpSQzcydExYNkZiRStTUmF0Y2RyVTVR?=
- =?utf-8?B?ZmpMV3BoSnpBMjJpaFA1dFdaTFRFZmx0Y2VrY3E1RWZENzNMcjZkK1FmQ2hF?=
- =?utf-8?B?MVQ1bHlzSjB3QjY5Nk5OcHp3eHpZM2p6Nldwd1VjZEtKcUdjRjFJRm95a3dK?=
- =?utf-8?B?bnMvQjcvT1BYUWpVckhmWmJOQitya2NqSGxKQ0Z0cXhMb0E0WDduOTIra0c1?=
- =?utf-8?B?a3NIMFdaZFRhTHVnN3lQdzREdEJFK0FmUno5RmpjQ0JuK1o5VTV5aUxHS0c2?=
- =?utf-8?B?clM0VUpqVjQ2bFlzUFdWRUU0V2dyUGJBeXVDS1E4dFpTOGlha0FFenZnNHQ4?=
- =?utf-8?B?MEI5am9MMmxGYlFjY25XOW1QN011YkxSTllXUWkycmF4RmV1QjZVYnJHOERK?=
- =?utf-8?B?OVc1bW5sZGZTK241b3NzNnpuOUgrZllRako3YUtxQ0gxcHF3MkpXWmVTeDZH?=
- =?utf-8?B?alZLVEJ5OEszeVNyTHgxdmhsV2hmRk9tTWl3MDBnUEFYeDdHRGY5NjRIYk5D?=
- =?utf-8?B?V3Q4UHRRWVd1SStFMSt1NHBLVHRlbVdBV0x1dDdYendsYThvQ2xWaWdiS253?=
- =?utf-8?B?akRsZDlkUklRTWx2eFdId1Y1VTJ3V09VOHNJeXE0cGFyZmlESG1MKzF6bFNE?=
- =?utf-8?B?WnR0YS9lSXF2T2lDTUZMT3ZoQU9nQnNCaytOano0dWJUbmQzbG1YZXM5ZlE1?=
- =?utf-8?B?TGIwcjkrOExvTENMVnV5aFRLNllRMXdaQk5CM1A5Z04zVTV3dHBMWXM0VHFt?=
- =?utf-8?B?R0JjUm8yVkxORFQxQXZNOWVSQjRzWTdzNWdmMDZpOUx3M1dsRGxRSkxBR0tq?=
- =?utf-8?B?MEF5K1YySTJHT0xwZnhBMzlnY0RsRWdCK1BDNUNoM1dMMTBRZXh1dXErTGkv?=
- =?utf-8?B?Skd0anAzaXZrK3g1VzJFU0ltdDYvTkhnaitlWng3R2dHdXVGbWU0ZWxzU3gw?=
- =?utf-8?B?czZqN0VCYW8wVzFhZGRoTE9yZkptcytUSVBTVHVYRmVRUVNUSUlPMjF6ZHFL?=
- =?utf-8?B?SHZKN0oxMys1SXRLQ3VwRG8yUVMvNGM3OE9mS1BlZzdyZTFGVlVXOGlOVmJH?=
- =?utf-8?B?N1Vhd1E1QUFIVmZTemRMeVhmRS9FWEs5YmtXVmwxK1dMRlJ1MjJ2UFNUNG55?=
- =?utf-8?B?UjJDaElPeCt1MnlCZGdkQzd4ZXQ0S3lSN2JjQ3dHS1BqNFVwMHpkYmZJenVn?=
- =?utf-8?B?RDZBWXV4RG5Ha0o5cldVcWdqdGtwMlZnU2V2MndudzUvTkxWdDMrYUs2YWQr?=
- =?utf-8?B?M2NxMitaMm5ZQmlOUlBlUzlqc1FSUE9JaThLeEs3NHpReXVBb0xNTHhMRy9U?=
- =?utf-8?B?Um5EYUhNcWpXR3cxVmxxVm15RytqU01sbjVzOVBsRk5FWmJ2YitlNXpYMnhL?=
- =?utf-8?B?MWQyaUJ1d1dtNnFtbXVlZE9HVk8wZjVqSzR6eWJPdUFPOFRaMnp2dXFTamtX?=
- =?utf-8?B?R01DMURrU0NNb3I2dFM4eGdldFNDbzFQNnVlb1lNYnVNLzlZQTZ4UVlUOGVu?=
- =?utf-8?B?TkhDemlhSXBDNmJSVkVPbGl3QWw1RkQzQkRhYXhzbTFFUkJoKytaVTZPZW5W?=
- =?utf-8?B?SWxjOXRocmtDZjBUbVF3SGx0VmZCM0hLTUxqaDFCQ1g5RHB3YnkwMEI0Rncr?=
- =?utf-8?B?amdMVTQ4bDZqSzBDR0p5QlhrNEdGV014VHJjamErK1BUUEkrQVQvOWVIUHN5?=
- =?utf-8?B?MHFDdTRza1hKUFZ4VHNVTks0bnJJUGdQSHV5QVBlWkRuWjJoN25pRDBFT1FG?=
- =?utf-8?B?NXpmMWJDRy9Bb05jQ3g1Sk1xaklKaHlIWTRtZXgxalV5NDdvQ0NwNy9WaE1u?=
- =?utf-8?B?VlJINHVFcTQ5bnhlZ0JobjExTi9WdWcvREk0NmdicitreUVjSkJUNm44WDRU?=
- =?utf-8?B?VTgzSm41K3J1UUZzbnU4VjhtbGdRVEZRM0RWVk5xQzJnempBMmwwNzJzaTVQ?=
- =?utf-8?B?bXdIVmgrM3hTYVhhQ1pJU01oaUVobG92ZUpnWVdqZDhHTVdxQ0pkRkRib1NW?=
- =?utf-8?B?a0U1SXljYklCallTRU5lNFUwZStySFdYU0RuRis0YVRsOXNWTlpRKzVvWXha?=
- =?utf-8?B?UVAzejBkbkhpQlYrRUthVitKN0tTR05BZFB0T3k2RWQ2YktrY1pTSzUwYnE4?=
- =?utf-8?Q?W4K75GkTaX3gDoaPpdRzCXIISsQbbXEhFM9taGpb7BBdZ?=
-X-MS-Exchange-AntiSpam-MessageData-1: ng27Wheb+C0DWQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 533f62c3-7272-46a9-6c40-08df503cc5f9
-X-MS-Exchange-CrossTenant-AuthSource: SN7PR12MB6862.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:23:26.2291
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xz6E/hOVGBTRlcn+FmtL/Fx0t7sc9UwlnAJYOuq5eSA2Cv5v+1TrBXP/sjXnV/NSIE3slSM634oselnvnr6cZA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAAPR12MB370563
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/1] rust: cpufreq: Add Send bound for Driver::PData
+To: Priya Bala Govindasamy <pgovind2@uci.edu>, rafael@kernel.org,
+        viresh.kumar@linaro.org, ojeda@kernel.org, boqun@kernel.org,
+        gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
+        a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
+        dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
+        acourbot@nvidia.com, work@onurozkan.dev, nm@ti.com, sboyd@kernel.org
+Cc: linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org, ardalan@uci.edu,
+        zhiyunq@cs.ucr.edu, dzueck@uci.edu,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <cover.1796073594.git.pgovind2@uci.edu>
+ <10e19c83b81a221cfe2f01b3756e530b9742bf84.1796073594.git.pgovind2@uci.edu>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <10e19c83b81a221cfe2f01b3756e530b9742bf84.1796073594.git.pgovind2@uci.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=WJ7qzXsR c=1 sm=1 tr=0 ts=6b0fc09a cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=c92rfblmAAAA:8 a=FiFC5igW_geTAkXv-EcA:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-GUID: j6BlxB3UOdBlvHlHvDjdhJXAPISWGjRB
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNyBTYWx0ZWRfX/B26anB9B0yF
+ Vt1x24EqZd/Hp0KkEzwQGf26e6GYNLtptbkfCi0NMQEYDP9BPh8YkA78Y9+dRTPd88ZjmJ519bm
+ BrACHCZmN5A9HIcPEfEiSGBgwYeMGuY=
+X-Proofpoint-ORIG-GUID: j6BlxB3UOdBlvHlHvDjdhJXAPISWGjRB
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNyBTYWx0ZWRfX11VlKGPic8Q5
+ WsO4VwBf7dHB2XHSLpu/pUCJ/u4Ncof1v96nHE8PewmoFL6ZqKzN8oEnmjgiKimaXfVWJ1DGKQn
+ OGkKQHbqOqp2Uce+AxzZsHGheLU0EQoX2K8KiwzQcsMUHAuUXh2JOB/IjpVx/Pj8KTlMbrJwNrB
+ dtxPMhA8A0i5+N5HqsufVv7Oz5NYimF4UlbDYewLyKOtdNRSS5w6jcn2jXG421qABR//E6OG8dK
+ mn1R5Na9T4YC3ptLTO3ThGyAkfbV1lVV7Nq4hRLjlqGeay5pD611zyTHx/WqkQ1CFhKPGnSyL57
+ Q99N9Ural8bakNawsik6SUOmpjgxMCiyFOQ8RcxCA0Qa1TfITIsNNUc1l/9MRGrDe2NYjZxU5AQ
+ 8uEVe3MisJdH25xwsXEeDDMIP8Wg1otT8NqrowT95HpVUmNZp+7nsvW7mDGrOVZvX+nxCL8YYtK
+ P0IiPW5wwy5Vz1/5auQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 bulkscore=0 malwarescore=0 adultscore=0
+ spamscore=0 phishscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020027
 
-On Mon Nov 30, 2026 at 7:34 PM JST, Miguel Ojeda wrote:
-> On Mon, Nov 30, 2026 at 9:14=E2=80=AFAM Boming Kong <michaelkongboming@gm=
-ail.com> wrote:
->>
->> I propose adding optional overlap checking to bitfield! and enabling
->> it by default in register!, while keeping it disabled by default in
->> bitfield!
->
-> Hmm... Why would we keep it disabled by default for `bitfield!`?
->
-> The commit says it is because it is the current behavior, but if the
-> check makes sense to have by default to avoid mistakes, then it can be
-> changed at the same time.
->
-> Alexandre said it is a feature, but how common is overlapping expected
-> to be? That is what should drive the decision, I would say.
+Hello,
 
-Overlapping is clearly the exception (currently 0 overlapping register
-definitions, and only 2 bitfields) so having a safety mechanism enabled
-by default does make sense to me.
+On 12/2/2026 8:28 AM, Priya Bala Govindasamy wrote:
+> `Driver::PData` is required to implement `ForeignOwnable`, but
+> currently is not required to implement `Send`. The init callback
+> transfers it to the C cpufreq policy, and the exit callback later
+> recovers it and passes it to `Driver::exit`. These callbacks may
+> be executed on different threads. Therefore, `PData`, a type which
+> may not implement `Send` could be accessed from a different thread.
 
-Ideally the escape hatch should be per-bitfield rather than for the
-entire structure. Also some syntax like `#[overlapping]` would be more
-idiomatic. Boming, do you think you could produce a v2 that does this,
-and turn the overlap check on by default after updating the couple of
-bitfields that need an exception?
+I think Send alone isn't enough; PData also needs Sync.
+
+Sashiko also reported the same issue:
+
+https://sashiko.dev/#/patchset/cover.1796073594.git.pgovind2%40uci.edu
+
+Please take a look.
+
+> 
+> This is a soundness issue and no known failure is currently
+> triggered by any in-tree users.
+> 
+> Fix this by requiring that `Driver::PData` implement `Send`. Additionally,
+> for rcpufreq_dt, remove the unused `CpumaskVar`, implement `Send` for
+> `FreqTable`, and use `KBox<CPUFreqDTDevice>` instead of
+> `Arc<CPUFreqDTDevice>` for its `Driver::PData` type. `Arc<T>` is `Send`
+> only if `T: Send + Sync` but `KBox` requires only `T: Send`.
+> 
+> Fixes: 6ebdd7c93177 ("rust: cpufreq: Extend abstractions for policy and driver ops")
+> Reported-by: Dylan Zueck <dzueck@uci.edu>
+> Signed-off-by: Priya Bala Govindasamy <pgovind2@uci.edu>
+> ---
+> This issue was detected by FerroLens, an LLM-assisted analysis tool.
+> 
+>   drivers/cpufreq/rcpufreq_dt.rs |  7 ++-----
+>   rust/kernel/cpufreq.rs         | 10 +++++++---
+>   rust/kernel/opp.rs             |  5 +++++
+>   3 files changed, 14 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/cpufreq/rcpufreq_dt.rs b/drivers/cpufreq/rcpufreq_dt.rs
+> index 2b1f18b7a1e7..ae36140bff15 100644
+> --- a/drivers/cpufreq/rcpufreq_dt.rs
+> +++ b/drivers/cpufreq/rcpufreq_dt.rs
+> @@ -19,7 +19,6 @@
+>       platform, //
+>       prelude::*,
+>       str::CString,
+> -    sync::Arc,
+>   };
+>   
+>   /// Finds exact supply name from the OF node.
+> @@ -45,7 +44,6 @@ fn find_supply_names(dev: &Device, cpu: cpu::CpuId) -> Option<KVec<CString>> {
+>   struct CPUFreqDTDevice {
+>       opp_table: opp::Table,
+>       freq_table: opp::FreqTable,
+> -    _mask: CpumaskVar,
+>       _token: Option<opp::ConfigToken>,
+>       _clk: Clk,
+>   }
+> @@ -62,7 +60,7 @@ impl cpufreq::Driver for CPUFreqDTDriver {
+>       const FLAGS: u16 = cpufreq::flags::NEED_INITIAL_FREQ_CHECK | cpufreq::flags::IS_COOLING_DEV;
+>       const BOOST_ENABLED: bool = true;
+>   
+> -    type PData = Arc<CPUFreqDTDevice>;
+> +    type PData = KBox<CPUFreqDTDevice>;
+>   
+>       fn init(policy: &mut cpufreq::Policy) -> Result<Self::PData> {
+>           let cpu = policy.cpu();
+> @@ -142,11 +140,10 @@ fn init(policy: &mut cpufreq::Policy) -> Result<Self::PData> {
+>   
+>           mask.copy(policy.cpus());
+>   
+> -        Ok(Arc::new(
+> +        Ok(KBox::new(
+>               CPUFreqDTDevice {
+>                   opp_table,
+>                   freq_table,
+> -                _mask: mask,
+>                   _token: token,
+>                   _clk: clk,
+>               },
+> diff --git a/rust/kernel/cpufreq.rs b/rust/kernel/cpufreq.rs
+> index f31671129c98..811dbc4ebbd8 100644
+> --- a/rust/kernel/cpufreq.rs
+> +++ b/rust/kernel/cpufreq.rs
+> @@ -746,9 +746,13 @@ pub trait Driver {
+>   
+>       /// Policy specific data.
+>       ///
+> -    /// Require that `PData` implements `ForeignOwnable`. We guarantee to never move the underlying
+> -    /// wrapped data structure.
+> -    type PData: ForeignOwnable;
+> +    /// Require that `PData` implements `ForeignOwnable` so that ownership can be transferred
+> +    /// to the C `cpufreq_policy`.
+> +    /// Require that `PData` implements `Send` because policy teardown may recover and drop
+> +    /// it on a different thread from the one that initialized it.
+> +    /// We guarantee to never move the underlying wrapped data structure while it is owned
+> +    /// by the C `cpufreq_policy`.
+> +    type PData: ForeignOwnable + Send;
+>   
+>       /// Driver's `init` callback.
+>       fn init(policy: &mut Policy) -> Result<Self::PData>;
+> diff --git a/rust/kernel/opp.rs b/rust/kernel/opp.rs
+> index 62e44676125d..8fbdbcf857da 100644
+> --- a/rust/kernel/opp.rs
+> +++ b/rust/kernel/opp.rs
+> @@ -35,6 +35,11 @@ pub struct FreqTable {
+>           ptr: *mut bindings::cpufreq_frequency_table,
+>       }
+>   
+> +    // SAFETY: `FreqTable` owns the allocation referenced by `ptr`. The allocation
+> +    // may be freed from any thread.
+> +    // `dev` is an `ARef<Device>`, which is `Send`.
+> +    unsafe impl Send for FreqTable {}
+> +
+>       impl FreqTable {
+>           /// Creates a new instance of [`FreqTable`] from [`Table`].
+>           pub(crate) fn new(table: &Table) -> Result<Self> {
+
+
+-- 
+Thx and BRs,
+Zhongqiu Han
