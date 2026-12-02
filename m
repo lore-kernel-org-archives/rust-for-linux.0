@@ -1,124 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210830;
-	b=qqs2LO44qTfs4ypbSDZlHkqFYqdSxGd8AQ8QK4sVxlIeqqCbJw6LbGlG+NDo7IpgnnVg
-	 bD5uAtplKWyJGgbiZ3hmhhbr/pstLb7wdGiHWdpUViV27im2fWj12C1ghp26VagtCQbBg
-	 StXiy4E3KIJXaoHS50i2dY1fMKHS3wjouIdY1vt4ci/WeYvZ5zkYWHebGqqJV4qOe6g/u
-	 QfrTch3J8V9PJCBPMIVEPccbyot+uxcC8dURmuYVH7MmhQpnxwOAs4A56tX3OSXLP3OAx
-	 Ui46nCE+0ZdIXZ66bkv0v3Xyu3NAvOUmiLKa2mocRRJur+97SZ9gHsNOXwarjzzJtZQ==
+	t=1796211597;
+	b=OA/qG9FHUU1Atj5+Ue9TxM12WZGxQbAj8lWCfDHznTlqAfQq+SRXMPwp+Qz9D65RRCp0
+	 NjvX/Ome5fKTlxz2XPnKRPASduEH8YmcXMk9FnMc6s411moxC0aCDz+SSwI4VDhfgtYcF
+	 Wn5xAkrG0HeBOGjQ2WKoGTLh8BSAPgCJFSa0j05OzT7d72cYKFBpQxkZT5K+s0xqfwBxD
+	 U2QVjcnobg9G5GCrzII9m8R4Xn7DJz2qaTBT2mhAK1BbOnhkuxs9+DVfNcn87Fpq89R3/
+	 EB8q/CsghdaJpy7U/tw3+OZvJgKHd+syfJMTNB3R8FgusR2Bg5hJjmBMr9eRX7ktWzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210830;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GQTGsU3WSv2mk4lfXFxgAPlL9vXD6Ep95pgNbbcR61Q=;
-	b=BalMkG8CqIPqOgfP28/K1u5apSaaXDxXLk6yHBBH1vCWtWt8hL+rE5o0UTqRRK8zwwFk
-	 hABeVJQ6Lyfy63btKG5jZ/hmnVqDRrxMT5MSxYyze/fx6BWFbMCjj0ZIvwbiGwlm4TKZ4
-	 GBlj+iVMika6XyeWm0zfw7nQskHxW2zXGOWr1uO1vSItu9E5JjpsMlGF6WADiEAYIDQfK
-	 08Kz4fMy6gQkJYRsB5rmYWNtzo7C4T2C+bPJ+lmefZQCJcx/wiotVjpTkAqmZjHa+ZuHq
-	 biePJfpRq1LRFuEEpCJj8gA5CFp6iZ5RGdCwBl6LtxVqu7xpvW9sgyGGdEFmzjOAewA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211597;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Z8dLufOVE6vTZURxYv973etMhtsJAjTdWaPFfXD5Bp8=;
+	b=s1EuHeRH3TjA2rNNreqyklj8RamAtqTqNSYY+l/oe51fStUfV1kuosI1t5Ontg7aQmp8
+	 qGsC0RFLtnHf0dlZFoSNSss3PkleFvRKBqRWW6qfn4wh0iz04UhG907cMp5uBOXTs9lLH
+	 UzDy5GcCvVyYfrOKzwzglWNIQO2VWcKr2a+HAhhgiZWvCSvXWd6HPi/CN8S/CWcBSZ3Hb
+	 9lfr9zX26AW5bQMhdOix4yJPtdbE2EQssfu1aNY5cKxakcCHedxvaAgiZYMdAK+LV1OtT
+	 eeyIt9fYVRelo8xdbuawB6TWWDR3ZzQJBLU7JVN9z5ABbM1kMmJG5dhNW01WuIlFi3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b="PEqBIF/7";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=nD2htbVj;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9Gt58V9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59964606A334
-	for <rust-for-linux@vger.kernel.org>; Wed,  2 Dec 2026 11:27:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59964606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D6B606A31A;
+	Wed,  2 Dec 2026 11:39:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=PEqBIF/7;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=nD2htbVj
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id A95D07A0164
-	for <rust-for-linux@vger.kernel.org>; Wed,  2 Dec 2026 06:27:09 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Wed, 02 Dec 2026 06:27:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796210828;
-	 x=1796297228; bh=GQTGsU3WSv2mk4lfXFxgAPlL9vXD6Ep95pgNbbcR61Q=; b=
-	PEqBIF/7XkHnmTDm1GcGeBt9c56Tybh/wvIOk70ZOOwUigJUDKgWp9EylvoWMLM/
-	ml47qr5RZe1eEcVBgueIzhGCv2MqNV2NGScM2NgEyQh5kES+sft9UazrXF2Y6ZrB
-	dVZ3YnMCC6gJy+xbBFYRV3lBGj70IXROXjL6o8XcYrbqX29+602Q3VCo1IqzlFRt
-	Kumph9H3oevhjAATkzTySKmjSjUuG95Q+UGnblHRS57+tVboeujqsnjDJ266uXtd
-	jsdgVQltwzic0xccm7lcGTg4yL4Y1i9DFcdR7CVesuzcP07psquzFjLMf6xgd5K2
-	iy8yO7N8wozEopDWwHtXTA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796210828; x=
-	1796297228; bh=GQTGsU3WSv2mk4lfXFxgAPlL9vXD6Ep95pgNbbcR61Q=; b=n
-	D2htbVjwlpeTeGGruzJGVb1hYb/DG3xAwXSbDaSWQmfQasYINK9/dqyRZvBM0O/b
-	GPgCqZtPfLeXJz2n4CC1v2EWNddJRHWzxrq9tSEKBngSruAzMfzkJCLEgv9T2ZKk
-	QODBhRfUfNI4bI8NAyQQpejeK/rk2yQgCLic4Q8rO2ipEV/NcCH4015kA1ISlrp5
-	HX45Jpn74/ZJPdsP7I/rMuAsTzA209f/JVsQyOYflG8w4YbNGEqyvcpvbgiVmicR
-	/7RjCa0t349N61kz+69TeAcD3v51qk8kR4zIEZ59g3RMR52snw8I6gdFPfWmGf6n
-	R26ukZr6JSUDX1Ocg1kkg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796210828; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:aOgKBVudH4Dq1hgXRU17YROly4/nFcEoiCF7FleNr7E1Zl4
-	x/Q0xi11CFMF2NUopXLeXgeDHrvkx+uf6rHFepeKgqunTlXIf/y0pPbPUgpCX3G+
-	FEjWjaPuzqtSEpIuaLSHIAx4xryR08SYObBtlCwlBpEQfBnYcJlSBcvWA3+w12WI
-	JD5fM0pmplCoVjUJtXe5K/ODp3WfDQuJojL791TpjAwgf1StWQkFchnhGTrJHsN0
-	bCXbJmOjQk8o5/I+GrnKbrZ2qMLQoA915kd+R2d98mSUwA+Y2ElY3wmFQ45395gP
-	Qgpnebj4m5BMGNnTy2xT1DtGSBD6h0kN06lUnDw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:KaEYIjOKp5dGoZCyy2r5ZSbZ+f+KbJccFmxROsMc7pw=:QqzwHIhnpn+n8txkyOPp1EQt60sSrcix2eCD7nefMRg=;
-X-ME-Sender: <xms:jAAQa1xblw4GRLTudJlGVJKLbiDJYjiMrEaYLoTRcFFK33fSLCN32g>
-    <xme:jAAQa81d6IlsiMb5pN1x6j2K3Akvm--2g0qLRyFR7T5BNmtAW3uq7XwOaHo4u4Ilg
-    czLraIL-6L0XtmRiG3Gqx8EeRligZciEH1_Q-h1Hp-TC5_x7Jp1>
-X-ME-Received: <xmr:jAAQa-8o3dWYBIk7Ru1Dfk3i_PidUfsZpxJv0fDHnP3AAlYCzFn0oyn5hgbIQ-b0anxJzKuWCGFmp_VpMzQVR_wj>
-X-ME-Proxy-Cause: dmFkZTEqPXKna4z5G7SCtc7lEy51JxmIgmd25N7nfy/T2Ud+Pf6SFKOuJBQqPXX9g08kip
-    0T9eW/oCfxyPwBbZrAxlLz9KE0Wj8Xi5yQLbdB5Ff9W3dk4oINT8Hd7y4RDrBmPcioJSv9
-    ZDIrMzYXJvGxCjWKvtAKXVX7lypZEjt8xxX1EPUHYZ0q5Db/XL99GdkgZZ6Mku/irmNEc0
-    fMcEW87nwTRCGC2rwpUtlCxlwFr3iMXK2sz2m8VWU+nD+zgttzC55YVfQPSNoma166JYfq
-    KlD9FLfAonScNu6X0WU2Kp87BvnmAc0GOR1DlxkyVr8aMeOzUNgHSAf/2f9x9lrwH0c0j0
-    kv6C2VLY7wS7JyypVFCtpqg8L/LtldkfcOn7tbCBUCZ4PhKDZbSztYrKT11moXkJMG5cMx
-    3FLDE7mcI+wx3QCDZdA0W1MXBFn4yNk7giiAjOqLd/TXBbMP8pSmqCrEF/tTA9/d2mvaas
-    OHDI3PiZ45fAQktdC6ysRGSa95583mMARzbdia6IawCMzoIpYiuFHG7muFHlxYnruwotmh
-    BibaYK/V2Mqcely7vIdlq9wXeFCxLqhb4R08Y0hsV6DsLEKAWQHLa4FzKCXnUQFcnzKMua
-    9M7Q05Mq2XidhHJ7RPP0I3Fv+XkCEqrFx1LQY3YEU5hVWiiEQuM7oXNusEbg
-X-ME-Proxy: <xmx:jAAQa0SH-HPaJ21SE8tyqdRJMPR_pUJ0Ofcp-aZXBKdgnjfh_sN_mA>
-    <xmx:jAAQa9k3Wmk1G7gAaAiS0IeclS1xJSbh8fpIK7Rhq9Oi-M4Uh6sX-w>
-    <xmx:jAAQa3X7KHNmNl_VW9XsfKrvIJe6Lwc8R2Jdi_qsic-4wup6toGjKQ>
-    <xmx:jAAQa6dKNpZ8xl83RMPiN1RjMNakt6z4vYxO1fcCkEfRDckiazkPqg>
-    <xmx:jAAQa-JIPrgPYSMW2ZG1BStHD6U6hvCFFh6Xin2k7QDnPo7eh6lI_TLe>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 06:27:04 -0500 (EST)
-Date: Wed, 02 Dec 2026 20:27:02 +0900 (JST)
-Message-Id: <20261202.202702.1454196968303324239.tomo@flapping.org>
-To: yusq77@gmail.com
-Cc: a.hindborg@kernel.org, lyude@redhat.com, ojeda@kernel.org,
- aliceryhl@google.com, fujita.tomonori@gmail.com, boqun@kernel.org,
- dakr@kernel.org, rust-for-linux@vger.kernel.org, tglx@kernel.org,
- jstultz@google.com, sboyd@kernel.org, frederic@kernel.org,
- anna-maria@linutronix.de, georgeandrout13@gmail.com, stable@vger.kernel.org
-Subject: Re: [PATCH v2] rust: time: keep Instant invariant when
- adding/subtracting Delta
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <20261202080227.898512-1-yusq77@gmail.com>
-References: <20261202080227.898512-1-yusq77@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9Gt58V9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 615111F00893;
+	Wed,  2 Dec 2026 11:39:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796211597;
+	bh=Z8dLufOVE6vTZURxYv973etMhtsJAjTdWaPFfXD5Bp8=;
+	h=From:To:Cc:Subject:Date;
+	b=T9Gt58V96zFBk1J8joDQBWfJNx4K69ux096WIUbsuTvk8j6rYy2VxMhGQgrlEvo/d
+	 2INTpJP158gwZYAO17MRuLb2xesRvWQH54kIMgBoE8+bW0YwDIJsnWFU5p/2fOG17l
+	 wPpXTMIuzktB6srA3EGTOkePNl4SjYGm60qzDD9LOeZn4pzf2nzI/nqAu96PNVfJxl
+	 eySH2/9A/Hob1uPPxmTKZwG5esgv8z55lx/fIIzqH3efUGRaaM8+k7+JD+hHRpB2xJ
+	 CE1qJecf7XcVwMfUF0TM3uYh/uWORbVfdCUnbe1xf++RgwIvSUsza8Znh1IebRbfJ+
+	 4y2u8OiPk4svA==
+From: Philipp Stanner <phasta@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Matthew Brost <matthew.brost@intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Lyude Paul <lyude@redhat.com>,
+	"Joel Fernandes (NVIDIA)" <joel@joelfernandes.org>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Yuvan Shen <yuvi.shen@outlook.com>
+Cc: rust-for-linux@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	rcu@vger.kernel.org
+Subject: [PATCH v3 0/9] rust: Add drm::JobQueue
+Date: Wed,  2 Dec 2026 12:39:06 +0100
+Message-ID: <20261202113914.1660411-2-phasta@kernel.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -127,44 +89,94 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed,  2 Dec 2026 16:02:27 +0800
-Franklin-Qi <yusq77@gmail.com> wrote:
+Changes in v3:
+  - Add and use RcuState, an RCU grace period identifier and waiter.
+    (Gary)
+  - Use task::Poll for the fence status. (Gary)
+  - Use jq.park() in jq::drop().
+  - Update docu and commit messages to reflect the handling of
+    dependency errors.
+  - Add TODO for dependency errors.
 
->  impl<T: ClockId> ops::Add<Delta> for Instant<T> {
->      type Output = Self;
->  
-> +    /// # Panics
-> +    ///
-> +    /// Panics if `CONFIG_RUST_OVERFLOW_CHECKS` is enabled and the result is negative or greater
-> +    /// than `KTIME_MAX`.
-> +    ///
-> +    /// Otherwise, the result is clamped to the range from 0 to `KTIME_MAX` and a warning is
-> +    /// printed once.
->      #[inline]
->      fn add(self, rhs: Delta) -> Self::Output {
-> -        // INVARIANT: With arithmetic over/underflow checks enabled, this will panic if we overflow
-> -        // (e.g. go above `KTIME_MAX`)
-> -        let res = self.inner + rhs.value;
-> -
-> -        // INVARIANT: With overflow checks enabled, we verify here that the value is >= 0
-> +        // With overflow checks enabled, this panics if we overflow (e.g. go above `KTIME_MAX`).
->          #[cfg(CONFIG_RUST_OVERFLOW_CHECKS)]
-> -        assert!(res >= 0);
-> +        let res = self.inner + rhs.value;
-> +        #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-> +        let res = self.inner.saturating_add(rhs.value);
+Changes in v2:
+  - Fence:
+    - Use cond_synchronize_rcu() to speed up fence dropping. (Gary)
+    - status(): Don't lock anymore, since I fixed the misordering
+      in C [1].
+  - JQ:
+    - In v1, jobs could be forgotten without being submitted, causing
+      UAF. Fixed it by incrementing the atomic by 1, decremented then
+      later in submit.
+    - Fix bug where I was holding the lock while dropping stuff. (Younes)
+    - Add support for park() and unpark() for Tyr.
+    - Do not check for parked (revoked) in DropWorker, so that a
+      park()ed JQ can continue to drop. Is safe thx to drop order.
+    - Use our own workqueues, with MEM_RECLAIM flag set for the submit
+      workqueue.
+    - Rename SubmitWorker consistently to RunWorker. Now, submit always
+      means job.submit(), and run always means run_job().
+    - Add max_capacity, so you can never submit jobs that are too
+      expensive.
+    - Dependency fences:
+        - Do not kill the JQ anymore if dependencies got signaled with
+	  an error. Just run these jobs anyways, like drm_sched. (Boris)
+	- Thus, remove the kill() callback.
+	- In a future extension, we can pass the error codes through a
+	  suitable data structure to the driver in run_job().
+	- Why was this done? To be discussed in detail, but implementing
+	  it like this allows us for centralizing dep error handling in
+	  run_job(), *if* drivers should care. As far as can be seen in
+	  the DRM drivers, they don't.
+	  And if they do we would have to come to a common position
+	  about fences' errors' meaning.
+	  So the proposal is to upstream it like this for now to unblock
+	  Tyr. Dependency error checking can then be added once our
+	  discussions reached a common ground.
+  - Fix CLIPPY warnings.
+  - Update the docu to reflect the points above.
+  - Update the doctest examples accordingly.
 
-The doc says a warning is printed when the result is clamped, but
-saturating_add() and saturating_sub() saturate to KTIME_MAX without a
-warning. Only a negative result prints the warning.
+Changes since RFCv7:
+  - Write a bunch of documentation, mostly about the kill() backend_ops.
+  - Add creations of own work_queues (requires some work with the life
+    times still; last relevant TODO AFAICS).
 
-With overflow checks, both cases panic. So without overflow checks, I
-think both cases should print the warning.
+[1] https://lore.kernel.org/dri-devel/20261120111615.2940647-2-phasta@kernel.org/
 
-> base-commit: 82d8023ec40420ed61d7a96a173ef862741f1753
 
-This conflicts with timekeeping-next. Instant has changed there.
+Depends on the workqueue series:
+https://lore.kernel.org/rust-for-linux/20261020-rust-workqueue-v3-0-ea7c74d02068@google.com/
+
+Last RFC:
+https://lore.kernel.org/dri-devel/20261103153138.1087330-2-phasta@kernel.org/
+
+Repo:
+https://gitlab.freedesktop.org/pstanner/linux-drm-work/-/tree/jobqueue-jobqueue-v3?ref_type=heads
+
+
+Philipp Stanner (9):
+  rust: rcu: Add RcuState
+  rust: DmaFence: Implement Deref for FenceContext
+  rust: DmaFence: Add ID accessor for FenceContext
+  rust: DmaFence: Don't drop on signal
+  rust: DmaFence: Replace call_rcu() with RcuState
+  rust: DmaFence: Replace is_signaled() with status()
+  rust: DmaFence: Pass result in callbacks
+  rust: drm: Add JobQueue
+  MAINTAINERS: Add drm::JobQueue to drm_sched's entry
+
+ MAINTAINERS                      |   1 +
+ rust/helpers/rcu.c               |   5 +
+ rust/kernel/dma_buf/dma_fence.rs | 254 ++++-----
+ rust/kernel/drm/job_queue.rs     | 864 +++++++++++++++++++++++++++++++
+ rust/kernel/drm/mod.rs           |   4 +
+ rust/kernel/sync/rcu.rs          |  35 ++
+ 6 files changed, 1041 insertions(+), 122 deletions(-)
+ create mode 100644 rust/kernel/drm/job_queue.rs
+
+-- 
+2.56.0
+
