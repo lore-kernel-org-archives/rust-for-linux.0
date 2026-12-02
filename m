@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796248496;
-	b=To/cuChHqUY2e5L844tmIYz4dMuYPnbWrT41hUh/2YjXFF+qAabt+O5px3FqSTuTm1eq
-	 vOdmqpDcZLvMDZu2XwOn1LfTCOp/VRpuQZRF2EtEvrWnphRCFQVU6Gr5e+y7e/lbEJpT7
-	 1V9IcD0W+PwccrHFLy+LHB3Nfetlsjk+f/kCLGU/FKMfpgEuwfqyYADAoZ0EcjReP4H+B
-	 /nQop8Osa9TQG5GLKTZunNBF57tSQGV/DVPFg0y3NIfiJfl7BviWBReBvQulfRdjJL/pz
-	 O0J4aVZ+inoFrjCf59e4y/Kmb0HPUr8A3oQsszSnWh/20fl+XfPjy65UFacLoZhoYXg==
+	t=1796250170;
+	b=u5SbPTP1BJjNgxm0UJ2Q10frAP8qZKi2z++Pa18QZxwoTW0VBUnXZ0528wotynh1PedH
+	 +uKToaLLDxno0nOvi2ffMmVKyhY7RyuGYwlv0Zx4+pOKdD6Xhw3kcyq29+0Oqp8a0Jm0Y
+	 QzKU21BcU/2aUu6gOIvL+KhrmRy8ZzQbsPRPUzJH68cJb1WDOvIdyKg3wlAfvm+NBhjOg
+	 yWjHM0Xr3qRx/jTQeEgl9kbh3uqxlLJgg+o0KHF3rEp9u/kodZzNEtujOc37NlpmKEvzr
+	 /vF9KhQjvHJD+OENV6DcvOs3eJ0C17MGn3Q7q6cJLoHbofb0517y9JVZ/nwJpcD3qCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248496;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=8KbhQlCctCXxDv0NDIsxqKxDVwA5fmKylUgARPZUvzA=;
-	b=vllyKJlhNrcviWSYLX4Rwn50QhWqkoqmlNO6hC9OsltZysCnegCIDqSebVzjmT9gfQUU
-	 y+m3KzC0PghBtzIlFambtvRHjBO7yCZd59LewzTpTrXf/CWpeJxo4VVRy6+jvQc/K7paL
-	 bokdR9izFAcBP6SrzkEkeYShuTL56WAlIadvfSbxOuu/5jwZQgO6Ep4Sakk7RzmmQbnmW
-	 nqXKUjIq5Hbt+rUaacDApJ6utvDtsmMZIO1pDj+q1ak+sGUUJiGmiAp/tx+rt0cf4cA74
-	 hrYeS7TPLoMwsUbMIHKCC1f4iLU4J0iilUcXzTuvcwRqZA7mb3PKf3+8cS2m+8VLr6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796250170;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=myldf61y7RJwSxRFVaDN/H6DBgJO9zlYrAoK4GEQdQc=;
+	b=flJVs3hUTP6h0EAlLAKWd+24qy4SX+CCJFNa2hvtMbIZMvOmOfhiRIHMEL6+U3EOlJHS
+	 JpOzmY5FczVEpSOcNiyc4EO5qJIU5L6VfcNtEzUNPtDjKNORMw+ICywI9yxM+6EeZiQE7
+	 dGBbrXs58Ult2JdK88SFqEwL4TA7iSu+MsNuTQW+Ikn7P1z08ubowwbiwIzEsTa0jSy/M
+	 axTmGhxuuLRBPFWc/5+jggh5S55hDDqnbNwn6uMo3MSV5BRTe308iCJMD/fLItEw65t37
+	 K6f30sI8NGdk9FytbIy7dQ5vMKR7qz2AgUQVgSI1QhID81FTt2vkc/wVWpb5h5PsI1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YF4a8QUF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jLzMlqaw;
+	arc=none smtp.remote-ip=209.85.221.70
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1211F60A381C;
-	Wed,  2 Dec 2026 21:54:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91975606A32D
+	for <rust-for-linux@vger.kernel.org>; Wed,  2 Dec 2026 22:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91975606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YF4a8QUF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCF681F02812;
-	Wed,  2 Dec 2026 21:54:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796248495;
-	bh=8KbhQlCctCXxDv0NDIsxqKxDVwA5fmKylUgARPZUvzA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=YF4a8QUFBzTrKaXdW3PwzXIVgbLQFOWB4fCcrPMQwzXEZXjt7JPQdg8IlEVFCxxO9
-	 7w+Ynr7/NJD/BdlDLQdvJYTIwGCXXPat7ChzZw9BVKWZvjPUOufRPi6fIJGg/BW5jq
-	 eKI6JmQncjResLAl8V3m37BQX1uiaxjcL5UBUpaC2UjAGbwUj+QRxsUTgqXvopQp9u
-	 O35vgpp4AYhpc7nOeC53i3dRKoAtj3XeyexhH/m998CU0zv4biDh6H1vdWIatVcqV3
-	 cEAHShvJ3cvBv4F0G3zlWTYuBCTtoyzdofvT/jd23DNjhQZJ8H3m5QQfpx0WsKHVue
-	 LfqwhUT1aKWoQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 3DFDC198003A;
-	Wed,  2 Dec 2026 16:54:53 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 16:54:53 -0500
-X-ME-Sender: <xms:rJMQa-TGU-nB2m0fpTjzy0swDxU-fUGCmS9wjRHFHuiCdVxbOf624w>
-    <xme:rJMQa7s9g7P2ek4t6muWGWO5PzPd6b1KSsBIRMMUyEk6yfTT8nUweTX2Derh_Fcrm
-    1kBtimD9W1c28HqwQdlSClDrOFCcY-8RuWEhrLXwZuMVoSPHIsdFgc>
-X-ME-Received: <xmr:rJMQazBUYYC1TOk-xlPMDgE-jBmy5GhmqMEkfIBhVszd_smVLuXe99ceT3JbIAyTAtod>
-X-ME-Proxy-Cause: dmFkZTEK8S1rAz1y/t62U12VZ/TmwdPd1tzNWwYoOeyDkfFZ/qKVWEmIMpTfMt09zarEQA
-    te/8c1F6Bas1ltvYNVUbAKKiPM6v7zv67hjm0+DYGZogq094bFXWHdA6JvbcABdK2KrNuP
-    QF8CCF1zkqpqB8yI7j598W+xq20WIFl+Lb9eAxIvwEyps7cafHu7W5Oi0eiywxM1kZtcP2
-    r4CZrNeFoweVaevhWf2Tht5n/xSDhplYnLKCecm1pPGtd74eFd6A8mV0Cbada/h9+Mmax4
-    +7reXiC2ITTXZNdW0vwjhK8tS5de8/dwLEUCpSNeOMdQ1vujTMsIs7TyKWPWsJ4vtcaYaR
-    vccRvjGCbA4OZ/OHgJw5I5PsXbKzrAWPrTCGul5RElp8i5ma8nZyEQCLlOLMfQII2ei2ra
-    QkLX5GC55iT//8YGoOqLCiUBkGXqoDkivxX1TRIfF+5tltUbxH4jDLdbiUJcCJH69VhbvD
-    h66UVShzt63sd5jGUPDzgTLNqZrnWVzWBAB2NVH6Ot8llE2QjPmjWo1IMt6bv5+Hgj1CIT
-    Y3TCoOkD030aN8/QN+mz4AZ4xnki5g/CnxVoL0bO+wGbJysz8USLnVxcMGSNQODq4wjrx3
-    y4IUBCwtNlz9F6wNJu1ahuXa+bX7YvGGU5RRi17u23aekqlD6W0X2AGfiC2A
-X-ME-Proxy: <xmx:rZMQawdWN2wcNio4ykT-q0OzUS58lM8WCVysdTVVUQQcTuUYWwmnYQ>
-    <xmx:rZMQazo9Pd3wyZ4q2HwL5RnnNKL_TfzY4BIjv-8OHTajOz7EJvxHsA>
-    <xmx:rZMQa85lQxq-Q3OJwJP2dzjGqkQxhqWdz92KMqxIVZUHFZsKkGebQw>
-    <xmx:rZMQazBhcFQQcJm_caWSolgg8r_NDzxF1t_mCX4Pwx3F4ym9UleXOg>
-    <xmx:rZMQa-ZYPKCd-C_Iep3HdOlBwvlDGXonfgI9To4ESxLlnylSmEc3tLh8>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 16:54:49 -0500 (EST)
-Message-ID: <f6a22ced-2505-49f7-935b-18cca1358df5@kernel.org>
-Date: Wed, 2 Dec 2026 22:54:48 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jLzMlqaw
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48e1d839ddaso7881589f8f.3
+        for <rust-for-linux@vger.kernel.org>; Wed, 02 Dec 2026 14:22:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796250168; x=1796854968; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=myldf61y7RJwSxRFVaDN/H6DBgJO9zlYrAoK4GEQdQc=;
+        b=jLzMlqawrM6mcUvDI4zQ63gHw5KixxgGi1miYeALetDQa7ZElO0Y4UajH9NCzUfdYy
+         UqFtDSSTzisu4bgVUNUv5W7a8zdkWBRZfrQQ/HoZUQACCY9Kf4r3qgJq8ywInqbFl8wa
+         nIkChV3dLjacBxLNcesxmOxVOy0OF2xAQxS+xVCFgtSU+d2b553lE8RmQqNCairzi2Fb
+         XDOIxj9KPN7nLtsQ6rBOP/b10jAUYzIOaDiun1GGRqj6dU4bLTMyBmYkDhb/Q3SOOM7/
+         yNg3DDKBkcz3GpwU0NyjcgteUOMw8wFswRcriRKfyoEbrwnAx2y3tqB3j2f2atFGupC0
+         zm4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796250168; x=1796854968;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=myldf61y7RJwSxRFVaDN/H6DBgJO9zlYrAoK4GEQdQc=;
+        b=K3QFVJpQwDOubU4rlTSyLTzfs3bW9XqSbgrPGL3k9lZQhSs0/RRl2pApbPrRZ81HE4
+         XJxHJh19GaBHb8DbynQVA+zm4lmOHaE7DIZ9iTaqUvYU7R5UYSHMMkhm1QM3Vw2wbig0
+         NHmkURPTby8Y/sTKa7KLYWhNd4QMLhWjXI9mjHzC4Gg6byuEJb6Ce8ufjAMYJHOp8W0o
+         WWX6l4UhUljmEgkwWmwfK6aaNjqYrruVGCZbir8gGtjrmk9KtVGGfKkgiE2xBkYPTQPC
+         ka/b1zX/s/t2EGlJvXQbAzP36V/PSoJPfSVarsIm4AKeov4GjCmy4m226InPQH4brLZo
+         uvKQ==
+X-Forwarded-Encrypted: i=1; AL+hErFIH/XbqG3O/zkHbgsuFxn3tc079SIV8B+Jj+9/zm3mdYTo9ugD1cViZlaR+1FKHf61badkBnetAJjk1HnHrg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/A+1no20UHqAnHKURCOAX+zIS8N8XThgk2KgXSCTJvfYKeBzyH
+	CZZ+cI9j8xLzJa/RmH9FSQmXDNQzGLqGPDxV/pQzzVepJhXhOzoB2aTP+wQDelNI1Py+lurJPAu
+	cRaQFOHhj/A0MmBe83Q==
+X-Received: from wrmt15.prod.google.com ([2002:adf:e44f:0:b0:4a3:da3d:b9a6])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6000:1841:b0:48e:6f76:de9d with SMTP id ffacd0b85a97d-4abb4c7ac1dmr95714269f8f.46.1796250167516;
+ Wed, 02 Dec 2026 14:22:47 -0800 (PST)
+Date: Wed,  2 Dec 2026 22:22:46 +0000
+In-Reply-To: <20261127224928.1511382-3-xinmengs@nvidia.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -78,32 +78,41 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] rust: io: convert to use `#[macro_export_scoped]`
-To: Gary Guo <gary@garyguo.net>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- Breno Leitao <leitao@debian.org>, Luis Chamberlain <mcgrof@kernel.org>,
- Russ Weight <russ.weight@linux.dev>, Lyude Paul <lyude@redhat.com>,
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
- driver-core@lists.linux.dev
-References: <20260811-macro_export_scoped-v1-0-e7782b102819@garyguo.net>
- <20260811-macro_export_scoped-v1-4-e7782b102819@garyguo.net>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20260811-macro_export_scoped-v1-4-e7782b102819@garyguo.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261127224928.1511382-1-xinmengs@nvidia.com> <20261127224928.1511382-3-xinmengs@nvidia.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202222246.1094722-1-aliceryhl@google.com>
+Subject: Re: [PATCH v4 2/5] rust: mm: add VmaRef::size() and VmaRef::pgoff()
+From: Alice Ryhl <aliceryhl@google.com>
+To: Simon Song <xinmengs@nvidia.com>
+Cc: Alice Ryhl <aliceryhl@google.com>, dakr@kernel.org, acourbot@nvidia.com, 
+	kvm@vger.kernel.org, rust-for-linux@vger.kernel.org, nova-gpu@lists.linux.dev, 
+	linux-pci@vger.kernel.org, alex@shazbot.org, jgg@nvidia.com, 
+	yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, 
+	airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, 
+	boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, 
+	lossin@kernel.org, a.hindborg@kernel.org, tmgross@umich.edu, 
+	jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, 
+	kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, 
+	kwankhede@nvidia.com, targupta@nvidia.com, linux-kernel@vger.kernel.org, 
+	zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, 
+	daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, 
+	jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, 
+	dri-devel@lists.freedesktop.org, peter@colberg.org, 
+	"Liam R. Howlett" <liam@infradead.org>, linux-mm@kvack.org, Lorenzo Stoakes <ljs@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On 8/11/26 2:25 PM, Gary Guo wrote:
-> Convert I/O macros that use `#[macro_export]` + `#[doc(hidden)]` trick to
-> use the `#[macro_export_scoped]` macro.
-> 
-> Signed-off-by: Gary Guo <gary@garyguo.net>
-Acked-by: Danilo Krummrich <dakr@kernel.org>
+On Fri, Nov 27, 2026 at 02:49:14PM -0800, Simon Song wrote:
+> The forthcoming VFIO PCI abstraction needs VMA page offsets and byte
+> lengths for mapping bounds checks. Keeping these queries on VmaRef
+> confines unsafe field access to the MM abstraction and avoids repeated
+> length calculations in callers.
+>
+> Suggested-by: Danilo Krummrich <dakr@kernel.org>
+> Signed-off-by: Simon Song <xinmengs@nvidia.com>
+
+Looks good to me!
+
+Acked-by: Alice Ryhl <aliceryhl@google.com>
+
+Alice
