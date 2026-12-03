@@ -1,102 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796296542;
-	b=mn0KVSYxVp7D8OC66z66RKJq4VUcODJbbw8FjwK3iJUe4XQq02RCypSGvYR55FXYdAVc
-	 OThsjsUPl3MfTjbERr9eCCkJnvXg1y2kQwVmoSmAQ+1bRQxPiPALQrd9DcTZ4kY3ji/dD
-	 755ipPnXhFanaPyQZeP62EiW/zvobI3IX9/zlsrWok4U2bDLVjsbTs068silmtrH/yD7m
-	 +xopq4nd2hRJRpCzHCEMLYUC0/1lfzx1/xZjmzt/2GXQfUmvY1T82G6fFAJ65/yl5ebMp
-	 1avl27KOSTFC7+sJA7J4rUx03O1KPLztwAM6xZCyMC5aLUzvr+n7Nchm4wj2fgsAugg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296542;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=YlEVzWB36HJRddkTzRxVTfBDkbbf83Gn8bYLKTW9YRU=;
-	b=qzdT+fpXfkxpyrOWneIWTIz+XMKPIcW7zedy30fORTlVHy3JqUdKy4904CzSQN/ssWZR
-	 Q+AR8m8vZz8Q5C2/uwqId0oXTxH/bWL8jD02miZDaR+GUXxnuFsryQDk0cMjcYJ2WP63b
-	 q6tnCTKKeoxWB4sPHHNrqxfZ5Q3AHkawmPe6EBde2KPZ+8JyXZxCY6LkFtNG/e4S+0Fiq
-	 wH2LtVlY4G8TT643R6FAVXz4MRyYA8oh/QfoWxBIPFwgz0skejskFWKYDICbN68dw+zbi
-	 w9xUF/IWy1Xds+rb5hhFVG/nobQ7Xx2tqVLpXquwnh5HkpyUBegII8UwQsIUytfGn/Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pELKH6Zs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796297046;
+	b=dMCD4OGcjiN53/GDRK9jvhCaCsUHgT63xhsxrCrOwhpicKtL8xl/tXlLO0cxhPdhlJnt
+	 bP+byBOVMkeBAE9UUC3w9mzIq7T7fF0DaKe9q7q2+zZEmRGaqTwsVGb7s+Wq67It20URd
+	 QACRtR0k4XedPA2Ar081esEaKVC5fdVHQfuYZVdR3ROJKYGxrhw7WfZvyljqRK2OyyQMs
+	 Pc3x4t4jkrZ7a7E033ckEljkdZ30Bo2nVpCg9Ab4AZeCqsc79FAfu93t5WswBkTnCmmfY
+	 OmtBas6C/SYaTYVl8idZXb+to+oGQp5w4s7CSdbth79CZ4wSPkmL1bbypjcgSaWplLQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297046;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=N8nRBU6m7q62OkkY+xbDMoJbhyFNMCLs+HUzMa0BBos=;
+	b=SB8HnRmmsllE7iRTDOj6Zb7hWiQQXoYmTHSEJthuxexxnN2hjyrUeMcUsFs0ejG9NHsk
+	 A9g8Lo3KdiPftHGj8g5ILpmrmFPUt1xRvHMGkPN0Dw/zA9A59+FEcDP4wMOZm/fE7iKAK
+	 tYsltPX0JHUEMyx0GRrIlXEJoR2BD/7qskyzRQyrRjUivgB1PPQU7gboueZRG1xmUgrNM
+	 dZCoCCHueqEMKvz7jtJuR2WvWVG1SRxd0692La57NBLLgzLn3q7xTj0ZHJSm2MCX+Z41J
+	 nU/y67NMm1ULdlM7Rjrl6CuUB1JNXsdEJU7Whe3HY59zB1o/PaL0vM362aQZIDTDl+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBDDhwWL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE72606A688
-	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 11:15:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BE72606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D5E606A322
+	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 11:24:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pELKH6Zs
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c3596f18a8so388693e87.3
-        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 03:15:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796296540; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ss+8s0rumYon3YAP/czyG+Gck8KQnV9pVT1XRm+00R8giu2CBZ/8y1NaPbykAFeJ+v
-         +g8Ls+30HQ/hrSxvN/v+cQX8Fc9tBFF2Nal1NxFbybx8jF1gjNSKo4/+vqFCQcTTmktC
-         586MX8/QFELlxi1gnoYFzeruYlkJAfpuU80MbTaKOU1vVe0tIldAbbI6lNJTR6eJTVtl
-         8FN1uFwkf8ckuurKgFU6QgJqb8NVg9vDsJSmQ2z7Fr7VGcx0Syc375puoN7CUox7Q3do
-         j1Ed7BivuIMhy+m7f0k7yCYlwBZoYFN99DL1WUmK7RK8XgPOgpwLey60Y1sL1BAR7aLC
-         CIDQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YlEVzWB36HJRddkTzRxVTfBDkbbf83Gn8bYLKTW9YRU=;
-        fh=R+9iLiZiCCuQBXS6metL6Yn8+32NwbG7k51b5gL+6y4=;
-        b=nl5nP5UyKtwn8w3JnFvziQQPgpUaMLe0Wu0YS+8oxvM60sK2M9ZP/UuQH4BsfxJ/md
-         9tMUTsRz9uEDemsVROaAcpSi5NXcmgbzbKiPc50tRGd4bA3W/heGMsGSE4CyaIBx2bZg
-         Cg6SWPFYeS2cSilOeOKxo66SsTyE87sxA8VfEsx0IUdauzfUGZ7L/SW22XTIZ07ZvnXq
-         pwQQMPEW7Bo00iekKw+4buk4hLteNN+TVlC6s0L0+culxHNQLyJr3yQKWCNo9Iic7fyD
-         6xnfYNKVgfoFq6asONKSkdc6Wxl6wv7g7tRiiK8QQtgN+kLlI9KRfkRB8A61XjI9Zx5x
-         tBWw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296540; x=1796901340; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YlEVzWB36HJRddkTzRxVTfBDkbbf83Gn8bYLKTW9YRU=;
-        b=pELKH6ZsRLMaihk+znibkNsdCNC0umGqMYtLP7rDvsH3W//zGEtmxR6Z1k337MZ3iw
-         9XcpNpuGoXlIql+K6p0RwqS4rmIIPis2UEX3pzAF7qYPKqk1e7Tq968d9e9PC37y9Hz7
-         5dlmdxbb0TylbVHjljCp9DPb9uQrzfPiMzCwZndWhtGL9hYwYEc2MaGhTpRBQc0jzZB5
-         xK56GTFf7VjEWfAkE0AhH1XS3Ha31PE9/t5PgSnYuuVy5cf8bn9qx1ZfJLcrK16mfFyb
-         iNcwX19/feVX6tehR2Nqu3zpuitw3SSllQ31K5DCKX9aRE1V80VJC3cdN42a8uiQSALo
-         Cfzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296540; x=1796901340;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YlEVzWB36HJRddkTzRxVTfBDkbbf83Gn8bYLKTW9YRU=;
-        b=0DqjxkjRO0/pe0/JGeqnSEqDe/9TOlxDtHudHQYM9wpoSxZt6pLIzcV6bMKtka0GHy
-         qSw6zli2rhsg6hyOHsPTTJw8ESYplsjygyOXNL+o7Uxo05d6tCY+EDn9Yq+knfvQCWwn
-         HaUj8R8DhFF36Ha4JBwEcAorzfKPI63Tl3xkzyY7bW8KxXT1HARxYXhD1N/bo6kSSjM0
-         GRKmQkTPGiseAxKjcNazuIestJreKB/t6UfoFU+wQRUegusWVPa0duIITGCAsg8MCFE+
-         lisec45zVoe4oXAaTs3hmggORERxRHohXi4GotUwKQDCByOvxms/0lS9IraKoC5dTtmV
-         uHTg==
-X-Forwarded-Encrypted: i=1; AL+hErHCr1zQhIMZ4lr/70c/6dR9d+SaUa66Qx59hlmaM+T62ZhlYmzxtWurR6na8vzbSZ51R6cmlHUPfrxEQWhCAg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+5UtYLooCNRr4ORYjoe2nft8vTro0qGYQOn1iqDN0KqusgL0Oq
-	x6/HWFp2iQ594Z4KySkdixNfsJmHYohliuyVu+RXbAgcxPT2ujBgnmsaMslTO0dPfkzLbAa7WHU
-	/6db7awhk2G6riFT6QE1HsUbJk/cvE1I=
-X-Gm-Gg: AZFdTZc1NqbGAPTv5gJgWJrryyta6anjAI/HhUKA66t9JYpfpAUTMmowAgmvviEmEci
-	dY7jjTu1YY1igNifgfdeZ1tCaAoQkvEL0OkC9RK6dU7B3mRd6LIb3M+ff459EHAgWImZ8tVaU3S
-	x2fDLoCARVYHjegootEWLUPJ/JIqqdXsXf5HqszKFcWreRMOAETFayhdzRWiyUzIMzpxO3Dc7lV
-	YkoIO//LDr2zyQuPGkSH2Tm/gN7eFiKUY6EJEcSziuUQwwTSAFJJTqTJSb8tqnbgTTYzALfrUx4
-	eE1W1XbXU2wqhhLAQNHm9QkmMAWN4uE3YYHXUcWW4qpvhazeop3gEOykzWUSmIgWTuY/sMT1tj3
-	lxUv0w9z8oyaWS2him3VXvZvwYPsMdvHMewu6ee3AmT19jqeTuAQ1cbUYW8vsTUYCm/cdyspshQ
-	pWQjk7xK0W1fqso2MZOpK0Yuegwpsx8uumHuV0ivAOHqfMHDPYgCojBOXO6Q5xwagZM7mvtpAZY
-	sIR/Cp+Xwthik8zk2TvxcNBFlxopfAPz0mx21HTesSXtG9AB98fVdOmUF0XdRd8Jy0f7f2i
-X-Received: by 2002:a05:6512:3d1e:b0:5c1:57b9:90b2 with SMTP id
- 2adb3069b0e04-5c37b103562mr593420e87.1.1796296540287; Thu, 03 Dec 2026
- 03:15:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBDDhwWL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 304AE1F00893;
+	Thu,  3 Dec 2026 11:24:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796297045;
+	bh=N8nRBU6m7q62OkkY+xbDMoJbhyFNMCLs+HUzMa0BBos=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=aBDDhwWLa3Ffq77Nsu1cx/lGvttO6gQ7cs3J3fAh+MC8FooErGG8Obv1xYZnZukkM
+	 OOGvUmKKXr7x3K7ndFXVFbCmOPHAw5cz3R+IeP8jO3Se+eC4ku9iYKY3NdDPZyYUtS
+	 ivAlWaV7l7yi8ztucd4z9hhcQgheNNb2z8VYUJvItNSvyS38jLEvHT9kxrFEQhQVkW
+	 plWhGEiiwHmFuN+pYM8a5i1Ry56hCbWqMSXOItfzbvLmOgrwo1T6d8mZCpMfC7Mjzo
+	 PLqTBuSRCTng+RVkBRX70I5O2/HyFZ+pucwr6qNtr/NAR2PCwNf5arcVJ+O2OlNHgV
+	 C3l0miVvGLIJQ==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id BDC69198003A;
+	Thu,  3 Dec 2026 06:24:02 -0500 (EST)
+Received: from ams-frontend-01 ([10.64.2.36])
+  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 06:24:02 -0500
+X-ME-Sender: <xms:UVERa7NVqUShMr8TD69GVwpUUkkONPTXxRGVZu0XVC837U2hZGtq0g>
+    <xme:UVERa8y0PD6Vyczy9lupcO5ZEkJETtWTcOg4h_0fneopAvghyhgt5O0OF-FmNi23i
+    kjgKxdacLdMRpPtPeuQR9ihxHZVsL84_16Wf_Ht-0107Mc-jzJMpR0>
+X-ME-Received: <xmr:UVERazPZ5XvC978_D2sj_X0GWRKs2RGrFyYgwMSlB2VxgqYRZZqm0lsNYF73C5Td2e1enw>
+X-ME-Proxy-Cause: dmFkZTEdicThtiN23+J8Opm8GHAPVTqyH8GigxQtik85OcrM8Z8WajXRuQ5zDaVJTyk2+2
+    XnKgFn9+Hc/S4f3X/52n0O4xRzDORLg8DZ4T7tHvFwL7BNfsa0EOXUrGs901Mj6UVm1wji
+    6czipHaurIHQ4z6GqnDluchWBSSmon66by+t2kdTKgSTfwyFXsrOw4UJ6pWg2y7fkBUavh
+    Ce+4QWdZFBxR6vwvoQIWUDmL90btzmGTU65IjRZf4HvDl/fQOq4LD0uQb6BvvdInnNeAea
+    uDj3LOLWkkahQ1DHtwJRPHGOrvNxbOp36TBLIwAMfXUNvc+p/CQ73ETjepma4slOI5kCq6
+    hV2cdvvisHbkmzE9hmxfo3ILQQvre+6o09CcpT5LQVX0w1tDuGEZ74KG+mz/X0QETtcoeR
+    w9jdC9pC3qyPO9w+fZReGTtuD1W1BI1O4yLBpXvkJKgtCwtGuG8M8Kv9q/te83CO/n52ls
+    mnADZI3+cYqi46/SakeHwt8wetie14i0Oq+4ihGtIlLJDjMorGYDG9NJI/Y41qP0anpjBr
+    M+5kfQA0jMYXsKsR9cRV/nWABwbCuW2pcSmw3kanhNOssC+G2M1Zd/+1n8Q2Ia2jyMmIrj
+    /FWQShQnePAuiscwM9y7fPqyFgjVqf4uQtSuFndUC3j9haLnZfcjXJSpl6jQ
+X-ME-Proxy: <xmx:UlERaygYB8-skwk2Yyt42xDLBSPuwuu7lDEoAVm--cFqqsvSIgUYDg>
+    <xmx:UlERa3u8SZp9_yL7-CN4eRlyNXG6IU27W38pPMi-_-pb74VW2an_AQ>
+    <xmx:UlERa6UqDr_U-qiv7ULaF14gyo1PwBomwVgHOShEpAuPbFe-XMgpWw>
+    <xmx:UlERa_aiNIR__ADQMX8rCqAEwXxIa7oOepDz3Chjyya_84sEjdasWw>
+    <xmx:UlERa0uvA7epP6obULNt0bDpERwWkeQIwoXfcX1xTQmIcPlyZUf1jR9_>
+Feedback-ID: i78584a88:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 06:23:55 -0500 (EST)
+Message-ID: <81f785fe-ddbd-4304-a30b-94eff7093c58@kernel.org>
+Date: Thu, 3 Dec 2026 12:23:55 +0100
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -106,60 +79,70 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260518130157.362555-1-stijn@linux-ipv6.be>
-In-Reply-To: <20260518130157.362555-1-stijn@linux-ipv6.be>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Thu, 3 Dec 2026 12:15:28 +0100
-X-Gm-Features: Aa3M54o1BgW3b_SWqSKyFJUpP03mJhKGNsgUtnKcUFd0dpDwhy-HrkIq_CQMpT4
-Message-ID: <CANiq72m8318m+hfAQYby-SpWRHfCK=Es-Mu=_n3PrvR-jTJ3bg@mail.gmail.com>
-Subject: Re: [PATCH v2] rust: bindgen: disable GCC latent entropy plugin
-To: stijn@linux-ipv6.be, Kees Cook <kees@kernel.org>, Emese Revfy <re.emese@gmail.com>, 
-	"Jason A. Donenfeld" <Jason@zx2c4.com>, "Theodore Ts'o" <tytso@mit.edu>, Nathan Chancellor <nathan@kernel.org>, 
-	Nicolas Schier <nsc@kernel.org>
-Cc: ojeda@kernel.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
-	Linux Crypto Mailing List <linux-crypto@vger.kernel.org>, 
-	Linux Kbuild mailing list <linux-kbuild@vger.kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/9] rust: rcu: Add RcuState
+To: phasta@kernel.org
+Cc: Alice Ryhl <aliceryhl@google.com>, Gary Guo <gary@garyguo.net>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Matthew Brost <matthew.brost@intel.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, "Paul E. McKenney" <paulmck@kernel.org>,
+ Frederic Weisbecker <frederic@kernel.org>,
+ Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+ Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett
+ <josh@joshtriplett.org>, Uladzislau Rezki <urezki@gmail.com>,
+ Steven Rostedt <rostedt@goodmis.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>,
+ Lyude Paul <lyude@redhat.com>,
+ "Joel Fernandes (NVIDIA)" <joel@joelfernandes.org>,
+ Boris Brezillon <boris.brezillon@collabora.com>,
+ Yuvan Shen <yuvi.shen@outlook.com>, rust-for-linux@vger.kernel.org,
+ linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ rcu@vger.kernel.org
+References: <20261202113914.1660411-2-phasta@kernel.org>
+ <20261202113914.1660411-3-phasta@kernel.org>
+ <DNAETMXKVD6W.235BUDGLHC8QH@garyguo.net>
+ <0475e49c9ef2c122f784f2fd449eb48e731ba1ee.camel@mailbox.org>
+ <CAH5fLggdaY3dYi3z4N6Woc3sY8f7AuL-BDVag-UqB4d2=OOgfA@mail.gmail.com>
+ <cad27a77f8da623920842a4f26e5332b721f71d9.camel@mailbox.org>
+From: Danilo Krummrich <dakr@kernel.org>
+Content-Language: en-US
+In-Reply-To: <cad27a77f8da623920842a4f26e5332b721f71d9.camel@mailbox.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, May 18, 2026 at 3:02=E2=80=AFPM <stijn@linux-ipv6.be> wrote:
->
-> When CONFIG_GCC_PLUGIN_LATENT_ENTROPY and CONFIG_RUST are enabled, rust
-> bindgen fails due to latent_entropy being undeclared:
->
->   BINDGEN rust/bindings/bindings_generated.rs
-> ./include/linux/random.h:24:39: error: use of undeclared identifier 'late=
-nt_entropy'
-> ./include/linux/random.h:24:62: error: use of undeclared identifier 'late=
-nt_entropy'
-> Unable to generate bindings: clang diagnosed error: ./include/linux/rando=
-m.h:24:39: error: use of undeclared identifier 'latent_entropy'
-> ./include/linux/random.h:24:62: error: use of undeclared identifier 'late=
-nt_entropy'
->
-> Fix this by adding DISABLE_LATENT_ENTROPY_PLUGIN to
-> bindgen_extra_c_flags.
->
-> Fixes: f1385dc670fe ("init/Kconfig: Only block on RANDSTRUCT for RUST")
-> Signed-off-by: Stijn Tintel <stijn@linux-ipv6.be>
+On 12/3/26 12:14 PM, Philipp Stanner wrote:
+> On Thu, 2026-12-03 at 11:41 +0100, Alice Ryhl wrote:
+>> On Thu, Dec 3, 2026 at 11:26 AM Philipp Stanner <phasta@mailbox.org> wrote:
+>>> In C we spent years explaining to people that the compiler should
+>>> decide what to inline, with only some exceptions. Yet for Rust we shall
+>>> decide ourselves. Why?
+>>
+>> We make exactly the same decisions in C when we decide whether to
+>> declare a function as 'static inline' in a header file, or as a normal
+>> function.
+> 
+> Then why can't I decide that foo(), despite only consisting of three
+> lines, is a slow path, unimportant, can have its own symbol and does
+> not have to be inlined?
 
-Applied to `rust-next` -- thanks!
+I guess the straightforward answer in this case is "because the maintainer
+told you so". :)
 
-    [ Made author match the Signed-off-by one. - Miguel ]
+This aside, you absolutely can if you have good reasons you don't want
+something to be inlined. You can even add #[inline(never)] to force it not
+being inlined.
 
-Some months have passed, and I didn't hear complaints (or anything,
-really) about this one from the Cc's I did in v1. Taking a look again,
-it seems like we can't really break something else with this, but I am
-Cc'ing again here a few more folks just in case they don't want this.
+Sashiko is just giving you a hint that you probably want to give the compiler
+a hint, as it makes sense in this case.
 
-Please shout if needed.
-
-Cheers,
-Miguel
+That said, I'd love to get this hint already before the patch reaches Sashiko,
+and I think Gary does consider adding it to Klint.
