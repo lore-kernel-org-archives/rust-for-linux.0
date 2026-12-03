@@ -1,127 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300090;
-	b=Ol5YgJ+iupIlZHo/NGjryHEUBAgirCDnBqjttpdq+e+RxaF4jIbwMgiaFFzybI4eY6al
-	 uCO3WwQ8fzEe6j7obPn83EfaOboYB0bTj/yLNLJ1ozXcrqN41QYr3zx8Y48hiSk/9JJBD
-	 ecJZFCHdnX7HkSnTpNdxRTU91bZaaVGzmfcjpiZ9/utumPVafLvj1Kbyx8QTeMCc1uWCl
-	 3EKhPbPTh0vCR9VcriXsWWx/3o1Zg5oO1vwTTMfmpJuzZYdRFSONQYkzTEIgZRKU0HHnk
-	 q886aqNzqXq63i1sArFenxSa9BGVhdxmEset4Q6JvO//Rb+mig49mE0CEiUWhCBeO7w==
+	t=1796300394;
+	b=bpv2PFIbglT7oo8VC+nDSNqL9CGdCjYF/CStCVIqqPp8g0rkepmORwfnpvTmRuMpsq73
+	 FiIh9zl84vqlDKvDI/dmYZ9FETizDYNpACkbVKc577widJNZQyp0sOtAxdLCUJRsEJeaG
+	 PC+QLVjNfMNaA5nwjgx2o29jGjPEoULNoSaR3E4OWB26ssWPCz9YFy9tTI/KQsh3qolFa
+	 vWjLRtteHPbIc7iSuy6hWhLVI5LSndG21qJuNE1qm4ZgEiwDvtjXUN6Pw1zQUKLrnGKov
+	 sW2kG2tc6lK4QoChASVrd4VM6AIN4HzkFyv+iMNvvnvVjzarULatCAnaSWzAd2JlhvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300090;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
-	b=aReVapAzx1Q1E2EBDTW5BwrkufbwUo59TRymt+rOY5FfdV9h6Rnlvmc4VYvI7+QtfJf7
-	 AYQTb5vMr8YsnhEViSsaarB+LG63jtOtpU0o/qmSiJgSnRuTL8rG4iACHb3YekwOhVjgb
-	 io8lQo//wENstWocEnFVKz/emhN4nLlqZb3l/Q/TJWsCkI3V/X50dNz95sip1n2KcMNGo
-	 fUxiBKxZJkw83FxxV/Mm4sR8LlJFF4AHu4gnowMduDdvu1tlmPvabQNO2NYvGT1GTyJrv
-	 AzvodKi4LstOpmCXTyldNvsiF7UODTqNwwWR+epSeywdp+3uTpWMn400RdEI5SYIx8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300394;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=vzBBvPvBAhFBbIdoIJxbyAyOov+mclB94CpxFnMcPQU=;
+	b=I1PcT6zlNobAMwnToT+ZSZNFahuJf8hBsjLxw/iqfWA0xkJWk04ER8T2pmtDAkPeiOAB
+	 ihysurR+CF7IawwmjDz5gTTVMEV+IqBET1aOhjNI/rYGsalDIPTU5wSwpK6dIjUGgdTO+
+	 7Ta3LWb8DzNOs3o3UtSvk7L62qDs1aAIeYCZ7tmiYVkopzyvZn0wx4/7YvJt6X2KlNuos
+	 egqBoLzo3dH3fayhr2I3yKMGexbRsM+rPPY1ncTp0rUOnKek1GqwvVN8OLCzMMBR/Qu2t
+	 lIy813PFta6PDv49J41gzOMieiz9TOOFRh3OoFyB83ECtki/DVrpQcFjzkpdphm4ebQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=lvpzx6fn;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70EDB606AC3C;
-	Thu,  3 Dec 2026 12:14:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C6C7606A32F;
+	Thu,  3 Dec 2026 12:19:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C6C7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C867C1F00899;
-	Thu,  3 Dec 2026 12:14:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300090;
-	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oGSG9w7D+iHWFb62p4+tsbB7+//alskas6yMUxYhO9yNwB1518jN0Ip80rstTs01L
-	 YppfoHT4s8dNT9aJ4jzw2Ilyc6Z60mXHTnhs8KxzaIfJc9C8qY0c9f1IuojkA/r8Rm
-	 9IfXrmXposY6Xc1CWVCoQkqxeWQfnhmyxVwS1Sb0/TExXe40BQxpt8Uqn799+c//C/
-	 mGEYliORk1wWLkDCDtjKIuuPfAabkScJK8mA9ErAryXiwidhgQYnFek6V08l5l38Zl
-	 rEfVFCe2uh2JuY+0duQKjwIkXQ5nb2tf6CuIVyn1n8wNpDfzr0c5At290bWvMwQ+i1
-	 O+ezW6p9n3vFg==
-Date: Thu, 3 Dec 2026 14:14:45 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Eric Curtin <eric.curtin@docker.com>,
-	Eric Curtin <ericcurtin17@gmail.com>, linux-kernel@vger.kernel.org,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Yixun Lan <dlan@kernel.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Russell King <linux@armlinux.org.uk>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Chen Wang <chen.wang@linux.dev>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	Gary Yang <gary.yang@cixtech.com>,
-	Fugang Duan <fugang.duan@cixtech.com>,
-	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org,
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
-	rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev,
-	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org,
-	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org,
-	llvm@lists.linux.dev, linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
-Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
- selection on arm64
-Message-ID: <20261203121445.GQ31440@unreal>
-References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
- <aw_jWZ_swp33wzh7@gremlin>
- <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
- <axAo7QTXweUmrJry@gremlin>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=lvpzx6fn
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jgDGG10W8zKm4Y;
+	Thu, 03 Dec 2026 13:19:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796300390; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vzBBvPvBAhFBbIdoIJxbyAyOov+mclB94CpxFnMcPQU=;
+	b=lvpzx6fnJwly5SoDvY9Np/j66roEaI+HU79lYbEGMXjqhjlkedmT+Sz+IVhEZNYyhziUVa
+	hUwSoX7+de0XqwAAE3Aei7//zaHMEbKO2j2/cCXPKjhPtWOhARL61Vk0kUyIQLZrtXWPUN
+	i1aGvvtAViFGHwSUUxc+5lcCI8yUKA5l6i92WgIZ/E3rVimFMPTq1bs88EmcQKfX1M0Oqz
+	K8c+Z/1EikuJF6mFRxccg0nyHl3C/Ej5bgri2PaHvYJ2jv2PUnBk/sq+Bq1yFZeOP968EC
+	+Nzymx+/2fP1us2k+EXzqm99bCZat1gGXLQpXVN/q4dVlc3pbe3lGKCW9IUX5w==
+Message-ID: <7c9d8f5350894b20f258a0e4b1ff2540a9c62ed0.camel@mailbox.org>
+Subject: Re: [PATCH v3 1/9] rust: rcu: Add RcuState
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Gary Guo <gary@garyguo.net>, phasta@kernel.org, Alice Ryhl
+	 <aliceryhl@google.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	 <bjorn3_gh@protonmail.com>, Benno
+ Lossin <lossin@kernel.org>, Andreas Hindborg	 <a.hindborg@kernel.org>,
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich	 <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein
+ <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Onur
+ =?ISO-8859-1?Q?=D6zkan?=	 <work@onurozkan.dev>, Sumit Semwal
+ <sumit.semwal@linaro.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
+ <christian.koenig@amd.com>, Matthew Brost <matthew.brost@intel.com>, David
+ Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, "Paul E.
+ McKenney"	 <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>,
+ Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, Joel Fernandes
+ <joelagnelf@nvidia.com>, Josh Triplett	 <josh@joshtriplett.org>, Uladzislau
+ Rezki <urezki@gmail.com>, Steven Rostedt	 <rostedt@goodmis.org>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>,  Lai Jiangshan
+ <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, Lyude Paul
+ <lyude@redhat.com>, "Joel Fernandes (NVIDIA)" <joel@joelfernandes.org>,
+ Boris Brezillon <boris.brezillon@collabora.com>, Yuvan Shen	
+ <yuvi.shen@outlook.com>, rust-for-linux@vger.kernel.org, 
+	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	rcu@vger.kernel.org
+Date: Thu, 03 Dec 2026 13:19:44 +0100
+In-Reply-To: <DNB2Z5056BPT.3TWRDB210VK0A@garyguo.net>
+References: <20261202113914.1660411-2-phasta@kernel.org>
+	 <20261202113914.1660411-3-phasta@kernel.org>
+	 <DNAETMXKVD6W.235BUDGLHC8QH@garyguo.net>
+	 <0475e49c9ef2c122f784f2fd449eb48e731ba1ee.camel@mailbox.org>
+	 <CAH5fLggdaY3dYi3z4N6Woc3sY8f7AuL-BDVag-UqB4d2=OOgfA@mail.gmail.com>
+	 <cad27a77f8da623920842a4f26e5332b721f71d9.camel@mailbox.org>
+	 <DNB2Z5056BPT.3TWRDB210VK0A@garyguo.net>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -131,18 +100,32 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axAo7QTXweUmrJry@gremlin>
+X-MBO-RS-ID: 2b927252521d20c94b2
+X-MBO-RS-META: dxu1sgz59pi1rptn55d5q5by4ddok53w
 
-On Wed, Dec 02, 2026 at 02:20:20PM +0000, Lorenzo Stoakes (ARM) wrote:
-> Nacked-by: Lorenzo Stoakes <ljs@kernel.org>
+On Thu, 2026-12-03 at 12:02 +0000, Gary Guo wrote:
+> On Thu Dec 3, 2026 at 11:14 AM GMT, Philipp Stanner wrote:
+> > On Thu, 2026-12-03 at 11:41 +0100, Alice Ryhl wrote:
+> > > On Thu, Dec 3, 2026 at 11:26=E2=80=AFAM Philipp Stanner <phasta@mailb=
+ox.org> wrote:
+> > > > In C we spent years explaining to people that the compiler should
+> > > > decide what to inline, with only some exceptions. Yet for Rust we s=
+hall
+> > > > decide ourselves. Why?
+> > >=20
+> > > We make exactly the same decisions in C when we decide whether to
+> > > declare a function as 'static inline' in a header file, or as a norma=
+l
+> > > function.
+> >=20
+> > Then why can't I decide that foo(), despite only consisting of three
+> > lines, is a slow path, unimportant, can have its own symbol and does
+> > not have to be inlined?
+>=20
+> Why is `status` slow path?
 
-I didn't expect anything else after that "<... 12 MiB of text ...>" line.
+status() may or may not be, but the hypothetical function foo() is.
 
-Thanks
-
-> 
-> --
-> Cheers, Lorenzo
-> 
+This topic is being raised to improve my understanding, not to push
+back against inline. I don't care; I can also add it to functions 5000
+lines long if anyone insists on it.
