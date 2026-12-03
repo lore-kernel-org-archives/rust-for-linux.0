@@ -1,102 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796295001;
-	b=kJxqzDKji9SUVkRbqNcHuqwy+42Px14DpO8zuaDiyQPtSAV4lOmaCg8WWaTjruPegraR
-	 +X5gk2dlAwPRX940kgoKKtdvRNLqWAblW5h6BkmoTlarNpkTgbp8v8ll8i9FYnPJU3ZOS
-	 p0m3D9qN8HTlrbmtJt4j8DJ1C1C39NkBC5YDovxYdspE4qojCE7nN3sziihAetPog5lDf
-	 Ns0Cr1bmBLLIrsXX43itX7b3aoEAx0puuz2caidZygSIBYcAVnwz7lfzZRBeulGuvGr8O
-	 DrEI7WQC9BlnXNiHz5rVFd3iDdTkgSONzsu9r9j6dWfYzwcSZ4miqDTTRpEtbhRjO0Q==
+	t=1796295171;
+	b=N//uFZvpLgX2e3pagiqSCMKHE3ZbZoshn9CD7XzuLRW9elWsywAQR/FPoweKIyD6Kf7T
+	 VL9y/ZbPTm06Eh15cYCSCUFPpWy2oQEKSfIy2o96SnI3SZxUKSiqlvxuuMBEoTcqDgGsb
+	 fe1ZlOyUJXCe4fAlEY0m1NNulCPi6l+qZFGWbJRFxNfEVD9G/07brXLk0MWmM8GAIbqAC
+	 +xIjBadSbFiBbvCboNO7QcL15nXO6hIIVxFsJ9D0UBbVnk8bBzY3GYR6aG0kIX8YYKTuN
+	 PO86ilkQaQrvi1xjtB4HJ8UBQLL4gpC8X/YYE6Vr/a1SKz4BQr5Swx1EUVO72wjwq1Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295171;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
-	b=HD8txnfk5fPTsXkfYS9SBBxOXqOn34dvzAd2R5PlXkcoX3y7QR6oUS1Dk9mMOkfkUWmy
-	 qDLW7kC5A8LZa7AIQ6reaIaGD5ieZ1n9QSFqOkvPNrwOPdZzAeeI7HvMCcfoHdAg4Fvb8
-	 eYqhTU+Pe8czygirkAv/078vVCeNBM6Ak2pX/iB99NQ3sZGFpkHIKH8UzN/KiXRByzsKy
-	 H8pUBM5b4+RwYkSQiP+//9j2F82lKQ/xCgrDSStXxZq0UP20s/2q9hukZ3hKX6InOSqyV
-	 PdAH5Va/tzAIcgDs/wvudtZWlALV2MYNITV/+4NUPXZ9YsVuRZ4mkiIg6vQgJhU0bvA==
+	bh=Np4V+bEohT1G3j/zmIWjBCMzMwn98H5YUpu6g1f9uSs=;
+	b=eA8VA3Y8sri9L8wTMeYHF0vsY96Beq/VPV2QtO6+OnVEieoIElaGo9ah4UKpyaBg7Rlf
+	 WKjk8pjS1Rec54W16kuSriqnKcniG1ZbRGHg6f3GgFMIwK3VE/0Cv9BvaryJ87DqdnOl+
+	 SoXJTfA4dLAeBJiRabCFKLzgy7+Yt4E9c8UkHwGn7loBAlBUzZfClYHvYau8+NuMwiGg7
+	 irOoDts10FoDWT5bqHn+uNvbocU8qwkwcMJwDQ++D1OM/yBsv+XJPRLBfpEZYcunGi9uE
+	 oUv8ng3XK9O+xs2zv+VW+OfWzQNooSXrzVcunONP4olkvKBLS+UZ+l7mlrFQ5jYvB7w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ND2yDU9J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
-Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDIemo0L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C39606A32C
-	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 10:50:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34C39606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E43606A32C
+	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 10:52:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15E43606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ND2yDU9J
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3aff61583c8so155641fa.2
-        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 02:50:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796294999; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDIemo0L
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c0ace36e8eso1235615e87.0
+        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 02:52:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796295169; cv=none;
         d=google.com; s=arc-20260327;
-        b=g+1TQVS7uF3qGXpbjFdNJDnALty3MFJe/gn4lca6pwE8knwshA1IIxtT1eKilgSYXK
-         wUWYefZyqcje0sBn//Lb1TErIZFDwcUnyejnk4Mg0fHv3kSExy1wAKU+atN9k7aTnJ1h
-         22u3+XgyZueKQuhQdFckl/xdiFo20Ea5/7vMDhlu4wVynrvdMVgf732vaaxBwRf7UIC1
-         DzOBLapNdqsl98Kfk4FHbtrHckzGcmMuZk279WCAekb/h4XUsRwaJtyqamiXN3qG849z
-         cTb+GizB8Igd8p6MaeQHRDmb29ZtLYlkC/ioVn5JmbMVvo5+DoZU8ULsOzcAoTIQS4Ly
-         7xNA==
+        b=q23QKXydBbdHfpgkRnmHz3mFpFMDprIpH2tkeUghdR5+oomxBh/9jW722Yg8o8E5SN
+         D84kIUlOWlKPXpg939xK3KR8nGP2yiseqwB9mCmtPBK3IERYNyNCOS3sH7suMHKv/3W5
+         4/DraxK9y62ZGWuNyx6e7wJ9E0BHt4tSS/BEDc4ne2ygLEaewAEF52bkEdLRxtBT27Dh
+         4LcC+vwTOpnxQQjbNWA8/7BHTpgW9R18BNsjD/EW8UKDkDK/CKySXC86X+EK3X940JKs
+         mdqHNKjWOqkccQzgTSSdrqoJl4IPjE4JK+cbkhIZbX0gL5u58THHIiLGD+bxbMyS2xDa
+         h8Ow==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
-        fh=S7+AFMBeioKv0g6VR7Q4CAGhSiLDvvySP7C360wKaWs=;
-        b=WQzuK1Nq4JFzOK6ZPTHtuviSR5p3o1ywo6PR30r+jlWZeyLNYhxuGT3gTlT/LVoTvH
-         9mdEdXSdkLiqetKQdqCNNbTO/eKMdhG4waduGc3PE3cuBvLcmt97U5kRocBCFFeOJqTw
-         KoHkwSYC07DxLMfEV7RexAschRwqwb8O0cWVs3U/5qjYFHwinnGREDSLZBvY5TOtEB1F
-         hDeK0kkhJFmXzPcLnXe//6Cn7Px4LBRhGJgaot/skDPSS2A3D+BPn38M6lAnRygGoyBn
-         aurjQicNkXBQWUUTbNG9JMnp4k8cuRQo4RTmbuAYW7/tHntIlRKAS40b7UPVXo+oEwW4
-         OasA==;
+        bh=Np4V+bEohT1G3j/zmIWjBCMzMwn98H5YUpu6g1f9uSs=;
+        fh=TS6YaC4sByV0GHNg8J8VT8UbGtQl5Kry665HsN4Y3os=;
+        b=mzTuv7ZP6wx1vJ5myIhaqC2xREvSOBHnBN+inlwfSVdA3m+1LJfsYEw9HJUMqPgHR4
+         jU9fzo37TOyaOIpIDpUDUZSRw6rBjMOsrBnI4itjgt1IUyteW2VcX5veBTcvEuiNxoBG
+         zI14TRkwwRBf8jOFkbkRndp4cL79x/tMW8CJUKhT3Rq7eezpokjLr4JwOJy209nKLOx6
+         TKmgDRJF4hbZ5Y08XOrXbzrWMnPABJ5ptNMFYG/hRbS2ck+aQ22WXApmE5rveOWVZN1o
+         GCeZ4MOKUegCqZMx3fVBGLuwTjJxMztWrmXAWewAbJoAl6Zb5Garh1DMJ733VZ90jITg
+         nqFA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796294999; x=1796899799; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796295169; x=1796899969; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
-        b=ND2yDU9JgrAWBDkEy5IXZLSUMILvMn6auvzp5PAXj1wPwZhrq7Q/cLOyXDjg9yQDvd
-         7WvBChHPkc+wNymQbrnHP9Nv/Y2hOBNEtzh1I84GgcXWwBI29Usn9dtFKOetBpdi3djj
-         0IFdWc8DQhju7Q3P+r92E7uPA8C1SHwcdpx+b/LGqla3QnAWBowdMbzERmsvIzcWja+S
-         RZec7XbYA2quAlDGDaubOppqkYcG+YU1+rdtE/opKc3j+XxrfAcIVIRY6yGVJWAWo6KS
-         xHnBGmP3sVpWEmqGlwslskigSRJNNaQxmXHCiwczbYHwqzezdv7CQtxQxBGCItml/8Zs
-         tvnw==
+        bh=Np4V+bEohT1G3j/zmIWjBCMzMwn98H5YUpu6g1f9uSs=;
+        b=BDIemo0LObRj2dzwf6FHVrdF2ol4aGuYqPak95tD6Z28wQ4wwd2BvAOXiQOvjWK26z
+         HGCGVS10BOmJLSdIVR8ruyM11iTpqccqGUHdE3vjMcGGOIed7mtdiwsVSMaYbPdx4Pzf
+         HuHhSRHMWiG6HC1UB9uN9imKaknPpqc1K1tpG61HHNPLc8wFtLrIZKIU0mW7Fqrixh8j
+         5cEeQwJwh4oI+CrxqvzDPJzSmOcbJ74jek8GmaEgNtNSaXN994oeM9C+hWJl01fT33p5
+         yukDhxaBUsA8nBNZdcUvQPizGTx5K6WhD8leZsi4TiL9zZByR0jA2hVISZ9sFVg2IQ6E
+         T5dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294999; x=1796899799;
+        d=1e100.net; s=20260707; t=1796295169; x=1796899969;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
-        b=omMj18+cSqmMf10S2toTN3UlsrwK4TR5skHZkAD8CgKhdA5CQ4K8xfQnojsBbb9Jcx
-         2w1/yEvp/fWvhLkldbu4NP+r0qnmbjzoNMD4C4OQ1mTPdq1NAEDCkDkrLCttKt94tS0Q
-         XKGBo5/CSCiCLvfxTAm/OB6ft1gqAWAqcvsvOqE6znehh+CLVPf9+y8QSeYSuEBQSPFl
-         EIktVbIKmgM8bGfLMe9cou4T/xy3xhHd0aGqsEOuP2L3/NzupRKRga3vAnGPm5sGauJZ
-         D1DqEua4f4G2dxDPjJYNFBZ9gu095VGGFZ8BTJZz6iUqSwhEP7zFcEmRwJoNCXOBUiI7
-         spNA==
-X-Forwarded-Encrypted: i=1; AL+hErFIt/YSI5b8jidDHHDfgP6H8wnToSzpOP3GXvinDOe85zld7rpntARJIetnUXO4yVPGFDG2EB71xFYRjONJBQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8moNf8ZNaI4iXrpINxXmpcv1ZVuhOcPJYInlw6dTXY/xR8dNZF
-	GKL/Jvy6vFOSkkjlywSCbpcK+8WcwJJmDJvazY2OU2yg055/G0Svb0ZnGAwcGOLkv6xBsRIRyAL
-	xRpSTnnYTL5iHy8jSFQT9HLOy+BSA+Da4eA==
-X-Gm-Gg: AZFdTZdy+teeyk+cX/pp33jsoTuoP4hDyAovjZ0hc+vNHyUsMmigUeVm7xCtJm4LzBz
-	e9jf1H1sXIEhwp4eoASdAX1nE+b48DO0zLek3mxGAk7D3ngghmImKBayYnGNFzowa4K77tNyNuN
-	NIMB9RpD+F8RYfBcXI4IxZUpVoNORMzd/h0OXmTC6EohPl/8Yw/57VPM7ikRUmETpSaRDnx4D5u
-	SgTGfd9gQvjgfTOCbnv5vgUVH5w6iZNpNMdV48Lw2zrZzt8X1FyfRghmuwMAw9gEQp5z2Bx0iKu
-	ozWjvL0vccB6jkNiZvtG+OFJhgPViTWbJtY8gCyXqn4Qb2PND9/eQNCV5LSI+Ofb7MqtJJX5NZa
-	/1Oz9O1o0FSHk6+c/F3fkZ/zvqoDN97urzOZq6lCLvXzrACrtRAMEfiRIvf9Q6CqpeUk2xRCWFJ
-	LvhC6+hNSRez8RFp4lde3xEcrQ0Da0EEHIzyo9Iby2ixFW0ofw82L2cG/ihfXsO4S0pxgQo5bS9
-	XbLgp9XXcx8g432kH3N/k3VA1tstZPRqznoklcPWGMe5gi0c+Ahrw0uwaHjqAxh3iWloO7d
-X-Received: by 2002:a05:6512:608c:b0:5c3:2506:4c1 with SMTP id
- 2adb3069b0e04-5c37b31a6c3mr391925e87.4.1796294999172; Thu, 03 Dec 2026
- 02:49:59 -0800 (PST)
+        bh=Np4V+bEohT1G3j/zmIWjBCMzMwn98H5YUpu6g1f9uSs=;
+        b=Wqg0MeXy/xQWo7nuWZnr9n4aIl5nJz+0se7No2w7UCuZTcZuY+C74vXN9+asJ4QEQL
+         pvMCfuo3EPQzelB+37vKLxpt01WRPzWOC+aC8qIqXhzplLRI8IMSYvMs+Ri5+FoI+Vfb
+         af+m1b9f6kwhRB2CGK5aiUSb5L/Vh8x+Or8rORfZt2SN9jBFNwasBGDFKSYOlVlTcgby
+         TbIB5mETg9Ka9gCVCwyt34mCqHe7lIA+pRw/QLwzifI6FSLmLSoIyfC/CJQJ55/7xFdM
+         0BPRHGyDnAyPtyj9bzOmg1d7S5p6UXKvjJc5RgSpfFfO9kOZ6EL7MbiCVm1LJplHA+aU
+         VYCg==
+X-Forwarded-Encrypted: i=1; AL+hErHyMvjWUb8BVOEZ/eEwKFDUvIBEv57ZRd5rzVk7eM/EBtkBbyD0NlGTDnIIPdEci3Vw29QM5V/VpLopG68jgQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ETVzxvcs3uZTDB1ZdwvxIddPaPWm0vx/jfv4mVfBuMza88BjX
+	sT0SokkSoSep7uMJV7x49DkPGAQMFH1tRhleWALAoLObFvtoD3Tyis/37gYrNwh9/UuPCr0/j0I
+	4PE7WrAwct1sNoBJNSz8mBzWsAvJ59a8=
+X-Gm-Gg: AZFdTZco+GEwHtKc/K64063Un7vIYlvR2ZnSt8wvdEAv54trpymNVWYbTJYYAqO+S1s
+	T15cvwzhUza5I6Hi1HhT0pPjV2qQUyi1x3UE0ly/tmx7OFM1ygFMchelHdOvzT78gb+PGbavogu
+	kIOGelOqA+49yrBqGkHqAvBj0K1hj522FxosMBPGx9wGo0Q4PPd28k5CW60Eal3fK0/fJOQMYL0
+	YPyBgP+vEocewBKnxDD0J7g5kQqdVLAUvi4EX7LaI+ReS0d+Sr6Qw+VGXfLiFxboD39ob/miQEi
+	K0cbdiikphqL5WKbLsdKV/8F0hMiqjvYzF/2/Ind9wS4k3vnUeQdSKZOnf3ER/TDgkQpFnyKr1x
+	NQ3s8ET0quq/pQIybmgi1nFPuPzM8Ui9wN6j4TNdjMCQB3ZCk5qVTu4oKl7dvitIn4vH7cCLZCw
+	0gln/iGKNIKo9w9xjJMuazC3BumubIz0v4DMNF6NG+FgUeM0vqOQzmlXEjH/99m3tABXYwvc1kY
+	ZDao/goHTSdW5RzOnka9W0DFksfg8jCMg3CeRcz0Pn1QGy+Tla7ugINGrLoYCadLy7wmf1IyYcs
+	eYbpxs85/eAd4/l9LQ==
+X-Received: by 2002:a05:6512:3b86:b0:5c0:da9:407b with SMTP id
+ 2adb3069b0e04-5c37b2b31dfmr515528e87.5.1796295169118; Thu, 03 Dec 2026
+ 02:52:49 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -106,53 +107,76 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123-fix-schedstats-bindgen-layout-v3-1-ef7e83c32b42@gmail.com>
-In-Reply-To: <20261123-fix-schedstats-bindgen-layout-v3-1-ef7e83c32b42@gmail.com>
+References: <20261201-rust-x86-rethunk-rebuilds-v2-1-ea701ba5400f@weissschuh.net>
+In-Reply-To: <20261201-rust-x86-rethunk-rebuilds-v2-1-ea701ba5400f@weissschuh.net>
 From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Thu, 3 Dec 2026 11:49:47 +0100
-X-Gm-Features: Aa3M54qnDIKihrkskEsusZ2RfDZ72DBIpBwWyUq8zh-RlELQG6taddMopIpNzM0
-Message-ID: <CANiq72=+Y02RQXgxSSm2T_TqHYdE7r=TWVnhbxQgTY5GLsk73A@mail.gmail.com>
-Subject: Re: [PATCH v3] rust: bindgen: Preserve sched_statistics alignment
-To: peder.bergan@gmail.com
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+Date: Thu, 3 Dec 2026 11:52:37 +0100
+X-Gm-Features: Aa3M54qxmUiUf_d24KT64s8eU-wNTy5bLKzrXIFineK4dM7jQAPROWcrPoMLKK4
+Message-ID: <CANiq72=tNpecNcTgYGE5+nn9zM7z9JiZBsPUGQ3Do6k2FX-QEQ@mail.gmail.com>
+Subject: Re: [PATCH v2] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in
+ recursive kbuild
+To: =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
 	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
 	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
 	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
 	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
 	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Carlos Llamas <cmllamas@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	=?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
-	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
-	Jules Mercier <jules@les-mercier.fr>, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 23, 2026 at 5:43=E2=80=AFPM Peder Bergan via B4 Relay
-<devnull+peder.bergan.gmail.com@kernel.org> wrote:
+On Tue, Dec 1, 2026 at 10:38=E2=80=AFPM Thomas Wei=C3=9Fschuh <linux@weisss=
+chuh.net> wrote:
 >
-> From: Peder Bergan <peder.bergan@gmail.com>
+> Currently the initial modificiation of REPTOLINE_RUSTFLAGS is an append.
+> There is no initial (re)set of the value.
 >
-> With CONFIG_SCHEDSTATS disabled, struct sched_statistics is empty but
-> still cache-line aligned. Bindgen omits the alignment of the empty
-> type. Bindgen 0.73.2 also stopped forcing padding before over-aligned
-> fields, so fields following stats can be misplaced in the generated
-> task_struct. On the reported arm64 build, Rust Binder reads the wrong
-> pointer via CurrentTask::mm() and rejects mmap() with -EINVAL.
+> When kbuild is invoked recursively, for example through a top-level
+> `make pacman-pkg` invocation, then the inner instance of kbuild will
+> inherit the value from the outer one and append the same values again.
 >
-> Make sched_statistics opaque so bindgen uses the C size and alignment.
-> Rust has no callers that access the fields of this type.
+> Switching between recursive and non-recursive invocations of kbuild in
+> the same build tree changes the Rust compilation command line and Rust
+> code is rebuilt. While this is harmless, it is slow and unnecessary.
 >
-> Reported-by: Jules Mercier <jules@les-mercier.fr>
-> Closes: https://github.com/Rust-for-Linux/linux/issues/1269
-> Link: https://github.com/rust-lang/rust-bindgen/issues/3549
-> Tested-by: Jules Mercier <jules@les-mercier.fr>
-> Cc: stable@vger.kernel.org # 6.12.x
-> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+> Replace the initial append operation with a regular assignment. This
+> avoids the duplicated values in a recursive kbuild invocation and
+> therefore also the spurious rebuilds.
+>
+> RETPOLINE_CFLAGS is not affected as it is always reset to a fixed value
+> further up in the Makefile.
+>
+> Fixes: d7868550d573 ("x86/rust: support MITIGATION_RETHUNK")
+> Fixes: 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix` for RET=
+POLINE builds")
+> Signed-off-by: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
 
-Applied (it has been a couple days in -next) to `rust-fixes` -- thanks ever=
-yone!
+Applied to `rust-fixes` -- thanks everyone!
+
+    [ Since commit 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefi=
+x`
+      for RETPOLINE builds"), this is not harmless anymore: for Rust < 1.91=
+.0,
+      the duplicated flag is `-Zllvm_module_flag`, which breaks recursive
+      builds with `CONFIG_RUST_INLINE_HELPERS=3Dy`.
+
+      For reference, the error looks like:
+
+        module flag identifiers must be unique (or of 'require' type)
+        !"indirect_branch_cs_prefix"
+        llvm-link: error: linked module is broken!
+        make[2]: *** [rust/Makefile:806: rust/kernel.o] Error 1
+
+          - Miguel ]
+
+    [ Reworded for typos. - Miguel ]
+
+(I reworded for typos because one was in the identifier name; though a
+Git grep would have found the other one).
 
 Cheers,
 Miguel
