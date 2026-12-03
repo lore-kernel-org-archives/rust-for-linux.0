@@ -1,103 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796295171;
-	b=N//uFZvpLgX2e3pagiqSCMKHE3ZbZoshn9CD7XzuLRW9elWsywAQR/FPoweKIyD6Kf7T
-	 VL9y/ZbPTm06Eh15cYCSCUFPpWy2oQEKSfIy2o96SnI3SZxUKSiqlvxuuMBEoTcqDgGsb
-	 fe1ZlOyUJXCe4fAlEY0m1NNulCPi6l+qZFGWbJRFxNfEVD9G/07brXLk0MWmM8GAIbqAC
-	 +xIjBadSbFiBbvCboNO7QcL15nXO6hIIVxFsJ9D0UBbVnk8bBzY3GYR6aG0kIX8YYKTuN
-	 PO86ilkQaQrvi1xjtB4HJ8UBQLL4gpC8X/YYE6Vr/a1SKz4BQr5Swx1EUVO72wjwq1Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295171;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Np4V+bEohT1G3j/zmIWjBCMzMwn98H5YUpu6g1f9uSs=;
-	b=eA8VA3Y8sri9L8wTMeYHF0vsY96Beq/VPV2QtO6+OnVEieoIElaGo9ah4UKpyaBg7Rlf
-	 WKjk8pjS1Rec54W16kuSriqnKcniG1ZbRGHg6f3GgFMIwK3VE/0Cv9BvaryJ87DqdnOl+
-	 SoXJTfA4dLAeBJiRabCFKLzgy7+Yt4E9c8UkHwGn7loBAlBUzZfClYHvYau8+NuMwiGg7
-	 irOoDts10FoDWT5bqHn+uNvbocU8qwkwcMJwDQ++D1OM/yBsv+XJPRLBfpEZYcunGi9uE
-	 oUv8ng3XK9O+xs2zv+VW+OfWzQNooSXrzVcunONP4olkvKBLS+UZ+l7mlrFQ5jYvB7w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDIemo0L;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796295220;
+	b=LQ2kT3dhjdGjnETJsGmoHluA/zu57lXyYX0mBrIr0XcGOT9CGvCZqPabt04TlNJDLxF0
+	 aPvEc59QZQ1Mk5xdmgcv0K1rHQJcvYnD8xied6V1GrwLgO8kb3qCVfIVr1eK8spi3UyIY
+	 nXBJ/bW8wtg73txfxiCsJTip3exBjmoKSo93Z8XIDmSpUPR30agSRp8jRSJ++aDe9BljB
+	 fqLDRYxybpg5NkwLDJHYC/nkTSrn8U5Src5Guyb0YTxutR2rkuqsMJynuILkyHGMD+L9S
+	 Huiyi/t8xvU7kt5hBAMR2Dj/BR6Q6xX99wc/Kh5jmxUmsGVwwUQ6/oPqleCL8hs5l9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295220;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=NM29Oe9t+uesIgTgWUigtrCbxj7SO+U8sg61jgWTob4=;
+	b=D1GnU3FE9yyh15ahxZM1a1/23ILu4EjgfQCIE3/1L/yXit6tl5VaqFzmrsqIlwjLRVE+
+	 gLUTW+8x1vhBTPqMMCOezZA1y62HwYTNfecOMivKZN+Z1kSSIifMjuqY76o0+9Wm75qr5
+	 bJzysrk6E/YQK9zF/HfSFpWcp6v/kSR6ijU0SxmOVu0HJXV6dwNsUg6OsgwZ2+JNmplNC
+	 guG087CAY8WysNnDwKlk62fUFPotvq9yCDLdjXPe7Ms2k4YZ5pjWqOnn0aDHSzFCeorHY
+	 jfjEM3i6TmwRtpNbhwrxU/DzWRf/fTztaQ0ReT8TXoLAyrMORt9xKuoewi1gpOP3E5g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TmXfaDSd;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E43606A32C
-	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 10:52:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15E43606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5D6606A330;
+	Thu,  3 Dec 2026 10:53:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A5D6606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDIemo0L
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c0ace36e8eso1235615e87.0
-        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 02:52:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796295169; cv=none;
-        d=google.com; s=arc-20260327;
-        b=q23QKXydBbdHfpgkRnmHz3mFpFMDprIpH2tkeUghdR5+oomxBh/9jW722Yg8o8E5SN
-         D84kIUlOWlKPXpg939xK3KR8nGP2yiseqwB9mCmtPBK3IERYNyNCOS3sH7suMHKv/3W5
-         4/DraxK9y62ZGWuNyx6e7wJ9E0BHt4tSS/BEDc4ne2ygLEaewAEF52bkEdLRxtBT27Dh
-         4LcC+vwTOpnxQQjbNWA8/7BHTpgW9R18BNsjD/EW8UKDkDK/CKySXC86X+EK3X940JKs
-         mdqHNKjWOqkccQzgTSSdrqoJl4IPjE4JK+cbkhIZbX0gL5u58THHIiLGD+bxbMyS2xDa
-         h8Ow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Np4V+bEohT1G3j/zmIWjBCMzMwn98H5YUpu6g1f9uSs=;
-        fh=TS6YaC4sByV0GHNg8J8VT8UbGtQl5Kry665HsN4Y3os=;
-        b=mzTuv7ZP6wx1vJ5myIhaqC2xREvSOBHnBN+inlwfSVdA3m+1LJfsYEw9HJUMqPgHR4
-         jU9fzo37TOyaOIpIDpUDUZSRw6rBjMOsrBnI4itjgt1IUyteW2VcX5veBTcvEuiNxoBG
-         zI14TRkwwRBf8jOFkbkRndp4cL79x/tMW8CJUKhT3Rq7eezpokjLr4JwOJy209nKLOx6
-         TKmgDRJF4hbZ5Y08XOrXbzrWMnPABJ5ptNMFYG/hRbS2ck+aQ22WXApmE5rveOWVZN1o
-         GCeZ4MOKUegCqZMx3fVBGLuwTjJxMztWrmXAWewAbJoAl6Zb5Garh1DMJ733VZ90jITg
-         nqFA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TmXfaDSd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796295169; x=1796899969; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Np4V+bEohT1G3j/zmIWjBCMzMwn98H5YUpu6g1f9uSs=;
-        b=BDIemo0LObRj2dzwf6FHVrdF2ol4aGuYqPak95tD6Z28wQ4wwd2BvAOXiQOvjWK26z
-         HGCGVS10BOmJLSdIVR8ruyM11iTpqccqGUHdE3vjMcGGOIed7mtdiwsVSMaYbPdx4Pzf
-         HuHhSRHMWiG6HC1UB9uN9imKaknPpqc1K1tpG61HHNPLc8wFtLrIZKIU0mW7Fqrixh8j
-         5cEeQwJwh4oI+CrxqvzDPJzSmOcbJ74jek8GmaEgNtNSaXN994oeM9C+hWJl01fT33p5
-         yukDhxaBUsA8nBNZdcUvQPizGTx5K6WhD8leZsi4TiL9zZByR0jA2hVISZ9sFVg2IQ6E
-         T5dg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796295169; x=1796899969;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Np4V+bEohT1G3j/zmIWjBCMzMwn98H5YUpu6g1f9uSs=;
-        b=Wqg0MeXy/xQWo7nuWZnr9n4aIl5nJz+0se7No2w7UCuZTcZuY+C74vXN9+asJ4QEQL
-         pvMCfuo3EPQzelB+37vKLxpt01WRPzWOC+aC8qIqXhzplLRI8IMSYvMs+Ri5+FoI+Vfb
-         af+m1b9f6kwhRB2CGK5aiUSb5L/Vh8x+Or8rORfZt2SN9jBFNwasBGDFKSYOlVlTcgby
-         TbIB5mETg9Ka9gCVCwyt34mCqHe7lIA+pRw/QLwzifI6FSLmLSoIyfC/CJQJ55/7xFdM
-         0BPRHGyDnAyPtyj9bzOmg1d7S5p6UXKvjJc5RgSpfFfO9kOZ6EL7MbiCVm1LJplHA+aU
-         VYCg==
-X-Forwarded-Encrypted: i=1; AL+hErHyMvjWUb8BVOEZ/eEwKFDUvIBEv57ZRd5rzVk7eM/EBtkBbyD0NlGTDnIIPdEci3Vw29QM5V/VpLopG68jgQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ETVzxvcs3uZTDB1ZdwvxIddPaPWm0vx/jfv4mVfBuMza88BjX
-	sT0SokkSoSep7uMJV7x49DkPGAQMFH1tRhleWALAoLObFvtoD3Tyis/37gYrNwh9/UuPCr0/j0I
-	4PE7WrAwct1sNoBJNSz8mBzWsAvJ59a8=
-X-Gm-Gg: AZFdTZco+GEwHtKc/K64063Un7vIYlvR2ZnSt8wvdEAv54trpymNVWYbTJYYAqO+S1s
-	T15cvwzhUza5I6Hi1HhT0pPjV2qQUyi1x3UE0ly/tmx7OFM1ygFMchelHdOvzT78gb+PGbavogu
-	kIOGelOqA+49yrBqGkHqAvBj0K1hj522FxosMBPGx9wGo0Q4PPd28k5CW60Eal3fK0/fJOQMYL0
-	YPyBgP+vEocewBKnxDD0J7g5kQqdVLAUvi4EX7LaI+ReS0d+Sr6Qw+VGXfLiFxboD39ob/miQEi
-	K0cbdiikphqL5WKbLsdKV/8F0hMiqjvYzF/2/Ind9wS4k3vnUeQdSKZOnf3ER/TDgkQpFnyKr1x
-	NQ3s8ET0quq/pQIybmgi1nFPuPzM8Ui9wN6j4TNdjMCQB3ZCk5qVTu4oKl7dvitIn4vH7cCLZCw
-	0gln/iGKNIKo9w9xjJMuazC3BumubIz0v4DMNF6NG+FgUeM0vqOQzmlXEjH/99m3tABXYwvc1kY
-	ZDao/goHTSdW5RzOnka9W0DFksfg8jCMg3CeRcz0Pn1QGy+Tla7ugINGrLoYCadLy7wmf1IyYcs
-	eYbpxs85/eAd4/l9LQ==
-X-Received: by 2002:a05:6512:3b86:b0:5c0:da9:407b with SMTP id
- 2adb3069b0e04-5c37b2b31dfmr515528e87.5.1796295169118; Thu, 03 Dec 2026
- 02:52:49 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796295221; x=1827831221;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=NM29Oe9t+uesIgTgWUigtrCbxj7SO+U8sg61jgWTob4=;
+  b=TmXfaDSdBgEAL8mDZ/6wy/nZZsuSRKtG22GpsvGCbb1f4you8SK2d46E
+   mYF2tgY1q2FxpQVwS54ahLn3W/nJ7OmS1pj+LXyIfs0AyvGJ9IgaHVu5Y
+   r2/ja8jx3TyYxtxo/yDt+M02CzatlwtEBouO9Fc8szNaOsN7Im9wtncgK
+   lIxMc1/0SVWlnfl7/WIHymT6UoUQHhv4Gzs7qHjNLGv1WcloVIbr+czsD
+   daAAnDHs98o+CueoMgX0sXokpK4f9l+/JvTtb3sa2/OPd7NOdR7HAvgQ5
+   4lHBiF8vMMRD1eoC9knx5B1iFmerweSU44B2Du7TDPIUnujdiU1QwxIe2
+   w==;
+X-CSE-ConnectionGUID: 1UbUJb1EQLCrkKjCfq9GYg==
+X-CSE-MsgGUID: UDGCzFONTFOPRyMrJiuCGA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5161781"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5161781"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:53:40 -0800
+X-CSE-ConnectionGUID: 8IOnUxEHSBaBZlX7Rk3V8w==
+X-CSE-MsgGUID: 67QdlHD8Ta2BOs9EYjXb+g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13616410"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:53:36 -0800
+Date: Thu, 3 Dec 2026 12:53:33 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
+	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v8 3/4] rust: add minimal IIO subsystem abstractions
+Message-ID: <axFKLYzOloxb9FOO@ashevche-desk.local>
+References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+ <20261201165508.39336-4-muchamadcoirulanwar@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -107,76 +91,66 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-rust-x86-rethunk-rebuilds-v2-1-ea701ba5400f@weissschuh.net>
-In-Reply-To: <20261201-rust-x86-rethunk-rebuilds-v2-1-ea701ba5400f@weissschuh.net>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Thu, 3 Dec 2026 11:52:37 +0100
-X-Gm-Features: Aa3M54qxmUiUf_d24KT64s8eU-wNTy5bLKzrXIFineK4dM7jQAPROWcrPoMLKK4
-Message-ID: <CANiq72=tNpecNcTgYGE5+nn9zM7z9JiZBsPUGQ3Do6k2FX-QEQ@mail.gmail.com>
-Subject: Re: [PATCH v2] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in
- recursive kbuild
-To: =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H. Peter Anvin" <hpa@zytor.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201165508.39336-4-muchamadcoirulanwar@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, Dec 1, 2026 at 10:38=E2=80=AFPM Thomas Wei=C3=9Fschuh <linux@weisss=
-chuh.net> wrote:
->
-> Currently the initial modificiation of REPTOLINE_RUSTFLAGS is an append.
-> There is no initial (re)set of the value.
->
-> When kbuild is invoked recursively, for example through a top-level
-> `make pacman-pkg` invocation, then the inner instance of kbuild will
-> inherit the value from the outer one and append the same values again.
->
-> Switching between recursive and non-recursive invocations of kbuild in
-> the same build tree changes the Rust compilation command line and Rust
-> code is rebuilt. While this is harmless, it is slow and unnecessary.
->
-> Replace the initial append operation with a regular assignment. This
-> avoids the duplicated values in a recursive kbuild invocation and
-> therefore also the spurious rebuilds.
->
-> RETPOLINE_CFLAGS is not affected as it is always reset to a fixed value
-> further up in the Makefile.
->
-> Fixes: d7868550d573 ("x86/rust: support MITIGATION_RETHUNK")
-> Fixes: 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix` for RET=
-POLINE builds")
-> Signed-off-by: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
+On Tue, Dec 01, 2026 at 11:55:07PM +0700, Muchamad Coirul Anwar wrote:
+> Add minimal Rust abstractions needed to register direct-mode IIO
+> devices exposing read_raw channel information.
+> 
+> Provide a type-safe IioChanInfo selector, IioVal return types, and an
+> IioDriver trait. Add a C callback trampoline that validates the channel
+> information selector, invokes the Rust driver, and converts IioVal into
+> the representation expected by the IIO core.
+> 
+> Use typestate to distinguish unregistered and registered devices.
+> Registration is unsafe because callers must not leak the returned device
+> (e.g. via mem::forget). It returns an owned registered device bound to
+> the parent lifetime, whose destructor unregisters it before destroying
+> its Rust private data and releasing the allocation reference.
+> 
+> Allow private data to borrow resources tied to the bound parent
+> lifetime. This lets drivers capture bus-specific resources during probe
+> and use them directly from subsystem callbacks without recovering them
+> from a generic parent device.
+> 
+> Accept only INDIO_DIRECT_MODE. Other modes require additional state and
+> teardown handling not provided by this initial abstraction.
+> 
+> The initial abstraction intentionally supports read_raw only. It does
+> not expose write_raw, buffers, triggers, events, extended attributes, or
+> available-value attributes.
 
-Applied to `rust-fixes` -- thanks everyone!
+...
 
-    [ Since commit 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefi=
-x`
-      for RETPOLINE builds"), this is not harmless anymore: for Rust < 1.91=
-.0,
-      the duplicated flag is `-Zllvm_module_flag`, which breaks recursive
-      builds with `CONFIG_RUST_INLINE_HELPERS=3Dy`.
+> --- a/rust/bindings/bindings_helper.h
+> +++ b/rust/bindings/bindings_helper.h
+> @@ -64,6 +64,8 @@
+>  #include <linux/fwctl.h>
+>  #include <linux/fs.h>
+>  #include <linux/i2c.h>
 
-      For reference, the error looks like:
+> +#include <linux/iio/iio.h>
 
-        module flag identifiers must be unique (or of 'require' type)
-        !"indirect_branch_cs_prefix"
-        llvm-link: error: linked module is broken!
-        make[2]: *** [rust/Makefile:806: rust/kernel.o] Error 1
+> +#include <linux/iio/types.h>
 
-          - Miguel ]
+No need, this is separated header, but it's rarely needed standalone. iio.h
+guarantees that it will provide necessary types.
 
-    [ Reworded for typos. - Miguel ]
+>  #include <linux/interrupt.h>
+>  #include <linux/io-pgtable.h>
+>  #include <linux/ioport.h>
 
-(I reworded for typos because one was in the identifier name; though a
-Git grep would have found the other one).
+I would like somebody to revisit this rather cumbersome list of headers here
+and try to balance them for not including implied ones (yes, this is more
+a guesswork, but feel free to Cc Joshua Crofts and me on the discussion mail
+you can start with this matter).
 
-Cheers,
-Miguel
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
