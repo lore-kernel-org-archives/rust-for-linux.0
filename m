@@ -1,103 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796302894;
-	b=yoL6iZOD1s4/eyw3Y7M/Ji0jmMQts0oJm+Vg5GM5nQjDmRcg40mPAg0L8tVDBJkzbeAB
-	 b/xRlNIMiONJe3BpU/qGOZm3TOaR3HCsikuVaO6HrteVXt+jv0Y1PXs8Pk6w+pnxhJspO
-	 +a7Zq/6vNXlHHBAO/pVcYyPWYNyQR/r31dLAh62udOWGuuhIv849i9gkkfVxCVkeIbVEs
-	 PR7GWyS4/XO2zxZmDxW1e+Z29OZZGZvFHChzNCmIBTm/S6rxdIW99JXJgeHPBf0rPyhNF
-	 pK615rclEX/CP59N1Wc9pLiLla7NnCGuSuzZV+2l885OMMpuWIhq28xp0cug/Bk661g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302894;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796305446;
+	b=4dLj20ekP/O3plHgFocDHtmcVv/yaYt+P133DbA9Kog+DBZV7gFdJwgSZiuelD3nyYQC
+	 J4FcSa8hiEeo5790pIriSnU/D/qs2p3NP5ub2EPRrynAsak/smClwSoHk2X8q6y9R3lZg
+	 fEw1X7grQwPuU97C0ZIGvNclVkBpRHwIVwIAm5I5gWoFUpARvB7+Ed4oMZnYwe78InSrj
+	 0nRto4cdPzhTIgLQSITQrYfRJA3elMe9Gj/bLjf4ktm+nz5Bt4Bp2Is9ElkUT57n3zLbQ
+	 t7+S10BBJYhc7STay9ACLDLt2TPn61DVL6l8qRVjXORa8GLwdrvOL9lU/KK/VqzUTJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305446;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=c3tkzEYfnTgcLysWhKtNjkeo7ilelnQsl4n8pHt3Goc=;
-	b=vXKFtVFQGS0sw2okuyDyASl4f8fZ1fkG6tazy+AlX1eIdU40C8/i8xrVBCzQ90pFMFKG
-	 VfRTwK8yuywKGmqiwDgiJy4rsjRMep+xKJ7z2vZ2zFWODu+Kl3LuicrKHLkPrljD7qhxF
-	 oWjKKvPQGmbNQaT/Z+ZfNv54dtaexwsP//xXk+80xqJ0oE0c/MljXXhU6M/yf7uzSRCnY
-	 FAN9gyxgLvI9aOUdEs16lgXwrGQ6x45Mq6qZFcgn1NbczZd5Hk5EX7tv0cg9UXi3pSA8G
-	 QFi2PNdbxuc4pohjdShUMT3JmHrsaQ634AwZ5ryuAkd0gkWGfYJH2EiBdRjK329kNfg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ac5jKZYdTUX07RiBFWqvDNmZWf0NJKg8s56PmrJlIBo=;
+	b=hx2+fluwuqNenH6IcnNaOVTE2Sk271xmq663rQpM1bfbsm/Q5lP85BaI3a5RBe7DZJxk
+	 3aBIjFnaH/UJAWASYHOYCc0TN/NoBbZuJfcafHqdutvujDchSRG9mkLSy9yQggTHH+ECA
+	 ekuWl12sDJhGwCiGc28nX2Mlc4730Ii+QJ/PCmN6UmfKFY+ct7olBmy6MonsjN1YQjqYC
+	 AMu1bZ+rBgkJ7p/tSwMpnBvWBgxjKlkHUN8izJu1WtD8vAsSZ4aSUabksHd2qJ14ROIfB
+	 t3nYzH/DaR0Vb/QS0qGZxVTWOY8nj2saMInWmnj4ksytcMe4UIK1eJ384icqYM6hczQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0jnA0nvb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kM0G79wC;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BA3606A330
-	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 13:01:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3BA3606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 660FA606A332
+	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 13:44:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 660FA606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0jnA0nvb
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c34ba1de84so416570e87.0
-        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 05:01:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796302892; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dODE+JTSZXb18yeNi0QRt8vhDjvbguKsG8jkRslNaa10LsZwTNvUIkGr8v+eGrTFtX
-         byiBJY84cy5Y1euAePhjXek8pDLCQBI1JetVzSPkRv97wP2yrR/pPJwHQ4s7yFZZFqPB
-         kZLj219DHKjLTjZlbwlet/doHn1ojBAilMTWAXYDe/0sW/qlx1dfuvWVbVhBoUcdocdm
-         QDYY4fmC97WL18MOelmSSfCCbYmcX8wbqETLWdsmFndhRN+Hj7L2GX8HsKmcbr+3KwiW
-         6eWnhiqgzWa60jnfqcpmsCXpExH+qQSd/kLfeDZsi7Lh89dupaRuwnsMdjeYcR78m+0K
-         k00g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=c3tkzEYfnTgcLysWhKtNjkeo7ilelnQsl4n8pHt3Goc=;
-        fh=gJj2ex2Qa2BCpjzxPtnoKbIXq5QnSEqTFiGNCcInZfA=;
-        b=cJhZIkZWZEyrVZGw4fjV/db6eI/IC0D8duEhVdH90mwWLM/1w+kgv3ZgBlkeoHZ0z1
-         /pSpiFdA02zdCc//naW881KwZZD8hMQFzFb+boQVnItBa+X5YdzsnMvIoMy010H3oTr5
-         NiC155F4AKh270ercvazk/+ArJgnfr7hA/tjKAGbBHjHlnrXyxgN/8VSS8sJAdrvBC3s
-         75RB/rUx3uApEO+f1KA/Ug2OOQY31tfGAGJNXXNaOfM6OqdV9D8ffTyfCBo+skUQFENR
-         z91oixpnRQqKa9hoz6xHXrEa5gwsNzAyaPRymFHu9Yboc1W/Zsi3rYJHiYC07uQX/2Pv
-         mI5Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kM0G79wC
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2e9ae391a05so7513855ad.1
+        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 05:44:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796302892; x=1796907692; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=c3tkzEYfnTgcLysWhKtNjkeo7ilelnQsl4n8pHt3Goc=;
-        b=0jnA0nvbAyYZMN7YOpaKI0DcEnqhGyJfR2Uc1pScPfsUZ1NJgyY+AMsM8AtG1goL3E
-         73aE5W090M0ckGQbWt0PIDPX3q4/KqXXh9kCrOMx9O9gnToSugrMDymCmVZiQGQhnWzi
-         cJo7TrJ3yY5d+4NV6wCSBdslsQREFxXzz0uh5ayE9u7fAV85WpyBGbdYVAaMrRSyis97
-         abLowD1zG+JsJMQV4Kv2B23z1iR10Ehs3Vve3YDpSjqoGHROk0Qfk5tob8ZV4D67HlWh
-         tLXsdqpLrPBV7EhDZ0EzNZj90JK556iM/3tZ0B90vogLBePA2XcyaXFTmNo3UfkNXLGa
-         2Hxg==
+        d=gmail.com; s=20260707; t=1796305446; x=1796910246; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ac5jKZYdTUX07RiBFWqvDNmZWf0NJKg8s56PmrJlIBo=;
+        b=kM0G79wCTVECWCsLPI+Coefvyrfe0CendLfpU9WjymX/95RCURyeVDgAXNb+j2aQtI
+         gswya6hNdWLJ/0UN1dipxYuG/mFOGn/Vpa3UjF1ieQ/nIk+gYOxrpDRXo85YGCPYiT/A
+         LYICLqUqzre04penpubial2nz3L/f3epbYK5cxbdSmMgCCyhgklTudJX1PBDlPtZLmct
+         s0myGPBC3f1rZOlUv/igSXZTjkn5DUjA5qlVxvm3lLHqisJ+a1K4goKolow8li4syR5y
+         Y4WpnZ/icrtOD2Bp5Z5yuVY9viJbpb21nwzqmBitsFARIlfT4D/l2spFC1gG0QYd7lXB
+         mQ1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796302892; x=1796907692;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c3tkzEYfnTgcLysWhKtNjkeo7ilelnQsl4n8pHt3Goc=;
-        b=jGsPRWkei8Odl3LI7LQl+TRbZSIn3O4NgH42sw/gC7Z+5q99e7H8mgX2kRjfmeBwEi
-         6mtwFv94cMpbFG/iSVhkmUNF8CsK8ZbzTL/SS7wOeX+VPT7SbSHMxOdsdI6sewNpDffA
-         i5lophLyiMCABgVgkDr+7zp+gqHo2XcN/Wah10FUGGTEx8ovvKAwxywTMTVA8cOBgprW
-         SPLm5S2SvZucsM4NQwb/V3KOZyxzgi0sCzf3xkfsDyN0i5Z4oJMtDi8JfYKNF9kalN3L
-         x6yCtE/mMcJvtJ9SYgh7TV96cfczNYdkENO2T1TPn3AqwvVD04oGeOqK/ofa8vEIxE1K
-         Dg8w==
-X-Forwarded-Encrypted: i=1; AL+hErE5lzHXTWfYTFhiOf9nIGYkwqJoU1WTt29raDpvOETBE9galV7aLkEQwE8xxgn4ixuTpHa3PUrD/+ysaoq7Og==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Tvutcs/keOcKWG7Fnl8+CIP3t6vUVuKprqwnki7yDIco606fV
-	XOY5e7NJ4xf5VrZyMoczc2al4UFR1c4JlH3YN5/umnBfKMZybZ7MDGh77An35iRvch5qOmyF9Ed
-	CrKc6JaSsV02H7MYX9pNq5xF6E+YWMYA=
-X-Gm-Gg: AZFdTZchW8DKrQo8pVS1UQvZ47M4xYPAe7sz8yqjJT1l60WBPezxOl2W9YFcsB9T+Uj
-	+qookDDfSWNK7bs2Q75yCrpdzy5W3oP6ZCCs9Eu2qPXviKjEa+x0YUvFEsBAIk71gKaj/pXqPWA
-	hwwWw2l4CIpiDxvSjMPDe5kKRng4CTelH3lyd4wHOb9c6jNvRBwSq5N/lCqXeE7xri9UwDgJq7z
-	IAsjTA62Hrf6vJgrpI44q7prw4Xf4R1XcX0pUXcbx6JvphtxzO4dqQtn2oyZLynFQ9C7J14ok3s
-	jwzKRWzR27a3mTgLYZ8xnaqgmlglIj5U36i3WfAId/kMnlkNtjuCQmNcUr+xeeKkQHvcfcIVgwf
-	hz1lLrQot0Mgdoj/Jc3v+xqDtHpbmcBdVJQmE7lURBK+e+pSJW12PxefwmHChrLRePM/zyMJWfh
-	/+CcU3uw5EZOogOyKpFEI6Ax4x6Hp2iozICETXaQvJqlfJ2RDqKpIu5hp8OMiVfonfXDIf6+koX
-	Ic3zNyprAPZOTpRj2OwKjKz02AJclQ1jgzCKAR3jT8As+FRcdyC8Li00jVR008onQkToxJvWLKI
-	nIniJb168vCqlYoGwQ==
-X-Received: by 2002:a05:6512:3d1e:b0:5c1:7a17:6f69 with SMTP id
- 2adb3069b0e04-5c37b6a6b4dmr839807e87.6.1796302891605; Thu, 03 Dec 2026
- 05:01:31 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796305446; x=1796910246;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ac5jKZYdTUX07RiBFWqvDNmZWf0NJKg8s56PmrJlIBo=;
+        b=gsxf7S4h43ELwNkdXpDgQq8pI8+h3LzCda4h7LjwvBLREDQzRz7umKOJxU3kyLcNKf
+         WwcwseBL7RtifmCf0HjAvedyXbFvSVgudo7SgTjoWpflWy0IpyVNbsXGJEqUQ3mHzziP
+         65vkZ6wUbD176JsTtNwucAP6D00mL5nvjyP1DbN9sq+ZXPw2P6uSMldZEgoBKG4JSY17
+         I3fSH/15zPm+TlgFnsMxW15fwYY1S3jl7ksLXDIS0PHGPX+hH0tgYt232sK88Kc6YQDa
+         0e6DpnfQvLoI+S24En3cT6p80Tannaz+3VeKsBTWFPwX+4ztol5EKgBkUrb9VYvnxe0o
+         Fq7g==
+X-Forwarded-Encrypted: i=1; AL+hErEFlJ/ci/ccs4UzsFubC5/KqekQxNkl7ilFxtapfkWzkWyUbYMIeFmVTF3PC92ggU+EJ9WrruFZAMCwEQUcLw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8u9R3o75OECXuf5EFcqqfr0vvBDEhDk64/PCbLF1RGzHlG3W2x
+	jzCoYkJg3Qvznt4X3huSfyGIc27mOIGMLBwqof4juMfo5wqz9UMu1k/Z
+X-Gm-Gg: AZFdTZeUP0Fdyp80C4uxw6yYKUTioBSjBVHEYT+HnvfSzz2rh8ZJPYLIzW9nYoS5/eg
+	N0j22SkiYK8E7BoH+3OaidhPMrft6IAAx4SUi5qk27Ap5U9vYCw9PfYjqRYY3VyL3P+jOwITbvs
+	iCiUaYrd+xdFXf6PgRmm/eYTlOYs8R7UVXyXcigXsxO31PsShUM9t0nkDNz8moM3mNRDej64f95
+	QIKmip/CKGfNG3HOZhnscgA53l4wj+8X86dw5AV7X19gRkNGOyCadBPRQAz/EDG5trapt8b3K7N
+	1PPZRAfgzTNZK/UkdgcxNiUuwRnQYOQ4xbMc79wMQYYZG6z583eU8N7ZNXUPoMnOXPOmoECMXJM
+	Bdgtb0/DqHo5JuQv9lyS6z9vPHcSdyRPuX6s92I6M+de6oBBwXHR1ZC2TwjMlWP3uaNK5LbCJyw
+	woaZ4rIXy3aXMj4Jro5rd+mH9ZX0sokbj93B4mgodnQ9ZZLShAbqj7jePIawMsyO0KBOlKBxb6O
+	vsh9lDnAyq0etIwtn9YTjodNNMDOpVDWfmAIuTAyhr3iekXGclWVd/tZFzjsLZLSGka6q1F/351
+	3t3FQiXIqQ/sA/3sRJVmHnSMsI+Gik1+VIxyDKNXzavYICgXs+TzfJqZfVDR3uBRBnI3els3HT8
+	JGvqAIbPmCinPf5Ki1GTGDvcPTCRz5QWlbavZjgt3yjOijg==
+X-Received: by 2002:a17:903:18e:b0:2e5:1069:fc11 with SMTP id d9443c01a7336-2f197074e47mr18542055ad.1.1796305445541;
+        Thu, 03 Dec 2026 05:44:05 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.134.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0fe7f9d1asm121107105ad.54.2026.12.03.05.43.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 05:44:05 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Alice Ryhl <aliceryhl@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Shuai Liu <847807867@qq.com>,
+	Arve =?utf-8?q?Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Carlos Llamas <cmllamas@google.com>,
+	linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org
+Subject: [PATCH v5] rust_binder: unregister shrinker if binderfs initialization fails
+Date: Thu,  3 Dec 2026 21:43:53 +0800
+Message-ID: <20261203134353.528455-1-poilandgginchi@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -107,96 +101,98 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
- <20261201165508.39336-2-muchamadcoirulanwar@gmail.com> <axFJKXaMzzkLcdXv@ashevche-desk.local>
- <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
- <axFUz_LkQH-VHc8N@ashevche-desk.local> <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
- <axFf0BwAZAcU1mai@ashevche-desk.local>
-In-Reply-To: <axFf0BwAZAcU1mai@ashevche-desk.local>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Thu, 3 Dec 2026 14:01:19 +0100
-X-Gm-Features: Aa3M54q_sj6JO2-9m45sWlfKrhTRMXHvr23DR3B99N1Kn_q1Bcl_Qjf2KouNbvE
-Message-ID: <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
-Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>, 
-	Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, 
-	Mark Brown <broonie@kernel.org>, Joshua Crofts <crofts@kernel.org>, 
-	Markus Probst <markus.probst@posteo.de>, Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 3, 2026 at 1:26=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@intel.com> wrote:
->
-> I don't. To me odd Link tags give no such a connection you have.
-> As an independent reader I can't see it at all.
+BinderModule::init() registers the Binder shrinker before initializing
+binderfs. If init_rust_binderfs() fails, the driver returns an error
+but leaves the shrinker registered and its list_lru allocated.
 
-The connection between Reported-by and Closes/Link is documented -- in
-fact, it is a "should", not just a suggestion:
+Unregister the shrinker on this error path before destroying its
+list_lru so that active reclaim callbacks finish before teardown.
+Return the original binderfs error.
 
-  The tag should be
-  followed by a Closes: tag pointing to the report, unless the report is no=
-t
-  available on the web. The Link: tag can be used instead of Closes:
-if the patch
-  fixes a part of the issue(s) being reported.
+Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+Reviewed-by: Shuai Liu <847807867@qq.com>
+Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+---
+Changes in v5:
+- Use Shengqiang Zeng in From and Signed-off-by, as requested by Greg.
+- Alice suggested extending the safety contract on Shrinker::new() or
+  making unregister() unsafe. I chose the latter: only the caller knows
+  whether a Binder page range can still use the LRU.
+- Document the preconditions on unregister() and explain why the
+  binderfs init failure path satisfies them. This follows
+  ShrinkablePageRange::fill_zero() in drivers/android/binder/page_range.rs,
+  which also leaves a page-lifetime check to the caller.
 
-The Suggested-by one isn't documented -- we could add that explicitly
-to clarify; I am happy to send a patch for that one.
+Review: https://lore.kernel.org/r/CAH5fLgjDuAi6-QQ9q9X20oKZdOPr_j71Ncnzpyzmk+dY2jhbxQ@mail.gmail.com/
+Rust safety documentation: https://docs.kernel.org/rust/coding-guidelines.html
 
-Please note that the "followed" implies the order of tags is
-important, which is why I was saying they should be swapped in the
-case of this patch so that they are not "unreferred" anymore, as you
-say.
+Changes in v4:
+- Resend with git send-email to preserve the diff headers.
 
-> Doesn't matter. Link tag is often added by `b4` in order to find the mail=
- in
-> the archives. That kind of Link is unreferred (as it refers to the messag=
-e
-> itself) and I understand all of those as this one. Which becomes especial=
-ly
-> confusing when there are more than a single odd Link tag...
+Changes in v3:
+- Match the From and Signed-off-by names.
+- Use Error::from_errno() via the prelude (Alice).
 
-As Mark says, those links that Linus was complaining about should use
-msgid (that was the agreement that was reached), which already
-disambiguates.
+Previous revision: build-tested the Rust Binder object on x86_64 at
+89a312991dc6 with CONFIG_ANDROID_BINDER_IPC_RUST=y and checked the
+failure path by source inspection on v7.4-rc5 (fe6ff8d5d675).
 
-> Strange. If you, for example, create a patch based on my mail and add my
-> Suggestion it's kinda common sense that I may or may not Ack this, right?
-> So, unacknowledged Suggested-by:s are meaningless.
+ drivers/android/binder/page_range.rs       |   20 ++++++++++++++++++++
+ drivers/android/binder/rust_binder_main.rs |    9 ++++++++-
+ 2 files changed, 28 insertions(+), 1 deletion(-)
 
-No, the point of the tag is to give credit to the suggester, not to
-make the suggester a gatekeeper of that change or to force them to
-review (if that is what you mean). And nobody should blame a suggester
-if someone implemented it wrongly or if they misunderstood the idea...
+diff --git a/drivers/android/binder/page_range.rs b/drivers/android/binder/page_range.rs
+--- a/drivers/android/binder/page_range.rs
++++ b/drivers/android/binder/page_range.rs
+@@ -103,6 +103,26 @@ impl Shrinker {
+ 
+         Ok(())
+     }
++
++    /// Unregister this shrinker and destroy its LRU.
++    ///
++    /// # Safety
++    ///
++    /// The shrinker must be registered. The caller must ensure it is
++    /// unregistered only once and that no `ShrinkablePageRange` can use it
++    /// during or after this call.
++    pub(crate) unsafe fn unregister(&'static self) {
++        // SAFETY: A successful register initialized list_lru and
++        // stored the registered shrinker in inner.
++        unsafe {
++            let shrinker = *self.inner.get();
++            if !shrinker.is_null() {
++                bindings::shrinker_free(shrinker);
++                self.inner.get().write(ptr::null_mut());
++            }
++            bindings::list_lru_destroy(self.list_lru.get());
++        }
++    }
+ }
+ 
+ /// A container that manages a page range in a vma.
+diff --git a/drivers/android/binder/rust_binder_main.rs b/drivers/android/binder/rust_binder_main.rs
+--- a/drivers/android/binder/rust_binder_main.rs
++++ b/drivers/android/binder/rust_binder_main.rs
+@@ -309,7 +309,14 @@ impl kernel::Module for BinderModule {
+         BINDER_SHRINKER.register(c"android-binder")?;
+ 
+         // SAFETY: The module is being loaded, so we can initialize binderfs.
+-        unsafe { kernel::error::to_result(binderfs::init_rust_binderfs())? };
++        let ret = unsafe { binderfs::init_rust_binderfs() };
++        if ret != 0 {
++            // SAFETY: We registered the shrinker above. Binderfs registration
++            // did not succeed, so no Binder device was exposed and no page range
++            // can use the shrinker.
++            unsafe { BINDER_SHRINKER.unregister() };
++            return Err(Error::from_errno(ret));
++        }
+ 
+         Ok(Self { _netlink: netlink })
+     }
 
-That is why "unacknowledged Suggested-by:s" are useful (and common) --
-it is to give credit so that people will send more ideas:
-
-  A Suggested-by: tag indicates that the patch idea is suggested by the per=
-son
-  named and ensures credit to the person for the idea: if we diligently cre=
-dit
-  our idea reporters, they will, hopefully, be inspired to help us again in=
- the
-  future. Note, this is one of only three tags you might be able to use wit=
-hout
-  explicit permission of the person named (see 'Tagging people requires
-  permission' below for details).
-
-For instance, I give plenty of suggestions in the list, and I don't
-expect people (maintainers or authors) to wait on me to use them -- at
-all.
-
-There are plenty of commits in the log with such tags...
-
-I hope that clarifies.
-
-Cheers,
-Miguel
+base-commit: 89a312991dc6e638a36adc43ccb91dbc25504c04
+-- 
+Shengqiang Zeng
