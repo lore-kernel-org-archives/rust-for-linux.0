@@ -1,95 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309447;
-	b=r97ZOM5v/r3j03QuTbn0w6sXqXi59qtxPkYB0caFVunyFQo5AI5HTu0U1Vfu9wrwDZZx
-	 zd0KAvSm7P6xUaiwmHeorHGKk/4rmoWYy2cChv56Tuzn3yQ/5fml7x2pu3iWSHh0FZlnA
-	 YGmPpHT8kdB3mkkAkyBW855jG7UxqS6c/OAhm9G1zsR7sBjzt6RwhqOmRDUGWmQQCR7si
-	 SeAKk2TudwpwmnIXh2BBXrTmQCEi2QsjwYg5BZXqUYy7UNWFjuuFyLd96jbg2beqiVpoF
-	 uAPgZlCe/nF1U2MGwrkc10Q5zad74RKkj4nU3cavRMDIpahf8l2F/ds7Aw98rVO2NyA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309447;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796310699;
+	b=UsmeviHKSfL8UF/yVYVRKCSgzrFr5Y1EjPynXoV1Oey13WRUfA0N1e/QxT7anilItYso
+	 C0Hi9Tb7gEGtogJdX54WHzUwUfNUvCe4cDeZwxnc6uNVgTph6k0H6TEj8eUstJ6vjQnEX
+	 J+z8DYCz3rkUDz4SdtzDBigfxl1VtK1/S2X32Dp8Qd4wzDHyU3Wy4Rby5K4NQiTJWDF6p
+	 K+Njb67fOs33/CjxYNRhZFDToRYb6GoPgF8unAAma3MSJH0N4zW9c4HcGoRU+/9leywvE
+	 NDMjOwylFTm6CdG0RImdGZLISSQajmOlletB0FyCrgr0m5t18mQyKBHm6RBG/r25jRQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310699;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:From:In-Reply-To:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Language:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=7O8I1NW+60i8elDi0fmGMmYreqwhucbIWe8U/Pr7RgM=;
-	b=ae8viZWqu0vWeTzVMPsIsALbPfxymX5kaf7/Wcx5wTLY2q3L+cjVUTboCXoOHNAzFmLa
-	 EzlJuffjEYOt2rH676xQfdrzerkvo6J0ZcNAPnOQUQT8il2ljWF0KQ6y9s1zIUdVg09LE
-	 I7BVhoX50h4FfxdMfYME8fbGmFXyCDC4o2HNQfBMmtRio8lMzmX73/K827FZU60Q35LK/
-	 OJHAhCKz423engFXtDuyE9r11hZ4qeOExugLjw83cpN54KfmHMH+oGWsKy7Q0K4XmBqTT
-	 cgnNKPSAa/jkWFEkANPSYtSFtwxwS4AKGGnXGK+Z2cl1OZwJCtKy5oHjefdtpj0UsbQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Yxg+z8fJ;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=7IviPmSXw4ku9xFe/gUiyfq39+JToKXh0se5Lh0ESHM=;
+	b=WMT/kdv74iYcxveWR/pHKMEiSqZlljBMro6BrM69eZ/oYTHwtGELcXl+qtUSEHXL2+Ge
+	 Qv/KPIT5VI1QAbnIEl5iQATSQ0qc09aRO9lRp9huo44FNJUu7x2/UdZ9an1lBXODGZhpj
+	 SZt5mDzj8mHzU6aGkh3W6mfeNHCfrAKVCp1bZIz1OVjoSjyIJsrh+ocWm2i+KNSCdK+m/
+	 bD4/lDNAj0s2aMChn/ixIqg6OOYJhvhqWmfhmsJz/pROss0Y8+a9h+cyu4cGF+ciYw0Lb
+	 1JYjcJMjxNqiHXmNRfSzA84Sg3RjAnAqiiWp7Nc+smbHtZrUY0wU1LzzUeJ6+qO9WsQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EEpy7Ffd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CF1606A6A3
-	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 14:50:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9CF1606A6A3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27954606A33C
+	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 15:11:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27954606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Yxg+z8fJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796309445;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7O8I1NW+60i8elDi0fmGMmYreqwhucbIWe8U/Pr7RgM=;
-	b=Yxg+z8fJqsLWstxEEosEUy8YyrmUVn5iO3QDNspTF+7okXIC0C3VMxgvxNgb6vQG2wWQYo
-	5veL5bzTyYm8zZVqh4Om2VtXl8or6Bnrxzf3JX+/CaYpzjZFUyS9Kyw4qJaurhfZlhHf0G
-	Rze7S/oJBYi6YYuBAh/E2kEN6EmJa0U=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-428-8tuKbq8ZMzCHhIVrLxaqGA-1; Thu, 3 Dec 2026 14:50:43 +0000
-X-MC-Unique: 8tuKbq8ZMzCHhIVrLxaqGA-1
-X-Mimecast-MFC-AGG-ID: 8tuKbq8ZMzCHhIVrLxaqGA_1796309442
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4b764ffc014so119968715e9.0
-        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 06:50:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EEpy7Ffd
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c37d5e3b40so69394e87.3
+        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 07:11:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796310697; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G5AbjmMgwIdcLK9Xz3J9nw2tzEucgAffcPIFM63DqaqSKjZ5x73tWrrJ505RWbRFof
+         UYccbpEluZbnlfaJOtp4fGmn7Lx8gGlkSycTgr0s9A1vMQB32DC2aoYIksuZoQc5CSmw
+         NXn2uFsHP7CcAGXcUuP11ZxyaRIXw6I5NRC8A8v21kp7led7f8uCwFo8vjON18hZP4fV
+         rlTEFVxhvY/XZk55CWuM1mCVT/2U7NDGjXVy27xFMyiPiyEXMDfQWyz0AMzYMczCvG3n
+         f6YGQCMHM7EWonyrWWcPpR2xClA2BUiwAXvfCq40gBMMRmGgbOjsHUNY3nsNrFJpvU/b
+         Id+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=7IviPmSXw4ku9xFe/gUiyfq39+JToKXh0se5Lh0ESHM=;
+        fh=1yJjWahbxPu/atHSYXhdI0CYVkud7bvW9efKWb0SvOo=;
+        b=UMCl19+DCoR2fVIfnOGFObtViMhZkfb/luYjjMAhBBR/cL3mCI9z6GZcAi3lDvBCYs
+         oEY1nsZQBukrFAfPbToPWvlUlizRjMxmTl9+Wq8Z+w9ZCeGF79083QvutqXXtxBkVl4P
+         T+A7jrnlQnTrC+FqKZ8/a2BJOzLPWuw84v9Vpy4TedPDDJAomHxZ5lWpV1pC1xDruNSE
+         Vi88Y81gYBwvJDsRBXdzVSE/cThJZaVKASSP7VpECUCAGVj7Xi5Ompep9Co+rlnAo+RK
+         w0i2+Obotrz+jGF4EaBvWiQZ1SH6JQzWUJwkOBelswT+Xpy54ct+2JgZTWmxxolL29u/
+         Z6wA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796310697; x=1796915497; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7IviPmSXw4ku9xFe/gUiyfq39+JToKXh0se5Lh0ESHM=;
+        b=EEpy7FfdG4Jy9SASeCsnt0rXQUTQPEhPcOuAAjU9UH1UruzC0ogre/CKY/gA/SzLyx
+         zqfe+3NVOMSm2ElswJk7hc/3gwu/0sJjyoYwqHvgQTusUat6cijvKNIHVfFlf0QZbhTF
+         TidYVNNvi/x1cTZeaK+kc5FJKlPkvnfyzwNzAeAUKVDhKl/CElLztUvZpoDaVHbwmube
+         +edAvpf4gcUG4WgfKIfFJoh44+sCQC/HSzxhlI/4/UoOfqsM+QYPF0zSfzvvUGkH7gqQ
+         VT/EwOdI2HJdwnY5OobRpYXG1ZZkJWs0fOW7w+YF1dD5qP+T0FawpixeRFoiV4OYdnMP
+         TWeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796309442; x=1796914242;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7O8I1NW+60i8elDi0fmGMmYreqwhucbIWe8U/Pr7RgM=;
-        b=2M2fXltojAgmb/kdxb3+eXCBEgZijn3zC4Zn6fDYCxxT4zHuLpuQyUNjl6GGYhZry1
-         sevbaETLu1Uq2/JkbWn2LoC5amE4/nzZEWQ/V/0xgrW/amCG4NffIhDSXvwu6531pTrL
-         rzradarc/1FezVoPlVETqBlF6rcALbthvpnpY5wh4BgeigoKCjDBeQqzR60FjfSzXui/
-         ET8nH15rIbIcuWqUnargtbyVfPZv0sS6GWLMXjW3U8ZLzCwmDnZDsGX20RyzUzPR4nqa
-         zYotnS4KMMnFHrPvRbQJB9UkktedgfmkX7MhdUevSewvpwWAKVj1R7O+kdyYGENhQIzx
-         SxEw==
-X-Forwarded-Encrypted: i=1; AL+hErGuLDm3exo7BoPuqiapE/yuLprQU81N3AAY8cV/BDaOjo7bbIxzQfOzvkNzk1GYPXI5Ty0Sy+RCDbY37jUsLQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ug8dkenYagDkFbd6dPSyjXnGqO9jX5fNitMu+stlWwuhoapd6
-	ZLuYvEAeEC57OPI296EjPc4jOiyLDPfCnK2gz6Ipmck9tJObFRVLwQiRR521No5wBJSbFguwiTg
-	5VxVRbgEtNDSEXGw8T5Y3W4+X5w6SQ4yfMsF9oZ69VMnMt6mTwaf6uDc3UZdIm4UQX2q1
-X-Gm-Gg: AZFdTZfsW5XS9srzHrfif4TvsggWO0C6/2W2yQfxTxqFb62uW865PAaVD+JR9vbnizR
-	2LTlWzT+RKSkVKb4mAUFkvYucwplOaYWj4OWTo+gfE0iEcqP28J/Otol6PiCvVyemE5yu1IVi2j
-	N98OVmGTt+7xXT15ZH6GTXEruZApnVn4tiuw6hR2D4/NOfkzRakpzRhiFTdNeXfZQmH+ivYZNP8
-	aI8vTNz05swtNKPhJL79B+ufV6Mp0q2Wkg2t4sb2CSh5odeqHZzpwBz0+OC/+2VTmuMiNhXlcDB
-	1a8xkUtaHHT0aGiyc+TITEBM9vvWGlFQdGhYboOhoLdrg0iuN75M4HhVkN5W47o0gCKjKboTu8j
-	yCg7CjCEkrU8I/lxDsHRTdROCZwh1099lKg+T0xjWi2F95zpzUSd9eIVyjfX51DxqXwJGpj0f9L
-	AX8DVPNJ8+0wNUWRmmwSU=
-X-Received: by 2002:a05:600c:4e87:b0:4bb:e561:dda2 with SMTP id 5b1f17b1804b1-4bbe561de52mr32078675e9.23.1796309441854;
-        Thu, 03 Dec 2026 06:50:41 -0800 (PST)
-X-Received: by 2002:a05:600c:4e87:b0:4bb:e561:dda2 with SMTP id 5b1f17b1804b1-4bbe561de52mr32077965e9.23.1796309441159;
-        Thu, 03 Dec 2026 06:50:41 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:11aa:87f0:ea69:b2b0:2dae:5ef9? ([2a01:e0a:11aa:87f0:ea69:b2b0:2dae:5ef9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906640a2sm743836585e9.0.2026.12.03.06.50.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 06:50:40 -0800 (PST)
-Message-ID: <7b0e7343-67a6-49c6-9300-b1cc33851b83@redhat.com>
-Date: Thu, 3 Dec 2026 15:50:36 +0100
+        d=1e100.net; s=20260707; t=1796310697; x=1796915497;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7IviPmSXw4ku9xFe/gUiyfq39+JToKXh0se5Lh0ESHM=;
+        b=CMwIQNp6P4QJ0ZNqyhliyU0rUwhdnYEnhtX/jWqn+JDmaQ7wn5+6tgCVdVRZK0He0N
+         kY4nVEvHOpwtbJYHAgkO+juNg0SmWYCFqM6Ug/unRvb4ClSBvTj74i8jLLFyqBReYrTv
+         DOpItXO9uN/9df0r7i78Rp9ooZyL69U45ptdNxxFTYVoWvhUew7tdKLxKISIW+duXCjh
+         Wrs29KyafPizwFk7MyfOVtnNJvi7E3faCYXmHsckvcpSccLH/twqqrVTz+iYNLNSODgU
+         jXIE8+GaHaDYVMYOnG7IHnlmeomOGkQbdSPvu35+29P8FEBhJXrCKI3gadL4bC1z3rgF
+         RWTQ==
+X-Forwarded-Encrypted: i=1; AL+hErGNmQIXDoaGT15h/oVbq367Dap1cxzkDTyJLBBtI+AwA0BPGdM0mmaydhbgh4gWosBAbVmJTAfmkRRuM51j0A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z883mUEDG/D1JGQRCji19I+MgZxqFlOWNUnsL6u457M9GHCAtSV
+	uIPIV2eXjSxkCh8J6W9MOkvZlEZKA8ybXs3zMonsoYvSUsXF1DpGRVH+N1refVKlLxC8RJ5HitC
+	5MDmxuBji7elIPW5c+RX5NAf/NhiWCXM=
+X-Gm-Gg: AZFdTZeM+p6Hm7xL/DwYMD4QFlliylIy3bz6hgnDGQ1kzO0V50t11G3xu9ARjYxFmOX
+	6K96HwWRIU97FZ/N/00CaQi0/uKhIdrP3jOiPMGXQRqteuMgHAG3Xq/9ALVUF+//zGJmGBHMG54
+	5315GQgZZsUHqVDscnX4q+RMiDa5YFeOI8zL1i7clWpdf3pfPz7rqWIvfxIheUG6e6+q8lIFkC9
+	sQqqOcdsHTAERW/5w/wlsx1z70Asr7tJIVB2TI7d/w1aJ20Y0ct3CeeHms/LR5L5jOAI4JidkSs
+	am/LFJ05twYuNLy0ZBza9UYW+AGyLGvfu7BR3uyDCflOGe4kt/i7VMQIGSTAVXsYyf+LTle4yKd
+	eqt5b7WtKTE+/hw1eqsP5tJHRaZEgt2+78YHO36oPqWiZZfVoD8jOVPsuEEbsj4wd0+IXGm/3bH
+	lk3979JyVC/wIlHFROEgWY54ihjH3t6vPQ8KfyRETGd1wIfhLWAnzU5FFz6ZJ0YpoT+pSRjZCag
+	cTJXosXcE/nxOAOKFufLLxVHmO217hWtpZldavAdJBaJ4kn2R9wC4zxpl14jGhVYwZl+NnO
+X-Received: by 2002:a05:6512:250c:b0:5bf:fab6:c41a with SMTP id
+ 2adb3069b0e04-5c37b1a7a30mr869928e87.3.1796310697200; Thu, 03 Dec 2026
+ 07:11:37 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -99,70 +106,111 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] drm/panic: Speed up QR code encoding
-To: peder.bergan@gmail.com, Javier Martinez Canillas <javierm@redhat.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261126-perf-drm-panic-qr-v1-0-51856937dc4d@gmail.com>
-From: Jocelyn Falempe <jfalempe@redhat.com>
-In-Reply-To: <20261126-perf-drm-panic-qr-v1-0-51856937dc4d@gmail.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 1h2i5KzyIyhYvDkWuv4pvkD2oXTXqWdTQKSv4VADIlI_1796309442
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US, fr
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+ <20261201165508.39336-2-muchamadcoirulanwar@gmail.com> <axFJKXaMzzkLcdXv@ashevche-desk.local>
+ <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
+ <axFUz_LkQH-VHc8N@ashevche-desk.local> <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
+ <axFf0BwAZAcU1mai@ashevche-desk.local> <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
+ <axF5yvztR_VnOXmO@ashevche-desk.local>
+In-Reply-To: <axF5yvztR_VnOXmO@ashevche-desk.local>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Thu, 3 Dec 2026 16:11:25 +0100
+X-Gm-Features: Aa3M54qmqaa3L9SLwmsNpgEJCAfJKQHQjVseoyR6vaqWZALnn9F0xYTvJFVHEZA
+Message-ID: <CANiq72kGySL7Sc4cSecn=AWmLBK5KjrkfCX9T=z83LbFtkt9pA@mail.gmail.com>
+Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
+	Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>, 
+	Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, 
+	Mark Brown <broonie@kernel.org>, Joshua Crofts <crofts@kernel.org>, 
+	Markus Probst <markus.probst@posteo.de>, Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/26/26 17:53, Peder Bergan via B4 Relay wrote:
-> The DRM panic helper encodes kernel log data into a QR code. Speed up
-> encoding by searching alignment centers per axis, applying fixed mask 0
-> during data placement, and simplifying exponent reduction in
-> Reed-Solomon error correction.
-> 
-> I benchmarked the extracted encoder with Rust 1.100.0 on an x86-64
-> Ryzen 7 9800X3D. Across 12 paired warm runs per workload, median
-> version-40 encoding time fell from 1.778 ms to 0.277 ms with a
-> 2,900-byte raw payload and from 1.782 ms to 0.284 ms with a URL and
-> a 2,800-byte payload encoded in numeric mode. Both workloads produced
-> identical QR images. The timings cover encoding only. Log collection,
-> compression and framebuffer drawing were outside the benchmark.
-> 
-> In the differential checks, each patch preserved the returned width
-> and all output bytes across 6,002 raw and URL test inputs. The mask
-> traversal check covered all 40 QR versions, including the remainder
-> modules.
-> 
-> I also ran the drm_panic_helper KUnit suite in x86-64 QEMU/KVM with
-> the QR URL empty and with a URL configured. Both runs passed all 45
-> checks, including 15 QR cases.
+On Thu, Dec 3, 2026 at 3:16=E2=80=AFPM Andy Shevchenko
+<andriy.shevchenko@intel.com> wrote:
+>
+> Please! We really need to clarify more to avoid such time-consuming
+> discussions.
 
-I pushed it to drm-misc-next.
-Thanks for your contribution.
+Sounds good, will do.
 
-Best regards,
+> Yes, it's fine, but Closes + Reported-by are distinct even if in a wrong =
+order.
+> (and even if there are 2+ of those pairs, but yes, order helps to connect=
+).
+>
+> Link is broader tag. And when unreferred it's really hard to see. Even in=
+ the
+> above citation the Link is only allowed when the issue is fixed *partiall=
+y*
+> which means to me that the commit message should probably mention that
+> explicitly and use _referred_ Link tag.
 
--- 
+Hmm... I am not sure I follow or if we are disagreeing or not here.
 
-Jocelyn>
-> ---
-> OpenAI Codex assisted with coding and testing.
-> 
-> ---
-> Peder Bergan (3):
->        drm/panic: Check QR alignment centers one axis at a time
->        drm/panic: Apply the QR mask while drawing data modules
->        drm/panic: Simplify QR error correction exponent reduction
-> 
->   drivers/gpu/drm/drm_panic_helper_qr.rs | 59 +++++++++++++---------------------
->   1 file changed, 23 insertions(+), 36 deletions(-)
-> ---
-> base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
-> change-id: 20261126-perf-drm-panic-qr-58b69ed0f455
-> 
-> Best regards,
-> --
-> Peder Bergan <peder.bergan@gmail.com>
+If the issue is closed, then one uses Closes. If it is partially
+closed, then one uses Link. Either way, it follows the Reported-by and
+thus it is clear it is about the report. It is unrelated to other Link
+tags used by the commit message (which yes, would ideally be
+"referred" from the text, and ideally not placed right below that kind
+of tag).
 
+If it is not obvious why the commit only partially closes it, then
+sure, one can add a comment in the commit message. I am not
+disagreeing with that (on in general with adding clarifications where
+needed).
+
+Similarly, Suggested-by can be followed by a Link (the docs don't say
+that, but that is my suggestion, so that we can consider those also
+"referred").
+
+And then there are the msgid ones which are also "referred" since they
+have a different domain for that purpose.
+
+And then there are other Links, for which, yeah, I agree one should
+add a reference when useful (though not mandatory today, from my
+reading of the docs).
+
+At the end of the day, this is about trying to confer information
+without repeating ourselves too much...
+
+> No, the point is to have the same (or close enough) idea to be implemente=
+d.
+> If the suggestion was a doctored record, how can we rely on it? It has to
+> be acknowledged. Or at least it should need an acknowledgement.
+
+I don't follow what you are trying to say. The tag doesn't require
+permission, and thus nobody should hold you accountable for someone
+else's mistake.
+
+Nobody "relies" on this tag for anything, or at least I am not
+understanding what you meant by "rely on it". What do you think people
+rely on it for?
+
+> Yes, if anybody uses *my* name for something, I really wanna check that.
+> There were several cases when I explicitly mentioned that Suggested-by
+> with my name was a mistake. And that's why it needs the acknowledgement.
+>
+> We need to clarify this in the documentation as well.
+
+That would be a change to the current policy (from my reading of the
+docs, at least, i.e. not just a clarification), which may be fine (and
+I understand it can be frustrating if someone makes a mistake with
+your name), but there is a cost to require permission in all cases
+too, i.e. it is a balance.
+
+In any case, when someone adds such a tag, there is a chance to
+correct the mistake, since one should be Cc'd, plus the maintainer
+should also check the tags make sense when applying. But mistakes can
+still happen, of course.
+
+Recommending a Link to follow the Suggested-by may reduce the number
+of mistakes too, which is why I was bringing it up.
+
+Cheers,
+Miguel
