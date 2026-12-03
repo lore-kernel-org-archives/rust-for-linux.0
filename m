@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.95
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796313482;
-	b=iudPbujxlEq/RgkfoUw83giIZXivBCe9NspAC9/xMpZSZLcLHl4MCfzkxAjDpomEsgeN
-	 cJHZSI2bt1bHe4dO2GO95+3EH/ePzcKf7q8n0oPx+Z5YovDrCuO1R4FWfeNbB+CQ9mfEw
-	 3W6nDiaxPYyfdj73FWH6juks/Q28QpN8v5xAAyIBAxJ3KGCPWFLfAILnp9qMb4NOpH4/O
-	 hxQgqNnJ6ge1EyNZdDeCmIBBbCnrmwPeD0+WQyFc4EXhHNgtvzkgWkxwH1ajYB2og0ojc
-	 AinPaXcpUUJ4y9BgWEBH/jx7Xvkw13PY9JnwjIO3ip/22SLYaJZZNA+Ue6LccfPad8Q==
+	t=1796313486;
+	b=aYMM0jhXcmG+J5clk6hfYjBVBtOMVeiP+bNVnOiuTuh0aG4sq7bV/ViOYQrFuEYx2iB7
+	 CT0yOgLpEwJPPSkqpruBZzJfdZ9ZNpksymqnHLHPLqJLqBCW1wr75Ba9KxUUtggEvcYP3
+	 nJHY3ucwvIL12w8iyAGspKpSb9eDpY+wDYlzJ6hk6rts9XmFYEUEMbU3aXE7Tw4zjDPmd
+	 EvhFFlGpp0Mi5/5bMv4N1ql1JvhA15Hk7DVgUi4IrXa0kS73pE6E/UjHqOCSaahZTe6yv
+	 M2aiJYqG2FjwRck2cSihWPLa5BYI5vF6D7lpkwzoooVWyNAAkiPBmjBaj/77/woPuwg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313486;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
@@ -25,60 +25,60 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=oSbfSxNReDubZh/n3XnjISdD1q6fPTcfVbdV2IZNq4s=;
-	b=O5Y9INJstxjE9t437ZHKBt5vPHXJxYtYSeS8pcTivgcV4qxJlwCk5rRVUZ8lFZAano9q
-	 AKKSqP1WMhRKqSgOGkhVnJf2MHKIq1rYZCV6iHUXDxshmxaSkm9jJnnxKR1/RBifGxd+j
-	 AbyHIOQ6hmnXbSPdMMdY1REJcq0j7dh5dk39q4GuKCQHoqs2PoHrHRm1T5z4/tWywdb9d
-	 Zy1qxntfg7iAKE8dLJ6Q1fvDjDzTOzK6EwWTv1o9JVYzLBzkqAesQqrj+xVizzJZlGy4o
-	 aWpQj265woFXPTvKB0DWTfd3eX47UyNaaZfCuBQz+37Ye31fwlF44RLgvSPtqY1wfvg==
+	bh=Ac5XDybBXiyssycu98syRyvmUnI/1PKxL8CQyCnujLQ=;
+	b=h+2JvFwJkOyJNsOrviNEfN4Yd9HKMxseq4j2oXVXQrld/Ozq32J1O4FPU02xNAMvlcy7
+	 gcISAZ7SyflLZubPuxM7fagsw2wKWpzII4TNIqekvR+O+lk5jNA4YlYbBlWcdy9jFVfKY
+	 FdHn0V6NO+Yz8KlX3pXyWWGGJkUnDbFmNwr1vwb/0heeLb5L/8qTkgbtKwx4OXRSBpAFu
+	 6RUkEZswg2Mo+Mvyb61Scs2g6EkNHXBYHhoXmmNZxSZzbswkZPVK7Dche+C0nuuWxdPSP
+	 dPtxJuKUjIOUqBn90tLiRf5jX5Z13fDaURpq2cS61tpQEvm/fY9hPAt2DtApqRTM/vQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=garyguo.net;
 	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=soH7Z6aO;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=y8GyUEOz;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.95
 Received: from LO2P265CU024.outbound.protection.outlook.com (mail-uksouthazon11021095.outbound.protection.outlook.com [52.101.95.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CDE606A681;
-	Thu,  3 Dec 2026 15:58:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3CDE606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC221606A69E;
+	Thu,  3 Dec 2026 15:58:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC221606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=soH7Z6aO
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=y8GyUEOz
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ot8Uxx+co2/Zvsvu3/PPXizANwoLgIa7m6fh28pXOJkRLjAYSG/ctq28aStyFfdNnSSanSUOoHhh1UJ6qnW12FSuKT09BPovtPfiptlkJa7EtvIwV2FOq+/XEl2MdKHGbA06lO+VHQmS6AUq2T7QS7wHnOJNItlRM2jPrII3b8OmM5U7GLMn7dNNz01qqvlVvwpDyYnPC3yhLx61jjrYsye7H2G1QpSbuEPxUZ6TFZvvHS1zfxcrsdwXEnq1F0C6AAzVU7vuhR074LuD+jpo+QIPKDU3DBvKrBZ1GnlXse+yzYavmvlSVZ7F7E7ZW/u7Rm6nM+7YjQU0hvqLkygf1g==
+ b=BInag1a8wJzj5BGQUr27eK+Nl/71dXyN3frexNGIuwj18WdnmHq+alJ6+azWZjD5RQBCfqG4OEiTdFe2ASSg+cAxPKnoFnU6wE4f09vjbtkDT6EyE2dQhKtAeOoi9igTMZrbuNdbmHetJnFsNFRsd/diUOpeclj8eFZc8oGO+uJJh3Ec2/Jk57Ja0d/rJQWJ/PAt8iQHz5wOueZT4UM0yx1Xc2ABBnpKMsjq2hoM1zvyp9Lzk3NX3ZWvsaN7rV+yidYmr4EsWNqqiWXeggyGYUMCsOIv4ieK2Hkq1v955rY9zyruRwOsX4pXuip4pC/8+JbZiScXywChTYOsMjhWYQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=oSbfSxNReDubZh/n3XnjISdD1q6fPTcfVbdV2IZNq4s=;
- b=Wzq6HCw7371EVZjJe8bz9t5m6Cb2tAKx79uNZyfMimh2fEs+OdymqO859aJwYU2c0MoHinfG2jyzrJ0EU2FojRmJ3i7b2g02977YopI+ORYHKXbRlV9UoKKRM8skbgbNV6nOBe6kkxAXqcwmiOEdWLCAs4qXT3x/0CeIHvauctapdd3yuySg03QaptlOBgyoc6lS3K7kXeMCA1/G5CIP8/R9HjxQrxHGFA5iqqMAQ6Ru/HaFahgMLLxmnbS1d/QUJ5y1aimJnF57Zjf9Yu+qp6Wdw7sZ4iFr9XY/nyLodl5RF3lA4PahMB+sT0k5tbItizGLzbpjqUOTg1HxtGXFug==
+ bh=Ac5XDybBXiyssycu98syRyvmUnI/1PKxL8CQyCnujLQ=;
+ b=xIex0MHPgo0/Yb08OO1/dj333lcVq+3frteN6Q6G42VEdNQb9w3uzz+u1s0088skhKEuIc3HbPZBtnHKSKRg3+oONlITxkax+TFvCSxYNTygmFn+awpSNKxA9rVGR5ChhEsIHR81HDsZ+KCMVwBCsd7bbWPr5E4zCkDpeiFCE0ttS/sxFV7NotPwLe5FmOc8MnVM4fYdfQYZPcYFmtdeg1Cp9yscVJFDbWy0cqWOxkfYIXFUOE+ja8qI2OSjvy32B1nFdemWpyyAxyr1wh1gSBXhFMScixIfm90Q/ZeCPyhY/deiNpglxPyavna6GA8EBM8Q6cQs1TvXJPihznjZrA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
  dkim=pass header.d=garyguo.net; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=oSbfSxNReDubZh/n3XnjISdD1q6fPTcfVbdV2IZNq4s=;
- b=soH7Z6aOhP9hptHkjbRlHKbbgsl7jCnCFHg2x2xBH8qWJjBUDhkc+cmXFGW175snRH6eMFKfJvneG79JXAkZibWcN6F5GDEYkO8zimJBvgyIJXUGeLnZTsnXOVD6x3FDBGTGtbM/kAYfpVJE52I/9kDZGHWBrh9pwfNy9sOHxRY=
+ bh=Ac5XDybBXiyssycu98syRyvmUnI/1PKxL8CQyCnujLQ=;
+ b=y8GyUEOze6S+xA/noRH0L9ElJWMgAn3Vq0WzfdowXOGxGbgQGPexZ1pJ696iHw4DA82Y6+vmTaOj3krKV3sz21K6deJYyKqU1wD0T04yCSvBBHgDgH3YzZk5e2N+plGye1I1sgELmuJRTpjblf9Lu5OwxWNO9V9gCU9XzOQyngs=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=garyguo.net;
 Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
  by LO0P265MB7377.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:2d6::14) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 15:57:56 +0000
+ 2026 15:57:58 +0000
 Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
  ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
  ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 15:57:56 +0000
+ 15:57:58 +0000
 From: Gary Guo <gary@garyguo.net>
-Date: Thu, 03 Dec 2026 15:57:43 +0000
-Subject: [PATCH v2 1/4] rust: macros: add `#[macro_export_scoped]`
+Date: Thu, 03 Dec 2026 15:57:44 +0000
+Subject: [PATCH v2 2/4] rust: build_assert: remove macros from crate root
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-macro_export_scoped-v2-1-55d1b09238e2@garyguo.net>
+Message-Id: <20261203-macro_export_scoped-v2-2-55d1b09238e2@garyguo.net>
 References: <20261203-macro_export_scoped-v2-0-55d1b09238e2@garyguo.net>
 In-Reply-To: <20261203-macro_export_scoped-v2-0-55d1b09238e2@garyguo.net>
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -95,11 +95,11 @@ To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
 Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
  driver-core@lists.linux.dev, Gary Guo <gary@garyguo.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796313475; l=6340;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796313475; l=7780;
  i=gary@garyguo.net; s=20221204; h=from:subject:message-id;
- bh=ukvBFfCy28tEltoOk7/QAqFbhsVDI1HFiTH50L+LhQ4=;
- b=ezlut2IgMYC/vh5U1ef5DoPC+IW4ke8QJAcoHfj6p2nZkynJ0omAsp1frgFtOLq0tDK1Q8spi
- EmsgXxUndpgDTEL9o6Z2hrDMOi63YZ0DH2Rn/dJuRwJeKmHH9+EYo6Q
+ bh=1KKt//Svpu7uKFiyFV3drdMBX2GURKhLG/SaGWVAdtk=;
+ b=2cRTHLMfpWQKQRv8rGUft1UOrwlILgyiGSCTM1qS5KozmSHRLdmTEivF1cE891WoAOuPuoXhy
+ 923A3cKmfwSCw3K2+yEHZRoCDnRw5fqwBaZ6wTFzscWu2qb6KMcp0ZG
 X-Developer-Key: i=gary@garyguo.net; a=ed25519;
  pk=vB3uIX95SM4eVrIqo1DWNWKDKD2xzB+yLLLr0yOPYMo=
 X-ClientProxiedBy: LO4P265CA0136.GBRP265.PROD.OUTLOOK.COM
@@ -116,261 +116,277 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO0P265MB7377:EE_
-X-MS-Office365-Filtering-Correlation-Id: 90f96c71-11b3-4bea-36ab-08df51563247
+X-MS-Office365-Filtering-Correlation-Id: 0fc3b34a-bded-4990-31f1-08df515632a3
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|10070799003|5023799004|261009223027099003|10067099003|921020|22082099003|18002099003|56012099006|261022113327099003|261021123027099003|261021130227099003|261102123227099003|261021121427099003|261028144727099003|261026121527099003|261022075727099003|261102130727099003|261022115727099003|261026140227099003|261022105027099003;
+	BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|10070799003|5023799004|261009223027099003|10067099003|921020|22082099003|18002099003|56012099006|261021123027099003|261102123227099003|261021121427099003|261028144727099003|261026121527099003|261022075727099003|261102130727099003|261026140227099003|261022105027099003;
 X-Microsoft-Antispam-Message-Info:
-	S5XiTot4msg2fTrp/aaDxoGfDpWP8+mbUfVLVEMkiAslybuIAPGu68RsTogXv8BQkGrRSvKIKJkqQrik9UumtCprFAuQJImuR4Oi4PZM+EHTrV4sDhGIo37GJaPdKJQexButIbacBUMLwhqNAF5CN9WHhrfJBTqkpSKdK+F5xSi6SyCoW6Xs7UVlPBU3v/yd0P6GAdjEkFcz37dd0l4aAo+FMV2YQfy4Z9w590NFJes9PqxV7fGDs4Qr24nA4cC92trjdMpbO3wLUU1vTttCZID9eJDSSSWcPXzUzORbQYFILU667IGeJevqd7MDf9zOMsB2KCI5/XwB/YS+wdD4sU8W88FPcELbx2HBFQDoZ884dKtknIv9MsxIZDu6/nl0ZMX7P8jKJxsn7rnhWflc3x/pXDkX+47SklSr66CeNUczBMnO6P2XA7lscn59MdntQHcgmT4IAOp0gKVGYYR0AKCbopMGdKLtFi+1i2yMR+8g6wABFBG8dp2QldmF7BOcyeP0TU9hRvkedNvulKTI5sGo2QmQZl3Z9o7d1kgyrnNPlu+oX8V+bPINJJeCk2ZNV2Xt0OYo64vPsyNSHp2+szKtbSvj+Algdtu4jWMjYZqwQjNNutLz9WrGDSuctDBCzFWl6DjiWalFBPIpw/70ShVAWAOo+TCQWr6dqZ+WukI+D+y7RsRu2xPj/zsO3Vqe2gQmGr5FDI3T0g0gaiQnOw==
+	r4CPjkY/qc7KlFURcA18pPF4yZdHC+2xhZTDCjlIS06a3RTbJH60g6GJz/VlmzfpL3JZW/pwdb4tMQeuAzKZnjwbAm1ZrscmQKRny02o6vIKj9EHZLcXpQbRtDPG2wvnHLP9E5Bepkth+XxYekn4xuzqC5VABl48GrBz7cBCvoQTK6VWH6Q1MhY7GhG+i4UqTw6VH4Ruw4zTdS+F1I108ht20Aaw+DLLL+pTQVcK8vM9+Lv8BlHEaK1L0Mxf0wFBEXGf5zfyjCTK6ZyTM+8IOoVYPN4j/D9ivMrzij0UZg3N7dHHtLlC5mQ2t5B30lRZaWiijyDyOLRTsLFU0mFmGzZYNIE3SCS1FRcxLrxnSVoErhWpsH+1L3treEsyvPd0zRcRTa9rMQTzmaLbNTSJx51G0xq4OHbBVNqcoNetGUIwN78Arz4KgFL5RICjRjuSCXwX5oBstWhGF4h5nczo8hjTe5J5tRWNYbJ4FiJ9g6pWSZ/KsmN1ehTDp29mE1VgAKT5CIs/qoNefvpsjIMk6ZBdo2gXGWfrJ7R5V/vzDOca12Jk29drfRutT27CE6v6Q/ggi1ECMFKOCoH04fsWivXL/bv3Ru/j91kZnkGx0/bjRBQ9+qN7i9QxlCh9fQhjjdBgJWN62879GQ2Sr7b3z5tZVoxiiw8azQLnp0Pe2O+ZNCsTOeIDfyl4NA1psAw60weuM0elor24ROweCJaHmw==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(10070799003)(5023799004)(261009223027099003)(10067099003)(921020)(22082099003)(18002099003)(56012099006)(261022113327099003)(261021123027099003)(261021130227099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022075727099003)(261102130727099003)(261022115727099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(10070799003)(5023799004)(261009223027099003)(10067099003)(921020)(22082099003)(18002099003)(56012099006)(261021123027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022075727099003)(261102130727099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VVFJaWlITENPYU9OaCsyWHJtQ2J3Z3NxcFdJOE9RMk5TMi95R3hubG9mcHUr?=
- =?utf-8?B?bWtkaHJ4REUzNEtTZWRTOFJOWjkxTndleC92WTJidHpRL3pHTlNqclJnbTJC?=
- =?utf-8?B?eDk0NnQxaU5WN1JzY2VyYUZ6TmMzWHBTYVBMeENTTE9pZ3k2ZUxUanNEM3g1?=
- =?utf-8?B?RkhSaXZZTHhrKzVCampCdi96akZZS1g4ZGJya0lUb1gyOTFuN0RPTURRNzJ4?=
- =?utf-8?B?RnAyNy9BYmo4elp4VmpZMzMxK25jdXRVTWY0WldqU1I2YTYza1Q5THBaTUc5?=
- =?utf-8?B?clQ3KzEva2xSeWJUV2thUElhS2MrN0lTNjdtZWxEMWF1dWRRTytnd2NOUTRV?=
- =?utf-8?B?KzBZcGtkbDFiT2hVQTJBSjgxcVpLSURaNzVKQ0lEUC9GMDc5QXM0NHlBSkY2?=
- =?utf-8?B?T3llUDI3aTNleUhoaDlrbVVIS1hwdWFYSDEvakFDR204blBpM2xwQmE3ZXZI?=
- =?utf-8?B?cVoyT2EyemNKOWNrYUxtR3ZpUnZnMVM2d0VjcS9lOTJ5YUFjWEx5UFpsUGl4?=
- =?utf-8?B?dWVac3NqNkFnRjNYbStQeTlCUlY3VVp0NHRPNlpONDBYVEpGK2JoNWQzM1BR?=
- =?utf-8?B?ZTVKaDNLRFgyNS9jbndUaEZPVytSN2R6ZzFRMzlxdmZuTE9OdVkvM3ZJeElU?=
- =?utf-8?B?SllvN3M3UWdpUmRpK0J6ZVNDVmY0d25uOU5EVXNTaDArVjdDMStXQkgxZEN1?=
- =?utf-8?B?N0gyRERJZ2FYYnBTd285aEcxT1dxODd6czQ0Wk5PL2h3TEUrcGpMTVBCQy9W?=
- =?utf-8?B?TklGR1ZhWkZTVGJpOFdNOTZIQVQ2aWoxVDhwNzNRa0NMYUJzMmdNNWYxNmR6?=
- =?utf-8?B?MEI3M3kvL2p1d2hUZXZvZGxrbEVyZ25NY0ZMZnJubWlBZ1Q3eEVxOHphME1L?=
- =?utf-8?B?VXRlbkF0WWxhN1RJQ3h0dE5HYTRPY1QrZENHbjBFanQ2QUY5YklMWDZVR1Yz?=
- =?utf-8?B?MTlFM0NaaXBUVjlLTFBiMGdsM05GS3YrZTVTWHR0TDBWOG10Wi9LRGd5K1I5?=
- =?utf-8?B?dzdTaU1kd0NvaE9xZW5rSHVtdWpoaElnTUJDYWtuNEN2d3dHV2k3bGVSTzUz?=
- =?utf-8?B?WDJ5ejBGK0tudjF1cnlrUkRxa3ZkNjdwaHcvZHNFS21PWXlIaFJrN0tZczQ3?=
- =?utf-8?B?U3RJQ09KcHlLNEVWYWNuMHdTMC9Vb2M1dkxFL3RxZUpZTHBFM0crUTcrNzVG?=
- =?utf-8?B?RDVqcFJsQ3dVVG1qYU5nVk1RQjdINmpSZk84K3hES1I3ZGFjMFNVVjYxNXdo?=
- =?utf-8?B?bjlUS0pINFc3a1JOamhQN1pjQS9lUE9sbmwrY0FDMFVPQzNDeDhJRGJFdmJu?=
- =?utf-8?B?SFJvRVVLdG8xaXhMdU44KzJEN08vTElZNGVOelZycWcwemlTMktWeUo1d0I1?=
- =?utf-8?B?ZUdBeXR5QmRYeTRWQVpYMVM4dUZZWFM1WTU3dyt6YjNJU1NtS0dGQTZVTlNw?=
- =?utf-8?B?KzhJQ2JPSEhvQWRNWGtndDV5Q2dJemVYNS9ZaVYxUjFPMVc3dkkyMG5KaEtD?=
- =?utf-8?B?Lzg0eWpJUUpWaldTMVA0SjA2UDR1MVE5UEM1NXRVQzZpc0dQUlJWT0Fnd1pB?=
- =?utf-8?B?ODViamtWT3Q2dmxwbGxFNGhrNFArZ1pMbnpMZGNlblMzbFZ2TWVDK01KM1d3?=
- =?utf-8?B?RDBOUnZ1YTV1UVRwaVhkeXR3VEp1ZVpyeUthSmRvTlcwTEg0U2NzU1pxVHBT?=
- =?utf-8?B?ZXl3RzVEN0JQWGVlUzdEYk1tVTdISFdETWdoUFJTVUdFb0V4am93SWN0eUNZ?=
- =?utf-8?B?dnNSZ3lRVnRlNy9GaXF3RW1IbTFCNFdsTHlvSDN0ZGo3WnoxRm9aM0N6ZmFz?=
- =?utf-8?B?ajN6SnE2Z2hTZzBFNXovSkIrSjFsbFZDalBMTXo3QmJXcEZkaXNJbEMyVTNJ?=
- =?utf-8?B?ZVl0bU53ckFHYkhHYkx4Ty93c3prWHJoVzNIT0xwdG1JVnpXL1ZKOHZieGpW?=
- =?utf-8?B?NnVXOHlUa2JHQTliMGx5bTRqM2wvNFM3OUMva3NLSWFRSTNoVnpqbHB5R0FD?=
- =?utf-8?B?WkQ0azliVTJ5bDkzQUVNeS9JVy83Z3dVMWo3MjQwVThJVkcxSWFGQS9QaWkz?=
- =?utf-8?B?Q3JwL2R5UnRJcDhaOWZRNE5aS29VdnBITXpjeWlmcGJPU096ckJBVjNOZDQ1?=
- =?utf-8?B?RDlwVk0wSUFUODRXd0kwWWRKWWcxV0g0dDRXbXE3cmhoUTN2ZjU0a0Y2ZEgx?=
- =?utf-8?B?WEdSNWFzTDdjZC9QbGF5WkYxSmtmUmQ3VE1oQVlNeXYvZzkxRis2U0NSbjhi?=
- =?utf-8?B?Tk1veE14VmlKZE9hd3dlZVBSeUJveDVHUlVHVitkZjE1NFBzOUxxSUhIRS9S?=
- =?utf-8?B?eDBETDNvaHBueDlvdzFEdmQ1UkVocXdUbjk0M1g4WWVWZ21DMHEyQT09?=
+	=?utf-8?B?cm96cHRrODNyR00zUHVpUGhXb1kxRlFkOW1iczN1RXp3NlNEdU5oSXplQ3F2?=
+ =?utf-8?B?eUpmeGx4WTBPbXh0ZXZyODhXQ3F1eFg5ckZISGRyTlZWdHdOdytodzREcDlX?=
+ =?utf-8?B?dlpmNUQ1d0t0dTVWYzM4WDlmTUI0VEdiOUpzVzgvNTNtSk1hVUxWNGNvOWZY?=
+ =?utf-8?B?Uk1RWnpyYXVEa01KT3h0b0pxbENQeUV1VWFId0lwVFNUWGh2YW9JUTRNVlJr?=
+ =?utf-8?B?cmFNeldRWERsYm9oQ2dpN1hOV1JhbnFxZzhUVEY1TUk4b3FlcmttVVlFa0FY?=
+ =?utf-8?B?STNXZktxS2kva0xTb3VRcE43dnJOTXBsNjk1aWk5YmpUTG93b0ttTzB4bTJ4?=
+ =?utf-8?B?VnZQS0NvSGdrbCtqZkdBOEhKNlVvb1kzSGl3Nm1laml2TGVTTjVxMGNPd0dB?=
+ =?utf-8?B?a2YvS2dTaGJETEFvMUlqZERPYk5xTndnUFdWLzNSM0FHd1NqZ3hjMUgySzN1?=
+ =?utf-8?B?V3JIUzRxS3RWQXEwT1UrTjVGRXZaSXVKc21uNDkvVjQ2bnkvY3ZNaGNLS3RF?=
+ =?utf-8?B?TnZaNWNBRFpEZ24yZVNVTU1wKzNUdFFYeGM0UEdHSDZORUx3TytBWWRFanBV?=
+ =?utf-8?B?dm1BeGJiWVVVYU5acE1KdU9XaWNYTnNOdzdWYjhpRy9SL1pUQnJDK21ETkln?=
+ =?utf-8?B?Q2I5RGNwN0JiQ1NsODYvb3dIeS9RTHEyRDBGTFoxb0piVG10d0QrQkpxRkJ3?=
+ =?utf-8?B?MFllZUtXWkZpVzBLYloxaDRWL0dMZUJkeFFJU3VzUWpyUklvSlJEM1JWKzEv?=
+ =?utf-8?B?VEtvS1JkNkVhUHBGeFV1eUVvcW9Bb0tOU3JQZ1lrTk8ra1RpTDFTSU5RVW0x?=
+ =?utf-8?B?cjQxUU9abHN5dHNWSCsvTUE2TEx4V1hpQ3I5SENCUGFtMzB2enhOU29XWXAx?=
+ =?utf-8?B?bnRpdG1wQlR5RU4yTkN5aHgzdzNOMHNMaVd1SHVYcFlldG5sVnpGQTdPTlBY?=
+ =?utf-8?B?RXBaT1hBd2o1TlB4M1EzZ2xxMitkQW85Q1BQbEVmQzZqcjVDK2tPQmtRRkhx?=
+ =?utf-8?B?dCtkOHBiOWVZUGRpNkJJMjc4OVBpR3pGY1JFZHQxSklxdTBtRXFaYnpGeFZ0?=
+ =?utf-8?B?dTdkRWVvQVd3ekJoeGxHZTVCRVQrWmhWMC9oMWx4YmhLQkhVNjFtL0RRMWYy?=
+ =?utf-8?B?VmFkd0ttZnFCVXJaL0pYd3NmV0lGUnlxNlNCQ1hqTFBlcVBvTUhrV2k3ZUsx?=
+ =?utf-8?B?dmJiSUFRY2Nlam9nR3M1L0pWdEU5Tkw5ZVJqNVhkc3lvNFVLZFMzaUF2cHZo?=
+ =?utf-8?B?bnROK2N6UlluZklMS3NpOVJ1VmtOREd3TnhzN0lxbkZqNXpoOWtpdjdydklW?=
+ =?utf-8?B?ejFxcHFTZGx1R3Jyc0VmV3l2RUFTeTV5eHVSSEpFelNZdkhCQ0FRc2hRM3ky?=
+ =?utf-8?B?Z0R0dWxyNENGNXVDYU1lNFpvRGdwNktLbS9QY3BPSzFNUVdPcllOcHJqRUVR?=
+ =?utf-8?B?dHB5Z1Y4TUNCUWhPK3JzQVF3cm1TL0ZMRWNFMGVwcTgrY0o5QWFrMm4vQlJj?=
+ =?utf-8?B?RHZGb0JyZSttdWQxaS9nRnJIM0w0clVYNkV5QURrRmt3VkFVMjdib1R1REZE?=
+ =?utf-8?B?ak9RWmZtV1h0MjhSOS9uQUdydXQrOVNXdkp4S1h3S3B4MDVWSFUrNHF0RGdI?=
+ =?utf-8?B?ek1lQkVlYnZjY1ljOTZiYmVXN0lETStBWWhBQXUyNHJDMUM1S3dIaTFwby9U?=
+ =?utf-8?B?dzRFcDdGVGxoQjBER0s4b0MyYW1TZ3JqMVZHS250QTFZaURySC8yaFBHbG1W?=
+ =?utf-8?B?ZGpqd09QUENNUFh6OUpXSWZLQzhtVkNDK0xvYU54UVhXVFJtL0puRzV5UUZt?=
+ =?utf-8?B?ZXB6S3RTekpFNzMxSGFMVk1CWnlVSGd2QnBOTkdtbmFhajE3aC9iMVU3bS9u?=
+ =?utf-8?B?QkZpVDBvQUt0UG50U09PL1A3M0hPdzE1eE9RL3R1a1diNitVRWZMNlkzdGJ6?=
+ =?utf-8?B?SkwwZlhIMk91UFp6eWRHMTRhdWU1UkdQUHhhbDMwdjdVZndXVnpmRURnQ2xh?=
+ =?utf-8?B?dkNaTWg4Mk9ZZjdycUkzdEdqYUlCOSt6SWxqTi8vWUNDYjdQWnNNZmlIc1RE?=
+ =?utf-8?B?eDFRbDdyTFhHSHNkdXJwa3ZYWnJZUkNIUnNKK29GZGx6MmhUZVR3Z1NaaDUw?=
+ =?utf-8?B?K0tyeHVrMjZ6NFJCZmFja0lERDEwL0pYWkFsQitmRHZrZ2dvZzdPZ3MxdlJh?=
+ =?utf-8?B?SUF5WEVQQ202bVBZWkd3VlRYVXl6VngxWXB2V3hPcW1oaC9WQmtwVGVJVGc3?=
+ =?utf-8?B?YXUySXVja1ZHTytENFV5VjFqb29aeUlmQ2YySFNQT0Y3eDZwY3VCWDNMcW9u?=
+ =?utf-8?B?WHZZd3VKeG4wVXIrenl5VFUvNzJBYVAyQjZPZjJUeTh0L2N2RHh4Zz09?=
 X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 90f96c71-11b3-4bea-36ab-08df51563247
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0fc3b34a-bded-4990-31f1-08df515632a3
 X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:57:56.4056
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:57:57.0044
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: slk3lcA3TB6sQXU2hQ9ZgswgnXC+xbLBfekO7gyS5+ZDG/1m9Kv+vG4oXGrGoXmvUjplkTzRqXdyWTxIIoL4CA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: yNvhaLj+5WoN2peuQ5sbC1aKGRM+IEYWVFvDvxXRuGI3KcMwPawh/nmmLQiN1iyfldvzZaO42wbLCGJsGkQmFw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO0P265MB7377
 
-Due to Rust macro scoping rules, macros that are exported with
-`#[macro_export]` gets added to the crate root, and this causes the crate
-root to get crowded with various macros.
+Convert `build_assert` to use `#[macro_export_scoped]`. This removes the
+macros from crate root of `kernel`. A few remaining mentions of the macros
+from crate root are removed.
 
-We used a trick of `#[doc(hidden)]` + `#[doc(inline)] pub use` to make
-these macros appear to be only defined in the documentation, but this
-does not actually prevent them from being referenced from crate root.
-
-Create a macro `#[macro_export_scoped]`, that automates these definition
-and re-export and also give these macros unique and non-guessable names by
-hashing the file name and macro name (in theory this can collide if two
-macros are defined with the same name in the same file, but this is very
-unlikely; this could be fixed by including line number or macro definition
-in the hash, but doing so is less reproducible because the hash could
-change due to reformatting or macro-internal refactoring).
-
+Acked-by: Andreas Hindborg <a.hindborg@kernel.org>
 Signed-off-by: Gary Guo <gary@garyguo.net>
 ---
- rust/macros/helpers.rs             | 16 +++++++++++
- rust/macros/lib.rs                 | 28 +++++++++++++++++++
- rust/macros/macro_export_scoped.rs | 56 ++++++++++++++++++++++++++++++++++++++
- scripts/Kconfig.toolchain          |  3 ++
- scripts/generate_rust_analyzer.py  |  1 +
- 5 files changed, 104 insertions(+)
+ rust/kernel/build_assert.rs | 24 +++++++-----------------
+ rust/kernel/configfs.rs     |  4 ++--
+ rust/kernel/firmware.rs     |  4 ++--
+ rust/kernel/num/casts.rs    |  6 +++---
+ rust/kernel/ptr.rs          |  8 ++------
+ rust/kernel/sync/atomic.rs  |  2 +-
+ rust/kernel/time.rs         |  4 +++-
+ 7 files changed, 20 insertions(+), 32 deletions(-)
 
-diff --git a/rust/macros/helpers.rs b/rust/macros/helpers.rs
-index 8cc9a20f470e..d18fbf4daa0a 100644
---- a/rust/macros/helpers.rs
-+++ b/rust/macros/helpers.rs
-@@ -38,6 +38,22 @@ pub(crate) fn value(&self) -> String {
+diff --git a/rust/kernel/build_assert.rs b/rust/kernel/build_assert.rs
+index c3acb9b68a65..484614738b1f 100644
+--- a/rust/kernel/build_assert.rs
++++ b/rust/kernel/build_assert.rs
+@@ -61,17 +61,11 @@
+ //! undefined symbols and linker errors, it is not developer friendly to debug, so it is recommended
+ //! to avoid it and prefer other two assertions where possible.
+ 
+-#[doc(inline)]
+-pub use crate::{
+-    build_assert_macro as build_assert,
+-    build_error,
+-    const_assert,
+-    static_assert, //
+-};
+-
+ #[doc(hidden)]
+ pub use build_error::build_error as build_error_fn;
+ 
++use macros::macro_export_scoped;
++
+ /// Static assert (i.e. compile-time assert).
+ ///
+ /// Similar to C11 [`_Static_assert`] and C++11 [`static_assert`].
+@@ -105,8 +99,7 @@
+ /// static_assert!(f(40) == 42);
+ /// static_assert!(f(40) == 42, "f(x) must add 2 to the given input.");
+ /// ```
+-#[macro_export]
+-#[doc(hidden)]
++#[macro_export_scoped]
+ macro_rules! static_assert {
+     ($condition:expr $(,$arg:literal)?) => {
+         const _: () = ::core::assert!($condition $(,$arg)?);
+@@ -134,8 +127,7 @@ macro_rules! static_assert {
+ ///     const_assert!(size_of::<T>() > 0, "T cannot be ZST");
+ /// }
+ /// ```
+-#[macro_export]
+-#[doc(hidden)]
++#[macro_export_scoped]
+ macro_rules! const_assert {
+     ($condition:expr $(,$arg:literal)?) => {
+         const { ::core::assert!($condition $(,$arg)?) };
+@@ -159,8 +151,7 @@ macro_rules! const_assert {
+ /// assert_eq!(foo(usize::MAX - 1), usize::MAX); // OK.
+ /// // foo(usize::MAX); // Fails to compile.
+ /// ```
+-#[macro_export]
+-#[doc(hidden)]
++#[macro_export_scoped]
+ macro_rules! build_error {
+     () => {{
+         $crate::build_assert::build_error_fn("")
+@@ -203,9 +194,8 @@ macro_rules! build_error {
+ ///
+ /// const _: () = const_bar(2);
+ /// ```
+-#[macro_export]
+-#[doc(hidden)]
+-macro_rules! build_assert_macro {
++#[macro_export_scoped]
++macro_rules! build_assert {
+     ($cond:expr $(,)?) => {{
+         if !$cond {
+             $crate::build_assert::build_error_fn(concat!("assertion failed: ", stringify!($cond)));
+diff --git a/rust/kernel/configfs.rs b/rust/kernel/configfs.rs
+index dbed72844b31..4e5448858b5e 100644
+--- a/rust/kernel/configfs.rs
++++ b/rust/kernel/configfs.rs
+@@ -541,7 +541,7 @@ pub trait GroupOperations: Sync {
+     /// NOTE: "drop" in the name of this function is not related to the Rust drop term. Rather, the
+     /// name is inherited from the callback name in the underlying C code.
+     fn drop_item(&self, _child: ArcBorrow<'_, Group<Self::Child>>) {
+-        kernel::build_error!(kernel::error::VTABLE_DEFAULT_ERROR)
++        build_error!(kernel::error::VTABLE_DEFAULT_ERROR)
      }
  }
  
-+pub(crate) fn file() -> String {
-+    #[cfg(not(CONFIG_RUSTC_HAS_SPAN_FILE))]
-+    {
-+        proc_macro::Span::call_site()
-+            .source_file()
-+            .path()
-+            .to_string_lossy()
-+            .into_owned()
-+    }
-+
-+    #[cfg(CONFIG_RUSTC_HAS_SPAN_FILE)]
-+    {
-+        proc_macro::Span::call_site().file()
-+    }
-+}
-+
- /// Obtain all `#[cfg]` attributes.
- pub(crate) fn gather_cfg_attrs(attr: &[Attribute]) -> impl Iterator<Item = &Attribute> + '_ {
-     attr.iter().filter(|a| a.path().is_ident("cfg"))
-diff --git a/rust/macros/lib.rs b/rust/macros/lib.rs
-index f448e7f21c83..41bc11abb5cd 100644
---- a/rust/macros/lib.rs
-+++ b/rust/macros/lib.rs
-@@ -8,6 +8,11 @@
- 
- // Stable since Rust 1.87.0.
- #![feature(extract_if)]
-+//
-+// Stable since Rust 1.88.0 under a different name, `proc_macro_span_file`,
-+// which was added in Rust 1.88.0. This is why `cfg_attr` is used here, i.e.
-+// to avoid depending on the full `proc_macro_span` on Rust >= 1.88.0.
-+#![cfg_attr(not(CONFIG_RUSTC_HAS_SPAN_FILE), feature(proc_macro_span))]
- 
- mod concat_idents;
- mod export;
-@@ -16,6 +21,7 @@
- mod helpers;
- mod io;
- mod kunit;
-+mod macro_export_scoped;
- mod module;
- mod paste;
- mod vtable;
-@@ -319,6 +325,28 @@ pub fn concat_idents(input: TokenStream) -> TokenStream {
-     concat_idents::concat_idents(parse_macro_input!(input)).into()
+@@ -694,7 +694,7 @@ pub trait AttributeOperations<const ID: u64 = 0> {
+     /// Implementations should parse the value from `page` and update internal
+     /// state to reflect the parsed value.
+     fn store(_data: &Self::Data, _page: &[u8]) -> Result {
+-        kernel::build_error!(kernel::error::VTABLE_DEFAULT_ERROR)
++        build_error!(kernel::error::VTABLE_DEFAULT_ERROR)
+     }
  }
  
-+/// Export a macro publicly, but from the current module instead of crate root.
-+///
-+/// # Examples
-+///
-+/// ```
-+/// mod foo {
-+///     #[kernel::macros::macro_export_scoped]
-+///     macro_rules! my_macro {
-+///         () => {}
-+///     }
-+/// }
-+///
-+/// foo::my_macro!();
-+/// ```
-+#[proc_macro_attribute]
-+pub fn macro_export_scoped(attr: TokenStream, input: TokenStream) -> TokenStream {
-+    parse_macro_input!(attr as syn::parse::Nothing);
-+    macro_export_scoped::macro_export_scoped(parse_macro_input!(input))
-+        .unwrap_or_else(|e| e.into_compile_error())
-+        .into()
-+}
-+
- /// Paste identifiers together.
- ///
- /// Within the `paste!` macro, identifiers inside `[<` and `>]` are concatenated together to form a
-diff --git a/rust/macros/macro_export_scoped.rs b/rust/macros/macro_export_scoped.rs
-new file mode 100644
-index 000000000000..3bbd7dbc1c28
---- /dev/null
-+++ b/rust/macros/macro_export_scoped.rs
-@@ -0,0 +1,56 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+use std::hash::{
-+    DefaultHasher,
-+    Hash,
-+    Hasher, //
-+};
-+
-+use proc_macro2::TokenStream;
-+use quote::{
-+    format_ident,
-+    quote, //
-+};
-+use syn::{
-+    Error,
-+    ItemMacro,
-+    Result, //
-+};
-+
-+pub(crate) fn macro_export_scoped(mut input: ItemMacro) -> Result<TokenStream> {
-+    if !input.mac.path.is_ident("macro_rules") {
-+        return Err(Error::new_spanned(
-+            input,
-+            "#[macro_export_scoped] can only be used on `macro_rules!`",
-+        ));
-+    }
-+
-+    let Some(name) = input.ident else {
-+        Err(Error::new_spanned(
-+            input,
-+            "`macro_rules!` definition missing an identifier",
-+        ))?
-+    };
-+
-+    // Hash together file name and macro name to create a hash that is likely to be unique. Use
-+    // `DefaultHasher::new` which is free from RNG so the build is still reproducible.
-+    let mut hasher = DefaultHasher::new();
-+    crate::helpers::file().hash(&mut hasher);
-+    name.hash(&mut hasher);
-+    let hash = hasher.finish();
-+
-+    let unique_name = format_ident!("{name}_{hash:x}");
-+    input.ident = Some(unique_name.clone());
-+
-+    let cfg_attrs = crate::helpers::gather_cfg_attrs(&input.attrs);
-+
-+    Ok(quote!(
-+        #[doc(hidden)]
-+        #[macro_export]
-+        #input
-+
-+        #[doc(inline)]
-+        #(#cfg_attrs)*
-+        pub use #unique_name as #name;
-+    ))
-+}
-diff --git a/scripts/Kconfig.toolchain b/scripts/Kconfig.toolchain
-index 1d68075f0469..c25767b34e06 100644
---- a/scripts/Kconfig.toolchain
-+++ b/scripts/Kconfig.toolchain
-@@ -275,6 +275,9 @@ config LD_CAN_USE_KEEP_IN_OVERLAY
- 	# https://github.com/llvm/llvm-project/pull/130661
- 	def_bool LD_IS_BFD || LLD_VERSION >= 210000
+diff --git a/rust/kernel/firmware.rs b/rust/kernel/firmware.rs
+index a18f8b84f3e3..1abc66b84ef2 100644
+--- a/rust/kernel/firmware.rs
++++ b/rust/kernel/firmware.rs
+@@ -325,7 +325,7 @@ const fn push_internal(mut self, bytes: &[u8]) -> Self {
+     pub const fn push(self, s: &str) -> Self {
+         // Check whether there has been an initial call to `next_entry()`.
+         if N != 0 && self.n == 0 {
+-            crate::build_error!("Must call next_entry() before push().");
++            build_error!("Must call next_entry() before push().");
+         }
  
-+config RUSTC_HAS_SPAN_FILE
-+	def_bool RUSTC_VERSION >= 108800
+         self.push_internal(s.as_bytes())
+@@ -369,7 +369,7 @@ pub const fn new_entry(self) -> Self {
+         if this.n == N {
+             this.buf
+         } else {
+-            crate::build_error!("Length mismatch.");
++            build_error!("Length mismatch.");
+         }
+     }
+ }
+diff --git a/rust/kernel/num/casts.rs b/rust/kernel/num/casts.rs
+index 7e6c7dec747d..ec6f85ed52c3 100644
+--- a/rust/kernel/num/casts.rs
++++ b/rust/kernel/num/casts.rs
+@@ -81,7 +81,7 @@ macro_rules! impl_safe_as {
+             /// ```
+             #[inline]
+             pub const fn [<$from _as_ $into>](value: $from) -> $into {
+-                $crate::static_assert!(size_of::<$into>() >= size_of::<$from>());
++                static_assert!(size_of::<$into>() >= size_of::<$from>());
+ 
+                 value as $into
+             }
+@@ -217,10 +217,10 @@ macro_rules! impl_const_into {
+             #[inline]
+             pub const fn [<$from _into_ $into>]<const N: $from>() -> $into {
+                 // Make sure that the target type is smaller than the source one.
+-                $crate::static_assert!($from::BITS >= $into::BITS);
++                static_assert!($from::BITS >= $into::BITS);
+                 // CAST: we statically enforced above that `$from` is larger than `$into`, so the
+                 // `as` conversion will be lossless.
+-                $crate::const_assert!(N >= $into::MIN as $from && N <= $into::MAX as $from);
++                const_assert!(N >= $into::MIN as $from && N <= $into::MAX as $from);
+ 
+                 N as $into
+             }
+diff --git a/rust/kernel/ptr.rs b/rust/kernel/ptr.rs
+index 2c12e4fd4572..ea12bc7f4f10 100644
+--- a/rust/kernel/ptr.rs
++++ b/rust/kernel/ptr.rs
+@@ -5,15 +5,11 @@
+ pub mod projection;
+ pub use crate::project_pointer as project;
+ 
+-use core::mem::{
+-    align_of,
+-    size_of, //
+-};
+ use core::num::NonZero;
+ 
+ use crate::{
+-    const_assert,
+-    num::FromConst, //
++    num::FromConst,
++    prelude::*, //
+ };
+ 
+ /// Type representing an alignment, which is always a power of two.
+diff --git a/rust/kernel/sync/atomic.rs b/rust/kernel/sync/atomic.rs
+index 6d27898add42..17e60e1710c8 100644
+--- a/rust/kernel/sync/atomic.rs
++++ b/rust/kernel/sync/atomic.rs
+@@ -25,7 +25,7 @@
+ 
+ pub(crate) use internal::{AtomicArithmeticOps, AtomicBasicOps, AtomicExchangeOps};
+ 
+-use crate::build_error;
++use crate::build_assert::build_error;
+ use internal::AtomicRepr;
+ use ordering::OrderingType;
+ 
+diff --git a/rust/kernel/time.rs b/rust/kernel/time.rs
+index b6a2aab12a50..e8c342ec5c61 100644
+--- a/rust/kernel/time.rs
++++ b/rust/kernel/time.rs
+@@ -27,6 +27,8 @@
+ use core::marker::PhantomData;
+ use core::ops;
+ 
++use crate::prelude::*;
 +
- config RUSTC_HAS_UNNECESSARY_TRANSMUTES
- 	def_bool RUSTC_VERSION >= 108800
+ pub mod delay;
+ pub mod hrtimer;
  
-diff --git a/scripts/generate_rust_analyzer.py b/scripts/generate_rust_analyzer.py
-index dc1219736f77..621895bae128 100755
---- a/scripts/generate_rust_analyzer.py
-+++ b/scripts/generate_rust_analyzer.py
-@@ -250,6 +250,7 @@ def generate_crates(
-         "macros",
-         srctree / "rust" / "macros" / "lib.rs",
-         [std, proc_macro, proc_macro2, quote, syn],
-+        cfg=generated_cfg,
-     )
+@@ -619,7 +621,7 @@ pub fn to_jiffies_timeout(self) -> Delta<Jiffy> {
+         // The quotient `(nsecs * HZ + NSEC_PER_SEC - 1) / NSEC_PER_SEC` has to fit in
+         // `u64`; `nsecs * HZ` does not. With `HZ <= NSEC_PER_SEC` the numerator is at
+         // most `(nsecs + 1) * NSEC_PER_SEC - 1`, so the quotient is at most `nsecs`.
+-        crate::static_assert!(HZ <= NSEC_PER_SEC as u64);
++        static_assert!(HZ <= NSEC_PER_SEC as u64);
  
-     zerocopy_derive = append_proc_macro_crate(
+         // CAST: `i64::max()` makes the value non-negative, so the cast keeps it.
+         let nsecs = i64::max(self.as_nanos(), 0) as u64;
 
 -- 
 2.56.1
