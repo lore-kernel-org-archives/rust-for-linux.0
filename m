@@ -1,96 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307410;
-	b=cfT5ni+h5V9NH90Y8S/0lzHCGXywvwkW58cUHqHy+TW2TIH3BYkUYBRknQmP6WkhEyLH
-	 sOR+ZXLgcMrWWrhaODStLAGXUbChlMjRoOQVzTWyKh0sRkFMWql07FFYTWakjYF9WYxFS
-	 vuDuDNP9V/q2l39UHFg8a+1GfstHl6NDkJO+FjeKNl8h2YeiF5o32o2Q/SYo7zof+knnp
-	 WaF6jV+zK3sf6SSo1cfem/dc+rjN6zOZp0FzEzEwNQuarSFtGbEauYcJ+/x3hZFQZ1/lb
-	 UjCMOI7dtsZnZ7Emz9sX1hqZxrogv5eB3dk8BzeFdJAsNyhTvwuqbZJPntv6iERAmuA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307410;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=CUuNXZYbHmGTCPKCqv0N9PysPGFCyNcriqOK03yDmHY=;
-	b=S6MToB9iZErkmajtmvEoHAgm/pASpKXr70CSW6MEC3am14t2/7hThcTRr3u4jCTE5cQE
-	 0Rxt4/Zc4vtadApBFn87gKYVtkOuiXMMGUrk9uOjDS50X56PB7fz0DZJcXQroKkLrOp0K
-	 aC0TOhiHODtgonwmMkiPPAS6O7f6dcimkgIF0R1lE2zZEG9AgGGzOJGXBvAHZjvzjxqgO
-	 pu9S5o+m1oOGfpQoA5iFrCk+3CyET7HJ5cv1CWlQUvE9kGe+Jcd7JoycibH3tDYunV8Sd
-	 D9KcQR9JJXMq/Rv5DIfLGQWxZBQ7UmIPPmQRGf+xe5sDFgnOQPdyy7wrxDsw7FY4WTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eY+ka1p1;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796308377;
+	b=X+THm027njAdoLNqaaXPvYjLh4Lg1ANFsIeMyncHOS8nJy1aI5NkWFRQ4sNzllJBBoDN
+	 KJNNK8UE1Pd74uuqpFtQfGkactKlp+xBLCD6LBcqxvumEw9QIZ5jVwoG+AFUO89LAwprU
+	 gopDkG+iub9Ogic4pdm5NtwUMuiTqWV2BE9IwYqoVcdMUmiMbgf3debR9Cz6pw1mH7vHI
+	 bEx8rDn215RZK1M6pKYak1TaQLSB0zv+QL18Zi3xbdhHZV2NQ4CzWJY22Q8YAcXYke6Hb
+	 87XxTq1UiF4v5gUtsGVXLEZPnDSx15+hZykr9QZDyr8M+D2DOOoc5zSuGADYUAXm5Zw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308377;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FmRhc6s/+9z54kvuRGx1+gGCFoXNFpaHa4tuqGJ1Zlk=;
+	b=mkO5Ku6ff1eF+IbvJ8B8foEqWQpfMpdt0sY/vZ1f5wVmG9lOM137qIM/KVPUmgctGFcu
+	 Zgwue7+RZeFo4HdMV4KJgqQMdzP7EhZwiB4O/KP4etHR5Z1DTnxnyL4qfEbcjZzPbRnHx
+	 nJg8EyTx4zcYIS/ArekLA2MUadU11BW/jvrfjpKM18p2Wd6aW0w8vXu8jQoVIpkCEQraE
+	 GFUkiJepa4IWA2+MZUK7jOm+uVlxSiTTX0Sm8+l4mvEW69ab27iYZRa43br2Guk2gJavt
+	 CnFQqJj/qSuyxCGYh/pn0KrnPYPf4SD8g8dhYDpIwlthJ7mqyZL3kDoqzGvp4acmgkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cp307wkO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4964606A32C;
-	Thu,  3 Dec 2026 14:16:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4964606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10ADE606A32C
+	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 14:32:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10ADE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eY+ka1p1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cp307wkO
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c36b5109e5so198514e87.1
+        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 06:32:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796308375; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hYZCs8JJeKolJqqmZc46G6wJZ9mKff1o9VGpBbc5lH6l7H0I+3hDj+lgp/uWA1pEYQ
+         loddiHsrTA/6STgPT/xXx07iHNZ4fMp5T2YWsAQOMP2h7FIFt7ln2uZd8xDfPyLAwscS
+         1qt0EaFhZsN9zPM8XKyTgGLFAMYPDoovAmMpsT8MHMaitWCTB5XuWH34fLXPEvQpXBZo
+         r1OIm/gKUVr1dKr90fJ+7YfpzzQDjT4+dzO0ZWLXTTgOnsIsES/so+iK8mjO6K6zorlB
+         Edf+c7B0wOzenUtU1glR1Vb+dE3E6cZ4Tv5bv2prX2VWb/2BfgDL945o2v4sDCyoi9h9
+         TqPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FmRhc6s/+9z54kvuRGx1+gGCFoXNFpaHa4tuqGJ1Zlk=;
+        fh=THH8yhp1GrjMc8Oiy4QHkCHR8HToQ9rvyEiEN1OtMSQ=;
+        b=RM7Z9R/deBXtLNnEQXKVr7OwkMTHwjofmoD7hTIgn6t8FltuC+RGUvOFGsCpuWLS4u
+         h03VlKf77PJwKygC1s1QIbJ72mlZzyRn6wOBZcLw8vDn6VxCs0Tx9+sOFVMK2eUOiqqc
+         1YC2LPgSclyNnQmax5COFMVmYtdh8DQ3h0hbH6Oz6y38dBT41V1BE2Yzk1d684Mtdnbc
+         CimVJfkm4lR8SlqJ3htmmlFpl6gnkuAH1OFGykUvqkYKSI8HOWU9w7t4VIZMq14GsRLb
+         Kl/ksggHYJ5O7LtmrzYX5bds98xpzh5DUkMC0Z7fQITrWI3CLY3YtKoNpIp2L3coCkFE
+         fsIA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796307410; x=1827843410;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=CUuNXZYbHmGTCPKCqv0N9PysPGFCyNcriqOK03yDmHY=;
-  b=eY+ka1p147qkyTmaSHXScxiaMy0M5BU8SDzbY2HCZk++GrwWLOJ0tAuc
-   RV2fFvkmOS9EUpg2jSzrGZHuwK7goPIIGaTghDcMxoWpPG31OIYgUwogd
-   SeBI2co0ymiVBx03ZC6HOHhUEo8oMeF9dUyT/IdZ5Fv5PSxKBaxNkdGHi
-   q1ZUh4bSF6ZbimEYeBdl0AbZRjBLXDF9RI/XoBXlCTIwuTqtbcD2KHM9m
-   8Tk5xsPWnL5misETkx124ixZr8WK/Z7MMlmEwHSikTWOLf9zKKFdIdXsC
-   7lAyrIHH7WTnJUvmTdCZuAXo9s1zZ2dmorFx8EbaFKPT756XGZG3A7x9U
-   Q==;
-X-CSE-ConnectionGUID: aQWEjfO0SeOJeFY+bgCKeg==
-X-CSE-MsgGUID: CjMA/bXsS+SRfFTljuR8Yg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5242056"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5242056"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:16:49 -0800
-X-CSE-ConnectionGUID: TkN24xZyTtClSCSUZ8/H4g==
-X-CSE-MsgGUID: Zzd4vIwcRDOEaucCx7l+AA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="13890381"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:16:44 -0800
-Date: Thu, 3 Dec 2026 16:16:42 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
-Message-ID: <axF5yvztR_VnOXmO@ashevche-desk.local>
-References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
- <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
- <axFJKXaMzzkLcdXv@ashevche-desk.local>
- <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
- <axFUz_LkQH-VHc8N@ashevche-desk.local>
- <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
- <axFf0BwAZAcU1mai@ashevche-desk.local>
- <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
+        d=gmail.com; s=20260707; t=1796308375; x=1796913175; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FmRhc6s/+9z54kvuRGx1+gGCFoXNFpaHa4tuqGJ1Zlk=;
+        b=cp307wkOrWgOqdkBwpKJcbELSesNa28RyoIBcFgweAURa23MnbJlXE9cY1IPa2RYyC
+         6jGJT7r+rLVqUTJ8881Rm1ufgaHP0qICz4px/OpYYZ3ytVweX8JNlJHQGe7PaM7u0w/j
+         Fp24lPuqMqMS45ekOgsWhDVqPmntYI1vkviyn5uL8d2VQFzrVzaxhSvSq4P1UxCDIMaY
+         ceyODUXVJXYfYc1K49siLYd/A0AkwOyAZ+O7EMeZz/uRVGAVH0kW/d52/A74b9UpgJb4
+         5Pq6dq84cuTNYuV2LLx4uo3jHMVpZ8L92wZMnDCfrX2oBPg8X4Zcsin7orHN+GqPHx+d
+         Eu9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796308375; x=1796913175;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FmRhc6s/+9z54kvuRGx1+gGCFoXNFpaHa4tuqGJ1Zlk=;
+        b=hJXDMNqcr85ekpvh6Ohny4THLbqEjXV6ZQHad5wZNv8W4eeEeF3DvBVCLSSEKBduRw
+         WWZm0D7alzrBwDlwAaQkZmwmlo6nTrhCyy8vJ+2S+n5JrUgreIiuDFy7sOP4zuk6lIQe
+         PGM8T54WPbhCvCFVhjSyUYKHJf3PgxCjORkSZ39N0k2lj5UhOC99KkIJZuo6ZWqyEPPC
+         JzjTR7mWmAB8NwSU7ka+ZoI1iZC8jJ78Fe31pnbXqzjXXa5IWF7iy8KEIcPlMfgopKqk
+         Q6fGmt+IPEfxOiE0tX29uSGQL1qcp5qnTo2/RSUXCpSu5hPdiOJzlEkVL8YJ3OmGKcUe
+         CmAQ==
+X-Forwarded-Encrypted: i=1; AL+hErHqJ2NTAlAzWWCMorcteRv0i/k3NRP0SaUXksF/In2KxX1BX+wiOGYRRsci9+T0X5Delh0Y66pbirjR3OLlNA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZAcIKM38DCyIg2i63KcQCIz5XjDBkbnTc6SIKf6aDdwSuqIBY
+	fBo0M04gTr0DRV1UiK1NdupEaIDlix5QFcTtzx2Xe0wdlgbRws+h+sgnWFKsCO8uGyqNik1mMoo
+	Eqv0ZHvRq4YQ2TqgZUzQ6cbg/K4AzXfc=
+X-Gm-Gg: AZFdTZfxJ288JBEMDWoIzzDDxKsxJT/c/dBJXMb/KfjSerhOxZ/UM22hYynH1qt8lBv
+	6j1v1jWZEYdKQC+IxcrZMVmkjZEgnDdM4lyIp8OLRpXT9gzQrCm/t1BYAz0u5Esd7ysQoNstftB
+	6/4IFRm49V7k1I1fnlNheyX1TGe046AYoeSmceHky0hj2+rqK0GlQfqhw8ACqLJueA7d7TZyhkL
+	9xeZGWIG3VEqtal+8uJ/RlC949dZ5nupc3xyOKP7arjm1PyGybdCxVCnxdl7pRlXBq9zUZOsAdv
+	zAmDFvzVtpyZv0qsJp2SPJfy4+VEXWm/r44gf5q15jruzMSHErIotxEAiEZLTVH7/Q75jdzkVD1
+	qI2ytwWVdOEYAqGye/ptbPko87AoOMQ7klLf3VC3TQ5e69mikodZiPcM5OXkbXW5DVrqJX//353
+	CElsHrLm64+aoZBA+AcmiGy9CcQLiSNxt+OGhPHm51FiQzgc+K6myj3eFeQfDz0bcFwnWNijMYO
+	DH2u8Cor1JKShrpHPW7DbIieCLOkc97+kQkK9lw+OltAcKYgpfMmWT8EKctw5JeQjem6gr0
+X-Received: by 2002:a05:6512:3e0e:b0:5c1:5703:46ed with SMTP id
+ 2adb3069b0e04-5c37b2cdca0mr680891e87.6.1796308373971; Thu, 03 Dec 2026
+ 06:32:53 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -100,102 +106,47 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
+ <20261203-b4-r000-switch-v1-3-b1463ec6dae2@nvidia.com> <axF2hLqWs-uJhuDb@houat>
+In-Reply-To: <axF2hLqWs-uJhuDb@houat>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Thu, 3 Dec 2026 15:32:42 +0100
+X-Gm-Features: Aa3M54pL8v8CjYEAmB5Y5xDEnUD4pbJZ35eYZfHQpIC6gdrtTb_jxcsN4thwm-M
+Message-ID: <CANiq72kOPv-e7JBEg1=LSBzNu6vseofsbeRnLtsojCE5uws92g@mail.gmail.com>
+Subject: Re: [PATCH 03/15] gpu: nova-core: gsp: populate VF information in GSP_INIT
+To: Maxime Ripard <mripard@kernel.org>
+Cc: Alexandre Courbot <acourbot@nvidia.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, John Hubbard <jhubbard@nvidia.com>, 
+	Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+	Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, Alok Kumar <alkumar@nvidia.com>, 
+	nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+	rust-for-linux@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026 at 02:01:19PM +0100, Miguel Ojeda wrote:
-> On Thu, Dec 3, 2026 at 1:26 PM Andy Shevchenko
-> <andriy.shevchenko@intel.com> wrote:
-> >
-> > I don't. To me odd Link tags give no such a connection you have.
-> > As an independent reader I can't see it at all.
-> 
-> The connection between Reported-by and Closes/Link is documented -- in
-> fact, it is a "should", not just a suggestion:
-> 
->   The tag should be
->   followed by a Closes: tag pointing to the report, unless the report is not
->   available on the web. The Link: tag can be used instead of Closes:
-> if the patch
->   fixes a part of the issue(s) being reported.
-> 
-> The Suggested-by one isn't documented -- we could add that explicitly
-> to clarify; I am happy to send a patch for that one.
+On Thu, Dec 3, 2026 at 3:03=E2=80=AFPM Maxime Ripard <mripard@kernel.org> w=
+rote:
+>
+> It looks like you have a spurious comment here?
 
-Please! We really need to clarify more to avoid such time-consuming
-discussions.
+It is a workaround to get `rustfmt` to do what we want, which avoids
+merge conflicts; please see:
 
-> Please note that the "followed" implies the order of tags is
-> important, which is why I was saying they should be swapped in the
-> case of this patch so that they are not "unreferred" anymore, as you
-> say.
+  https://docs.kernel.org/rust/coding-guidelines.html#imports
 
-Yes, it's fine, but Closes + Reported-by are distinct even if in a wrong order.
-(and even if there are 2+ of those pairs, but yes, order helps to connect).
+(We are trying to get that feature stabilized in `rustfmt`; we may get
+it for the next Debian Stable; otherwise, the next one)
 
-Link is broader tag. And when unreferred it's really hard to see. Even in the
-above citation the Link is only allowed when the issue is fixed *partially*
-which means to me that the commit message should probably mention that
-explicitly and use _referred_ Link tag.
+I hope that helps!
 
-> > Doesn't matter. Link tag is often added by `b4` in order to find the mail in
-> > the archives. That kind of Link is unreferred (as it refers to the message
-> > itself) and I understand all of those as this one. Which becomes especially
-> > confusing when there are more than a single odd Link tag...
-> 
-> As Mark says, those links that Linus was complaining about should use
-> msgid (that was the agreement that was reached), which already
-> disambiguates.
-
-Right, but even though the (unreferred) Link is too broad to make connections
-with anything.
-
-> > Strange. If you, for example, create a patch based on my mail and add my
-> > Suggestion it's kinda common sense that I may or may not Ack this, right?
-> > So, unacknowledged Suggested-by:s are meaningless.
-> 
-> No, the point of the tag is to give credit to the suggester, not to
-> make the suggester a gatekeeper of that change or to force them to
-> review (if that is what you mean). And nobody should blame a suggester
-> if someone implemented it wrongly or if they misunderstood the idea...
-
-No, the point is to have the same (or close enough) idea to be implemented.
-If the suggestion was a doctored record, how can we rely on it? It has to
-be acknowledged. Or at least it should need an acknowledgement.
-
-> That is why "unacknowledged Suggested-by:s" are useful (and common) --
-> it is to give credit so that people will send more ideas:
-> 
->   A Suggested-by: tag indicates that the patch idea is suggested by the person
->   named and ensures credit to the person for the idea: if we diligently credit
->   our idea reporters, they will, hopefully, be inspired to help us again in the
->   future. Note, this is one of only three tags you might be able to use without
->   explicit permission of the person named (see 'Tagging people requires
->   permission' below for details).
-
-Yes, if anybody uses *my* name for something, I really wanna check that.
-There were several cases when I explicitly mentioned that Suggested-by
-with my name was a mistake. And that's why it needs the acknowledgement.
-
-We need to clarify this in the documentation as well.
-
-> For instance, I give plenty of suggestions in the list, and I don't
-> expect people (maintainers or authors) to wait on me to use them -- at
-> all.
-> 
-> There are plenty of commits in the log with such tags...
-> 
-> I hope that clarifies.
-
-Not really, documentation is vague about the protocol (what tags require what
-kind of response and so on).
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Cheers,
+Miguel
