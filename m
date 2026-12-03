@@ -1,116 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292877;
-	b=ByFe4cU6Eu09qV8dcxcAjMaU41CzNxDGI7p+x9jSrmtEOazVS0xtDLCn29OQZ1ZgFxAL
-	 //KGZiW+vN9oYVXjDBuuvJJcmhn4oHQx5KgE6hb4bLqk3LcuvJW+DXbfPNTnmwr4zvntN
-	 qkgnET658qKNsUpZOdTh9jIu7PGYNdltXTHGwXkErmAMkNxSeMUYW8FwtJ1Rq7+q1wvrm
-	 i/Ha2F2UCypuhc7AcgUiBUzLBxPsRUQ00iDYc2cFuAkAKImUEQzf8IKI6Qad5PB3cMBs5
-	 Pnj4z2rmhNKsFuN0qxRZwkf5pFpHtG311QrrkoPESwbX9+RW0jKrDfzX+EdFzukNPAg==
+	t=1796292879;
+	b=gUEMj+jKTOiAr4MxQN4A46gzVggBDD+QEX8eU8smeSDhPZPSFbVtfmrw7GmMYPpGqIKR
+	 XiX0BoTLkKRx0+S4TJquSvDok8YZbRY/pUjhsR1VNAK9Atdlz0f1j2rPBd9VX9eRqVrMS
+	 +L7Pu7DykTw82fHvnRnwJ0st0wuASp0TYnYTzc14NTwitEgRNc4ZiK6vRUyelWAVgoBzk
+	 3riHve4+ywHuDh7IsHjyN0Tjfj6hv/A1rW1NdB1gzrNAzqrqWiJOFnrHRzDGpb77Cogzi
+	 zVEQV0o6qn6h4K7gR937exj0pIDSiWke0O3USI4Rtt+TzSZSKTlTVP5A79grWrYsEwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292879;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=1w1znGyT0J/t30H4rv7+um7fGUHfYIKefuLnDeLsROA=;
-	b=tWwuQr8/HXwuw+sgwvIj8Gu8O/bVe1gaPYwonkKs85p2cYjcIhnoMmJAGgVrJI+FFg7E
-	 KoabWPjfi00xOE/4XXjzTUN/ZSpMrNyIG3VGOAVF8NU6ZjrQwH9N27lkiK0xJ79rPMRMC
-	 xKSPIqy2//7Wu+NBW6sZatpCZgASEGNpM5FqVg9M6E/yau5BKiB98UdRwYE0r7yCwgAo5
-	 HKaZ+w3GCMRkr9i5G9zwO+VIeL0huVyla3WbSrbg9Z8iSTXBJegA8O00ToTm3LGJ6S9u0
-	 r+CFAPNwBLfphwx2CKVB7i+Kxbx4ZNQxu7ASaq+Z66Zr3JM0R5dv/7/3C3Y6vfFKV2A==
+	bh=5BHqavIALIlC+UWVo06QXxM83QAQ+AvVALTz3XQex7Q=;
+	b=yolUDrOjbeqhkvUyzgyEJcdf5XUwg+h5yV6n1GJik/U5c75rjtuq2zT/b9LRADWP4kRv
+	 UqU5CVGF4F4mljXMsZaQEzXRFRYGARA7HtFwE0+He7urB7640q5qnpBAKOtQN24VyZ6sm
+	 PA4ffRkdLykuWDq1RxP5zYTVijwts8om34DFjiUnrV/mokBfuX0J8Y/KPPq6cRzP1Akd4
+	 gAZx4uKQjGiza6Zk82erm6hcWeWCzK+/CU/reym/OwtBKJRYYt1qy9n1iiJ6YuQs0KDWD
+	 qjaV8a+ecoS6OgRv3LsMf4iPydjgJMfvo3TX0oO500+ROxUYx55oLnRVOSE0Daj48Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=jannau.net;
 	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=NJcBXSRa;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Lgill5wD;
-	arc=none smtp.remote-ip=103.168.172.147
-Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=P62UGjWu;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Nk8aiRkE;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD7560A3808
-	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 10:14:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BD7560A3808
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD0C60A3817
+	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 10:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD0C60A3817
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=NJcBXSRa;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Lgill5wD
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfout.phl.internal (Postfix) with ESMTP id EA2F5EC02FC
-	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 05:14:35 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=P62UGjWu;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Nk8aiRkE
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 0B92F14001A6
+	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 05:14:38 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Thu, 03 Dec 2026 05:14:35 -0500
+  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 05:14:38 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796292875;
-	 x=1796379275; bh=1w1znGyT0J/t30H4rv7+um7fGUHfYIKefuLnDeLsROA=; b=
-	NJcBXSRa2wjUfxaz5qNiFUu+IbNkL46cg4rIUOQXQouhTBXtLwpo3U98xiB6Avtz
-	hq6K9pwIM/V5EI3x4USBe7De9PUv+Tc1evm3L07dzXPWfvZQHQ4f0WdlaVTZzRIa
-	DMXB2WsGsf6IGd2zeB7Cm39ilfRGFinrHOBSyVWO+sggMZzyFVDHEVnSeF3Wo4+d
-	AAz8gNEcgWXPeUowBBetP3UfhIjN9/iEy8ADFOMf73FO1pIUcxF7hH6tHN2F7VrQ
-	+6+lEe/iAbTKlYHQ63FNFKiMdc0tfEiSMA1CRne7+ZSgj8zJYDBpYx8RtLg22eMp
-	DJmKp3m5z3Fm6rzeONzuZw==
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796292877;
+	 x=1796379277; bh=5BHqavIALIlC+UWVo06QXxM83QAQ+AvVALTz3XQex7Q=; b=
+	P62UGjWuUDiQ6CzMKk9zK9tivEwDK8AI7rD9SOlcEFIDo63pP+KXTXwV/O5UgQPR
+	dEfy9vN7zx8EVH8PIdjbZD0vzgqxbvkq16praAakS+KkXZsu06YZRurvsTLoAjuO
+	3bJV0WXl/DFI0ieOlm+jQGR11EHWE3Mx6K/Ii8UyU/lfmhRXz5+/uw4mG6SEcdN/
+	u6Q9U/QgznxhnvpiVyVv0X6Wf5nj/8jBai0hEv6W2X3BR1usYX1qsLohM/kegRVq
+	I9SGY4GytoOqUecbyrPPfBASPt/s1U0SUPHFMW7+NEtjfw96t01tYavGPmwDQhAU
+	N7j5VkQb3XAsjIeOC3O+0w==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796292875; x=
-	1796379275; bh=1w1znGyT0J/t30H4rv7+um7fGUHfYIKefuLnDeLsROA=; b=L
-	gill5wDl3dTNiCzlSPZOh7ThhFafbC5eP87Higi31mEGN8H1FVf+UYYHlqNz5I+K
-	Fpw0q+OLfbpPGTk4UlM6qxryUnEVb48pKlUrxs4gDv5f6+5EhID0Xol8EBvHBvG0
-	QETkrOKnUQtfp98833bf4eG7kaMsoz/KIemcN9wtWCkLwbfjRBXZIGDFXegZAYMb
-	NCYNY/ztn9qDVd3w/PJFuHuVMfylqmoGE5mOV0r0CiYe3ibAYc5KQOX9H62yfGgx
-	WDyHK5UReVEgUZ0REYWVOTW2+o8bcxn2rp+mJKskBu/3g9OsHJZQz7w6sRF+pHyp
-	9B4B46SCt1ZuvpbvmMQag==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796292877; x=
+	1796379277; bh=5BHqavIALIlC+UWVo06QXxM83QAQ+AvVALTz3XQex7Q=; b=N
+	k8aiRkE/SHX17rTgaGPBmtU929xulrgEnmJjlOVF1m6jv8DavaUWiftlrCbF5HkP
+	09w0YYvoWWrHq5gd+KA4fhlFCqVRgqOfBq/q5lik2rbXhAbeZmqz+LzXVIcKBWMN
+	Bg30egr/2XgpujIj7GRca3jTHj3o5LqyeMVS7kwiN4f5IITf0sqUg+p5pNYYkg5/
+	cMctheuSTtGxd/QeDgBzuke9xPthVPDWwOnufJzgMbYahrxhzdfJ8HuWH3Bq+Ct6
+	djuOsl/xF4WuIubt04uy37hUyk4YSV9wKcp7dyr4CrigiCu8C6UIyiZtaRn7EjDF
+	YHZa18beZlfwaDcuvMjuQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796292875; d=jannau.net;
+DKIM2-Signature: i=1; m=1; t=1796292877; d=jannau.net;
 	mf=PGpAamFubmF1Lm5ldD4=;
 	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:VpbsA9XtMx0K5RfIG4pwa8bmXrmW4ysXoF+2/Z3dghz7d7q
-	HjJwvOiDMcrt1crpoliyPfzGtgql/dEwOqxosdrq3cxLfi6Re2xeKZMrIc2m5ati
-	9jTALQwgKoWzkYb7QJD3w69W8Od1BL7ksMnlTmhQvfLokLtVWVRgCPE9N5snfVZb
-	cu0pbYjKUF3LVFLtFnrnB4pGynaRhiE/ygRP6h3Zubh+qOfeSwcnMEhOOEl05Zc8
-	KC0t07eCDtI4bHjjZLJEBmBqlnVsENrbpFbm/uTvxtZ/cG3fF03i3AziVcS94Dkl
-	udWYVka51Qdtdo93RiXnp1V9Z7IuxPYnxvLtmOw==;
+	s=fm2:rsa-sha256:u5+UsJRld7MPMxgUBouaNXQ1qSDcz9iFniaRtcMnfuREglN
+	dNpBOpe0cpwIQFeKuxQEZMCMd7B+zspjODEBofGKyIl2NJi52PJuhTzzklBBFt1T
+	IH4IYDQm+2s/g3KHO2u8Z8OEyj4vZo4RmXYHoLJOErLbBRdnMvkeyLXjKrDnTvej
+	Nq885HhO00pN/Q0kBj17K+l20Pcs/F/8JWRf0uaJ80BTIXFj0OaZLw/6dGPyt8x6
+	lrOF5YvlNNX4IrxpOrKcyIh3uhnjtmV2wtm3r2/JGjFdwwcNrgbIrkVgK4YYSEuc
+	KfH6qNi6WpbC3RRGhSXbB/2EraxjFxgrBizmydQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Rjc+kOygDN1VeoYGgZ6iSgyryFJbaHbnDJaUFARc4QU=:7LcbK1faKa2K/71/CNojDk7ZTze9zbew+WQnx0EzXJg=;
-X-ME-Sender: <xms:C0ERaxjEVxeoVCjT7oQZrSSvWC8O-Ba2q9Vz9UfmG5CQDYeqIkQ55A>
-    <xme:C0ERa_U_ClKMciNJmUy9u9bwnHBo3o19xKe1MZPEsBwbP2zBGDi5Z1gBRK2h9smhG
-    8-FyVHSGphRKuu77RfCpyXqGsSeJ6koeawL_0gfeWev2aZPSYMqYJe1>
-X-ME-Received: <xmr:C0ERa5HCgNnzxUFg5U-nvKvOxnRc00za9eBL-2E3rAAH_Qxpt2pGYHqgTchtNnWf75_wzyJ_GFiyEBvwRI449BEFCvNW884BiVhanw>
-X-ME-Proxy-Cause: dmFkZTGIXaKEO4tylt+VztNibcPQJWZEQIkrL48k3SRWdRoFsH0O+tcoLbjFcTxiW22B5/
-    iR3XoU6p4HWjsK3s2ffQRot0b0VTI6LnOSx16s/X4Hc5pl23alEdWNJPteEc7SuT04IN3K
-    CC/JugOobNwCGZASGot+gYSgHOOSgcqWMUEypGoqg1H2ZzTXkvnulwAXxLPSVw9dyh7jGp
-    s8J3kOliA2a57NFFfH8du7IaAfk0+8d9owgVGVHKZ757l6COniR6Q3X88VrKo44utXUqAS
-    4ruteOYPYlBDXKCmQnElIdiRlUKHq/iLzUPv+l9IeqadYKy4AdRi0j6VGvjm4gk3NZ7yZI
-    9B6xyepO+Sp8Ss0lvFx7q9+1Uq8FbFI8T1ILeRiJeLIOVTssuoi2tapF6z2tQM1VhNQAwu
-    JPIVG+9HOCJg63SJMA+YB6FaX9qdmT8tBtpVLuiOskNm2koxAVapi9uiSQTYO/0wPxNWwS
-    0tNKSDFeovgb2R5WKLgaWDtawv+weqRQbnD9tkORJV0qL1Znw+7oT3pQvd9RSC3jpRD4t3
-    bP2wTGHf0cjuumELHtKL+KvsTYQYepyF9JQCZdhaDvm2J6DZxhHtWxvuJecJ+BZ6YEXosF
-    gOkj8hh7r9PUQ3os5YefyQLqXNrf9zTI832pMvPQy3p8WhaKfgzuf0rkju+w
-X-ME-Proxy: <xmx:C0ERa_98XKq2JlaUgCpFd2esaACQJDLQOiLZceI5t5JwnXP0Gn0yhw>
-    <xmx:C0ERa538s6LeolcPa7jlFiVzBIZ4OyDbh43sCgeKj78pEnxoi9hNhA>
-    <xmx:C0ERa3n0SrqaJchgpCZOXS2IGKp3DDEp3j2zgCiTVNDkAazi9scRvA>
-    <xmx:C0ERa__jvoA5OZdVCBolPhi4bM3WxBKX4QtKsdn09eobnTVN-P-GMw>
-    <xmx:C0ERa4KXzhqitwNZDOOK_lyQf8UoINdRkDN-RhQzHU4CiwVoM9LfT-cb>
+Message-Instance: m=1; h=sha256:ngZotZKCL9YRCm5TOh0CtRoD4WZwBSR7xRgCNlgn9x0=:1bx9DN5MPD6KYnS8N52UakPtZzdAPuWKsdEJ7CtASHg=;
+X-ME-Sender: <xms:DUERayKAI_z-Wf1HWayiz94nQp4Zb-v7ToFzV6t54-xo313piQbGNQ>
+    <xme:DUERa7PRRMPmraCrIczVA8GlrR4YrwsoJeHsDdcmmdzULIDG5vfcHorWdGLGfwuYQ
+    oe2lq0MzGf9w5pzo35my57DykpVE6CRf8-TOYsNe8ZdInn5zOGKRRIh>
+X-ME-Received: <xmr:DUERa1rwP7qZ2jIqqfuf-43pcnyDwQYI-lEZYc2XUTt34mLXpFJc3z1rfs2EjQasCIjA_1xh0Z1biGjPU7LKooazL0M2ZMXc7SQYmw>
+X-ME-Proxy-Cause: dmFkZTFaqfGs/I9+aDB3VGN75CXN+21ZsrXE+S5U92AhYCcUDc+p3ecpWk0vBZZPe/Wkea
+    sGtxtkdG3nJLC52yNTrCO0JOlwIVPI0Tl6O4UvUfBZqt47PXHBmrDAmihqZqClW9020Y7V
+    reGMmlhlHY0YdjN0eOigOehSEZTMOw0xh6KoOr5xW7At0yHz0cZafM9wto5/EXnPUeZknn
+    m9ZRlqOAdkjhVpKrZwLN1SUVzlT/JB2qYy0gvJ7nqSVoTsaRBWoFQdYcopaCGs/OQTwZMW
+    5Gxqbs2jgfPog6iVlaoREQ3/1c16D7ik+MaFRo4VwFfOT+rB9LiP2sItWl5NR04CYUL9LK
+    JUk594Asyvg/H/kyOz/7B/xv0nNRD2Cwquhl2wTcrm2IURwaKVhugD7A7oydm3rgUQ3S3C
+    UPJAYREC6MCB88//cNV/OvfhB4dRKORIs2vKkDpH96sKflc4gcGVC/y4DUtTLzLcn7H53N
+    lIe8yl6eDqwb2i2igfQuEVHbRBo+wkUxzFR9KIip82idkSyVcHHhmqYk88Mj56LKPZ4vnn
+    7jA+2Ndwr3+tMGEJ6enGoKRe2NjLQq65cCydECKKi/5dOOWzQeEgYRG0OoEukke7wxreib
+    Vn0vpS4XxH1zGLM9/XHnEfc/slT8RMGB6siGZFFBnZdvCiM3IWeXfEZoOKOw
+X-ME-Proxy: <xmx:DUERa1F4_LD9NpdIGv0mz7xjTPB36Uid-_NyGqzuDucCGzW5_r4Z_w>
+    <xmx:DUERayK8lHafcoy0uM-KzQ9mElCb2v5RgZRpHzPJnKDAeFms1ZR4xg>
+    <xmx:DUERayg_93OmXWciT9sAR0Vl9ytF0hxHclNO6s4XWhYjkwIhp8vCgA>
+    <xmx:DUERa04sqJZOqrECs10gj20oKT66spU9pIRCRV1zP0iNm2v5x6G9pg>
+    <xmx:DUERa8LuA2AsVF3AucjLCWgu8MFGIx5cQ1oFpknkifDvlhw9QMLWj7_C>
 Feedback-ID: i47b949f6:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 05:14:34 -0500 (EST)
+ 3 Dec 2026 05:14:37 -0500 (EST)
 From: Janne Grunau <j@jannau.net>
-Date: Thu, 03 Dec 2026 11:14:07 +0100
-Subject: [PATCH v3 3/5] rust: drm: gem: shmem: Implement
- prime_import_sg_table callback
+Date: Thu, 03 Dec 2026 11:14:08 +0100
+Subject: [PATCH v3 4/5] rust: drm: gem: add an is_imported() accessor
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -122,7 +121,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-rust-drm-gem-shmem-imported-sgt-v3-3-8ca393e83e20@jannau.net>
+Message-Id: <20261203-rust-drm-gem-shmem-imported-sgt-v3-4-8ca393e83e20@jannau.net>
 References: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
 In-Reply-To: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -141,217 +140,71 @@ To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
 Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
  dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev, 
- Janne Grunau <j@jannau.net>, stable+noautosel@kernel.org, 
+ Janne Grunau <j@jannau.net>, 
  Deborah Brouwer <deborah.brouwer@collabora.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8621; i=j@jannau.net;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1820; i=j@jannau.net;
  s=yk2025; h=from:subject:message-id;
- bh=7LcbK1faKa2K/71/CNojDk7ZTze9zbew+WQnx0EzXJg=;
- b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmxBRwbe1LhXOqtLXx3+svT4jQ26C6R+tdamNZc99t+RL
- jX/nc2EjlIWBjEuBlkxRZYk7ZcdDKtrFGNqH4TBzGFlAhnCwMUpABMp+Mzwv14sRzHiwM6HgW0r
- olT9l+iLzzU9Oee/97kfFjPnMd2d5cDwT2f+f9/iGJdG4/KfHRNbvyaXeeae1oo8uVLAU/ifeYU
- eAwA=
+ bh=xshlJWd/u0/ShZcxh+KU2OAY3Ta3Ro3vrgMticrbvzo=;
+ b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmxBR8bty+ZfnHx0Y3nXMdEPrN+C7rK/NP/asy7qbm5kl
+ Fkc362gjlIWBjEuBlkxRZYk7ZcdDKtrFGNqH4TBzGFlAhnCwMUpABO5u47hv0dsvlDUuvkCjeZ8
+ N26kMvG8Do5Oe2Xq5a4z9d9m80L7OkaGm8FL/8RsX6W79OG5M1bfLH43Gz7RPLnWzL4/TGW22pU
+ SZgA=
 X-Developer-Key: i=j@jannau.net; a=openpgp;
  fpr=8B336A6BE4E5695E89B8532B81E806F586338419
 
-The C drm_gem_shmem_prime_import_sg_table() helper function uses
-`__drm_gem_shmem_create()` to create shmem objects. In the absence of a
-`gem_create_object` callback this allocates just a `struct
-drm_gem_shmem_object` resulting in buffer overflows when using it as
-Rust `Object<t>`.
-Implementing the `gem_create_object` callback for RUST DRM drivers is
-not sufficient as `__drm_gem_shmem_create()` uses `kfree(obj)` in error
-paths. This is unsound if the DriverObject contains fields with
-non-trivial `Drop` implementations as noted in [1].
+From: Sami Tolvanen <samitolvanen@google.com>
 
-Imported BOs have no userspace creation arguments, so extend
-`DriverObject` with a `create_imported(dev, size)` constructor and
-implement it for Tyr's `BoData`, Nova, and the in-tree KUnit driver.
+Drivers need to check whether a GEM object is PRIME-imported.
 
-Tested with the asahi downstream driver.
+Add BaseObject::is_imported(), wrapping drm_gem_is_imported() through a
+C helper shim.
 
-Link: https://lore.kernel.org/rust-for-linux/20261118114102.490384-1-aliceryhl@google.com/ [1]
-Fixes: 80df573af9ef ("rust: drm: gem: shmem: Add DRM shmem helper abstraction")
-Cc: stable+noautosel@kernel.org # no in tree users
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Co-developed-by: Sami Tolvanen <samitolvanen@google.com>
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
 Signed-off-by: Sami Tolvanen <samitolvanen@google.com>
 Tested-by: Deborah Brouwer <deborah.brouwer@collabora.com>
 Signed-off-by: Janne Grunau <j@jannau.net>
 ---
- drivers/gpu/drm/nova/gem.rs  |  4 +++
- drivers/gpu/drm/tyr/gem.rs   |  4 +++
- rust/kernel/drm/driver.rs    |  2 +-
- rust/kernel/drm/gem/mod.rs   |  9 ++++++
- rust/kernel/drm/gem/shmem.rs | 71 +++++++++++++++++++++++++++++++++++++++++++-
- 5 files changed, 88 insertions(+), 2 deletions(-)
+ rust/helpers/drm.c         | 6 ++++++
+ rust/kernel/drm/gem/mod.rs | 8 ++++++++
+ 2 files changed, 14 insertions(+)
 
-diff --git a/drivers/gpu/drm/nova/gem.rs b/drivers/gpu/drm/nova/gem.rs
-index 2b6fe9dc0bfa..2e17422e76f5 100644
---- a/drivers/gpu/drm/nova/gem.rs
-+++ b/drivers/gpu/drm/nova/gem.rs
-@@ -27,6 +27,10 @@ impl gem::DriverObject for NovaObject {
-     fn new(_dev: &NovaDevice, _size: usize, _args: Self::Args) -> impl PinInit<Self, Error> {
-         try_pin_init!(NovaObject {})
-     }
-+
-+    fn create_imported(_dev: &NovaDevice, _size: usize) -> impl PinInit<Self, Error> {
-+        try_pin_init!(NovaObject {})
-+    }
+diff --git a/rust/helpers/drm.c b/rust/helpers/drm.c
+index 65f3f22b0e1d..8cf3ca7aeeb2 100644
+--- a/rust/helpers/drm.c
++++ b/rust/helpers/drm.c
+@@ -16,6 +16,12 @@ __rust_helper void rust_helper_drm_gem_object_put(struct drm_gem_object *obj)
+ 	drm_gem_object_put(obj);
  }
  
- impl NovaObject {
-diff --git a/drivers/gpu/drm/tyr/gem.rs b/drivers/gpu/drm/tyr/gem.rs
-index 3bf3787f5c3f..4b61bb04c845 100644
---- a/drivers/gpu/drm/tyr/gem.rs
-+++ b/drivers/gpu/drm/tyr/gem.rs
-@@ -48,6 +48,10 @@ impl gem::DriverObject for BoData {
-     fn new(_dev: &TyrDrmDevice, _size: usize, args: BoCreateArgs) -> impl PinInit<Self, Error> {
-         try_pin_init!(Self { flags: args.flags })
-     }
++__rust_helper bool
++rust_helper_drm_gem_is_imported(const struct drm_gem_object *obj)
++{
++	return drm_gem_is_imported(obj);
++}
 +
-+    fn create_imported(_dev: &TyrDrmDevice, _size: usize) -> impl PinInit<Self, Error> {
-+        try_pin_init!(Self { flags: 0 })
-+    }
- }
- 
- /// Type alias for Tyr GEM buffer objects.
-diff --git a/rust/kernel/drm/driver.rs b/rust/kernel/drm/driver.rs
-index f6db91e81e79..7e8e842421a4 100644
---- a/rust/kernel/drm/driver.rs
-+++ b/rust/kernel/drm/driver.rs
-@@ -118,7 +118,7 @@ pub trait Driver {
-     type RegistrationData<'a>: Send + Sync + 'a;
- 
-     /// The type used to manage memory for this driver.
--    type Object: AllocImpl;
-+    type Object: AllocImpl<Driver = Self>;
- 
-     /// The type used to represent a DRM File (client)
-     type File: drm::file::DriverFile;
+ __rust_helper __u64
+ rust_helper_drm_vma_node_offset_addr(struct drm_vma_offset_node *node)
+ {
 diff --git a/rust/kernel/drm/gem/mod.rs b/rust/kernel/drm/gem/mod.rs
-index e1ebad77ebe2..e01b8311dd89 100644
+index e01b8311dd89..8cedfabe712b 100644
 --- a/rust/kernel/drm/gem/mod.rs
 +++ b/rust/kernel/drm/gem/mod.rs
-@@ -98,6 +98,15 @@ fn new(
-         args: Self::Args,
-     ) -> impl PinInit<Self, Error>;
- 
-+    /// Create a new driver data object for a GEM object that is being imported
-+    /// from another driver (e.g. via dma-buf).
-+    ///
-+    /// Imported objects are allocated by the importing helper, which only
-+    /// provides the device and size. There is no driver-supplied
-+    /// [`DriverObject::Args`], so drivers must initialize the per-object
-+    /// state without those arguments.
-+    fn create_imported(dev: &drm::Device<Self::Driver>, size: usize) -> impl PinInit<Self, Error>;
-+
-     /// Open a new handle to an existing object, associated with a File.
-     fn open(_obj: &DriverAllocImpl<Self>, _file: &DriverFile<Self>) -> Result {
-         Ok(())
-diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
-index 264ab188f77d..d6977673e21a 100644
---- a/rust/kernel/drm/gem/shmem.rs
-+++ b/rust/kernel/drm/gem/shmem.rs
-@@ -32,6 +32,7 @@
-         SysMem,
-         SysMemBackend, //
-     },
-+    page::page_align,
-     prelude::*,
-     scatterlist,
-     sync::{
-@@ -345,6 +346,67 @@ pub fn new(
-         Ok(obj)
+@@ -187,6 +187,14 @@ fn size(&self) -> usize {
+         unsafe { (*self.as_raw()).size }
      }
  
-+    /// Create a new shmem GEM object from another driver's scatter/gather table of pinned pages.
-+    ///
-+    /// This is a Rust re-implemetation of `drm_gem_shmem_prime_import_sg_table()` to avoid
-+    /// creating and destroying `Self` in C code.
-+    /// This function imports a scatter/gather table exported via DMA-BUF by another driver.
-+    /// It should be only called via the &drm_driver.gem_prime_import_sg_table callback.
-+    extern "C" fn prime_import_sg_table_callback(
-+        raw_dev: *mut bindings::drm_device,
-+        raw_attach: *mut bindings::dma_buf_attachment,
-+        raw_sgt: *mut bindings::sg_table,
-+    ) -> *mut bindings::drm_gem_object {
-+        // SAFETY: raw_attach is a valid pointer to `bindings::dma_buf_attachment` created
-+        // by `dma_buf_attach` in `drm_gem_prime_import_dev` the only caller of this
-+        // callback.
-+        let size = match page_align(unsafe { (*(*raw_attach).dmabuf).size }) {
-+            Some(size) => size,
-+            None => return EINVAL.to_ptr(),
-+        };
-+
-+        // SAFETY: The DRM shmem helper only invokes this callback for a registered DRM device of
-+        // type `T::Driver`, which is `Self`'s driver per the `AllocImpl` impl below.
-+        let dev: &Device<T::Driver> = unsafe { Device::from_raw(raw_dev) };
-+
-+        let new: Pin<KBox<Self>> = match KBox::try_pin_init(
-+            try_pin_init!(Self {
-+                obj <- Opaque::init_zeroed(),
-+                parent_resv_obj: None,
-+                sgt_res: ManuallyDrop::new(SetOnce::new()),
-+                sgt_lock <- new_mutex!(()),
-+                inner <- T::create_imported(dev, size),
-+            }),
-+            GFP_KERNEL,
-+        ) {
-+            Ok(new) => new,
-+            Err(e) => return e.to_ptr(),
-+        };
-+
-+        // SAFETY: `new.as_raw()` is guaranteed to be valid by the initialization above.
-+        unsafe { (*new.as_raw()).funcs = &Self::VTABLE };
-+
-+        // SAFETY: The arguments are all valid via the type invariants.
-+        if let Err(e) = to_result(unsafe {
-+            bindings::drm_gem_shmem_init(dev.as_raw(), new.as_raw_shmem(), size, true)
-+        }) {
-+            return e.to_ptr();
-+        };
-+
-+        // SAFETY: `new` is an initialized `Self` never moved outside of this function so it is
-+        // safe to initialized `drm_gem_shmem_object::sgt` with `raw_sgt` as expected by the caller
-+        // of this function.
-+        unsafe { (*new.as_raw_shmem()).sgt = raw_sgt };
-+
-+        // SAFETY: We never move out of `self`. Ownership of the allocation is transferred to the
-+        // C side.
-+        let new = KBox::into_raw(unsafe { Pin::into_inner_unchecked(new) });
-+
-+        // SAFETY: `new` was just produced by `KBox::into_raw` and so is a valid pointer to an
-+        // initialized `Self`. `obj.base` is the embedded `drm_gem_object` the caller expects.
-+        unsafe { &raw mut (*(*new).obj.get()).base }
++    /// Returns whether the object's backing buffer is imported from another
++    /// driver.
++    #[inline]
++    fn is_imported(&self) -> bool {
++        // SAFETY: `self.as_raw()` is guaranteed to be a pointer to a valid `struct drm_gem_object`.
++        unsafe { bindings::drm_gem_is_imported(self.as_raw()) }
 +    }
 +
-     /// Creates and returns an owned reference to a virtual kernel memory mapping for this object.
-     #[inline]
-     pub fn owned_vmap<const SIZE: usize>(&self) -> Result<VMapOwned<T, SIZE>> {
-@@ -395,7 +457,7 @@ impl<T: DriverObject> driver::AllocImpl for Object<T> {
-         prime_handle_to_fd: None,
-         prime_fd_to_handle: None,
-         gem_prime_import: None,
--        gem_prime_import_sg_table: Some(bindings::drm_gem_shmem_prime_import_sg_table),
-+        gem_prime_import_sg_table: Some(Object::<T>::prime_import_sg_table_callback),
-         dumb_create: None,
-         dumb_map_offset: None,
-     };
-@@ -625,6 +687,13 @@ fn new(
-         ) -> impl PinInit<Self, Error> {
-             try_pin_init!(KunitObject {})
-         }
-+
-+        fn create_imported(
-+            _dev: &drm::Device<KunitDriver>,
-+            _size: usize,
-+        ) -> impl PinInit<Self, Error> {
-+            try_pin_init!(KunitObject {})
-+        }
-     }
- 
-     #[vtable]
+     /// Creates a new handle for the object associated with a given `File`
+     /// (or returns an existing one).
+     fn create_handle<D, F>(&self, file: &drm::File<F>) -> Result<u32>
 
 -- 
 2.56.1
