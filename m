@@ -1,95 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299078;
-	b=Ztl+B8JMx8ThMbmOUczYiyqICTVlF4QMYmfS2qUxSLYcXhUhQ1R4LVTqrQFLCJtemOoU
-	 uiFHiUEkb2dxzTsgSjbIkP4K1P/P3r1ox1WgAbRB3M5uMMYsWYszYaL8YYJr567fnMCJ7
-	 fNEKwwL81pLdocxxCEi7gIOyFP+KfnkPjOY3UBszq2yHoP5Ba8iujqPdgmC39EnAtFbcp
-	 e1UkVX1RyWADemb3+elN/DNlwe0UwkdqXBHItDuzquSJja8Mn2RQfRlLAgShz8H9zBnx9
-	 aD7+P3iedDlNSU7la4uHpY5//qJUnY2EDN1EskAMl4j2T+8JnNIcQIN6b62OeLWs27Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299078;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796299290;
+	b=IPxrMkDTbEL2cM/DYTVUXaE2J4PihhSdj53TQmIQLXOD1N+gyZoxtizsUG9n2+3V5/1F
+	 7SJTfRapFy66Qv3MriBn6gtm+gJ+qSXBfg/5XUR8TEmcwMMx7dvFZ2MKcjAOI9iBqJmf6
+	 GY0oG2S5WeHgsQHEjAnAn2o8EJ6JwOJ5CnUUJ08/zXe8gMZ6cvkdNsJv5cRHjLSvgEWB6
+	 Cbk+YCGZiy0VyWoZHsmQtcoRBXcF/wB9viDsxiEF7+C1OruYpUQ2ANx8exNVOAP3dEDks
+	 Ebvz8CHg0qSkeYupgdP4NFdktvQ4y/o1zl0zZmXgYnYwX287rRYydFWockuh7sZlu3A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299290;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=izwiBWMWgoKNFIYq3WXZR60ZX29re34P+oxSHyqfTQI=;
-	b=RqGtzEh+75gBzj4SnQrA5DoDCh+AEHOcDDx+k2ugqpLGnFo971K9v1HY7dSH1GNusTVo
-	 iu+PTpPuqThl9Q6XTn0ytGR8IbZPXdEdWaFKfHunSZGw4QPhoJZBugDtVq+CUMnvJaEZA
-	 shhI+Bmtm6t1HvD0lrHs0AxPtcVGJ5F6rSJmITkRjmEBVcDmNc1u+bVg9anYsisi3cFxR
-	 aTHbmytU60EHLuj496gKrBokgKPoSPaxuU1JNhtoWdZjRPhDV7kyoBtzJUnu768vhMIJ0
-	 g8A0zbp6JYxyHOu++KHG+rQ3dZiRsNkAutI7ItVcASSdJJkRVZR0SQkab/4hYWZp+cQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=odP0+AFfVMk5ZNc14iNrAUVSLJ5NSi15a91F3X7Ek/I=;
+	b=yNe+myTL2VdJZvt8sr1XKYakuUjTZrV3XXSQTDFYQHUBOogZSi/lf8Pw+UN9VnsR2A4l
+	 Ij3sUiqKmLNErXKseCXUNDDWT9CncaEMeucQmkZYNry5/BBAsLmsrUr6VXE5qHAxw6m8Q
+	 P4AHZpIMo7blEFThogGqFmm8/csntZXZuAa8n5LjMGxLjR7Nn1Tfrg9Bl0aRxx5miF2AC
+	 14uzX+CfNLSMADknJaLhPX2a1VSQT8ifZQK4/LWu24+MxnU0w+eROO3Yogz6YD7PWcVia
+	 Mgq7S/pPWZ1XA9FbwTkDxqZ1OPBYpG2Q3CTkAPJY8P2edNK7vGgJRzdQ/K51gk2Xc8A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sqM3syOg;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXKEAeXy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DF2606A335
-	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 11:57:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91DF2606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B40A2606A32D
+	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 12:01:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B40A2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sqM3syOg
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3ae691283ecso519588a91.0
-        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 03:57:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXKEAeXy
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3afef63434bso957261fa.1
+        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 04:01:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796299288; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pQ80wRrC1QDkx7+Qm7fNlf8/at+ugB/D3XeNhaGTKbk6cQpMbbbaUbh6UVoFI/Rbig
+         HGNYDHPn1+bNCdeY8ojhFO7tk8Fiyr5OO9XA8oxlmyTbvhbYydh1b1BKgYdaj7vuvZ2k
+         Br3vkxngpMUdbsjB1VJuGvE9ZH4D8ABpnXhmVURiFMak7SlU8C2ssFK8brpYZFniyigr
+         pF9K27sxnKbXLsaWttdBtduQNeR2P9VzpeIaIFzhkYH6YPmX8VWQP9eYzf9D/Ir8Hp42
+         BkwU1Qlvh8YzUIanB1FAzEWTb49iWyrk0LgzMeZvtlynf4cq2a1C+9Sx45as4qfMg1Q+
+         yCDg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=odP0+AFfVMk5ZNc14iNrAUVSLJ5NSi15a91F3X7Ek/I=;
+        fh=Z5augeZTJn9fC7HyE/kHDz/M40geWVPywRWj5HmCncI=;
+        b=Pz4TeokVAt4rB8q7vk7uSKvp21VxaMqd8HFxLPY0dsHTlZ+ER3RCkmvaI/bgQj8RnH
+         ff4V0L9ayAEzOHJDDXew5BG2McWlVaiCCB+8XS0OamAVSolJHMZ59rsY5Aiq3nY9JBNI
+         uw/xQmwLmZImv+c4fnomZEI6EdUi5sVRoUgk7eDouQuBWKuNn2Yt2KTQBZU4i9ykYtkC
+         AkYwupb8crbDwvXgRXuntNcgj4Lklc/9rErS1tcrkEdzGNTgmKTyUSUYKcM1cze/TzhR
+         R3+kZ7a0A3J8Los5qPha8WflArrDaJah9jRcOz0/4N3Ew9OXNfR0o5DZRJ/L3zwBx2zq
+         3sgw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796299078; x=1796903878; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=izwiBWMWgoKNFIYq3WXZR60ZX29re34P+oxSHyqfTQI=;
-        b=sqM3syOgyEH4Rp5eBK7POrWQVcwNhLMbJOe0hqqlYd0r/uK8HFiiokLS5D03D+Dart
-         duJRg+IF9JCOiXmGOOY6T7J/364NzkkVMN6UrH0OIYHWxXCz7kaKWlA0sIKQZW6CelS2
-         GHzdB971eZkyNxLl6lgdi9k0AyCJJHtxOsQFQrvsc0yRIRnWcZIAlI0o6WfZSD+25pWr
-         r3fkMFRGpZVfZog8vrZ8QIHfQX+MSpDxVcGYuswpB8aZp9zuM8ypAG6eQNKPoONJUph7
-         kq4swCgWzK3KqT4als+aGYQVeHYJn9MxkRVACDA83rq+lieWB8kORvigzcl+0f5ENF2O
-         6nHA==
+        d=gmail.com; s=20260707; t=1796299288; x=1796904088; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=odP0+AFfVMk5ZNc14iNrAUVSLJ5NSi15a91F3X7Ek/I=;
+        b=dXKEAeXy9hb3BAN+zCHC1L5s02KaVRiNhfJq5phN9IDQoGrg8BvQMlJ4ShoFcOrJzz
+         J6M0X2cSx9QPdHwEusSGbMZATmrdFs4hos9qb3gmelIRAtJKrP1DkRmInELYI49EaTu2
+         7T1DD3miYwOakVNzAGNU9i2DhoHr3ja5Efs0F2pEvhw53y60Y6N+tzHnmBzh+sDmeX3C
+         EDH5qs1ivNLlbAdSA9lKZoHWKzQIffvJQFdBhYwR34yWEOZ+RiZERFsHbAPWNNPD2iWi
+         UKCGewhIzTu/tVZ+1dDjGvPfoZEEl0l1dLMXrGq4tbaBh5nbZEqHPogfOGaA5kGUD/l9
+         HMmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796299078; x=1796903878;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=izwiBWMWgoKNFIYq3WXZR60ZX29re34P+oxSHyqfTQI=;
-        b=cNW4h62KjnOWFjX241mHgx6Q6hhJ7/Lsv9RfQhDVlKNZu1pum7gDItSrRW1B8MpvMg
-         c0oJE0BZvhExo49fjjPLEL+0NuY/vGzQeX8a0saiVO+S+P07f645xoFWO+mwb2LEzBV7
-         4i2+ykrJ5g009ErCJ7eKe45Knx2zXvYAKZIUyMnCO9PyLcN//rCsv11X2KZfDV2QIE9O
-         Al8Z501y6GHT3jXw1hDldrrcmixP8TqGepF91t4ugiSD/akoiXA1ZYoMntAwPbsJIfV3
-         Luc2z6Smcbc60B6BViDeK5a8bQrKZP0EvzbRE6wsJUDIw+Jukhl5LIMp7mOj2FpUSMSv
-         eAqg==
-X-Forwarded-Encrypted: i=1; AL+hErH9mmcphHUwSqn3o0VtCjv/6WMhsfUWWRKIvBSz6pxxd6iWZyGPJErpWqd0y9JRyTTAhzcwVbRA2turkuTusA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/xG5Vb4YjThAONbUQXIUNs60wdiKUaEst7kh9cfB6tySS2Nsjt
-	HSFgq2vaHXrX7EfC3xfmJ85R+R4o3w2zkxv81A1iB0BZMnM/r29iC2sahsNXtM4f
-X-Gm-Gg: AZFdTZe3WQqlH0/lnVZwCTTKg/bRzVWtzMjxP4MjakvpBKJggFn0GR74/tZ5K3aS/+J
-	nxj/CuDzwIvmPm+z6F4qRyFRFswLppgOL0gn3wc6SSt3FWZGQm6wKA64nijbI0HrJreI/cKjVFf
-	J2SPoVsGL9prM0aWan5vJ3sXAUa7K1E32zfZF0O3lOs1uXWDHQe/onk9eOXYS10FXuk+qWZXIiv
-	VLk3Jq1y43DujB4eu6khsfkYHcpJut4KGqPmgVkzDJIFTylFupzHc+ykzWkxJdr2SAZU8B7bD/2
-	wPWrmY7v4afjJlw9u1E8LX04Gwui6hKQv4ZJhgqx1ddmuxYK7L+j4hRmoOicHbd7UaqmMNUe1I4
-	AVcDjl5CDbEL+0HXVMpEXuGgltdK1dWWbdRvqWaPxUyFWkO2LgUXsSclEgQ/pNCrIjHZzRdTlQt
-	J93ZdNUeO+FOXy4ETGkwC5/mahXUJfBAAX4BSso/FsynmIMPlqLyrSAMkHw8GN1pxgM57JlaaFg
-	MB72XyG6BpoNIdLE09vSqlyPlADm91L19f4GSD3ZubFqK7rUeZXnDza7j49XSccelxPMyu5C6dI
-	VMkkSIoC0GcdIxQlh97rxmZ7A0qWQ3Q3117eag+AEuEayJPoPUtRzmMmKTDnO1MhUCVC9mf8hH+
-	fXbF0vecIrLmsV5uvQrqxwGbF
-X-Received: by 2002:a17:90a:da8e:b0:3b3:bcc2:6f8a with SMTP id 98e67ed59e1d1-3b5cb75e82bmr1154778a91.35.1796299077711;
-        Thu, 03 Dec 2026 03:57:57 -0800 (PST)
-Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.134.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b7c6513sm33668607a91.4.2026.12.03.03.57.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:57:57 -0800 (PST)
-From: Poil Zero <poilandgginchi@gmail.com>
-To: Andreas Hindborg <a.hindborg@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>
-Cc: Boqun Feng <boqun@kernel.org>,
-	Yingjie Wang <x-professor@outlook.com>,
-	linux-block@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] rnull: reject device size overflow
-Date: Thu,  3 Dec 2026 19:57:42 +0800
-Message-ID: <20261203115742.384873-1-poilandgginchi@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796299288; x=1796904088;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=odP0+AFfVMk5ZNc14iNrAUVSLJ5NSi15a91F3X7Ek/I=;
+        b=XlL7RXfEgMMd1TGNS/5iFglKeZn/BQiSjz0pohuwBWC/Pzt1LImGFY849Zx431/RSN
+         dL7mHLDysPNglPY8GZ6r3642o++2dDpCu0Hxz1VjiFt85UO2mnMucNe4V+bMco0DNSCg
+         QOOvszcGWALWHIJMM3GutgkIVdoqqvSlVk9weB+MvIVKRp15L3hxXtn7VEWLvc7nWEX/
+         A19KiDSZPcBiwXIb+6Ym6PxiK1yG0fiqLrODBAL0BQ/0VOXoFQv+Z/W4Y4AwpHwcrzHG
+         HRP6zzdGqsL5OcAN2btyL69RzYXNlgyZymH3QzTQzfHNrvfPpJTtc6eHr5ZvUKAuZSzq
+         j27w==
+X-Forwarded-Encrypted: i=1; AL+hErF5Se/SZ5IH1twQVkE+3pIGLrUFIOGAkKpeLbGwetOQ8+6vpAdp0i0h0SPLxAarly27IiWNHTJZRUQGszBacA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8LbwZ0gP7GO0cWAU1wCMZzulWbjqO1YhY8Er1oq07rcqIN8EiB
+	+KxU1/yzBnw6fo80wIs8jaYNWFFcHKe37vHELKGoNkB7wy2VdJj43kFi0CNuuOu+SXQbrKOMg06
+	KQnsLA/h+4NsLd3G03ykIpj6nwEBanIw=
+X-Gm-Gg: AZFdTZdvugeHEOGS7UAGqfzD3pVj1RVmvfEX+1UT73sL8HOnaIr7ZMLf6vkUT+KKcbw
+	xDBciZdWiUnkoYX/Bt8uM1BkwkX/+v1YU3F0bH0QA+RJehkTzXW1NV2/VoVCqSgMX41iKiALHRJ
+	NK+xMrjtIiSr8cQlhgIMSiyY7HrquTotKgk6bkH92PChZI7vAGW8PpydtfYVJ3ds13gHl+JVlnO
+	3KU/eJ7KmWUYJDfhd+nbQg95bqKVsk6kQqBd1s+SxD/T7MNnNaimjEpvBH8FFGpfqJAyZcR1HeT
+	/2pHe9b46klIvcjTpB+UmXlv7kHJE7o6HfpnWl8IyvPSk26y2mfrvZJUVQbb4CFs06NJPIY+gdb
+	O8GeSUKKWPTKiaVZuY8IntgqgyX13jpXqo9+eoQjoxjLVhwLv99QbXPlQlG6YFaNd1/doUMV/UN
+	mEvzBooGQAgqI/xx15GbqqbFWahrB6kKEYzLOtaInbFSqP72SDsSJzRIRf5UValmpVTK+O4N/Xw
+	Dv8PFiuHx1AJ01nl6Mdg83lxrhPbwMEwrRqbSxt/4HrXhYRCDNUy75uRShAcehHqu6LkrMfPuDE
+	TENJHs58MOsPX41Dxq4=
+X-Received: by 2002:ac2:51cf:0:b0:5c1:57ce:d4b4 with SMTP id
+ 2adb3069b0e04-5c37afa9cd9mr631991e87.2.1796299287666; Thu, 03 Dec 2026
+ 04:01:27 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -99,101 +107,58 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+ <20261201165508.39336-2-muchamadcoirulanwar@gmail.com> <axFJKXaMzzkLcdXv@ashevche-desk.local>
+ <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com> <axFUz_LkQH-VHc8N@ashevche-desk.local>
+In-Reply-To: <axFUz_LkQH-VHc8N@ashevche-desk.local>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Thu, 3 Dec 2026 13:01:13 +0100
+X-Gm-Features: Aa3M54p1o2XI7CtpM4yrIGw5XrbZ9R1HK51Oaht-zslwxQ2Q7ZsZAwMRpqD8E3M
+Message-ID: <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
+Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
+	Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>, 
+	Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, 
+	Mark Brown <broonie@kernel.org>, Joshua Crofts <crofts@kernel.org>, 
+	Markus Probst <markus.probst@posteo.de>, Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The configfs size attribute accepts any u64 value in MiB.
-NullBlkDevice::new() converts it to a count of 512-byte sectors with
-capacity_mib << (20 - SECTOR_SHIFT). Bits shifted out of the u64 are
-silently discarded, so 2^53 MiB becomes zero sectors and 2^53 + 1 MiB
-becomes 2048 sectors. Smaller values can also exceed
-BLK_DEV_MAX_SECTORS and are clamped by set_capacity().
+On Thu, Dec 3, 2026 at 12:39=E2=80=AFPM Andy Shevchenko
+<andriy.shevchenko@intel.com> wrote:
+>
+> IIRC Linus T. is grumpy about unreferred links (links that are need to be
+> clicked and time potentially wasted to understand why the commit message
+> contains them).
 
-Reject sizes above BLK_DEV_MAX_SECTORS / SECTORS_PER_MIB in the
-configfs store before updating the saved size. Also use checked_mul()
-and check the resulting sector count in NullBlkDevice::new(),
-returning -EINVAL if either limit is exceeded. Validate capacity before
-allocating the tag set or queue data. This prevents a device from being
-created with a wrapped or clamped capacity.
+I didn't understand Linus' emails back then to say we shouldn't have
+unreferred links at all anymore and thus to have to put extra
+sentences in the commit. From what I recall, it was about having Links
+that do not add information (in particular about the msgid ones
+because they could be located in other ways), and the one here in the
+patch does add context.
 
-Apply the same overflow and capacity bounds proposed for C null_blk
-in the linked patch by Yingjie Wang.
+In any case, it is not really unreferred here -- if I see Link after
+Suggested-by, then I usually understand it is the Link to the
+suggestion, just like a Link after Reported-by is about the report.
+But, yeah, the order should be swapped.
 
-Fixes: d969d504bc13 ("rnull: enable configuration via `configfs`")
-Link: https://lore.kernel.org/all/20261201140214.346038-1-x-professor@outlook.com/
-Signed-off-by: Poil Zero <poilandgginchi@gmail.com>
----
-Applied with git am --whitespace=error on v7.4-rc5 (fe6ff8d5d675).
-Build-tested drivers/block/rnull/rnull.o on x86_64 with LLVM=1,
-CONFIG_RUST=y and CONFIG_BLK_DEV_RUST_NULL=y. The standalone capacity
-conversion model passes all nine tests, including the block-layer
-limit and u64 overflow boundaries.
+And, of course, links should be referred when possible, i.e. I am not
+saying we shouldn't add references like [1] -- I try to do that all
+the time, but I don't see why we would want to add sentences to many
+commits just to re-state what the tags already say...
 
- drivers/block/rnull/configfs.rs |  9 +++++++++
- drivers/block/rnull/rnull.rs    | 20 +++++++++++++++++++-
- 2 files changed, 28 insertions(+), 1 deletion(-)
+> Yes, it can, but there is an assumption that any Suggested-by has to be
+> accompanied with Acked-by (or Reviewed-by) the person who suggested somet=
+hing.
 
-diff --git a/drivers/block/rnull/configfs.rs b/drivers/block/rnull/configfs.rs
-index 34ef96fa125f..65bf87f96b1a 100644
---- a/drivers/block/rnull/configfs.rs
-+++ b/drivers/block/rnull/configfs.rs
-@@ -247,6 +247,15 @@ impl configfs::AttributeOperations<3> for DeviceConfig {
-         let text = core::str::from_utf8(page)?.trim();
-         let value = text.parse::<u64>().map_err(|_| EINVAL)?;
- 
-+        // `NullBlkDevice::new()` converts MiB to 512-byte sectors by
-+        // multiplying by `SECTORS_PER_MIB`. Reject values that would overflow
-+        // that conversion, or that exceed the maximum block device capacity,
-+        // instead of letting the device be created with a silently truncated
-+        // or clamped capacity.
-+        if value > super::MAX_CAPACITY_MIB {
-+            return Err(EINVAL);
-+        }
-+
-         guard.capacity_mib = value;
-         Ok(())
-     }
-diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
-index 13048cea8bb0..6e8b524f7296 100644
---- a/drivers/block/rnull/rnull.rs
-+++ b/drivers/block/rnull/rnull.rs
-@@ -51,6 +51,15 @@ impl kernel::InPlaceModule for NullBlkModule {
- 
- struct NullBlkDevice;
- 
-+/// Number of 512-byte sectors in one MiB.
-+const SECTORS_PER_MIB: u64 = 1 << (20 - block::SECTOR_SHIFT);
-+
-+/// Maximum sector count accepted by the block layer.
-+const MAX_SECTORS: u64 = (i64::MAX as u64) >> block::SECTOR_SHIFT;
-+
-+/// Maximum capacity in MiB that does not exceed `MAX_SECTORS`.
-+pub(crate) const MAX_CAPACITY_MIB: u64 = MAX_SECTORS / SECTORS_PER_MIB;
-+
- impl NullBlkDevice {
-     fn new(
-         name: &CStr,
-@@ -59,12 +68,21 @@ impl NullBlkDevice {
-         capacity_mib: u64,
-         irq_mode: IRQMode,
-     ) -> Result<GenDisk<Self>> {
-+        // Reject capacities that cannot be represented as a 512-byte sector
-+        // count instead of silently truncating the shifted-out bits, and
-+        // reject capacities that the block layer would have to clamp to
-+        // `BLK_DEV_MAX_SECTORS`.
-+        let capacity_sectors = capacity_mib
-+            .checked_mul(SECTORS_PER_MIB)
-+            .filter(|sectors| *sectors <= MAX_SECTORS)
-+            .ok_or(EINVAL)?;
-+
-         let tagset = Arc::pin_init(TagSet::new(1, 256, 1), GFP_KERNEL)?;
- 
-         let queue_data = Box::new(QueueData { irq_mode }, GFP_KERNEL)?;
- 
-         gen_disk::GenDiskBuilder::new()
--            .capacity_sectors(capacity_mib << (20 - block::SECTOR_SHIFT))
-+            .capacity_sectors(capacity_sectors)
-             .logical_block_size(block_size)?
-             .physical_block_size(block_size)?
-             .rotational(rotational)
--- 
-2.43.0
+Not that I am aware of, i.e. someone can suggest something, and then
+someone else implement it, and then a maintainer applies it.
+
+Cheers,
+Miguel
