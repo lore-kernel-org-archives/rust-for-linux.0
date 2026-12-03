@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796333930;
-	b=2ju4QFi81Z4I8lJEnYODLn0llLGkfQVmSFc1v93ywx7LYIqH0MO+AlexHqTOOmLBLla3
-	 4qsBOkcb20ZseiJq3FDhRQcRoQO7lFOPL2k32Awpijw1XQqhWFN8FbaQl0yHynxr+ANQW
-	 T3N2XMQSmNEUFhAfMMwckc5V0gs33UM20Gpuw2BMfOwL6vQkH0qAHC/bGHDsQMAAJ+7M8
-	 BkT5aRhX/I5t+n8qE+hGGAq4ZgoTVnjl+3AxKz6WrEvMpEAEjxuG45VjZcWRUOmAd1ndj
-	 RXoZz61qSI5a18U5WqX03i+vifjYY590LZ+HfMtmb2OoPIgJELjJXhFOcrEuBmyB8dQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796333930;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
-	 Autocrypt:OpenPGP;
-	bh=5AUlQJuHVuQUoAUTp5joDGn99XknjQAP/5KQivUNGsg=;
-	b=bta6lqbY3L0kuvz8MVVHNMyoKdR3SIoNvjSVRbbJXX64Zi8N3pVJuMwCxzcMmmxj6qwY
-	 BIjwIIpyBzgz2qa50AoGH0wpV6ZbLtn+eG6bl4DVqEktLta+HcoPNUT60+vg2SxvasQ9I
-	 eYC+1OikaA+KLCDfngKfroZrQhViL+Wt/EtaAy04Ru2Yj+G2V9xKXbSmuS+RmXkdyXOYd
-	 WQvs2VT0j8VpzvtymhE7nAIyBqMRdEjOXtcMrx7OPIiTKsl0IOCBrzb5UGZ/k3E3Rq3vp
-	 123CYHjKuUzGYR+zByvwVTE2OZSOp/CUyayjZQod+eHeNCn6PpFEiMYT5zEgA24Atzg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=S+DMtMNw;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.86
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796335751;
+	b=3wAgCPPd0ApltLcr28rZUae9wAtgh01XuIOaB+zS/4Nfl8GuO3uPvFmoMgdkSTL1fxHX
+	 zwnJkFBa3wfs4Qm5oEKTEF1TtiWmxB9czxso72iLeegIR04JT+HRzSWvFwQcOHZ2vCPjP
+	 S6MJALtMsubNgl1GXOZ/KQjWUdd/7OvcSQkf6ROsbSVyjW72hV/6K9x3w6FN8qDmJNSsF
+	 DTgx9W1+pKUKdy1u0bvAuxqcZiprrL7Epq+RoG1wf8xW0T7Xo/3/3nZTz0pt+Yiuzns3n
+	 vYv5IyWy93nFUpUuR67d6C6JZj1ZuynRgamH9dxacW9TaxtsOEdbE4VpZtvx9o/TH+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335751;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=wOwSJCq3o39cgLd3si5FHm/teXkK+WFgkA0Vpop1AFg=;
+	b=sijkPHJhgfgSHOVu1r40yWEAZkAxR/4yQdUhk+dq1Ww/VXwazuKuj4Yv4+sSmRdM6T97
+	 9zBqtWo71DsTRzKnFVeVM9V6E7idBlPY2xNXPdtMAvXzRnTVJFEnReDDVT1yeDvLzvQuS
+	 HTsY/+sFgBnfM1C7z5SZFA8nf9V58zFBaiVoiBHLGuKyOpusDV5ljUDiCzdrnkSgQsohW
+	 wdiK76u8D+aSOazQ3MAHN9Sq+qrBKa16MOUhtZg4Uc365RNcd4FGUDpphSNzfGALXjKDR
+	 q8t8bmsp3Mun9yTaG5mVh8GTX0PHzSCdgx63QmysOoq0KdPArELITrj+bZTd/gq6guA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=b4SUVf1g;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.86
+Received: from CWXP265CU008.outbound.protection.outlook.com (mail-ukwestazon11020086.outbound.protection.outlook.com [52.101.195.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89B84606A683
-	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 21:38:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89B84606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E22A4606A32C;
+	Thu,  3 Dec 2026 22:09:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E22A4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=S+DMtMNw
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id DDACD240103
-	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 22:38:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796333927;
-	bh=5AUlQJuHVuQUoAUTp5joDGn99XknjQAP/5KQivUNGsg=;
-	h=From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
-	b=S+DMtMNwPu5QPw6AoT6pGHwB94fGzYSECQhb6uj+8FzKEPGwWXkF63QvA9xpqGcJ+
-	 18S7xUvPAIMPZ6QPKppy1I+j253HbEYnKsEUMAZSS+a9hRGKRFbmrCE1ZmTli34OrY
-	 i6vBRZDwDMZmzq3dK1KzcJJXJwm2qPP06WkZfvHOjV0BX5D7U2bFQVQWG8J3j0/46o
-	 yRqRD7/w+ZPD+L50L3sADcfTatCcwRrsvw6qjQy3OSXpxaMZ7NuuP2RRGPHlJbFx0D
-	 Tf7kARX/Osm08isnmP+yJyNeyJG40DvEGJ3I1Knvazp6EuC983RHQIJNqWdqR3N5No
-	 tkDc+mE9LUCnw==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgSg76py6z9rxF;
-	Thu,  3 Dec 2026 22:38:43 +0100 (CET)
-From: Markus Probst <markus.probst@posteo.de>
-Date: Thu, 03 Dec 2026 21:38:46 +0000
-Subject: [PATCH v29 4/4] MAINTAINERS: rust: leds: Add rust abstraction
- entry
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=b4SUVf1g
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IU7BNYvb4y+PV/zBiFJXTfRrMeDKQlsu+Qk7OQnFsHcuDXzCVngWije1PjySpgGjDg9N/CwA1Cgc2vQ9mOtHjG+iuu6BmnzZE7Z8CFFf69OO2VOXDOpiyDE1SGnhfWSRCTpjdkLtHW2F6I2xgZTxsn+PoUX2hDvodijZohzZGCEV4BKte5cpLsb7FvVyBr3JIq5PXM4YHTiB4AcQVWnoF5qu9Dz6Ymv7kUd/yvAaUZNbYbE7EYI6JmqIRCoSzfkxjRMS17M921s6vRq1xP+BXoCZXtxMK2H8bianUpHC737B3ZAZwjvZn3yXDp20eTGQ3uLid2qidC3iGtL/qsPZQA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wOwSJCq3o39cgLd3si5FHm/teXkK+WFgkA0Vpop1AFg=;
+ b=fzK/KUccl/S4eHcseEtRudYgzdF3YR+n62xs2SngQLxOch+MltrjIdOBVpX1hjmIJuYKMg0/XWC1kTJdFmFWHrFWGKRDE30JYTKtRbxFtI2QIHNtOHOgrHarn+47b1Up0YYLxzOEDNuhH5080Q+J1mf2cVpT3BJDU7g3FnaRqNqaj1sdJiSaI6naJy43PrjsteTBltHdqVMzC4Ms/qJivlPP8bPSyHNw6YSCeA3jfB+DpUWoKVNCFor9L/1edF4lndu97j0xME4pkXC+tHivJuX2l/EbnBgo7j+h3aHeXGElk4CXjttxC5FlYPfqhdzIf2auFRVsOBTqFBwKFzepoA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wOwSJCq3o39cgLd3si5FHm/teXkK+WFgkA0Vpop1AFg=;
+ b=b4SUVf1gPGdht19W7LZ42FIww+ZElUtJJCwWnxMC544pA7Jo1bnNcrfvaE/oISVMfP4HGWeXhu3MamYMdJPfdvTeMe2QoV4WElzXq2rJ0n2c7YPLOOrPtJOhp8UFjMwE2JXSFFuBcMe+yt5F+ojxOUZ05Lcf7eY2721vR42FwGc=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LOYP265MB2048.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:110::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 22:09:07 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 22:09:07 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 22:09:06 +0000
+Message-Id: <DNBFVLGLPA40.5ZXZNDBQWWUB@garyguo.net>
+Subject: Re: [PATCH v1 1/1] s390/rust: Use -Cforce-frame-pointers instead of
+ -Ctarget-feature=+backchain
+From: "Gary Guo" <gary@garyguo.net>
+To: "Jan Polensky" <japo@linux.ibm.com>, "Gary Guo" <gary@garyguo.net>,
+ "Miguel Ojeda" <miguel.ojeda.sandonis@gmail.com>
+Cc: "Heiko Carstens" <hca@linux.ibm.com>, "Vasily Gorbik"
+ <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>,
+ "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Sven Schnelle"
+ <svens@linux.ibm.com>, "Miguel Ojeda" <ojeda@kernel.org>,
+ <linux-s390@vger.kernel.org>, <rust-for-linux@vger.kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261202163721.2587240-1-japo@linux.ibm.com>
+ <CANiq72mbU5Tkb9BW4W2UNa-aJR+W6R6w2Gj5vbsq_2it0JyVWQ@mail.gmail.com>
+ <DNAESICFLPTB.1WNSVCP5H9PH1@garyguo.net>
+ <axHOn0zBYPZVwam_@li-276bd24c-2dcc-11b2-a85c-945b6f05615c.ibm.com>
+In-Reply-To: <axHOn0zBYPZVwam_@li-276bd24c-2dcc-11b2-a85c-945b6f05615c.ibm.com>
+X-ClientProxiedBy: LO4P265CA0194.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:318::9) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -64,120 +104,127 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-rust_leds-v29-4-dc8a8ccb96d7@posteo.de>
-References: <20261203-rust_leds-v29-0-dc8a8ccb96d7@posteo.de>
-In-Reply-To: <20261203-rust_leds-v29-0-dc8a8ccb96d7@posteo.de>
-To: Nick Dowsett <nick42d@gmail.com>, Lee Jones <lee@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>, 
- Miguel Ojeda <ojeda@kernel.org>, Alex Gaynor <alex.gaynor@gmail.com>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Ira Weiny <iweiny@kernel.org>, Boqun Feng <boqun@kernel.org>
-Cc: rust-for-linux@vger.kernel.org, linux-leds@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org, 
- Markus Probst <markus.probst@posteo.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=693;
- i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=CABVNT4OvvsE8aTWkYND7/Mf4T6XxscTalxkoz8SyN8=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEeFXZ4bkKp58Mg3SiQpn7+L+gmm8kV5kUkxcj
- 80Aj0euOySJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxHhVxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9L6sw//eteAX81B3PTLFfQN1HPjoUTxh9zLbO7
- qw+5gY8dUFHOEo7Z0wchcAqAkDemN43jDRrTsStf05/OsReEP3KS67LSFrX9zVPMFlw1s6LzhGt
- NsADDUyXG0KISPybt1JvdUWWRxevswGA8/w8PPicc/eU/JVsF098hfOREip8MZh5WuedwwRjvcR
- ewpV3my2szstVfk2Uq+LALFode1Q8gnJzIpTxNJTHknGmsL9zjnxxCezVEAWHzIw6YF4/KbPUhw
- wBfFP1jfqVD/eN2GHyxmhYczgq+bc305oRLqTcNNKFSZjf9nHI1oK8rlSRJEK9VgVMx65Ark9wY
- 5tYL9jtVoj0W0XDl7JHsqdhpxmpWTT4BNGKpeZJxcAIUXrO9txUQh1z9XkUi1ZZZvCXfyh8NT/e
- biF1a8FqoEpOv1DTctNrSp37Fo7WvX8rJUtKbb155J9IwF75Rel91Lv8ttJrHU1wXZSeThYXAxp
- SY7J2GI21uwDVk6BdkN605mu2rbNQ4S5M4TInPkRkhIIUydHdKTv9TYopsJ5/IDhfgtJ2G9SKcg
- ih91yW5pg7AT4uRHgcGVe71Y064jH31Ukidm8E3wL9a37M5aI7fA5CiSN6lNbuJq1t4c2bIs+GN
- b2pWFbJBIUlN0j6r/sgJLoPzYdrcMYvHOWSVS3y6D+SdYfpX6dnY=
-X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
- fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
-  keydata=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
-  aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LOYP265MB2048:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6537cf01-aa5b-4e69-b38d-08df518a0c8c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|10070799003|7416014|366016|376014|1800799024|261022105027099003|261028144727099003|10067099003|261026121527099003|261026140227099003|261009223027099003|56012099006|22082099003|18002099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	fqWjGZjVxSoMMlSEhJU0N+Kc6Qubxd8Wk0Lf/uh4z7YdzTek/pPDsSFjkGDvQBZhWhYf4uJCJpwJeKXD72sWMJ2BKRkYuEVdcjdn9iGBiYDD+XeUrpKXHkMINPPERBLJmB38mepkMzXxTzg+agCRsoffkLiaSNP1M7QIQbMuz5SWS50U03sJKSWcaTlxBkA1slyNm89laE1wLr11LqkbjFPC+jpdkZe6oZ/8f6ATZmi8NyozM/c0+EoDuF7ctVfuUerU0XHGyIO9EUDmzyiBgJPu2ifctI9fSb+3goWKHc2GGr/PnQS2tcHvV2Dc3HPWi+U4EkV0o+gKKNdUtS34lNlfC0bBxc49eNLucnkXO/qyTT9R3PVWqdFcQa0lXT+R7LK79488AFZMh3FNVP0Nh4Nps0GDh9hdeiyC2JUYoJ/+BP7Vr1Ksp5qG75Qtkx5TpEolkS9K5kDc5ONcyEhIprlJKIgF1e2IC2qQe3t6pY7eSpqSXZMUw4V955Ip4eVjwV77ijqt8LO21sXs6ZKo82p8CIaArui57nIHhgEqdkTSZjWedbIxdwY0WApNcnc295oZ1aHYlgg70c8g/aumHzwzDZipin2n69RFxFIqAFN8yI0XTjbgF1TdIz0kzlxZhh1kLP20bT9d4wztxpzLD+xEZ6Eh6ACV6fWzrc1ZMqs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(7416014)(366016)(376014)(1800799024)(261022105027099003)(261028144727099003)(10067099003)(261026121527099003)(261026140227099003)(261009223027099003)(56012099006)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?a3N0SEk4K2RJV21EZERFaWZCeHNaVnRDYUFXZzBVcWZSaTB6ZnhzSWw5OWUw?=
+ =?utf-8?B?MldtakVFVVBkd0tCWXZISkxCMU9FQS9TNUhubUtPb1R2b0pEVUlPSllRUVE3?=
+ =?utf-8?B?cFdPNFlmN3BqVmtUeDNMNzNQTVRFZVpHZ005VGtSNkFxQ0dnSC9Ld3FpRis3?=
+ =?utf-8?B?RzdXaW51UExRTGFxNjdhSDFFSm8vYTVjY0ZaWm9XQm1ZS1QvbFpWdVdTMXl6?=
+ =?utf-8?B?NVVMK1E5SU9FdW9rVitqSzd6R1VMaU81UktaMmo5WkVVOTlNU0lNWVNZR1lr?=
+ =?utf-8?B?a0NFZzVyanIyWThPTlNORUJ1U3dMelFpbUJyU0xUSG9vUlZlVE1nYWRwamdD?=
+ =?utf-8?B?Ynl4Wnh0czFGQXF4ZFFSODhtQjd4bWxqTS80RlBIUVgxUlBKL05OQUhkTUZ5?=
+ =?utf-8?B?d3VjamxQUUJiTExhZnBMMEJsaG04eDg0elJtK0NrWkV4YTNUai9LMlE4dmp2?=
+ =?utf-8?B?RXZ2emFXSS9TRHg2NThLS1BOaTRWRXNaSkx0empXZ0EvYUpML2FpWmtFWHN0?=
+ =?utf-8?B?UEZGNW9oaUg0Q0JGaEhyUVk4QWRxRnh6T3dZWVZvUmJFTDBua3ZqQStvZDNW?=
+ =?utf-8?B?MFpYNG1kN1ZlS2dndmhUejJQWGs1NDM4OU9CNVk1L3Fpa1ZFYmhVYXh0cGhp?=
+ =?utf-8?B?YThiUEFLaXZFQ0tyUlA1OUtpYU9FeDBCZ0xIRnVmN0wrMmFaTlIzSStTamFD?=
+ =?utf-8?B?d2JLSFRMUTJIWVczQnBoaVJpaXh6bWRCRUFHRis3cGNna1NLNHlEVWpEUHRC?=
+ =?utf-8?B?M0VmSGZxV2xjZjhiVkJVMXFiYVNZYjREVTdEWjZjTjN2Sk5GeHpFMjIwczFy?=
+ =?utf-8?B?VDNyaUV3dzkxQ1k5UU96M0tPOU14c1VjbmtYN0NLTXZQdkRLZDFJNnBLN0Ix?=
+ =?utf-8?B?NHRmR2xqMWVadlBqaWxPYkdmakhpUURqbnpBMnk4MnIzZThTUDlTL2JKSmJy?=
+ =?utf-8?B?U1A1ZHlQZWY5TWVuU1Eya2pVbUlxYy90REFGenVCQjJDcTRoek10U2kxSHJP?=
+ =?utf-8?B?ZGRwbi9ZMjFocjdXWFk0bVpwODQ0Z0Jmc2F3dFNFdk14RU9GSjBTb1VDTXJz?=
+ =?utf-8?B?M0Qzb0lUTkNMMDMwU2ZDdXpyT3FTeC9RYTVJbkdhMEV3VjJpUEZWS1BVVE84?=
+ =?utf-8?B?dytNSXRmTFpJQXBGMjBXUk9ucGI0WnBNVHdqOEplTDN6M2FJbkpBajNWODkw?=
+ =?utf-8?B?SWRzM0lFNjl0V09qam1aVTNxaHdtMWR3TkxHd0k2LzZ3WitTMy94RDNudDd3?=
+ =?utf-8?B?ejRwellYblR4bkNjcUNvZzhlYkQvRUVEb1NwN3doSitubE5NY0JoVjlZTUs3?=
+ =?utf-8?B?YXM1WTh5UzkyemR6MjFzRStIVm5HZEgyaVNCUDIyN2hKSWtDT2hFK1FpcjNU?=
+ =?utf-8?B?WCtPU2x4clQxOURSYTFOYW9wazEzWXlNcWlxalNaVzluY3VZS3BuWmt4S0dk?=
+ =?utf-8?B?MXcxNWF2Y2E5QlF0ckJuN09Ec2YxRGdwa0dRRjZrOWR1Q3J5OStkdlhtZFRV?=
+ =?utf-8?B?WWQzNkxOZ3FxMnozcUdGNUpWN3pwQy9XdnlJUEtxM25sblRLTE5ET2todG1r?=
+ =?utf-8?B?WDhaVUw1d0hXejRHOUI1Q0RYYXNZUmVRQ2FlaTBaKzM0UFhDZm1SRWN5VzUw?=
+ =?utf-8?B?b2gxalB0Vjl4aEgvTjQxd3pRbmtCNWJRMHR6eCtpQVJkV0Z4cXlOYUtjQ0xM?=
+ =?utf-8?B?cDFUZHhMR0tDbHhjeFE1MjdsMVh2MHYwTDY0Q01SOTZvZnEvNHNpbm5RaFpN?=
+ =?utf-8?B?QjBOb2ZXakkzMCtXWjV6TmNuMTA5NFFvR3FsOUZ5N1BtQ0tpZm0vME5YYlRZ?=
+ =?utf-8?B?bWFTOWVxT2lTMzEwWXlSVEVJREg3c3F4NDZXMnVqY1J1NzZkOEZSV3lkbXM2?=
+ =?utf-8?B?VHNvd2tUdjlNOWNmN0FjdmVzR1ZmVkRYMHIxNlpKOUJuMll3RXNwN1h3VFFF?=
+ =?utf-8?B?bkQ2NjhmNkxnVmEyY2UxbWhXQ3VMQlUreEVJNVF1c05tSUd2Tk80aWR1Ri9O?=
+ =?utf-8?B?YzcycDFHLzFTQUpxcnN1UG9xZk9MN3lGbGlJaWRsdityUnEraE9HVUtqYWtm?=
+ =?utf-8?B?MEFQczM5ZE51aVFMZVU5Wk5ISHB3dSttbUQ3VGxNc0JyQTdKTnpsL25DdHZI?=
+ =?utf-8?B?SlhSM05hOWxMTUNZQ2FqaXlYaDhRZ0g1V1BPK2F2K2piNmNLZE9IS2ZmMEEx?=
+ =?utf-8?B?NTc0UWdsMkd5eTFUSzlITzYrenpSSEVXUE84eHFLa095OWVTV05VdkRlYzBN?=
+ =?utf-8?B?MzhKelh3UzkvdWEwb3A3VUpzbjdLeW9UL0RoaE5FQWE2OWE4VzB2aEhOYUll?=
+ =?utf-8?B?SUthdk1tV2hRMkNwVmZORW9BWHd2bmFqb2RSRVZKQ0Vsc1dQb0FsQT09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6537cf01-aa5b-4e69-b38d-08df518a0c8c
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 22:09:06.9612
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: wIuD8i6INnAoNHSbXEcjELDhRxpvZ+bQZL+Pk678sQhlGDqYq0y9RZjBvRvxiZbiv2zMt7gmGZXi7Yq+KcyZrw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOYP265MB2048
 
-Add self as maintainer.
+On Thu Dec 3, 2026 at 8:18 PM GMT, Jan Polensky wrote:
+> Hi Miguel, Gary,
+>
+> thanks for the feedback.
+>
+> On Wed, Dec 02, 2026 at 05:05:23PM +0000, Gary Guo wrote:
+>> Or switch on probe so that as long as `-Ctarget-feature=3D+backchain` is
+>> accepted then still pass it.
+>>
+>> We can unconditionally enable -Cforce-frame-pointers.
+>
+> Right, older rustc releases (1.96 to 1.101 for s390) do not enable
+> backchain through -Cforce-frame-pointers; that only came with
+> rust-lang/rust#163315 (milestone 1.102.0). Passing only
+> -Cforce-frame-pointers=3Dy there would silently drop the backchain, so
+> a plain switch is not an option.
+>
+> One way to handle both is to probe, so no version number is needed
+> (and it also covers 1.102 nightlies from before the change landed):
+>
+>     KBUILD_RUSTFLAGS +=3D --target=3Ds390x-unknown-none-softfloat -Zpacke=
+d-stack
+>     KBUILD_RUSTFLAGS +=3D $(call rustc-option,-Ctarget-feature=3D+backcha=
+in,-Cforce-frame-pointers=3Dy)
+>
+> I tested this with a 1.102.0-nightly: the probe is rejected and the
+> stable flag is used; with a rustc that accepts +backchain, only that
+> flag is used.
+>
+> The downside is that rustc < 1.102 keeps printing
+>
+>     warning: unstable feature specified for `-Ctarget-feature`: `backchai=
+n`
+>
+> as it already did with the current code (see the discussion on the
+> s390 enablement series). The alternative to avoid that for good is to
+> raise the minimum rustc version for s390 to 1.102.0 in
+> scripts/min-tool-version.sh and pass only -Cforce-frame-pointers=3Dy.
+> Since s390 Rust support is new, few users are affected, but it
+> means no released rustc is usable until 1.102 is out.
+>
+> Do you have a preference between the probe (as above), a version-based
+> switch with rustc-min-version, or just raising the minimum version?
 
-Signed-off-by: Markus Probst <markus.probst@posteo.de>
----
- MAINTAINERS | 9 +++++++++
- 1 file changed, 9 insertions(+)
+I think keeping the backchain probe isn't a big deal even with warnings, bu=
+t
+incrementing minimum rustc version for s390 sounds reasonable too. Ultimate=
+ly
+it's up to the s390 folks to decide.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c49..d4fc9f48db34 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15144,6 +15144,15 @@ F:	drivers/leds/
- F:	include/dt-bindings/leds/
- F:	include/linux/leds.h
- 
-+LED SUBSYSTEM [RUST]
-+M:	Markus Probst <markus.probst@posteo.de>
-+L:	linux-leds@vger.kernel.org
-+L:	rust-for-linux@vger.kernel.org
-+S:	Maintained
-+F:	drivers/leds/*.rs
-+F:	rust/kernel/led.rs
-+F:	rust/kernel/led/
-+
- LEGO MINDSTORMS EV3
- R:	David Lechner <david@lechnology.com>
- S:	Maintained
+> I will add a Fixes: 3f70ebe63858 ("s390: Enable Rust support") in v2,
+> as suggested by Sashiko, since it points to where the flag came from.
 
--- 
-2.56.1
+I don't think this is a fix (the old code is not buggy, just that new stabl=
+e
+compiler expects something different). A cc stable tag should suffice.
+
+Best,
+Gary
 
