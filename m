@@ -1,75 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294868;
-	b=2UINv46sfNTHAcNfYVRiKr1SJmXcYLT5jAwL5vZUSBJDAYnZX8CuU9J7w6CQXNnsYz8Q
-	 r4+VMHrkuzDrjd43wqGjzkOf+ndwj3hrl6MCkOYAMjjGH5H5ELObUZ9oqcFVIGvEcFwAx
-	 ivynEBGl1ScwZ+CmZ0cg0mUo0LFvX+CSjpfhZIHiRnoNOhpqx6SPj2O1qn/gwxwyWEp1I
-	 Ck4koVy82rOnMpV00RGuawVyFQ8hY3Bn1uL9K31EQCF7vgU/ID/wgX++SR+26+Ha6l0VL
-	 qAVtZyaM6uUaaTNMk9dpsFVKKmWId/soem3Ay8ydDRqXvYF9+BxB3Y6fjHMdfgxchAQ==
+	t=1796294960;
+	b=2HHI3XREf8F1/E6ERVsebdKKzeKY+RUI1cSXAxx/osJZmGumO5Ba1qE2hAsD/J5w/mnK
+	 5YoNiDFuqm7a2Wj3RigJuFXixWrEgOQCrhmCZ1WIZ/lEgIe65snSlpL1kfo3VB1ZiV4bt
+	 o3KBMoz4blNPrOHHHp6b8V0qlpfFhB1upU8C7d7ml76Kb61wsySZ94qjF79gfm+TIIG5B
+	 2G159RDr5lNkUsoNHb/L0uJpORcJS9o72LHqvpVy1I1T1ruxiXJKKyV2v+6oFDszmhBIk
+	 E22gSLrdcYNSPXuiwAEOLi7n/XZEJ2qUxSfX6Oyb3owipHddwBx5pbqi67/YnXLmRtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294868;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=RJ2SDGnOD1FNa5DXdDSIVE4iSceGLeSclly/ICVhWbY=;
-	b=RUAySuka+N0Ei/DNJarPOUOHrIbYaH2Mdr9ogJmM3FdXEWLAXqKhd+hMQ3PHFdpk6VLf
-	 ROF+90Wj4kzzCXqQW8cKiMTWMUxzFCgG3wpCsJewURvyhVPElzrFx1y9cjS0CZNM30EVa
-	 e0Ydvn8WrOdc2MFbtFzxqnVbXmjiTjrlWIppmfhIzgyzm0CypOayvAQM+8LDccyrZfITc
-	 MmPyYqi5lYQqz/FbTli8DGlRA0uDUE50fpwbtA1CzbZNBpaXvAGfHHylLJuAY7n7a4n0a
-	 H+MAPVIfNJJlFUGxlVG1vT3P7GxyuuRE/pEINVtDwTwLO8YmBPHJJcUXg1A2hcahq2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294960;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=oO/c/BpECqBPu3tiwwf0LlylHiDALTQ35JO8tpWdO1c=;
+	b=Fkau912MI5QdQdCbRKlecaWIg+TCohCt5IHw+nbeOs6iUfZg+knC9GRP1pOHsszQopPq
+	 tyEQGDbNz8W/OuEqCaG7CUuIijvDaQO5xvyqY9tleJ7mxWbyJ/C7VhirOA4FWdIbgzSSE
+	 8sQuxuwt0D4BJRT6g85rHac7bO0LZfn3SlBMHHB++W3ZALI8upOyWV4rkE4nIj8r5EUZb
+	 UUoCktCTiNHcb2VcPvspSXltySsuOygFL4Bmcx9O5UFa/O4dfbuqezXdarUPEuqBwWsh9
+	 kl8pPqSX9UG2JScCX+HLNjbmES90zaF3feETnq7Z4JKdco4LtDvXjM8phKtTUhZ4LeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=asJ2zTan;
-	arc=none smtp.remote-ip=209.85.221.70
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LyhomgTz;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15EB6606A322
-	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 10:47:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15EB6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B9A0606A330;
+	Thu,  3 Dec 2026 10:49:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B9A0606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=asJ2zTan
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so8754695f8f.1
-        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 02:47:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LyhomgTz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796294866; x=1796899666; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RJ2SDGnOD1FNa5DXdDSIVE4iSceGLeSclly/ICVhWbY=;
-        b=asJ2zTans0wnlxy2GCSx8eocqaxmjd2TK3Sl+edfap34RY7W2iFBj2tFcvtR6Cwdcw
-         4A/f5vJc84mdmZIfiQd7XHWuU59PxnZn293ktvht3rxRcSQ3GHWv4+3RO/7a1JbWzamM
-         n2GGAE5oGBiUhU4djSwE/dbAz5DqwX4Ui4pqO/ZeGdE3FkkhS38c6x/VmUx+PbKbnnGN
-         u8eLbm5Nv5k22hpOIqe74PHZKzBICQQLFxDrO5cHuV74SLQdbBxi1bTXWixvzYvnVMwC
-         kbaGtOoZLM7Bny4wO6L5UHpQu9Ix+jj69tVOddAruYiOxyq3Uk/G6Jn/kK8MsPhPVeB1
-         tCEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294866; x=1796899666;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RJ2SDGnOD1FNa5DXdDSIVE4iSceGLeSclly/ICVhWbY=;
-        b=tU+aulUZZ4mFf/TWyAUOepXS784+7+QCEBrWiZAKOF1M5tg76P3RaVeGwErGs7raym
-         YsUAOhLfx6JWZyrkcExwF6M2bJao64Etjb+IR+i1hXHfkYLYk/J2ogIb1Uc2neFRl4U/
-         5Z1Asknh1EcTOJLts4QmyPQLjzWWSoDAfGEDk2TsYMxisg9lh54DG+FgBhRmKp7LAktd
-         YXuQXkwWkHf3Y6J1in/phKvHhonCjgwuvTxs/kFFWxQglUyk50QfNA5mKcKHafgg057N
-         A3NzpyhDKxn/xlTQvFCxUgWFRbaD6q7KACI2aTHam/wq8pjIAm6zxICQV6kzyZN5/UAz
-         rgpA==
-X-Forwarded-Encrypted: i=1; AL+hErEXDlLF8YXBKGj2ZyZzq+9TPTQA9o6IDTD3Z8u9WaHkTsRBgVfIb7pTUlniL79Dg2Woy9sAeR0o5EPomPjTbQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9e7zrxdlzyLUjiP43izMgcRZJyZddIx1h8onui3vLXv5kHsTdq
-	XG+fqohVQqNbTWpIxfsx52Z15YnXfgPPDkYcuW1xPS+8g/YqeZOarm/H4UfHwl9JM93tqZVK++s
-	yqEykXk+7TsymqX8l0g==
-X-Received: from wmim7.prod.google.com ([2002:a7b:cb87:0:b0:4a1:cf4b:72c2])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:3b0e:b0:4a1:efba:511 with SMTP id 5b1f17b1804b1-4bb8882508emr895885155e9.35.1796294866102;
- Thu, 03 Dec 2026 02:47:46 -0800 (PST)
-Date: Thu,  3 Dec 2026 10:47:44 +0000
-In-Reply-To: <20261130231950.955224-4-dakr@kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796294961; x=1827830961;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=oO/c/BpECqBPu3tiwwf0LlylHiDALTQ35JO8tpWdO1c=;
+  b=LyhomgTzfxT7nITRFM5hxEhpD3UnPlnc05EkicZTO7u/1HFnhVMP+LcI
+   81YSs948EdkaFtJ+hKf8nUKIbZ93eo9EyYmFbmaCkLlUYK6Lm+xFdCVFp
+   kId5jLspSyJ3oCI2WGMnSRdl/eXoBSZL/YoW5nlVcmuO4N8w05wqLjibo
+   UuIbqWtrxGzwwr4cuj7BSxCga6RS7c44qnSRF/gMLqt0mOzkL0lvfPl3C
+   O7+eVwI7vXElgXmDE4dGQbwJc5qicyZ99FoCiN3PDuy8m706YZqhK9HTf
+   MnRw0+jFmWx/p4I+Ui5R15a0DJSysczTI2HhbbHsIuYXHdXS4Iw7FOEc2
+   g==;
+X-CSE-ConnectionGUID: pOH6HJV3R+WkOvJdHz6lGg==
+X-CSE-MsgGUID: Y/4VxnlZSTmPMhyqQqlUGw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5222535"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5222535"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:49:20 -0800
+X-CSE-ConnectionGUID: DEiYZf8+QXWExDxoZKLA1Q==
+X-CSE-MsgGUID: JMr+WOOBSnyZcxkPJaL2EQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="14100478"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:49:15 -0800
+Date: Thu, 3 Dec 2026 12:49:13 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
+	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
+Message-ID: <axFJKXaMzzkLcdXv@ashevche-desk.local>
+References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+ <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -78,26 +90,34 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130231950.955224-1-dakr@kernel.org> <20261130231950.955224-4-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203104744.2360120-1-aliceryhl@google.com>
-Subject: Re: [PATCH v2 3/3] drm/tyr: use ScopeGuard for firmware loading cleanup
-From: Alice Ryhl <aliceryhl@google.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Alice Ryhl <aliceryhl@google.com>, daniel.almeida@collabora.com, airlied@gmail.com, 
-	simona@ffwll.ch, lossin@kernel.org, gary@garyguo.net, ojeda@kernel.org, 
-	boqun@kernel.org, bjorn3_gh@protonmail.com, a.hindborg@kernel.org, 
-	tmgross@umich.edu, tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, 
-	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, Dec 01, 2026 at 12:19:37AM +0100, Danilo Krummrich wrote:
-> Use ScopeGuard to call vm.kill() when firmware section loading fails.
-> Dismiss it on success, replacing the nested closure and explicit error
-> check.
->
-> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+On Tue, Dec 01, 2026 at 11:55:05PM +0700, Muchamad Coirul Anwar wrote:
+> Add a fallible I/O capability for backends whose accesses may fail
+> independently of address validation.
+> 
+> Route try_read, try_write, try_write_reg, and try_update through the
+> fallible capability. Provide a blanket implementation for infallible
+> IoCapable backends so existing users retain their current behavior.
+> 
+> This allows transport-backed implementations such as I2C to expose only
+> fallible access while keeping infallible operations unavailable.
 
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+> Link: https://lore.kernel.org/all/DJVQ852J7SOH.26YBIJTQ9B66G@kernel.org/
+
+Drop unreferred Link tag(s), if it's for Suggested-by, no need, it's implied
+that it was Suggested. Moreover, since the mentioned person is in Cc list
+they have to give a tag to confirm that.
+
+> Suggested-by: Danilo Krummrich <dakr@kernel.org>
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
