@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796298340;
-	b=dZCShltLpNHr/2fxYLC1WliJA1FmF44FPvoGQuOATJqWMddfc77uWd1qDHVBc+On3NWp
-	 X2YSWxEzzScg5mJe2QckRArv7MqU9P8YteeJlMm8PqRyXgqPdC4lWTUvtUQ4HofmKipIc
-	 Yjsj/7iIRmGUpRCi6bevg2WFc9kFU0C2bf2QW4PIV+zjRicbfgs6PAILlEVlOaDUsYcok
-	 6M08WlIWeVi5UV4la9gLoq5j/dNXzdhFvVbuDeAjiATiPb8S9WoIzviKvj6ET8E9PlHLj
-	 TdLAl9fqxiChk4dozHx7NQlHTTYQBFuW7RSvG/BhWBq7+EHodwz/ETtGrk/0CHs6wSg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298340;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796299078;
+	b=Ztl+B8JMx8ThMbmOUczYiyqICTVlF4QMYmfS2qUxSLYcXhUhQ1R4LVTqrQFLCJtemOoU
+	 uiFHiUEkb2dxzTsgSjbIkP4K1P/P3r1ox1WgAbRB3M5uMMYsWYszYaL8YYJr567fnMCJ7
+	 fNEKwwL81pLdocxxCEi7gIOyFP+KfnkPjOY3UBszq2yHoP5Ba8iujqPdgmC39EnAtFbcp
+	 e1UkVX1RyWADemb3+elN/DNlwe0UwkdqXBHItDuzquSJja8Mn2RQfRlLAgShz8H9zBnx9
+	 aD7+P3iedDlNSU7la4uHpY5//qJUnY2EDN1EskAMl4j2T+8JnNIcQIN6b62OeLWs27Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299078;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NJrKBLJVBZEdl2Ni62HY76o7dFdG6TItfEIOhHIkwxw=;
-	b=vdidc7bc5YDgM2RAG54C2L+AtxW0cVHhF5493Wa/8zXc4pGqAxeS/BI7sLNRYEVFd1FS
-	 noPqLvx6mjSG2sgkEvxYpQMAXJ8m1LIsJwJNorcWkyES6Hc4hnUDZSu5oQodGzc+x6yWD
-	 ZJlGp9ejbuOzJEA0CwW2QVANjcOnvpEqxFFsFtGHEeRtMZCeAoQBLxgsuXccKN+gn0d2W
-	 B7AXkptAi/pdaGvh4hAxwxVVABW7/W3ltwAm+rWAQevliD8jsM7PAANOzzOKiliKDDoY5
-	 FL/whpYGhjSaD6YWyAi0uKk8R+7BjNk4fQIJj2CIKRlRODwK7QKaDS2YUruqOUDFThg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RXLbInSZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=izwiBWMWgoKNFIYq3WXZR60ZX29re34P+oxSHyqfTQI=;
+	b=RqGtzEh+75gBzj4SnQrA5DoDCh+AEHOcDDx+k2ugqpLGnFo971K9v1HY7dSH1GNusTVo
+	 iu+PTpPuqThl9Q6XTn0ytGR8IbZPXdEdWaFKfHunSZGw4QPhoJZBugDtVq+CUMnvJaEZA
+	 shhI+Bmtm6t1HvD0lrHs0AxPtcVGJ5F6rSJmITkRjmEBVcDmNc1u+bVg9anYsisi3cFxR
+	 aTHbmytU60EHLuj496gKrBokgKPoSPaxuU1JNhtoWdZjRPhDV7kyoBtzJUnu768vhMIJ0
+	 g8A0zbp6JYxyHOu++KHG+rQ3dZiRsNkAutI7ItVcASSdJJkRVZR0SQkab/4hYWZp+cQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sqM3syOg;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE37606A32F
-	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 11:45:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BE37606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DF2606A335
+	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 11:57:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91DF2606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RXLbInSZ
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo593018f8f.0
-        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 03:45:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796298338; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oEs5t4iKBfBaptnIYVwcyYrvtSJBTQ628tFy9Xt6Bi6fgHTMjPas4aMLItRP7z9cmp
-         mJhV8AyUN/GEe/EMCj5eQrfJ0H85osLRi/lzHigepfPEk/gYjmFii9F640BmJjNTglaz
-         lFyaRfvDj5QwTg/FvpGcORp95eC6XN0+NEsLe6IgVY0TKGyWAxsuk4LMw0Xbl3w4kXP0
-         e53FtiM5/urF0NHCipGSEtig8NJBCUCrBkaFQRm1ZsTAc3twBgCfLkKvf8EXVnXkt1+v
-         VMwptiHTgVlo4Q71hFC9/3xjsu3LRzIx0Ic1+H7shsrkm9VwQw918e+BWT/I5IVU+DKH
-         mqhQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NJrKBLJVBZEdl2Ni62HY76o7dFdG6TItfEIOhHIkwxw=;
-        fh=OxN4TYQlhxhmao537H93oyDHtc5oldq4gUr/DoYRih0=;
-        b=A2oJEThYfWJDJW/XEdX3s6kacwYrsCDKfc5FaHIg7Bz6TzmiGGMWhNkiPSryASdE/V
-         zoN05bW44iBy10JOB14pUp/0H/jTAeCZ32fzQqKF1D+cjjqJ8qTfEsI/jrWyywK0mWJA
-         c82UwerfPMXTvDE+dqHiZmBi2nPIbWCG1vwolsZFTO/f+Ns0jwR3nKGciRKGAW/C+LW5
-         A2iPQ3i/0mtRlJvXxmdTMGqV8hgptDanxdQb5S63uXuszqzNBkiasTh0teIfKqVFCe8E
-         g2qYua7rTj2SGybSjeNXGD6/OI1Ng8ug5l1HRCD8anDGzYcWThRF/+tGfPzAdarnVfw5
-         uHhQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sqM3syOg
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3ae691283ecso519588a91.0
+        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 03:57:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796298338; x=1796903138; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NJrKBLJVBZEdl2Ni62HY76o7dFdG6TItfEIOhHIkwxw=;
-        b=RXLbInSZ5g0crI1oR55Bi0asJGIWFrdCmVOPr7Zp76TJkSYuSv8Ep3z6f+8WvbhXrA
-         Hxb4Oqts4eXYFOxYbBhChbJRVHzJW0mJLAXmq/JUCJD5u92ymrr5pU0ZJ5LDbqXaiCvX
-         faID/joI9rFcjazojntSVA32AXSD1OAndTn67SA0Dredz6dSukqPSjJgSn+oK925R4kf
-         KKki0dkkM6KoVRT/zuKjzYDK3X57pbNeYy6PQAv28AbVY7sdul8AodFSEM/+ti0GBNwe
-         6fdM8Z/7pn7xBWNAQp5+HtiU644oxrbFrRSz6CR+z9mJplFTOUE4lfoK6wLASy+d3gg3
-         PCag==
+        d=gmail.com; s=20260707; t=1796299078; x=1796903878; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=izwiBWMWgoKNFIYq3WXZR60ZX29re34P+oxSHyqfTQI=;
+        b=sqM3syOgyEH4Rp5eBK7POrWQVcwNhLMbJOe0hqqlYd0r/uK8HFiiokLS5D03D+Dart
+         duJRg+IF9JCOiXmGOOY6T7J/364NzkkVMN6UrH0OIYHWxXCz7kaKWlA0sIKQZW6CelS2
+         GHzdB971eZkyNxLl6lgdi9k0AyCJJHtxOsQFQrvsc0yRIRnWcZIAlI0o6WfZSD+25pWr
+         r3fkMFRGpZVfZog8vrZ8QIHfQX+MSpDxVcGYuswpB8aZp9zuM8ypAG6eQNKPoONJUph7
+         kq4swCgWzK3KqT4als+aGYQVeHYJn9MxkRVACDA83rq+lieWB8kORvigzcl+0f5ENF2O
+         6nHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796298338; x=1796903138;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NJrKBLJVBZEdl2Ni62HY76o7dFdG6TItfEIOhHIkwxw=;
-        b=wfWPYCVvZ2zRfzmn85T0xdlolrKu/gZTURWuZ59HcahRrr5eoqY0UJm1uD50IUrSKU
-         yjPT3V0BKk2bAUSpH7H4rPtaNE9wBhmD9uOCaarj8JXexVgm1uwa8hSw4ZcE3nHfTw49
-         UouSKNyrCKh66/lhHSbMWuKgP+HHHoMpERhVUBhnVdLqtCc1mX6K8vtgDSlP6DXzn3Dk
-         vd/hwpBswsfAbUBQ4FWk5T0SOQg+eKe3yoMVbt2rKHX+bUq7KQyeGDexLGvH8QouB8Br
-         32kZBU7HtNj3fYe3baXZexI3DPMN4xdXtKPGVM+qjtoSISpWr+W8hV3t1TPBGCJizYip
-         oUmA==
-X-Forwarded-Encrypted: i=1; AL+hErGksBy8HYvvGuu8NtNhdbycgwYHd/W+68pwyStb8Es2BuJ2ACkNNen3pAcx8V4gBrRZfwh6Iq1b2ib0Js31Ow==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+sDO9j1KKfJmY3goxyeou7GaeBDivrz6gFRI1pTi78Yjg601PP
-	OJIzbKKzAm8PpENYEuwpXHB7f9lzt/dSIBfplDjLoBAN4BM8YrrnOdQ5AqfruGrCBt90xbNuvSw
-	iOeguTNoS7+qMBWNWoLb5/EJWRkU0P/V9ylSJrSXm
-X-Gm-Gg: AZFdTZc+ilp7jqYzGLEj2Ca7YqFiX+2gj8YW5cKRImy12J9fpwu2rrmWPqehjOsmn3P
-	8kk50m+cmjpgX3p0FquqWBw3lrnjJz26jfnjB/+yQUSQgNvmsKbB5Xy+jopFrjHuyKEouApPPGz
-	a6rcbV6/DqqILlanLeuHIy4ntIYZ/LYruc6JO+OfQa5qbxfp8X00C+QRkJ6LQyldKJgCBMT0u3E
-	DlAbHq4FD4aX3aKgj3fQfVTRVsNJgDKzZvNyWdlTm6vJkwfKUZISH58DeO0/LNXSRAjPiUNcqqx
-	WZtbqOIvPrkxs27ENPne2Jv/vasqAqCSebICvfl0yZWzMvjLNv+JO44rWDz0f22NShwTM45QFy+
-	u93vqiXm3p7jaRY/pretmu6x9yxEX8ft/I7NtowXmuLSDiYxHOcpyfRgoJlN94gkntxVQ48EKjb
-	olr9Q2BlmcfTLs98VfwaFGwdwyjIxN+n4F9A==
-X-Received: by 2002:a5d:5d12:0:b0:4cf:fdcd:68dc with SMTP id
- ffacd0b85a97d-4cffdcd6b0amr2681184f8f.31.1796298336304; Thu, 03 Dec 2026
- 03:45:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796299078; x=1796903878;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=izwiBWMWgoKNFIYq3WXZR60ZX29re34P+oxSHyqfTQI=;
+        b=cNW4h62KjnOWFjX241mHgx6Q6hhJ7/Lsv9RfQhDVlKNZu1pum7gDItSrRW1B8MpvMg
+         c0oJE0BZvhExo49fjjPLEL+0NuY/vGzQeX8a0saiVO+S+P07f645xoFWO+mwb2LEzBV7
+         4i2+ykrJ5g009ErCJ7eKe45Knx2zXvYAKZIUyMnCO9PyLcN//rCsv11X2KZfDV2QIE9O
+         Al8Z501y6GHT3jXw1hDldrrcmixP8TqGepF91t4ugiSD/akoiXA1ZYoMntAwPbsJIfV3
+         Luc2z6Smcbc60B6BViDeK5a8bQrKZP0EvzbRE6wsJUDIw+Jukhl5LIMp7mOj2FpUSMSv
+         eAqg==
+X-Forwarded-Encrypted: i=1; AL+hErH9mmcphHUwSqn3o0VtCjv/6WMhsfUWWRKIvBSz6pxxd6iWZyGPJErpWqd0y9JRyTTAhzcwVbRA2turkuTusA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/xG5Vb4YjThAONbUQXIUNs60wdiKUaEst7kh9cfB6tySS2Nsjt
+	HSFgq2vaHXrX7EfC3xfmJ85R+R4o3w2zkxv81A1iB0BZMnM/r29iC2sahsNXtM4f
+X-Gm-Gg: AZFdTZe3WQqlH0/lnVZwCTTKg/bRzVWtzMjxP4MjakvpBKJggFn0GR74/tZ5K3aS/+J
+	nxj/CuDzwIvmPm+z6F4qRyFRFswLppgOL0gn3wc6SSt3FWZGQm6wKA64nijbI0HrJreI/cKjVFf
+	J2SPoVsGL9prM0aWan5vJ3sXAUa7K1E32zfZF0O3lOs1uXWDHQe/onk9eOXYS10FXuk+qWZXIiv
+	VLk3Jq1y43DujB4eu6khsfkYHcpJut4KGqPmgVkzDJIFTylFupzHc+ykzWkxJdr2SAZU8B7bD/2
+	wPWrmY7v4afjJlw9u1E8LX04Gwui6hKQv4ZJhgqx1ddmuxYK7L+j4hRmoOicHbd7UaqmMNUe1I4
+	AVcDjl5CDbEL+0HXVMpEXuGgltdK1dWWbdRvqWaPxUyFWkO2LgUXsSclEgQ/pNCrIjHZzRdTlQt
+	J93ZdNUeO+FOXy4ETGkwC5/mahXUJfBAAX4BSso/FsynmIMPlqLyrSAMkHw8GN1pxgM57JlaaFg
+	MB72XyG6BpoNIdLE09vSqlyPlADm91L19f4GSD3ZubFqK7rUeZXnDza7j49XSccelxPMyu5C6dI
+	VMkkSIoC0GcdIxQlh97rxmZ7A0qWQ3Q3117eag+AEuEayJPoPUtRzmMmKTDnO1MhUCVC9mf8hH+
+	fXbF0vecIrLmsV5uvQrqxwGbF
+X-Received: by 2002:a17:90a:da8e:b0:3b3:bcc2:6f8a with SMTP id 98e67ed59e1d1-3b5cb75e82bmr1154778a91.35.1796299077711;
+        Thu, 03 Dec 2026 03:57:57 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.134.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b7c6513sm33668607a91.4.2026.12.03.03.57.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 03:57:57 -0800 (PST)
+From: Poil Zero <poilandgginchi@gmail.com>
+To: Andreas Hindborg <a.hindborg@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Yingjie Wang <x-professor@outlook.com>,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] rnull: reject device size overflow
+Date: Thu,  3 Dec 2026 19:57:42 +0800
+Message-ID: <20261203115742.384873-1-poilandgginchi@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -105,60 +99,101 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202113914.1660411-2-phasta@kernel.org> <20261202113914.1660411-3-phasta@kernel.org>
- <DNAETMXKVD6W.235BUDGLHC8QH@garyguo.net> <0475e49c9ef2c122f784f2fd449eb48e731ba1ee.camel@mailbox.org>
- <CAH5fLggdaY3dYi3z4N6Woc3sY8f7AuL-BDVag-UqB4d2=OOgfA@mail.gmail.com> <cad27a77f8da623920842a4f26e5332b721f71d9.camel@mailbox.org>
-In-Reply-To: <cad27a77f8da623920842a4f26e5332b721f71d9.camel@mailbox.org>
-From: Alice Ryhl <aliceryhl@google.com>
-Date: Thu, 3 Dec 2026 12:45:24 +0100
-X-Gm-Features: Aa3M54rtbwyS3e8mmb9W4tE_zOjB44j1Xx7GgqhfCLlVhoPG2IUun3UV_pcW6ro
-Message-ID: <CAH5fLggbfw3xGePN83D=RRsASg341ob5RFhm6adpsK=fcdnqww@mail.gmail.com>
-Subject: Re: [PATCH v3 1/9] rust: rcu: Add RcuState
-To: phasta@kernel.org
-Cc: Gary Guo <gary@garyguo.net>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Matthew Brost <matthew.brost@intel.com>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, "Paul E. McKenney" <paulmck@kernel.org>, 
-	Frederic Weisbecker <frederic@kernel.org>, Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, 
-	Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett <josh@joshtriplett.org>, 
-	Uladzislau Rezki <urezki@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Lai Jiangshan <jiangshanlai@gmail.com>, 
-	Zqiang <qiang.zhang@linux.dev>, Lyude Paul <lyude@redhat.com>, 
-	"Joel Fernandes (NVIDIA)" <joel@joelfernandes.org>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	Yuvan Shen <yuvi.shen@outlook.com>, rust-for-linux@vger.kernel.org, 
-	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	rcu@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 3, 2026 at 12:14=E2=80=AFPM Philipp Stanner <phasta@mailbox.org=
-> wrote:
->
-> On Thu, 2026-12-03 at 11:41 +0100, Alice Ryhl wrote:
-> > On Thu, Dec 3, 2026 at 11:26=E2=80=AFAM Philipp Stanner <phasta@mailbox=
-.org> wrote:
-> > > In C we spent years explaining to people that the compiler should
-> > > decide what to inline, with only some exceptions. Yet for Rust we sha=
-ll
-> > > decide ourselves. Why?
-> >
-> > We make exactly the same decisions in C when we decide whether to
-> > declare a function as 'static inline' in a header file, or as a normal
-> > function.
->
-> Then why can't I decide that foo(), despite only consisting of three
-> lines, is a slow path, unimportant, can have its own symbol and does
-> not have to be inlined?
+The configfs size attribute accepts any u64 value in MiB.
+NullBlkDevice::new() converts it to a count of 512-byte sectors with
+capacity_mib << (20 - SECTOR_SHIFT). Bits shifted out of the u64 are
+silently discarded, so 2^53 MiB becomes zero sectors and 2^53 + 1 MiB
+becomes 2048 sectors. Smaller values can also exceed
+BLK_DEV_MAX_SECTORS and are clamped by set_capacity().
 
-Generally, the justification for adding #[inline] to Rust functions is
-because the Rust function does pretty much nothing else other than
-call a C function, so you might as well call the C function directly,
-if there's no additional meaningful logic in the Rust wrapper. If the
-Rust function does have real logic, it's a different story.
+Reject sizes above BLK_DEV_MAX_SECTORS / SECTORS_PER_MIB in the
+configfs store before updating the saved size. Also use checked_mul()
+and check the resulting sector count in NullBlkDevice::new(),
+returning -EINVAL if either limit is exceeded. Validate capacity before
+allocating the tag set or queue data. This prevents a device from being
+created with a wrapped or clamped capacity.
 
-Alice
+Apply the same overflow and capacity bounds proposed for C null_blk
+in the linked patch by Yingjie Wang.
+
+Fixes: d969d504bc13 ("rnull: enable configuration via `configfs`")
+Link: https://lore.kernel.org/all/20261201140214.346038-1-x-professor@outlook.com/
+Signed-off-by: Poil Zero <poilandgginchi@gmail.com>
+---
+Applied with git am --whitespace=error on v7.4-rc5 (fe6ff8d5d675).
+Build-tested drivers/block/rnull/rnull.o on x86_64 with LLVM=1,
+CONFIG_RUST=y and CONFIG_BLK_DEV_RUST_NULL=y. The standalone capacity
+conversion model passes all nine tests, including the block-layer
+limit and u64 overflow boundaries.
+
+ drivers/block/rnull/configfs.rs |  9 +++++++++
+ drivers/block/rnull/rnull.rs    | 20 +++++++++++++++++++-
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/block/rnull/configfs.rs b/drivers/block/rnull/configfs.rs
+index 34ef96fa125f..65bf87f96b1a 100644
+--- a/drivers/block/rnull/configfs.rs
++++ b/drivers/block/rnull/configfs.rs
+@@ -247,6 +247,15 @@ impl configfs::AttributeOperations<3> for DeviceConfig {
+         let text = core::str::from_utf8(page)?.trim();
+         let value = text.parse::<u64>().map_err(|_| EINVAL)?;
+ 
++        // `NullBlkDevice::new()` converts MiB to 512-byte sectors by
++        // multiplying by `SECTORS_PER_MIB`. Reject values that would overflow
++        // that conversion, or that exceed the maximum block device capacity,
++        // instead of letting the device be created with a silently truncated
++        // or clamped capacity.
++        if value > super::MAX_CAPACITY_MIB {
++            return Err(EINVAL);
++        }
++
+         guard.capacity_mib = value;
+         Ok(())
+     }
+diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
+index 13048cea8bb0..6e8b524f7296 100644
+--- a/drivers/block/rnull/rnull.rs
++++ b/drivers/block/rnull/rnull.rs
+@@ -51,6 +51,15 @@ impl kernel::InPlaceModule for NullBlkModule {
+ 
+ struct NullBlkDevice;
+ 
++/// Number of 512-byte sectors in one MiB.
++const SECTORS_PER_MIB: u64 = 1 << (20 - block::SECTOR_SHIFT);
++
++/// Maximum sector count accepted by the block layer.
++const MAX_SECTORS: u64 = (i64::MAX as u64) >> block::SECTOR_SHIFT;
++
++/// Maximum capacity in MiB that does not exceed `MAX_SECTORS`.
++pub(crate) const MAX_CAPACITY_MIB: u64 = MAX_SECTORS / SECTORS_PER_MIB;
++
+ impl NullBlkDevice {
+     fn new(
+         name: &CStr,
+@@ -59,12 +68,21 @@ impl NullBlkDevice {
+         capacity_mib: u64,
+         irq_mode: IRQMode,
+     ) -> Result<GenDisk<Self>> {
++        // Reject capacities that cannot be represented as a 512-byte sector
++        // count instead of silently truncating the shifted-out bits, and
++        // reject capacities that the block layer would have to clamp to
++        // `BLK_DEV_MAX_SECTORS`.
++        let capacity_sectors = capacity_mib
++            .checked_mul(SECTORS_PER_MIB)
++            .filter(|sectors| *sectors <= MAX_SECTORS)
++            .ok_or(EINVAL)?;
++
+         let tagset = Arc::pin_init(TagSet::new(1, 256, 1), GFP_KERNEL)?;
+ 
+         let queue_data = Box::new(QueueData { irq_mode }, GFP_KERNEL)?;
+ 
+         gen_disk::GenDiskBuilder::new()
+-            .capacity_sectors(capacity_mib << (20 - block::SECTOR_SHIFT))
++            .capacity_sectors(capacity_sectors)
+             .logical_block_size(block_size)?
+             .physical_block_size(block_size)?
+             .rotational(rotational)
+-- 
+2.43.0
