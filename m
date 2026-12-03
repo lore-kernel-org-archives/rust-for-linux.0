@@ -1,106 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294586;
-	b=2asy/t+Bay04Bed2xJnV6OMK3WAmt/rSPBgyoX1Me0LJHnrL90iV0lVBYBa0dAURRNSv
-	 nLOMSTb+sdazUTKsoCqeewK50/CoxpuzKlZVlrK7rshU5exU6Nmjhsp+JX4SrvGEsgwvG
-	 v5E9Ih0z21ZShNDWIn2WDRImbtJ9cnef0PIDWw24QVEBYmnZi6iBPkSyjyKWsBvu615K1
-	 PsipNZrbokKQN13Ya7P2NBKQjnohxXU6zMTQEvK2ZD8Hxc2HioE8dM/PlaiJi10Uu8Bho
-	 qq39nyPvvr5I2nW/NMMr5JCIWwg/1Bi26STKgIRTINaa+90EQBgba0pWGroHWBDccYg==
+	t=1796294868;
+	b=2UINv46sfNTHAcNfYVRiKr1SJmXcYLT5jAwL5vZUSBJDAYnZX8CuU9J7w6CQXNnsYz8Q
+	 r4+VMHrkuzDrjd43wqGjzkOf+ndwj3hrl6MCkOYAMjjGH5H5ELObUZ9oqcFVIGvEcFwAx
+	 ivynEBGl1ScwZ+CmZ0cg0mUo0LFvX+CSjpfhZIHiRnoNOhpqx6SPj2O1qn/gwxwyWEp1I
+	 Ck4koVy82rOnMpV00RGuawVyFQ8hY3Bn1uL9K31EQCF7vgU/ID/wgX++SR+26+Ha6l0VL
+	 qAVtZyaM6uUaaTNMk9dpsFVKKmWId/soem3Ay8ydDRqXvYF9+BxB3Y6fjHMdfgxchAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294868;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hvT/YtVg50iPB9ZwOUsFQB/alyiNqpAg3iplSrbKjuE=;
-	b=3oqkA3S51PPCOZFbtBNhP6M+WN8gT5tE97WXKPRxP+PfY+h0I96SkBTDkDIJAGUm1r7Q
-	 QpYdZl6kvkQrAjCy5b4vJg9nh7GUFNo0Hb8w+sJFsemhondxhsLJi5Fln41kBP3ON0Gk1
-	 sSgZ3r4aZ+3pCdEMGalDVaXk1yNac2golmRGpl7BbPjsYvQIDzdx6mzpXzjMM6JUCa7mV
-	 CcrKY6AseQdj7CTgim6qsLMnxWbDDlbT8NJohiMquZwG/mpvUs6BI474SvFbtECLS0m5V
-	 SbanTz1RalJlMFOiMcDuYVo8YgpL4UHfSSH4IBTRbUW0flpqBB1sO0zYf11/sNtSy7A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=RJ2SDGnOD1FNa5DXdDSIVE4iSceGLeSclly/ICVhWbY=;
+	b=RUAySuka+N0Ei/DNJarPOUOHrIbYaH2Mdr9ogJmM3FdXEWLAXqKhd+hMQ3PHFdpk6VLf
+	 ROF+90Wj4kzzCXqQW8cKiMTWMUxzFCgG3wpCsJewURvyhVPElzrFx1y9cjS0CZNM30EVa
+	 e0Ydvn8WrOdc2MFbtFzxqnVbXmjiTjrlWIppmfhIzgyzm0CypOayvAQM+8LDccyrZfITc
+	 MmPyYqi5lYQqz/FbTli8DGlRA0uDUE50fpwbtA1CzbZNBpaXvAGfHHylLJuAY7n7a4n0a
+	 H+MAPVIfNJJlFUGxlVG1vT3P7GxyuuRE/pEINVtDwTwLO8YmBPHJJcUXg1A2hcahq2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P8TJl3J+;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=asJ2zTan;
+	arc=none smtp.remote-ip=209.85.221.70
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6098E606A32C
-	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 10:43:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6098E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15EB6606A322
+	for <rust-for-linux@vger.kernel.org>; Thu,  3 Dec 2026 10:47:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15EB6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P8TJl3J+
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso5238740a12.1
-        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 02:43:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=asJ2zTan
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so8754695f8f.1
+        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 02:47:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796294585; x=1796899385; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hvT/YtVg50iPB9ZwOUsFQB/alyiNqpAg3iplSrbKjuE=;
-        b=P8TJl3J+fBc+u02G/ZVthbNv0P8UPlQrsujQ8HOwgwxC8Kt6aTQ5mZA3ruDCQlh6Wk
-         SD5S3X2fRgTZGaH0PDQqC6bt1Ry+/9eJX7uygJSUqi+kLbMy8Rgl3siO+uIRG/DfTgU6
-         h/iT/PYTXvHTW0MsgmBxsbSe178mHKhQTTIm7MADxSxlDvA8xiczuVE/C6zGNJnUaHu3
-         yzoKR+9fkhuGtkP1lyq2zpNpfydMs3JxSxQEbog7Aqm0QgvcuawmFC5XrU8nQ5JXbTDM
-         NmFpv74tQar5UOyCp10ByMOmEHkTymDIMjqfOS0w88iQf4psEuPUw4TaBYtfFKBynwqR
-         7B9A==
+        d=google.com; s=20260707; t=1796294866; x=1796899666; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RJ2SDGnOD1FNa5DXdDSIVE4iSceGLeSclly/ICVhWbY=;
+        b=asJ2zTans0wnlxy2GCSx8eocqaxmjd2TK3Sl+edfap34RY7W2iFBj2tFcvtR6Cwdcw
+         4A/f5vJc84mdmZIfiQd7XHWuU59PxnZn293ktvht3rxRcSQ3GHWv4+3RO/7a1JbWzamM
+         n2GGAE5oGBiUhU4djSwE/dbAz5DqwX4Ui4pqO/ZeGdE3FkkhS38c6x/VmUx+PbKbnnGN
+         u8eLbm5Nv5k22hpOIqe74PHZKzBICQQLFxDrO5cHuV74SLQdbBxi1bTXWixvzYvnVMwC
+         kbaGtOoZLM7Bny4wO6L5UHpQu9Ix+jj69tVOddAruYiOxyq3Uk/G6Jn/kK8MsPhPVeB1
+         tCEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294585; x=1796899385;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796294866; x=1796899666;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hvT/YtVg50iPB9ZwOUsFQB/alyiNqpAg3iplSrbKjuE=;
-        b=s9KDvEmBLDzevs335j1XHl0ZJvPHNfK9+OLCBoQh5sRYqJMw36+akWVp0O14Sb91Rj
-         B+DvDgpCp0kkLFa73QJfyiutM/k8QPbcInZNeP2bBFBxk0c3PgiyxJWyi+OO+0Oikc1b
-         wu6Iwqs0mbMuxZoMy8dmTEdlgjoVKm9B1AEl6SerU46pHpJowVL9pSWhPt0ZqqGds1/D
-         SIWsQas9ISOMnNn5lMP0ITjA4mTYmjet6+1yenxuG9Rs/KZX7SM1Pb432gGHB+gGWDV4
-         M/sNWdOWZ+oA6fuUC+jPwcnnjnFkyIGI9LwtjzGQmak1ktd6y6B2iQjI0avJyjl4CSO5
-         LvwA==
-X-Forwarded-Encrypted: i=1; AL+hErE170hWwaqsElAKkORCQKdXuyEgJLWWqfycDp6R+kPrsOKqnkZoHOOkIGyW6S5Q4rrX4qVAuvNH4ODhgchy8A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8GbfWcFRThPVOxIVzS71GIj5L+oN5q4nlrssGA6gZXroRpzZbd
-	a8znHu/0ayk5ftzURaGQZSVGJHsFf1wWdnt+WGcmQuvpQy1knObAb/5W
-X-Gm-Gg: AZFdTZc7udA96KOJSb9LvEcmLVXmi3nIpugNa0jtjDAMqxuGIvvcbxw8n7ht8xMBzmA
-	Ea6wQtg7GLlpdBwZvqwqImJ4cU8bJhS2gbiwwS5Kq5YwO2zZ9ssHjJp2MvnA7RQ/uojZRBI1dXr
-	+I0W47Q2e1M/YyoOIOoX/1kDYMYxU+grkWSeYBwbNrgMtqvzwVnpqHi2o71+2noVuTvRQRWek0B
-	TME0Rh4nd/nX3Co50ZdWdBvWRlXO9IZEFvO337ydQmDjHM+Ruae4ZwZtRpe+sZTPiPd6xtMe6FU
-	8gmmiStq3bPNfCxlF0A+YRvv05hQAe/eo1B7jD2QSgfL5GNZzjjQcj/f3UIJ9iwB6rUxZJS1hWT
-	JUUqerhy2TNkEoHCBy75bhPVtrOaQWEhMBRd/WKXiDsrenhFp7tzBUAL1j+4pN14luiLyf9mqqe
-	J41FxKJCXWHYpKL2eJuxBx8fUKlvDw25yAltgoBrOAymKcZQICp00OGnRg983GEAFFOSFt9SSA/
-	ZiNHUH3JPiAty0VXYuejtskuthflTKTOXvHEfW+nMWcZEgdw/sNoLH374S4WPCafHTXXOvtbq69
-	rhbiJV/SFlTlI5eaYx5qi1tHRbCH8ccGlnWRQHSUCf6FJiql5Jxmc05LHvY=
-X-Received: by 2002:a17:90b:2f8f:b0:3b0:ad59:7199 with SMTP id 98e67ed59e1d1-3b41c942629mr39418768a91.32.1796294585322;
-        Thu, 03 Dec 2026 02:43:05 -0800 (PST)
-Received: from ysq-QiTianM428-A376 ([111.201.209.250])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7649b90sm3723709a91.4.2026.12.03.02.42.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:43:04 -0800 (PST)
-From: Franklin-Qi <yusq77@gmail.com>
-To: Michal Wilczynski <m.wilczynski@samsung.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	linux-pwm@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	stable@vger.kernel.org,
-	Franklin-Qi <yusq77@gmail.com>
-Subject: [PATCH] rust: pwm: remove unsound Device::chip helper
-Date: Thu,  3 Dec 2026 18:42:41 +0800
-Message-ID: <20261203104241.101453-1-yusq77@gmail.com>
-X-Mailer: git-send-email 2.55.0
+        bh=RJ2SDGnOD1FNa5DXdDSIVE4iSceGLeSclly/ICVhWbY=;
+        b=tU+aulUZZ4mFf/TWyAUOepXS784+7+QCEBrWiZAKOF1M5tg76P3RaVeGwErGs7raym
+         YsUAOhLfx6JWZyrkcExwF6M2bJao64Etjb+IR+i1hXHfkYLYk/J2ogIb1Uc2neFRl4U/
+         5Z1Asknh1EcTOJLts4QmyPQLjzWWSoDAfGEDk2TsYMxisg9lh54DG+FgBhRmKp7LAktd
+         YXuQXkwWkHf3Y6J1in/phKvHhonCjgwuvTxs/kFFWxQglUyk50QfNA5mKcKHafgg057N
+         A3NzpyhDKxn/xlTQvFCxUgWFRbaD6q7KACI2aTHam/wq8pjIAm6zxICQV6kzyZN5/UAz
+         rgpA==
+X-Forwarded-Encrypted: i=1; AL+hErEXDlLF8YXBKGj2ZyZzq+9TPTQA9o6IDTD3Z8u9WaHkTsRBgVfIb7pTUlniL79Dg2Woy9sAeR0o5EPomPjTbQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9e7zrxdlzyLUjiP43izMgcRZJyZddIx1h8onui3vLXv5kHsTdq
+	XG+fqohVQqNbTWpIxfsx52Z15YnXfgPPDkYcuW1xPS+8g/YqeZOarm/H4UfHwl9JM93tqZVK++s
+	yqEykXk+7TsymqX8l0g==
+X-Received: from wmim7.prod.google.com ([2002:a7b:cb87:0:b0:4a1:cf4b:72c2])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:3b0e:b0:4a1:efba:511 with SMTP id 5b1f17b1804b1-4bb8882508emr895885155e9.35.1796294866102;
+ Thu, 03 Dec 2026 02:47:46 -0800 (PST)
+Date: Thu,  3 Dec 2026 10:47:44 +0000
+In-Reply-To: <20261130231950.955224-4-dakr@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -109,46 +78,26 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261130231950.955224-1-dakr@kernel.org> <20261130231950.955224-4-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203104744.2360120-1-aliceryhl@google.com>
+Subject: Re: [PATCH v2 3/3] drm/tyr: use ScopeGuard for firmware loading cleanup
+From: Alice Ryhl <aliceryhl@google.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Alice Ryhl <aliceryhl@google.com>, daniel.almeida@collabora.com, airlied@gmail.com, 
+	simona@ffwll.ch, lossin@kernel.org, gary@garyguo.net, ojeda@kernel.org, 
+	boqun@kernel.org, bjorn3_gh@protonmail.com, a.hindborg@kernel.org, 
+	tmgross@umich.edu, tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, 
+	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Device::chip::<T>() is a safe API that forges &Chip<T> for an
-arbitrary PwmOps type, after which Chip::drvdata() reinterprets the
-chip private allocation as &T. Callers can therefore type-confuse
-drvdata from safe Rust; with a larger forged T this is a slab
-out-of-bounds read under KASAN.
+On Tue, Dec 01, 2026 at 12:19:37AM +0100, Danilo Krummrich wrote:
+> Use ScopeGuard to call vm.kill() when firmware section loading fails.
+> Dismiss it on success, replacing the nested closure and explicit error
+> check.
+>
+> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 
-PwmOps callbacks already receive a correctly typed &Chip<Self>, and
-there are no in-tree callers of Device::chip. Remove the helper.
-
-Fixes: d8046cd50879 ("rust: pwm: Add complete abstraction layer")
-Cc: stable@vger.kernel.org
-Closes: https://github.com/Rust-for-Linux/linux/issues/1274
-
-Signed-off-by: Franklin-Qi <yusq77@gmail.com>
----
- rust/kernel/pwm.rs | 8 --------
- 1 file changed, 8 deletions(-)
-
-diff --git a/rust/kernel/pwm.rs b/rust/kernel/pwm.rs
-index 8aa47304bec3..4cb5a15d0d8e 100644
---- a/rust/kernel/pwm.rs
-+++ b/rust/kernel/pwm.rs
-@@ -101,14 +101,6 @@ pub fn hwpwm(&self) -> u32 {
-         unsafe { (*self.as_raw()).hwpwm }
-     }
- 
--    /// Gets a reference to the parent `Chip` that this device belongs to.
--    pub fn chip<T: PwmOps>(&self) -> &Chip<T> {
--        // SAFETY: `self.as_raw()` provides a valid pointer. (*self.as_raw()).chip
--        // is assumed to be a valid pointer to `pwm_chip` managed by the kernel.
--        // Chip::from_raw's safety conditions must be met.
--        unsafe { Chip::<T>::from_raw((*self.as_raw()).chip) }
--    }
--
-     /// Gets the label for this PWM device, if any.
-     pub fn label(&self) -> Option<&CStr> {
-         // SAFETY: self.as_raw() provides a valid pointer.
--- 
-2.55.0
-
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
