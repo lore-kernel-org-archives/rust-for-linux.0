@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410358;
-	b=zOGnkO3uDFePA9R0+KiM+BeBsrOCUQiR9GGXaSyzKfZyU4YE3yK4K4Lu0DUlI/uQaKac
-	 KVfGTsMukDtfNlBrKdxENXIHm73bY/VxBBbQfDqOicgz+x+7FUMaNbRu/do14+zjtTb/B
-	 gcauwd1A4eEQLhuJN3UGoHFBzK2g2grBZYrpvCGY+/y9EL6lwbZr0D2L0O2JmiWGuv4AT
-	 HXhdKKOSnByYSFdynu2qW/z9NdipLfWEbbZTQorVsCJCRPzwP/6YFWulu4ZhCygY/ReUS
-	 Yfcf/USc+vV6IlYz5+7S9qY2lReeYpBchQUlOLDbK+vbFYqdPnNOmC1KqohVMTA4csg==
+	t=1796410783;
+	b=pgMOCi0ZHmU7jm686Elos7o68/MtqbHyxO1xIzDl5WVZjqbWe8K0DBo6lCbu/d3ItDtI
+	 HpPZgn9R7aWL+vh2B310I/Bmt2yy4ErjIx4Gyex6AHVmHoCvcBBntHWTRBojB9XyZfuIy
+	 F0j/QTb1IEKR6YrwDgyEPGy1C9nmJUV10LdWQ+rwnuifIQk6dAcLnK/umB9+dLHCs53IZ
+	 4VIxPQF/oJ5Rsgy662e9QIdCmGHdFWESOH/5vQUrF75mhQr+sIcPWAgiReutlZJd1j+jT
+	 YUAmB1NtfsJz/tDkcEOs+0UNseoCQbTJc3Vbx/ZensJdThNqBI5WwPTlPoOrQjCNjiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410783;
 	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
+	 Content-Type:Date:Message-Id:To:From:Subject:Cc:References:
 	 In-Reply-To;
-	bh=v1bS9kU61lFJ29SL8AM14RvvBpSbmR6zew1MgviZKFA=;
-	b=xbHZpvID/Ojp3KRRr5GKauIChRg91UqLl38EqBqMUx9EqgUfxkv4Eh7esQp0uEd9hKdJ
-	 Ie/qe/PSVXlKXU2p+XmpqlWUBngQm1i07QOgx6NYB2Nas+8knojld4+ox4I/kP7MT+H+V
-	 EsHFh/F23HRKpL8rfJMWyjdWg06D1LYrT+Wz2p55PioSDT4/7idnziJoTu3Bw+2FXkVnA
-	 kkDCWsJR+2HQoauNKlLIECcCsSNRPlyrFbaBHQO2g9VHHb2og9QJ5RjpOggsnW0pjNiuV
-	 +GYHeu6IJqNdMhflJx25Bk7NLn7G/DBL0RXWaDiGLuGoyGwwC5FYDCEbeC2sjhEdABQ==
+	bh=ycgOYNB+vt11AUpgvl/5CBk965GGucgH98cxo4yoD34=;
+	b=l5YuI7FWuqMj2U9EA8to6GTfnbkgq8pSmDtraaMYB5VYXPK4ZgLuKweNzHl8YBLLUHEr
+	 sZz5AyE1i0A93ykSwyi9pbH5deSDBM0rGg0wZGFDuF+LIB/5WHKG2pOyiEyB3ZBydoSFS
+	 Goz/01Qd6SGugl7gcAzf/4Pzt6MFqcBbvOmRGvqR04wLnqvP8m/c41Sf47GmfEFAGFtyR
+	 rh4Yj8v1NgxWzCLkh43qmhlZfLJyF9rX0d2e/QSp8uKdPwH6hnbgkYShitjxKR6x3psy2
+	 jXRPHILk2H2aH4UAxdY/I9V85ZXO/pa8xJ+Nl84niQD3pvnnUn40h/xl4nWUq1i70yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SC7N3Mt5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgroquqK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41EBF606A322;
-	Fri,  4 Dec 2026 18:52:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A432D606A322;
+	Fri,  4 Dec 2026 18:59:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SC7N3Mt5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55C131F0093B;
-	Fri,  4 Dec 2026 18:52:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgroquqK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AD171F00A11;
+	Fri,  4 Dec 2026 18:59:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796410358;
-	bh=v1bS9kU61lFJ29SL8AM14RvvBpSbmR6zew1MgviZKFA=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=SC7N3Mt5Q6BQx2+n0eHY0ey6xdhcATJNUz7jlzO+VBi1PwybWsj81tYyR39dbu8kp
-	 27ESjSvrnbocyrr/YhuIHw9Umfwh3DUva9dT19tkDG7I7se8l1ItrY006RzJYhfMFx
-	 m1bmwjnuqY3BvOLDfyWtiYLXqM81z/E+yYBO6h/fbpbnk+gfQ4J3QhybXzxTkeAap/
-	 OkkbBOMZvxU9AK3dxRqppsXSt7i7Qn3IPzrRnCP5rfA6sd1uY0hMfk14bkeWruyH6z
-	 tMQnQX5s9DYgvGv05su//iMDiKp1I+U9MSP1zqnBVII3ra35uH5/zwkus4AMUs/MA9
-	 TIB23q9SVzT0g==
+	s=k20260515; t=1796410783;
+	bh=ycgOYNB+vt11AUpgvl/5CBk965GGucgH98cxo4yoD34=;
+	h=Date:To:From:Subject:Cc:References:In-Reply-To;
+	b=YgroquqKMw2CWTyqs5FIWiJ/tkzFwwIbNXeGWP1a+vnSCmeEErOBbgD1hnOB8Sbwv
+	 heutAJ7OXYJj8B2SXTvHCoCv1hx2OR4RVVfswU8INyB9ExXNA16+PBoQexzsHjd0RT
+	 xbSgAb3eiaq7QSTQNGw/pylTdCbL2hDeXtSNxR5p9DnK56TsGTdO97N4a4NbSsB2hk
+	 Zt5dgpsSJY+oByLeLF0POz5Jhzj6Fdb/yiXL0ihn0a/kVRSQTIS+U9w8+ByfFj4iwQ
+	 rf5phcbFCwDq7/W0MqSJuAoVG/CGZakDMUOlkSeybgb33WDTNJZM6oxvyo+XN/aivl
+	 o6tqiMcV9uQQw==
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -51,10 +51,11 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 19:52:27 +0100
-Message-Id: <DNC6BKZKYHKY.HEJ7TQHDOU0P@kernel.org>
+Date: Fri, 04 Dec 2026 19:59:33 +0100
+Message-Id: <DNC6H0KO23TM.2SDGOKKTAZ2QP@kernel.org>
+To: "Alok Kumar" <alkumar@nvidia.com>
 From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 11/34] gpu: nova-core: mm: add VramBlock
+Subject: Re: [PATCH v6 12/34] gpu: nova-core: mm: add VramRegion
 Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
  <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
  <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
@@ -72,90 +73,96 @@ Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
  <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
  <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
  <peter@colberg.org>, <xinmengs@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>
 References: <cover.1796191007.git.alkumar@nvidia.com>
- <b7047e87a40b293572517c26bac148013f28a537.1796191007.git.alkumar@nvidia.com>
-In-Reply-To: <b7047e87a40b293572517c26bac148013f28a537.1796191007.git.alkumar@nvidia.com>
+ <d7914835fe2fc1582b8239cc09f1e7ad7a3b09ba.1796191007.git.alkumar@nvidia.com>
+In-Reply-To: <d7914835fe2fc1582b8239cc09f1e7ad7a3b09ba.1796191007.git.alkumar@nvidia.com>
 
 On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
-> +/// A physically contiguous VRAM allocation.
+> diff --git a/drivers/gpu/nova-core/mm/vram.rs b/drivers/gpu/nova-core/mm/=
+vram.rs
+> index 63bc0ce93663..be3076d065c6 100644
+> --- a/drivers/gpu/nova-core/mm/vram.rs
+> +++ b/drivers/gpu/nova-core/mm/vram.rs
+> @@ -21,6 +21,21 @@
+>      PAGE_SIZE, //
+>  };
+> =20
+> +/// Rebases the nonempty range `rel`, relative to the start of `base`, o=
+nto `base`.
+> +///
+> +/// Returns `EINVAL` if `rel` is empty or does not fit within `base`.
+> +fn rebase(base: &Range<u64>, rel: Range<u64>) -> Result<Range<u64>> {
+> +    let start =3D base.start.checked_add(rel.start).ok_or(EINVAL)?;
+> +    let end =3D base.start.checked_add(rel.end).ok_or(EINVAL)?;
+> +
+> +    // Check that the rebased range on not empty and fits within `base`.
+> +    if start >=3D end || end > base.end {
+> +        return Err(EINVAL);
+> +    }
+> +
+> +    Ok(start..end)
+> +}
+> +
+>  /// A physically contiguous VRAM allocation.
+>  ///
+>  /// # Invariants
+> @@ -38,6 +53,47 @@ impl VramBlock {
+>      pub(crate) const fn range(&self) -> &Range<u64> {
+>          &self.range
+>      }
+> +
+> +    /// Creates a byte range relative to this allocation, borrowing its =
+backing storage.
+> +    pub(crate) fn region(&self, range: Range<u64>) -> Result<VramRegion<=
+'_>> {
+> +        Ok(VramRegion {
+> +            backing: self,
+> +            // INVARIANT: `rebase` returns a nonempty range.
+> +            range: rebase(&self.range, range)?,
+> +        })
+> +    }
+> +}
+> +
+> +/// A byte range borrowing its backing VRAM allocation.
 > +///
 > +/// # Invariants
 > +///
-> +/// `range.start <=3D range.end`.
-> +#[pin_data]
-> +pub(crate) struct VramBlock {
-> +    #[pin]
-> +    _blocks: AllocatedBlocks,
+> +/// `range.start < range.end`, and `range` lies within the range of `bac=
+king`.
+> +#[derive(Clone)]
+> +pub(crate) struct VramRegion<'pool> {
+> +    backing: &'pool VramBlock,
+
+'pool seems odd here, I think 'block would be reasonable, but in this case =
+I'd
+just use 'a.
+
 > +    range: Range<u64>,
 > +}
 > +
-> +impl VramBlock {
-> +    /// Returns the range covered by this VRAM block.
+> +impl VramRegion<'_> {
+> +    /// Returns the range covered by this region.
 > +    pub(crate) const fn range(&self) -> &Range<u64> {
 > +        &self.range
 > +    }
-> +}
 > +
-> +impl GpuMm<'_> {
-> +    /// Allocates an exact byte range relative to the buddy allocator's =
-base.
-> +    pub(crate) fn alloc_vram_range(
+> +    /// Returns the length of this region in bytes.
+> +    pub(crate) const fn len(&self) -> u64 {
+> +        self.range.end.saturating_sub(self.range.start)
 
-I think this should be VramBlock::new() and then GpuMm can call VramBlock::=
-new()
-in its alloc_vram_range() in its own module.
+saturating_sub() seems unnecessary given the type invariant.
 
-	impl VramBlock {
-	    pub(crate) fn new(
-	        buddy: &GpuBuddy,
-	        range: Range<u64>,
-	        align: Alignment,
-	    ) -> impl PinInit<Self, Error> {
-	    }
-	}
-=09
-> +        &self,
-> +        range: Range<u64>,
-> +        align: Alignment,
-> +    ) -> Result<impl PinInit<VramBlock, Error>> {
-
-Please avoid Result<impl PinInit<_, Error>>, this can just be
-impl PinInit<_, Error>.
-
-> +        const PAGE_SIZE_ALIGN: Alignment =3D Alignment::new::<PAGE_SIZE>=
-();
-> +
-> +        let align =3D if align > PAGE_SIZE_ALIGN {
-> +            align
-> +        } else {
-> +            PAGE_SIZE_ALIGN
-> +        };
-> +        let size =3D range.end.checked_sub(range.start).ok_or(EINVAL)?;
-> +        let buddy =3D self.buddy();
-> +        let base =3D buddy.base_offset();
-> +        let start =3D base.checked_add(range.start).ok_or(EOVERFLOW)?;
-> +        let end =3D base.checked_add(range.end).ok_or(EOVERFLOW)?;
-> +        if !start.is_multiple_of(u64::from_safe_cast(align.as_usize())) =
-{
-> +            return Err(EINVAL);
-> +        }
-> +
-> +        let blocks =3D buddy.alloc_blocks(
-> +            GpuBuddyAllocMode::Range(range),
-> +            size,
-> +            align,
-> +            GpuBuddyAllocFlags::default(),
-> +        );
-
-You should be able to move the fallible calls above into the initializer.
-
-> +        Ok(try_pin_init!(VramBlock {
-> +            _blocks <- blocks,
-> +            // INVARIANT: `range.start <=3D range.end` was checked above=
-.
-> +            range: start..end,
-> +        }))
 > +    }
-> +}
+> +
+> +    /// Creates a nonempty subregion relative to this view's start.
+> +    pub(crate) fn subregion(&self, range: Range<u64>) -> Result<Self> {
+> +        Ok(Self {
+> +            backing: self.backing,
+> +            // INVARIANT: `rebase` returns a nonempty range.
+> +            range: rebase(&self.range, range)?,
+> +        })
+> +    }
+>  }
+> =20
+>  impl GpuMm<'_> {
 
