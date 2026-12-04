@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344389;
-	b=Kk0+IEWzYIijHr+W1GWM8dCphts05puPh4fL7X7xA0uSe5ehzESAC/jWuehpDN7n9la1
-	 FBANJ/IeDffTlFbOGhgBRy1HIjWa1cbVeYzx7gOlsa27beSBKeKCbVjQmLPn0n6HM6HQi
-	 3BdIhr4itZrPZfyMvGAdr/o6kniG3NPcYZl7U/r9jYFZcxVcaUH8nuf3vbPSmbC20uTmU
-	 4Zvs/teiAtk0T4b4kg20z4WKArYStUDFRtN10Hq9HQvJRxNrn3BrCrZT3cqc2u16dAXdH
-	 UAqeYbC3ThjPoE/TxiP3FMjc/ohay/SOXEKxwKc1FGn8tFdPzoJLfTS2bwLtPfEvwiw==
+	t=1796344390;
+	b=HEy2EzQfM/HAM5NBuCImWEMjb+FXZ4CG1AB7BxTb1zYhWwluGm0yUDliBlr/5GdWWQlC
+	 k3NicassQvqMjhsy63MJWQKGuEdtdQlhVBEjJxDKZXfGUsZM/FcM5ytlLuh7f+7CIpdN7
+	 Qxz8QmMOpbxtMIbzNcKYay6zRU5X7QHaHfodUxrkxvZaNAWFkJg3QVOvPc0NPydb74Fnt
+	 OgdkYl3iHxI1ufwkkj7BmuHaneTRwqL1WFI9wON3hgFb53Mu3YUE5Ko7eS+5Lu6BrQMca
+	 LS/eMRcYvob1Irp3JqpfVLlyrmATESbKDsSvA4kPeCkqLrahChl1B2xcpHx5B2kww3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344390;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=NpUFnNOZOX90r+KvwBLjQRgyClEbayV/RBqJtVL8kmQ=;
-	b=xL2b6WddWy4RES3VdZCfAVyDpjWgpmI9i8KbAv4qvXrAF6WukWShxncj1DkuCXnMTTDD
-	 fR3zbn1ZJkfwF/L296JZFIW+hEJc1315l/sDeukjShtKGdlRIpUy5Mo+KKJlVGeeSVy/5
-	 lwCxgo/IZfL7n/epgBTOimhm6Dg4pPJFBYsf09FPJ24aC9XH6ujz6Nw909rbYTZvdvDMY
-	 xI/DKJ3xgTqUG0eUphduJIGR8a7/g8g3817eFHQDtkEsLPQysAIg9HiwuazqwNfjkdRbu
-	 Nm1dmkgPQpoNDL8u9NZLgDryFEr+jI1LLEXH24TbhElczdsatzl0mtn9m2wxmG5dZOw==
+	bh=1alnwo6KniN+LFyeSCZs4LvDUiF4QcLbIT5VKZkRiNU=;
+	b=zcU8iHmbBSo7GEQahkiZ/ENBDVoTG7VGoJH0DQkzacsBkqfUg//x/At3esRrF3EwsNm0
+	 2YggOPUD49424D6AnBkTHvQ5IkS8H+bmCBhPLRpj1NFlE8voY30NzCt6pu3o5W+fPbBHP
+	 iBTcBNNV20tD2XAaEHEptpNYMGBsoKlGAytcQ75vcRENKKq5gq1roHD03iel2VFC1h4ZQ
+	 gMT+fGS/M7IQJTnzXyvw8V3Xjtg32fIcNwuREZ0DpPwq9fyn8XfvomwaWaWaN/LqsQusJ
+	 7Wk2q2g+91sE/bO7+EUe9D6/8+MIp+K9nCrziY6c9BWLBHGRTAS8Ny4wi/oyS2cbrtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ud2k9NnR;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m2sZXfB4;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A26E3606A692
-	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 00:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A26E3606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30CC606A6B8
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 00:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B30CC606A6B8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ud2k9NnR
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f17b9759d2so2084585ad.3
-        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 16:33:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m2sZXfB4
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd5fd34fee0so253613a12.3
+        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 16:33:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796344388; x=1796949188; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796344389; x=1796949189; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NpUFnNOZOX90r+KvwBLjQRgyClEbayV/RBqJtVL8kmQ=;
-        b=Ud2k9NnRLMwt+nNmBV1Tkv/Lw+ZL1dnDIQph2H3hylXXoQMCRyNDZ1ybVl2Omc+NT6
-         7wL3TjxdUV/BZCHErpncOvSXen125wtW4rYC72P/uptutsVt2oFg73HZS+R8q+GUrH9h
-         HmCWRu1aSkxPTH/MXN4l3SS3+lsyCmXpSpmbklhe7Q6aLtYDnsBsrHOk5VdQZQEvxJl+
-         q7mDvRc/FYh55iV9D+Ai5I9CVMiB2pjJ0Uc88j908PAHj3Be1Kint5i6P+4wsJrNWljf
-         ddhSy/uv50XgLNqNFbkTOCljvkIML/Ddzccg15IIYUNlgcZXn8MBAZetY5uKkUWjo+K9
-         ws5g==
+        bh=1alnwo6KniN+LFyeSCZs4LvDUiF4QcLbIT5VKZkRiNU=;
+        b=m2sZXfB4QqiQqGBczm/Xtuqxe4xtCrK1mT7JYnfxSexYhtpNGxdyLpcwdRF3DOSAtv
+         m2D3diyd10O44ktedqD1d0utrpFFdmrPLXriF+xAVDGigxQfm3p6CpE11VCjPPUO1Eij
+         tyx+1ugQWm5TpB+xKDOzugVzVnq3TBVh7QfDgJmwlxbQuAwc+IpT5DUDZI7hvmm766oh
+         YL8LWmI7quQth+od/tkSrFc2f3y5GaPdzC8RBDbRVi5TCK30JMaKKYF/EZI12ut1rDQB
+         7yGVhKsaE8bWmt0jejkCF1yGNvneILlrciXoKXOBc/HS6mkhq34AWlqLi13pmPB6yxCq
+         b1ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796344388; x=1796949188;
+        d=1e100.net; s=20260707; t=1796344389; x=1796949189;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NpUFnNOZOX90r+KvwBLjQRgyClEbayV/RBqJtVL8kmQ=;
-        b=QdxD2iEOlZlD9ruMo7NLe2frbL0kr9tHiTc2ugVp3t0+SqeVub6oJuAN9EI6+7CuOE
-         0eVcfI3OxMdMk/sYQvJ8Z41MZcKUZ2qkbbExLGTiaifQwWHBMTp7dawfzuQzd0+YivUL
-         OA6IG3cQiG0emSb7LoqfFOqFoOzFfJW2+99A+KLTKwasGynkDUCJ2VTghbQdQI2RG+D3
-         06KuNPcfc61g2YfpTIwyjREdgIOkc7dO/EJazFpEh40OfKpXCTOGY2i0ae/yMBrvpWO2
-         mEN9O2pXzXPgTn6WBPB60ntst6lLdsqvomkGrTeidVd0TmXUjd/Mo64a7y+AXuPkxIVf
-         NzzQ==
-X-Forwarded-Encrypted: i=1; AL+hErHWwiRvwEgjXqDtMBnsXGT2Qaf9uqmldkb7V80CamMP6Inm/Nr82iQtAbMQDWdluLY6etb5GXfI3NOJSkaV4A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ooRoyz0uv3ASosjxR6VGW6YXfZoDxNKvdlrV46RfqzLCgjcZ4
-	t1NBrXpxnaGBdoXES0ii1OHXWiEiAZCahAZnUGt0xvbEaXPT+zYqb+VaP3gPJpMqHkFXHHj/vGV
-	3+snSpe37eA==
-X-Received: from pjbnw16.prod.google.com ([2002:a17:90b:2550:b0:3b1:9f5f:c943])
- (user=grahalt job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4d10:b0:3b3:b417:607d
- with SMTP id 98e67ed59e1d1-3b5e0649161mr218014a91.18.1796344387844; Thu, 03
- Dec 2026 16:33:07 -0800 (PST)
-Date: Fri, 04 Dec 2026 00:32:48 +0000
+        bh=1alnwo6KniN+LFyeSCZs4LvDUiF4QcLbIT5VKZkRiNU=;
+        b=I6gOP4KUnqn7tScoYoZHRpvrstANuP5taab2tP5Kh8KV0FEcLX6FTbliaoTZZGY4Aq
+         fBwq7mLTeOsYFHs72d2Oxlw9LPZONQH+0sIwCSZlOG6B4U4Bt4JnXsf2Ue4CGEkznmg2
+         XhQIQRAg3o/B6sE8xXtmA7yS0kF5ZZ6sC53xTyEULZE/kEh9MbmAN/XEj0UMJDKdgdQK
+         f4X7qa9lmcTVNhDFcpUzj66Gxpv1kjaaypzafs6z4Ily+pj4hFMds1trA/vg8L4oCACH
+         tmyNIqbleOnCY2/KApFpjRrMM1aRV3opb9LMbg/ER7+Bc5jyOI1L9qT3jr97Cp8N7gan
+         7Qxw==
+X-Forwarded-Encrypted: i=1; AL+hErGW32oC2kSh109SaeNLKBcbOu3TbLgsd5Yjc8kZozgKHdVH9Kqn95SRGiJL5AYTmMrLL8WAc2DMFc47pN6UZw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/f4qhUzkN+8D5mbIJsXX8Q7hMyQQyHmm/EVFXKIuHXaDPvNn6
+	9Wgye/q09EEd2cbavXhMkm28WfHkBFuphgTjEv3qaBQyHhjurOk3rj8BdS9WE2E5de9hBvl8ewA
+	INP1kxc9ncg==
+X-Received: from plhz24.prod.google.com ([2002:a17:902:d9d8:b0:2eb:337a:cac])
+ (user=grahalt job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:1111:b0:2f0:ea76:1a19
+ with SMTP id d9443c01a7336-2f1ba203259mr2167315ad.54.1796344388658; Thu, 03
+ Dec 2026 16:33:08 -0800 (PST)
+Date: Fri, 04 Dec 2026 00:32:49 +0000
 In-Reply-To: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
@@ -81,13 +81,13 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
 X-Developer-Key: i=grahalt@google.com; a=ed25519; pk=Fdl8UB2iAFT3+RcdOulskhAYycOow7vcBsXiopOEuZQ=
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344384; l=15381;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344384; l=16308;
  i=grahalt@google.com; s=20261202; h=from:subject:message-id;
- bh=mnfXuYwLF+9CBi9FUaBC83ygI9G29xyvslPyWBrYM70=; b=hnw82uOSmojBhVjbH/81P7jC+7mkNx7at8sE1Pjr9PY5mOsGwWno6iJhp+L5Z4yswHfnnb9OW
- TpvCTqKMk5VA9oNt2UWw/+ZBpGWklQvq5+rzCUaytw1ksd65CdoFGpu
+ bh=dImEYZM0pmdpezR+LTKqE4s1zjHlOIQMAM2uod2wi5w=; b=bBXAlevL5LbLwAfjyPPwri6o9MWr9pItyVMbdJNvlcqM4cBaNAkH2z2r9gF80bPi6s6Lxc6yu
+ DH1uHkwzNEzDnfoQKaXQVzHeOYfZb/OA8UF3yJBvLSYQix0xErXLwgN
 X-Mailer: b4 0.14.3
-Message-ID: <20261204-rust-binder-thread-spindown-v1-3-8702c42d4437@google.com>
-Subject: [PATCH 3/4] selftests/binderfs: extract shared namespace and mount helpers
+Message-ID: <20261204-rust-binder-thread-spindown-v1-4-8702c42d4437@google.com>
+Subject: [PATCH 4/4] selftests/binderfs: add idle timeout tests
 From: Nicholas Giunta <grahalt@google.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>, 
 	Alice Ryhl <aliceryhl@google.com>, 
@@ -104,535 +104,543 @@ Cc: Lyude Paul <lyude@redhat.com>, Daniel Almeida <daniel.almeida@collabora.com>
 	linux-api@vger.kernel.org, Nicholas Giunta <grahalt@google.com>
 Content-Type: text/plain; charset="utf-8"
 
-Extract the duplicated user-namespace entry, binderfs mount/unmount, and
-binder-control device allocation logic into reusable helpers
-(enter_userns(), binderfs_mount(), binderfs_umount(), and
-binderfs_add_device()) and convert __do_binderfs_test(),
-binderfs_stress, binderfs_test_privileged, and
-binderfs_test_unprivileged to use them.
+Add kselftest coverage under FIXTURE(binderfs_idle) for Rust binder's
+per-process idle thread timeout support (BINDER_SET_IDLE_TIMEOUT and
+BR_FINISHED):
 
-Since kselftest_harness already runs each TEST() in an isolated child
-process, enter_userns() sets up single-ID uid/gid mappings in-process
-without an extra fork()/socketpair() handshake. binderfs_mount() and
-binderfs_umount() also ensure temporary mount directories are always
-removed on both normal exit and ENODEV skip paths.
+- ioctl_and_default_disabled: verify a fresh binder fd defaults to
+  timeout=0 (disabled), validate BINDER_SET_IDLE_TIMEOUT argument bounds
+  (-1 and INT64_MIN return EINVAL; INT64_MAX, 100, and 0 succeed), and
+  verify resetting 100 -> 0 disables spin-down at runtime.
+- spindown_and_respawn: verify BC_ENTER_LOOPER threads remain immune
+  even with a peer in ready_threads, BC_REGISTER_LOOPER threads spin
+  down with BR_FINISHED (without BR_SPAWN_LOOPER), and BINDER_THREAD_EXIT
+  decrements started_thread_count so subsequent cycles spawn fresh
+  looper threads.
+- sole_ready_thread: verify the last remaining thread in ready_threads
+  defers its idle timeout until a peer joins (then exits with
+  BR_FINISHED), delivers BR_TRANSACTION rather than BR_FINISHED when
+  woken by incoming work, and stays alive when BINDER_SET_IDLE_TIMEOUT(0)
+  disables spin-down before a peer joins.
 
-Also convert __do_binderfs_test() to return void and call SKIP() only on
--ENODEV, fixing a pre-existing issue where binderfs_test_privileged and
-binderfs_test_unprivileged turned any non-ENODEV failure inside
-__do_binderfs_test() into a SKIP.
-
-This prepares binderfs_test.c for adding idle timeout selftests without
-duplicating namespace and binderfs setup boilerplate.
+Probe BINDER_SET_IDLE_TIMEOUT(0) on a throwaway fd during fixture setup
+so the tests skip cleanly on kernels without idle timeout support.
 
 Assisted-by: Gemini
 Signed-off-by: Nicholas Giunta <grahalt@google.com>
 ---
- .../selftests/filesystems/binderfs/binderfs_test.c | 395 ++++++++-------------
- 1 file changed, 144 insertions(+), 251 deletions(-)
+ .../selftests/filesystems/binderfs/binderfs_test.c | 487 +++++++++++++++++++++
+ 1 file changed, 487 insertions(+)
 
 diff --git a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
-index cd82c89f558f..7059bc9d25bd 100644
+index 7059bc9d25bd..39510117e395 100644
 --- a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
 +++ b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
-@@ -12,11 +12,9 @@
+@@ -6,13 +6,16 @@
+ #include <pthread.h>
+ #include <sched.h>
+ #include <stdbool.h>
++#include <stdint.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
  #include <sys/fsuid.h>
  #include <sys/ioctl.h>
++#include <sys/mman.h>
  #include <sys/mount.h>
--#include <sys/socket.h>
  #include <sys/stat.h>
++#include <sys/syscall.h>
  #include <sys/sysinfo.h>
  #include <sys/types.h>
--#include <sys/wait.h>
  #include <unistd.h>
- #include <linux/android/binder.h>
- #include <linux/android/binderfs.h>
-@@ -53,13 +51,70 @@ static void change_mountns(struct __test_metadata *_metadata)
- 	}
+@@ -431,4 +434,488 @@ TEST(binderfs_test_unprivileged)
+ 	__do_binderfs_test(_metadata);
  }
  
--static int __do_binderfs_test(struct __test_metadata *_metadata)
-+static int binderfs_mount(char *mntpt, size_t len)
- {
--	int fd, ret, saved_errno, result = 1;
--	size_t len;
-+	int err;
++#define BINDER_MMAP_SIZE (128 * 1024)
 +
-+	if (len < sizeof(P_tmpdir "/binderfs_XXXXXX"))
-+		return -EINVAL;
-+	memcpy(mntpt, P_tmpdir "/binderfs_XXXXXX",
-+	       sizeof(P_tmpdir "/binderfs_XXXXXX"));
-+	if (!mkdtemp(mntpt)) {
-+		mntpt[0] = '\0';
-+		return -errno;
-+	}
++enum {
++	BR_SEEN_SPAWN    = 1,
++	BR_SEEN_FINISHED = 2,
++	BR_SEEN_TXN      = 4,
++	BR_SEEN_COMPLETE = 8,
++};
 +
-+	if (mount(NULL, mntpt, "binder", 0, 0) < 0) {
-+		err = errno;
-+		rmdir(mntpt);
-+		mntpt[0] = '\0';
-+		return -err;
-+	}
++struct looper_worker {
++	int fd;
++	__u32 cmd;
++	int tid;
++	int done;
++	int seen;
++};
 +
-+	return 0;
++static int binder_wr(int fd, const void *wbuf, size_t wlen,
++		     void *rbuf, size_t rlen)
++{
++	struct binder_write_read bwr = {
++		.write_buffer = (binder_uintptr_t)(uintptr_t)wbuf,
++		.write_size = wlen,
++		.read_buffer = (binder_uintptr_t)(uintptr_t)rbuf,
++		.read_size = rlen,
++	};
++	int ret;
++
++	do {
++		ret = ioctl(fd, BINDER_WRITE_READ, &bwr);
++	} while (ret < 0 && errno == EINTR);
++
++	return ret < 0 ? -1 : (int)bwr.read_consumed;
 +}
 +
-+static int binderfs_umount(char *mntpt)
++static int binder_parse_read(const __u8 *buf, int len,
++			     binder_uintptr_t *txn_buf)
 +{
-+	int ret = 0;
++	size_t off = 0;
++	int seen = 0;
 +
-+	if (!mntpt[0])
-+		return 0;
-+	if (umount2(mntpt, MNT_DETACH) < 0)
-+		ret = -errno;
-+	if (rmdir(mntpt) < 0 && !ret)
-+		ret = -errno;
-+	mntpt[0] = '\0';
-+	return ret;
-+}
++	if (len < 0)
++		return -1;
 +
-+static int binderfs_add_device(const char *mntpt, const char *name,
-+			       struct binderfs_device *dev_out)
-+{
-+	char ctl_path[sizeof(P_tmpdir "/binderfs_XXXXXX/") + BINDERFS_MAX_NAME];
-+	struct binderfs_device dev = { 0 };
-+	int fd, ret, err;
++	while (off + sizeof(__u32) <= (size_t)len) {
++		__u32 cmd;
 +
-+	snprintf(ctl_path, sizeof(ctl_path), "%s/binder-control", mntpt);
-+	fd = open(ctl_path, O_RDONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		return -errno;
++		memcpy(&cmd, buf + off, sizeof(cmd));
++		off += sizeof(cmd);
++		if (cmd == BR_NOOP) {
++			continue;
++		} else if (cmd == BR_TRANSACTION_COMPLETE) {
++			seen |= BR_SEEN_COMPLETE;
++		} else if (cmd == BR_SPAWN_LOOPER) {
++			seen |= BR_SEEN_SPAWN;
++		} else if (cmd == BR_FINISHED) {
++			seen |= BR_SEEN_FINISHED;
++		} else if (cmd == BR_TRANSACTION) {
++			struct binder_transaction_data tr;
 +
-+	snprintf(dev.name, sizeof(dev.name), "%s", name);
-+	ret = ioctl(fd, BINDER_CTL_ADD, &dev);
-+	err = ret < 0 ? -errno : 0;
-+	close(fd);
-+	if (!err && dev_out)
-+		*dev_out = dev;
-+	return err;
-+}
-+
-+static void __do_binderfs_test(struct __test_metadata *_metadata)
-+{
-+	int fd, ret, saved_errno;
- 	struct binderfs_device device = { 0 };
- 	struct binder_version version = { 0 };
--	char binderfs_mntpt[] = P_tmpdir "/binderfs_XXXXXX",
-+	char binderfs_mntpt[sizeof(P_tmpdir "/binderfs_XXXXXX")],
- 		device_path[sizeof(P_tmpdir "/binderfs_XXXXXX/") + BINDERFS_MAX_NAME];
- 	static const char * const binder_features[] = {
- 		"oneway_spam_detection",
-@@ -70,39 +125,19 @@ static int __do_binderfs_test(struct __test_metadata *_metadata)
- 
- 	change_mountns(_metadata);
- 
--	EXPECT_NE(mkdtemp(binderfs_mntpt), NULL) {
--		TH_LOG("%s - Failed to create binderfs mountpoint",
--			strerror(errno));
--		goto out;
--	}
--
--	ret = mount(NULL, binderfs_mntpt, "binder", 0, 0);
--	EXPECT_EQ(ret, 0) {
--		if (errno == ENODEV)
--			SKIP(goto out, "binderfs missing");
--		TH_LOG("%s - Failed to mount binderfs", strerror(errno));
--		goto rmdir;
-+	ret = binderfs_mount(binderfs_mntpt, sizeof(binderfs_mntpt));
-+	if (ret == -ENODEV)
-+		SKIP(return, "The Android binderfs filesystem is not available");
-+	ASSERT_EQ(ret, 0) {
-+		TH_LOG("%s - Failed to mount binderfs", strerror(-ret));
- 	}
- 
- 	/* success: binderfs mounted */
- 
--	memcpy(device.name, "my-binder", strlen("my-binder"));
--
--	snprintf(device_path, sizeof(device_path), "%s/binder-control", binderfs_mntpt);
--	fd = open(device_path, O_RDONLY | O_CLOEXEC);
--	EXPECT_GE(fd, 0) {
--		TH_LOG("%s - Failed to open binder-control device",
--			strerror(errno));
--		goto umount;
--	}
--
--	ret = ioctl(fd, BINDER_CTL_ADD, &device);
--	saved_errno = errno;
--	close(fd);
--	errno = saved_errno;
--	EXPECT_GE(ret, 0) {
-+	ret = binderfs_add_device(binderfs_mntpt, "my-binder", &device);
-+	EXPECT_EQ(ret, 0) {
- 		TH_LOG("%s - Failed to allocate new binder device",
--			strerror(errno));
-+			strerror(-ret));
- 		goto umount;
- 	}
- 
-@@ -169,39 +204,12 @@ static int __do_binderfs_test(struct __test_metadata *_metadata)
- 	}
- 
- 	/* success: binder feature files found */
--	result = 0;
- 
- umount:
--	ret = umount2(binderfs_mntpt, MNT_DETACH);
--	EXPECT_EQ(ret, 0) {
--		TH_LOG("%s - Failed to unmount binderfs", strerror(errno));
--	}
--rmdir:
--	ret = rmdir(binderfs_mntpt);
-+	ret = binderfs_umount(binderfs_mntpt);
- 	EXPECT_EQ(ret, 0) {
--		TH_LOG("%s - Failed to rmdir binderfs mount", strerror(errno));
--	}
--out:
--	return result;
--}
--
--static int wait_for_pid(pid_t pid)
--{
--	int status, ret;
--
--again:
--	ret = waitpid(pid, &status, 0);
--	if (ret == -1) {
--		if (errno == EINTR)
--			goto again;
--
--		return -1;
-+		TH_LOG("%s - Failed to unmount/rmdir binderfs", strerror(-ret));
- 	}
--
--	if (!WIFEXITED(status))
--		return -1;
--
--	return WEXITSTATUS(status);
- }
- 
- static int setid_userns_root(void)
-@@ -222,17 +230,6 @@ enum idmap_type {
- 	GID_MAP,
- };
- 
--static ssize_t read_nointr(int fd, void *buf, size_t count)
--{
--	ssize_t ret;
--again:
--	ret = read(fd, buf, count);
--	if (ret < 0 && errno == EINTR)
--		goto again;
--
--	return ret;
--}
--
- static ssize_t write_nointr(int fd, const void *buf, size_t count)
- {
- 	ssize_t ret;
-@@ -292,67 +289,27 @@ static int write_id_mapping(enum idmap_type type, pid_t pid, const char *buf,
- 	return 0;
- }
- 
--static void change_userns(struct __test_metadata *_metadata, int syncfds[2])
--{
--	int ret;
--	char buf;
--
--	close_prot_errno_disarm(syncfds[1]);
--
--	ret = unshare(CLONE_NEWUSER);
--	ASSERT_EQ(ret, 0) {
--		TH_LOG("%s - Failed to unshare user namespace",
--			strerror(errno));
--	}
--
--	ret = write_nointr(syncfds[0], "1", 1);
--	ASSERT_EQ(ret, 1) {
--		TH_LOG("write_nointr() failed");
--	}
--
--	ret = read_nointr(syncfds[0], &buf, 1);
--	ASSERT_EQ(ret, 1) {
--		TH_LOG("read_nointr() failed");
--	}
--
--	close_prot_errno_disarm(syncfds[0]);
--
--	ASSERT_EQ(setid_userns_root(), 0) {
--		TH_LOG("setid_userns_root() failed");
--	}
--}
--
--static void change_idmaps(struct __test_metadata *_metadata, int syncfds[2], pid_t pid)
-+static int enter_userns(void)
- {
--	int ret;
--	char buf;
--	char id_map[4096];
-+	uid_t uid = getuid();
-+	gid_t gid = getgid();
-+	char id_map[64];
- 
--	close_prot_errno_disarm(syncfds[0]);
-+	if (unshare(CLONE_NEWUSER) < 0)
-+		return -errno;
- 
--	ret = read_nointr(syncfds[1], &buf, 1);
--	ASSERT_EQ(ret, 1) {
--		TH_LOG("read_nointr() failed");
--	}
-+	snprintf(id_map, sizeof(id_map), "0 %u 1\n", uid);
-+	if (write_id_mapping(UID_MAP, getpid(), id_map, strlen(id_map)) < 0)
-+		return errno ? -errno : -EIO;
- 
--	snprintf(id_map, sizeof(id_map), "0 %d 1\n", getuid());
--	ret = write_id_mapping(UID_MAP, pid, id_map, strlen(id_map));
--	ASSERT_EQ(ret, 0) {
--		TH_LOG("write_id_mapping(UID_MAP) failed");
--	}
-+	snprintf(id_map, sizeof(id_map), "0 %u 1\n", gid);
-+	if (write_id_mapping(GID_MAP, getpid(), id_map, strlen(id_map)) < 0)
-+		return errno ? -errno : -EIO;
- 
--	snprintf(id_map, sizeof(id_map), "0 %d 1\n", getgid());
--	ret = write_id_mapping(GID_MAP, pid, id_map, strlen(id_map));
--	ASSERT_EQ(ret, 0) {
--		TH_LOG("write_id_mapping(GID_MAP) failed");
--	}
-+	if (setid_userns_root() < 0)
-+		return errno ? -errno : -EPERM;
- 
--	ret = write_nointr(syncfds[1], "1", 1);
--	ASSERT_EQ(ret, 1) {
--		TH_LOG("write_nointr() failed");
--	}
--
--	close_prot_errno_disarm(syncfds[1]);
-+	return 0;
- }
- 
- struct __test_metadata *_thread_metadata;
-@@ -380,116 +337,79 @@ static void *binder_version_thread(void *data)
- TEST(binderfs_stress)
- {
- 	int fds[1000];
--	int syncfds[2];
--	pid_t pid;
--	int fd, ret;
--	size_t len;
--	struct binderfs_device device = { 0 };
--	char binderfs_mntpt[] = P_tmpdir "/binderfs_XXXXXX",
-+	int i, j, k, nthreads, ret;
-+	pthread_attr_t attr;
-+	pthread_t threads[DEFAULT_THREADS];
-+	char binderfs_mntpt[sizeof(P_tmpdir "/binderfs_XXXXXX")],
- 		device_path[sizeof(P_tmpdir "/binderfs_XXXXXX/") + BINDERFS_MAX_NAME];
- 
--	ret = socketpair(PF_LOCAL, SOCK_STREAM | SOCK_CLOEXEC, 0, syncfds);
-+	ret = enter_userns();
- 	ASSERT_EQ(ret, 0) {
--		TH_LOG("%s - Failed to create socket pair", strerror(errno));
-+		TH_LOG("%s - Failed to enter user namespace", strerror(-ret));
- 	}
-+	change_mountns(_metadata);
- 
--	pid = fork();
--	ASSERT_GE(pid, 0) {
--		TH_LOG("%s - Failed to fork", strerror(errno));
--		close_prot_errno_disarm(syncfds[0]);
--		close_prot_errno_disarm(syncfds[1]);
-+	ret = binderfs_mount(binderfs_mntpt, sizeof(binderfs_mntpt));
-+	ASSERT_EQ(ret, 0) {
-+		TH_LOG("%s - Failed to mount binderfs (check CONFIG_ANDROID_BINDER_IPC_RUST)",
-+		       strerror(-ret));
- 	}
- 
--	if (pid == 0) {
--		int i, j, k, nthreads;
--		pthread_attr_t attr;
--		pthread_t threads[DEFAULT_THREADS];
--		change_userns(_metadata, syncfds);
--		change_mountns(_metadata);
-+	for (i = 0; i < ARRAY_SIZE(fds); i++) {
-+		char name[16];
- 
--		ASSERT_NE(mkdtemp(binderfs_mntpt), NULL) {
--			TH_LOG("%s - Failed to create binderfs mountpoint",
--				strerror(errno));
--		}
--
--		ret = mount(NULL, binderfs_mntpt, "binder", 0, 0);
-+		snprintf(name, sizeof(name), "%d", i);
-+		ret = binderfs_add_device(binderfs_mntpt, name, NULL);
- 		ASSERT_EQ(ret, 0) {
--			TH_LOG("%s - Failed to mount binderfs, check if CONFIG_ANDROID_BINDER_IPC_RUST is enabled in the running kernel",
--				strerror(errno));
-+			TH_LOG("%s - Failed to allocate new binder device",
-+			       strerror(-ret));
- 		}
- 
--		for (int i = 0; i < ARRAY_SIZE(fds); i++) {
--
--			snprintf(device_path, sizeof(device_path),
--				 "%s/binder-control", binderfs_mntpt);
--			fd = open(device_path, O_RDONLY | O_CLOEXEC);
--			ASSERT_GE(fd, 0) {
--				TH_LOG("%s - Failed to open binder-control device",
--					strerror(errno));
--			}
--
--			memset(&device, 0, sizeof(device));
--			snprintf(device.name, sizeof(device.name), "%d", i);
--			ret = ioctl(fd, BINDER_CTL_ADD, &device);
--			close_prot_errno_disarm(fd);
--			ASSERT_EQ(ret, 0) {
--				TH_LOG("%s - Failed to allocate new binder device",
--					strerror(errno));
--			}
--
--			snprintf(device_path, sizeof(device_path), "%s/%d",
--				 binderfs_mntpt, i);
--			fds[i] = open(device_path, O_RDONLY | O_CLOEXEC);
--			ASSERT_GE(fds[i], 0) {
--				TH_LOG("%s - Failed to open binder device", strerror(errno));
--			}
-+		snprintf(device_path, sizeof(device_path), "%s/%s",
-+			 binderfs_mntpt, name);
-+		fds[i] = open(device_path, O_RDONLY | O_CLOEXEC);
-+		ASSERT_GE(fds[i], 0) {
-+			TH_LOG("%s - Failed to open binder device",
-+			       strerror(errno));
- 		}
-+	}
- 
--		ret = umount2(binderfs_mntpt, MNT_DETACH);
--		ASSERT_EQ(ret, 0) {
--			TH_LOG("%s - Failed to unmount binderfs", strerror(errno));
--			rmdir(binderfs_mntpt);
--		}
--
--		nthreads = get_nprocs_conf();
--		if (nthreads > DEFAULT_THREADS)
--			nthreads = DEFAULT_THREADS;
--
--		_thread_metadata = _metadata;
--		pthread_attr_init(&attr);
--		for (k = 0; k < ARRAY_SIZE(fds); k++) {
--			for (i = 0; i < nthreads; i++) {
--				ret = pthread_create(&threads[i], &attr, binder_version_thread, INT_TO_PTR(fds[k]));
--				if (ret) {
--					TH_LOG("%s - Failed to create thread %d",
--						strerror(errno), i);
--					break;
--				}
--			}
--
--			for (j = 0; j < i; j++) {
--				void *fdptr = NULL;
--
--				ret = pthread_join(threads[j], &fdptr);
--				if (ret)
--					TH_LOG("%s - Failed to join thread %d for fd %d",
--						strerror(errno), j, PTR_TO_INT(fdptr));
-+	ret = binderfs_umount(binderfs_mntpt);
-+	ASSERT_EQ(ret, 0) {
-+		TH_LOG("%s - Failed to unmount/rmdir binderfs", strerror(-ret));
-+	}
-+
-+	nthreads = get_nprocs_conf();
-+	if (nthreads > DEFAULT_THREADS)
-+		nthreads = DEFAULT_THREADS;
-+
-+	_thread_metadata = _metadata;
-+	pthread_attr_init(&attr);
-+	for (k = 0; k < ARRAY_SIZE(fds); k++) {
-+		for (i = 0; i < nthreads; i++) {
-+			ret = pthread_create(&threads[i], &attr,
-+					     binder_version_thread,
-+					     INT_TO_PTR(fds[k]));
-+			if (ret) {
-+				TH_LOG("%s - Failed to create thread %d",
-+				       strerror(errno), i);
-+				break;
- 			}
- 		}
--		pthread_attr_destroy(&attr);
- 
--		for (k = 0; k < ARRAY_SIZE(fds); k++)
--			close(fds[k]);
-+		for (j = 0; j < i; j++) {
-+			void *fdptr = NULL;
- 
--		exit(EXIT_SUCCESS);
-+			ret = pthread_join(threads[j], &fdptr);
-+			if (ret)
-+				TH_LOG("%s - Failed to join thread %d for fd %d",
-+				       strerror(errno), j, PTR_TO_INT(fdptr));
++			if (off + sizeof(tr) > (size_t)len)
++				return -1;
++			memcpy(&tr, buf + off, sizeof(tr));
++			off += sizeof(tr);
++			if (txn_buf)
++				*txn_buf = tr.data.ptr.buffer;
++			seen |= BR_SEEN_TXN;
++		} else {
++			return -1;
 +		}
- 	}
-+	pthread_attr_destroy(&attr);
- 
--	change_idmaps(_metadata, syncfds, pid);
--
--	ret = wait_for_pid(pid);
--	ASSERT_EQ(ret, 0) {
--		TH_LOG("wait_for_pid() failed");
--	}
-+	for (k = 0; k < ARRAY_SIZE(fds); k++)
-+		close(fds[k]);
- }
- 
- TEST(binderfs_test_privileged)
-@@ -497,45 +417,18 @@ TEST(binderfs_test_privileged)
- 	if (geteuid() != 0)
- 		SKIP(return, "Tests are not run as root. Skipping privileged tests");
- 
--	if (__do_binderfs_test(_metadata))
--		SKIP(return, "The Android binderfs filesystem is not available");
-+	__do_binderfs_test(_metadata);
- }
- 
- TEST(binderfs_test_unprivileged)
- {
--	int ret;
--	int syncfds[2];
--	pid_t pid;
-+	int ret = enter_userns();
- 
--	ret = socketpair(PF_LOCAL, SOCK_STREAM | SOCK_CLOEXEC, 0, syncfds);
- 	ASSERT_EQ(ret, 0) {
--		TH_LOG("%s - Failed to create socket pair", strerror(errno));
--	}
--
--	pid = fork();
--	ASSERT_GE(pid, 0) {
--		close_prot_errno_disarm(syncfds[0]);
--		close_prot_errno_disarm(syncfds[1]);
--		TH_LOG("%s - Failed to fork", strerror(errno));
--	}
--
--	if (pid == 0) {
--		change_userns(_metadata, syncfds);
--		if (__do_binderfs_test(_metadata))
--			exit(2);
--		exit(EXIT_SUCCESS);
-+		TH_LOG("%s - Failed to enter user namespace", strerror(-ret));
- 	}
- 
--	change_idmaps(_metadata, syncfds, pid);
--
--	ret = wait_for_pid(pid);
--	if (ret) {
--		if (ret == 2)
--			SKIP(return, "The Android binderfs filesystem is not available");
--		ASSERT_EQ(ret, 0) {
--			TH_LOG("wait_for_pid() failed");
--		}
--	}
-+	__do_binderfs_test(_metadata);
- }
- 
++	}
++
++	return off == (size_t)len ? seen : -1;
++}
++
++static int binder_free_buffer(int fd, binder_uintptr_t ptr)
++{
++	__u32 cmd = BC_FREE_BUFFER;
++	__u8 buf[sizeof(cmd) + sizeof(ptr)];
++
++	memcpy(buf, &cmd, sizeof(cmd));
++	memcpy(buf + sizeof(cmd), &ptr, sizeof(ptr));
++	return binder_wr(fd, buf, sizeof(buf), NULL, 0);
++}
++
++static int binder_send_oneway(int cfd)
++{
++	__u32 cmd = BC_TRANSACTION;
++	struct binder_transaction_data txn = { .flags = TF_ONE_WAY };
++	__u8 wbuf[sizeof(cmd) + sizeof(txn)], rbuf[128];
++	int n, seen;
++
++	memcpy(wbuf, &cmd, sizeof(cmd));
++	memcpy(wbuf + sizeof(cmd), &txn, sizeof(txn));
++	n = binder_wr(cfd, wbuf, sizeof(wbuf), rbuf, sizeof(rbuf));
++	seen = binder_parse_read(rbuf, n, NULL);
++	return (seen > 0 && (seen & BR_SEEN_COMPLETE)) ? 0 : -1;
++}
++
++static int binder_trigger_spawn(int sfd, int cfd)
++{
++	__u8 rbuf[512];
++	binder_uintptr_t txn_buf = 0;
++	int n, seen;
++
++	if (binder_send_oneway(cfd) < 0)
++		return -1;
++	n = binder_wr(sfd, NULL, 0, rbuf, sizeof(rbuf));
++	seen = binder_parse_read(rbuf, n, &txn_buf);
++	if (seen < 0 || !(seen & BR_SEEN_SPAWN))
++		return -1;
++	if ((seen & BR_SEEN_TXN) && binder_free_buffer(sfd, txn_buf) < 0)
++		return -1;
++	return 0;
++}
++
++static void *looper_worker_fn(void *arg)
++{
++	struct looper_worker *w = arg;
++	__u8 rbuf[512];
++	binder_uintptr_t txn_buf = 0;
++	__u32 exit_cmd = BC_EXIT_LOOPER;
++	__s32 zero = 0;
++	int n, seen;
++
++	__atomic_store_n(&w->tid, (int)syscall(SYS_gettid), __ATOMIC_RELEASE);
++	n = binder_wr(w->fd, &w->cmd, sizeof(w->cmd), rbuf, sizeof(rbuf));
++
++	seen = binder_parse_read(rbuf, n, &txn_buf);
++	if (seen > 0 && (seen & BR_SEEN_TXN) &&
++	    binder_free_buffer(w->fd, txn_buf) < 0)
++		seen = -1;
++	if (binder_wr(w->fd, &exit_cmd, sizeof(exit_cmd), NULL, 0) < 0 ||
++	    ioctl(w->fd, BINDER_THREAD_EXIT, &zero) < 0)
++		seen = -1;
++
++	w->seen = seen;
++	__atomic_store_n(&w->done, 1, __ATOMIC_RELEASE);
++	return NULL;
++}
++
++static int proc_read_file(const char *path, char *buf, size_t len)
++{
++	int pfd;
++	ssize_t n;
++
++	pfd = open(path, O_RDONLY | O_CLOEXEC);
++	if (pfd < 0)
++		return -1;
++	do {
++		n = read(pfd, buf, len - 1);
++	} while (n < 0 && errno == EINTR);
++	close(pfd);
++	if (n < 0)
++		return -1;
++	buf[n] = '\0';
++	return (int)n;
++}
++
++static int looper_start(pthread_t *thr, struct looper_worker *w,
++			int fd, __u32 cmd)
++{
++	char wpath[64], spath[64], buf[256], *p;
++	int i, tid, n;
++
++	memset(w, 0, sizeof(*w));
++	w->fd = fd;
++	w->cmd = cmd;
++	if (pthread_create(thr, NULL, looper_worker_fn, w) != 0)
++		return -1;
++
++	for (i = 0; i < 5000; i++) {
++		tid = __atomic_load_n(&w->tid, __ATOMIC_ACQUIRE);
++		if (tid || __atomic_load_n(&w->done, __ATOMIC_ACQUIRE))
++			break;
++		usleep(1000);
++	}
++	if (__atomic_load_n(&w->done, __ATOMIC_ACQUIRE))
++		return 0;
++	if (!tid)
++		return -1;
++
++	snprintf(wpath, sizeof(wpath), "/proc/self/task/%d/wchan", tid);
++	snprintf(spath, sizeof(spath), "/proc/self/task/%d/stat", tid);
++	for (i = 0; i < 5000; i++) {
++		if (__atomic_load_n(&w->done, __ATOMIC_ACQUIRE))
++			return 0;
++		n = proc_read_file(wpath, buf, sizeof(buf));
++		if (n > 0) {
++			if (strcmp(buf, "rust_binder_wait") == 0)
++				return 0;
++			if (strcmp(buf, "0") == 0 || strstr(buf, "futex")) {
++				usleep(1000);
++				continue;
++			}
++		}
++		n = proc_read_file(spath, buf, sizeof(buf));
++		if (n < 0)
++			return __atomic_load_n(&w->done, __ATOMIC_ACQUIRE) ? 0 : -1;
++		p = strrchr(buf, ')');
++		if (p && p[1] == ' ' && p[2] == 'S')
++			return 0;
++		usleep(1000);
++	}
++	return -1;
++}
++
++static int looper_join(pthread_t thr, struct looper_worker *w)
++{
++	int i;
++
++	for (i = 0; i < 5000; i++) {
++		if (__atomic_load_n(&w->done, __ATOMIC_ACQUIRE))
++			return pthread_join(thr, NULL);
++		usleep(1000);
++	}
++	return -1;
++}
++
++struct binderfs_idle_ctx {
++	char mntpt[sizeof(P_tmpdir "/binderfs_XXXXXX")];
++	int sfd;
++	int cfd;
++	void *smap;
++};
++
++FIXTURE(binderfs_idle) {
++	struct binderfs_idle_ctx ctx;
++};
++
++static void idle_cleanup(struct binderfs_idle_ctx *ctx)
++{
++	if (ctx->cfd >= 0) {
++		close(ctx->cfd);
++		ctx->cfd = -1;
++	}
++	if (ctx->smap && ctx->smap != MAP_FAILED) {
++		munmap(ctx->smap, BINDER_MMAP_SIZE);
++		ctx->smap = MAP_FAILED;
++	}
++	if (ctx->sfd >= 0) {
++		close(ctx->sfd);
++		ctx->sfd = -1;
++	}
++	binderfs_umount(ctx->mntpt);
++}
++
++FIXTURE_SETUP(binderfs_idle)
++{
++	char path[sizeof(self->ctx.mntpt) + 1 + BINDERFS_MAX_NAME];
++	__u32 max_threads = 1, enter = BC_ENTER_LOOPER;
++	__s64 probe_timeout = 0;
++	__s32 zero = 0;
++	int probe_fd, ret;
++
++	self->ctx.mntpt[0] = '\0';
++	self->ctx.sfd = -1;
++	self->ctx.cfd = -1;
++	self->ctx.smap = MAP_FAILED;
++
++	if (geteuid() != 0) {
++		ret = enter_userns();
++		if (ret < 0)
++			SKIP(return, "enter_userns() unsupported: %s",
++			     strerror(-ret));
++	}
++
++	change_mountns(_metadata);
++
++	ret = binderfs_mount(self->ctx.mntpt, sizeof(self->ctx.mntpt));
++	if (ret == -ENODEV)
++		SKIP(return, "binderfs missing");
++	ASSERT_EQ(ret, 0);
++
++	ASSERT_EQ(binderfs_add_device(self->ctx.mntpt, "my-binder", NULL), 0) {
++		idle_cleanup(&self->ctx);
++	}
++
++	snprintf(path, sizeof(path), "%s/my-binder", self->ctx.mntpt);
++
++	/* Probe ioctl on a throwaway fd so sfd keeps its default timeout. */
++	probe_fd = open(path, O_RDWR | O_CLOEXEC);
++	ASSERT_GE(probe_fd, 0) {
++		idle_cleanup(&self->ctx);
++	}
++	ret = ioctl(probe_fd, BINDER_SET_IDLE_TIMEOUT, &probe_timeout);
++	if (ret < 0 && (errno == EINVAL || errno == ENOTTY)) {
++		close(probe_fd);
++		idle_cleanup(&self->ctx);
++		SKIP(return, "BINDER_SET_IDLE_TIMEOUT not supported");
++	}
++	close(probe_fd);
++	ASSERT_EQ(ret, 0) {
++		idle_cleanup(&self->ctx);
++	}
++
++	self->ctx.sfd = open(path, O_RDWR | O_CLOEXEC);
++	ASSERT_GE(self->ctx.sfd, 0) {
++		idle_cleanup(&self->ctx);
++	}
++	self->ctx.smap = mmap(NULL, BINDER_MMAP_SIZE, PROT_READ, MAP_PRIVATE,
++			      self->ctx.sfd, 0);
++	ASSERT_NE(self->ctx.smap, MAP_FAILED) {
++		idle_cleanup(&self->ctx);
++	}
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_MAX_THREADS, &max_threads), 0) {
++		idle_cleanup(&self->ctx);
++	}
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_CONTEXT_MGR, &zero), 0) {
++		idle_cleanup(&self->ctx);
++	}
++	ASSERT_GE(binder_wr(self->ctx.sfd, &enter, sizeof(enter), NULL, 0), 0) {
++		idle_cleanup(&self->ctx);
++	}
++
++	self->ctx.cfd = open(path, O_RDWR | O_CLOEXEC);
++	ASSERT_GE(self->ctx.cfd, 0) {
++		idle_cleanup(&self->ctx);
++	}
++	ASSERT_EQ(binder_trigger_spawn(self->ctx.sfd, self->ctx.cfd), 0) {
++		idle_cleanup(&self->ctx);
++	}
++}
++
++FIXTURE_TEARDOWN(binderfs_idle)
++{
++	idle_cleanup(&self->ctx);
++}
++
++static void assert_no_spindown(struct __test_metadata *_metadata,
++			       int sfd, int cfd, useconds_t wait_us,
++			       bool *spawned)
++{
++	struct looper_worker w_reg, w_enter;
++	pthread_t t_reg, t_enter;
++
++	ASSERT_EQ(looper_start(&t_reg, &w_reg, sfd, BC_REGISTER_LOOPER), 0);
++	ASSERT_EQ(looper_start(&t_enter, &w_enter, sfd, BC_ENTER_LOOPER), 0);
++
++	usleep(wait_us);
++	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
++	EXPECT_FALSE(__atomic_load_n(&w_enter.done, __ATOMIC_ACQUIRE));
++
++	ASSERT_EQ(binder_send_oneway(cfd), 0);
++	ASSERT_EQ(binder_send_oneway(cfd), 0);
++	ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
++	ASSERT_EQ(looper_join(t_enter, &w_enter), 0);
++
++	EXPECT_GT(w_reg.seen, 0);
++	EXPECT_EQ(w_reg.seen & (BR_SEEN_TXN | BR_SEEN_FINISHED), BR_SEEN_TXN);
++	EXPECT_GT(w_enter.seen, 0);
++	EXPECT_EQ(w_enter.seen & (BR_SEEN_TXN | BR_SEEN_FINISHED), BR_SEEN_TXN);
++
++	if (spawned)
++		*spawned = (w_reg.seen > 0 && (w_reg.seen & BR_SEEN_SPAWN)) ||
++			   (w_enter.seen > 0 && (w_enter.seen & BR_SEEN_SPAWN));
++}
++
++TEST_F(binderfs_idle, ioctl_and_default_disabled)
++{
++	bool spawned = false;
++	__s64 timeout;
++
++	/* Default timeout is disabled (0); verify idle threads stay parked. */
++	assert_no_spindown(_metadata, self->ctx.sfd, self->ctx.cfd, 600 * 1000,
++			   &spawned);
++
++	timeout = -1;
++	EXPECT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), -1);
++	EXPECT_EQ(errno, EINVAL);
++
++	timeout = INT64_MIN;
++	EXPECT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), -1);
++	EXPECT_EQ(errno, EINVAL);
++
++	timeout = INT64_MAX;
++	EXPECT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
++
++	timeout = 100;
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
++
++	/* Resetting 100 -> 0 must disable spin-down at runtime. */
++	timeout = 0;
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
++	if (!spawned)
++		ASSERT_EQ(binder_trigger_spawn(self->ctx.sfd, self->ctx.cfd), 0);
++	assert_no_spindown(_metadata, self->ctx.sfd, self->ctx.cfd, 250 * 1000,
++			   NULL);
++}
++
++TEST_F(binderfs_idle, spindown_and_respawn)
++{
++	__s64 timeout = 100;
++	int cycle;
++
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
++
++	/*
++	 * Two cycles with max_threads=1 prove:
++	 * 1. BC_ENTER_LOOPER is immune even with a peer (lead-wait on cycle 0
++	 *    would trigger deferred timeout + BR_FINISHED on w_reg arrival if
++	 *    Entered could time out).
++	 * 2. BC_REGISTER_LOOPER exits with BR_FINISHED (no BR_SPAWN_LOOPER).
++	 * 3. BINDER_THREAD_EXIT decrements started_thread_count so waking
++	 *    w_enter emits a fresh BR_SPAWN_LOOPER for the next cycle.
++	 */
++	for (cycle = 0; cycle < 2; cycle++) {
++		struct looper_worker w_enter, w_reg;
++		pthread_t t_enter, t_reg;
++
++		ASSERT_EQ(looper_start(&t_enter, &w_enter, self->ctx.sfd,
++				       BC_ENTER_LOOPER), 0);
++		if (cycle == 0)
++			usleep(200 * 1000);
++		ASSERT_EQ(looper_start(&t_reg, &w_reg, self->ctx.sfd,
++				       BC_REGISTER_LOOPER), 0);
++
++		ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
++		EXPECT_EQ(w_reg.seen, BR_SEEN_FINISHED);
++		EXPECT_FALSE(__atomic_load_n(&w_enter.done, __ATOMIC_ACQUIRE));
++
++		ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
++		ASSERT_EQ(looper_join(t_enter, &w_enter), 0);
++		EXPECT_EQ(w_enter.seen, BR_SEEN_TXN | BR_SEEN_SPAWN);
++	}
++}
++
++TEST_F(binderfs_idle, sole_ready_thread)
++{
++	struct looper_worker w_reg, w_enter;
++	pthread_t t_reg, t_enter;
++	__s64 timeout = 100;
++
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
++
++	/* Sole ready thread defers timeout, then exits once a peer joins. */
++	ASSERT_EQ(looper_start(&t_reg, &w_reg, self->ctx.sfd,
++			       BC_REGISTER_LOOPER), 0);
++	usleep(250 * 1000);
++	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
++
++	ASSERT_EQ(looper_start(&t_enter, &w_enter, self->ctx.sfd,
++			       BC_ENTER_LOOPER), 0);
++	ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
++	EXPECT_EQ(w_reg.seen, BR_SEEN_FINISHED);
++
++	ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
++	ASSERT_EQ(looper_join(t_enter, &w_enter), 0);
++	EXPECT_EQ(w_enter.seen, BR_SEEN_TXN | BR_SEEN_SPAWN);
++
++	/* Deferred timeout woken by work delivers BR_TRANSACTION, not BR_FINISHED. */
++	ASSERT_EQ(looper_start(&t_reg, &w_reg, self->ctx.sfd,
++			       BC_REGISTER_LOOPER), 0);
++	usleep(250 * 1000);
++	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
++
++	ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
++	ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
++	EXPECT_EQ(w_reg.seen, BR_SEEN_TXN);
++
++	/* Disabling timeout while deferred prevents BR_FINISHED when a peer joins. */
++	ASSERT_EQ(binder_trigger_spawn(self->ctx.sfd, self->ctx.cfd), 0);
++	ASSERT_EQ(looper_start(&t_reg, &w_reg, self->ctx.sfd,
++			       BC_REGISTER_LOOPER), 0);
++	usleep(250 * 1000);
++	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
++
++	timeout = 0;
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
++	ASSERT_EQ(looper_start(&t_enter, &w_enter, self->ctx.sfd,
++			       BC_ENTER_LOOPER), 0);
++	usleep(150 * 1000);
++	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
++
++	ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
++	ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
++	ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
++	ASSERT_EQ(looper_join(t_enter, &w_enter), 0);
++	EXPECT_GT(w_reg.seen, 0);
++	EXPECT_EQ(w_reg.seen & (BR_SEEN_TXN | BR_SEEN_FINISHED), BR_SEEN_TXN);
++	EXPECT_GT(w_enter.seen, 0);
++	EXPECT_EQ(w_enter.seen & (BR_SEEN_TXN | BR_SEEN_FINISHED), BR_SEEN_TXN);
++}
++
  TEST_HARNESS_MAIN
 
 -- 
