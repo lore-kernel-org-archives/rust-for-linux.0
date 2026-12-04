@@ -1,65 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414634;
-	b=yvQU+82lUqi/DJf4tD/Dx1Rw5z9WuqVQsb9NHUK5LgejRYfL8m1HxTWVQZfQbEYzBU2d
-	 3lZFGBWEliO7JfXMc55AJs07KJFdOhAjcsNJcNoMmecBxdAHCTxJE8bBg/pdV7kpohh0q
-	 4gLKPm025ohsIpwQohflR4rOO3LlgZGTVdMXxke2MTHT/kYcF1Fw7n0NMKxUj9BmwD6PU
-	 ue8Yo8/fOzPHfFPuJKnOVLqxlpNn0m8O5fg5pIYFY4oRAen0rvQ2j5GNR8ExUTCS9bkAG
-	 ybYDglSbdZBUUqlhT+Fjrs4KGx/CXhSvGRoIdQRexKfwINEEPpwNo06wtfR64CFKHkw==
+	t=1796414766;
+	b=kRnUWhHMrsjNM2PqgLe6/jAnJbavbTgGZz4XILoohYWMvxnXzk1y4PtgDTnrbxGsY72s
+	 Pg3AfbslzxbbeA9pCxEM4os783L/P8cXfh/x2oo2XgJb4CsKeSGfbq5O80iGMsVTAKGBl
+	 /DlQsGcuMqg6U4MYfBY5ElbFbhxBsRbKalvJX+bPyB+9yLrB7R2t4LtXiY3J/8EcO+2QR
+	 rm3VKaiXK2qjfrg/QpHWoiNmYA3COL16kExdTBW6EC4uIsV9qpExCaQim/7EHbhVxkbE/
+	 73bZYLG66sFPPtS83MihRCXuvVju18FSEQBZ5n6WGzp1F/FwN8w18uLYfJIeZZQZWSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414634;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414766;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ztWsWpF8RVetU4VLkWCY8jJJVbSIKICBPuoOhmu1/nE=;
-	b=tqk0PD8qUaFK+xkP7OMDRZiUv12HDcZGbu0iJbJi6EhgL0+nyItjqfdFgvYuWYWvA9d7
-	 Y1M7+VYVRBYY0GlV/ot0Y82Ew3OyWfFWaE6Pov4iLGJfVq3n4zOBUrohNKQCZcUYZpIDY
-	 gPnD09ti7sqRWIa3dWLpjwbySRHT7Aok5RIURhxAkjJMZQxwqr/w2YXaHyphYAZR9XVw/
-	 JOv9/f9Duy7GCKBMguBkzBlBXB6tUJ+KxxcTUL+l6R4pc5SGKJtEY3x5KaaBHGSvp6x5P
-	 Q4MNRlUwMQOQMgRXiMiPtp+Y89iAeGPlNrDlgNyWhNSil7QgPkm+F9xW2EOrvLDVg4Q==
+	bh=6X7CmMVUk76SLCxQ3i3TJjHmAVgJH0P8XdGjgow9RDc=;
+	b=a+MSqt9VLXDLahc7Iq69oOMcmiaEekzhHm8q4pq0Bsm5emP7oF9IhnUBmsZjqD82UUJR
+	 /+p7Q+UsgEWtje/x/ebutHCPI9uDeOe/jaM2cTIzsm1+sEymwCSrnRwXZKXGX76exQOI0
+	 hoyOvO0DCSweSCSsPwR9YAKn5BMldH59+skJGN7mKHs2wtkUs0q2LZN30cmsfVAagxQci
+	 XwBae+d59z62sraWk4Kp/h3yKnykKvNLPD64y8lX2VQQCKT019ypATV77sWQ1Xy4+3k2G
+	 qHhwXsoiCIgeIQEZ0H03JVZoXPy/YlqNJBK3KhF1rMdepyYPcAWHVQRk+LDz3H9OcTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnMPLosE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=DDmNulrL;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDBF606A32D;
-	Fri,  4 Dec 2026 20:03:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC862606A32C
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 20:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC862606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnMPLosE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0AFD1F0093B;
-	Fri,  4 Dec 2026 20:03:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796414634;
-	bh=ztWsWpF8RVetU4VLkWCY8jJJVbSIKICBPuoOhmu1/nE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MnMPLosEvjIbde8NLOjm7+Z6ls+u42m6BWv4tEj94SOvGkAaZ6ofAkLF6NUuxmEId
-	 WJHU3ZyjgK2laU4738cbwtKQZjV/OmjH9pyR5cIxwxvPNrGHdIrDJXyrQ8sy3bmyra
-	 Zq5+pmxmNrTLozxjXdmQovUWOv2e/rTuqerisTGPRUgUcxKQEsFDFij3CH3bVYWklz
-	 VKxRNECNg6CrHjWWETRnQytnO0Qfy6UiCUHkhr2HhFP+LdX1bpFBqSGpmzh/FjrmZu
-	 4XybU09+NWr5fx6wLp6/YduKKTgRJnQpCqPlWj4Rafpkr/XGlXMU423B2Q33qFalit
-	 ZNcI/4Gz3tq9g==
-Date: Fri, 4 Dec 2026 20:03:44 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>, Miguel Ojeda
- <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich
- <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>, Alice Ryhl
- <aliceryhl@google.com>, Daniel Almeida <daniel.almeida@collabora.com>, Mark
- Brown <broonie@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, Shuai Liu
- <847807867@qq.com>, linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org,
- rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams
- AS5600
-Message-ID: <20261204200344.0d979b1d@jic23-hlaptop>
-In-Reply-To: <877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
-References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com>
-	<d644f5de-42e4-481e-a2d6-799f5bd1fb3d@kernel.org>
-	<CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
-	<877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=DDmNulrL
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b546061d58so3067747c88.1
+        for <rust-for-linux@vger.kernel.org>; Fri, 04 Dec 2026 12:06:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796414765; x=1797019565; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6X7CmMVUk76SLCxQ3i3TJjHmAVgJH0P8XdGjgow9RDc=;
+        b=DDmNulrLykcwpYKRVRjuSbArTDPh8v9WacTHBYIY88FEV/BBMtjWfby10ZyRcbNELM
+         MZdoTurKx2qKOuvv7w72fgeYsPhpHFNQC4fN+yKfAqts63g5xJLKddizSY4WDS5EErFD
+         txWIf26/lNd7vahDjU2qIAyf60XvT363SRZOpQHkvfjXkNS3lRQq3AfBJ1UdrOCz0q0s
+         v7Vdwvp7MVg3+a1kXXUztp5dQRe49u7Hb3f8WTu7Y2tmMoyfwkjMpZgriGWa2C43LCqN
+         kunTRK5ytpqizuCQ1G95PTU56IENZUwzzfHJfmp4sPSb5KiEIuTdo2O4a7hF7ex+v1Fb
+         qfoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796414765; x=1797019565;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6X7CmMVUk76SLCxQ3i3TJjHmAVgJH0P8XdGjgow9RDc=;
+        b=1d9RpiSIzTObLQRq+iVVHJltVrRrp/XDS7v8dshQC2KcP9uXdIP73j2LMNw/H8Q6jV
+         AAHiQMPqWEZ9gkVX0HpQbE+xiYpNRRyjdIMLdjtBaZKdvGEUpjNHqE66U/tXI24O8pbH
+         fZHUSH0FzuCo3/14LxBrfspiJfLlCZt5e+I/ZIApTmkxqMyfXbZCy4AZq3L5beNGW2sk
+         nwJfz+0zmzogTh5F0+oWh1gxx3PeWI9JoW3wYNv8tO5dyCWYpXJ5LLOVoshfpuCMiLh/
+         7XNQNfS3CIOA4NRbgwG+bcoNix6QbcUHWT2iv7IpNLqEIwPCLEZ5XmgINU96oODgIxuH
+         alnQ==
+X-Forwarded-Encrypted: i=1; AL+hErH0dxyCmuFLwnycokWimvELqg3367a+pJvsAItGVXXQSn1rsk6USQv6YQM6Q0JXX/vazn8Mlubw9uSsdqsAfA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+SkI+ZSPZ9e6BokZfPqcklLS5X7ay3F5Aw0VLb5IPZ2EpmkBcq
+	u6jtDofO9bY6ylR5r/6ghgXGgxxFJysRVx+7S20gG/444JwEAT95Etj9iIIOBEvtiec=
+X-Gm-Gg: AZFdTZcY28RUWn5CDxtwiA3AgKFimohsyUG/AuV4icTmu8psKD1w9iyYE6wmixS/yOu
+	s4Gp2QTR2UX9ehZCpmIMbQVlw1pzVWMjoj5wCcwbR+uWo6VX/dlmrGmhrz4fxURrhE9dDlZfLJY
+	d5qSQpcYm+zLUDHUfdXizHQ73uyzsR9m56ISTPs0xxWjvjWbM9TN5cqaY+YMs8LHNtKyqgPM+mj
+	OT8usbnJrixBDzT0COupy7S1RptD5WDDS5rVvweIVTMfyUYCaeoxsmeXxSvIshDG3zC+MVrTMAW
+	LwBdnzBLism5y28UjPhbqwwFDssWwPBNXDhqrUjLhiC8J6QqYIjTdFk3mICdL9cd0tIIuy3roz8
+	ZKHMfkoCmtMUTM7eI+MPxbEd/lYCBjWu2zfZiCEVGz3uVgk7OJwIgeRqsxJDFi9ZBAjseXwpy/k
+	rvw827210hpJqIydKM1+QA381L2nd5ZE9VNWyNvNoPEnxv/2VGFl+k38IYQZvHIQITISjoUEhFE
+	w1jXj1usYtatztIhqHZc8wRA3L0S9n+2h2WHr17HT1uBRQRorSOImhvRrW8trYqZ1a1IG7aIm5v
+	vN4j8buKqbP0lfCngbMaSjNuzklsm7AdhB8asFXGU+JkDku24kTw6QQ/dbnut/MSg0HeKEnogjP
+	4EKEs8Tr6uBy3a5HjASqT6Qk823U6qcdEuy/8w7YUOwD4WFc=
+X-Received: by 2002:a05:7022:1715:b0:1b5:b252:cd68 with SMTP id a92af1059eb24-1b5d70e2b77mr2754832c88.15.1796414764676;
+        Fri, 04 Dec 2026 12:06:04 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm10311399c88.8.2026.12.04.12.06.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 12:06:03 -0800 (PST)
+Message-ID: <9ec17dcb-9a7e-451e-9937-e016948c5f35@kernel.dk>
+Date: Fri, 4 Dec 2026 13:06:02 -0700
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -69,63 +93,22 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC] block: rnull: use range locks for uncached storage
+To: peder.bergan@gmail.com, Andreas Hindborg <a.hindborg@kernel.org>,
+ linux-block@vger.kernel.org
+Cc: Boqun Feng <boqun@kernel.org>, Benno Lossin <lossin@kernel.org>,
+ Gary Guo <gary@garyguo.net>, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261204-rfc-rnull-range-lock-posted-v2-v1-1-05d1181eea5c@gmail.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261204-rfc-rnull-range-lock-posted-v2-v1-1-05d1181eea5c@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Fri, 4 Dec 2026 11:01:21 +0100
-Joshua Crofts <crofts@kernel.org> wrote:
+https://lore.kernel.org/linux-block/0987f045-f31c-4866-b044-8305c7fbbe74@kernel.dk/
 
-> On 01-Dec-26 18:09, Muchamad Coirul Anwar wrote:
-> > On Mon, 30 Nov 2026 at 18:42, Joshua Crofts <crofts@kernel.org> wrote:  
-> >>
-> >> On 09-Nov-26 16:57, Muchamad Coirul Anwar wrote:  
-> >> >  create mode 100644 drivers/iio/position/as5600.rs
-> >> >  create mode 100644 rust/kernel/iio.rs  
-> >>
-> >> How about adding entries to MAINTAINERS for the driver and for the abstraction?
-> >> Would be good for you to get Cc'd on Rust related stuff for IIO.  
-> > 
-> > Hi Joshua,
-> > 
-> > That sounds interesting, and I am available to maintain the Rust IIO
-> > abstractions and the AS5600 driver, though I am not sure where to add
-> > them in MAINTAINERS.
-> > 
-> > What do the other IIO maintainers think? Maybe they could give some
-> > guidance on whether these entries should go under the existing IIO entry
-> > or a separate [RUST] section, and whether I should list myself as M: or
-> > R:.  
-> 
-> For the bindings and Rust drivers I'd do something like (only a suggestion):
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 02015eaec312..9f4f09dff554 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -12983,6 +12983,12 @@ S:     Maintained
->  F:     Documentation/devicetree/bindings/iio/multiplexer/io-channel-mux.yaml
->  F:     drivers/iio/multiplexer/iio-mux.c
-> 
-> +IIO RUST SUPPORT
-> +M:     Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-> +S:     Maintained
-> +F:     drivers/iio/*/*.rs
-> +F:     rust/kernel/iio.rs
-> +
->  IIO SCMI BASED DRIVER
->  M:     Jyoti Bhayana <jbhayana@google.com>
->  L:     linux-iio@vger.kernel.org
-> @@ -13007,6 +13013,7 @@ F:      drivers/iio/
->  F:     drivers/staging/iio/
->  F:     include/dt-bindings/iio/
->  F:     include/linux/iio/
-> +F:     rust/kernel/iio.rs
->  F:     tools/iio/
-> 
-> Shame I don't know Rust, I'd offer to help with maintaining/reviewing this!
-> 
-The suggested changes look good to me.
-
-Jonathan
-
+-- 
+Jens Axboe
 
