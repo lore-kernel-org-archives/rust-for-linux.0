@@ -1,105 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.90
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796391525;
-	b=RlIwoYlxmBt6h6vhr7Ne4AWa1ngB/AMKlinSxnml9Yi7day7VwyktH85dhXZqBcffQHg
-	 zN+0bgNb8mek4lrYTO+PIerP5W8RQqn4fgkvHrZsAkcE/MQK2L4Js4QQGqyJFxPG8+OXp
-	 YpjR+cPBhf9WKcL1OJQiak/n966LgziNvz5XZW9LJOP3HEBA+mL1195RJNbnT5mqhrpKq
-	 JWZL7FlFcrmwmI0MTZQLEs2EHPNuy6AAW1A9HawMznuBxhVkjt345Rn+QPsDNALJxa9Ue
-	 6xzIj64uOtfyRrsg6jo4qZAoUaPmz0SMsh4yGInZBD704Of93cv0MohQggGS+TUcHeQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391525;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=IXs449Xi8sqnkaBm/mfZ5hxuv5ZlVy0NgvKN6GSEcRs=;
-	b=Ojl4i/5UHgINEYdzalkpm4kWzuciOkWINIrKwoEyGT78eVQ3pUsZwId6wG212dja5f2a
-	 m+kciTnXrmBEO0WoQ+YLX2WmIvURqbV5WVk4TT1GfA/0He5Vq1fXVZOvf/6ncsezT3cFF
-	 Fi6+HlfrCekjP6KMlMFT51ryG1FC7e9lJknyaOuTG8gptHJU7EZF0qUK7kOZNer62OStj
-	 r4Hn9jdlpKhGRG6XYiWxxc5n1rEUKDvgS3mt5/mRwjD1Y394jUPbkr8pvZwsUnjZ7A1QU
-	 iYIyECK7RbkCGXjLE1UOc6Wp9Msu6W515rH3MRhX/dmuUEu/+bhEZSJIgDrJqY5+8fw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=oEp5wdt3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.90
-Received: from CWXP265CU008.outbound.protection.outlook.com (mail-ukwestazon11020090.outbound.protection.outlook.com [52.101.195.90])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796391564;
+	b=nCv23UBmqddDDaPh2NiojzVdU/lCfvtlZd7BOUvvALgotBGvMVVPGyxFgkHGEOOVF278
+	 hKHtPOzqsYZXcOQGragqurjdxA/669rMKLDN4lXqynvcgcOkt5cscDTglvV7Nes0sKD3N
+	 im3XQLMQBgTxV0mb2boGm548+Pz5nHE3pBnW5qwME5RG1DWSuVSDmRY/PZFOX5JxY3pVH
+	 4vU74+SwwQSwUkLcBammgADBGwJRipPHGU4Iuih+HwZ9K0w3RbGX9kAc53NujkntVy3Zr
+	 5r5MwgvMoTlW2Q54+iQmfqBkNLyE+TI+fTAKaoRnS6rniI0TJ2Qeq8r11RvUpnMqKLg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391564;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Q3ARW25kDe9Vx5UigfscKrFbTzamikPuhpewtgRfzFQ=;
+	b=3NgjDS+x+1lDFnzdfK+D0dKo3V4ElPJifT+64F6g5st/w8skT3PHFiO+0kzZiSwJk5Nh
+	 u+edUscTgRIVSaN2kXKERoxNRBH4LbVqbk40CyuGE0xgh7qmffSW5vD8BgLmFV2kyrcxl
+	 v6sMUhVS5Vt/MfVwUpXOr8IDLRPUA05VqEgrkN85Gt0caT10H3gIqHVHxJyc5dZzkOBhM
+	 CCesBO1WRXg+Etqx00SYBBOoLTX8NhWRp3w1k5VI1QHr2edHxVFlfRfPweuURNtTtfCRO
+	 xWy5TjSGj4RIKQ9FHbT9lC623xz4j1RdhVk4i9SGVWRPsSU3Xj795LfGjZM/Qa1hemw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFdTGcHf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED64606A32C;
-	Fri,  4 Dec 2026 13:38:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED64606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D3F606A322;
+	Fri,  4 Dec 2026 13:39:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=oEp5wdt3
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LX0zUXXVNYpLVVN0gpb4GsCIqaNKWemtEgBso2q6QjU5tFDf+v4REcP9eEWj72fOFOGwercUbsHc2jUa54d80E5/7WmXfiO40TiyX9VVrOBuNF2ieoeBd8iwYJJxS0A+0+T/GCiqk+6KfsMfoGXJDIbbTlU9p+7xt9U93pXekkj+VyaA7nzL+PP1igJ7Sl5Q3bcQ0OoSKDBSi4RxfOdPiQFZaWTp8hU9wUI7FP+FuM2kuDGzu0pY6QrOMP1STZ21k97PLCcF4M9E3lJNt/90HyeTYcH3XMetZNxfMUvseiLipD9SLcrOntA0rJ1xNoakPNw91zuYKhJ5mfb4yDEY/g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IXs449Xi8sqnkaBm/mfZ5hxuv5ZlVy0NgvKN6GSEcRs=;
- b=LdORwNTYlc4dk3AAI9eVJqGBwOr19WcQePPQH97vlprAmfrf3CxRPtAJJSc87i/hPF8ws4fAV5mhke5eyxDqTGpDyjElSFgzqmTzWCZLYTB9BOQ3jWvYpm7PwF9SMTjDUGZciCkyga1Q39p2mexP6N23YgtTtPd0XZ5mPLpJU03kxCHH9wqdXkTU0LEWYX4ArvT3HdWE5PLDG/fRA7G9tyggaQwW9YJfmitP+4K7rsQKQg+PMfvLGAhVN2et8eNH9I2I5YaPfYwRhAUnBBCvQq8T/V+RUDlbTM3Ytvf9/PBaUCasSmfkFZTVaccKfGwzlwK7sF+oqT1P7cSzD2g/OA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IXs449Xi8sqnkaBm/mfZ5hxuv5ZlVy0NgvKN6GSEcRs=;
- b=oEp5wdt3BDii6eyPTVC6HhHPa+JOO3M5RIi9j04Jxd8upxQD4E/Jw+upnaocHmcKNNX2kkNf338vxcRLnakZl0tIYNbvJ6c3OK+gRf9PAffFK/NmPH12bfXR4vlwsKp2v8RHq28IACFlJEUj313r2J9oNb53z9fYJol9SWHJSik=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CWLP265MB6135.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:187::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 13:38:38 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 13:38:38 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 13:38:37 +0000
-Message-Id: <DNBZNA8SMG01.238PO153HCTZ6@garyguo.net>
-Subject: Re: [PATCH v2 3/4] rust: io: Implement Copy for RegisterArrayLoc
-From: "Gary Guo" <gary@garyguo.net>
-To: "Markus Probst" <markus.probst@posteo.de>, "Lee Jones" <lee@kernel.org>,
- "Pavel Machek" <pavel@kernel.org>, "Griffin Kroah-Hartman"
- <griffin@kroah.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
- "Trevor Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: <linux-leds@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <driver-core@lists.linux.dev>
-X-Mailer: aerc 0.22.0
-References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
- <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
-In-Reply-To: <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
-X-ClientProxiedBy: LO4P123CA0059.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:153::10) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFdTGcHf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFEE31F000C2;
+	Fri,  4 Dec 2026 13:39:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796391564;
+	bh=Q3ARW25kDe9Vx5UigfscKrFbTzamikPuhpewtgRfzFQ=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=bFdTGcHf0uI/vescP9bcyNiFnMTwy7t3/jIW1jBe2Rb4gQlIQqAzfcy9LfbjGb3yI
+	 jjJt5fJsCBwp5sJCnjPz3Wj4koQHmo57SrdamL+Oe2SPuypEG4KJmOCOP3+UDnu4yL
+	 A1kVWQdsEyQK+mziMfiIqZMUPmQAc7sCNEymvlXk1D2HYvJQ1L5lPs1/b1yiMjJPAB
+	 UpV/IRLJzxJAF4gU6Tj3EjFUUx+kl/VU3GiFzdLWrzokTO9HeqlwY3WXESnBHbSiEc
+	 bH/Rm0J62oqum1xwHoApea0W3dDWTnQT0cp4Sjh4dFQLY62fQgvOBhvFjwcZgXkmIf
+	 HVtjkbVwnrPZw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Shengqiang Zeng <poilandgginchi@gmail.com>, Jens Axboe <axboe@kernel.dk>
+Cc: Boqun Feng <boqun@kernel.org>, Yingjie Wang <x-professor@outlook.com>,
+ linux-block@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] rnull: reject device size overflow
+In-Reply-To: <20261204094213.2149164-1-poilandgginchi@gmail.com>
+References: <L7GePTQrBqxYMnMfFQVg-AF2X-IgMeP-354uGDGNcy1dmMQKeALW6dqAac8P34TXe2xkjV8kuEqzpeNz8-slJg==@protonmail.internalid>
+ <20261204094213.2149164-1-poilandgginchi@gmail.com>
+Date: Fri, 04 Dec 2026 14:39:14 +0100
+Message-ID: <8733sd6u7x.fsf@t14s.mail-host-address-is-not-set>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -109,106 +59,143 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWLP265MB6135:EE_
-X-MS-Office365-Filtering-Correlation-Id: f944d22b-441f-471e-3439-08df520be6b6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|7416014|1800799024|376014|18002099003|22082099003|921020|10067099003|56012099006|261022075727099003|261021121427099003|261022105027099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	nV/BoeuioQ4xly7m24eOhmytamBwPDkagFUYTIGo+UFsM9LodUmcQw6fMYKxcaQqcYwOooEXA9Wl7dlKpLG5lanVKnHbb0kmzNZZ2uB39rhO4korJOLJwqFly6oNGWeC+TWVOGGMaFZVVQCd5XCVa9P2fnHWm3UA/CHyltmWw8gxpAonrlRZuIgqSE7S+YTIeoprMp18qHqVBDZd1UDZv7u2KUJak6pQERud3Qv/LY632xEcCwUEOYHc+Bu8mizjhEkNVFItMwz/AS6UgZypfRwifcixZh3fF0CdOrmWgNZFuQRBfWx30Bv3wnzm52opvyFs4Y/RXdAscaCDsdny7ox13YvM1gUBJ4DgWMliEz6I4KiaJrc+65fJN7tZnq+glNu8G0XwJZUDTCFFZ6aMCA7YPtpbkdYLRFPYZvAygncu5zZOw3a70A50izNeAn5hph8iKFUc/qVfq0OIsr3okIywhPxpFCi1JzCcmhvWBxhfc7y/o0IVjF3rs+/+gJwvbJFNGU6AnqG8vuL1RAl6mqtmSSqJiAWRzeOHS6g9BGdn8G5fJBxXZb6zbIl1VdBxLtsYQEJcm26Cx3/AYosGSbMCgAHkYxCvtttDhGDQ/cc07bxZylMEZxgSx142jn3D+375jeRzX+9ULYL9gIDMq25GX4azSTUEd0WcpXcsq3MZYv74FNQGx/mMKFvQ7r4aEmJF+HFO6JypsyMAsW5k6w==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(1800799024)(376014)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261022075727099003)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SlY0bVBGZFdURFlYZ21RNElWbTFsalJpa0s1ZE1kMi94aGlreXNxSFJZMVNS?=
- =?utf-8?B?RDJZUHd5WTFPSC9SVm82L0liaDBvcEU4S2hIV1RSaTRKMFNBMHRUaEN5K1Zw?=
- =?utf-8?B?UWw5STR0bVM2UTBMajhVY3ExN21meHEzelY3Yk1Cb1BBQUhSUDM0VTFEeEpi?=
- =?utf-8?B?TGdSN29Ka0ZzZjRSSU90a002cENleXNQWnp6SGhPaW1YTXF5UWxHbVJCK1BB?=
- =?utf-8?B?UzhqK1FjOUl5RHpiSDBURlh0R3U0bVZYalYvSGhUOFRmL3prQXE4UU95b2p4?=
- =?utf-8?B?ODZtcVZSL1Bsa2ltaXlWbHN1a1RmajRoNkNydlM4QmNLMVFhTm5lVUNrSThW?=
- =?utf-8?B?bzIwNG9zSmJRa0R4NUVTdjZBVGRlUFF3SmdsNkd2NW9BYzkzcmx1bDhtY0VP?=
- =?utf-8?B?YTk0MTAyUmlHcm1CZFNIVE5jWEN2UDY4QnJTaGE3VTZROEEvV2Z1NXFRa3FS?=
- =?utf-8?B?VUxtbWxCTktoV0haN29YYSszRS9KYVlZRVQzaXRrYnB0bnB2czI0TitkVFh4?=
- =?utf-8?B?Z0FwUlgxYTZIdXVpM0tCWHVaR3BjcVk0MUt0bm0yYUhhZ0ZrUnNjVXgrOVJT?=
- =?utf-8?B?cklnK1ZKSityQTdxWUkxRkJybGdoMEZtOXJXU1MvcFhkQmFMcDVBREE1QldU?=
- =?utf-8?B?emY0Ym5STGtHRENGWjRYZDlRWFVDNm9QNjlIWTQyODRBNVNxb204MWFyQ1Ja?=
- =?utf-8?B?MVZRNHZLMTUwUUdsb0NacTFHaUFqUTJSVzNFdFdFbnBvS1IzYkYxaEpPMmU0?=
- =?utf-8?B?czYwakhBeU1lSE9STXYrYXJEVWEvcmg3MUtCNURlV3FTK1ZUK05HS2FFR2Fo?=
- =?utf-8?B?dkEwbUNERjFSSmF0WjNqdkNBSUQ4c2I1Q3drU3NZTElwWXdWcGRGUmdaWUhZ?=
- =?utf-8?B?UkRjcnYrWnIzVmxkZnAzc09EWEFSaXdSTldNR0pCMGl2UWo2ZUJXT3BXL3h1?=
- =?utf-8?B?T2VWbnNUMHdPdWlCTTFaWHhlVDJCVDN5aldLek1DWmV6d0lqS0hDWWZHQVNy?=
- =?utf-8?B?QWRXYzgvS0daeUdRdW1ZTnJpaURSVjRjVHJITjNMU0NNd1NMNjZMWG9kV3k4?=
- =?utf-8?B?YWNNODVaREdLVUVQbk1haXpNK3dERWpVK2xlWHZDcDVLbUVkUHplT3IrbjBD?=
- =?utf-8?B?M3F5dmlpcFhrZ0kvMEd2WjZSb0l3by9MaDdweExDMVY2NDQ3bnloeWVlZERO?=
- =?utf-8?B?OGdXM3VKbnhPVmtqNHlFSXRia0ovbXE4K0crNUZ6ZGNCMzlQYVorUHU1SUdw?=
- =?utf-8?B?b3ZELzhvckdpcWsxRHdBTkpHZ1dDZklzckRneUt3UkFnK29lS1RoUEdVY3I4?=
- =?utf-8?B?YWc4Y2VqcEd2KzBGWEdVeXBxMWZocDBUZXlWNTljVngxM1FDckFRYjhiODh2?=
- =?utf-8?B?MzN4N2JFbUlmQTl4Nm0xcENxMjIwV2NGdmxKblhBcmx3MFBMSGlQVjhKT2Uz?=
- =?utf-8?B?eXFHSGdWUUVaOUN0YzIzZGtVSlNVTUtnN0ZmOVVmZ0w2M0xhcHNxS1k0bWt1?=
- =?utf-8?B?Z3c5Q2lNTXFuSGpkYzM3eUJiZ05WeGVFbzJHWU4rbjlkWllRL3k0Rk92V2Nh?=
- =?utf-8?B?c3JOb2NjK1REM3FDdHdYWXJoeGJCTnZ1TXIvbXU4WVJaVVcwdC9hQ1RjMXFB?=
- =?utf-8?B?eXFCaTJFSHhPQXhJMTdIWlN3djBQdm1RcWN1Z0RwVjJBRDJKdzk3bnJOa3A1?=
- =?utf-8?B?bm5tYU9VaFcxcXpCYTdEd3A5eHdOK0l0MlF6djhNNHVsKzJzTXFFN09QcXZR?=
- =?utf-8?B?K1ljK200SUVRV1JOOVlQS3JpUTN0Tjh6S3djcWdyRWhnU3BvdVpISkRpenhX?=
- =?utf-8?B?M2NJTVlIcVhPUzd5WDJFc2h5bVErNXp4VXF6N3BOaG56ZWZrdzhSMW1KUWxS?=
- =?utf-8?B?Sm0wU3JIVXdUMEQ2eUJieDJGb2cwZEd3d2pxT0dDeXZrNFE3M2hRMVVaZHVi?=
- =?utf-8?B?bWY2RmlsejFqVFdieHlvU3MrRGFzWmd3TUVWVmtWY3NabFVQdmFTZWlXR1dR?=
- =?utf-8?B?QjFlQU8yV2ttN1BDSjRqMjdRWGtuVUdVUDd2Y3phdDRQay9lTzhaUUlRSStr?=
- =?utf-8?B?M1J0d3JCdXpMSGl2Tm1qMU81dVFMdi9CUFN1QXJZUkRFVDlwMXRDTDQyZHhN?=
- =?utf-8?B?N0pYNXpvbEttb1VQT2pSNlFDeVFSLyt3MFYzQVJ5VmlTU1Q2MFk5TUJBc2ta?=
- =?utf-8?B?LzFtMEhWWDZySmNIN0tiU2M5N1Yzamk1K1hyWWlZOGowemVQNE5XY0xSZmJi?=
- =?utf-8?B?djJBOElvOWs0MVRyV0JxenZnbEl3cFRYRVNVcXZSUWQ3VkVjZmh6Ylpad0dE?=
- =?utf-8?B?aXBIY3FJN0p3Y0c2RU9vMGttTG9TRFFtbWxNYW1xcmxlS0RXQnRWdz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: f944d22b-441f-471e-3439-08df520be6b6
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:38:37.9967
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: zeQvC1t94ym1S6I89c9TSpDXQkZ8zQjH48E4O06lIKZ6YXkt1KSlCyyojzLmM1tiUxNgeBLaVxOuE37sZ/O5/g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP265MB6135
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri Dec 4, 2026 at 12:21 PM GMT, Markus Probst wrote:
-> This allows storing `RegisterArrayLoc` and using it multiple times.
+"Shengqiang Zeng" <poilandgginchi@gmail.com> writes:
+
+> The configfs size attribute accepts any u64 value in MiB.
+> NullBlkDevice::new() converts it to a count of 512-byte sectors with
+> capacity_mib << (20 - SECTOR_SHIFT). Bits shifted out of the u64 are
+> silently discarded, so 2^53 MiB becomes zero sectors and 2^53 + 1 MiB
+> becomes 2048 sectors. Smaller values can also exceed
+> BLK_DEV_MAX_SECTORS and are clamped by set_capacity().
 >
-> Derive is not possible, as it would introduce the unnecessary `T: Copy`
-> bound.
+> Reject sizes above BLK_DEV_MAX_SECTORS / SECTORS_PER_MIB in the
+> configfs store before updating the saved size. Also use checked_mul()
+> and check the resulting sector count in NullBlkDevice::new(),
+> returning -EINVAL if either limit is exceeded. Validate capacity before
+> allocating the tag set or queue data. This prevents a device from being
+> created with a wrapped or clamped capacity.
 >
-> Signed-off-by: Markus Probst <markus.probst@posteo.de>
+> Apply the same overflow and capacity bounds proposed for C null_blk
+> in the linked patch by Yingjie Wang.
+>
+> Fixes: d969d504bc13 ("rnull: enable configuration via `configfs`")
+> Link: https://lore.kernel.org/all/20261201140214.346038-1-x-professor@out=
+look.com/
+> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 
-It's already in linux-next but I think it's via drm-rust-next tree.
+Overall looks good to me.
 
-Best,
-Gary
+Please make sure to address the relevant maintainers:
+
+  git format-patch -1 --stdout HEAD | scripts/get_maintainer.pl --norolesta=
+ts
+
+  Jens Axboe <axboe@kernel.dk>
+  Andreas Hindborg <a.hindborg@kernel.org>
+  Boqun Feng <boqun@kernel.org>
+  Miguel Ojeda <ojeda@kernel.org>
+  Gary Guo <gary@garyguo.net>
+  "Bj=C3=B6rn Roy Baron" <bjorn3_gh@protonmail.com>
+  Benno Lossin <lossin@kernel.org>
+  Alice Ryhl <aliceryhl@google.com>
+  Trevor Gross <tmgross@umich.edu>
+  Danilo Krummrich <dakr@kernel.org>
+  Daniel Almeida <daniel.almeida@collabora.com>
+  Tamir Duberstein <tamird@kernel.org>
+  Alexandre Courbot <acourbot@nvidia.com>
+  "Onur =C3=96zkan" <work@onurozkan.dev>
+  Asahi Lina <lina+kernel@asahilina.net>
+  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+  Thomas Zimmermann <tzimmermann@suse.de>
+  Zhi Wang <zhiw@nvidia.com>
+  Joel Fernandes <joelagnelf@nvidia.com>
+  Carlos Llamas <cmllamas@google.com>
+  linux-block@vger.kernel.org
+  linux-kernel@vger.kernel.org
+  rust-for-linux@vger.kernel.org
+
+Or just use b4 for sending patches, that is much simpler [1].
 
 > ---
->  rust/kernel/io/register.rs | 8 ++++++++
->  1 file changed, 8 insertions(+)
+> Changes in v2:
+> - Move MAX_SECTORS and SECTORS_PER_MIB to rust/kernel/block.rs (Andreas).
+> - Define MAX_SECTORS from the C BLK_DEV_MAX_SECTORS macro. Move the
+>   macro to include/linux/blkdev.h and add a bindgen constant helper.
+> - Use the shared block-layer constants in rnull.
 >
-> diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
-> index c4f7be770dcb..6381c52bd397 100644
-> --- a/rust/kernel/io/register.rs
-> +++ b/rust/kernel/io/register.rs
-> @@ -209,6 +209,14 @@ fn offset(self) -> usize {
+> v1: https://lore.kernel.org/all/20261203115742.384873-1-poilandgginchi@gm=
+ail.com/
+>
+> Applied with git am --whitespace=3Derror on v7.4-rc5 (fe6ff8d5d675).
+> Build-tested rust/kernel.o, drivers/block/rnull/rnull.o and block/genhd.o
+> on x86_64 with LLVM=3D1, CONFIG_RUST=3Dy and CONFIG_BLK_DEV_RUST_NULL=3Dy.
+> The standalone capacity conversion model passes all nine tests.
+>
+>  block/blk.h                     |  1 -
+>  drivers/block/rnull/configfs.rs |  9 +++++++++
+>  drivers/block/rnull/rnull.rs    | 14 +++++++++++++-
+>  include/linux/blkdev.h          |  2 ++
+>  rust/bindings/bindings_helper.h |  1 +
+>  rust/kernel/block.rs            |  6 ++++++
+>  6 files changed, 31 insertions(+), 2 deletions(-)
+>
+> diff --git a/block/blk.h b/block/blk.h
+> index 105fff157bfb..13fa24aa05ea 100644
+> --- a/block/blk.h
+> +++ b/block/blk.h
+> @@ -23,7 +23,6 @@ struct elv_change_ctx;
+>   */
+>  #define BLK_DEF_MAX_SECTORS_CAP	(SZ_4M >> SECTOR_SHIFT)
+>
+> -#define	BLK_DEV_MAX_SECTORS	(LLONG_MAX >> 9)
+>  #define	BLK_MIN_SEGMENT_SIZE	4096
+>
+>  /* Max future timer expiry for timeouts */
+> diff --git a/drivers/block/rnull/configfs.rs b/drivers/block/rnull/config=
+fs.rs
+> index 34ef96fa125f..65bf87f96b1a 100644
+> --- a/drivers/block/rnull/configfs.rs
+> +++ b/drivers/block/rnull/configfs.rs
+> @@ -247,6 +247,15 @@ impl configfs::AttributeOperations<3> for DeviceConf=
+ig {
+>          let text =3D core::str::from_utf8(page)?.trim();
+>          let value =3D text.parse::<u64>().map_err(|_| EINVAL)?;
+>
+> +        // `NullBlkDevice::new()` converts MiB to 512-byte sectors by
+> +        // multiplying by `SECTORS_PER_MIB`. Reject values that would ov=
+erflow
+> +        // that conversion, or that exceed the maximum block device capa=
+city,
+> +        // instead of letting the device be created with a silently trun=
+cated
+> +        // or clamped capacity.
+> +        if value > super::MAX_CAPACITY_MIB {
+> +            return Err(EINVAL);
+> +        }
+> +
+>          guard.capacity_mib =3D value;
+>          Ok(())
 >      }
->  }
-> =20
-> +impl<T: RegisterArray> Copy for RegisterArrayLoc<T> {}
-> +
-> +impl<T: RegisterArray> Clone for RegisterArrayLoc<T> {
-> +    fn clone(&self) -> Self {
-> +        *self
-> +    }
-> +}
-> +
->  /// Trait providing location builders for [`RegisterArray`]s.
->  pub trait Array {
->      /// Returns the location of the register at position `idx`, with bui=
-ld-time validation.
+> diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
+> index 13048cea8bb0..6d28192ddd3c 100644
+> --- a/drivers/block/rnull/rnull.rs
+> +++ b/drivers/block/rnull/rnull.rs
+> @@ -51,6 +51,9 @@ impl kernel::InPlaceModule for NullBlkModule {
+>
+>  struct NullBlkDevice;
+>
+> +/// Maximum capacity in MiB that does not exceed [`block::MAX_SECTORS`].
+> +pub(crate) const MAX_CAPACITY_MIB: u64 =3D block::MAX_SECTORS / block::S=
+ECTORS_PER_MIB;
 
+Can you move this constant to configfs.rs where it is used and then do
+not export it?
+
+Best regards,
+Andreas Hindborg
+
+[1] https://b4.docs.kernel.org/en/latest/
 
