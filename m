@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344386;
-	b=ya8hJeR07SQU2AgK2PYSV8mriFjN+XVpXE/452YCNEBLcLmFQ/qBVo+NK5rtGqFYMpOJ
-	 fBPYSdZyO036WoNvVmYZ+ffTfTipSNGW6Q1bS+R97d8N9Xj+XYbbo/B15yfPRMHUWQkUU
-	 TKvFYjMvIsJ1gnh64FDs+z+GJ+qAWih/GBrDQIM0s0E1yOzi7A4teo8miTRARF/OQX2kK
-	 jLg9vuOQRwMwSUJhnA1rBEiNtaoMNPWmrj36fOQeoujtA5pM82DErGpJBXAGNtPGLwBzp
-	 USh6b5THV4bKvq8FKMTSJHOwKkFuDRM76WSv7e+nCKjm/u+eguq/y6zUbmOHZGdMJRA==
+	t=1796344387;
+	b=QDje9QcH0//SLmTcViKOFMuvjAcxfEEflKX80OQbVjNIL5pCKXO+tXDexTkPifHJUClk
+	 jkbELYa7ldIaaTIwWAy8hNYC3fjLaGwdsabRVL7G/bDG/5jOM/uu6PscDXz0DhmMPC4FR
+	 4DBhBXoTmrl15XxdC0tPzru0gQxuwdttodr2/8p9wIvZyMcotM5V0HFpSWUHIuZDMKq5U
+	 nUVYh33HEAIYwpkG4VyofnbfkXcvuoio7Yc80JbCosf7fwT3oYYyW9ecSVSJq6CkcSY75
+	 Iscvy4HYqE5Gb4ViEKKH91kYywtionTnfdxMdgV1QOwnVZOieDIElN+xoKtvoMKfAvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344387;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Gdr81bmrhFd56H9BbZIrTo5pht4eFw10fNvdVoszRr4=;
-	b=w+8Vn+D04GbWFn179k7zdXAnnNVcyDh86YcnTtz60zQZ9JHnSkRiJGNyM3m4ByxMSyBL
-	 lvymL9PrVm5wQAWcqEkBf8dJHN3Bwvh61q69BdN1NrIEOeGKXF4jayjzBuJDZEF7rXLSk
-	 08okQ+GngwbSkNAxjnFEp3aFukJiABtTm+qK57UDQzN6wHLDKjSyO3RrtCGR+bbLTnLov
-	 eWwhZ9nClBQM3wb26kpL2PiBiCeMPdFdKUXcQazbQQCf4wgCNkVXFnBjFDNXBO97iGnZb
-	 FLgcU2+7ZtcR7ou0iArJo97ZH6CP+Pq4ZdEbg18H5hsfrGoTCKk3bzKR3BPFysmrhdw==
+	bh=GP9k57UDzPhZASRbKd63fKNrQQOBL5Rsnz8pE+zaklo=;
+	b=i1UWvNqog3lfY6AqPyhoJEdALkAh2s9ir5a2K22RFafqPe7L8shmaVdJHEBJca7GCL35
+	 BueZm2aXjeXbWKbIXrnqldhRlpgtFKZaCZ0G9ZfTCIam/nnxaAy4CgLY3hAr2vRJPVrqL
+	 xWLshVmj9/tdcI4pRa/3ryk7sV1lXoHrLy9vVbVIkOFc3a2LS0HLRbMw5sEBqO0k+BdoR
+	 380kthJKxE4XwnBRcKRAMYWLoEPH8AfLU/Vk6yBt+Tl1xBSB2ayhOuwI/5FMuPZX8YIab
+	 7xNct9Z3wneItVx35G8GkAnx2kmFfZoxnqzV4BGPakHD201QHBDnuT95JYe/PLTthpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W9bGbwqn;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q59PLQiV;
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 259F0606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C4F606A334
 	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 00:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 259F0606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C4F606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W9bGbwqn
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f03aa5ff3bso2442925ad.1
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q59PLQiV
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b5d8de9619so111916b3a.0
         for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 16:33:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796344385; x=1796949185; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Gdr81bmrhFd56H9BbZIrTo5pht4eFw10fNvdVoszRr4=;
-        b=W9bGbwqnLYYikg1dqZ5rszNDUZzBoZt5QSCs2SXolHEBKLfJoQtUYv4MpREkhytUzB
-         7QfrmxgTmj2ZiCDRp8pkN49OFnKVClP2L8hJb6KnjvQFl1NR28yKjzVHmmiG0dyZ7GCj
-         hVCOZjXBypG18dBhl9gPSNyhhWKJh2VZJAcjg8MTt95YetZULUau1k91YnXUjTqFiSZH
-         QrNr8zrTkDrvM+UzQ4W5McWkBj9AyHjVMagB4jMl9qed6xBwHUlaP1l/loniYjfYktjc
-         670i07fjrb/mawyZsFH7zoLSFrW0a6WzVdcJFSRNlAsmjGqxmWcisc8RVdh8hMFb/uIG
-         h9AA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796344385; x=1796949185;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796344386; x=1796949186; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Gdr81bmrhFd56H9BbZIrTo5pht4eFw10fNvdVoszRr4=;
-        b=f8XFg4kFwTwPJDsYOD8K2Dp3e/KAY+AiYV85wthZBJs7jGw7xXrk6QCwkhAmxTWJoD
-         rzaNYxVjRGGKfzCBFXKQWDF5tQR7cklPq8KLK8JMxDrTY2kwYIqxtLUilYogSMWyICdX
-         SRg1zKuf6442XjbvMNXdmqLWZx3d7M/ZukQJu0ePJxIKmfY/Cr4WiHOTmsA9sSqwPO6b
-         5PWc+RZlmMrbFcVL3SC/h97Bpkx9LByAT5NcdXmORlX9KemR+7WBlWV5r/I9a48b1tAd
-         5OsIAFzzn0+PHUeydTxD3YGweay9udqqZzUjmTkfxwFpsvThZxeTLXTmhdYA789RNp4o
-         3EjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEN7x9oiqwP/lkrb4fMRj5P+klDT6OyTgnQPvXOloOLvergm39bklbsgCb/WIUBb/n+bV7htJB+jVzEqjMhug==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/vdwfAFi5Pn0WfqpR5Fu/nGTQ+tV/jMSbdgYYiqfrlWraVwBn
-	k/Ba2KjCJgV5on9IC4HX1mV6tcQUIIDwS6ZEkyXC0VQSJghstZP6DyCnypYlmJDnImwUiKioTmc
-	d1Uwjc6ZmnQ==
-X-Received: from plbmo16.prod.google.com ([2002:a17:903:a90:b0:2f0:4ed9:64dd])
- (user=grahalt job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:ef46:b0:2f0:dbe8:bb7d
- with SMTP id d9443c01a7336-2f1ba224d08mr2258685ad.53.1796344385116; Thu, 03
+        bh=GP9k57UDzPhZASRbKd63fKNrQQOBL5Rsnz8pE+zaklo=;
+        b=Q59PLQiVIjcayQDimXq2wvoKAXrxKscv/bFfC9mhgeQn0jWc3/rGgT1lm8k+8BeQLx
+         uArGeVzO6gt5rn0hiDaPj4ffvia+Kjp1PKL8vKFVQ0fdDTIgbOGgFIZ/woBDALUnWaw2
+         d2tP/ygq7FUYlW9Tc8mc4CxvdIdzyVXM2lFfwIzRFKcJIffSLw5hs6rQLlw43IvCrb3p
+         chlUo+D95LHGCMWOwnDEB+1tAdwrOwQt6ZPCFdEmDcTp60D0qYcxxiWV4dtbCSPTKs8d
+         c95RN/AlHO2gRCrPSSU7NuMDjlIvHRQ5sEh6egCGEkHuG/69SgXjakYApHC76DnYXzdj
+         JN+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796344386; x=1796949186;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GP9k57UDzPhZASRbKd63fKNrQQOBL5Rsnz8pE+zaklo=;
+        b=k30L8fhCjdPlpiQYuX0Rw4syCwnRLenSaQUfIps3gMQqg+NW5qL6FbgcTbZJvCeSdR
+         gW1BJpJfIQPQ+LJXvTbru5jRpIbX5LXhl3QaDrB0b9ZQM9J3w5QSAyIulEFqwo3fSj2l
+         JPORwz5U6tIE8Jiy/IICi7Y8PF7CO7rjww7j+bcm78JbIMUlCRtsEXrcsrykLU9HVzyb
+         G/P7jGWbkqCBkNfl5eBWEKeMCnaGAVHTGfy8Y3IV2uXJx+vTZ6uCcaHr84szuc3FbgyE
+         hjtOaSPDfIbupFHzYLqdzdDxdN92UOJ+Su+uh92Irv6ZWuM+eXYxsvh2oP2C8xbGx53t
+         l/hQ==
+X-Forwarded-Encrypted: i=1; AL+hErHhlY4X40GGcgE4qMtgUPXP3de7u0n6i86flqP1pnEkPriLevma2hFSOm82GqYhlfV8Jnyfs2Y2HZTB4cWM+A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8H6llR8WuUXeOnThBo3EhOfpWH4sZ25Ad5ZK0CSUJKPbzaMeRY
+	99tQN51vpjsbZHbHdngAL7MCIWmuxgyruOaelHkgZW8b74B38gR/R+59edRgQCvX8y/aX+AkbLP
+	m4CU+e21ESQ==
+X-Received: from pfbmt10.prod.google.com ([2002:a05:6a00:6e6a:b0:8a0:4085:d831])
+ (user=grahalt job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:b96:b0:89e:f8e9:205f
+ with SMTP id d2e1a72fcca58-8de2d426bc4mr478256b3a.32.1796344385994; Thu, 03
  Dec 2026 16:33:05 -0800 (PST)
-Date: Fri, 04 Dec 2026 00:32:45 +0000
+Date: Fri, 04 Dec 2026 00:32:46 +0000
+In-Reply-To: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -77,17 +79,15 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAC0KEmsC/x3MMQ6DMAwAwK8gz7WUBJqm/QpigMaAl4BsaJFQ/
- k7EeMudoCRMCp/qBKEfKy+pwD4q+M59mgg5FoMzzlvjAsquGw6cIglus1AfUdfC5Z+wsU14PX3 w9dtBGVahkY97b7ucL98ID7dtAAAA
-X-Change-Id: 20261028-rust-binder-thread-spindown-414875686392
+References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
 X-Developer-Key: i=grahalt@google.com; a=ed25519; pk=Fdl8UB2iAFT3+RcdOulskhAYycOow7vcBsXiopOEuZQ=
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344384; l=5289;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344384; l=3803;
  i=grahalt@google.com; s=20261202; h=from:subject:message-id;
- bh=2ayv7Gwsf+9oK6BwHkB6Y6q28NdQVoteHK5rV0ednCI=; b=sKxbZgaPap8/c+8rjYIiuZPsr54J5OQBmJdiI3OvyQU6aK57us/vkF7Q8pXdyGJuR0tH40QfQ
- RjXlnObSHjqDYu5f1BtoZDKkof2S5ekwnfkX7kx4rbWThRLqZu5ZneM
+ bh=u9rlL+wj0jYgXYhflQvhfXGjeqIMYQhzIjgUlyHg3bs=; b=qUJeEeydi4F04dSpIt9x8j0+klZy/GnPONAkfBf0VGyCgaaGU3MpIAOH2qvxClqM7nepCJY/t
+ DCfsNUdVduKA37JoK7tQDWEx4KdO63PPg5REYfSpoz24kpemaFTgrmf
 X-Mailer: b4 0.14.3
-Message-ID: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
-Subject: [PATCH 0/4] rust_binder: add support for idle thread timeout
+Message-ID: <20261204-rust-binder-thread-spindown-v1-1-8702c42d4437@google.com>
+Subject: [PATCH 1/4] rust: sync: condvar: add wait_interruptible_freezable_timeout()
 From: Nicholas Giunta <grahalt@google.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>, 
 	Alice Ryhl <aliceryhl@google.com>, 
@@ -104,103 +104,86 @@ Cc: Lyude Paul <lyude@redhat.com>, Daniel Almeida <daniel.almeida@collabora.com>
 	linux-api@vger.kernel.org, Nicholas Giunta <grahalt@google.com>
 Content-Type: text/plain; charset="utf-8"
 
-This series adds opt-in per-process idle thread timeout support to the
-Rust Binder driver using the existing BINDER_SET_IDLE_TIMEOUT ioctl and
-BR_FINISHED return command, along with kselftest coverage in
-binderfs_test.
+To support waiting on a condition variable with a timeout as a freezable
+task, add CondVar::wait_interruptible_freezable_timeout().
 
-Today, extra binder looper threads spawned via BR_SPAWN_LOOPER remain
-blocked waiting for work indefinitely even after bursts of IPC traffic
-subside, preventing userspace from terminating idle threads and
-reclaiming their resources. With Android's libbinder default of 15 max
-threads, this can leave up to 15 extra threads per process parked in the
-binder driver.
+Rust Binder requires this functionality to allow idle looper threads to
+time out and spin down while still allowing processes to be frozen when
+their threads are blocked in the binder driver.
 
-With this series, a process can opt into idle thread spin-down by
-configuring a millisecond timeout via BINDER_SET_IDLE_TIMEOUT (defaulting
-to disabled, Delta::ZERO). Only registered looper threads spawned via
-BR_SPAWN_LOOPER are eligible to time out; main threads registered with
-BC_ENTER_LOOPER and polling threads remain exempt. To keep at least one
-ready thread warm for incoming work, a thread whose timeout expires while
-it is the sole entry in ready_threads defers its timeout until either a
-peer joins ready_threads (waking it via notify_if_deferred_timeout() so
-it exits with BR_FINISHED, unless timeout was disabled at runtime) or
-incoming work arrives (waking it via push_work_inner() to deliver the
-transaction instead). On timeout returns, BR_SPAWN_LOOPER is suppressed,
-and Process::remove_thread() decrements started_thread_count on
-BINDER_THREAD_EXIT so threads can be respawned when demand returns.
-
-Series overview:
-  1. rust: sync: condvar: add wait_interruptible_freezable_timeout()
-     Adds a freezable interruptible condvar wait with timeout so Rust
-     Binder threads can time out while still allowing process freeze.
-  2. rust_binder: add support for thread timeout
-     Implements BINDER_SET_IDLE_TIMEOUT, BR_FINISHED spin-down,
-     sole-ready-thread timeout deferral, started_thread_count accounting
-     on BC_REGISTER_LOOPER / BINDER_THREAD_EXIT, and UAPI docs in
-     include/uapi/linux/android/binder.h.
-  3. selftests/binderfs: extract shared namespace and mount helpers
-     Factors out duplicated userns, binderfs mount/unmount, and
-     binder-control device allocation helpers across existing tests.
-  4. selftests/binderfs: add idle timeout tests
-     Adds FIXTURE(binderfs_idle) tests covering default-disabled
-     behavior, ioctl validation and runtime reset, spin-down/respawn
-     cycles, BC_ENTER_LOOPER immunity, and sole-ready-thread retention
-     (with automatic SKIP on kernels without idle timeout support).
-
-Base and routing:
-This series is based on char-misc-next, commit 86266f137b5c ("rust_binder:
-fix process leak on proc file creation failure"). Patch 1 touches
-rust/kernel/sync/condvar.rs and Patches 3-4 touch
-tools/testing/selftests/filesystems/binderfs/binderfs_test.c; if
-acceptable to the Rust sync and kselftest maintainers, Acked-by tags
-would allow the full series to go through char-misc-next together.
-
-Testing:
-- scripts/checkpatch.pl --strict (clean except for the expected
-  Assisted-by: tag), make LLVM=1 rustfmtcheck, make LLVM=1 CLIPPY=1,
-  and make LLVM=1 rusttest (6 passed; 0 failed).
-- x86_64 QEMU+KVM with CONFIG_USER_NS=y, lockdep, and KUnit enabled
-  (CONFIG_PROVE_LOCKING=y, CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_FREEZER=y,
-  CONFIG_KUNIT=y, CONFIG_RUST_KUNIT_TESTS=y):
-  - rust_kernel_time KUnit suite passed (2/2, covering
-    Delta::to_jiffies_timeout()).
-  - Full tools/testing/selftests/filesystems/binderfs/binderfs_test
-    (binderfs_stress, binderfs_test_privileged,
-    binderfs_test_unprivileged, and binderfs_idle.*): 3 consecutive root
-    runs (6/6 passed each) and 2 consecutive non-root runs (5/6 passed +
-    1 expected privileged skip each) with zero lockdep or atomic-sleep
-    warnings.
-- Cuttlefish Android GKI runs and Android binder integration test suites
-  (default-disabled regression coverage).
-
-Tooling disclosure (Documentation/process/generated-content.rst):
-An AI coding assistant (Gemini) was used to help review concurrency edge
-cases (including sole-ready-thread timeout deferral), refactor and write
-the binderfs_test.c selftests, and draft commit messages and this cover
-letter. All code and descriptions were reviewed, built, and verified by
-the submitter.
-
+Assisted-by: Gemini
 Signed-off-by: Nicholas Giunta <grahalt@google.com>
 ---
-Nicholas Giunta (4):
-      rust: sync: condvar: add wait_interruptible_freezable_timeout()
-      rust_binder: add support for thread timeout
-      selftests/binderfs: extract shared namespace and mount helpers
-      selftests/binderfs: add idle timeout tests
+ rust/kernel/sync/condvar.rs | 47 ++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 40 insertions(+), 7 deletions(-)
 
- drivers/android/binder/defs.rs                     |   1 +
- drivers/android/binder/process.rs                  | 110 ++-
- drivers/android/binder/thread.rs                   | 117 ++-
- include/uapi/linux/android/binder.h                |  14 +-
- rust/kernel/sync/condvar.rs                        |  47 +-
- .../selftests/filesystems/binderfs/binderfs_test.c | 862 +++++++++++++++------
- 6 files changed, 881 insertions(+), 270 deletions(-)
----
-base-commit: 86266f137b5c18d477a2df8168149203852b037d
-change-id: 20261028-rust-binder-thread-spindown-414875686392
+diff --git a/rust/kernel/sync/condvar.rs b/rust/kernel/sync/condvar.rs
+index 69d58dfbad7b..e5ddf7427eea 100644
+--- a/rust/kernel/sync/condvar.rs
++++ b/rust/kernel/sync/condvar.rs
+@@ -177,6 +177,22 @@ pub fn wait_interruptible_freezable<T: ?Sized, B: Backend>(
+         crate::current!().signal_pending()
+     }
+ 
++    fn wait_interruptible_timeout_internal<T: ?Sized, B: Backend>(
++        &self,
++        wait_state: c_int,
++        guard: &mut Guard<'_, T, B>,
++        jiffies: Jiffies,
++    ) -> CondVarTimeoutResult {
++        let jiffies = jiffies.try_into().unwrap_or(MAX_SCHEDULE_TIMEOUT);
++        let res = self.wait_internal(wait_state, guard, jiffies);
++
++        match (res as Jiffies, crate::current!().signal_pending()) {
++            (jiffies, true) => CondVarTimeoutResult::Signal { jiffies },
++            (0, false) => CondVarTimeoutResult::Timeout,
++            (jiffies, false) => CondVarTimeoutResult::Woken { jiffies },
++        }
++    }
++
+     /// Releases the lock and waits for a notification in interruptible mode.
+     ///
+     /// Atomically releases the given lock (whose ownership is proven by the guard) and puts the
+@@ -188,14 +204,31 @@ pub fn wait_interruptible_timeout<T: ?Sized, B: Backend>(
+         guard: &mut Guard<'_, T, B>,
+         jiffies: Jiffies,
+     ) -> CondVarTimeoutResult {
+-        let jiffies = jiffies.try_into().unwrap_or(MAX_SCHEDULE_TIMEOUT);
+-        let res = self.wait_internal(TASK_INTERRUPTIBLE, guard, jiffies);
++        self.wait_interruptible_timeout_internal(TASK_INTERRUPTIBLE, guard, jiffies)
++    }
+ 
+-        match (res as Jiffies, crate::current!().signal_pending()) {
+-            (jiffies, true) => CondVarTimeoutResult::Signal { jiffies },
+-            (0, false) => CondVarTimeoutResult::Timeout,
+-            (jiffies, false) => CondVarTimeoutResult::Woken { jiffies },
+-        }
++    /// Releases the lock and waits for a notification in interruptible and freezable mode.
++    ///
++    /// Atomically releases the given lock (whose ownership is proven by the guard) and puts the
++    /// thread to sleep. It wakes up when notified by [`CondVar::notify_one`] or
++    /// [`CondVar::notify_all`], or when a timeout occurs, or when the thread receives a signal.
++    ///
++    /// The process is allowed to be frozen during this sleep. No lock should be held when calling
++    /// this function, and there is a lockdep assertion for this. Freezing a task that holds a lock
++    /// can trivially deadlock vs another task that needs that lock to complete before it too can
++    /// hit freezable.
++    #[must_use = "wait_interruptible_freezable_timeout returns if a signal is pending, \
++                  so the caller must check the return value"]
++    pub fn wait_interruptible_freezable_timeout<T: ?Sized, B: Backend>(
++        &self,
++        guard: &mut Guard<'_, T, B>,
++        jiffies: Jiffies,
++    ) -> CondVarTimeoutResult {
++        self.wait_interruptible_timeout_internal(
++            TASK_INTERRUPTIBLE | TASK_FREEZABLE,
++            guard,
++            jiffies,
++        )
+     }
+ 
+     /// Calls the kernel function to notify the appropriate number of threads.
 
-Best regards,
 -- 
-Nicholas Giunta <grahalt@google.com>
+2.56.1.915.g69d5ec7298-goog
 
