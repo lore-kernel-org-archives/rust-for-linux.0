@@ -1,93 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.94
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400172;
-	b=ykmlmVkX7pF36R+SqGnMBvOr804MzfIAO2tmR9rlwo+x/dXUDSeFg6UMuIRr0954sT/E
-	 Dnd/h7sPgv2aaaI2XiWHc1N4zqBNOw2OyaA8ieGdH4rvb+GDXI8lh0CV6OOARdhlrJppd
-	 HkP4XubodocBfB+N8zcmlS7fFgyhoNjromrXSDW9OItMjwgQeUYR1UnIcHhtIEBCs4lBl
-	 /SErH5rzlz7SaRdwLiuX2jBpJRDg283mYUpviv6ez1ZBobnsq5FR/EUv8Vun584FPytOF
-	 5w4tqrRtQuXHpXkDJPUKj0zg8BTDlqwcCsHfxHc5BdsZYktG5NCza7lpLXBkj4xaHUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400172;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization:x-ms-reactions:X-purgate-ID:X-purgate-type:
-	 X-purgate-size:X-purgate:X-purgate:X-pfmilter;
-	bh=QrXNzbWx5g7bQleTcREXxPLV54nzmWpVKOefEuA1FJQ=;
-	b=dpsXe81PHcIbkxdP7NEVGjVaW/qVBz2kTxAmqwF74Q96i9ijsOEH/Dgrmv50wetUPEB8
-	 uWGYGoOAx18+wyWKZwqLy84wrFDWWWGiW0fYuYADMspIMSzkAQHo2Rqw5mFs9/PJ7EURX
-	 KrFWWLwvyd1w4o8JDfBABQf/vlPCUUI0fl6FKDw5I7XtSAo5FUdUh348o3NelHkw5x2Tt
-	 KndqMV+OqAwecg+wpWfFXVmZQxYgchorSk39drdqFyx9cuRCWzjtoDLag9ZFjCKb1TXB4
-	 HAWRF20G378GOYVMpS1hDopyodc0FGrh4euFL1bvJXEQNR8EnRhr8hFYBMAdOHxHz/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fritz.com;
-	spf=pass smtp.mailfrom=fritz.com;
-	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=U4dmrXrX;
-	arc=none smtp.remote-ip=212.42.244.94
-Received: from mail.avm.de (mail.avm.de [212.42.244.94])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.7
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796401973;
+	b=vzARm53gpFF6DHwGN4nxVts/NvttNq10lApdQ3d+o7iE3raj16cxkFLGReNMiIO9Vuwz
+	 vmJJf3VD57u81Fh0PJZaVwCxtSgjMEaYZfVmj5vdYrs/D/DGaKj6TFdmIG7AsBlwop4CR
+	 T9uNIzpmOG6PyaI+xRVrVTmRYZiCiTK4Cue3ECS5EuLHwsnPIewFvtxd2SV8IhDNsSQ4V
+	 tBXCy0FJgqfqb/Gw+cfxstrdqVU3T8qf435gs/DxA4ZAyJdv1DYY8xh0KHWKFXXAPOd0O
+	 3y6RfhAffFQSLte5zbxBgbdniZP1nznGPD9lLZ1rgl/vBE8Iy/RgoQO1MDDmgBCvOoQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401973;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=qNkuiYCKq+E3UYfS5971Pw0CNVxZjUU6W1VedRFs78w=;
+	b=yfIT12fn7+5yZU48xm2/a0qF7JAFv5Oc6tDTdEpU5JiFXS1SWjiWZRJn8QXDXUCDM78Z
+	 HLQhu8Hy53zsNMzBJqXh1usUsH4gvFiO0U0hxqY7muGJKNzyVPyG9k31GPfyFUME/mJhA
+	 6aKg5MRfpS0JrWeH+Yc157cEE96YpKX9XbttfnegUTZ3NKiwFHg7AE/DPgoSb2g+RFqlb
+	 MFPWllyBtbtOSZVEcCwpWKDk3SbpbOJd1c/XJLGoc7Q7LhvGH65FQdPNlaCyPfRpDq0Q1
+	 3aXAL1lJsLv/S4/1NnyD055e60ItaCXppQCFWuafIIKQ0ATKSA/fKClYrFCaV9Trn8A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VMq6E29E;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.7
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010007.outbound.protection.outlook.com [52.101.201.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FD9606A32D;
-	Fri,  4 Dec 2026 16:02:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5FD9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA218606A322;
+	Fri,  4 Dec 2026 16:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA218606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=U4dmrXrX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
-	t=1796400169; bh=NyIJ5asqgg0Ij7xQkCzDVR6KMldobEE90eZMthOeluU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=U4dmrXrXaq1qiPR1JtzHVaZVDpMoa4e5mB4jxZm7Mq7dqI2CQ4FaJ8ZMDkeIpSVyz
-	 gdWDYb4+Qn4IxIDooyqg8ejgBo2T/MxnUZwL7418Xk9zfGykOZouEKZ2rDzMAh6TKB
-	 1LJYAvRRypOo0hdgxeLg+x/yKStrjBh5+OsofPyhEjgKq2PhH7Inzz3NgchfXi1IEB
-	 NUdhHMFq1zE5C834OfzW4pY90iwnMYGcPmO5Cv56OwyIyGffyBna//sneS7Cc5gAMX
-	 FH71FpktjIJD8SBvk1+j6608j1nzS8SaXQpoJgBue311U6UWNEOr1yWykhcFdGNFs1
-	 oRaini6+l70lg==
-Received: from [2001:bf0:244:244::78] (helo=mail.avm.de)
-	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
-	(envelope-from <n.schier@fritz.com>)
-	id 6b12e429-072e-7f0000032729-7f0000019118-1
-	for <multiple-recipients>; Fri, 04 Dec 2026 17:02:49 +0100
-Received: from mail-auth.fritz.com (unknown [IPv6:2001:bf0:244:244::78])
-	by mail.avm.de (Postfix) with ESMTPS;
-	Fri,  4 Dec 2026 17:02:49 +0100 (CET)
-Date: Fri, 4 Dec 2026 17:02:47 +0100
-From: Nicolas Schier <n.schier@fritz.com>
-To: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
-	linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	Kees Cook <kees@kernel.org>
-Subject: Re: [PATCH v5 00/11] kbuild: significantly speed up kernel builds
-Message-ID: <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
-References: <20261104-build-speedup-v5-0-0f6018be8dae@kernel.org>
- <axLT1tUkIwtwx4W7@monoceros>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VMq6E29E
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BKulboVZesX1yVtO2UKLU0yfLSOU49KLepowOIlKskb4JqIhEIGwYlsDQuOEoO6p30gBkocRODyZvil43IIKRzwp7P5TXgpaxWBpKqGUiDvItF8BhZ9KCbu0N35EmJCrbnhy6omoDwyFs0BdMZNo/fkhGkIr9yWlDTMS6MQ0mwuz7DmyXyMnruIzl3U6B7UGBbKooExIojPzPzWxM0DxtXmK046lLMqrl39703PzU8M+ct2qQjjFhBxynnTZa9xXppNAaD2kFvSBuyyUyO9oyBZHnTTtwoVULp78pmmdVwfDYSyh0u/G82dGA8Xpp7brXrbtNFHVzIO3+qmtO8aRnA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qNkuiYCKq+E3UYfS5971Pw0CNVxZjUU6W1VedRFs78w=;
+ b=Cz46KeA8XET7RszWCZc5oXwVj50rh5rggTqXtK9SEnjVQvCi75V3t7KShmy/I8FLsBGuP2Tzh/UOxwaG9F9uS42xbKO3QrNnzpzu64JphWU3+0XQB7ziuZqv3dEOTSs4cl4LKvUguAu2h0LR0j7YUHhkMVGv86yeK5JWJAbeDSeowl+x2QES+USL6AiFOJM0l1gTV5TBU87uxDHuxyJsZQyrxfhJ5Kc+HVCaBGfSZpi6KSmpxdNJ/USb5pRANqFG3XC395Mr0HjVnfdeOJy2zOsEtffup5M7Zzsy8qkbld/TEVf4IlQ0zfwg9YIqj+eEKPApC0Z+34K44CTONfizYA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qNkuiYCKq+E3UYfS5971Pw0CNVxZjUU6W1VedRFs78w=;
+ b=VMq6E29E9jpppaTeVyrEDxnmPGz2a6Q5H3UeXZMRPFnhANAGxTEzHsgV6G5BYEwblg+in+eYOZtzf7D9aKk1p7LjlBr7nkTBbBmIUlB/0Ts1FNlGs19tpI6mdTwOw+/2Roj3QSAsbDjWIiHZ+QzFJqF5xoFrpIkRTbNHRyTpEP+Zwyd7oGA/GDs3HkoVkvFwxNFNrFQsfzoStnJ07kWe20eOiWLOziqG1mHRtjLVWTz8cKrZEEciidSPXKmEoytY3gBnLv2+xWqbOvANXv58Ev0MLpAoZRgxqMUaIbOz2Ya/DiqxDEeD/h2Q8AJpUBOSTJ8yYbG4CDycDxILLOIP9g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CY5PR12MB6549.namprd12.prod.outlook.com (2603:10b6:930:43::6)
+ by IA1PR12MB6212.namprd12.prod.outlook.com (2603:10b6:208:3e4::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 16:32:48 +0000
+Received: from CY5PR12MB6549.namprd12.prod.outlook.com
+ ([fe80::2cdd:a549:db13:202b]) by CY5PR12MB6549.namprd12.prod.outlook.com
+ ([fe80::2cdd:a549:db13:202b%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 16:32:47 +0000
+Message-ID: <acc245fb-6fcf-4222-a30a-557a3d6601bc@nvidia.com>
+Date: Fri, 4 Dec 2026 11:32:41 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 05/34] gpu: nova-core: gsp: decode the FIFO engine
+ table
+To: Alok Kumar <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
+ kvm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
+ skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
+ simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com,
+ boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com,
+ lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
+ tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com,
+ apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com,
+ cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com,
+ aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com,
+ linux-kernel@vger.kernel.org, zhiwang@kernel.org, zhiw@nvidia.com,
+ boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
+ work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com,
+ kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org
+References: <cover.1796191007.git.alkumar@nvidia.com>
+ <9a5586440943cfea24d87f251c1990515ffc1703.1796191007.git.alkumar@nvidia.com>
+Content-Language: en-US
+From: Simon Song <xinmengs@nvidia.com>
+In-Reply-To: <9a5586440943cfea24d87f251c1990515ffc1703.1796191007.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MN0PR03CA0017.namprd03.prod.outlook.com
+ (2603:10b6:208:52f::11) To CY5PR12MB6549.namprd12.prod.outlook.com
+ (2603:10b6:930:43::6)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -97,55 +112,189 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <axLT1tUkIwtwx4W7@monoceros>
-Organization: FRITZ! Technology GmbH
-x-ms-reactions: disallow
-X-purgate-ID: 149429::1796400169-6259AA2B-991F2E03/0/0
-X-purgate-type: clean
-X-purgate-size: 1595
-X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
-X-purgate: clean
-X-pfmilter: host: postfix-mx-03  mail-id: 4C393A05ED  external: no
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6549:EE_|IA1PR12MB6212:EE_
+X-MS-Office365-Filtering-Correlation-Id: 129f5505-2895-4153-dacb-08df52243aeb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|366016|7416014|23010399003|3023799007|4143699003|18002099003|22082099003|11063799006|56012099006|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261021135927099003|261009223027099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	WzgCyPjFljbnHNuY6P132/Mao65TI2k3LuHkhSY/K1J4YiSAlscASjNf2YT/3c6KASo874i9iz8F2uHCTkftlOcB11hqqi0IKN9YOkn0hzRkwtDb0xrtJTevm8K0XEtokHcQsWpfjYcwvDO1SL8y/PVl4wBd99zV2wMxrl6simwxekKKzjX4XifWq3FG6GaYxUMcoXzZZCG+zxuaXFmxxSF/OkuIXgiKgkyqAypDt33UhDie8kyCfzIBOKxcrtnKZBY9p0wDvfxiaQY/3VBhV0+SSVmiyqEY9WtxrvULAusT395jm2cYAnSghTbzWHNsh+FaGnoLFQM1N8o/kGuteXJ0zZI/dEFihmJRLCA3YaQWKel/zf3Pv/DRVczRIzXccMOGJNCnzMCWj/gvSRrkhYVpuNMt/87SfwvyLAVMDnfKH9msoK5lBvyvQymutNNXkgboEC9oyCKDTyvoXigmCfk2cebjmLh1L7r8upjolEty0/mfzHBtuXnJsdDiLQto6AXY/L+gWv0kJZexw/J90I2LtleweTruv/L9+/lUHQksZ4eUhmfgdKPXl8Wr3olncKZypPJxKup20pZ3Pddh6DqjIjPIjNqB9GaVkR+J+ltYegqWFdpveKcFbOBWbPvD078mNLsg6YVARc3HFbIks1O82ycWn1GdSHLTe7KqiBE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6549.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(7416014)(23010399003)(3023799007)(4143699003)(18002099003)(22082099003)(11063799006)(56012099006)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261021135927099003)(261009223027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VU9OL2wxQzN2djYvZ1k4a3lNd3R3SmxOaFBwSEtabk12OXdSbFkvVHVQUStP?=
+ =?utf-8?B?c0RrZlVETkhCK205cURMaFhCVFZqMXNhWWl1WTBZN2hOaTNGbE0vNVRONUdQ?=
+ =?utf-8?B?N0xYcmF6NjAvT3NHSnpEVk9MOC9BRmNYTWh4YytxN3h1TGRYQXJmRnpRY0Jh?=
+ =?utf-8?B?VXpEZmljYm4xMmJnM04vd1V1M09TSWJ0RVd4YzVLTDAxaVVLYndDY3FlYU0z?=
+ =?utf-8?B?WTNuVHZEQ240b3FDSzBRbWdkcXZYZlEzQWFZcWpzZzh6b1hKRm5MUUtQYVgx?=
+ =?utf-8?B?Mk0vZ3BmSFRqV3BVcFhqVUdOMWlHWUQxQ2J5TjBzYVFwQVJXd2ZUL1dOV0Ix?=
+ =?utf-8?B?THJmekdSWjNYYm5qQ0o2anRXOWJqczByMDdoRmZKRlllN3hERHdBWHY2Ym1J?=
+ =?utf-8?B?cUNUbXRWZjRHZzBGRzB5TEliWitsTGk3aklRaUtTMVh3eWpEcUNUOFBnZ1cx?=
+ =?utf-8?B?QUgveTQ1WUpXYmxRQ3daREszSS80MUZtOHNHeFdyQnpFQnUxT0psRmdIVjZI?=
+ =?utf-8?B?cWpzQlhrL05VR3VFMC9GdzRhaElhVXBqVnJBVzNZaUVlQ0J0cHlaaXhGakVX?=
+ =?utf-8?B?QUdjUExPUDVKWHp6aG9LdXFZVEZSdHV0UCszcVZxQlFMbmdHRU5LbDRRUU1O?=
+ =?utf-8?B?bFY3dTJnK0ZpazkzZlNEZjhnMmJTdnlNc0VtZWcwWlhCdVY4a0tVS2VqbjE0?=
+ =?utf-8?B?WVJhVTQ0RDdraDROazV2SUlIdW5nRmYzQk51TXZHSHBrZjU2WTluRnhCUlo1?=
+ =?utf-8?B?d1hUNFR5ZlN6OE9RQUpYMW9kcEFGcERWU3lXTktNOXNrY2FMVVNVVHYzNmtu?=
+ =?utf-8?B?M2dIeVpHd2FvcDZ1dllWamJqbEZIS2hCYWRBbXhkZ2UvWndwemwwMWJLUlY3?=
+ =?utf-8?B?d1hmMG1UQ1dhYXB1ZXpMMlMralV4VUZUMEw4R0wxY3VjVjlyM2xsR2NmSW9z?=
+ =?utf-8?B?TmNiTVkyOXpNenhpR2xpdTVNc2J3RURPRXdTVmxRYlZDbDA1ZmJkeGtBYWNO?=
+ =?utf-8?B?Wk1seFQydmViWlJCY0hrZVF2WElVMjRUbzZKQ25RWEtuNGVZRGJkVG9vV24x?=
+ =?utf-8?B?bURhL2VlWHo2T0tLM2U4WG1TR2srOTJDU2Z4SkVscEhRaGFsTlN4dmwxajBW?=
+ =?utf-8?B?OHpoVGplenpMV0ZMZ3cyM0Jla3lZNGU4VHZHWW41eEdqQlBMay91bEFRelNJ?=
+ =?utf-8?B?TGV5a3ZUVi9aeEdnWTFzNysya1MwckdyL1hBYVRWdmdIUGxiZDBLTnd6YzJp?=
+ =?utf-8?B?SlFXUzhjQXpRczFXazdpdFY3RkwrWDlsejN1MjB2VXpuaEpNMlJEaVJ3SjBQ?=
+ =?utf-8?B?bkZTblR5NnUvRkxya2dSK2h0Tzg4UTVha2xCZTZPTzNYWEltY0Jvb3ozeXFF?=
+ =?utf-8?B?UnVmZ2F0Uk03bEhjNE5QTWRxT0xYdlJNVDUvYW1lZ1puVFJtR0ltQ29VSWhQ?=
+ =?utf-8?B?aHRTRUtZUkttbUp6eXlUZ29YQ2o1OXpaL1N2N21CYmVlRE5hbGpYQjkrV3k4?=
+ =?utf-8?B?ZTV2L0p3eXZ4Y2NqUXNyaStUOFVHVXEycFRFMmRRR2s0dVdzNllHTHFnWGdD?=
+ =?utf-8?B?MlpRMHc3VGZDMXVuNjZYTVJFVGJZaU5GdGtkUzRiN3VhcjRUNzIrVEhxKy8v?=
+ =?utf-8?B?S2RnRDJDYU1mWThON29YTVRvcjVyQ1J5Zk1teVV2Q1lBMUIxbHJ2b2cxOXRQ?=
+ =?utf-8?B?c0puUWtpUmtsOUhKMlJEU08rMDQwa1JHY3RkeW1VOHJmQ3dRTXppTlArVXAz?=
+ =?utf-8?B?MXFLa2I5K1Y0cXRxbGRHaXMwVjBKL1ZJc1ZYbytzQ1N3em11bC9sQUQzVWdJ?=
+ =?utf-8?B?c2xiak9PZEdmVlJyWENNcnRpaGZsQ3VlTGM3T21sK29iNHFRZkZ2ZURFRXND?=
+ =?utf-8?B?dGZ5V25qTmNpYVRVRy9RWkJ1YVZXRjNqbDJ5Z0lOM0RiNVFJVHNHYnZFdXJE?=
+ =?utf-8?B?YjRubXJxZTNKZXNEaUhRdFNKMWJqZDJINUQ3TmpWRWVsYU9Ra1NXRXV1Q255?=
+ =?utf-8?B?WU9ITjlZRWRRcjRIWXBQditWVm9Hc0MzS3ZhRExzZEJzRTlWcStzNnNxbkVO?=
+ =?utf-8?B?MlBVc0pFcXRaTThCMEpjV1paMkNLbzJJUU1RU01FSmRENWNseHB5UFdkeGtu?=
+ =?utf-8?B?aG5jWmFuWjRLMUtHMWhnTU1jOGVjc0tzenZNaUxlNEZRTEc3V3hWQUtHMFZR?=
+ =?utf-8?B?ZXJvNjhTbXQ1KysrOXZhbGR6eHVocjN3OEozOFprMmJKNU9NYlJiZzI2bDhz?=
+ =?utf-8?B?QmkyNTQ3ajlOcUd5N1F2QzFUNnFQdTUrMzhNOVJ5ZmRvblUybmdXSWJrekQ1?=
+ =?utf-8?B?RFJRaEZWOE8zL1FCOWtxN21oKzYwbnBLd1l3NGRPNmQyYmhsQll5dz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 129f5505-2895-4153-dacb-08df52243aeb
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6549.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:32:47.2934
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZiEMzZDcdJozL+lpwmJMife6XmPGCSHH/5i67V4yjh30LS9gcdR7fykcvxxPs2j2Jefr45/iYvaFHgsbf64StA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6212
 
-On Fri, Dec 04, 2026 at 03:56:08PM +0100, Uwe Kleine-K=C3=B6nig wrote:
-> On Wed, Nov 04, 2026 at 06:20:18PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > A typical kernel build consists of a frustratingly large amount of time
-> > spent stuck in single-threaded bottlenecks.
-> >=20
-> > It turns out that there's a lot we can do about this and doing so
-> > significantly impacts kernel build times.
-> >=20
-> > This series makes allmodconfig builds up to 36% faster, incremental bui=
-lds
-> > up to ~70% faster, and noop builds up to ~90% faster.
->=20
-> On top of next-20261130 a build test with ARCH=3Dm68k of mine experienced:
->=20
-> 	cp vmlinux vmlinux.tmp
-> 	m68k-linux-gnu-strip vmlinux.tmp
-> 	gzip -9c vmlinux.tmp >vmlinux.gz
-> 	cp vmlinux vmlinux.tmp
-> 	gzip: vmlinux.tmp: file size changed while zipping
-> 	rm vmlinux.tmp
-> 	m68k-linux-gnu-strip vmlinux.tmp
-> 	m68k-linux-gnu-strip: 'vmlinux.tmp': No such file
-> 	make[3]: Leaving directory '/home/uwe/work/kbuild/m68k'
-> 	make[3]: *** [/home/uwe/gsrc/linux/arch/m68k/Makefile:107: vmlinux.gz] E=
-rror 1
->=20
-> It built fine on retrying (which I guess isn't a big surprise).
->=20
-> I didn't try to bisect, but it seems to fit the other errors reported
-> here, so I just throw in my error, too.
+On 12/2/2026 3:28 AM, Alok Kumar wrote:
+[...]
+>  // Decode:
+>  
+> +const MAX_FIFO_ENGINES: usize = 256;
+> +
+> +/// Bit mask for `NVGMC_SC_ENGINE_FLAGS_IS_HOST_DRIVEN`.
+> +const ENGINE_FLAGS_IS_HOST_DRIVEN: u32 = 1 << 0;
+> +
+> +/// Host-driven GMC engine IDs in hardware FIFO order, including any repeated IDs.
+> +///
+> +/// # Invariants
+> +///
+> +/// `count` is at most [`MAX_FIFO_ENGINES`]. The first `count` slots are the retained engine IDs.
+> +#[derive(Copy, Clone)]
+> +pub(crate) struct FifoEngineList {
+> +    gmc_ids: [u32; MAX_FIFO_ENGINES],
+> +    count: usize,
+> +}
 
-Thanks for the report.  This is actually a long-standing issue that=20
-shows up now.  'make -j2 ARCH=3Dm68k vmlinux.gz vmlinux.bz2' was able to=20
-trigger that before.  A fix is proposed at
-https://lore.kernel.org/r/20261204-kbuild-m68k-use-target-specific-temp-fil=
-es-v1-1-afcc9016a0ce@fritz.com
+with MAX_FIFO_ENGINES increased to 256, and FifoEngineList implemented with Copy, it could overflow the stack,
+could we consider moving this to heap, similar to what's done in openRM?
 
---=20
-Nicolas
+something like this:
+
+--- a/drivers/gpu/nova-core/gsp/fw/commands.rs
++++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+@@ -331,19 +331,21 @@
+ /// Host-driven GMC engine IDs in hardware FIFO order, including any repeated IDs.
+ ///
+-/// # Invariants
+-///
+-/// `count` is at most [`MAX_FIFO_ENGINES`]. The first `count` slots are the retained engine IDs.
+-#[derive(Copy, Clone)]
++/// The IDs are kept on the heap, so that the list can be moved without copying them.
+ pub(crate) struct FifoEngineList {
+-    gmc_ids: [u32; MAX_FIFO_ENGINES],
+-    count: usize,
++    gmc_ids: KVec<u32>,
+ }
+
+ impl FifoEngineList {
+     pub(crate) fn gmc_ids(&self) -> &[u32] {
+-        // PANIC: The type invariant bounds `count` by the array capacity.
+-        &self.gmc_ids[..self.count]
++        &self.gmc_ids
++    }
++
++    /// Returns a copy of the list.
++    pub(crate) fn try_clone(&self) -> Result<Self> {
++        let mut gmc_ids = KVec::with_capacity(self.gmc_ids.len(), GFP_KERNEL)?;
++        gmc_ids.extend_from_slice(&self.gmc_ids, GFP_KERNEL)?;
++        Ok(Self { gmc_ids })
+     }
+ }
+@@ -450,12 +452,8 @@
+     /// Returns the host-driven engines in their firmware FIFO order.
+-    pub(crate) fn fifo_engine_list(&self) -> FifoEngineList {
+-        // INVARIANT: The list starts empty and appends at most one ID per supported input slot.
+-        let mut fifo_engine_list = FifoEngineList {
+-            gmc_ids: [0; MAX_FIFO_ENGINES],
+-            count: 0,
+-        };
++    pub(crate) fn fifo_engine_list(&self) -> Result<FifoEngineList> {
++        let mut gmc_ids = KVec::new();
+         for (&gmc_id, &flags) in self
+             .fifo_engine_gmc_ids
+             .iter()
+@@ -463,13 +461,10 @@
+             if flags & ENGINE_FLAGS_IS_HOST_DRIVEN != 0 {
+-                // PANIC: At most one slot is filled per input, and the input has at most
+-                // MAX_FIFO_ENGINES entries, so the next retained ID always fits.
+-                fifo_engine_list.gmc_ids[fifo_engine_list.count] = gmc_id;
+-                fifo_engine_list.count += 1;
++                gmc_ids.push(gmc_id, GFP_KERNEL)?;
+             }
+         }
+-        fifo_engine_list
++        Ok(FifoEngineList { gmc_ids })
+     }
+
+--- a/drivers/gpu/nova-core/gsp/commands.rs
++++ b/drivers/gpu/nova-core/gsp/commands.rs
+@@ -70,8 +70,8 @@
+     /// Returns the host-driven engines in their firmware FIFO order.
+-    pub(crate) fn fifo_engine_list(&self) -> FifoEngineList {
+-        self.fifo_engine_list
++    pub(crate) fn fifo_engine_list(&self) -> &FifoEngineList {
++        &self.fifo_engine_list
+     }
+
+--- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
++++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+@@ -172,7 +172,7 @@
+-            fifo_engine_list: reply.fifo_engine_list(),
++            fifo_engine_list: reply.fifo_engine_list()?,
+
+--- a/drivers/gpu/nova-core/vgpu.rs
++++ b/drivers/gpu/nova-core/vgpu.rs
+@@ -164,10 +164,10 @@
+-    ) -> impl PinInit<Self> + use<'gpu> {
+-        let fifo_engine_list = info.fifo_engine_list();
++    ) -> Result<impl PinInit<Self> + use<'gpu>> {
++        let fifo_engine_list = info.fifo_engine_list().try_clone()?;
+         let vmmu_segment_size = info.vmmu_segment_size;
+-        pin_init!(Self {
++        Ok(pin_init!(Self {
+@@ -180,7 +180,7 @@
+                 fifo_engine_list,
+             }),
+-        })
++        }))
+
+--- a/drivers/gpu/nova-core/gpu.rs
++++ b/drivers/gpu/nova-core/gpu.rs
+@@ -634,7 +634,7 @@
+                             &gsp_resources.boot_result.static_info,
+                             TOTAL_CHANNELS,
+-                        ),
++                        )?,
+                         GFP_KERNEL,
+                                      
