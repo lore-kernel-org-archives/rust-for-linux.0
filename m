@@ -1,125 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378846;
-	b=kXbNIVTiw9Xn0XurCnpkZ8pTHZgk5h7Xt8Q/m2s3Eif17CcXO1QDGz0CUZYnyOXFddbz
-	 znRRZZSWxauxe6IYW5BoMewctnE2BlbJVDYB7WpwdhZMSs3+rXbYXCBE2d5g9J7IRJa+o
-	 z/uYzYpeKUNQcQoV8L9na4zLkQUTIuUf3fil/K0wjFNU8RTwZdBFSkaV455fGHOYSehH3
-	 nwXzsYGJU8iFGDnXIpy5ilI7HSevnHfWMI3XojrWVV7kxAk+yPsdvHfgSUGrw8iqS4gBF
-	 /ftemfsibEToqdJf4avKWpz6DcxoK1Uruj7PgcAw1pX6LIHs2A5EpA90HWkVbRYJKog==
+	t=1796379559;
+	b=dgFqfzk/Tbq6rNVA/iXRivU7cPeBgl0v7dMdbwWPDUHn7ygQOBtlKhpvxJW0VXRBrV9U
+	 atK/fuAHXWyt2dK66oGa4e1DcSdjEPTUwdzjuJYLfbWDAaCFIQ4fYCPX0SjdxP0yLnswp
+	 hqx66jPZqR3C7bl+DMWuhW+UfJsB1yKKYcR09l7W35/K+wcuNQMffVEIySUCzG1uAMClI
+	 WinB5p0NzKpfKKuXHZ4W6bscqlIiJdfRTZ4HBNBW8a2TGuXtJqZih7g0v0Zw2ZV+K8xfw
+	 jKmco4vxzvD6rThiaJPEmdYO1s63blR7k4dY9QnWf9ObVCwNRAqLEdmuJ0PfGGRsspg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378846;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EbdpDHN8+HCqhfV7XY8lo2BO1/ZFQ0EEnghawbJEhUA=;
-	b=ORhVTulZZ6gXDHZHlFll3hZfTCKVJLZGuo1icJKgBgiRfZpP4Rx6mPdnHzkTzM8h42Fo
-	 /VlqzWeDzpfIWyj2VDibZE5kR9rb9qXE2uQMy+QNwP02IoD+v7gnA+lWYlHwTqZw7ptKU
-	 aeJbp+fb7nDgT0fDIqyDqfgtaPAfoWeZ6DF+7JxOwwAPoY0m7M0cSdPGMc6Xjq1Q4ezrh
-	 UHgpuT2TxeMpUBRCynL+1Ll9kPQi8dMaWAtU4w+nD33hEge9y1RputsR5bTDdiXIkt9vc
-	 1SxOgq6uUGenUblFWPASJZxKrHZb9/IQwCZ9crak6ZRjcnmLSyR1fMP7jtVHealIc/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379559;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=Qe5cQpFf/JcTz2yHOIQKfrBBER9fblI4CwLzYBpvCgs=;
+	b=U4eU38Ni2MoRxhKgS4CI7F/2uXUJ9eciav3ISsaOi3FJ7CNn5T2lHwVuMw19pbpjb31+
+	 ABDvBdhDYJCXJy20AwBOa/2yNBizlAc46cBeNRU2au7N9dLHk+FnugF3CvqwYaGYV22bo
+	 dOkKq5XiOHJePNee6yAjyOBBHeUIZyEgEztNdbllpfKTIQUmanyahJo4PzO3T4KB4rNAq
+	 NDDZ/F/a3wtvKySWyckr3tZ0S+iYbg+Nh+zE4aPDXYxkLD/tlHgKrXTNLeUCWrEy1d820
+	 Dm+4PIQngPU9sANGVGZnuYe0LUQJ9Wa2Vexwn3pgLaUQAYwkc5m18023giILiCt5C5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=Pm59FVXI;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KEtuUGNU;
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=OB4EKLD7;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB945606A335
-	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 10:07:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB945606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 033AC606A322
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 10:19:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 033AC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=Pm59FVXI;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KEtuUGNU
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 0B123EC02E9
-	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 05:07:24 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Fri, 04 Dec 2026 05:07:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796378843;
-	 x=1796465243; bh=EbdpDHN8+HCqhfV7XY8lo2BO1/ZFQ0EEnghawbJEhUA=; b=
-	Pm59FVXIGvf+70IGhOmIYQgZAoXbGZ/6SX0bt111JiJbZe1EQV1jYSjyLTKh9hsY
-	a5O+hpxd/rW3lnRu0JAXLhaxr5KlDVj7XS4nSnsEJJ399aV3SJ6mumIRXTW7SLX3
-	foLq2GFSuyf1LwV0F8UZ38BtUS3RlL93uJJGnVwp87spuPppEUMitnkONQ9NePiM
-	D95GHeYHaR5MVS/cxlMMZPZr3/boFZlD9SoPitwCIscDcJcif73KG84/2DRXGkJY
-	EI24h4MkdxbRuaTAH7M70qEfeB/ZuZWCNSzHB811jYYn8VJtrOKnSqxFa2q3ouAv
-	a/e3ufVqjLruNZGkctuB9A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796378843; x=
-	1796465243; bh=EbdpDHN8+HCqhfV7XY8lo2BO1/ZFQ0EEnghawbJEhUA=; b=K
-	EtuUGNU9G7H5DKFG8ZY1KLa5bgTMNrMpqzO7iQh1GCvfU4770cjP3ri7sgS7OCPK
-	GwAIj58o+Lt0E50+cBbyy/z+sp3aZSWt57V+54la/85cWYhqh2aNrVvoMBsBcng5
-	yWpfHEKgE5juMHIEqPUs9nhZK29gwPCuReMaEflNMnYQmazdrh8b7NrYWPrmJ8O9
-	lUxXfeujiydeKnTJPVoF1TTDmlvEkoh7aYAzsQvlAuzvejcmHRUAjf6uN+6D4rKA
-	zKQWc9bOyeTBmm2BBl26mgcQm4/Swuy+9NAuEwA7vRJHIm4vNHaU0lnWjnQEdpwX
-	TTqgOycdeEFWiJVZszdnw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796378843; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:KZ8KdpSd6nmdKb8WaKfohDbt0vQ3As5NZbbSXTpIF/UVvRd
-	fVlTkq1Wy+mKydESJSkwHb+OZskv7Lus2WY0PEXDT7M06DEGlxfm36VJ066ImBXK
-	2JEGTq4dtpiBxC4w+7i2Z6IxJV0bKedYMtwNB+qaIVgeeQOosroIe4QJQd6YmOzT
-	3yHar9qQn9BFEUhrhchkMjzRypb32eD1Rlv2LmLJpv2GvgRm3oRFE/p2aBGczure
-	6gyM8DfrhC+N9yK4nQzKUSY0VipKfMUbfO9P0fMOCGO968BN9n+ZyvI9Hg23rRS8
-	c5ldnlnRRNc4BLMTa/0GOKaArjj2hubUV2zESwA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:kr8IpMfcsns/vELeg/eb3tLIxPS48YDXQhhQQKcHpVU=:drGiB6oOhrQXgoGHn/Qk5AOnV04+5HOiZyO7SB5UXaU=;
-X-ME-Sender: <xms:25ASa5HJV5BictjSyQvLeX47RXXB7-kan_fptf7pbsg29Ev_OG5ZCg>
-    <xme:25ASa17otjopl3HWPoOwxCMLPJFKnBllr60BpDfI4CP2XL5zrE0GkwVpLK56hZXtU
-    nPAFp1Ym-Ktx2YJSzBLTPOWjjkhOqM9SvZgJN5yJQ79Q-mphfr62NFD>
-X-ME-Received: <xmr:25ASa6xu-CnymoPPZbVAg_aLLlVHhYcCVqKxgpbzJqBDKhRfrRV2-s3fMi34BzKfsXKS8UZUCmjvHNtQekHq1cVp>
-X-ME-Proxy-Cause: dmFkZTFJ/nF8bLoTTakUqKI36KKyeaLMS8RGQB2prItl4qfbSmaSt8d8M4ysFOG6xBVH/M
-    YEk6tjCJSVHmQ/Z35bVRxLgKGyr+Y9qcA0iF7Jlk1AeT0RKt2TxiGQU7QAmeNTu5WNzNc0
-    IK6qAxX4R4TwyAsExvx8HK7a/ktwfkDwFrEkaDAtW/f6WHyCjIzQLDKp4ONLuifUryHrZz
-    gGkL79sYp8vxt+Ad0LankFHm17Od66RFLMLURj0x1Dn14Vvvg75frXAj1Tj7kJsuy39NwG
-    ZLvpo6SXfMuP5+/zw453pD0hh/zHb3TxPFgwxACoRjvwTS1IyGAvZnKWg1iK8AADGE+UrZ
-    3n4O/SbYp2cZC5o8MIn0MOS2jXGxjaGt4oxsN3MkdIvjKFsiN1oI09Lje9LEXMy0rQebjS
-    MB+VadUndFBsOCizTlNnIg1HvJDcWmimRkbgkjAqWtRDLte1b7sY0e8PtAQyH4gK9KO9PP
-    ngHsahYa0YYlFkGBJUg84GDxsE3FVozzwUm/9oNCbP/m9mZ4mZhB4TXlJY4fObwEJdr/Jx
-    AhTr4p6ChbqGK0tHo7P+34fji20t5FnSO6PPHLE5onarA7ZDAkR25H7JpbYPqM5+xQ6i/v
-    tYz4YyJcS/HSo+vFi/H99J3hWTtGHl+n0TQ0lcVV3FTq8baGKiMcPUpcDS3Q
-X-ME-Proxy: <xmx:25ASa70GefSFhrnj4dmnpM-_wRq_L2VMdzMkak1RnLLwLLS0R_KtmA>
-    <xmx:25ASa140IwRgu8IrxQW-MVP0PKy59ULNT1hJkptC3jBUnQKZme7HxQ>
-    <xmx:25ASaxb-Nw5p0OH9vnZIo-P0uUWwtk3y9051LQD3O54WEWy8jG36Fw>
-    <xmx:25ASazQPYyLsCOv5aE7VI7p5-2hYnykdmpU-MVmvlTyd0iOv6AzigA>
-    <xmx:25ASa0ZjPtU9ET39ZnH3njXzKAfYI9Rpf3lIEa5QM8TdHYG65742bEeU>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 05:07:20 -0500 (EST)
-Date: Fri, 04 Dec 2026 19:07:16 +0900 (JST)
-Message-Id: <20261204.190716.1830004374014931047.tomo@flapping.org>
-To: yusq77@gmail.com
-Cc: a.hindborg@kernel.org, lyude@redhat.com, ojeda@kernel.org,
- aliceryhl@google.com, fujita.tomonori@gmail.com, boqun@kernel.org,
- dakr@kernel.org, rust-for-linux@vger.kernel.org, tglx@kernel.org,
- jstultz@google.com, sboyd@kernel.org, frederic@kernel.org,
- anna-maria@linutronix.de, georgeandrout13@gmail.com, stable@vger.kernel.org
-Subject: Re: [PATCH v4 1/2] rust: time: keep Instant invariant when
- adding/subtracting Delta
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <20261204092843.253726-1-yusq77@gmail.com>
-References: <20261204083408.229840-1-yusq77@gmail.com>
-	<20261204092843.253726-1-yusq77@gmail.com>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=OB4EKLD7
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261204101916euoutp02045640f0b01f47fe701be4f7a894e1af~uBbBO5HUv2492224922euoutp025
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 10:19:16 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261204101916euoutp02045640f0b01f47fe701be4f7a894e1af~uBbBO5HUv2492224922euoutp025
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796379556;
+	bh=Qe5cQpFf/JcTz2yHOIQKfrBBER9fblI4CwLzYBpvCgs=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=OB4EKLD7q/euFEGdRkl48N4cUWELikXBbMWkOxqysAhVhG/NKatDT2X6n6FFQIE2D
+	 BVAnA/sSZLm14DFpfym8SL9S6GxGnDYUrzVKh4PFuLV1f1PSDpdJYcR6j7T8RP4HWK
+	 R7KiLu2uSBRdQxThooC6sWrhxiF173EISARDmmhU=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261204101915eucas1p2a0be0c5790d1ce9b85ef882fcb984d0e~uBbAuyLo40718507185eucas1p2a;
+	Fri,  4 Dec 2026 10:19:15 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261204101914eusmtip1837df1bf986e696a3d380b52df09662b~uBbABVIu02039720397eusmtip1I;
+	Fri,  4 Dec 2026 10:19:14 +0000 (GMT)
+Message-ID: <16b23dbc-f929-4e29-b7c9-0418aa0d8915@samsung.com>
+Date: Fri, 4 Dec 2026 11:19:14 +0100
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -128,101 +63,75 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] rust: pwm: remove unsound Device::chip helper
+To: Franklin-Qi <yusq77@gmail.com>, =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?=
+	<ukleinek@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Danilo Krummrich
+	<dakr@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, Benno Lossin
+	<lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl
+	<aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Daniel Almeida
+	<daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?=
+	<work@onurozkan.dev>, linux-pwm@vger.kernel.org,
+	rust-for-linux@vger.kernel.org, stable@vger.kernel.org
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <20261203104241.101453-1-yusq77@gmail.com>
 Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261204101915eucas1p2a0be0c5790d1ce9b85ef882fcb984d0e
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261203104315eucas1p11120dbb54f34d4c9685d7ab8c7482a9d
+X-EPHeader: CA
+X-CMS-RootMailID: 20261203104315eucas1p11120dbb54f34d4c9685d7ab8c7482a9d
+References: <CGME20261203104315eucas1p11120dbb54f34d4c9685d7ab8c7482a9d@eucas1p1.samsung.com>
+	<20261203104241.101453-1-yusq77@gmail.com>
 
-On Fri,  4 Dec 2026 17:28:43 +0800
-Franklin-Qi <yusq77@gmail.com> wrote:
 
-> @@ -256,6 +256,51 @@ pub fn elapsed(&self) -> Delta {
->      pub(crate) fn as_nanos(&self) -> i64 {
->          self.inner
+
+On 12/3/26 11:42, Franklin-Qi wrote:
+> Device::chip::<T>() is a safe API that forges &Chip<T> for an
+> arbitrary PwmOps type, after which Chip::drvdata() reinterprets the
+> chip private allocation as &T. Callers can therefore type-confuse
+> drvdata from safe Rust; with a larger forged T this is a slab
+> out-of-bounds read under KASAN.
+> 
+> PwmOps callbacks already receive a correctly typed &Chip<Self>, and
+> there are no in-tree callers of Device::chip. Remove the helper.
+> 
+> Fixes: d8046cd50879 ("rust: pwm: Add complete abstraction layer")
+> Cc: stable@vger.kernel.org
+> Closes: https://protect2.fireeye.com/v1/url?k=3652ee8d-69cec7a7-365365c2-000babe598f7-dc98ce25927ae971&q=1&e=ba59e968-118c-455b-8b55-8c64346ad041&u=https%3A%2F%2Fgithub.com%2FRust-for-Linux%2Flinux%2Fissues%2F1274
+> 
+> Signed-off-by: Franklin-Qi <yusq77@gmail.com>
+> ---
+>  rust/kernel/pwm.rs | 8 --------
+>  1 file changed, 8 deletions(-)
+> 
+> diff --git a/rust/kernel/pwm.rs b/rust/kernel/pwm.rs
+> index 8aa47304bec3..4cb5a15d0d8e 100644
+> --- a/rust/kernel/pwm.rs
+> +++ b/rust/kernel/pwm.rs
+> @@ -101,14 +101,6 @@ pub fn hwpwm(&self) -> u32 {
+>          unsafe { (*self.as_raw()).hwpwm }
 >      }
-> +
-> +    /// Create an [`Instant`] from the result of an arithmetic operation.
-> +    ///
-> +    /// With overflow checks disabled, `sat` is the saturating result and `wrap` is the wrapping
-> +    /// result of the same operation. A mismatch means the `i64` range was exceeded; a negative
-> +    /// `sat` means the result fell below 0. Both cases print a warning once and clamp into
-> +    /// `0..=KTIME_MAX` (`KTIME_MAX` equals `i64::MAX`).
-> +    ///
-> +    /// # Panics
-> +    ///
-> +    /// Panics if `CONFIG_RUST_OVERFLOW_CHECKS` is enabled and `sat` is negative.
-> +    #[inline]
-> +    fn from_arithmetic(sat: bindings::ktime_t, wrap: bindings::ktime_t) -> Self {
-> +        #[cfg(CONFIG_RUST_OVERFLOW_CHECKS)]
-> +        {
-> +            let _ = wrap;
-> +            // INVARIANT: With overflow checks enabled, we verify here that the value is >= 0.
-> +            // An overflow above `KTIME_MAX` already panicked in the caller.
-> +            assert!(sat >= 0);
-> +
-> +            Self {
-> +                inner: sat,
-> +                _c: PhantomData,
-> +            }
-> +        }
-> +
-> +        #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-> +        {
-> +            // INVARIANT: Without overflow checks, clamp into `0..=KTIME_MAX` and warn once when
-> +            // the raw operation would have left that range.
-> +            let inner = if sat != wrap || sat < 0 {
-> +                crate::pr_warn_once!(
-> +                    "Instant arithmetic produced an out-of-range value, clamping\n"
-> +                );
-> +                if sat < 0 { 0 } else { sat }
-> +            } else {
-> +                sat
-> +            };
-> +
-> +            Self {
-> +                inner,
-> +                _c: PhantomData,
-> +            }
-> +        }
-> +    }
->  }
+>  
+> -    /// Gets a reference to the parent `Chip` that this device belongs to.
+> -    pub fn chip<T: PwmOps>(&self) -> &Chip<T> {
+> -        // SAFETY: `self.as_raw()` provides a valid pointer. (*self.as_raw()).chip
+> -        // is assumed to be a valid pointer to `pwm_chip` managed by the kernel.
+> -        // Chip::from_raw's safety conditions must be met.
+> -        unsafe { Chip::<T>::from_raw((*self.as_raw()).chip) }
+> -    }
+> -
+>      /// Gets the label for this PWM device, if any.
+>      pub fn label(&self) -> Option<&CStr> {
+>          // SAFETY: self.as_raw() provides a valid pointer.
 
-I think sashiko's comment on v3 [1] still applies. checked_add() and
-checked_sub() would make this simpler. Something like:
+Thanks, good catch.
+I don't think this needs Cc: stable, as there are no in-tree users.
 
-    #[inline]
-    fn from_checked(res: Option<bindings::ktime_t>) -> Self {
-        // The `Instant` operand is in `0..=KTIME_MAX`, so `None` means
-        // that the result went above `KTIME_MAX`.
-        let inner = match res {
-            Some(res) if res >= 0 => res,
-            _ if cfg!(CONFIG_RUST_OVERFLOW_CHECKS) => {
-                panic!("Instant arithmetic produced an out-of-range value")
-            }
-            _ => {
-                crate::pr_warn_once!("Instant arithmetic produced an out-of-range value, clamping\n");
-                if res.is_none() {
-                    bindings::ktime_t::MAX
-                } else {
-                    0
-                }
-            }
-        };
-
-        // INVARIANT: `inner` is in the range from 0 to `KTIME_MAX`.
-        Self {
-            inner,
-            _c: PhantomData,
-        }
-    }
-
-    fn add(self, rhs: Delta) -> Self::Output {
-        Self::from_checked(self.inner.checked_add(rhs.value))
-    }
-
-    fn sub(self, rhs: Delta) -> Self::Output {
-        Self::from_checked(self.inner.checked_sub(rhs.value))
-    }
-
-With overflow checks, both cases still panic.
-
-[1] https://sashiko.dev/#/patchset/20261203092101.63850-1-yusq77%40gmail.com
+Reviewed-by: Michal Wilczynski <m.wilczynski@samsung.com>
