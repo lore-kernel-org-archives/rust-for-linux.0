@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376543;
-	b=RmgAlt5tVID4Ld8iik7A/0wjZAyovgGMA83Lc2MaW26NOYzwmcAI7H95Z5xHRnslyy5U
-	 FvqmrXVwv5fMmJddYad15EUfyDzJ1y4VSt1mP6ejkX6+u0MDAK5zBiWsQJkkNI0kE5Tzj
-	 cq1fe5TiJgMFIjU55CasynCuZ4eNX0If+tmvY69KwtrTScTfxO/3ghtDZ4hTcf1dKVqJM
-	 Xv0MWkmGGRy9EigeKVSQghiNUG9zsViKvzb9phAjRNvBFFM9z75MXG+Ne9yZHjJuOGL8y
-	 1+eBVIQk5XbRm/NxJeq7+svwMoHB4D2BMdkDQUQdCGbOzz2Be/VuAGac2JmvbEfB+1Q==
+	t=1796376568;
+	b=mQiFb6n3voN5vRd6x3Sw2IOWT9sgAVRmi5I+SCTi1DOyshjXBUmZowCRDM+LIRVdzNuK
+	 DY/qYUpgW70CobTDcMLsondEVs91AvCjhi6z6etJT133M7KQGULEO2r3TtsLkYCvE6tS6
+	 +PU99yp9ayhDbPICk/72QpG/2eNdzx0qOrK2ecXBh6qRCeICe3qNhJe+Zlq7N0r+GLXiS
+	 oGz1X40cXo7SEPyE5w1HkI5RvtajbEum9fKdhxFZCfl4e0gAFz5WDbPpdmBZuB9pKwrni
+	 7RhAVoi9vG1IefCLgiconc9EmFTtAD6FZ3xK/U9DNHzgg48PJzij0j2ux+75M57TuUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376568;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=slLJYW4Utbke6KcdiTEWi+Hevu6ZKKs1MFXBRIZNyaM=;
-	b=wBsVZo9xCNARpDk2SUZuxJX/Svc9eVKnfS1MskKATSV3fjJNEw7xevLClnyV2tD3O21U
-	 FtJciKxMTqFTsiqgW77cB7TSKslwUSGzSFjTudfdJTggH1Tf42d1rwt5Un7sJ2dOJPHn4
-	 yPQqnzeJuafj1R3q7mDSxjD4ATgEScVKXX2SHyInC9DKqPokJem082SOt2phofYGWJYqM
-	 AnopsSdEMiTvN18JMfkp7ZlSkS5/ZLRZNAeoRWiCsMhnTnw8l0CknksXCSwN16g5yAUwg
-	 KZqKIskKCGXEMADXYJ5QQ23Rlw4S2qKo6nU2jTBVFzx0Hy4atR/VKFlTOvANzTP1gFA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=76bMF5d9SgU1uF3Ghv/JWWVnIcM26DnqliTe8oN+EeE=;
+	b=zFzQlarB2Cc8qoePPI5N35yecYnMQ5dpJMbz4IJaziJApAQZ2cg023/S6M7tSwKxZtkH
+	 v8ijgdvJjch7RhxwuStLuZB7VE4TAwO/Qrj140TV8mWC8qRWLUCmlOP5uk5E+Unwf24e9
+	 nv+w6Uc2LlW3P87crgEbXSj9dFz/XF6653nsuou6TEPtsq9+jLoCGzJvCunalmZkxsOHX
+	 /hViTk90uzH/A1KLbNd/7mslvhiTFZs0RTVKfBhV8dyoy2y8hi4o8VFxdTnooL/EFe285
+	 QUYGz6XWjDkYPOngZHsw4dNAToy0PNvdWK4X92cs6/FYpJ//SsRd3BeGQ3DdAhnQn2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ypIF1HUB;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="daTf0/dH";
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB76B606A32D
-	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 09:29:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB76B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 584F8606A322
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 09:29:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 584F8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ypIF1HUB
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ccca948203aso475936a12.3
-        for <rust-for-linux@vger.kernel.org>; Fri, 04 Dec 2026 01:29:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=daTf0/dH
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f045b921caso5385945ad.3
+        for <rust-for-linux@vger.kernel.org>; Fri, 04 Dec 2026 01:29:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796376542; x=1796981342; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=slLJYW4Utbke6KcdiTEWi+Hevu6ZKKs1MFXBRIZNyaM=;
-        b=ypIF1HUBGhlynbr/9LbuMfn4WALEAPbXOxJDMqIRsKQSZbFIJEObiCAvIn++xD6M6i
-         Vfn7Vv3hQ3PwxHNVgbfP40jO9yzcSvBYCiHAZyP+7/TdCNn9brmgNovQqPWW9yA85i0N
-         f+9vU567eu9/ft7jX+/O2/NymxA9CMLr0CDi5cvTRrhMiO44pyXKMkkR0p5W5hyo5I3v
-         uRR3PF7VhCopXZfPMraHtgH1V/JifdjTIwc8tgL3A7d8Fcj909XBzv7RWIbVd2Aq6mlD
-         +5fzVN32R3uZCvwUPZ8LWh/6DC7VMMONvF+mFIHqxDl0MfLUX11L8uAC2Ere3T1OIlX8
-         ucEQ==
+        d=gmail.com; s=20260707; t=1796376567; x=1796981367; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=76bMF5d9SgU1uF3Ghv/JWWVnIcM26DnqliTe8oN+EeE=;
+        b=daTf0/dH5+CbVU02WkxObLMucnW6HMw3bmNtFFhoOXMOlhpKnTH/tIjZQ5guQRGroP
+         7wnJVP71Bm4RZEndc9EhlXJNg2YFuf+uSwF7howl9a6+pbVzfmkWAqw9PxEVXj1uQbcA
+         q2unK1F1uQnVpV6CG8ILoJapBjN7bc13sxasNiKyKE9S10ooTPodVotoNup7XdT3NbYO
+         696vJ4F35RLor74ug+a2vxEE7NiXCxBNvyPMrMryVBpoLfkwfKtPddfO5cBku9FYfXGS
+         sgTUABLUS7stamnRs/WrTmK8Xg+V5K1zST+nOBiliXHG4ViFrizU/YzNxD6S5mpnw2MO
+         j19Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796376542; x=1796981342;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=slLJYW4Utbke6KcdiTEWi+Hevu6ZKKs1MFXBRIZNyaM=;
-        b=LkA7jEUwM2bQbS4zzG7mtBmeWvNFCC/0Of/idGRfk9Q8oZRXbD2rpXNkqjhJCks8IS
-         5RzhUcFLbNrxqFjxf/hwKHFcMyFDD9PbbfVo+AkbdgwK2SIeF/Mt21KGZFIsWFziy6SB
-         qd15EaFp3XCT2i21wuLuEK6kvbBGDjEjh9mXvuYq1mZOUWmIHkbJy4lzDd0l/dvbwtYV
-         TsFTYptLb5zDHhoRgnOaKZFuV1cnLDyUw1bgMIkxDxh6M6/Gf2Vmp2BJOG02AtGxWB9a
-         PjlGpiE8yzFO/Y/iz92W2rkSF6WuCWP+tRSpxhoJrJNJNAhtesYICOls318OuSV/nMRn
-         H44g==
-X-Forwarded-Encrypted: i=1; AL+hErGBJuxcjjSyNC/SqiaEO4jY1uiWfcj5e+1MIDzA5NMKqcDs/jPUx+ljgxNZPMYZZtBYAMOHWVi85rovN1USBw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9oydyelW3MWYyWzutFXIrRhyAmSwAHKXbq/9ZMkibOI9ggYN4O
-	xw3PJMpeeVJ5isHMhj851/Muoi1u/bMq/tzIiJ0qIcelMgT3/B1r2XVn
-X-Gm-Gg: AZFdTZdXUhS3gcmQmJjONkw5oi8XNyt5lyB/XFkjiXm/zz/yaxmObFobAT28Sqz/O6I
-	ygj1JcwObxhcPdEZngQb2T2V6s92+D4K2sEC2fjRbTBvGNjWh7Q/S/qAamz6y9QMwVrNSWJu2El
-	SVNKWa8ugYIpGKMXo1HHo1ECoBoqcNIfHp8sX4PdEEkdf8E0LkP6xxfz0zhxiwoWkp14y+3jCJ9
-	kA0kdJNpMK7xBzjnBmRbmnFHimFYFxryNl8lKRde49pU2DlSEVQTopKvCIvLMNGAxJAwA+7Dj77
-	OShYAd27B0hPeR2BpxpeB+jZw97AuKHD/7ZZrHjrALJOqY4RH17ZNgs004xVQ4OL1UNjHfC2Xrw
-	u6mVi5+HJujhWdULERH3KAZZl2zpuynpzlVp0b3cP+bQfhZuqfonXb2WQH1jnQHVzY4to5HN3i+
-	e0AINFha86RjwG6FM/yMOiOMGzwuwkSvxEfQy6pl2oHqlyK7cCa6/KxEjXTUyRJd7o+vntwOki5
-	ZtcB8CnRrKvohYL1OUjQrvGxxqalt+hN2MAB2S/d2SVtea2+0w/Xqc9OB6c1dYU5Psd8GT9gzLQ
-	fAPRhkURObFzKXdWhId8TP7/4K4Qj3o8jZugTg==
-X-Received: by 2002:a05:6a20:431a:b0:3fb:a69:848c with SMTP id adf61e73a8af0-41562919195mr1546882637.63.1796376541696;
-        Fri, 04 Dec 2026 01:29:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796376567; x=1796981367;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=76bMF5d9SgU1uF3Ghv/JWWVnIcM26DnqliTe8oN+EeE=;
+        b=d8PDgxRWJig0QW1ywR9jt/C2yBv0iaC3lZeWkwQAbo35bxGlH1mwAYdpry3wvtz98I
+         kIfTNxur/MMo4HaaTc2e7sUDl1t10aI+W0Ux77LZAs1BUDAFRkW5ZNjRnuuxfP6nf/0/
+         QpqZBfmgiSYXvvmsMVokcW0dHgPGdPgYm7UBReSY+do6DC9Jrr/ADr3z5ib5R2MxKqYm
+         3W9jdv7hK3qrn5y4DN2+1oClNuutWMgKrgEOofWrQ0l7Jjk5fhZR/Uz2h+o0UyQOejBr
+         Wz1e7p+SRFxNuGIrB87RGGwC0Q+u6x4z+mOpKXyogocffzp5wimkGdBcUPy3oxYa42h+
+         l2cw==
+X-Forwarded-Encrypted: i=1; AL+hErHzAfZxFCHUOQCEX7OCySoBLjnZ2kCuzT8ejlkjcC8H6BO7kYeNpTiCXONeaeieSkX6H5fTBrAM9H0DC11TCA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+hZ7gnk5G9vyvi1swOmEYf8Z7BJthYl9Wg3yMFLlALgJIPHc92
+	63GjNEryqzZ4nDrnoGnL3PjLAEJ+J5y6VYHRW6BMvuZbez5pEekuoPVc
+X-Gm-Gg: AZFdTZccGqR2q8lwtnjFmL1jOwqwvYodfISQZ4lX0CFpl/LM7EvUYqnkxHAGp+pI5GS
+	aR2cgS1iVm39N6Q/C/81Pzxz5d54stMOkGmqyFggA03GOsoG1QRFoRif0S46Vy/vjf+UjFhwNZM
+	wSVdAMu1EjiYUufGydHReCx1/O3PWnXA+EIJUVjiMP2iOtzR1GsDV66/Um0Ljoja9whsymEyF8X
+	gbysm1lh9wZPVbqRpaBcN3rNg44HpY/2xj5Za66MU0C66wz7TV4HjN2yEn0pMMltbbsVVVMmQIg
+	uOxhTik2VXEWH3AoBbDZn93510Oa+difhg0DtAPIDlojjHQTqFRtDZzh70xSA0CbwJT0Q6t5OYV
+	U0w9w+/P7fxV9Vz9TXmaCNBvVen+oosH6ZtDsdCjsIi9q83dAmAMSRcu6fKXfe70O8HsKICsoNr
+	zIGB20CbpwKumw3o+s3bkSb/5epVdVIBR+5dFO/T/3YGgeE7LuVraHKkOi3ZTir/97F2nsYoSOF
+	++FQM9dj/+rQzyn2qYip/0ntiMn+0Afoha0Di3w+ON+tljTCvlHHcT0niVnd23wXwpqglKZGXjM
+	Kqu6SdD210i3iNi7itLklzQIY5JHyc8p
+X-Received: by 2002:a17:90b:3909:b0:3b4:12a9:2e1 with SMTP id 98e67ed59e1d1-3b5e06832a8mr1152319a91.33.1796376567286;
+        Fri, 04 Dec 2026 01:29:27 -0800 (PST)
 Received: from ysq-QiTianM428-A376 ([111.201.209.250])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1234649eesm1002421a12.4.2026.12.04.01.28.50
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7843862sm8381955a91.2.2026.12.04.01.29.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:29:01 -0800 (PST)
+        Fri, 04 Dec 2026 01:29:26 -0800 (PST)
 From: Franklin-Qi <yusq77@gmail.com>
 To: Andreas Hindborg <a.hindborg@kernel.org>,
 	Lyude Paul <lyude@redhat.com>,
@@ -95,9 +96,9 @@ Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>,
 	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
 	stable@vger.kernel.org,
 	Franklin-Qi <yusq77@gmail.com>
-Subject: [PATCH v4 1/2] rust: time: keep Instant invariant when adding/subtracting Delta
-Date: Fri,  4 Dec 2026 17:28:43 +0800
-Message-ID: <20261204092843.253726-1-yusq77@gmail.com>
+Subject: [PATCH v4 2/2] rust: time: add KUnit tests for Instant Delta clamping
+Date: Fri,  4 Dec 2026 17:29:10 +0800
+Message-ID: <20261204092910.253781-1-yusq77@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261204083408.229840-1-yusq77@gmail.com>
 References: <20261204083408.229840-1-yusq77@gmail.com>
@@ -110,165 +111,138 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Instant documents inner in 0..=KTIME_MAX, but Add/Sub<Delta> only
-asserted non-negativity under CONFIG_RUST_OVERFLOW_CHECKS. With checks
-disabled, a negative result can be returned, and an addition past
-KTIME_MAX silently wraps. A later Instant-Instant subtraction relies on
-the invariant and may no longer be overflow-safe.
+Add KUnit coverage for Instant + Delta and Instant - Delta after the
+invariant-preserving arithmetic change.
 
-Keep the existing behaviour under CONFIG_RUST_OVERFLOW_CHECKS and panic
-if the result is out of range. Without overflow checks, use saturating
-arithmetic and clamp into 0..=KTIME_MAX, printing a warning once for both
-a negative result and a saturation at KTIME_MAX, so the invariant is
-preserved without crashing the kernel.
+Test an in-range add/sub path, and the clamping paths used when
+CONFIG_RUST_OVERFLOW_CHECKS is disabled: a result below 0 clamps to 0,
+and a result above KTIME_MAX (i64::MAX) saturates at KTIME_MAX. The
+out-of-range panic paths under overflow checks are left for later
+should_panic support.
 
-Document the panic and clamping conditions in the operators' rustdoc.
+Build the Instant fixtures through Instant::from_ktime() so the tests
+use the same debug_assert!-checked constructor as the rest of the crate,
+instead of writing the private fields directly. Restore that constructor
+for the tests, and static_assert that ktime_t::MAX matches i64::MAX
+(KTIME_MAX).
 
-Fixes: 22b65a40574e ("rust: time: Implement Add<Delta>/Sub<Delta> for Instant")
-Cc: stable@vger.kernel.org
-Reported-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Closes: https://github.com/Rust-for-Linux/linux/issues/1272
-
+Suggested-by: Andreas Hindborg <a.hindborg@kernel.org>
+Suggested-by: Miguel Ojeda <ojeda@kernel.org>
 Signed-off-by: Franklin-Qi <yusq77@gmail.com>
 ---
- rust/kernel/time.rs | 101 +++++++++++++++++++++++++++++++++++---------
- 1 file changed, 81 insertions(+), 20 deletions(-)
+
+Changes in v4:
+- Use Instant::from_ktime() in the KUnit helper (Miguel).
+- Restore from_ktime() with debug_assert! and
+  static_assert!(bindings::ktime_t::MAX == i64::MAX). bindings::KTIME_MAX
+  is not currently exported; this asserts the same upper bound.
+- expect(dead_code) on from_ktime() when CONFIG_RUST_TIME_KUNIT_TEST=n.
+
+Changes in v3:
+- Add KUnit tests for in-range Instant±Delta and the nochecks clamping
+  paths (Andreas, Miguel).
+
+v1: https://lore.kernel.org/rust-for-linux/179610727734.137620.3884652165779521586@gmail.com/
+v2: https://lore.kernel.org/rust-for-linux/20261202080227.898512-1-yusq77@gmail.com/
+v3: https://lore.kernel.org/rust-for-linux/20261203092101.63850-3-yusq77@gmail.com/
+
+ rust/kernel/time.rs | 75 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
 
 diff --git a/rust/kernel/time.rs b/rust/kernel/time.rs
-index 0782fdb06bfc..4ff65c74b5b5 100644
+index 4ff65c74b5b5..a9b781753d9e 100644
 --- a/rust/kernel/time.rs
 +++ b/rust/kernel/time.rs
-@@ -256,6 +256,51 @@ pub fn elapsed(&self) -> Delta {
-     pub(crate) fn as_nanos(&self) -> i64 {
+@@ -257,6 +257,31 @@ pub(crate) fn as_nanos(&self) -> i64 {
          self.inner
      }
-+
-+    /// Create an [`Instant`] from the result of an arithmetic operation.
-+    ///
-+    /// With overflow checks disabled, `sat` is the saturating result and `wrap` is the wrapping
-+    /// result of the same operation. A mismatch means the `i64` range was exceeded; a negative
-+    /// `sat` means the result fell below 0. Both cases print a warning once and clamp into
-+    /// `0..=KTIME_MAX` (`KTIME_MAX` equals `i64::MAX`).
+ 
++    /// Create an [`Instant`] from a `ktime_t` without checking if it is non-negative.
 +    ///
 +    /// # Panics
 +    ///
-+    /// Panics if `CONFIG_RUST_OVERFLOW_CHECKS` is enabled and `sat` is negative.
++    /// On debug builds, this function will panic if `ktime` is not in the range from 0 to
++    /// `KTIME_MAX`.
++    ///
++    /// # Safety
++    ///
++    /// The caller promises that `ktime` is in the range from 0 to `KTIME_MAX`.
++    #[cfg_attr(not(CONFIG_RUST_TIME_KUNIT_TEST), expect(dead_code))]
 +    #[inline]
-+    fn from_arithmetic(sat: bindings::ktime_t, wrap: bindings::ktime_t) -> Self {
-+        #[cfg(CONFIG_RUST_OVERFLOW_CHECKS)]
-+        {
-+            let _ = wrap;
-+            // INVARIANT: With overflow checks enabled, we verify here that the value is >= 0.
-+            // An overflow above `KTIME_MAX` already panicked in the caller.
-+            assert!(sat >= 0);
++    pub(crate) unsafe fn from_ktime(ktime: bindings::ktime_t) -> Self {
++        // Instant's upper bound is `KTIME_MAX`, which equals `i64::MAX` / `ktime_t::MAX`.
++        crate::static_assert!(bindings::ktime_t::MAX == i64::MAX);
++        debug_assert!(ktime >= 0);
 +
-+            Self {
-+                inner: sat,
-+                _c: PhantomData,
-+            }
-+        }
-+
-+        #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+        {
-+            // INVARIANT: Without overflow checks, clamp into `0..=KTIME_MAX` and warn once when
-+            // the raw operation would have left that range.
-+            let inner = if sat != wrap || sat < 0 {
-+                crate::pr_warn_once!(
-+                    "Instant arithmetic produced an out-of-range value, clamping\n"
-+                );
-+                if sat < 0 { 0 } else { sat }
-+            } else {
-+                sat
-+            };
-+
-+            Self {
-+                inner,
-+                _c: PhantomData,
-+            }
++        // INVARIANT: Our safety contract ensures that `ktime` is in the range from 0 to
++        // `KTIME_MAX`.
++        Self {
++            inner: ktime,
++            _c: PhantomData,
 +        }
 +    }
- }
- 
- impl<C: ClockId> ops::Sub for Instant<C, Nsec> {
-@@ -273,40 +318,56 @@ fn sub(self, other: Instant<C>) -> Delta {
- impl<T: ClockId> ops::Add<Delta> for Instant<T, Nsec> {
-     type Output = Self;
- 
-+    /// # Panics
-+    ///
-+    /// Panics if `CONFIG_RUST_OVERFLOW_CHECKS` is enabled and the result is negative or greater
-+    /// than `KTIME_MAX`.
-+    ///
-+    /// Otherwise, the result is clamped to the range from 0 to `KTIME_MAX` and a warning is
-+    /// printed once.
-     #[inline]
-     fn add(self, rhs: Delta) -> Self::Output {
--        // INVARIANT: With arithmetic over/underflow checks enabled, this will panic if we overflow
--        // (e.g. go above `KTIME_MAX`)
--        let res = self.inner + rhs.value;
--
--        // INVARIANT: With overflow checks enabled, we verify here that the value is >= 0
-         #[cfg(CONFIG_RUST_OVERFLOW_CHECKS)]
--        assert!(res >= 0);
-+        // With overflow checks enabled, this panics if we overflow (e.g. go above `KTIME_MAX`).
-+        let (sat, wrap) = {
-+            let res = self.inner + rhs.value;
-+            (res, res)
-+        };
-+        #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+        let (sat, wrap) = (
-+            self.inner.saturating_add(rhs.value),
-+            self.inner.wrapping_add(rhs.value),
-+        );
- 
--        Self {
--            inner: res,
--            _c: PhantomData,
--        }
-+        Self::from_arithmetic(sat, wrap)
++
+     /// Create an [`Instant`] from the result of an arithmetic operation.
+     ///
+     /// With overflow checks disabled, `sat` is the saturating result and `wrap` is the wrapping
+@@ -1010,4 +1035,54 @@ fn to_jiffies_timeout_saturates() {
+         let negative = Delta::from_nanos(i64::MIN).to_jiffies_timeout();
+         assert_eq!(negative.as_jiffies(), 0);
      }
- }
- 
- impl<T: ClockId> ops::Sub<Delta> for Instant<T, Nsec> {
-     type Output = Self;
- 
-+    /// # Panics
++
++    /// Build an [`Instant`] with a chosen nanosecond value for boundary tests.
 +    ///
-+    /// Panics if `CONFIG_RUST_OVERFLOW_CHECKS` is enabled and the result is negative or greater
-+    /// than `KTIME_MAX`.
-+    ///
-+    /// Otherwise, the result is clamped to the range from 0 to `KTIME_MAX` and a warning is
-+    /// printed once.
-     #[inline]
-     fn sub(self, rhs: Delta) -> Self::Output {
--        // INVARIANT: With arithmetic over/underflow checks enabled, this will panic if we overflow
--        // (e.g. go above `KTIME_MAX`)
--        let res = self.inner - rhs.value;
--
--        // INVARIANT: With overflow checks enabled, we verify here that the value is >= 0
-         #[cfg(CONFIG_RUST_OVERFLOW_CHECKS)]
--        assert!(res >= 0);
-+        // With overflow checks enabled, this panics if we overflow (e.g. go above `KTIME_MAX`).
-+        let (sat, wrap) = {
-+            let res = self.inner - rhs.value;
-+            (res, res)
-+        };
-+        #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+        let (sat, wrap) = (
-+            self.inner.saturating_sub(rhs.value),
-+            self.inner.wrapping_sub(rhs.value),
-+        );
- 
--        Self {
--            inner: res,
--            _c: PhantomData,
--        }
-+        Self::from_arithmetic(sat, wrap)
-     }
++    /// `ns` must be in `0..=KTIME_MAX` (`i64::MAX`).
++    fn instant_at(ns: i64) -> Instant<Monotonic> {
++        // SAFETY: `ns` is in `0..=KTIME_MAX` by the helper contract above.
++        unsafe { Instant::from_ktime(ns) }
++    }
++
++    #[test]
++    fn instant_add_sub_delta_in_range() {
++        let t = instant_at(NSEC_PER_SEC);
++
++        assert_eq!((t + Delta::from_secs(1)).as_nanos(), 2 * NSEC_PER_SEC);
++        assert_eq!((t - Delta::from_secs(1)).as_nanos(), 0);
++    }
++
++    // Clamping only applies when overflow checks are disabled; with them enabled the
++    // out-of-range cases panic instead (covered manually / once `should_panic` lands).
++    #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
++    #[test]
++    fn instant_add_clamps_above_ktime_max() {
++        let t = instant_at(i64::MAX);
++
++        assert_eq!((t + Delta::from_nanos(1)).as_nanos(), i64::MAX);
++    }
++
++    #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
++    #[test]
++    fn instant_sub_clamps_below_zero() {
++        let t = instant_at(0);
++
++        assert_eq!((t - Delta::from_nanos(1)).as_nanos(), 0);
++    }
++
++    #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
++    #[test]
++    fn instant_add_negative_delta_clamps_below_zero() {
++        let t = instant_at(5);
++
++        assert_eq!((t + Delta::from_nanos(-10)).as_nanos(), 0);
++    }
++
++    #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
++    #[test]
++    fn instant_sub_negative_delta_clamps_above_ktime_max() {
++        let t = instant_at(i64::MAX);
++
++        assert_eq!((t - Delta::from_nanos(-1)).as_nanos(), i64::MAX);
++    }
  }
- 
 -- 
 2.55.0
 
