@@ -1,125 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380736;
-	b=pn2mZ0orPhFkQJfrw8jXeb7JLrTWZotfjB6cSmkIiCdoO3xDxo8h/avubGHznLHDg0NA
-	 J0OATQ66T3OZvP/w+To+vw4DF1DkW97RuRuLrAMe8B78/yyQyGDev5HKXAKx44fkjPXwy
-	 xMpC82B/tk1fBYTbEmg7jrHgRZ9oOVLpUE1OgMZ1cXbHekB2gRgd4SrEgu6vkE8EqPWGn
-	 DFn5KtnkL7OFimnMlEsrFyvfjFh8Q3nv+G7t8Sd/iwioEnpDrGMlGygY515+H6YGs3cHw
-	 6BRJcCLbHu+KINN6JC7OsKzd8lE4CdFPEYE2a1OTmhuArCJCKicuX0VT5mzKp0EQzFA==
+	t=1796381102;
+	b=wAw5WNH/6+ejADGCJCWH40roCWY3dJA/qG9jqLTlo0EP+A8vnFG4qllsbPthGkwF4eni
+	 phEcbf9vAf/zIsiT+BuIqYJDfR5vfNlrtFXY827zHj7PncmPeFxVE1vCa4ZSLwi1/1I3X
+	 hoiBpvh8ErP0pp5OtSInKtuLAaUo7nnKvB0yqc5pUDxaPuPr2C/1z+cg1nG7MaP8KPyIL
+	 UXmg7Rik8acPJ5/jZXravZTON+Cxo9KA6k3sYCEz2BNtOIDTGxhoHUgUdhAciKEgVc8sl
+	 IfHUT/oZEYNnVNo751QU2JoXkxUSr0Ic6BBhNOwB6E3+Cr97qLyTK6HhWd5WEs2oaLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380736;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hEQliDKKLhTeAxUrvlHRY7IPOiiTh9LWTLM2mRJw6qE=;
-	b=Q9K/3H1CEJ/m4NFpcBiRHLSXjn+M+IGBBTq9+oethZ/iacr6vBpxgqZlYCq+sHUslLT8
-	 XcrIcHzc2F3pf5B4hGiBVCud9aGq2NaXIOJxF/JlxIpfBlU9NUaMH4C3KSW1EgEb5TG5p
-	 lWrSY7prAXPe1930CZADbDMXjZOBGCfaw0tN7KL+yl2jvFjVHbhlh1ICa2WhgDpLQtTlY
-	 qHvwCM245BoerCEEi20Tu+iE2ZJBEqvNuhLvTlCfFtcOOGc2h/xA88sMGKFrXKh93pGSY
-	 kbetfTxBEFCuXb1f9llrfCY+/E3MYFJe7Vu4p6wqSVHd1wWlXa3gLv//Ss6cGVTjYpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381102;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pAqqh6rz30EMFMb9AJZwllQo4U8JfFhPMa/PLu3nf90=;
+	b=fHRq+kYtYoqhK8p6455qr3c7PYl16v3UvSFb0XXEWVptNquZFJrNS0weGPrq3L7sxLuI
+	 CmR2btklkFCiSapJZgJfL6VvnMrvfKBn3CUzwjgtQUiB0nF79eGz9DYopN7xiyutvWHJa
+	 qsg+K0jvRQS5fnyzAhG2QeMQUC9DbtNrqeM3nCPMr6nXsxtHA30lidCCzKVdrCtyCQWah
+	 mQjwfwI2cSrs8BlgaAF3BxL2Sua7HMtlg+0VDw3fRKrgJmWMB8VByCg6z7qHjmeDZr1rJ
+	 N2EZ3XZVCsXJhufEgKyqcIdtLmITzkQnMqVX+biFZynC7p2SKj3aypj+2ACMRCMuXmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=Xi66Er49;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mQGvWwK6;
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
+	dmarc=none header.from=konsulko.se;
+	spf=none smtp.mailfrom=konsulko.se;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=qMvY5Zi2;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=7i6SA0Gj;
+	arc=none smtp.remote-ip=46.30.211.244
+Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F4B606A32F
-	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 10:38:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F4B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A2E3606A322
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 10:45:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A2E3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=Xi66Er49;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mQGvWwK6
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 7EB471400195
-	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 05:38:55 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Fri, 04 Dec 2026 05:38:55 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796380735;
-	 x=1796467135; bh=hEQliDKKLhTeAxUrvlHRY7IPOiiTh9LWTLM2mRJw6qE=; b=
-	Xi66Er49lrOm61vzIglfRQW65mVWPN5FsA1BGfYf7qzeTzpa5DWeKQpuGkvBZBdX
-	OuKPhCZ0HgFIlZHGuXmFqxDYWJkxQ+AIlQg7fvToAUqJCRrJye8OThtuART9XrEc
-	Jcz0wje+GZ8Z6TYjs+zW2Kx0GFoBi+FlYTBe0/uQLayTLZXsM4xBU7Kzj2+Mw0YH
-	syDTHOCrvfKV5ijlvhBp435TZYMOL8jIuxKqbrBZ0H2mTWFqwYJF9g+gBIk3oxMP
-	Qlr3PzpYrbepI1DCLpRl6XIwoy8mp3xItgBHvC0ns89b/lO6Pm+fSg2eojFPqGTD
-	9ONtstFX3Ei48HMVDELcdQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796380735; x=
-	1796467135; bh=hEQliDKKLhTeAxUrvlHRY7IPOiiTh9LWTLM2mRJw6qE=; b=m
-	QGvWwK6EJagYyF2ZLStqr5vUsLTqbAY3ynXoqJtVrabjqHzkiG0PtNRgES75IEz3
-	youCDFzHFQY4JyDA/UKOr3K9BxVKILrykayxONr8AcmVp58IYiDQfRijXJqvwmAS
-	dMGucBEhl6vHyB8EgPfaEL2NwXIGoP9WeekPkZBkowZzjPe5T7Ow7+graCNCnFxK
-	J12LS3y/lMnjCFR8mhoPsPe7Vh08uTFlr8Gd8U8hm43AXmf9weZ4yrNeckqlRRo3
-	8LvbEL5MHlehLqcVqkivv6771R6NvQMxx/YA2wxF70lb/1kz3alowPrDL2UuEGDG
-	D+FAr/qLSvJ3Wrv3ZpPww==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796380735; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:NIjwgy98HKpAjp/TnZ8jHhPwu/bjI72EpHAbLCbkihxsE/+
-	QUwXE2VThLjdkr3PwKwrt+vNMo1Nv/3Bd5B8Y+bPYQ29mfkq6F39eN6UMsMtQDM4
-	JCDYzbbIBiyL9cP4KlmumG3xYY1YweHCfRxrGHggE3szb+rX2oVC1koVLNoJrs5F
-	09E9aUwrar/AGngI1NLg4Ms6Xuh1O3inGbDNjkp/RlWnHAWiStObYBNKsLn0zBgz
-	+O7hIHnH4P/DvA7R1wVFMQTHORoZzWBqr390KGr/9aSalvlzT9jVt/jpwIMhheDY
-	6FYNBZvjKzTgjuzIITMshVAlRx2QavZQStHQpag==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:9z3xmCsjfL9ArFqGf3T8gNaEu11v39780LsTRqmwrZA=:83CN8VbRl9EtY4/wV0Wi24Q35Q8uarjPeDzAscD8yRY=;
-X-ME-Sender: <xms:P5gSa4u2CGJiVDQDvDE3PV4c2J8saMECPrT_zNADgFj9IEUa5qy7CQ>
-    <xme:P5gSa9WlhX4eDrHEA9p4eluxBARCFrTenDnoa9zS_Aja1sDujLT8wAaWai9MISerN
-    OlXsTLCBUQbXryiKHCr3RvmDrVdoeciFNRTdYiA5FGfB96SJrYEsSzK>
-X-ME-Received: <xmr:P5gSazJZ9DuKozpJ_39vPSSd0DhGFSlaHpBmGQq4pkxoHsxTAhxjZ_5laTqiNu0V2CkKHFk3ks63swZ8Dad5N-gi>
-X-ME-Proxy-Cause: dmFkZTFtcKdLVkxckou4gA7p/nudtzDWTHghBI8FC4ef6kgkf00haC0SSD6AjImXySc5OW
-    vPfFZKVl9JTT85JAwMMqA1bOOOOSIojBy4bT+RkMNB3bJY/KD1IguhrVxJ6iBfetdqJfwC
-    3kuxO+BM/IqtjOd2/WZ9NOLelprP/J/CkPUOXfFSABBu2NJYPHBF0I+GhA2jZVu+yqECYE
-    K+TH0xfN22lXs6CSJGTZrjMsZ4nHyOEt6qHrqhB5Duc5q3FEy+LTsuHEWOgaGbeDh0A3vG
-    S9ljKg9laMdCqURfW7EZOQolOTFUopIOONGTfvfAsYlRVwHepACzi4gKeDfVZF6CTSJFlB
-    H68iOvHf/FuIeN/heuJOQdY7IQEizg9m6nrqe73IenAdS1H5WgnRfjVw4Y5Pmq7GmiqcDU
-    fwToyNyWQi3zcyo8WxZC33DiCo3hffGKIUoO03ffeAYUE8o3tSKgXD2FMHMDiWQKw+zXIQ
-    VO0LJ5iQ/K9svFBdpAC7rtwJP/hvxBJkaouLkvna4RDP5vXgzcMnYD9MsmKHKO/E6SJLfH
-    xTC8NH0lMFpCMXv+qMDal1yMd9G9G++cZ4txn8Fny2Ht5vN5vgStvjrtCvYzEULbCbCCRw
-    04W6LN1v7Gd/Q3nv+6ktIVMcCWjOizSkQBiRGNq1Al++veiF8YzNlQyChcDA
-X-ME-Proxy: <xmx:P5gSay9ulrkMiffbXkWyONEFuvpWy8RqAEHEQ2nvjcytNfqyrUF5uA>
-    <xmx:P5gSaxNi5WCB1pj4iL6HWRckujGXzg0qO1Nlsj7CfPPtHFoTj43BRw>
-    <xmx:P5gSa-3vR7HsANCnB08rWTjm3s27uSBx7F59niJexS3dSf10Q7zJmQ>
-    <xmx:P5gSa6dhEqMX5TLsXmrpSPEU1AXLF-GL8TSR1ileyvW1MbfDi_NSgQ>
-    <xmx:P5gSa8DNIQbBhTQ7yyoB_T713lkSRHz1tFq0VGRizNywq3P2OWi6J_zG>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 05:38:51 -0500 (EST)
-Date: Fri, 04 Dec 2026 19:38:49 +0900 (JST)
-Message-Id: <20261204.193849.1565097226333531479.tomo@flapping.org>
-To: yusq77@gmail.com
-Cc: a.hindborg@kernel.org, lyude@redhat.com, ojeda@kernel.org,
- aliceryhl@google.com, fujita.tomonori@gmail.com, boqun@kernel.org,
- dakr@kernel.org, rust-for-linux@vger.kernel.org, tglx@kernel.org,
- jstultz@google.com, sboyd@kernel.org, frederic@kernel.org,
- anna-maria@linutronix.de, georgeandrout13@gmail.com, stable@vger.kernel.org
-Subject: Re: [PATCH v4 2/2] rust: time: add KUnit tests for Instant Delta
- clamping
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <20261204092910.253781-1-yusq77@gmail.com>
-References: <20261204083408.229840-1-yusq77@gmail.com>
-	<20261204092910.253781-1-yusq77@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=qMvY5Zi2;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=7i6SA0Gj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796381100; x=1796985900;
+	d=konsulko.se; s=rsa2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=pAqqh6rz30EMFMb9AJZwllQo4U8JfFhPMa/PLu3nf90=;
+	b=qMvY5Zi2kEHTq9ljIo2geOMDOY987BUm9Dg5T7U5uf6anEfIA8Gwq6V8qjKFQlzHKlvdCtSr3KcRa
+	 sVOTKiRT+tf4w5m/Y00ukeIAUXUcs3BXcsUc9LkaOmygQeC2rNQNesFO6SZF5c92kRxVxTB82xGOPC
+	 2tF9fY2CJETwHpY0yddLxefBBqIQ9SxNU+8eS1Qn8Rc5bDvTRZi5PQFI5MtwkiYEDyvp6y8ujU0+46
+	 ZdF8VCbzvdFGcdyPBM2APUQ3QBMuiVNROkduBZF1X49KGyEFKb6KnsMCTDDDGZRUvTjKp3MYkVEh7a
+	 +5K7pK7ePcSfKY8xQD4x0oryxccNK3A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796381100; x=1796985900;
+	d=konsulko.se; s=ed2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=pAqqh6rz30EMFMb9AJZwllQo4U8JfFhPMa/PLu3nf90=;
+	b=7i6SA0Gjp4u01ERIDDpT0rqLMEdrS34fuEWAzau1O6/FOzTq7Kq6FhUwHzkLOo9mMbv0rXwjtM/pi
+	 gvC4WjCAg==
+X-HalOne-ID: b1804f2a-efcf-11f1-9465-bf243b326965
+Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-114.cust.tele2.se [90.129.126.114])
+	by mailrelay2.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
+	id b1804f2a-efcf-11f1-9465-bf243b326965;
+	Fri, 04 Dec 2026 10:44:59 +0000 (UTC)
+From: Vitaly Wool <vitaly.wool@konsulko.se>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	Bjorn Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur Ozkan <work@onurozkan.dev>,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Vitaly Wool <vitaly.wool@konsulko.se>
+Subject: [PATCH] rnull: do not zero past the backing page
+Date: Fri,  4 Dec 2026 11:44:34 +0100
+Message-ID: <20261204104434.234417-1-vitaly.wool@konsulko.se>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -128,49 +88,87 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri,  4 Dec 2026 17:29:10 +0800
-Franklin-Qi <yusq77@gmail.com> wrote:
+When a read hits a backing page that was never written, rnull fills the
+segment with zeroes up to the end of the segment's current page, which
+is a page of the bio, not of the backing store. If the read does not
+start at the beginning of the backing page, the zeroes run on into the
+next backing page, which may hold data, and the read returns zeroes for
+it. For instance, with 512 byte blocks, a direct read of 4K at sector 7
+into a page aligned buffer, where only sector 8 was written, returns
+zeroes for sector 8. Fix this.
 
-> +    /// Create an [`Instant`] from a `ktime_t` without checking if it is non-negative.
-> +    ///
-> +    /// # Panics
-> +    ///
-> +    /// On debug builds, this function will panic if `ktime` is not in the range from 0 to
-> +    /// `KTIME_MAX`.
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// The caller promises that `ktime` is in the range from 0 to `KTIME_MAX`.
-> +    #[cfg_attr(not(CONFIG_RUST_TIME_KUNIT_TEST), expect(dead_code))]
-> +    #[inline]
-> +    pub(crate) unsafe fn from_ktime(ktime: bindings::ktime_t) -> Self {
-> +        // Instant's upper bound is `KTIME_MAX`, which equals `i64::MAX` / `ktime_t::MAX`.
-> +        crate::static_assert!(bindings::ktime_t::MAX == i64::MAX);
-> +        debug_assert!(ktime >= 0);
-> +
-> +        // INVARIANT: Our safety contract ensures that `ktime` is in the range from 0 to
-> +        // `KTIME_MAX`.
-> +        Self {
-> +            inner: ktime,
-> +            _c: PhantomData,
-> +        }
-> +    }
+Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ drivers/block/rnull/rnull.rs | 26 +++++++++++++-------------
+ rust/kernel/block/bio/vec.rs | 10 +++++-----
+ 2 files changed, 18 insertions(+), 18 deletions(-)
 
-from_ktime() was removed in timekeeping-next by commit 6b391eec2dde
-("rust: hrtimer: Remove HrTimer::expires()") because it had no users.
-It is still in mainline and rust-next. This patch adds it back only
-for the tests.
+diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
+index 9f99fe46826a..88bbd97845ee 100644
+--- a/drivers/block/rnull/rnull.rs
++++ b/drivers/block/rnull/rnull.rs
+@@ -707,19 +707,19 @@ fn read<'a, 'b, 'c>(
+         while !segment.at_end() {
+             let page = access.get_read_page(sector);
+ 
+-            match page {
+-                Some(page) => {
+-                    // CAST: Page offset always fits in 32 bits.
+-                    let page_offset = ((sector & u64::from(block::PAGE_SECTOR_MASK))
+-                        << block::SECTOR_SHIFT) as usize;
+-
+-                    // CAST: Casting from `usize` to `u64` never overflows.
+-                    sector += segment.write(&page.page().as_slice()[page_offset..]) as u64
+-                        >> block::SECTOR_SHIFT;
+-                }
+-                // CAST: Casting from `usize` to `u64` never overflows.
+-                None => sector += bytes_to_sectors(segment.zero_page() as u64),
+-            }
++            // CAST: Page offset always fits in 32 bits.
++            let page_offset =
++                ((sector & u64::from(block::PAGE_SECTOR_MASK)) << block::SECTOR_SHIFT) as usize;
++
++            // Copy at most up to the end of the backing page: the next one may hold data even if
++            // this one does not.
++            let copied = match page {
++                Some(page) => segment.write(&page.page().as_slice()[page_offset..]),
++                None => segment.zero_page(PAGE_SIZE - page_offset),
++            };
++
++            // CAST: Casting from `usize` to `u64` never overflows.
++            sector += copied as u64 >> block::SECTOR_SHIFT;
+         }
+ 
+         Ok(())
+diff --git a/rust/kernel/block/bio/vec.rs b/rust/kernel/block/bio/vec.rs
+index 4d84d07b2cf2..b5bd2d0a461e 100644
+--- a/rust/kernel/block/bio/vec.rs
++++ b/rust/kernel/block/bio/vec.rs
+@@ -174,15 +174,15 @@ pub fn write(&mut self, src: &[u8]) -> usize {
+ 
+     /// Copy zeroes to the current page of this segment.
+     ///
+-    /// Copies  `PAGE_SIZE - (self.offset() % PAGE_SIZE` bytes of data to this
+-    /// segment starting at `self.offset()`. This call will advance offset and reduce length of
+-    /// `self`.
++    /// Copies at most `max_len` zero bytes to this segment starting at `self.offset()`, and never
++    /// past the end of the current page, i.e. at most `PAGE_SIZE - (self.offset() % PAGE_SIZE)`
++    /// bytes. This call will advance offset and reduce length of `self`.
+     ///
+     /// Returns the number of bytes written to this segment.
+     #[inline]
+-    pub fn zero_page(&mut self) -> usize {
++    pub fn zero_page(&mut self, max_len: usize) -> usize {
+         let offset = self.offset() % PAGE_SIZE;
+-        let length = (PAGE_SIZE - offset).min(self.len() as usize);
++        let length = (PAGE_SIZE - offset).min(self.len() as usize).min(max_len);
+         let page_idx = self.offset() / PAGE_SIZE;
+ 
+         let dst_page = self.page(page_idx);
+-- 
+2.39.5
 
-As sashiko reports on v4 [1], with CONFIG_KUNIT=m and CONFIG_WERROR=y,
-the build fails because from_ktime() is never used. I confirmed this.
-
-Since it is only for the tests, I think it is simpler to build the
-Instant in instant_at() in the tests module, as v3 did, with a
-core::assert!() check of ns and an INVARIANT comment. That also fixes
-the dead_code error and the unsafe issue.
-
-[1] https://sashiko.dev/#/patchset/20261204083408.229840-1-yusq77%40gmail.com
