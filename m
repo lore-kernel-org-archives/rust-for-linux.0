@@ -1,78 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796413005;
-	b=GxT4kjjkOnoxzYCzY8AWBWdDooxNkHuMsWBWk3NY9dRwKShfYDfFlOSKrzuerLkxgv/G
-	 8tF179KF0ucNbn8B0cWgsWIEWJJtB9lWeC23YPgiAdhHLK1h/TT79ZKk1Skg6ZBSaVpGH
-	 VPDneGttICh+hh0Lmg1JbMdjprVNCgS9zkjP6qkFoW+N5LVlNZaSNCiOutTFhpx9IdD7b
-	 M4fHdSzRZKej3zu4GCrC0QcF9AgRBFncCRRUJ3Zk12ePvShO6REtjtSC4Z5doR8JnQcgW
-	 /tJKliuIrt7Q3b0HFKIZTVZOlEg2DUyx3xuYw5vk2/h42MrkWHZjSVaNsv0q9/ejFlg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413005;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=axIGwkdbSRmEOAkOWhf5L98WcXpJW8BxT/P5MJRbtgU=;
-	b=Vnb40IyAWkrI33iwsZDJ1nYcrzlp9A5e0fFnP8ZyEAdTwLUwQoFBB31WGwZPTix5o7Ur
-	 ZuzZL+537BeCd+7nx3NmSIruPlZBnT+jVxa9C54QJltPWerGRRvJFOMfELIcFCRkBOqr8
-	 lFyzpTNmsuQmqRJcXKe3A5WnTnJT9SHvwa6Jn2WzsFD1G+BJYbggK+L3gCacDsBYBavR9
-	 2iWxCF+OomPgBa6rgAVvmFl7s/TeZyKEFBmlBnaUOw8EFXZ4lPZ2GvALInWBLYDSfU0GI
-	 98NVKnMJ9800akfRi8x9XhzKV+SI4SvIkoECbtx+IYxhhFA79ogj/YBH4/ceLdghmnQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ru44Djxz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796413242;
+	b=ae4gZ6rIc3xwdYs8/QIoralb0XLl7tKeVl/I0YokZX+eGM8sGk1m8S+nsWCB0SMzuiDO
+	 AeGqeT3Mg9c5k8XMoRusVyALtRgwMUnX7sxseCT6h5LsENo1TAPT/fnXDSm3x7PKtZrUY
+	 RNRPhSyLX5km9n8iZfX8Nezu0MQJI7KBLxtb7H8tLXlepFXsbsJCr4t/U7cFElf36f9OV
+	 SlY6OOGNF4QcJkvWAEvP3J5VSMmJr6z9HedMgmsdfu/RSxbzNgrkY+YP8vu5ceEWD5OVA
+	 ZM7wzbCmD9PXiiy1NVk/up5HdABeLD3ohv3cyhfuwNbtNL0o5M9zOCW02SC1YG0yY+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413242;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=J5qJ08As+II+JOErXdLHwn1qGYJa0TuaFuoCUURamWo=;
+	b=wWLLkkm+dv9LzaeM2I/9wi0wo3VUn6l6icONHfbEVpbvslanvjNiGBUHUfBIdonylcq6
+	 RlQskcKdORjv4mURmV89HUylEJfcfF5htwIXFoOtaBReBmx8rWJqqYpwY9QViBftcLQaS
+	 a7qIEuTwGKDAvxRt4BcrP0cuMXkA6IJORAy48qQ4XTZPDGcF4w09ppn8iRZRMHuXcA0np
+	 +qKfnaKDbT6Ch7pFRREmCtYGUjvlkbjzlgG6WoKaoswwoplEjD7p1YdKx11+8XiBComWO
+	 m6u3/nUJ/SOTVapQcp8oCr6rEaWskMS98zIxJ6FL/LkYCAExibv5xLKtoe0IdX3ZnMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfQ7zo1I;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B57C7606A322;
-	Fri,  4 Dec 2026 19:36:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6A9606A681;
+	Fri,  4 Dec 2026 19:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ru44Djxz
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796413005;
-	b=M0e51SNYd0SX3Uf7FMiBiV9zin+8F8+pD1HD0PGwza7Nscjc+FED6iU7jqJDStqtmnOt
-	 IvZ8FHblsvy/ZZ0HuUcJg3FT6PwWAFAw28RoGayyq0LsV7EY1NXeW7/fz0/URnwKPDZa9
-	 XHfnjpoT7cfGjma9zvsY96jKVPSB7pxw5UVyLUAqo6mbIlzvh5J2ByIVNgljQxBMwX20D
-	 Q+08drp1iQtPoZoLaOzhdXlwhqp4twaFy9FMj4GDzBTpm+b6QL43bQNYvA+ZnkQAXTpsY
-	 ZHatqv4+G2pKIndPZp3n1A0YnT84hBEI4CFd3cOhwmNGPIexDKLzBKvRLUw5Us4pteg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796413005;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=axIGwkdbSRmEOAkOWhf5L98WcXpJW8BxT/P5MJRbtgU=;
-	b=n0lFkOhDQdmZkF3l2fHEdJ05WLWIkVCtpUFsiiT2Tu4CAhi6KJIpGQmvsY81BNpK1+MK
-	 HoHLuXcBHfB6YiZSP+41HbilQLjMp5+GPWo2GjEzzFHx8qduicSEqwiS+sYxpHePp9IvW
-	 boKaFqJbFlzzRuJZWIXb4IxcxpKNMox9Xqs5pBwi+QG0hJw9YzzrL5I91CUnq91BxEk+v
-	 3hNKNuqbp59PmBHkrTg63g3eyGWHrGyys1o+EocUjsJzkG70J4uYsKAHzWTYEDJ9DTPPw
-	 qTYChosuWHNGDw5yefLr3yoYjUmvT+XUqhpz5dzxbpQFDtVS8q3WNGLfSmODEjdWOlA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2DE411F0093B;
-	Fri,  4 Dec 2026 19:36:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfQ7zo1I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 984B31F0093B;
+	Fri,  4 Dec 2026 19:40:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413005;
-	bh=axIGwkdbSRmEOAkOWhf5L98WcXpJW8BxT/P5MJRbtgU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Ru44DjxzqtgueaVFXhGi52sBTA6m8NrYrlgHvYx3wp/SeTL9JU59G9p3NsYzBeRRE
-	 NC9s9rIkehbEViBcHNhJeCq10nDgiJFlsdmX2CYYDjjKcqvSdQwuvqe3rGrX794+p8
-	 4kXpHQ0zNFzBDGnthc54VxAg1XHMo65GVONhbEuNDxZZ7+Kls920vwyZ+or0/qSk9s
-	 iGK70W1EVJjfdEkQUTW1eAKN77wVoEdA0JqVkj8Jn3ceUvBgqyXlzBKtSXULq6jPkI
-	 NwIEsdDLUSgEFVWDdq/nIFjQ1fqCv2KZdgxXgRSkvsY1uUx4YeOoMbJUNp9v2I3kal
-	 LmK0dnQzy/j5g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B4F8E4FFFA;
-	Fri,  4 Dec 2026 19:36:43 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 20:36:40 +0100
-Subject: [PATCH RFC] block: rnull: use range locks for uncached storage
+	s=k20260515; t=1796413242;
+	bh=J5qJ08As+II+JOErXdLHwn1qGYJa0TuaFuoCUURamWo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YfQ7zo1I687+SIC32v5F0/Tgb4aAfO8gnKEeIwMQCFieaJAI+swvvUUR9+2B88tEj
+	 53r7RNGXerkA0i77hpeQ/PGrlDpaaGi1Byrwxj5EcG/ZgiX3a3qfQ0U02D10mF6SuE
+	 vSfdqm+JmjU10JckxkZbiLnPgL0OoMPdOprj1LT9NRNYQyiZcKAnTsIrgpat0C9LSX
+	 /oQnkQEdD9icW4UL15Ws8TD98OAuOQewKO47LLs0ZiNgLR/4oM9uTqSFEhY2JI3OkZ
+	 UMChYNMXY5Fg060O5ulj5PWX/skWGdv8IXfgcslTWnp1E7bPN4qcvSdCz5g7Gd+Wjr
+	 Qz15nU0K0Owjw==
+Date: Fri, 4 Dec 2026 19:40:31 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Nicolas Schier <n.schier@fritz.com>
+Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Nathan Chancellor <nathan@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+	Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, Kees Cook <kees@kernel.org>
+Subject: Re: [PATCH v5 00/11] kbuild: significantly speed up kernel builds
+Message-ID: <axMXEU_VJ09KEgLx@gremlin>
+References: <20261104-build-speedup-v5-0-0f6018be8dae@kernel.org>
+ <axLT1tUkIwtwx4W7@monoceros>
+ <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -82,370 +73,54 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-rfc-rnull-range-lock-posted-v2-v1-1-05d1181eea5c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAEcWE2sC/4WPwU7DMBBEfyXymQXbieMmQgipEh/AFfXgbNata
- Ry3dlKBqv47Tto7x53dfTNzZYmio8Ta4soiXVxyYcyDeCoYHsy4J3B9npnkshaSVxAtQhznYYC
- 4roeARziFNFEPFwm0waaslZLUC5Yhp0jW/awGX+zzY8t2dzHN3TfhtKCXs84kgi4T8bBI+eXlb
- uLJh/gLncFjNsAQY/4aKaUHPNJ5zqGnh8PKweC9m9qiQW6R0FSWqFdWcFVbpUxHDWrUXJei4lL
- rekH5jDRr27Z4XcuKkkPOAf/kWEpzkIprpQhpI8r3vTdueM4p3tjudvsDnGwOFWMBAAA=
-X-Change-ID: 20261204-rfc-rnull-range-lock-posted-v2-e8c936552ed1
-To: Andreas Hindborg <a.hindborg@kernel.org>, linux-block@vger.kernel.org
-Cc: Jens Axboe <axboe@kernel.dk>, Boqun Feng <boqun@kernel.org>, 
- Benno Lossin <lossin@kernel.org>, Gary Guo <gary@garyguo.net>, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796413003; l=13204;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=slENsM/efFBQ3xcRNRodqTwHYouIlxgZ3uOBUAs3wm0=;
- b=kFMJICoJsjXynW0j+3TMGAOptmDEh44GUVxtXhJCXCx2HZc3tCpqovuKE3+hECeBqHQmv7rLn
- tAG8Zp5dQV3BYAOOSZdeXrVlX2L0uETbsCLIWat2uWlqOLPRUwld+Iz
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
 
-From: Peder Bergan <peder.bergan@gmail.com>
+On Fri, Dec 04, 2026 at 05:02:47PM +0100, Nicolas Schier wrote:
+> On Fri, Dec 04, 2026 at 03:56:08PM +0100, Uwe Kleine-König wrote:
+> > On Wed, Nov 04, 2026 at 06:20:18PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > > A typical kernel build consists of a frustratingly large amount of time
+> > > spent stuck in single-threaded bottlenecks.
+> > >
+> > > It turns out that there's a lot we can do about this and doing so
+> > > significantly impacts kernel build times.
+> > >
+> > > This series makes allmodconfig builds up to 36% faster, incremental builds
+> > > up to ~70% faster, and noop builds up to ~90% faster.
+> >
+> > On top of next-20261130 a build test with ARCH=m68k of mine experienced:
+> >
+> > 	cp vmlinux vmlinux.tmp
+> > 	m68k-linux-gnu-strip vmlinux.tmp
+> > 	gzip -9c vmlinux.tmp >vmlinux.gz
+> > 	cp vmlinux vmlinux.tmp
+> > 	gzip: vmlinux.tmp: file size changed while zipping
+> > 	rm vmlinux.tmp
+> > 	m68k-linux-gnu-strip vmlinux.tmp
+> > 	m68k-linux-gnu-strip: 'vmlinux.tmp': No such file
+> > 	make[3]: Leaving directory '/home/uwe/work/kbuild/m68k'
+> > 	make[3]: *** [/home/uwe/gsrc/linux/arch/m68k/Makefile:107: vmlinux.gz] Error 1
+> >
+> > It built fine on retrying (which I guess isn't a big surprise).
+> >
+> > I didn't try to bisect, but it seems to fit the other errors reported
+> > here, so I just throw in my error, too.
+>
+> Thanks for the report.  This is actually a long-standing issue that
+> shows up now.  'make -j2 ARCH=m68k vmlinux.gz vmlinux.bz2' was able to
+> trigger that before.  A fix is proposed at
+> https://lore.kernel.org/r/20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com
 
-Concurrent requests to different parts of a memory-backed rnull disk
-compete for one storage lock. Even with one blk-mq submission queue,
-requests from different CPUs can contend on that lock.
+Ah nice, glad that this is being looked at and obv. that this one wasn't me
+:P
 
-Split uncached backing across four XArrays in 1 MiB stripes. Hold one
-tree lock at a time and switch locks before accessing the next stripe.
-Route uncached discard through the same mapping. Prepare the mapping
-before publishing the first queue that can touch backing storage,
-including zoned queues, and retain it across power cycles. Cached
-storage uses one tree.
+(Am sending out a respin in a second anyway)
 
-Enable range locking by default. Set shard_storage=0 at module load or
-rnull_mod.shard_storage=0 at boot to use one tree.
+>
+> --
+> Nicolas
 
-In a four-vCPU x86-64 KVM guest with one submission queue, two writers
-allocated sparse 4 KiB pages distributed across the four trees while
-two readers accessed resident pages. Across eight paired blocks,
-write IOPS increased by 71%, writer CPU time per I/O fell by 42%, and
-read p99 fell by 23% at the median. All eight blocks improved on each
-of those measures. Median write p99 fell by 36%. When all I/O was
-placed on one tree, median write IOPS stayed within 1% of the control.
-
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
----
-I'd welcome feedback on enabling range locking by default for
-uncached storage, with shard_storage=0 as the opt-out.
-
-The two patches in the posted rnull correctness RFC v2 are provisional
-prerequisites. I used that series as the base for the patch and the
-benchmark controls. I'm happy to adjust the range-lock patch and rebase
-once the direction for the hole-read and discard fixes is clear.
-
-https://lore.kernel.org/rust-for-linux/20261130-fix-rnull-memory-backed-correctness-v2-0-250755ece813@gmail.com/
-
-In the four-queue mixed warm 4 KiB test, write throughput rose 99% and
-read p99 fell 27%.
-
-With 512-byte logical blocks, three concurrent 127 KiB overwriters
-and a 4 KiB reader, median write bandwidth rose from 4,887 to 14,170
-MiB/s at saturation. Read p99 went from 0.80 to 0.78 us. At 4,464 MiB/s,
-read p99 went from 0.61 to 0.50 us across the four paired blocks that
-held the rate in all arms. The same candidate with range locking off
-was 6% slower than posted v2 in the saturated 127 KiB test.
-
-If allocation of the extra trees fails, queue creation returns the
-allocation error. Feedback on whether to keep that behavior or freeze
-a single-tree mapping for the lifetime of the backing store is welcome.
-
-OpenAI Codex assisted with coding and testing.
----
- drivers/block/rnull/disk_storage.rs | 94 ++++++++++++++++++++++++++++++++++---
- drivers/block/rnull/rnull.rs        | 35 +++++++++-----
- 2 files changed, 109 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/block/rnull/disk_storage.rs b/drivers/block/rnull/disk_storage.rs
-index 5cdef47ee1c787..246a0b387f547c 100644
---- a/drivers/block/rnull/disk_storage.rs
-+++ b/drivers/block/rnull/disk_storage.rs
-@@ -13,6 +13,7 @@
-             ordering,
-             Atomic, //
-         },
-+        SetOnce,
-         SpinLock,
-         SpinLockGuard, //
-     },
-@@ -27,11 +28,24 @@
- 
- mod page;
- 
-+const STRIPE_SECTORS: u64 = 1 << (20 - block::SECTOR_SHIFT);
-+const EXTRA_TREES: usize = 3;
-+type TreeLock = SpinLock<Pin<KBox<TreeContainer>>>;
-+type TreeGuard<'a> = SpinLockGuard<'a, Pin<KBox<TreeContainer>>>;
-+
-+#[pin_data]
-+#[repr(align(64))]
-+struct Shard {
-+    #[pin]
-+    tree: TreeLock,
-+}
-+
- #[pin_data]
- pub(crate) struct DiskStorage {
-     // TODO: Get rid of this pointer indirection.
-     #[pin]
--    trees: SpinLock<Pin<KBox<TreeContainer>>>,
-+    trees: TreeLock,
-+    shards: SetOnce<Pin<KBox<[Shard; EXTRA_TREES]>>>,
-     cache_size: u64,
-     cache_size_used: Atomic<u64>,
-     next_flush_sector: Atomic<u64>,
-@@ -44,6 +58,7 @@ pub(crate) fn new(cache_size: u64, block_size: u32) -> impl PinInit<Self, Error>
-             // TODO: Get rid of the box
-             // https://git.kernel.org/pub/scm/linux/kernel/git/boqun/linux.git/commit/?h=locking&id=a5d84cafb3e253a11d2e078902c5b090be2f4227
-             trees <- new_spinlock!(KBox::pin_init(TreeContainer::new(), GFP_KERNEL)?),
-+            shards: SetOnce::new(),
-             cache_size,
-             cache_size_used: Atomic::new(0),
-             next_flush_sector: Atomic::new(0),
-@@ -51,6 +66,24 @@ pub(crate) fn new(cache_size: u64, block_size: u32) -> impl PinInit<Self, Error>
-         })
-     }
- 
-+    /// Prepare the mapping before exposing a queue that may access backing storage.
-+    pub(crate) fn prepare_shards(&self) -> Result {
-+        if self.cache_enabled() || self.shards.as_ref().is_some() {
-+            return Ok(());
-+        }
-+
-+        let shards = KBox::pin_init(
-+            pin_init::pin_init_array_from_fn(|_| {
-+                try_pin_init!(Shard {
-+                    tree <- new_spinlock!(KBox::pin_init(TreeContainer::new(), GFP_KERNEL)?),
-+                })
-+            }),
-+            GFP_KERNEL,
-+        )?;
-+        self.shards.populate(shards);
-+        Ok(())
-+    }
-+
-     pub(crate) fn access<'a, 'b, 'c>(
-         &'a self,
-         tree_guard: &'a mut SpinLockGuard<'b, Pin<KBox<TreeContainer>>>,
-@@ -59,14 +92,35 @@ pub(crate) fn access<'a, 'b, 'c>(
-         DiskStorageAccess::new(self, tree_guard, sheaf)
-     }
- 
--    pub(crate) fn lock(&self) -> SpinLockGuard<'_, Pin<KBox<TreeContainer>>> {
-+    fn lock(&self, sector: u64) -> TreeGuard<'_> {
-+        if let Some(shards) = self.shards.as_ref() {
-+            let stripe = ((sector / STRIPE_SECTORS) % (EXTRA_TREES + 1) as u64) as usize;
-+            if stripe != 0 {
-+                return shards[stripe - 1].tree.lock();
-+            }
-+        }
-         self.trees.lock()
-     }
- 
--    pub(crate) fn discard(&self, mut sector: u64, sectors: u32) {
--        let tree_guard = self.lock();
-+    fn stripe_last_sector(&self, sector: u64) -> u64 {
-+        if self.shards.as_ref().is_some() {
-+            sector | (STRIPE_SECTORS - 1)
-+        } else {
-+            u64::MAX
-+        }
-+    }
- 
-+    pub(crate) fn lock_transfer(&self, sector: u64) -> TransferGuard<'_> {
-+        TransferGuard {
-+            storage: self,
-+            guard: Some(self.lock(sector)),
-+            last_sector: self.stripe_last_sector(sector),
-+        }
-+    }
-+
-+    pub(crate) fn discard(&self, mut sector: u64, sectors: u32) {
-         if self.cache_enabled() {
-+            let tree_guard = self.lock(sector);
-             let mut cache_guard = tree_guard.cache_tree.lock();
-             let mut disk_guard = tree_guard.disk_tree.lock();
- 
-@@ -79,9 +133,14 @@ pub(crate) fn discard(&self, mut sector: u64, sectors: u32) {
-                 remaining_bytes -= processed;
-             }
-         } else {
--            let mut disk_guard = tree_guard.disk_tree.lock();
-             let end = sector + u64::from(sectors);
--            Self::discard_uncached(&mut disk_guard, sector, end);
-+            while sector < end {
-+                let tree_guard = self.lock(sector);
-+                let mut disk_guard = tree_guard.disk_tree.lock();
-+                let stripe_end = self.stripe_last_sector(sector).saturating_add(1).min(end);
-+                Self::discard_uncached(&mut disk_guard, sector, stripe_end);
-+                sector = stripe_end;
-+            }
-         }
-     }
- 
-@@ -125,7 +184,7 @@ pub(crate) fn free_sector<'a>(
-     }
- 
-     pub(crate) fn flush(&self) {
--        let mut tree_guard = self.lock();
-+        let mut tree_guard = self.lock(0);
-         let mut access = self.access(&mut tree_guard, None);
-         access.flush()
-     }
-@@ -135,6 +194,27 @@ pub(crate) fn cache_enabled(&self) -> bool {
-     }
- }
- 
-+pub(crate) struct TransferGuard<'a> {
-+    storage: &'a DiskStorage,
-+    guard: Option<TreeGuard<'a>>,
-+    last_sector: u64,
-+}
-+
-+impl<'a> TransferGuard<'a> {
-+    pub(crate) fn at(&mut self, sector: u64) -> &mut TreeGuard<'a> {
-+        if sector > self.last_sector {
-+            drop(self.guard.take());
-+            self.guard = Some(self.storage.lock(sector));
-+            self.last_sector = self.storage.stripe_last_sector(sector);
-+        }
-+        self.current()
-+    }
-+
-+    pub(crate) fn current(&mut self) -> &mut TreeGuard<'a> {
-+        self.guard.as_mut().expect("transfer holds a tree lock")
-+    }
-+}
-+
- pub(crate) struct DiskStorageAccess<'a, 'c> {
-     cache_guard: xarray::MutGuard<'a, TreeNode>,
-     disk_guard: xarray::MutGuard<'a, TreeNode>,
-diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
-index 39484b9286a465..76a76c4cbcf908 100644
---- a/drivers/block/rnull/rnull.rs
-+++ b/drivers/block/rnull/rnull.rs
-@@ -17,6 +17,7 @@
- use disk_storage::{
-     DiskStorage,
-     NullBlockPage,
-+    TransferGuard,
-     TreeContainer, //
- };
- use kernel::alloc::scoped::{
-@@ -91,6 +92,10 @@
-     description: "Rust implementation of the C null block driver",
-     license: "GPL v2",
-     params: {
-+        shard_storage: bool {
-+            default: true,
-+            description: "Use range locks for uncached backing storage (0 for one lock).",
-+        },
-         gb: u64 {
-             default: 4,
-             description: "Device capacity in GiB",
-@@ -596,6 +601,11 @@ fn new(options: NullBlkOptions<'_>) -> Result<Arc<GenDisk<Self>>> {
-                 .max_hw_discard_sectors(ffi::c_uint::MAX >> block::SECTOR_SHIFT);
-         }
- 
-+        // Zoned commands can access storage even when memory_backed is false.
-+        if (memory_backed || zoned) && module_parameters::shard_storage.value() {
-+            storage.prepare_shards()?;
-+        }
-+
-         let disk = builder.build(fmt!("{}", name.to_str()?), tagset, queue_data)?;
-         let queue_data: ArcBorrow<'_, Self> = disk.queue_data();
-         queue_data.disk.populate(disk.get_ref());
-@@ -645,9 +655,9 @@ fn preload<'b, 'c>(
-     }
- 
-     #[inline(always)]
--    fn write<'a, 'b, 'c>(
--        &'a self,
--        tree_guard: &'b mut SpinLockGuard<'c, Pin<KBox<TreeContainer>>>,
-+    fn write(
-+        &self,
-+        transfer: &mut TransferGuard<'_>,
-         mut sector: u64,
-         mut segment: Segment<'_>,
-         bypass_cache: bool,
-@@ -657,6 +667,7 @@ fn write<'a, 'b, 'c>(
- 
-         while !segment.at_end() {
-             // TODO: Maybe try the write without a sheaf. If it fails, allocate and fill a sheaf and retry.
-+            let tree_guard = transfer.at(sector);
-             Self::preload(tree_guard, self.block_size_bytes, &mut sheaf)?;
- 
-             let mut access = self.storage.access(tree_guard, sheaf);
-@@ -693,7 +704,7 @@ fn write<'a, 'b, 'c>(
-         }
- 
-         if let Some(sheaf) = sheaf {
--            tree_guard.do_unlocked(|| {
-+            transfer.current().do_unlocked(|| {
-                 sheaf.return_refill(GFP_KERNEL);
-             });
-         }
-@@ -702,15 +713,14 @@ fn write<'a, 'b, 'c>(
-     }
- 
-     #[inline(always)]
--    fn read<'a, 'b, 'c>(
--        &'a self,
--        tree_guard: &'b mut SpinLockGuard<'c, Pin<KBox<TreeContainer>>>,
-+    fn read(
-+        &self,
-+        transfer: &mut TransferGuard<'_>,
-         mut sector: u64,
-         mut segment: Segment<'_>,
-     ) -> Result {
--        let access = self.storage.access(tree_guard, None);
--
-         while !segment.at_end() {
-+            let access = self.storage.access(transfer.at(sector), None);
-             // CAST: Page offset always fits in 32 bits.
-             let page_offset =
-                 ((sector & u64::from(block::PAGE_SECTOR_MASK)) << SECTOR_SHIFT) as usize;
-@@ -740,8 +750,7 @@ fn transfer(
-         let mut sector = rq.sector();
-         let max_end_sector = sector + <u32 as Into<u64>>::into(max_sectors);
- 
--        // TODO: Use `PerCpu` to get rid of this lock
--        let mut tree_guard = self.storage.lock();
-+        let mut transfer = self.storage.lock_transfer(sector);
- 
-         let skip_cache = rq.flags().contains(mq::RequestFlag::ForcedUnitAccess);
- 
-@@ -755,9 +764,9 @@ fn transfer(
-                 segment.truncate(length_sectors_allowed << SECTOR_SHIFT);
-                 match command {
-                     mq::Command::Write => {
--                        self.write(&mut tree_guard, sector, segment, skip_cache)?
-+                        self.write(&mut transfer, sector, segment, skip_cache)?
-                     }
--                    mq::Command::Read => self.read(&mut tree_guard, sector, segment)?,
-+                    mq::Command::Read => self.read(&mut transfer, sector, segment)?,
-                     _ => (),
-                 }
-                 sector += u64::from(length_sectors_allowed);
-
----
-base-commit: 9c0fceca4feed5f1056f55abe9c7c70731402776
-change-id: 20261204-rfc-rnull-range-lock-posted-v2-e8c936552ed1
-prerequisite-message-id: <20261130-fix-rnull-memory-backed-correctness-v2-0-250755ece813@gmail.com>
-prerequisite-patch-id: 9dc77ed5dcc6e5b0de440c2906e1c55763d7753f
-prerequisite-patch-id: 89493b24d8f770d3ba47f60bcc3d1aff3b78fef4
-
-Best regards,
---  
-Peder Bergan <peder.bergan@gmail.com>
-
-
+--
+Cheers, Lorenzo
