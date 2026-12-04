@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386926;
-	b=YmQeaQ/IHGP1va9Gl6SH9A1yfL2Fm2PYHLWe3tWvomH6plJ/uOIU69bl40U9QI6xTAvI
-	 a4KFnwbHdbm1SMFgQZK/i+R6FXeQj6mWbJp/aKn5Mylzc5g/titz/ZpSSmC4bfGz6BCet
-	 oZk7ET5cK6xad8U1kHxm5hqyxSejCt0JR/Z65UzbVMf2eSprRH0doZt8PLx9CIHj/rELg
-	 TLHNYiKuXC3tyseYksLEOv4mvThXdbSDVwgz/UFFVZW5rEQmV5UJOa1dFpEDtgOvpovBi
-	 jgaW+FKyYeYiPgXX+jKfqVCuNg85xWm5Fzqxshkjty+MW83vDaUB5+KY4JemagSvtcQ==
+	t=1796386925;
+	b=BbfNzrG4mq4RXoI4GO9QpcLsxP2p67xPnjeR4g/ZAk+HdqVLLWVkC3c4+4zlfvHNz5Ua
+	 I5l43dt+PUCEYSxkY1F5HIeiJAqLi3sp06nwGRjnKsI43tUubsiMbPHHwel6oNfZY/f0E
+	 A7agUrQTIln2BSOC6ma7FxeoudkWMLJd0XrcGU6rvJEVzRGALCT2PWdPnW19IvSiXP7LH
+	 6aUlC+ls5ImIkfJBCay1UIXNQ9keweYTNHpVCZvcssF2ZNHm0DeX5/83fZ3ZrCE/aYsTH
+	 2E/HsLLdx9vn+xr10P4/Vcy1qRX5osA3QtTanAC6nJUqAcP3eKruM2XbS37af3oISUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386925;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
 	 Autocrypt:OpenPGP;
-	bh=ANxVL+52P2KmA04P8VzoA9s7D5OMm0CuIABUTOxdWiU=;
-	b=BlB1vLM8ZkZNXgPyFawxpMdplDzFlDnFuKC5kBsAgUQu9UQTKb4X0te57ditGDdMyjxQ
-	 hyQSmcB1KV0aNd2GXNPdmz6HojaeKekAfoJdDKIZyCtURdSoVJfnYzgMQkIqZO+PafuVc
-	 g6YibvqlX3EHYl77SxyjMB74TpJXgjB5XRIZT52RSVFi4XZWFuyJtab2fNzpo4Fhct04Q
-	 8rZO1fMMB/CF9KiJQuDq/1ymt6PhoP3tV62AXWeotnrxhYqHtlxT3mLbMvfQnQLAr7Wze
-	 sxDRXYyb3N+MkcPj6n72ZOyPMn9pfGHh3/kWPvm0k5/4MY630cinOUa5ixsxD6pbTyw==
+	bh=p8znAn04PXgj+karngJpNOQF4VccbABxwtXTRxPo94w=;
+	b=wujs8SECsAl0ERgQq/7zdZHW6NaHeI/eAsaiT9FJM8yjBvGshila8WTTsxIjvCMcX8kb
+	 JBkcC9qljSS2xwswkE7Ow7ourabL9hV/0X7PTgr15ynrsxz8SE3JzRbnjC7BNEr9VCYJ2
+	 ubAb8+3PVzfxA6mEEq1e5gwFLoFIxDkgksyl3/1JHhz04dc8dGz39ubUfku4eItZRwRTU
+	 I9/d1SUgtE9EjB+mHZCIZxJmiiUdZaCrS8icx2gno/tcy4sp5JkBtcS31gISmtF4xnXPR
+	 az5Gmc5DXsQvDfk1VCJZulvL22aLTLjs9YHp9EOu2BfHUMIC5G2to8uS3cT8KuN156Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=KO3okMXm;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=lB7JIZbB;
 	arc=none smtp.remote-ip=185.67.36.66
 Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09558606A33E
-	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 12:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09558606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC9DD606A693
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 12:22:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC9DD606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=KO3okMXm
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=lB7JIZbB
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id E1C0B240101
-	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 13:22:01 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id 8D491240110
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 13:21:59 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796386921;
-	bh=ANxVL+52P2KmA04P8VzoA9s7D5OMm0CuIABUTOxdWiU=;
+	s=1984.8680eb; t=1796386919;
+	bh=p8znAn04PXgj+karngJpNOQF4VccbABxwtXTRxPo94w=;
 	h=From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
-	b=KO3okMXmE1DgLlg59Xsay6+DJ8whT6z1B3ARq1k4odiT+8uUoS4KZh4Rr/y+w9PZR
-	 FAD4e/ix3wpdOGQNT2ETFCPzPfBRDU15hbCnTBwlPwAfch4J7iXdTI7wEUzcOLW1uD
-	 bYrJnMMHwRF+aYQxTxFZKe3ZDxHuqKLbaZubDpDfls4EDO0BmImRi4XdlxXRrJYptm
-	 CJ7iqi3/2kIq6QzAeL4Gc/lx2aJRjXG0md601/calm+AgYWQQi1tCIj64L8SQVlD/D
-	 plTObu5GjEXPS5+yZnZ6ZMgqGJBhaONdVJjPFcTMbwyxYOZpjdnSXsdgwmUFf2skFX
-	 wLZmypvz4ctHA==
+	b=lB7JIZbBXsOKW5/voSY9EOs/8t0dOszUpE0g1OktNZnrkB6TVtRb1yA1Bl1pAIxKb
+	 8P28yKX+52f94mGNiA2qFdzxEU6dUizZQT+rCjvs4OVmF9QXwtgVUpy4tRC/Ya+TTO
+	 meu4s806G2hBGNEFXlu5pk5W/JKOy9dFp55XfMkjSL8tU9dSXCBFU0/aue6TjPv0f9
+	 Dtb6oHyeAMVYn0IEDcxDaK3gZMVhvRI1yCM3J2E/wDKxhqz3hUIK5fZA0FkZ2qFEOI
+	 H+PEIxDfo4bN1RXms8Xb7oQatXse1XpFkNdgeLitVzuulq47p3yN3nXhNusZBd3Mkn
+	 Bim9okm9Mk+OQ==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgrGG40t4z9rxD;
-	Fri,  4 Dec 2026 13:21:58 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4jgrGD3lNsz9rxK;
+	Fri,  4 Dec 2026 13:21:56 +0100 (CET)
 From: Markus Probst <markus.probst@posteo.de>
-Date: Fri, 04 Dec 2026 12:22:00 +0000
-Subject: [PATCH v2 4/4] leds: Add driver for disk leds in synology devices
+Date: Fri, 04 Dec 2026 12:21:58 +0000
+Subject: [PATCH v2 3/4] rust: io: Implement Copy for RegisterArrayLoc
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+Message-Id: <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
 References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
 In-Reply-To: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
 To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
@@ -84,21 +84,21 @@ To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
 Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
  driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=17014;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=909;
  i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=OAPp94fikN6QamgzIeblKrjbWZqfRiQsLGlfGLiN2jg=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErBdWkIRV1OG4lCuO+NXQ8XDJ15TVC2M3wFKg
- CqemSO+ev+JAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKwXRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9Iy3A//W4a1JtkTF6rGKwnL/5hyG8JWBqnwwpm
- RRQCwTLa/Fy2uRQmovEDWnQmqkYVcwaJIaWVs1Z6f40K1j8pU8sGRXXReGtd/Igu8IG86iCulrn
- z7nGzr1kKzXj3sJ5eVAMAW+M2qZDWDnC/olfoikDRSrvIBxgSOYMTVdRZoh9KHNNqdhbwL5kv5T
- hpq1RljIqDX/01O7sBIFDSzuVH6im6/f8OGB7iummowhwvBtnukqBnV5/zhuYqgwR6gp5jK/cq1
- fkscbLh1eDT2P6tQEX3ck3CEZsso8/0/ZlB1u2LvO6MnbNydG444V16gFQPbFTAOBLP1ulzzk+0
- OGAWU8WV/C1F1SUg+5i6Xm6jHFAnLfvq8FqWiQehb0TgzeFwv4uHktq20MUvXRgg6+x6Za/dG8b
- dqZ0DlQt/C2ptQLGMwHpM15D2ETQemWtmf9NvL9tQpv2ol92XNC29AJLk8JmnvC8NrE84svKP/4
- 5Cu1TzQrYUNQqU+rvwqOr+wXbZautVQt9RzRvzXS63qN3DXb0pZ727chVJ9ZeJW0pPQCMeMiAEm
- An8gCFgws7/hDKti/E6WpafLI0J6GtWRER9Hui8ymXPs7SNUswK8KisnoQCkBEYVe1IWKhnRuGJ
- jZyeeHjBZlzMihrgsja+vArUCkWsYCjIPA54mq9DBandsUSSXWu0=
+ bh=pGGGHzJ0epFt24AQPdeG+LRse3iHCTfOSljzu+QcY1M=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErBd9gFS3PAaLSXIkMSiVaBx3NPG++r0utq64
+ aUrL/T0YICJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKwXRsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9K6aA//c+jrwSuC77bzNKfrvtoHlNfJ2iJ9G9A
+ WGbu3zWWhTVLYniquxcVmUvtJTLDpcY+ZC9sj202v35Y9HBHUKTvYmgZYfgcdDeKummF6bU9qMG
+ 0Lvo5qNBBN63hc8ruG46KQ3Mjp5lbP0DVDv8Quh00azjiS3in+yAWCp1CGwHflxutssVRUe1sLV
+ yl+/GWLHE6J5uMhbdFZl19tWFO77YDpjpj4xrENXZvk8r6L2SqqcSn8abpY4Zg2DtrUuxSfmFPt
+ ANGmJlNpJKkoJsRUYOG5Bpa10PB1Jqtx91zP994aaY8Vuh69xldgSV2wA+UraWvZ9rQaTvtWDDI
+ cNSkZb373g5eQ7w3l7Yil8HKdsH7OIxV7CmqXB/vy16xuiN/8wvaaiDSw8P3bUcCYluOylio8t6
+ Z1NwjhDwSLHMhBI4SeJQnqWEXjM+24JB3ceXD2+9zaE7o33HIiHfPn/jLq4IJ3KE+hhUcr609hI
+ 7GBdHlpbIvSnlXRQ9v9ScNfVf8IZH9/edB6MFjWlOqjtu4NP9y3T5j/g5zglzI83CewOxsN66yB
+ UHkWPHr4ilvHwlr6OxHtQoueaRWuTMSInRoLQ0mPPaPPXBDHIZv2e6mfZ9HRPhWST/KnqoQU8DO
+ kmk3A3PU9VKt9YptHS/gzAoCGOD5ZTuPWM0UTiPr6e9UU/8H6lW8=
 X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
  fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
 Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
@@ -144,529 +144,35 @@ Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
   aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
 OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-Synology uses an atmega1608 microcontroller as led controller for disk
-leds via the I2C bus on its NAS devices. This adds the driver to control
-those leds.
+This allows storing `RegisterArrayLoc` and using it multiple times.
 
-Successfully tested on a Synology DS923+.
+Derive is not possible, as it would introduce the unnecessary `T: Copy`
+bound.
 
 Signed-off-by: Markus Probst <markus.probst@posteo.de>
 ---
- MAINTAINERS                        |   7 +
- drivers/leds/Kconfig               |   9 +
- drivers/leds/Makefile              |   1 +
- drivers/leds/leds_synology_disk.rs | 453 +++++++++++++++++++++++++++++++++++++
- 4 files changed, 470 insertions(+)
+ rust/kernel/io/register.rs | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index d4fc9f48db34..ef1db5f95a37 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -27144,6 +27144,13 @@ F:	drivers/dma-buf/sync_*
- F:	include/linux/sync_file.h
- F:	include/uapi/linux/sync_file.h
+diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
+index c4f7be770dcb..6381c52bd397 100644
+--- a/rust/kernel/io/register.rs
++++ b/rust/kernel/io/register.rs
+@@ -209,6 +209,14 @@ fn offset(self) -> usize {
+     }
+ }
  
-+SYNOLOGY DISK LED CONTROLLER DRIVER
-+M:	Markus Probst <markus.probst@posteo.de>
-+L:	linux-leds@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
-+F:	drivers/leds/leds_synology_disk.rs
++impl<T: RegisterArray> Copy for RegisterArrayLoc<T> {}
 +
- SYNOPSYS ARC ARCHITECTURE
- M:	Vineet Gupta <vgupta@kernel.org>
- L:	linux-snps-arc@lists.infradead.org
-diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-index 7ec2c8d78542..f8d543971847 100644
---- a/drivers/leds/Kconfig
-+++ b/drivers/leds/Kconfig
-@@ -332,6 +332,15 @@ config LEDS_WRAP
- 	help
- 	  This option enables support for the PCEngines WRAP programmable LEDs.
- 
-+config LEDS_SYNOLOGY_DISK
-+	tristate "LED Support for disk leds used in Synology devices"
-+	depends on LEDS_CLASS=y && LEDS_CLASS_MULTICOLOR=y
-+	depends on I2C=y
-+	depends on RUST
-+	help
-+	  This option enables support for the led controller for disk leds in
-+	  synology devices.
-+
- config LEDS_COBALT_QUBE
- 	tristate "LED Support for the Cobalt Qube series front LED"
- 	depends on LEDS_CLASS
-diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
-index 4d4b089156e2..0c53186e819a 100644
---- a/drivers/leds/Makefile
-+++ b/drivers/leds/Makefile
-@@ -91,6 +91,7 @@ obj-$(CONFIG_LEDS_SC27XX_BLTC)		+= leds-sc27xx-bltc.o
- obj-$(CONFIG_LEDS_ST1202)		+= leds-st1202.o
- obj-$(CONFIG_LEDS_SUN50I_A100)		+= leds-sun50i-a100.o
- obj-$(CONFIG_LEDS_SUNFIRE)		+= leds-sunfire.o
-+obj-$(CONFIG_LEDS_SYNOLOGY_DISK)	+= leds_synology_disk.o
- obj-$(CONFIG_LEDS_SYSCON)		+= leds-syscon.o
- obj-$(CONFIG_LEDS_TCA6507)		+= leds-tca6507.o
- obj-$(CONFIG_LEDS_TI_LMU_COMMON)	+= leds-ti-lmu-common.o
-diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_synology_disk.rs
-new file mode 100644
-index 000000000000..6ae60bc89cac
---- /dev/null
-+++ b/drivers/leds/leds_synology_disk.rs
-@@ -0,0 +1,453 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+//! Led Driver for Synology devices using Atmega1608 as Led Controller.
-+//!
-+//! Atmega1608 is a microcontroller from Microchip Technology, it is used
-+//! as a led controller in synology nas devices for disk leds.
-+//!
-+//! It can handle a total of 24 leds. Each led has 4 modes:
-+//! * OFF - the led is turned off
-+//! * ON - the led is turned on at full brightness
-+//! * DIM0 - custom brightness and optional hardware accelerated blinking
-+//!
-+//! there should also be DIM1 (which should do the same as DIM0), but
-+//! according to my own testing it doesn't actually work, so it won't be used.
-+//!
-+//!
-+//! # Limitations
-+//!
-+//! DIM0 (and DIM1) are shared across all leds, meaning if DIM0 is used by
-+//! multiple leds, these multiple leds cannot have different brightness
-+//! levels. The same does apply for the hardware accelerated blinking.
-+//!
-+//! In other words, for all 24 leds there can either only be one brightness other
-+//! than 0 and 255, or one hardware accelerated blinking delay.
-+//!
-+//! Furthermore the off and on delay in hardware accelerated blinking cannot
-+//! have different values and have to be equal.
-+//!
-+//! We solve this by only allowing a hardcoded blinking delay of 90 ms.
-+//!
-+//! While hardware accelerated blinking is on, the led cycles between
-+//! the current brightness for the mode and full brightness. Because of this
-+//! behaviour, we hardcode the brightness value of 128 for hardware accelerated
-+//! blinking.
-+//!
-+//! Hardware accelerated blinking starts with a delay of 300 - 400 ms.
-+//!
-+//! # Technical details
-+//!
-+//! The controller has 6 8-bit i2c registers for led modes. See [`LedAddress`].
-+//! Each led has its own 2 bits:
-+//!
-+//! +=====================================+
-+//! | Register  | Leds (2 bits each)      |
-+//! +=====================================+
-+//! | 0x06      | LED3  LED2  LED1  LED0  |
-+//! |-----------+-------------------------+
-+//! | 0x07      | LED7  LED6  LED5  LED4  |
-+//! |-----------+-------------------------+
-+//! | 0x08      | LED11 LED10 LED9  LED8  |
-+//! |-----------+-------------------------+
-+//! | 0x09      | LED15 LED14 LED13 LED12 |
-+//! |-----------+-------------------------+
-+//! | 0x0A      | LED19 LED18 LED17 LED16 |
-+//! |-----------+-------------------------+
-+//! | 0x0B      | LED23 LED22 LED21 LED20 |
-+//! |=====================================+
-+//!
-+//! See [`LedMode`] for the value of each mode.
-+//!
-+//!
-+//! +===============================================+
-+//! | Register  | Mode / Meaning                    |
-+//! +===============================================+
-+//! | 0x01      | turns all leds off if set to 1    |
-+//! +-----------------------------------------------+
-+//! | 0x02      | blinking delay for Dim0, 1 = 3 ms |
-+//! +-----------------------------------------------+
-+//! | 0x03      | brightness for Dim0, inverted     |
-+//! +-----------------------------------------------+
-+//! | 0x04      | blinking delay for Dim1, 1 = 3 ms |
-+//! +-----------------------------------------------+
-+//! | 0x05      | brightness for Dim1, inverted     |
-+//! +===============================================+
-+//!
-+
-+use kernel::{
-+    device::{
-+        self,
-+        Bound,
-+        Core, //
-+    },
-+    i2c::{
-+        self,
-+        I2cClient,
-+        I2cView, //
-+    },
-+    io::{
-+        register::{
-+            Array,
-+            RegisterArray,
-+            RegisterArrayLoc, //
-+        },
-+        Io,
-+        IoLoc,
-+        Region, //
-+    },
-+    led::{
-+        self,
-+        MultiColorDevice, //
-+    },
-+    new_mutex,
-+    num::Bounded,
-+    of,
-+    prelude::*,
-+    register,
-+    sync::{
-+        Arc,
-+        Mutex, //
-+    },
-+};
-+
-+use zerocopy::{
-+    try_transmute,
-+    ValidityError, //
-+};
-+use zerocopy_derive::TryFromBytes;
-+
-+struct SynologyDiskLedDriver<'bound> {
-+    client: &'bound I2cClient<Bound>,
-+    _leds: KVec<Pin<KBox<MultiColorDevice<'bound, Led<'bound>>>>>,
-+}
-+
-+kernel::module_i2c_driver! {
-+    type: SynologyDiskLedDriver<'static>,
-+    name: "leds_synology_disk",
-+    authors: ["Markus Probst <markus.probst@posteo.de>"],
-+    description: "Led Driver for disk leds in synology devices",
-+    license: "GPL v2",
-+}
-+
-+const LEDS_PER_ADDR: usize = 4;
-+const LED_ADDRESSES: usize = 6;
-+const LED_COUNT: usize = LED_ADDRESSES * LEDS_PER_ADDR;
-+
-+register! {
-+    base: Region<256>;
-+
-+    MASK: bool @ 0x01;
-+
-+    DIM0_DELAY: u8 @ 0x02;
-+    DIM0_BRIGHTNESS: u8 @ 0x03;
-+    DIM1_DELAY: u8 @ 0x04;
-+    DIM1_BRIGHTNESS: u8 @ 0x05;
-+    Modes(u8)[LED_ADDRESSES] @ 0x06 {
-+        1:0 led1 ?=> LedMode;
-+        3:2 led2 ?=> LedMode;
-+        5:4 led3 ?=> LedMode;
-+        7:6 led4 ?=> LedMode;
++impl<T: RegisterArray> Clone for RegisterArrayLoc<T> {
++    fn clone(&self) -> Self {
++        *self
 +    }
 +}
 +
-+#[derive(Copy, Clone, PartialEq, Eq, Debug, TryFromBytes)]
-+#[repr(u8)]
-+enum LedMode {
-+    Off = 0,
-+    On = 1,
-+    Dim0 = 2,
-+    #[expect(dead_code)]
-+    Dim1 = 3,
-+}
-+
-+impl TryFrom<Bounded<u8, 2>> for LedMode {
-+    type Error = ValidityError<u8, Self>;
-+
-+    fn try_from(value: Bounded<u8, 2>) -> Result<Self, Self::Error> {
-+        try_transmute!(*value)
-+    }
-+}
-+
-+impl From<LedMode> for Bounded<u8, 2> {
-+    fn from(value: LedMode) -> Self {
-+        Self::from_expr(value as u8)
-+    }
-+}
-+
-+#[pin_data]
-+struct LedAddressData {
-+    addr: RegisterArrayLoc<Modes>,
-+    #[pin]
-+    data: Mutex<Modes>,
-+}
-+
-+#[pin_data]
-+struct Led<'bound> {
-+    client: &'bound I2cClient<Bound>,
-+    subleds: KVec<SubLed>,
-+    #[pin]
-+    blink: Mutex<bool>,
-+}
-+
-+struct SubLed {
-+    addr: Arc<LedAddressData>,
-+    id: Bounded<u8, 2>,
-+}
-+
-+kernel::of_device_table! {
-+    OF_TABLE,
-+    <SynologyDiskLedDriver<'_> as i2c::Driver>::IdInfo,
-+    [(of::DeviceId::new(c"synology,disk-leds"), ())]
-+}
-+
-+impl i2c::Driver for SynologyDiskLedDriver<'_> {
-+    type IdInfo = ();
-+    type Data<'bound> = SynologyDiskLedDriver<'bound>;
-+
-+    const OF_ID_TABLE: Option<of::IdTable<Self::IdInfo>> = Some(&OF_TABLE);
-+
-+    fn probe<'bound>(
-+        idev: &'bound I2cClient<Core<'_>>,
-+        _id_info: Option<&'bound Self::IdInfo>,
-+    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-+        let dev = idev.as_ref();
-+
-+        let fwnode = dev.fwnode().ok_or(EINVAL)?;
-+
-+        let io = idev.smbus_io();
-+
-+        let addrs = Self::init(&io, dev)?;
-+
-+        let mut used = [false; LED_COUNT];
-+        let mut subleds_classdev = KVec::with_capacity(2, GFP_KERNEL)?;
-+        let mut subleds;
-+        let mut leds = KVec::new();
-+
-+        for child in fwnode.children() {
-+            subleds_classdev.clear();
-+            subleds = KVec::with_capacity(2, GFP_KERNEL)?;
-+
-+            for (index, color) in child.children().enumerate() {
-+                let reg = usize::try_from(color.property_read::<u32>(c"reg").required_by(dev)?)?;
-+                if reg >= LED_COUNT {
-+                    dev_err!(dev, "{}: property 'reg' is out of bounds\n", *color);
-+                    return Err(EINVAL);
-+                }
-+
-+                if used[reg] {
-+                    dev_err!(
-+                        dev,
-+                        "{}: property 'reg' conflicts with a previous entry\n",
-+                        *color,
-+                    );
-+                    return Err(EINVAL);
-+                }
-+                used[reg] = true;
-+
-+                let color =
-+                    led::Color::try_from(color.property_read::<u32>(c"color").required_by(dev)?)
-+                        .map_err(|_err| {
-+                            dev_err!(dev, "{}: property 'color' is out of bounds\n", *color);
-+                            EINVAL
-+                        })?;
-+                subleds_classdev.push(
-+                    led::MultiColorSubLed::builder(color)
-+                        .initial_intensity(if index == 0 { 1 } else { 0 })
-+                        .build(),
-+                    GFP_KERNEL,
-+                )?;
-+                subleds.push(
-+                    SubLed {
-+                        addr: Arc::clone(&addrs[reg / 4]),
-+                        id: Bounded::from_expr((reg % 4) as u8),
-+                    },
-+                    GFP_KERNEL,
-+                )?;
-+            }
-+            debug_assert_eq!(subleds_classdev.len(), subleds.len());
-+            if subleds_classdev.is_empty() {
-+                dev_err!(dev, "{}: at least one subled is required\n", *child);
-+                return Err(EINVAL);
-+            }
-+
-+            leds.push(
-+                KBox::pin_init(
-+                    led::DeviceBuilder::new()
-+                        .fwnode(Some(child))
-+                        .build_multicolor(
-+                            dev,
-+                            try_pin_init!(Led {
-+                                client: idev,
-+                                subleds,
-+                                blink <- new_mutex!(false),
-+                            }),
-+                            &subleds_classdev,
-+                        ),
-+                    GFP_KERNEL,
-+                )?,
-+                GFP_KERNEL,
-+            )?;
-+        }
-+
-+        io.try_write(MASK, false)
-+            .inspect_err(|err| dev_err!(dev, "Unable to remove led mask: {err:?}\n"))?;
-+
-+        Ok(SynologyDiskLedDriver {
-+            client: idev,
-+            _leds: leds,
-+        })
-+    }
-+}
-+
-+impl SynologyDiskLedDriver<'_> {
-+    #[inline]
-+    fn init(
-+        io: &I2cView<'_, Region<256>>,
-+        dev: &device::Device<Bound>,
-+    ) -> Result<KVec<Arc<LedAddressData>>> {
-+        io.try_write(DIM0_DELAY, 30)
-+            .inspect_err(|err| dev_err!(dev, "Unable to set blink delay: {err:?}\n"))?;
-+
-+        io.try_write(DIM0_BRIGHTNESS, 127)
-+            .inspect_err(|err| dev_err!(dev, "Unable to set blink brightness: {err:?}\n"))?;
-+
-+        let mut addrs = KVec::with_capacity(Modes::SIZE, GFP_KERNEL)?;
-+        for index in 0..Modes::SIZE {
-+            let addr = Modes::at(index);
-+            io.try_write(addr, Modes::zeroed()).inspect_err(|err| {
-+                dev_err!(
-+                    dev,
-+                    "Unable to reset leds at addr {:#2x}: {err:?}\n",
-+                    addr.offset()
-+                )
-+            })?;
-+
-+            addrs.push_within_capacity(Arc::pin_init(
-+                try_pin_init!(LedAddressData {
-+                    addr,
-+                    data <- new_mutex!(Modes::zeroed()),
-+                }),
-+                GFP_KERNEL,
-+            )?)?;
-+        }
-+        Ok(addrs)
-+    }
-+}
-+
-+impl Drop for SynologyDiskLedDriver<'_> {
-+    fn drop(&mut self) {
-+        let _ = self
-+            .client
-+            .smbus_io()
-+            .try_write(MASK, true)
-+            .inspect_err(|err| dev_err!(self.client.as_ref(), "Unable to set led mask: {err:?}\n"));
-+    }
-+}
-+
-+#[vtable]
-+impl led::LedOps for Led<'_> {
-+    type Mode = led::MultiColor;
-+    const BLOCKING: bool = true;
-+    const MAX_BRIGHTNESS: u32 = 1;
-+
-+    fn brightness_set<'bound>(
-+        self: &led::MultiColorDevice<'bound, Self>,
-+        brightness: u32,
-+    ) -> Result<()> {
-+        let mut blink = self.blink.lock();
-+
-+        if brightness == 0 {
-+            *blink = false;
-+        }
-+
-+        self.update_modes(|subled_info| {
-+            if subled_info.brightness() == 0 {
-+                LedMode::Off
-+            } else if *blink {
-+                LedMode::Dim0
-+            } else {
-+                LedMode::On
-+            }
-+        })?;
-+
-+        Ok(())
-+    }
-+
-+    fn blink_set<'bound>(
-+        self: &led::MultiColorDevice<'bound, Self>,
-+        delay_on: &mut usize,
-+        delay_off: &mut usize,
-+    ) -> Result<()> {
-+        let mut blink = self.blink.lock();
-+        if *delay_on == 0 && *delay_off != 0 {
-+            *blink = false;
-+            self.update_modes(|_subled_info| LedMode::Off)?;
-+            return Ok(());
-+        }
-+        if *delay_off == 0 && *delay_on != 0 {
-+            *blink = false;
-+            self.update_modes(|subled_info| {
-+                if subled_info.intensity() == 0 {
-+                    LedMode::Off
-+                } else {
-+                    LedMode::On
-+                }
-+            })?;
-+            return Ok(());
-+        }
-+
-+        *delay_on = 90;
-+        *delay_off = 90;
-+
-+        self.update_modes(|subled_info| {
-+            if subled_info.intensity() == 0 {
-+                LedMode::Off
-+            } else {
-+                LedMode::Dim0
-+            }
-+        })?;
-+        *blink = true;
-+
-+        Ok(())
-+    }
-+}
-+
-+impl Led<'_> {
-+    fn update_modes<F: FnMut(&led::MultiColorSubLed) -> LedMode>(
-+        self: &led::MultiColorDevice<'_, Self>,
-+        mut func: F,
-+    ) -> Result<()> {
-+        let mut guards = core::array::from_fn::<_, LED_ADDRESSES, _>(|_| None);
-+
-+        for (subled, subled_info) in self.subleds.iter().zip(self.subleds()) {
-+            let (_, goal, _) = guards[subled.addr.addr.index()].get_or_insert_with(|| {
-+                let guard = subled.addr.data.lock();
-+                (subled.addr.addr, *guard, guard)
-+            });
-+            let mode = (func)(subled_info);
-+
-+            *goal = match *subled.id {
-+                0 => goal.with_led1(mode),
-+                1 => goal.with_led2(mode),
-+                2 => goal.with_led3(mode),
-+                3 => goal.with_led4(mode),
-+                _ => unreachable!(),
-+            };
-+        }
-+
-+        let io = self.client.smbus_io();
-+        for (addr, goal, mut current) in guards.into_iter().flatten() {
-+            if goal != *current {
-+                io.try_write(addr, goal).inspect_err(|err| {
-+                    dev_err!(
-+                        self.client.as_ref(),
-+                        "failed to write {:#2x}: {err:?}\n",
-+                        addr.offset()
-+                    );
-+                })?;
-+                *current = goal;
-+            }
-+        }
-+        Ok(())
-+    }
-+}
+ /// Trait providing location builders for [`RegisterArray`]s.
+ pub trait Array {
+     /// Returns the location of the register at position `idx`, with build-time validation.
 
 -- 
 2.56.1
