@@ -1,47 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378489;
-	b=ZgeCpd/+VmldB5GKNQs+JVOOr+hmLZNxxyxf/HLWTq48QfkxGwaL7rYBZtKmpdYOPDhq
-	 I2LJURozcu1+OKzBfXzg7FA6u4F4xSlHjS1L4nCX70+IG9+eDoHPT6BC1oU/JkYkHUdZ6
-	 HVLKLzDBHjh0XczAmzZ5BwUpVCiWoZeIz2nCSv8elWwE5bKB71ZAufhM75ekioypKeIue
-	 Ru87/kdmyrf+RwNjVnjnqAnrJMI/Z1uj0p0gSf3DNNdWp/C93uwRzZswj/Fpzxdswviss
-	 d9Mfic/T4U0tWQ5KYbnA5MiosFk5DFUdKPrfRQlhVp0KjXqgthckty5IXhQ4Vnl4weg==
+	t=1796378710;
+	b=5rN5Bwzzna3WqtdObT7Sek3eeJ9Nmqoz92rKOIRDoG4EHygD3/7GhvL7nkgSZB61WOGW
+	 1E087AYj5yJ7XQmWARSLZAbwIWKdPR/WU2vN50CTjR/ice6BHe8Gdy52n/e5Z9vHMwxG+
+	 TUYordHtaT6z6ObLjAiBPCFYuiV52tz5HIGf7jPO2zZXLPSsXUh4jTSquvICG0OJ/Ujoc
+	 o/ZR1vaDuxzhsfo901g/o+5zTWFC+yDuBpgYMLj7wcJr8VKtUv/ilF0WkpeV9CNlRIQ3R
+	 Lo6cpSe2XWLrrCWPp3p68c+WM9U7hTm6QOf1qsMJ6MbodYsfLePp/D4yQ9kgHaV3abw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378489;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378710;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=G8fvQINNirnf3KQ4/p2UTCC40BE+jLVixHHMgadb6As=;
-	b=3IkITdFhYVgeqqDhIycs4gqNAV/P58EKIdrn6XSykzVzpV1Yp17eUVSQAYHbia+ADOIA
-	 0KHfJNO9xzE05CCbHLN2veiQLgunP7Ks7qPwuI+y3mj3MYocIuiBo0ouA8ZDYhUsETgPl
-	 5l3CiC71pZoipEe8eWtb9nLwSWJXYUntkD8kzYVY0iAMzmKlO2SmCknnJAd06+1r80CEC
-	 MBWY1TgwKU4EHL+YXGpz6mRa2GCJKnG695+5pcb7NBjNd36cEWHcyOZx9LfCg6tWU8a0v
-	 IjrhpEGQbCj4Q7pY1uh1pSu3eqbv123BU+nf3nmSZC42R/F/I/XFN5kww9tfSAgNvQg==
+	bh=3njv2UmxERKfKGccFdATqVFLyp6GUWWw6yTxJ9UIYQ8=;
+	b=y1mmV8nY7S9HjdtRukNtymqMe3wHKH/VbWZ7f4ru0bvNDDitx+Szehz47UD/Nrd+fmQT
+	 Hy+eqyLNicetdxk7azSwiI5aRD8DtnxDOwTcF9E/WTY+J942BeBZThjoCvpKZe3eifU1z
+	 50qyyUauiMOP2IgbzGD0ep9qD3lcFPKjTdS/WnAnr2JgH8vDhxReDhFQVXoOfVDNu8gK7
+	 EI4Br9yszm8n38j6B2H0Opmfe2LfQcF0pMrmPeUl5q2t7xMCYfiMkMlOeZPedtYAWK13J
+	 453gRRipJkHOVvqh1lwQitynDuF5c57MSFA+rnr7+xGZtOunJxBtoaTb/cQFaYnt5og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UtP3px/M";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=konsulko.se;
+	spf=none smtp.mailfrom=konsulko.se;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b="Fw/95NEc";
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=YH3PxHTZ;
+	arc=none smtp.remote-ip=46.30.211.244
+Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE8B606A322;
-	Fri,  4 Dec 2026 10:01:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 111E6606A322
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 10:05:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 111E6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtP3px/M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D02E1F000C2;
-	Fri,  4 Dec 2026 10:01:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796378488;
-	bh=G8fvQINNirnf3KQ4/p2UTCC40BE+jLVixHHMgadb6As=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=UtP3px/MzW3j1W9ZzV7Y/VS3ACCgtdCO+NLQfq93ta6OoPmCtT3Xq+pT12mEj13rc
-	 dJNQL3YFIFgII3FGGBLvjfJTqFAohx29SsejnqDs/s1b1keIQN9LuQW4JUuFvKNQaT
-	 zASonUobC8hrjbHxbZ5oMAy5pcFs0KqOJu4ZAO3sPkJI522dM3UQla0FAYvTLPstja
-	 Ax0suoBfzhdGDJL8rL4n+Mnr+GKrD4VUIPHbyP/MLutFTsb5zB2RbwXpl812gkwi7E
-	 VksXz3VASr9i36LD31RyCqRNSrx2F7r7NNwX3FFYifznEKzFAxduiFUw5VwUhDssqL
-	 5rv96EmhEe3rQ==
-Message-ID: <877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
-Date: Fri, 4 Dec 2026 11:01:21 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=Fw/95NEc;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=YH3PxHTZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796378700; x=1796983500;
+	d=konsulko.se; s=rsa2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=3njv2UmxERKfKGccFdATqVFLyp6GUWWw6yTxJ9UIYQ8=;
+	b=Fw/95NEcC2URzTe5HDkvLsP7sW4LU1RLWlKoGXQ/Hd7fSxmSBefcs562B+HKnxKmR40hmjPQFJPlN
+	 HW0uOPemZQeGWO9+k9qfWOSiLUlv60W+vIHH5W/qZC7pLMkhEcM3R7DvT5sFq0pcnxryWM8lU6O4ky
+	 VLGurbgPhDPmCL4QfJnhrXgvAqmPtmU7k4gC34NGad5y2v/3ZoAdfWDdg6oE3qhSRoFdCbsRDhe4CU
+	 r5r6JoZ+a35CtK2uxfH0ni7W8Sy1d9SU3B/8S3NmkiaHcyRlfzMm3eiBMVl59XxHExmzzm/J+1E38U
+	 ZnmD3WTFrxDvGjNlOOF2Ul3jgRGSkZQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796378700; x=1796983500;
+	d=konsulko.se; s=ed2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=3njv2UmxERKfKGccFdATqVFLyp6GUWWw6yTxJ9UIYQ8=;
+	b=YH3PxHTZLh/UJTG+9cLhrax6gSBOqBkOZbNcEdjABan+enDPpjiexzXFxEJWnbRtVwIPkGvZF76vp
+	 1s0eD1MCg==
+X-HalOne-ID: 2490591c-efca-11f1-8cbe-bf243b326965
+Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-114.cust.tele2.se [90.129.126.114])
+	by mailrelay2.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
+	id 2490591c-efca-11f1-8cbe-bf243b326965;
+	Fri, 04 Dec 2026 10:04:59 +0000 (UTC)
+From: Vitaly Wool <vitaly.wool@konsulko.se>
+To: Andreas Hindborg <a.hindborg@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Yury Norov <yury.norov@gmail.com>
+Cc: Burak Emir <burak.emir@gmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Vitaly Wool <vitaly.wool@konsulko.se>
+Subject: [PATCH v2 0/2] rnull: support 64K pages
+Date: Fri,  4 Dec 2026 11:04:27 +0100
+Message-ID: <20261204100429.228456-1-vitaly.wool@konsulko.se>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -51,74 +91,50 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams AS5600
-To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
- Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>,
- David Lechner <dlechner@baylibre.com>, Alice Ryhl <aliceryhl@google.com>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Mark Brown <broonie@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
- linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
- driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com>
- <d644f5de-42e4-481e-a2d6-799f5bd1fb3d@kernel.org>
- <CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 01-Dec-26 18:09, Muchamad Coirul Anwar wrote:
-> On Mon, 30 Nov 2026 at 18:42, Joshua Crofts <crofts@kernel.org> wrote:
->>
->> On 09-Nov-26 16:57, Muchamad Coirul Anwar wrote:
->> >  create mode 100644 drivers/iio/position/as5600.rs
->> >  create mode 100644 rust/kernel/iio.rs
->>
->> How about adding entries to MAINTAINERS for the driver and for the abstraction?
->> Would be good for you to get Cc'd on Rust related stuff for IIO.
-> 
-> Hi Joshua,
-> 
-> That sounds interesting, and I am available to maintain the Rust IIO
-> abstractions and the AS5600 driver, though I am not sure where to add
-> them in MAINTAINERS.
-> 
-> What do the other IIO maintainers think? Maybe they could give some
-> guidance on whether these entries should go under the existing IIO entry
-> or a separate [RUST] section, and whether I should list myself as M: or
-> R:.
+rnull does not build with 64K pages: NullBlockPage keeps the status of
+a page's sectors in a single u64, and a static assertion limits pages
+to 64 sectors, while a 64K page has 128. This also affects other
+architectures with pages larger than 32K.
 
-For the bindings and Rust drivers I'd do something like (only a suggestion):
+Patch 1 adds BitArray, a kernel::bitmap type that stores its bits
+inline, never allocates and dereferences to Bitmap like BitmapVec. Like
+DECLARE_BITMAP() in C, it is declared by its number of bits, with
+bit_array!(nbits). Patch 2 uses it for the status, one bit per sector
+of a page, so that a backing page still needs no extra allocation. This
+also resolves the TODO to use the Rust bitmap.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 02015eaec312..9f4f09dff554 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12983,6 +12983,12 @@ S:     Maintained
- F:     Documentation/devicetree/bindings/iio/multiplexer/io-channel-mux.yaml
- F:     drivers/iio/multiplexer/iio-mux.c
+Changes in v2:
+- BitmapArray is renamed to BitArray, and is declared in bits rather
+  than words, so users no longer depend on the size of usize.
+  bit_array!(nbits) gives the type, and bits_to_longs() is the
+  equivalent of BITS_TO_LONGS(). The number of words is still a second
+  const parameter, as computing it from the number of bits needs
+  generic_const_exprs; new() checks at compile time that the two match.
+  The length is now the declared number of bits, so new() takes no
+  argument and cannot fail.
+- The v1 doc example assumed 64-bit words and failed on 32-bit; the
+  examples now behave the same on 32-bit and 64-bit.
 
-+IIO RUST SUPPORT
-+M:     Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-+S:     Maintained
-+F:     drivers/iio/*/*.rs
-+F:     rust/kernel/iio.rs
-+
- IIO SCMI BASED DRIVER
- M:     Jyoti Bhayana <jbhayana@google.com>
- L:     linux-iio@vger.kernel.org
-@@ -13007,6 +13013,7 @@ F:      drivers/iio/
- F:     drivers/staging/iio/
- F:     include/dt-bindings/iio/
- F:     include/linux/iio/
-+F:     rust/kernel/iio.rs
- F:     tools/iio/
+Each patch builds without warnings on x86_64. On arm64 with
+CONFIG_ARM64_64K_PAGES the series builds without warnings; with patch 1
+alone, rnull still fails its existing 64-sector static assertion, which
+patch 2 removes. 
 
-Shame I don't know Rust, I'd offer to help with maintaining/reviewing this!
+The series is based on rnull-v7.4-rc2 from Andreas' tree [1].
 
+Vitaly Wool (2):
+  rust: bitmap: add BitArray
+  rnull: size the sector status bitmap for any page size
+
+ drivers/block/rnull/disk_storage/page.rs |  44 ++++----
+ rust/kernel/bitmap.rs                    | 129 +++++++++++++++++++++++
+ 2 files changed, 153 insertions(+), 20 deletions(-)
+
+
+base-commit: 9c0fceca4feed5f1056f55abe9c7c70731402776
 -- 
-Kind regards,
-Joshua Crofts
+2.39.5
+
+[1] https://github.com/metaspace/linux
