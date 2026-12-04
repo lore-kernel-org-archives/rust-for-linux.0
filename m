@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403506;
-	b=Uxvssc5xID0sLcGh3zUDuc+iSN3kKAuw4iG7cuoUefHj2x7hlZcxsxH/UiGJo73tQgTw
-	 fER0NIVE2x7T6d3NGHyZmnKVRC5HIrFJZw+fjr6biPvXVjzPjMO/iZJbk9kcBHvPqaEV0
-	 uxKMQM7NGTX6XHc1s+8hnaM2sfxQ9BDKwf2hDuzElqcTLgVTPh76vH40eDttfDV0b0m0F
-	 E5TuUD0wOmSXlSGHA3llzH0dZOH9NWFq95x/PayWC7SR8DmUGswviOt2xNXJRTvnRlmPz
-	 l4WIM8Mrw/GLftQigowOWpR0OAjvWvpv9jGKTcl4YK4EvKvvhyBKAo9CSlDgteUWwTA==
+	t=1796403508;
+	b=v9T9ea0ZP4unxetaQ4XSBilBHj/Nc3LcQ+Qi92umguZY/rViES9ejy3GG/wvDYxjClTj
+	 dfOxcW2uTTBxM4LAASIn59x0bd1tnM60qzV4poy8n6VoWq7i9A0l0EynHDGHXYa77sFc+
+	 1MDj9vLgNRyjL62o+uT0kx5KFaAfQE3VVpiPIDrR83zaFH+Dl0nBBuETwE6vs8jW6ANfd
+	 pfIuL611YHb2Q2t+I/scZE9x24SUO0xBa77XXxqSccaTHzx/aZufpz7iOQ3cbld4jVGRC
+	 xIoA0XxpC1OG3X8GBYoU+pVdyjJT1CLwf/xDWjEFlw4356o3s55RfWf/Ux8DUn6gCqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403508;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
 	 Autocrypt:OpenPGP;
-	bh=IYJJYKSjYrP0RZi62K5VPZIlTsOxwDzjSTyNjhgSgv8=;
-	b=sfgLSpMsTOyezuXQ1YE7KE7Xd8sHaWeR7AoaJs6618CAxnAt8TWsnHFaPUhtzC+lel2C
-	 edhominxY6uDINUnQzS/fHz1QyOLec61vsTUdueBsMSS4z6SvlMaRNAV+viFEqMuKXAcA
-	 V9vrj4T4UtPFE3c1p6fvCf0I+HOFHZ6HDfZt39RvuYieuA+ShSJj+wD8a9Za5HZrnP/nk
-	 VyGv94Wqp8NaZLiuguW9MOGZNHcsS7x7NJZJQpqWDywwS7yFkO+pSQEqT5x5jSlCxVWjP
-	 U7z6eu/Rhk/qqV16fII0h4glhZukJt1KVf1WWyfWb+TwNFg7KrNiVo5iuIqkxj6yHeA==
+	bh=2JO/Motb2GirPcC9hddjrSwtj0PJxjzuXL2/YxkpOUg=;
+	b=Q6BC/0kgyt+14CNjkRrP/shC2FoQDlEl/C/S4memWbc6ChRSYKv1Z+Fp3keqyOBvqUpN
+	 IV1rBhyInViuGYhtAIo2GpZnxSCQcAl91dZVGRER3gLpBHzRNmXBY57llLnX17wljftZX
+	 WDtQWYNjPZywuUmUmSKAwQBSoLeUvisb3MpWxHONzTBCbRvUH08P04BsstfoNExmTubnx
+	 LLnkbv37SoMaxDvsFZ33VaZVWdgrAif3ToF0jnITAww8WXsuJ2AS9gcbW5EIQMOJi+Zao
+	 Xw51JiRoUah+AxpF5VnHJ97PfUciPBvzUQlthyTGtnc5/qaa34mzrn/CEJ32eL4nQ9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=ksWJY7uR;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=Nft2dO5k;
 	arc=none smtp.remote-ip=185.67.36.65
 Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6DBC606A33C
-	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 16:58:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6DBC606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A067606A332
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 16:58:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A067606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=ksWJY7uR
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=Nft2dO5k
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout01.posteo.de (Postfix) with ESMTPS id 33FDA24002F
-	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 17:58:24 +0100 (CET)
+	by mout01.posteo.de (Postfix) with ESMTPS id 107BF24002A
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 17:58:26 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796403504;
-	bh=IYJJYKSjYrP0RZi62K5VPZIlTsOxwDzjSTyNjhgSgv8=;
+	s=1984.8680eb; t=1796403506;
+	bh=2JO/Motb2GirPcC9hddjrSwtj0PJxjzuXL2/YxkpOUg=;
 	h=From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
-	b=ksWJY7uRC4PdBjH0aC4w2Bdi0Bd2Fgi+Gn+BGD/E/gONKftxF/0Ecouep8asGbpCG
-	 FJqcyUjeXxfj1fDlY6ILWL1rv5iG7wqjuYp5zms0FQhJAh8Ec0NaC3hx21CtmNg71/
-	 XTnjkbcrqO6t98cFtRPJUXpbo8Wu2U5rfF65oSPzfgMlSivc5oFMSa0DbdfRTaAOLA
-	 XtSxlYPt/yWAPAqkkt7qRNLEdmm2c7MjJ3SyNluI4Yc1zlmeUb5oAg8tO/n38SQZWL
-	 1TYvFZp78ex6xFPHgZpOCDq24J8hCElYTtMaEQQSfxzKfUOjh7BXd1gOUHiWw5C3NU
-	 9iMWNtqw5x0dw==
+	b=Nft2dO5k3Oqu8lDsogqUR23KzU6Q2IT1+/vRSvxyCfgibEbBO78mbTxG9IAMNrddq
+	 5Fkv/KesOOLezY5mOHrVkrDL944Sy7b02IAoQkp1q9YwAeXkc6Rr6YBIoILWF3Mr7m
+	 Qr+JZ65GXbOU95vfCPVFHPsfn8D2hA5+Mwz+6LjioJNVyADppxERAR7J6+kToi1fVq
+	 MSgLdXaS6pLv6g1g9FRisX9muzEAcF6EFMcQpU/rbdB8cwzin/5PrqMDrKHMdhdeIf
+	 qjEgX6Epcv5KA/7mskOXANSenRY9nJUfX6kPU/KujXNvB78MfOeiCpqkGrFc5iz7R2
+	 wDReZ4+WyAU5g==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgyP90Hmhz6v4F;
-	Fri,  4 Dec 2026 17:58:21 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4jgyPB6m9dz6v56;
+	Fri,  4 Dec 2026 17:58:22 +0100 (CET)
 From: Markus Probst <markus.probst@posteo.de>
-Date: Fri, 04 Dec 2026 16:58:22 +0000
-Subject: [PATCH RESEND v6 1/4] tty: serdev: Add mutex lock
+Date: Fri, 04 Dec 2026 16:58:24 +0000
+Subject: [PATCH RESEND v6 2/4] tty: serdev: Export functions to pause
+ receive_buf callback calls
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -65,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-rust_serdev_probe_refactor-v6-1-0e12b6e6853b@posteo.de>
+Message-Id: <20261204-rust_serdev_probe_refactor-v6-2-0e12b6e6853b@posteo.de>
 References: <20261204-rust_serdev_probe_refactor-v6-0-0e12b6e6853b@posteo.de>
 In-Reply-To: <20261204-rust_serdev_probe_refactor-v6-0-0e12b6e6853b@posteo.de>
 To: Ayush Singh <ayush@beagleboard.org>, Johan Hovold <johan@kernel.org>, 
@@ -88,21 +89,21 @@ To: Ayush Singh <ayush@beagleboard.org>, Johan Hovold <johan@kernel.org>,
 Cc: greybus-dev@lists.linaro.org, linux-serial@vger.kernel.org, 
  rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
  driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5493;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6268;
  i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=nlroOpwgoIkgLKv6whLds/yWA7a+Z/hs3CfwInm5QJo=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEvEp5blzRzejTOlKMvXC6aenby3QWCCk0yK/N
- eYt6te25SuJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxLxKRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9Iq/w/7BS+JMshTrdlVOsElk7PTpEuEENcHLU4
- uPpXHrVGkMGFAzdhLrYTmKpK1GV8tsSDiLWOYP7zGDcbLWsh9aD3xjPibt8/HDgUoDEuNQ0EiNQ
- vLMwjUW18vdYWVQwrVMGB9lmocZ/utt6h6C3WLbN9YNS9y0dhpimjU5xU1uBKWWKPPawnHni/nJ
- oMt5jI6uvOz7nMuxjezvy7/sW5vJJstmGS/YhXkS9ugHtxLQnRaqw4uuqNtvr2HqwacWDFfDNqv
- us28LTww/wQEp/Bg1VccL8EKrYvNwhE8LT97WJB8zy+8TdKV5bg88DKhxFeqFuvcz6H5qMt8vLX
- HnI/JhR3pDi9jHiqHZrFsGj0Z5UiusQctryr4+NjL7wy2UcsOP5RUETw/R5bBVPy9NfHXOo94Dm
- xl/n+HBRW2nESrJ1SeAFB8/WRgqj9z7936hMgpYg/JK5CzGgVI2AewiUf/oCutXCDtlKXfrkmbg
- hZsH3mbVmmZVEAr4oxsXG8C52x59vPxQAPruanQhjNPhxkQ64rIx49wjWQBcDSYZTR7WCQgtLsm
- Iq2QueCzOti88GgkhSYomovu8dM9JXbly7kae9PaAp58YBBaRUKMac91ko5QaNLlj476Ei+P3fm
- 0q7dEUxa5t4/PrgV91sajfJ70oAB191VFdXClBMl9fRT62D92SM8=
+ bh=PKa3wcoCH2wHJkmcs/mXYYpls+IcD7g7mkDOeKBFHEI=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEvEqKCHzXnzkbPYmcyxkx18jQhBiQ/Y/T6Vfp
+ u6AMfQbuIiJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxLxKhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9Jjmw/+Jij7PMgdO/L/bMXmx6wvlUCK2O4rxKq
+ 649Nd1NmFNXRTpak5YMDU1qPr98mloo3lcZXISOEK1aWVqOwF1EYqgQAFS+OyCugm6QDgpwdQmL
+ zyvgINVDKTIwQ4OrzP4hukahfl+KOFUja4/49vD2HhhBAE63RJ9ziUId2Gf3CR9HTp2BVi9sRgL
+ sKe3tX0QXZre+r3TbIMsu9o1KGBF7H9SgiRkLze3/GoMHZZ72bykLxTxj9aVsAnZcYaL+G3aGcH
+ +8BCWsM0Bbw2r5oNNn6hr5vuBeAIUw9UU6CfPEzwFJRAck2bwK5smOInq2xA2OC7pqIhB8nBeTa
+ u358DjV6Tq+CjZA3dpjzIw5gW/dAd9WguOBpxujQhjTcrF8N6AiOC+xdHnxHq2YcXcWN0K57pB4
+ 7NAeKDQyFbsG6ah1ZjcuFuCB5dJrE0Wxf2jtL/fZ2L/KJp0KBj3MD1vROWFpZsJL2cZwAEd9ZUK
+ YGY9tfsaJhmOVuPphvdk/Ob8BfoJ65t9ZOi1x1Ktp054MY9zkhqCjSKuMMKXKoLJ9h++AChx+83
+ oyYv6ALXgVDTlriDERkmRMWx9tmMpF+nE8EDOyPlU4CvBSmp2r/RDCGVAQxa3M9A+4XoElbtiDX
+ 22puKaHCKnWjT2BtzcZdkUSDoLFPVhT6SEPm80wTjS27ZeE4MDtI=
 X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
  fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
 Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
@@ -148,179 +149,187 @@ Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
   aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
 OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-Besides more predictable behaviour, this allows for several hardened
-behaviour changes:
-
-Return -EALREADY in `serdev_device_open` if the device is already open
-instead of causing undefined behaviour.
-
-Allow calling `serdev_device_close`, even if the device is already
-closed instead of causing a null pointer dereference.
-
-If the device is left open by the driver after remove, close it and warn
-instead of leaving it in a invalid state.
+These functions will be used to simply the serdev rust abstraction. It
+also contributes to the fixing of 2 race conditions in the serdev rust
+abstraction.
 
 Signed-off-by: Markus Probst <markus.probst@posteo.de>
 ---
- drivers/tty/serdev/core.c           | 12 +++++++---
- drivers/tty/serdev/serdev-ttyport.c | 44 +++++++++++++++++++++++++++++++------
- include/linux/serdev.h              |  2 +-
- 3 files changed, 47 insertions(+), 11 deletions(-)
+ drivers/tty/serdev/core.c           | 44 ++++++++++++++++++++++++++++++++++++-
+ drivers/tty/serdev/serdev-ttyport.c | 36 ++++++++++++++++++++++++++++++
+ include/linux/serdev.h              |  6 +++++
+ 3 files changed, 85 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/tty/serdev/core.c b/drivers/tty/serdev/core.c
-index 7500efcdfc21..86d9cf8215ed 100644
+index 86d9cf8215ed..ca20304c7b20 100644
 --- a/drivers/tty/serdev/core.c
 +++ b/drivers/tty/serdev/core.c
-@@ -142,6 +142,13 @@ void serdev_device_remove(struct serdev_device *serdev)
- 	struct serdev_controller *ctrl = serdev->ctrl;
- 
- 	device_unregister(&serdev->dev);
-+
-+	/* Warn if driver did not close the serial device. */
-+	if (ctrl->ops->close && ctrl->ops->close(ctrl)) {
-+		dev_WARN(&ctrl->dev, "Child driver did not close the serial device");
-+		pm_runtime_put(&ctrl->dev);
-+	}
-+
- 	ctrl->serdev = NULL;
- }
- EXPORT_SYMBOL_GPL(serdev_device_remove);
-@@ -181,9 +188,8 @@ void serdev_device_close(struct serdev_device *serdev)
- 	if (!ctrl || !ctrl->ops->close)
- 		return;
- 
--	pm_runtime_put(&ctrl->dev);
--
--	ctrl->ops->close(ctrl);
-+	if (ctrl->ops->close(ctrl))
-+		pm_runtime_put(&ctrl->dev);
+@@ -193,6 +193,45 @@ void serdev_device_close(struct serdev_device *serdev)
  }
  EXPORT_SYMBOL_GPL(serdev_device_close);
  
++/**
++ * serdev_device_pause_rx() - pause data receive
++ * @serdev:	serdev device
++ *
++ * Pause calls to receive_buf.
++ *
++ * Note that if a call to receive_buf is currently executed, the function will
++ * sleep until it has finished.
++ */
++void serdev_device_pause_rx(struct serdev_device *serdev)
++{
++	struct serdev_controller *ctrl = serdev->ctrl;
++
++	if (!ctrl || !ctrl->ops->pause_rx)
++		return;
++
++	ctrl->ops->pause_rx(ctrl);
++}
++EXPORT_SYMBOL_GPL(serdev_device_pause_rx);
++
++/**
++ * serdev_device_resume_rx() - resume data receive
++ * @serdev:	serdev device
++ *
++ * Resume calls to receive_buf.
++ *
++ * This can be called even if not paused to ensure data receive is active.
++ */
++void serdev_device_resume_rx(struct serdev_device *serdev)
++{
++	struct serdev_controller *ctrl = serdev->ctrl;
++
++	if (!ctrl || !ctrl->ops->resume_rx)
++		return;
++
++	ctrl->ops->resume_rx(ctrl);
++}
++EXPORT_SYMBOL_GPL(serdev_device_resume_rx);
++
+ static void devm_serdev_device_close(void *serdev)
+ {
+ 	serdev_device_close(serdev);
+@@ -404,6 +443,7 @@ EXPORT_SYMBOL_GPL(serdev_device_break_ctl);
+ static int serdev_drv_probe(struct device *dev)
+ {
+ 	const struct serdev_device_driver *sdrv = to_serdev_device_driver(dev->driver);
++	struct serdev_device *sdev = to_serdev_device(dev);
+ 	int ret;
+ 
+ 	ret = dev_pm_domain_attach(dev, PD_FLAG_ATTACH_POWER_ON |
+@@ -411,7 +451,9 @@ static int serdev_drv_probe(struct device *dev)
+ 	if (ret)
+ 		return ret;
+ 
+-	return sdrv->probe(to_serdev_device(dev));
++	serdev_device_resume_rx(sdev);
++
++	return sdrv->probe(sdev);
+ }
+ 
+ static void serdev_drv_remove(struct device *dev)
 diff --git a/drivers/tty/serdev/serdev-ttyport.c b/drivers/tty/serdev/serdev-ttyport.c
-index b6638f9f40d2..17c18d4b0cb8 100644
+index 17c18d4b0cb8..6e1134976996 100644
 --- a/drivers/tty/serdev/serdev-ttyport.c
 +++ b/drivers/tty/serdev/serdev-ttyport.c
-@@ -16,6 +16,8 @@ struct serport {
- 	struct tty_driver *tty_drv;
- 	int tty_idx;
- 	unsigned long flags;
-+	struct mutex lock; /* lock preventing modification of flags */
-+	struct mutex receive_lock; /* lock preventing execution of serdev_controller_receive_buf */
- };
+@@ -7,8 +7,10 @@
+ #include <linux/tty.h>
+ #include <linux/tty_driver.h>
+ #include <linux/poll.h>
++#include "../tty.h"
  
- /*
-@@ -29,6 +31,8 @@ static size_t ttyport_receive_buf(struct tty_port *port, const u8 *cp,
- 	struct serport *serport = serdev_controller_get_drvdata(ctrl);
- 	size_t ret;
+ #define SERPORT_ACTIVE		1
++#define SERPORT_PAUSE_RX	2
  
-+	guard(mutex)(&serport->receive_lock);
-+
+ struct serport {
+ 	struct tty_port *port;
+@@ -36,6 +38,9 @@ static size_t ttyport_receive_buf(struct tty_port *port, const u8 *cp,
  	if (!test_bit(SERPORT_ACTIVE, &serport->flags))
  		return 0;
  
-@@ -99,14 +103,23 @@ static int ttyport_open(struct serdev_controller *ctrl)
- 	struct ktermios ktermios;
- 	int ret;
- 
-+	mutex_lock(&serport->lock);
++	if (test_bit(SERPORT_PAUSE_RX, &serport->flags))
++		return 0;
 +
-+	if (test_bit(SERPORT_ACTIVE, &serport->flags)) {
-+		ret = -EALREADY;
-+		goto err_flags_unlock;
-+	}
-+
- 	tty = tty_init_dev(serport->tty_drv, serport->tty_idx);
--	if (IS_ERR(tty))
--		return PTR_ERR(tty);
-+	if (IS_ERR(tty)) {
-+		ret = PTR_ERR(tty);
-+		goto err_flags_unlock;
-+	}
- 	serport->tty = tty;
+ 	ret = serdev_controller_receive_buf(ctrl, cp, count);
  
- 	if (!tty->ops->open || !tty->ops->close) {
- 		ret = -ENODEV;
--		goto err_unlock;
-+		goto err_tty_unlock;
- 	}
- 
- 	ret = tty->ops->open(serport->tty, NULL);
-@@ -128,26 +141,38 @@ static int ttyport_open(struct serdev_controller *ctrl)
- 	ktermios.c_cflag |= CLOCAL;
- 	tty_set_termios(tty, &ktermios);
- 
-+	mutex_lock(&serport->receive_lock);
- 	set_bit(SERPORT_ACTIVE, &serport->flags);
-+	mutex_unlock(&serport->receive_lock);
-+
-+	mutex_unlock(&serport->lock);
- 
- 	return 0;
- 
- err_close:
- 	tty->ops->close(tty, NULL);
--err_unlock:
-+err_tty_unlock:
- 	tty_unlock(tty);
- 	tty_release_struct(tty, serport->tty_idx);
- 	serport->tty = NULL;
-+err_flags_unlock:
-+	mutex_unlock(&serport->lock);
- 
- 	return ret;
+ 	dev_WARN_ONCE(&ctrl->dev, ret > count,
+@@ -185,6 +190,35 @@ static bool ttyport_close(struct serdev_controller *ctrl)
+ 	return true;
  }
  
--static void ttyport_close(struct serdev_controller *ctrl)
-+static bool ttyport_close(struct serdev_controller *ctrl)
- {
- 	struct serport *serport = serdev_controller_get_drvdata(ctrl);
--	struct tty_struct *tty = serport->tty;
-+	struct tty_struct *tty;
++static void ttyport_pause_rx(struct serdev_controller *ctrl)
++{
++	struct serport *serport = serdev_controller_get_drvdata(ctrl);
 +
 +	guard(mutex)(&serport->lock);
- 
--	clear_bit(SERPORT_ACTIVE, &serport->flags);
-+	tty = serport->tty;
 +
 +	scoped_guard(mutex, &serport->receive_lock)
-+		if (!__test_and_clear_bit(SERPORT_ACTIVE, &serport->flags))
-+			return false;
- 
- 	tty_lock(tty);
- 	if (tty->ops->close)
-@@ -156,6 +181,8 @@ static void ttyport_close(struct serdev_controller *ctrl)
- 
- 	tty_release_struct(tty, serport->tty_idx);
- 	serport->tty = NULL;
++		set_bit(SERPORT_PAUSE_RX, &serport->flags);
 +
-+	return true;
- }
- 
++	if (test_bit(SERPORT_ACTIVE, &serport->flags))
++		tty_buffer_cancel_work(serport->tty->port);
++}
++
++static void ttyport_resume_rx(struct serdev_controller *ctrl)
++{
++	struct serport *serport = serdev_controller_get_drvdata(ctrl);
++
++	guard(mutex)(&serport->lock);
++
++	if (!test_bit(SERPORT_PAUSE_RX, &serport->flags))
++		return;
++
++	scoped_guard(mutex, &serport->receive_lock)
++		clear_bit(SERPORT_PAUSE_RX, &serport->flags);
++
++	if (test_bit(SERPORT_ACTIVE, &serport->flags))
++		tty_buffer_restart_work(serport->tty->port);
++}
++
  static unsigned int ttyport_set_baudrate(struct serdev_controller *ctrl, unsigned int speed)
-@@ -290,6 +317,9 @@ struct device *serdev_tty_port_register(struct tty_port *port,
- 	port->client_ops = &client_ops;
- 	port->client_data = ctrl;
+ {
+ 	struct serport *serport = serdev_controller_get_drvdata(ctrl);
+@@ -289,6 +323,8 @@ static const struct serdev_controller_ops ctrl_ops = {
+ 	.get_tiocm = ttyport_get_tiocm,
+ 	.set_tiocm = ttyport_set_tiocm,
+ 	.break_ctl = ttyport_break_ctl,
++	.pause_rx = ttyport_pause_rx,
++	.resume_rx = ttyport_resume_rx,
+ };
  
-+	mutex_init(&serport->lock);
-+	mutex_init(&serport->receive_lock);
-+
- 	ret = serdev_controller_add(ctrl);
- 	if (ret)
- 		goto err_reset_data;
+ struct device *serdev_tty_port_register(struct tty_port *port,
 diff --git a/include/linux/serdev.h b/include/linux/serdev.h
-index b6c3d957ec15..0f4e81c0950d 100644
+index 0f4e81c0950d..02773554e759 100644
 --- a/include/linux/serdev.h
 +++ b/include/linux/serdev.h
-@@ -81,7 +81,7 @@ struct serdev_controller_ops {
- 	ssize_t (*write_buf)(struct serdev_controller *, const u8 *, size_t);
- 	void (*write_flush)(struct serdev_controller *);
- 	int (*open)(struct serdev_controller *);
--	void (*close)(struct serdev_controller *);
-+	bool (*close)(struct serdev_controller *);
- 	void (*set_flow_control)(struct serdev_controller *, bool);
- 	int (*set_parity)(struct serdev_controller *, enum serdev_parity);
- 	unsigned int (*set_baudrate)(struct serdev_controller *, unsigned int);
+@@ -89,6 +89,8 @@ struct serdev_controller_ops {
+ 	int (*get_tiocm)(struct serdev_controller *);
+ 	int (*set_tiocm)(struct serdev_controller *, unsigned int, unsigned int);
+ 	int (*break_ctl)(struct serdev_controller *ctrl, unsigned int break_state);
++	void (*pause_rx)(struct serdev_controller *ctrl);
++	void (*resume_rx)(struct serdev_controller *ctrl);
+ };
+ 
+ /**
+@@ -194,6 +196,8 @@ static inline size_t serdev_controller_receive_buf(struct serdev_controller *ctr
+ int serdev_device_open(struct serdev_device *);
+ void serdev_device_close(struct serdev_device *);
+ int devm_serdev_device_open(struct device *, struct serdev_device *);
++void serdev_device_pause_rx(struct serdev_device *serdev);
++void serdev_device_resume_rx(struct serdev_device *serdev);
+ unsigned int serdev_device_set_baudrate(struct serdev_device *, unsigned int);
+ void serdev_device_set_flow_control(struct serdev_device *, bool);
+ int serdev_device_write_buf(struct serdev_device *, const u8 *, size_t);
+@@ -233,6 +237,8 @@ static inline int serdev_device_open(struct serdev_device *sdev)
+ 	return -ENODEV;
+ }
+ static inline void serdev_device_close(struct serdev_device *sdev) {}
++static inline void serdev_device_pause_rx(struct serdev_device *serdev) {}
++static inline void serdev_device_resume_rx(struct serdev_device *serdev) {}
+ static inline unsigned int serdev_device_set_baudrate(struct serdev_device *sdev, unsigned int baudrate)
+ {
+ 	return 0;
 
 -- 
 2.56.1
