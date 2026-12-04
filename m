@@ -1,55 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391564;
-	b=nCv23UBmqddDDaPh2NiojzVdU/lCfvtlZd7BOUvvALgotBGvMVVPGyxFgkHGEOOVF278
-	 hKHtPOzqsYZXcOQGragqurjdxA/669rMKLDN4lXqynvcgcOkt5cscDTglvV7Nes0sKD3N
-	 im3XQLMQBgTxV0mb2boGm548+Pz5nHE3pBnW5qwME5RG1DWSuVSDmRY/PZFOX5JxY3pVH
-	 4vU74+SwwQSwUkLcBammgADBGwJRipPHGU4Iuih+HwZ9K0w3RbGX9kAc53NujkntVy3Zr
-	 5r5MwgvMoTlW2Q54+iQmfqBkNLyE+TI+fTAKaoRnS6rniI0TJ2Qeq8r11RvUpnMqKLg==
+	t=1796391775;
+	b=4RoVR1FUeAvKH6W0TUDOVh7eBp5kcxfeMxfzz2Rk2nNFCjUibbl+QnzMh8OOG1lPcuCZ
+	 hnkQplj6H87c6rLXFS6BCm7MFzHQfxBMy7/3M6nJrbg5PdZXGo7IzQvNeEWbWuneCGsnW
+	 Mfe9yHlPwL7w6m50rjjv4KRBQszhBZUG0eDRwyVTaWDJloxcGpWFgweVh7zMNj47VzCc1
+	 fby8JXaH9M1BgmnQIFDWoXyyD1UgdRwb1k2DfWmQVUi878kG2uR5MK+UBoIFUcAKvz0OK
+	 OU01j4hCM2SxY+d7qD4XJ8QTwoCMfYXFcziSRQyn7b3K7YcjLwr+mfcLKbU2G3S6rwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391564;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Q3ARW25kDe9Vx5UigfscKrFbTzamikPuhpewtgRfzFQ=;
-	b=3NgjDS+x+1lDFnzdfK+D0dKo3V4ElPJifT+64F6g5st/w8skT3PHFiO+0kzZiSwJk5Nh
-	 u+edUscTgRIVSaN2kXKERoxNRBH4LbVqbk40CyuGE0xgh7qmffSW5vD8BgLmFV2kyrcxl
-	 v6sMUhVS5Vt/MfVwUpXOr8IDLRPUA05VqEgrkN85Gt0caT10H3gIqHVHxJyc5dZzkOBhM
-	 CCesBO1WRXg+Etqx00SYBBOoLTX8NhWRp3w1k5VI1QHr2edHxVFlfRfPweuURNtTtfCRO
-	 xWy5TjSGj4RIKQ9FHbT9lC623xz4j1RdhVk4i9SGVWRPsSU3Xj795LfGjZM/Qa1hemw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391775;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP;
+	bh=g3qFtlKMe/QqsvJSMTDSD5ocr/qpK4AMJO2zoY68RMY=;
+	b=nUBmeF3ttRXaittFX6ymRHnTOIuddsWt+tYLuKxD/MlGRDfKRsuJEVO4Xd3Fy4fy7C7r
+	 FeHjQyOXM0J8h1KKuIFsNHPzQKLVX832ydq2pXQbnUXKfQo/agXmN5LXKqk1T2yLwJEap
+	 UA2F+RZKdNNGMlH3+kWo+2nODnSYqdF1902y5gQO7q7SbQI6iER35uWqap2JP1nfrCo+y
+	 Iol1jqN2G8nHnAKMWjWkf+2qxkDp+U+vXnxrxI+WFK04MLabaxbn4jEz45sAboc7kxo2k
+	 285+cGErCpO/zCLobKXEl6FtFL5KBBN8u3FVEy7eaWr1uw8W/Vql1myNB8NkexDUCig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFdTGcHf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=C3C8UMAF;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D3F606A322;
-	Fri,  4 Dec 2026 13:39:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1877606A32C
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 13:42:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1877606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFdTGcHf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFEE31F000C2;
-	Fri,  4 Dec 2026 13:39:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796391564;
-	bh=Q3ARW25kDe9Vx5UigfscKrFbTzamikPuhpewtgRfzFQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=bFdTGcHf0uI/vescP9bcyNiFnMTwy7t3/jIW1jBe2Rb4gQlIQqAzfcy9LfbjGb3yI
-	 jjJt5fJsCBwp5sJCnjPz3Wj4koQHmo57SrdamL+Oe2SPuypEG4KJmOCOP3+UDnu4yL
-	 A1kVWQdsEyQK+mziMfiIqZMUPmQAc7sCNEymvlXk1D2HYvJQ1L5lPs1/b1yiMjJPAB
-	 UpV/IRLJzxJAF4gU6Tj3EjFUUx+kl/VU3GiFzdLWrzokTO9HeqlwY3WXESnBHbSiEc
-	 bH/Rm0J62oqum1xwHoApea0W3dDWTnQT0cp4Sjh4dFQLY62fQgvOBhvFjwcZgXkmIf
-	 HVtjkbVwnrPZw==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Shengqiang Zeng <poilandgginchi@gmail.com>, Jens Axboe <axboe@kernel.dk>
-Cc: Boqun Feng <boqun@kernel.org>, Yingjie Wang <x-professor@outlook.com>,
- linux-block@vger.kernel.org, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] rnull: reject device size overflow
-In-Reply-To: <20261204094213.2149164-1-poilandgginchi@gmail.com>
-References: <L7GePTQrBqxYMnMfFQVg-AF2X-IgMeP-354uGDGNcy1dmMQKeALW6dqAac8P34TXe2xkjV8kuEqzpeNz8-slJg==@protonmail.internalid>
- <20261204094213.2149164-1-poilandgginchi@gmail.com>
-Date: Fri, 04 Dec 2026 14:39:14 +0100
-Message-ID: <8733sd6u7x.fsf@t14s.mail-host-address-is-not-set>
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=C3C8UMAF
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 96654240107
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 14:42:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796391768;
+	bh=g3qFtlKMe/QqsvJSMTDSD5ocr/qpK4AMJO2zoY68RMY=;
+	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP:From;
+	b=C3C8UMAF4IAqt6aqDT+kDbpTRWFRjHr09dj7gF7WoKOWHBSBT9Z9QuMlcbpAU4vBz
+	 oV+26tZd/NvPXliYHzZd30TK80Y9wqQoJs13y9ZJHEWkGsR2Hx5RD+pbmyo73F5PPy
+	 7iVFedk98XaBkp1VGvWJkjcghkIq+Ak11XUjTBtmojVnzWL1uMnPTaZqf5XI4oBWty
+	 xaIVd4eWhJCs/tGOr3sPMh1IJNrteIXp1WiAhgE2C7RHRzG1tiCxV1WS5CQRpTqOFK
+	 OfositKQlzu5NQHI7eO0SnjSBzKWU/ROlxycKO86vOOfzcDYPlVNFrVehPMYMYozNX
+	 6cNghCK7+w7aA==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jgt3T1Xvbz6twP;
+	Fri,  4 Dec 2026 14:42:45 +0100 (CET)
+Message-ID: <f5071a8c84dc809d69f40de9d89aa53bc1b62982.camel@posteo.de>
+Subject: Re: [PATCH v2 3/4] rust: io: Implement Copy for RegisterArrayLoc
+From: Markus Probst <markus.probst@posteo.de>
+To: Gary Guo <gary@garyguo.net>, Lee Jones <lee@kernel.org>, Pavel Machek	
+ <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring	
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
+ <conor+dt@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng	
+ <boqun@kernel.org>, =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	
+ <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas
+ Hindborg	 <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ Trevor Gross	 <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida	 <daniel.almeida@collabora.com>, Tamir Duberstein
+ <tamird@kernel.org>,  Alexandre Courbot <acourbot@nvidia.com>, Onur
+ =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	driver-core@lists.linux.dev
+Date: Fri, 04 Dec 2026 13:42:47 +0000
+In-Reply-To: <DNBZNA8SMG01.238PO153HCTZ6@garyguo.net>
+References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
+	 <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
+	 <DNBZNA8SMG01.238PO153HCTZ6@garyguo.net>
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+ keydata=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
+ jfGillcaQOqFZ3WwVqyzG1BUfTow==
+Content-Type: multipart/signed; micalg="pgp-sha256";
+	protocol="application/pgp-signature"; boundary="=-WVlb4opRq7kJnddc2PNU"
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -59,143 +127,52 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+
+
+--=-WVlb4opRq7kJnddc2PNU
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-"Shengqiang Zeng" <poilandgginchi@gmail.com> writes:
+On Fri, 2026-12-04 at 13:38 +0000, Gary Guo wrote:
+> On Fri Dec 4, 2026 at 12:21 PM GMT, Markus Probst wrote:
+> > This allows storing `RegisterArrayLoc` and using it multiple times.
+> >=20
+> > Derive is not possible, as it would introduce the unnecessary `T: Copy`
+> > bound.
+> >=20
+> > Signed-off-by: Markus Probst <markus.probst@posteo.de>
+>=20
+> It's already in linux-next but I think it's via drm-rust-next tree.
+>=20
+> Best,
+> Gary
+Thanks for the info.
+I will drop the patch.
 
-> The configfs size attribute accepts any u64 value in MiB.
-> NullBlkDevice::new() converts it to a count of 512-byte sectors with
-> capacity_mib << (20 - SECTOR_SHIFT). Bits shifted out of the u64 are
-> silently discarded, so 2^53 MiB becomes zero sectors and 2^53 + 1 MiB
-> becomes 2048 sectors. Smaller values can also exceed
-> BLK_DEV_MAX_SECTORS and are clamped by set_capacity().
->
-> Reject sizes above BLK_DEV_MAX_SECTORS / SECTORS_PER_MIB in the
-> configfs store before updating the saved size. Also use checked_mul()
-> and check the resulting sector count in NullBlkDevice::new(),
-> returning -EINVAL if either limit is exceeded. Validate capacity before
-> allocating the tag set or queue data. This prevents a device from being
-> created with a wrapped or clamped capacity.
->
-> Apply the same overflow and capacity bounds proposed for C null_blk
-> in the linked patch by Yingjie Wang.
->
-> Fixes: d969d504bc13 ("rnull: enable configuration via `configfs`")
-> Link: https://lore.kernel.org/all/20261201140214.346038-1-x-professor@out=
-look.com/
-> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+Thanks
+- Markus Probst
 
-Overall looks good to me.
+--=-WVlb4opRq7kJnddc2PNU
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
 
-Please make sure to address the relevant maintainers:
+-----BEGIN PGP SIGNATURE-----
 
-  git format-patch -1 --stdout HEAD | scripts/get_maintainer.pl --norolesta=
-ts
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsSw1QbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSKgQP/3Jt3goC4o/MBYVWOmuF
+jJrZRurhdYCcafo4fzDr6DbnkqQ0xGf9JIuFMlFwsBocW4CgFFMw5+MRdhLmbOQH
+hsVLVneO6n3M6GT/mWeX1F6z78X7I0A+VDCoWDtpVgnmIjCyfyNYpvxQ2hfnxnor
+TYIyDZ06kzRCdm/eoSM2KuWR28MyeowE/Bf7xdQo6EXzUfsLu5gs1Em/JLNyDVfD
+ZNI3rM9WUeP9MsRHhvxGawKHy/kFETudsazqg7mQP8w4wH2+6sTW2WFFVSPNrLkG
+9VZHB4mhUC9ScQxJaqQrPjcQYTK/d7RLmd7wKraszGFMDdO8yLWpP0l9XrzVugJw
+ELNf1TZrxXY8Llqp7ilhLWQeW2ABzoYRBp/HbfSR+7TjHD9KRUXle0kJE7Z8CFtG
+mMQxlJc2+iGepEYvJ6QsYQ7myoc+CkfZ2rN/X58aj3R/QVpOrF3zvlvzkYxSxUOD
+ri+QI4Rcj9Y5yo+vy6jCxEYlyIJG/S0Gp358qGnrwLOEn1xlk6X53L1tyLLB3A+S
+uthlonYMbcaWw20elzF5GcOMxDS5JrJJAgTVLo9ZIfR8uZHiNuVew6Umbjw8m7IE
+xuK5mdX/b4HwurHro8Dnb8+PaSNSYIjC3I5lsBbMSEsNgeJo5NL7l1nwPvoYK+cv
+QDIorlNMi7t2FFvV6VWd7tmF
+=s1WB
+-----END PGP SIGNATURE-----
 
-  Jens Axboe <axboe@kernel.dk>
-  Andreas Hindborg <a.hindborg@kernel.org>
-  Boqun Feng <boqun@kernel.org>
-  Miguel Ojeda <ojeda@kernel.org>
-  Gary Guo <gary@garyguo.net>
-  "Bj=C3=B6rn Roy Baron" <bjorn3_gh@protonmail.com>
-  Benno Lossin <lossin@kernel.org>
-  Alice Ryhl <aliceryhl@google.com>
-  Trevor Gross <tmgross@umich.edu>
-  Danilo Krummrich <dakr@kernel.org>
-  Daniel Almeida <daniel.almeida@collabora.com>
-  Tamir Duberstein <tamird@kernel.org>
-  Alexandre Courbot <acourbot@nvidia.com>
-  "Onur =C3=96zkan" <work@onurozkan.dev>
-  Asahi Lina <lina+kernel@asahilina.net>
-  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-  Thomas Zimmermann <tzimmermann@suse.de>
-  Zhi Wang <zhiw@nvidia.com>
-  Joel Fernandes <joelagnelf@nvidia.com>
-  Carlos Llamas <cmllamas@google.com>
-  linux-block@vger.kernel.org
-  linux-kernel@vger.kernel.org
-  rust-for-linux@vger.kernel.org
-
-Or just use b4 for sending patches, that is much simpler [1].
-
-> ---
-> Changes in v2:
-> - Move MAX_SECTORS and SECTORS_PER_MIB to rust/kernel/block.rs (Andreas).
-> - Define MAX_SECTORS from the C BLK_DEV_MAX_SECTORS macro. Move the
->   macro to include/linux/blkdev.h and add a bindgen constant helper.
-> - Use the shared block-layer constants in rnull.
->
-> v1: https://lore.kernel.org/all/20261203115742.384873-1-poilandgginchi@gm=
-ail.com/
->
-> Applied with git am --whitespace=3Derror on v7.4-rc5 (fe6ff8d5d675).
-> Build-tested rust/kernel.o, drivers/block/rnull/rnull.o and block/genhd.o
-> on x86_64 with LLVM=3D1, CONFIG_RUST=3Dy and CONFIG_BLK_DEV_RUST_NULL=3Dy.
-> The standalone capacity conversion model passes all nine tests.
->
->  block/blk.h                     |  1 -
->  drivers/block/rnull/configfs.rs |  9 +++++++++
->  drivers/block/rnull/rnull.rs    | 14 +++++++++++++-
->  include/linux/blkdev.h          |  2 ++
->  rust/bindings/bindings_helper.h |  1 +
->  rust/kernel/block.rs            |  6 ++++++
->  6 files changed, 31 insertions(+), 2 deletions(-)
->
-> diff --git a/block/blk.h b/block/blk.h
-> index 105fff157bfb..13fa24aa05ea 100644
-> --- a/block/blk.h
-> +++ b/block/blk.h
-> @@ -23,7 +23,6 @@ struct elv_change_ctx;
->   */
->  #define BLK_DEF_MAX_SECTORS_CAP	(SZ_4M >> SECTOR_SHIFT)
->
-> -#define	BLK_DEV_MAX_SECTORS	(LLONG_MAX >> 9)
->  #define	BLK_MIN_SEGMENT_SIZE	4096
->
->  /* Max future timer expiry for timeouts */
-> diff --git a/drivers/block/rnull/configfs.rs b/drivers/block/rnull/config=
-fs.rs
-> index 34ef96fa125f..65bf87f96b1a 100644
-> --- a/drivers/block/rnull/configfs.rs
-> +++ b/drivers/block/rnull/configfs.rs
-> @@ -247,6 +247,15 @@ impl configfs::AttributeOperations<3> for DeviceConf=
-ig {
->          let text =3D core::str::from_utf8(page)?.trim();
->          let value =3D text.parse::<u64>().map_err(|_| EINVAL)?;
->
-> +        // `NullBlkDevice::new()` converts MiB to 512-byte sectors by
-> +        // multiplying by `SECTORS_PER_MIB`. Reject values that would ov=
-erflow
-> +        // that conversion, or that exceed the maximum block device capa=
-city,
-> +        // instead of letting the device be created with a silently trun=
-cated
-> +        // or clamped capacity.
-> +        if value > super::MAX_CAPACITY_MIB {
-> +            return Err(EINVAL);
-> +        }
-> +
->          guard.capacity_mib =3D value;
->          Ok(())
->      }
-> diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
-> index 13048cea8bb0..6d28192ddd3c 100644
-> --- a/drivers/block/rnull/rnull.rs
-> +++ b/drivers/block/rnull/rnull.rs
-> @@ -51,6 +51,9 @@ impl kernel::InPlaceModule for NullBlkModule {
->
->  struct NullBlkDevice;
->
-> +/// Maximum capacity in MiB that does not exceed [`block::MAX_SECTORS`].
-> +pub(crate) const MAX_CAPACITY_MIB: u64 =3D block::MAX_SECTORS / block::S=
-ECTORS_PER_MIB;
-
-Can you move this constant to configfs.rs where it is used and then do
-not export it?
-
-Best regards,
-Andreas Hindborg
-
-[1] https://b4.docs.kernel.org/en/latest/
-
+--=-WVlb4opRq7kJnddc2PNU--
