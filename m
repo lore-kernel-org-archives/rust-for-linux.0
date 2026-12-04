@@ -1,75 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344390;
-	b=HEy2EzQfM/HAM5NBuCImWEMjb+FXZ4CG1AB7BxTb1zYhWwluGm0yUDliBlr/5GdWWQlC
-	 k3NicassQvqMjhsy63MJWQKGuEdtdQlhVBEjJxDKZXfGUsZM/FcM5ytlLuh7f+7CIpdN7
-	 Qxz8QmMOpbxtMIbzNcKYay6zRU5X7QHaHfodUxrkxvZaNAWFkJg3QVOvPc0NPydb74Fnt
-	 OgdkYl3iHxI1ufwkkj7BmuHaneTRwqL1WFI9wON3hgFb53Mu3YUE5Ko7eS+5Lu6BrQMca
-	 LS/eMRcYvob1Irp3JqpfVLlyrmATESbKDsSvA4kPeCkqLrahChl1B2xcpHx5B2kww3g==
+	t=1796346506;
+	b=VapjAypQc/lujFqHzDlqs6q0Zxui2D3PJTvsj1EhihBqwoIufSIyQQj8mo6ErKNQIFeB
+	 aJ7pu2pBdp9QYsNFx5Rip+RXMxOlWiCkLQnnhsCaISNsiC4FD5lXuJLp5f/1Altf6TYEI
+	 fo2cv4Nj6EC+wQF6QqIz92rjgxNv/efpQxxbHuLxTB0ni71B/qdGjhabi8V4GHpVrSb88
+	 gS4NPmTn6PSJM0+WqXLFSaqrbv4LHALjhG+D0BF0xK5loJaWgmyC1bS7qAxvDyjq770q1
+	 imQmUjLgq2ap2t1Kd7fm+Zcr4Pcm5N1TptMd7Kp/zpqmok1KhTO6fDTLNBuwOqWZNzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346506;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=1alnwo6KniN+LFyeSCZs4LvDUiF4QcLbIT5VKZkRiNU=;
-	b=zcU8iHmbBSo7GEQahkiZ/ENBDVoTG7VGoJH0DQkzacsBkqfUg//x/At3esRrF3EwsNm0
-	 2YggOPUD49424D6AnBkTHvQ5IkS8H+bmCBhPLRpj1NFlE8voY30NzCt6pu3o5W+fPbBHP
-	 iBTcBNNV20tD2XAaEHEptpNYMGBsoKlGAytcQ75vcRENKKq5gq1roHD03iel2VFC1h4ZQ
-	 gMT+fGS/M7IQJTnzXyvw8V3Xjtg32fIcNwuREZ0DpPwq9fyn8XfvomwaWaWaN/LqsQusJ
-	 7Wk2q2g+91sE/bO7+EUe9D6/8+MIp+K9nCrziY6c9BWLBHGRTAS8Ny4wi/oyS2cbrtA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1lF9cv805vjOLRqLUbeTIQ94WIicHnGJ10hpN4CyWnk=;
+	b=kB7KSHTfRQI0R0ilus7ial2/tG5QsDCfCsPendDwdRR4cdftO9lLC+BBahggmSXmTqvD
+	 1E72AaiZw0l7jjpYnwxPxPEL8moqxlaaVXnRq/7guu2LPFkZ/GSw0kwexYHT6jBdWaMjo
+	 TSuViSbPK9Heu6sHN6XE958hPzdFbCDvE420ZAYwE4JpRFcxZQ+iVouNKx3C1MUpaLGkp
+	 2WG2ZHWcyoEe/1WZYhFHvmDdwrcz19Wli1Bd0YW0D1HXfmyrJjIFGlhk9WmrruKmQ9SoO
+	 ib5MjPsDGSv/0g4sztLd4Ii0xij5+2CNWWYIRFoQleX30ARw2FeNZeB4L7IWo33sdCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m2sZXfB4;
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	dmarc=pass header.from=uci.edu;
+	spf=pass smtp.mailfrom=uci.edu;
+	dkim=pass header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=EsdJYc4i;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30CC606A6B8
-	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 00:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B30CC606A6B8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC0C606A322
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 01:08:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC0C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uci.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uci.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m2sZXfB4
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd5fd34fee0so253613a12.3
-        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 16:33:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=EsdJYc4i
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3866a784546so532761eec.0
+        for <rust-for-linux@vger.kernel.org>; Thu, 03 Dec 2026 17:08:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796344389; x=1796949189; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1alnwo6KniN+LFyeSCZs4LvDUiF4QcLbIT5VKZkRiNU=;
-        b=m2sZXfB4QqiQqGBczm/Xtuqxe4xtCrK1mT7JYnfxSexYhtpNGxdyLpcwdRF3DOSAtv
-         m2D3diyd10O44ktedqD1d0utrpFFdmrPLXriF+xAVDGigxQfm3p6CpE11VCjPPUO1Eij
-         tyx+1ugQWm5TpB+xKDOzugVzVnq3TBVh7QfDgJmwlxbQuAwc+IpT5DUDZI7hvmm766oh
-         YL8LWmI7quQth+od/tkSrFc2f3y5GaPdzC8RBDbRVi5TCK30JMaKKYF/EZI12ut1rDQB
-         7yGVhKsaE8bWmt0jejkCF1yGNvneILlrciXoKXOBc/HS6mkhq34AWlqLi13pmPB6yxCq
-         b1ow==
+        d=uci.edu; s=google; t=1796346504; x=1796951304; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1lF9cv805vjOLRqLUbeTIQ94WIicHnGJ10hpN4CyWnk=;
+        b=EsdJYc4i+F8Ub7i/7NJNr24+3okZi3B7eIYkrqIM8BtIBF+2UUhy0Jyu4zGOE7v/FU
+         dD/8OOsDaIr5vqgqJvz9wYwvW3r+Eg1516+YYWdRVnZK8JzibmJWcmZbgzsMrNWCm5AY
+         T+efG2IqhnApWAZIg2vltyoWWr1+aG0d5/tSRE3Ettc+DHVO5n8Jqck/ovKoNEy7Suac
+         sT6/jI/KOvv+pbYkDiCjg54yaVIZYV2wTYWq/DUyGCpXWGus6VjX3dn/w19GbB1JxxqX
+         47N3rF3XLQ1S8o1ounB0StSwZWUB+CwGM4pOd5XkYfKori5XD5BcoG3tK7t6oZlPEy1Q
+         aaxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796344389; x=1796949189;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796346504; x=1796951304;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1alnwo6KniN+LFyeSCZs4LvDUiF4QcLbIT5VKZkRiNU=;
-        b=I6gOP4KUnqn7tScoYoZHRpvrstANuP5taab2tP5Kh8KV0FEcLX6FTbliaoTZZGY4Aq
-         fBwq7mLTeOsYFHs72d2Oxlw9LPZONQH+0sIwCSZlOG6B4U4Bt4JnXsf2Ue4CGEkznmg2
-         XhQIQRAg3o/B6sE8xXtmA7yS0kF5ZZ6sC53xTyEULZE/kEh9MbmAN/XEj0UMJDKdgdQK
-         f4X7qa9lmcTVNhDFcpUzj66Gxpv1kjaaypzafs6z4Ily+pj4hFMds1trA/vg8L4oCACH
-         tmyNIqbleOnCY2/KApFpjRrMM1aRV3opb9LMbg/ER7+Bc5jyOI1L9qT3jr97Cp8N7gan
-         7Qxw==
-X-Forwarded-Encrypted: i=1; AL+hErGW32oC2kSh109SaeNLKBcbOu3TbLgsd5Yjc8kZozgKHdVH9Kqn95SRGiJL5AYTmMrLL8WAc2DMFc47pN6UZw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/f4qhUzkN+8D5mbIJsXX8Q7hMyQQyHmm/EVFXKIuHXaDPvNn6
-	9Wgye/q09EEd2cbavXhMkm28WfHkBFuphgTjEv3qaBQyHhjurOk3rj8BdS9WE2E5de9hBvl8ewA
-	INP1kxc9ncg==
-X-Received: from plhz24.prod.google.com ([2002:a17:902:d9d8:b0:2eb:337a:cac])
- (user=grahalt job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:1111:b0:2f0:ea76:1a19
- with SMTP id d9443c01a7336-2f1ba203259mr2167315ad.54.1796344388658; Thu, 03
- Dec 2026 16:33:08 -0800 (PST)
-Date: Fri, 04 Dec 2026 00:32:49 +0000
-In-Reply-To: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
+        bh=1lF9cv805vjOLRqLUbeTIQ94WIicHnGJ10hpN4CyWnk=;
+        b=GZe+NMtAERQ/zEmQ2HAU2WtO14TC7AIvTcrHUNkBK6yNIiDLj/Xou007//SuJG/3uP
+         BijzxlCEAo/s8D4pJsb+IqU46a6nStstAoS/B9jf3WvvTWyV5AVGt8H5i89gEpJO1Cg+
+         UYCL1b+hn8hS8B/nfcWoXwNSG4OTzH/k77/gwM5bb1EWP3Do37rNfl3g5D6B7ov9ypoA
+         DkGopzJk2dCFwA44BtGOo94T8bz50yZQF1Ui018WIRNGCwFLqHcvyuZLhuzilJ1BpLUW
+         c5M5Ie/iChLtQ0BLTBqfk3ZnejWOAXKuJ88Aj5dqkImo8PsPRs6tRNTnujlhYEwOjbdu
+         ICCA==
+X-Forwarded-Encrypted: i=1; AL+hErG9EozFBpkIn7gN0zDtZHQUc/UplB0H4SyCdk+iok/zuIdrc31Xwi/+UlcWeuz8QtxrBqqta7ZgI0loLQqP4A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z82HOWkVBQFltWg+zQthx6IfDU7RnTUvSgr/Bh3OrJaO11XPPKS
+	17kyRA6sqvKTc/Kh1+rpiclwZ7Z8yBUBXdbw5TB5X5/5VmHIIO2Z+OVTsst2PJBIsG4=
+X-Gm-Gg: AZFdTZdUi3ymCZNXNcqq8PK7CeLZVezlCwZYFkMPxm/HYUtTiaiJujLL4tjX7HuX0vw
+	SFbVaFVtuLEosHa+4ttvrCrf1WmZYTFfyhI3w0bq3Zma6jsXC1L4HvvdoG3zIQ89nrejhELg7c4
+	wFBSVeAE+nUVDMGx/V9WXKKfuyOCcC9oV/8q86oZM9e/QRiMgSpTMP67skYeuzDifOObXTIFzLx
+	VFCndFYNnxRnkUnYJzNqW4574EzVHLDbWGkS8Y3zGK25wMqZavqKeHZqAtx2VrCwjs+0TElk1z5
+	iWw2fZ32fJqy/2bdoHKywB7DqFF2jUABYvgcJX4K5FLjwOojH43s1TcHWehckzSHPNGPsyA8Vsf
+	45XnH2Lnehd30afioTw3aaVtyq7R3WQUf/r+x4YRyZmWjOVLbn4GtqZcojre3IFk/qMM5lNTYfG
+	sqwIJcwqamW9PuVf0w6N6F2EQrKkm+V1DW3ZV25qVPSBUpFqC9iAAtA91RLWo86rKS6aBO98ej0
+	J5gUPnKkeqB9OvO/w7hY3/0ERCIez9gpeg5DuF28bigI0wMZ9gr+5msN6lMcfAf1pK5s6K/s5Or
+	4qT9mKjQQIk+R+oJ7QVtoZFj1V2IEtmSv4DKWBl6M336CWYHeB3kT2LJ6X9PVyjkneO0qZt7meZ
+	yT/gHLSIjahEcCQ==
+X-Received: by 2002:a05:7300:cf87:b0:385:4608:5679 with SMTP id 5a478bee46e88-3875217d82fmr450824eec.40.1796346504416;
+        Thu, 03 Dec 2026 17:08:24 -0800 (PST)
+Received: from guest1.. (charm.ics.uci.edu. [128.195.4.118])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-387521bb368sm1914910eec.10.2026.12.03.17.08.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 17:08:24 -0800 (PST)
+From: Priya Bala Govindasamy <pgovind2@uci.edu>
+To: rafael@kernel.org,
+	viresh.kumar@linaro.org,
+	ojeda@kernel.org,
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
+	dakr@kernel.org,
+	daniel.almeida@collabora.com,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev,
+	nm@ti.com,
+	sboyd@kernel.org,
+	zhongqiu.han@oss.qualcomm.com
+Cc: linux-pm@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	ardalan@uci.edu,
+	zhiyunq@cs.ucr.edu,
+	dzueck@uci.edu,
+	pgovind2@uci.edu
+Subject: [PATCH v2] rust: cpufreq: Add `Send` and `Sync` bounds for `Driver::PData`
+Date: Fri,  4 Dec 2026 01:08:23 +0000
+Message-Id: <20261204010823.10596-1-pgovind2@uci.edu>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -78,571 +115,103 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
-X-Developer-Key: i=grahalt@google.com; a=ed25519; pk=Fdl8UB2iAFT3+RcdOulskhAYycOow7vcBsXiopOEuZQ=
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344384; l=16308;
- i=grahalt@google.com; s=20261202; h=from:subject:message-id;
- bh=dImEYZM0pmdpezR+LTKqE4s1zjHlOIQMAM2uod2wi5w=; b=bBXAlevL5LbLwAfjyPPwri6o9MWr9pItyVMbdJNvlcqM4cBaNAkH2z2r9gF80bPi6s6Lxc6yu
- DH1uHkwzNEzDnfoQKaXQVzHeOYfZb/OA8UF3yJBvLSYQix0xErXLwgN
-X-Mailer: b4 0.14.3
-Message-ID: <20261204-rust-binder-thread-spindown-v1-4-8702c42d4437@google.com>
-Subject: [PATCH 4/4] selftests/binderfs: add idle timeout tests
-From: Nicholas Giunta <grahalt@google.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>, 
-	Alice Ryhl <aliceryhl@google.com>, 
-	"=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?=" <arve@android.com>, Todd Kjos <tkjos@android.com>, 
-	Christian Brauner <brauner@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	Miguel Ojeda <ojeda@kernel.org>, Shuah Khan <shuah@kernel.org>
-Cc: Lyude Paul <lyude@redhat.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	"=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, 
-	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, linux-kernel@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-api@vger.kernel.org, Nicholas Giunta <grahalt@google.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Add kselftest coverage under FIXTURE(binderfs_idle) for Rust binder's
-per-process idle thread timeout support (BINDER_SET_IDLE_TIMEOUT and
-BR_FINISHED):
+`Driver::PData` is required to implement `ForeignOwnable`, but
+currently is not required to implement `Send` and `Sync`. Driver
+callbacks can obtain shared references to `PData` via Policy::data()
+and these callbacks could occur concurrently on different threads.
+Additionally, `PData` can be moved across threads through `init_callback`
+and `exit_callback` which transfer ownership to and from the C cpufreq
+core. Therefore, `PData`, a type which may not implement `Send` or `Sync`,
+could be accessed from different threads.
 
-- ioctl_and_default_disabled: verify a fresh binder fd defaults to
-  timeout=0 (disabled), validate BINDER_SET_IDLE_TIMEOUT argument bounds
-  (-1 and INT64_MIN return EINVAL; INT64_MAX, 100, and 0 succeed), and
-  verify resetting 100 -> 0 disables spin-down at runtime.
-- spindown_and_respawn: verify BC_ENTER_LOOPER threads remain immune
-  even with a peer in ready_threads, BC_REGISTER_LOOPER threads spin
-  down with BR_FINISHED (without BR_SPAWN_LOOPER), and BINDER_THREAD_EXIT
-  decrements started_thread_count so subsequent cycles spawn fresh
-  looper threads.
-- sole_ready_thread: verify the last remaining thread in ready_threads
-  defers its idle timeout until a peer joins (then exits with
-  BR_FINISHED), delivers BR_TRANSACTION rather than BR_FINISHED when
-  woken by incoming work, and stays alive when BINDER_SET_IDLE_TIMEOUT(0)
-  disables spin-down before a peer joins.
+This is a soundness issue and no known failure is currently
+triggered by any in-tree users.
 
-Probe BINDER_SET_IDLE_TIMEOUT(0) on a throwaway fd during fixture setup
-so the tests skip cleanly on kernels without idle timeout support.
+Fix this by requiring that `Driver::PData` implement `Send` and `Sync`.
+Additionally, for rcpufreq_dt, remove the unused `CpumaskVar` and implement
+`Send` and `Sync` for `FreqTable`.
 
-Assisted-by: Gemini
-Signed-off-by: Nicholas Giunta <grahalt@google.com>
+Fixes: 6ebdd7c93177 ("rust: cpufreq: Extend abstractions for policy and driver ops")
+Reported-by: Dylan Zueck <dzueck@uci.edu>
+Signed-off-by: Priya Bala Govindasamy <pgovind2@uci.edu>
 ---
- .../selftests/filesystems/binderfs/binderfs_test.c | 487 +++++++++++++++++++++
- 1 file changed, 487 insertions(+)
+This issue was detected by FerroLens, an LLM-assisted analysis tool.
 
-diff --git a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
-index 7059bc9d25bd..39510117e395 100644
---- a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
-+++ b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
-@@ -6,13 +6,16 @@
- #include <pthread.h>
- #include <sched.h>
- #include <stdbool.h>
-+#include <stdint.h>
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
- #include <sys/fsuid.h>
- #include <sys/ioctl.h>
-+#include <sys/mman.h>
- #include <sys/mount.h>
- #include <sys/stat.h>
-+#include <sys/syscall.h>
- #include <sys/sysinfo.h>
- #include <sys/types.h>
- #include <unistd.h>
-@@ -431,4 +434,488 @@ TEST(binderfs_test_unprivileged)
- 	__do_binderfs_test(_metadata);
+Changes since v1:
+ - Add `Send` and `Sync` bounds for `Driver::PData` instead of just `Send`.
+ - Implement `Sync` for `FreqTable`.
+
+Link to v1: https://lore.kernel.org/all/10e19c83b81a221cfe2f01b3756e530b9742bf84.1796073594.git.pgovind2@uci.edu/
+
+ drivers/cpufreq/rcpufreq_dt.rs |  2 --
+ rust/kernel/cpufreq.rs         | 10 +++++++---
+ rust/kernel/opp.rs             |  9 +++++++++
+ 3 files changed, 16 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/cpufreq/rcpufreq_dt.rs b/drivers/cpufreq/rcpufreq_dt.rs
+index 2b1f18b7a1e7..0479f6d3ade7 100644
+--- a/drivers/cpufreq/rcpufreq_dt.rs
++++ b/drivers/cpufreq/rcpufreq_dt.rs
+@@ -45,7 +45,6 @@ fn find_supply_names(dev: &Device, cpu: cpu::CpuId) -> Option<KVec<CString>> {
+ struct CPUFreqDTDevice {
+     opp_table: opp::Table,
+     freq_table: opp::FreqTable,
+-    _mask: CpumaskVar,
+     _token: Option<opp::ConfigToken>,
+     _clk: Clk,
  }
+@@ -146,7 +145,6 @@ fn init(policy: &mut cpufreq::Policy) -> Result<Self::PData> {
+             CPUFreqDTDevice {
+                 opp_table,
+                 freq_table,
+-                _mask: mask,
+                 _token: token,
+                 _clk: clk,
+             },
+diff --git a/rust/kernel/cpufreq.rs b/rust/kernel/cpufreq.rs
+index f31671129c98..2a65dafc5f23 100644
+--- a/rust/kernel/cpufreq.rs
++++ b/rust/kernel/cpufreq.rs
+@@ -746,9 +746,13 @@ pub trait Driver {
  
-+#define BINDER_MMAP_SIZE (128 * 1024)
-+
-+enum {
-+	BR_SEEN_SPAWN    = 1,
-+	BR_SEEN_FINISHED = 2,
-+	BR_SEEN_TXN      = 4,
-+	BR_SEEN_COMPLETE = 8,
-+};
-+
-+struct looper_worker {
-+	int fd;
-+	__u32 cmd;
-+	int tid;
-+	int done;
-+	int seen;
-+};
-+
-+static int binder_wr(int fd, const void *wbuf, size_t wlen,
-+		     void *rbuf, size_t rlen)
-+{
-+	struct binder_write_read bwr = {
-+		.write_buffer = (binder_uintptr_t)(uintptr_t)wbuf,
-+		.write_size = wlen,
-+		.read_buffer = (binder_uintptr_t)(uintptr_t)rbuf,
-+		.read_size = rlen,
-+	};
-+	int ret;
-+
-+	do {
-+		ret = ioctl(fd, BINDER_WRITE_READ, &bwr);
-+	} while (ret < 0 && errno == EINTR);
-+
-+	return ret < 0 ? -1 : (int)bwr.read_consumed;
-+}
-+
-+static int binder_parse_read(const __u8 *buf, int len,
-+			     binder_uintptr_t *txn_buf)
-+{
-+	size_t off = 0;
-+	int seen = 0;
-+
-+	if (len < 0)
-+		return -1;
-+
-+	while (off + sizeof(__u32) <= (size_t)len) {
-+		__u32 cmd;
-+
-+		memcpy(&cmd, buf + off, sizeof(cmd));
-+		off += sizeof(cmd);
-+		if (cmd == BR_NOOP) {
-+			continue;
-+		} else if (cmd == BR_TRANSACTION_COMPLETE) {
-+			seen |= BR_SEEN_COMPLETE;
-+		} else if (cmd == BR_SPAWN_LOOPER) {
-+			seen |= BR_SEEN_SPAWN;
-+		} else if (cmd == BR_FINISHED) {
-+			seen |= BR_SEEN_FINISHED;
-+		} else if (cmd == BR_TRANSACTION) {
-+			struct binder_transaction_data tr;
-+
-+			if (off + sizeof(tr) > (size_t)len)
-+				return -1;
-+			memcpy(&tr, buf + off, sizeof(tr));
-+			off += sizeof(tr);
-+			if (txn_buf)
-+				*txn_buf = tr.data.ptr.buffer;
-+			seen |= BR_SEEN_TXN;
-+		} else {
-+			return -1;
-+		}
-+	}
-+
-+	return off == (size_t)len ? seen : -1;
-+}
-+
-+static int binder_free_buffer(int fd, binder_uintptr_t ptr)
-+{
-+	__u32 cmd = BC_FREE_BUFFER;
-+	__u8 buf[sizeof(cmd) + sizeof(ptr)];
-+
-+	memcpy(buf, &cmd, sizeof(cmd));
-+	memcpy(buf + sizeof(cmd), &ptr, sizeof(ptr));
-+	return binder_wr(fd, buf, sizeof(buf), NULL, 0);
-+}
-+
-+static int binder_send_oneway(int cfd)
-+{
-+	__u32 cmd = BC_TRANSACTION;
-+	struct binder_transaction_data txn = { .flags = TF_ONE_WAY };
-+	__u8 wbuf[sizeof(cmd) + sizeof(txn)], rbuf[128];
-+	int n, seen;
-+
-+	memcpy(wbuf, &cmd, sizeof(cmd));
-+	memcpy(wbuf + sizeof(cmd), &txn, sizeof(txn));
-+	n = binder_wr(cfd, wbuf, sizeof(wbuf), rbuf, sizeof(rbuf));
-+	seen = binder_parse_read(rbuf, n, NULL);
-+	return (seen > 0 && (seen & BR_SEEN_COMPLETE)) ? 0 : -1;
-+}
-+
-+static int binder_trigger_spawn(int sfd, int cfd)
-+{
-+	__u8 rbuf[512];
-+	binder_uintptr_t txn_buf = 0;
-+	int n, seen;
-+
-+	if (binder_send_oneway(cfd) < 0)
-+		return -1;
-+	n = binder_wr(sfd, NULL, 0, rbuf, sizeof(rbuf));
-+	seen = binder_parse_read(rbuf, n, &txn_buf);
-+	if (seen < 0 || !(seen & BR_SEEN_SPAWN))
-+		return -1;
-+	if ((seen & BR_SEEN_TXN) && binder_free_buffer(sfd, txn_buf) < 0)
-+		return -1;
-+	return 0;
-+}
-+
-+static void *looper_worker_fn(void *arg)
-+{
-+	struct looper_worker *w = arg;
-+	__u8 rbuf[512];
-+	binder_uintptr_t txn_buf = 0;
-+	__u32 exit_cmd = BC_EXIT_LOOPER;
-+	__s32 zero = 0;
-+	int n, seen;
-+
-+	__atomic_store_n(&w->tid, (int)syscall(SYS_gettid), __ATOMIC_RELEASE);
-+	n = binder_wr(w->fd, &w->cmd, sizeof(w->cmd), rbuf, sizeof(rbuf));
-+
-+	seen = binder_parse_read(rbuf, n, &txn_buf);
-+	if (seen > 0 && (seen & BR_SEEN_TXN) &&
-+	    binder_free_buffer(w->fd, txn_buf) < 0)
-+		seen = -1;
-+	if (binder_wr(w->fd, &exit_cmd, sizeof(exit_cmd), NULL, 0) < 0 ||
-+	    ioctl(w->fd, BINDER_THREAD_EXIT, &zero) < 0)
-+		seen = -1;
-+
-+	w->seen = seen;
-+	__atomic_store_n(&w->done, 1, __ATOMIC_RELEASE);
-+	return NULL;
-+}
-+
-+static int proc_read_file(const char *path, char *buf, size_t len)
-+{
-+	int pfd;
-+	ssize_t n;
-+
-+	pfd = open(path, O_RDONLY | O_CLOEXEC);
-+	if (pfd < 0)
-+		return -1;
-+	do {
-+		n = read(pfd, buf, len - 1);
-+	} while (n < 0 && errno == EINTR);
-+	close(pfd);
-+	if (n < 0)
-+		return -1;
-+	buf[n] = '\0';
-+	return (int)n;
-+}
-+
-+static int looper_start(pthread_t *thr, struct looper_worker *w,
-+			int fd, __u32 cmd)
-+{
-+	char wpath[64], spath[64], buf[256], *p;
-+	int i, tid, n;
-+
-+	memset(w, 0, sizeof(*w));
-+	w->fd = fd;
-+	w->cmd = cmd;
-+	if (pthread_create(thr, NULL, looper_worker_fn, w) != 0)
-+		return -1;
-+
-+	for (i = 0; i < 5000; i++) {
-+		tid = __atomic_load_n(&w->tid, __ATOMIC_ACQUIRE);
-+		if (tid || __atomic_load_n(&w->done, __ATOMIC_ACQUIRE))
-+			break;
-+		usleep(1000);
-+	}
-+	if (__atomic_load_n(&w->done, __ATOMIC_ACQUIRE))
-+		return 0;
-+	if (!tid)
-+		return -1;
-+
-+	snprintf(wpath, sizeof(wpath), "/proc/self/task/%d/wchan", tid);
-+	snprintf(spath, sizeof(spath), "/proc/self/task/%d/stat", tid);
-+	for (i = 0; i < 5000; i++) {
-+		if (__atomic_load_n(&w->done, __ATOMIC_ACQUIRE))
-+			return 0;
-+		n = proc_read_file(wpath, buf, sizeof(buf));
-+		if (n > 0) {
-+			if (strcmp(buf, "rust_binder_wait") == 0)
-+				return 0;
-+			if (strcmp(buf, "0") == 0 || strstr(buf, "futex")) {
-+				usleep(1000);
-+				continue;
-+			}
-+		}
-+		n = proc_read_file(spath, buf, sizeof(buf));
-+		if (n < 0)
-+			return __atomic_load_n(&w->done, __ATOMIC_ACQUIRE) ? 0 : -1;
-+		p = strrchr(buf, ')');
-+		if (p && p[1] == ' ' && p[2] == 'S')
-+			return 0;
-+		usleep(1000);
-+	}
-+	return -1;
-+}
-+
-+static int looper_join(pthread_t thr, struct looper_worker *w)
-+{
-+	int i;
-+
-+	for (i = 0; i < 5000; i++) {
-+		if (__atomic_load_n(&w->done, __ATOMIC_ACQUIRE))
-+			return pthread_join(thr, NULL);
-+		usleep(1000);
-+	}
-+	return -1;
-+}
-+
-+struct binderfs_idle_ctx {
-+	char mntpt[sizeof(P_tmpdir "/binderfs_XXXXXX")];
-+	int sfd;
-+	int cfd;
-+	void *smap;
-+};
-+
-+FIXTURE(binderfs_idle) {
-+	struct binderfs_idle_ctx ctx;
-+};
-+
-+static void idle_cleanup(struct binderfs_idle_ctx *ctx)
-+{
-+	if (ctx->cfd >= 0) {
-+		close(ctx->cfd);
-+		ctx->cfd = -1;
-+	}
-+	if (ctx->smap && ctx->smap != MAP_FAILED) {
-+		munmap(ctx->smap, BINDER_MMAP_SIZE);
-+		ctx->smap = MAP_FAILED;
-+	}
-+	if (ctx->sfd >= 0) {
-+		close(ctx->sfd);
-+		ctx->sfd = -1;
-+	}
-+	binderfs_umount(ctx->mntpt);
-+}
-+
-+FIXTURE_SETUP(binderfs_idle)
-+{
-+	char path[sizeof(self->ctx.mntpt) + 1 + BINDERFS_MAX_NAME];
-+	__u32 max_threads = 1, enter = BC_ENTER_LOOPER;
-+	__s64 probe_timeout = 0;
-+	__s32 zero = 0;
-+	int probe_fd, ret;
-+
-+	self->ctx.mntpt[0] = '\0';
-+	self->ctx.sfd = -1;
-+	self->ctx.cfd = -1;
-+	self->ctx.smap = MAP_FAILED;
-+
-+	if (geteuid() != 0) {
-+		ret = enter_userns();
-+		if (ret < 0)
-+			SKIP(return, "enter_userns() unsupported: %s",
-+			     strerror(-ret));
-+	}
-+
-+	change_mountns(_metadata);
-+
-+	ret = binderfs_mount(self->ctx.mntpt, sizeof(self->ctx.mntpt));
-+	if (ret == -ENODEV)
-+		SKIP(return, "binderfs missing");
-+	ASSERT_EQ(ret, 0);
-+
-+	ASSERT_EQ(binderfs_add_device(self->ctx.mntpt, "my-binder", NULL), 0) {
-+		idle_cleanup(&self->ctx);
-+	}
-+
-+	snprintf(path, sizeof(path), "%s/my-binder", self->ctx.mntpt);
-+
-+	/* Probe ioctl on a throwaway fd so sfd keeps its default timeout. */
-+	probe_fd = open(path, O_RDWR | O_CLOEXEC);
-+	ASSERT_GE(probe_fd, 0) {
-+		idle_cleanup(&self->ctx);
-+	}
-+	ret = ioctl(probe_fd, BINDER_SET_IDLE_TIMEOUT, &probe_timeout);
-+	if (ret < 0 && (errno == EINVAL || errno == ENOTTY)) {
-+		close(probe_fd);
-+		idle_cleanup(&self->ctx);
-+		SKIP(return, "BINDER_SET_IDLE_TIMEOUT not supported");
-+	}
-+	close(probe_fd);
-+	ASSERT_EQ(ret, 0) {
-+		idle_cleanup(&self->ctx);
-+	}
-+
-+	self->ctx.sfd = open(path, O_RDWR | O_CLOEXEC);
-+	ASSERT_GE(self->ctx.sfd, 0) {
-+		idle_cleanup(&self->ctx);
-+	}
-+	self->ctx.smap = mmap(NULL, BINDER_MMAP_SIZE, PROT_READ, MAP_PRIVATE,
-+			      self->ctx.sfd, 0);
-+	ASSERT_NE(self->ctx.smap, MAP_FAILED) {
-+		idle_cleanup(&self->ctx);
-+	}
-+	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_MAX_THREADS, &max_threads), 0) {
-+		idle_cleanup(&self->ctx);
-+	}
-+	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_CONTEXT_MGR, &zero), 0) {
-+		idle_cleanup(&self->ctx);
-+	}
-+	ASSERT_GE(binder_wr(self->ctx.sfd, &enter, sizeof(enter), NULL, 0), 0) {
-+		idle_cleanup(&self->ctx);
-+	}
-+
-+	self->ctx.cfd = open(path, O_RDWR | O_CLOEXEC);
-+	ASSERT_GE(self->ctx.cfd, 0) {
-+		idle_cleanup(&self->ctx);
-+	}
-+	ASSERT_EQ(binder_trigger_spawn(self->ctx.sfd, self->ctx.cfd), 0) {
-+		idle_cleanup(&self->ctx);
-+	}
-+}
-+
-+FIXTURE_TEARDOWN(binderfs_idle)
-+{
-+	idle_cleanup(&self->ctx);
-+}
-+
-+static void assert_no_spindown(struct __test_metadata *_metadata,
-+			       int sfd, int cfd, useconds_t wait_us,
-+			       bool *spawned)
-+{
-+	struct looper_worker w_reg, w_enter;
-+	pthread_t t_reg, t_enter;
-+
-+	ASSERT_EQ(looper_start(&t_reg, &w_reg, sfd, BC_REGISTER_LOOPER), 0);
-+	ASSERT_EQ(looper_start(&t_enter, &w_enter, sfd, BC_ENTER_LOOPER), 0);
-+
-+	usleep(wait_us);
-+	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
-+	EXPECT_FALSE(__atomic_load_n(&w_enter.done, __ATOMIC_ACQUIRE));
-+
-+	ASSERT_EQ(binder_send_oneway(cfd), 0);
-+	ASSERT_EQ(binder_send_oneway(cfd), 0);
-+	ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
-+	ASSERT_EQ(looper_join(t_enter, &w_enter), 0);
-+
-+	EXPECT_GT(w_reg.seen, 0);
-+	EXPECT_EQ(w_reg.seen & (BR_SEEN_TXN | BR_SEEN_FINISHED), BR_SEEN_TXN);
-+	EXPECT_GT(w_enter.seen, 0);
-+	EXPECT_EQ(w_enter.seen & (BR_SEEN_TXN | BR_SEEN_FINISHED), BR_SEEN_TXN);
-+
-+	if (spawned)
-+		*spawned = (w_reg.seen > 0 && (w_reg.seen & BR_SEEN_SPAWN)) ||
-+			   (w_enter.seen > 0 && (w_enter.seen & BR_SEEN_SPAWN));
-+}
-+
-+TEST_F(binderfs_idle, ioctl_and_default_disabled)
-+{
-+	bool spawned = false;
-+	__s64 timeout;
-+
-+	/* Default timeout is disabled (0); verify idle threads stay parked. */
-+	assert_no_spindown(_metadata, self->ctx.sfd, self->ctx.cfd, 600 * 1000,
-+			   &spawned);
-+
-+	timeout = -1;
-+	EXPECT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+
-+	timeout = INT64_MIN;
-+	EXPECT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+
-+	timeout = INT64_MAX;
-+	EXPECT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
-+
-+	timeout = 100;
-+	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
-+
-+	/* Resetting 100 -> 0 must disable spin-down at runtime. */
-+	timeout = 0;
-+	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
-+	if (!spawned)
-+		ASSERT_EQ(binder_trigger_spawn(self->ctx.sfd, self->ctx.cfd), 0);
-+	assert_no_spindown(_metadata, self->ctx.sfd, self->ctx.cfd, 250 * 1000,
-+			   NULL);
-+}
-+
-+TEST_F(binderfs_idle, spindown_and_respawn)
-+{
-+	__s64 timeout = 100;
-+	int cycle;
-+
-+	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
-+
-+	/*
-+	 * Two cycles with max_threads=1 prove:
-+	 * 1. BC_ENTER_LOOPER is immune even with a peer (lead-wait on cycle 0
-+	 *    would trigger deferred timeout + BR_FINISHED on w_reg arrival if
-+	 *    Entered could time out).
-+	 * 2. BC_REGISTER_LOOPER exits with BR_FINISHED (no BR_SPAWN_LOOPER).
-+	 * 3. BINDER_THREAD_EXIT decrements started_thread_count so waking
-+	 *    w_enter emits a fresh BR_SPAWN_LOOPER for the next cycle.
-+	 */
-+	for (cycle = 0; cycle < 2; cycle++) {
-+		struct looper_worker w_enter, w_reg;
-+		pthread_t t_enter, t_reg;
-+
-+		ASSERT_EQ(looper_start(&t_enter, &w_enter, self->ctx.sfd,
-+				       BC_ENTER_LOOPER), 0);
-+		if (cycle == 0)
-+			usleep(200 * 1000);
-+		ASSERT_EQ(looper_start(&t_reg, &w_reg, self->ctx.sfd,
-+				       BC_REGISTER_LOOPER), 0);
-+
-+		ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
-+		EXPECT_EQ(w_reg.seen, BR_SEEN_FINISHED);
-+		EXPECT_FALSE(__atomic_load_n(&w_enter.done, __ATOMIC_ACQUIRE));
-+
-+		ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
-+		ASSERT_EQ(looper_join(t_enter, &w_enter), 0);
-+		EXPECT_EQ(w_enter.seen, BR_SEEN_TXN | BR_SEEN_SPAWN);
-+	}
-+}
-+
-+TEST_F(binderfs_idle, sole_ready_thread)
-+{
-+	struct looper_worker w_reg, w_enter;
-+	pthread_t t_reg, t_enter;
-+	__s64 timeout = 100;
-+
-+	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
-+
-+	/* Sole ready thread defers timeout, then exits once a peer joins. */
-+	ASSERT_EQ(looper_start(&t_reg, &w_reg, self->ctx.sfd,
-+			       BC_REGISTER_LOOPER), 0);
-+	usleep(250 * 1000);
-+	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
-+
-+	ASSERT_EQ(looper_start(&t_enter, &w_enter, self->ctx.sfd,
-+			       BC_ENTER_LOOPER), 0);
-+	ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
-+	EXPECT_EQ(w_reg.seen, BR_SEEN_FINISHED);
-+
-+	ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
-+	ASSERT_EQ(looper_join(t_enter, &w_enter), 0);
-+	EXPECT_EQ(w_enter.seen, BR_SEEN_TXN | BR_SEEN_SPAWN);
-+
-+	/* Deferred timeout woken by work delivers BR_TRANSACTION, not BR_FINISHED. */
-+	ASSERT_EQ(looper_start(&t_reg, &w_reg, self->ctx.sfd,
-+			       BC_REGISTER_LOOPER), 0);
-+	usleep(250 * 1000);
-+	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
-+
-+	ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
-+	ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
-+	EXPECT_EQ(w_reg.seen, BR_SEEN_TXN);
-+
-+	/* Disabling timeout while deferred prevents BR_FINISHED when a peer joins. */
-+	ASSERT_EQ(binder_trigger_spawn(self->ctx.sfd, self->ctx.cfd), 0);
-+	ASSERT_EQ(looper_start(&t_reg, &w_reg, self->ctx.sfd,
-+			       BC_REGISTER_LOOPER), 0);
-+	usleep(250 * 1000);
-+	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
-+
-+	timeout = 0;
-+	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
-+	ASSERT_EQ(looper_start(&t_enter, &w_enter, self->ctx.sfd,
-+			       BC_ENTER_LOOPER), 0);
-+	usleep(150 * 1000);
-+	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
-+
-+	ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
-+	ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
-+	ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
-+	ASSERT_EQ(looper_join(t_enter, &w_enter), 0);
-+	EXPECT_GT(w_reg.seen, 0);
-+	EXPECT_EQ(w_reg.seen & (BR_SEEN_TXN | BR_SEEN_FINISHED), BR_SEEN_TXN);
-+	EXPECT_GT(w_enter.seen, 0);
-+	EXPECT_EQ(w_enter.seen & (BR_SEEN_TXN | BR_SEEN_FINISHED), BR_SEEN_TXN);
-+}
-+
- TEST_HARNESS_MAIN
-
+     /// Policy specific data.
+     ///
+-    /// Require that `PData` implements `ForeignOwnable`. We guarantee to never move the underlying
+-    /// wrapped data structure.
+-    type PData: ForeignOwnable;
++    /// Require that `PData` implements `ForeignOwnable` so that ownership can be transferred
++    /// to the C `cpufreq_policy`.
++    /// Require that `PData` implements `Send` and `Sync` because `PData` may be accessed
++    /// from multiple threads concurrently.
++    /// We guarantee to never move the underlying wrapped data structure while it is owned
++    /// by the C `cpufreq_policy`.
++    type PData: ForeignOwnable + Send + Sync;
+ 
+     /// Driver's `init` callback.
+     fn init(policy: &mut Policy) -> Result<Self::PData>;
+diff --git a/rust/kernel/opp.rs b/rust/kernel/opp.rs
+index 62e44676125d..5d35a3433d1a 100644
+--- a/rust/kernel/opp.rs
++++ b/rust/kernel/opp.rs
+@@ -35,6 +35,15 @@ pub struct FreqTable {
+         ptr: *mut bindings::cpufreq_frequency_table,
+     }
+ 
++    // SAFETY: `FreqTable` owns the allocation referenced by `ptr`. The allocation
++    // may be freed from any thread.
++    // `dev` is an `ARef<Device>`, which is `Send`.
++    unsafe impl Send for FreqTable {}
++
++    // SAFETY: The allocation referenced by `ptr` remains alive while `FreqTable` is borrowed.
++    // `dev` is `Sync`. Safe access to shared references of `FreqTable` does not permit writes.
++    unsafe impl Sync for FreqTable {}
++
+     impl FreqTable {
+         /// Creates a new instance of [`FreqTable`] from [`Table`].
+         pub(crate) fn new(table: &Table) -> Result<Self> {
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.34.1
 
