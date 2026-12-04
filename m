@@ -1,97 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382314;
-	b=teFcUepXLi8xhMVQqrt8X8onL6Qe04JLEgzqgLCm2zPVvvHhdDZOdzd2IKOUOl3PAA7j
-	 vQTWzm6rgcu3Ljo7IUCMBrGNjTTWF/nDkr1vO6f/d6wHeiw1L7F3p9JOQSuWOBxyGrrxI
-	 bjYLc8Ht19F8ehnrJraRqI/4UMLQZUvJlLBFN8dWVRJX6dzWUyk+eq9+cGxRbDnNSbO7z
-	 Kwtcrs3jHAVfEMO8AerFDxZ0Vxy1fOd7IgcyxnneM50EinxK9+s3e1rQTsI9oElVbz1MS
-	 eG89DUQ0CmQ399bogBv9xswwi5+awIQ4iSNYFyFw14yR3+XnE7uvUsfRDxvKMUm7N+A==
+	t=1796384517;
+	b=F9sujgEROyf9MuLc3FsP3oTjkdTPXBvEoTceadInFwgTm+pcWUC085gyVe1qYTTo9FCQ
+	 wY6eolEtaL79w97vp0MHwytUxsli3jEQb3XS7WGM8Mk9DO6jxHBIU1yQJsf+f4BeV7PtH
+	 gONigztiRK1vtOGrBQUXITlPQH60A0SMicGCZXYIFhQF0rQa+c9NRfETLNg+Zj4AGlbGg
+	 dtNv0IqCFpmv+ilqfm9rwli+737BmQ/0zBuKXcs4zu6mmzlhUzBR5NBivs8yBN+JxYZyY
+	 525GhmrHtpn3/I6wWhzSb0KnAKwvInM7XVsonq+2l2YNSpHgc0pkK4766TwTmp7icHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382314;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=b7uJ6bjiiet+N1srp0KJajBHAc4PrBRWpaRdX6nAzxA=;
-	b=RggnLRaN3KGkeFNsVBxkrkJNI7Eo2mA5FcBWDy4ijPsiMpKGUZrMwbAFGtZ0yk5lbvlV
-	 dcfWNSMNLrTcAayuA4bLwPPVDcqRLNJYjxHg+5vaDNITiIu3ZMnAYIg3C4OmxTskxNGA3
-	 JAPQu1FG8OKqLCY8aN6jzsbQ81oG8CCDtlPhkwttVsxtHEXbGFEMpHqH46/T4c2k2aWzr
-	 Ue5VNplSWMmxKjGz5YvtJ0cY+gTFyKHavhcejjYOXt44MbSLymGkiVDpzWSNxSVHhhGhu
-	 aVjqdH+mkrMFaXfyCOLJ8I1723+qqlz6ujFw4t3fZnF5VZg/ay3U40i79w2tznRedgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384517;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4KL74VQZIxdN0Cb5H8PBY20zyUb9SYC0i3PPEg0WSZM=;
+	b=pe+xmx8loPPWn+CEGDkOVCN+qR79kYP3DR4Z4Lsi0PEUbKtE7jbrKW7cT6HglDR8slB1
+	 /Uz42Zx5EAa0aF73A4ub+g+rH+04dfzWtfEpXHIRm1S+ZwdhZ2C7zOTX4R+tDEf+RhMa1
+	 Va5Vis1g0EmRyGcsRrRiveP70Y5TOpDyQwRJcmbtxwIgo+odpsDMU9KtsJoPXBugRyffd
+	 DLFduYh+r/ddz9cZQAo58yO1SzD8ef3CjSj6Ur4KtI98A5hsIB8Pbdv2XfyI+FQ4HqQ0D
+	 Puo8ulEVFFRGFRYipiuhtIJPOLjjAAYa/BAjqqJaWbNhoQjmEgfH3nogwuhjiVTyrtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kl90Ck79;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=none header.from=konsulko.se;
+	spf=none smtp.mailfrom=konsulko.se;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=CR7Kllfl;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=+jXWcera;
+	arc=none smtp.remote-ip=46.30.211.244
+Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD81D606A334;
-	Fri,  4 Dec 2026 11:05:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD81D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA3E4606A330
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 11:41:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA3E4606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kl90Ck79
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45ZSFB1247480;
-	Fri, 4 Dec 2026 11:05:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=b7uJ6bjiiet+N1srp0KJajBHAc4PrB
-	RWpaRdX6nAzxA=; b=kl90Ck799zQ1yz6foacjJaNI5k8SqIBD3m5L3FhLpDTRdf
-	UBDqnZluUexOxCFoXJPwc0LXc8Z2T2VsPprsF9YJsSLBOTEjytitYxiK/Anh2YCz
-	fNvG7L/qHKGTXtk9LcukV2huVnGHuDof3K4BKFH7w0DKee5dc1FuscxruHNm0nDf
-	PAQPjvjDOI13fUJCuxKc6dDuRVUgSOu1b6lJ2BSUGz0ouozRmh7wgXEyqisFNO9H
-	fnZ8Cb1TpGQAnjSrlQlY7zK77lXZqJju7dd2P4iPimf4b22VB4e73Vn9GQY1/bEB
-	wJsg5S+wqk1D/IhEx99V+u6IQaZf1eQGWC1HbqYQ==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqghh3wg-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 11:05:07 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4AjO181249673;
-	Fri, 4 Dec 2026 11:05:07 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1n052-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 11:05:07 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4B53jd30212756
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 11:05:03 GMT
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4167F2004B;
-	Fri,  4 Dec 2026 11:05:03 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D775B20040;
-	Fri,  4 Dec 2026 11:05:02 +0000 (GMT)
-Received: from osiris (unknown [9.111.44.9])
-	by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri,  4 Dec 2026 11:05:02 +0000 (GMT)
-Date: Fri, 4 Dec 2026 12:05:01 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: Gary Guo <gary@garyguo.net>
-Cc: Jan Polensky <japo@linux.ibm.com>,
-        Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>, Miguel Ojeda <ojeda@kernel.org>,
-        linux-s390@vger.kernel.org, rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH v1 1/1] s390/rust: Use -Cforce-frame-pointers instead of
- -Ctarget-feature=+backchain
-Message-ID: <20261204110501.18582A9d-hca@linux.ibm.com>
-References: <20261202163721.2587240-1-japo@linux.ibm.com>
- <CANiq72mbU5Tkb9BW4W2UNa-aJR+W6R6w2Gj5vbsq_2it0JyVWQ@mail.gmail.com>
- <DNAESICFLPTB.1WNSVCP5H9PH1@garyguo.net>
- <axHOn0zBYPZVwam_@li-276bd24c-2dcc-11b2-a85c-945b6f05615c.ibm.com>
- <DNBFVLGLPA40.5ZXZNDBQWWUB@garyguo.net>
+	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=CR7Kllfl;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=+jXWcera
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796384513; x=1796989313;
+	d=konsulko.se; s=rsa2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=4KL74VQZIxdN0Cb5H8PBY20zyUb9SYC0i3PPEg0WSZM=;
+	b=CR7KllflhqvX/+qYVGtrol/cx6Ka2xUlXeMH2O8/QB2ZfPnbbhQB+5lyvh7aOixPC2gi2ZJJ0bYm4
+	 nIJX9GaX/BgkHieoDCvNeU4SEPnh6mYGka81j0k+gS9WNcvZpSodz/g5HiCE9Uh0BCDY18h0AxgKTv
+	 uUcxmydUQhzT3fLaOwCOGYAMF9D/IVH4nfTPZRu1DyUSogI6/g9ehbOzXM5jTGsPyJpF8YjLvgA7FT
+	 nmdDBFaBulYnRPoMyOvOCCMuozd1r6AMqlVnY87n9nYgvUfiVPTwGxwWkgx+ok6beKobNO28tcMO3D
+	 R86x3Dw76ZRgZx4Sq2FidJs0CN9RbFQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796384513; x=1796989313;
+	d=konsulko.se; s=ed2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=4KL74VQZIxdN0Cb5H8PBY20zyUb9SYC0i3PPEg0WSZM=;
+	b=+jXWceraZAEicPoY8xHrJd54JdDSxgP7fxkBC0WdjJRsiAsEnRLEHibZ4UDoTzEk/2dYYRIGk4C6r
+	 BjtQKUxDg==
+X-HalOne-ID: af3776b6-efd7-11f1-9281-816d8bbe17ea
+Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-114.cust.tele2.se [90.129.126.114])
+	by mailrelay6.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
+	id af3776b6-efd7-11f1-9281-816d8bbe17ea;
+	Fri, 04 Dec 2026 11:41:52 +0000 (UTC)
+From: Vitaly Wool <vitaly.wool@konsulko.se>
+To: Jens Axboe <axboe@kernel.dk>,
+	Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Vitaly Wool <vitaly.wool@konsulko.se>
+Subject: [PATCH v3 0/3] rust: block: add rbrd, a RAM backed block driver
+Date: Fri,  4 Dec 2026 12:41:44 +0100
+Message-ID: <20261204114147.243508-1-vitaly.wool@konsulko.se>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -101,51 +92,116 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNBFVLGLPA40.5ZXZNDBQWWUB@garyguo.net>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: a9N8jlUBNRZGYAwTgoUgRSXce72zCupY
-X-Proofpoint-GUID: mcbCWv86GoWeLK3hdxUqtxLdq3DrDJbg
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX5uF7KfofsmYE
- iDV/a/xIDXdk6GbOxYC1pfFfPDbQz5tXs/sBO9XEkhIZ4Fib+7n7pE/0z8qIVwLI4zfAazW/Lqc
- ouVfho3ECeBdjZyXvW+nQipeMjbdJHHJkooBaC0eu028b6TIiklqjJ3Apek93z25pmHaDfvq2pZ
- sMcwBoWHPGlkyV88N6qop2xO8Eyq8CJ/cGmGIAnFNCCX5nzJA03nSeWl3PwUck4/ccaSzEeAbTJ
- ZJTM//502/1Obdk4C56ITBqAiQc8q/pHrcrodP3v1WTNHxRha6NGIXZyS7L3the/1xr4pJW5uH4
- EFDIPJC/et6c9gON00ZudJrwA8BdTspcjEfM+StnE30UnXrHjgFENG4PzLIHnUUnIZOj/cns9Bc
- IkFW8DjvI5XgBxapinU0gpC9xwd1IK6ky7HvHYVORaJ2bSNnEsm8wu3Afr7dTrpPT1/tY+zmAX0
- GSTT44ZqlAzIxIV8u9Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX9Y6y7CjWfh9C
- /1Y6tzLmzsqlQomCSrwT1DlfhppDeZwqVNwa/LTklxJzbAS0mknAHp5KEWTYB9dcNl6EaOSeTE0
- 6/ztZkP+dUo9S7/bD2k8byEVfCQUk28=
-X-Authority-Analysis: v=2.4 cv=Uc7E26SN c=1 sm=1 tr=0 ts=6b129e64 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=RO-eC0lLOilRCpf-rp4A:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
- phishscore=0 malwarescore=0 suspectscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040044
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 10:09:06PM +0000, Gary Guo wrote:
-> On Thu Dec 3, 2026 at 8:18 PM GMT, Jan Polensky wrote:
-> > On Wed, Dec 02, 2026 at 05:05:23PM +0000, Gary Guo wrote:
-> >> Or switch on probe so that as long as `-Ctarget-feature=+backchain` is
-> >> accepted then still pass it.
-...
-> > Do you have a preference between the probe (as above), a version-based
-> > switch with rustc-min-version, or just raising the minimum version?
-> 
-> I think keeping the backchain probe isn't a big deal even with warnings, but
-> incrementing minimum rustc version for s390 sounds reasonable too. Ultimately
-> it's up to the s390 folks to decide.
+This series adds rbrd, a RAM backed block driver written in Rust that
+works like brd, together with the Rust abstractions it needs:
 
-I'd prefer to keep backwards compatibility for the time being. Nothing
-is really broken currently. We can still raise the minimum Rust
-version at a later point in time, when things have settled down.
+1) a `Guarded` page kind: a reference counted page whose data is only
+   accessed under a bit spinlock in `page->private`. A guard gives
+   access to the page data as a byte slice while the lock is held, and
+   `try_get_raw()` takes a speculative reference for lock-free lookups;
+2) a `discard_granularity` option for `GenDiskBuilder`;
+3) the driver itself, configured through configfs like rnull. Its pages
+   are kept in a flat array of atomic page pointers, so finding, adding
+   or removing a page takes no lock.
+
+Unlike brd, rbrd never lets a read and a write copy the same page at
+the same time: each copy holds the page's bit spinlock. brd allows
+this race, so a read that overlaps a write can return a torn mix of
+old and new data. In Rust the race would also be undefined behaviour.
+
+This guarantee costs very little now. Under parallel load rbrd matches
+brd: with 16 or more threads, writes run at 98-100% of brd's rate, and
+64k I/O runs at 99-103% (O_DIRECT, 1 GiB device, 24 vCPU KVM guest on
+a Xeon host pinned to one NUMA node, both drivers on the same kernel,
+median of 3 boots, kIOPS):
+
+  test                   brd    rbrd   rbrd/brd
+  write 4k, 16 threads  5572    5468     98%
+  write 4k, 48 threads  5444    5333     98%
+  randwrite 4k, 24 thr  5797    5789    100%
+  randwrite 4k, 48 thr  5727    5735    100%
+  read 64k, 24 threads   264     270    102%
+  read 64k, 48 threads   262     266    102%
+  write 64k, 24 threads  258     259    101%
+  randwrite 64k, 24 thr  263     270    103%
+
+rbrd was stress tested with data verification on 4k and 512-byte
+block devices while a third device was created, used and removed in a
+loop, on a normal kernel and on a KASAN, lockdep and kmemleak build:
+no errors, no leaks and a clean dmesg. The Rust doctests, including
+the new `alloc_guarded()` example, pass.
+
+Changes since v2:
+- The module is built from rbrd.o, so that its name is rbrd, as in
+  module!. v2 built rbrd_mod.o: when built in, modules.builtin listed
+  rbrd_mod.ko while the modinfo strings were prefixed with "rbrd.", so
+  modinfo could not show the module's information under either name. The
+  Makefile also gets its SPDX line.
+- New patch 2 adds GenDiskBuilder::discard_granularity(), and rbrd sets
+  the granularity to PAGE_SIZE, like brd. It defaulted to the physical
+  block size, so a device with 512-byte blocks advertised a 512-byte
+  granularity although rbrd only frees whole pages, and the block layer
+  split discards larger than the maximum discard size at 512-byte
+  boundaries, leaving the page across the split allocated.
+- lookup_page() retries, like brd_lookup_page(), when try_get_raw()
+  finds the page's reference count at zero. A discard has emptied the
+  slot by then, but a writer may have refilled it, and returning None
+  reported that slot as empty: reads returned zeroes, and writes made a
+  needless GFP_NOWAIT allocation, which could fail the write.
+- The size is a usize rather than a u64: core formats a u64 by dividing
+  it, which 32-bit kernels do not provide (on 32-bit ARM,
+  __aeabi_uldivmod is a stub that BUG()s), so reading back a size of
+  1000 MiB or more oopsed, with the device's configuration mutex held.
+  The number of pages of a device has to fit in a usize anyway.
+
+Changes since v1:
+- Rebased onto rnull-v7.4-rc2, which provides bio segment iteration
+  and request accessors, so the v1 patch adding them is dropped.
+- The per-page locking of v1 is replaced by a new `Guarded` page kind:
+  a reference counted page whose data is only accessed under a bit
+  spinlock in `page->private`. A `Page<Guarded>` only dereferences to
+  `Page<Base>`, so safe code cannot reach its data in other ways, such
+  as `with_page_as_sysmem_local()` or mapping it with
+  `vm_insert_page()`, and `lock_data()` is safe. The lock guard
+  exposes the page data as `&[u8]` / `&mut [u8]`.
+- rbrd copies with the `Segment` read/write API, reads unwritten
+  sectors from a zeroed page and allocates zeroed pages with
+  `Page::alloc_guarded()`.
+
+The series is based on rnull-v7.4-rc2 from
+https://github.com/metaspace/linux. The patches were written with the
+Claude Code AI coding assistant, which also did the testing.
+
+Igor Belousov (2):
+  rust: page: add guarded pages
+  block: rust: add `discard_granularity` option to `GenDiskBuilder`
+
+Vitaly Wool (2):
+  rust: block: add rbrd, a RAM backed block driver
+
+ MAINTAINERS                      |   1 +
+ drivers/block/Kconfig            |   1 +
+ drivers/block/Makefile           |   1 +
+ drivers/block/rbrd/Kconfig       |  17 ++
+ drivers/block/rbrd/Makefile      |   3 +
+ drivers/block/rbrd/configfs.rs   | 195 +++++++++++++
+ drivers/block/rbrd/rbrd.rs       | 483 +++++++++++++++++++++++++++++++
+ rust/helpers/bit_spinlock.c      |  13 +
+ rust/helpers/helpers.c           |   1 +
+ rust/helpers/page.c              |   5 +
+ rust/kernel/block/mq/gen_disk.rs |  13 +
+ rust/kernel/page.rs              | 235 +++++++++++++++
+ 12 files changed, 968 insertions(+)
+ create mode 100644 drivers/block/rbrd/Kconfig
+ create mode 100644 drivers/block/rbrd/Makefile
+ create mode 100644 drivers/block/rbrd/configfs.rs
+ create mode 100644 drivers/block/rbrd/rbrd.rs
+ create mode 100644 rust/helpers/bit_spinlock.c
+
+
+base-commit: 9c0fceca4feed5f1056f55abe9c7c70731402776
+-- 
+2.39.5
+
