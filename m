@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380272;
-	b=4OSn9TlaQPR1mM1SF975sWKl5KxL8SNTyYVC/8JRiw4WXncPkgSYDSPq7ArebtA0E770
-	 J4RA7kyvNW6Ct4YiJH/hBswam2mLG4K0+aeo0m5qIG7fb2RcT1Kv3o0DGHjrCBydPpESC
-	 h8wWQirTR5lJZRlD+SS+Del63EHUqTjKiU1miLygDQ8QAjJZABTXtDZ7V+wbb7nMLgKZI
-	 OiSXOrxRFKJvE7VxsllNSpKKqBH83U9XhrHsjfQPfpUjSQieXPJXQZWlSzyqnogUenLcz
-	 nVcd25YFrJ/TVrNDbgNTNbVHgfrNnsUX+4Aui3sgGhzisxBkd2HpyFePjmS02mPg8sg==
+	t=1796380282;
+	b=K7g99yzF61yUP1IKOfsWVSniBRDPrxWqj4YKHb5dawQ7wF/EF7+VeimrvVkIyb7uUPsB
+	 EHMCOeQENqEAPVmn4ExK7/T+z9YJ25vg/7ZG13EWwNxgW3uecgQvq6Q08c7TtZHHXgIm+
+	 dtAyeo0/1uMNou1HSf3bzghsA4CgCxCwPEH0GwcHOIUlYsWkchcV0rmPVrH/jANN5Dupf
+	 JS0QO7w4dUQIgvBmn5Pnyu3WNbRmgWdHmZw6OHCmMTWVU800TajM6/kH9W2IM5HGxGX2k
+	 BaM3z/2i14Xsttd7hdyAUFvkUf+6LJielLFsSBevWDFGqi/38nNQQ3I+gVO56J2Wacw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380282;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=v/7We0pCce+6shG7HZEM+vJPbpGJED6vonNt1RaeegM=;
-	b=ynwM9B12n5724f9jv6+eH4Vk4C3FsVJr+nTPu9tvg5RZ3US6D7z5IzIAR+VzESROgrHA
-	 KdloOmCCzNgSG8bNZ9s1Wi/bVPz/yg9Xugp1+yega+GgEkKwc0Ynu9abFE8wnu9LQDduq
-	 d5VcOa2LhrbT+Xc7msndA85vkwKdnTFmmSXKNQgoGcukDQeahU/Ig0b2ZUm9M2DVWQWF4
-	 X5T9H//pGbMo7FWEaPCD/w3higaXggQ2tGq1ve5tvVuhOEsx7uHZnQzUVUed9P+QNPejR
-	 +pG4yEPXlS1GAb5g+RnZ22EK0xhWtibapTBeJIrVjFqguw23y3X7fpr5G0VZr0uUYdA==
+	bh=KN0VRRK9DalwYaPysSUjBNQVZno+UiLgTG1lUEBT7gk=;
+	b=s6v+f+XwhydLbn5iFls82a/4n8kyI5ItSxO5BMyis5GHTrkFXUAXXGQBvGzBQUJpj8LL
+	 gTs9nZRM1mu7FhTA9Ze/UQaOMi5EuLx4AghrRdi5khIZZVr5OE+XJE9T3uRiXwf0jyTDO
+	 ND9DBZvTM5wD4vtX1ZmBz+MAOlQNgldHvSzrtormpzJbKZKU7gp8k5tqZWBb5lnFOcfic
+	 wBGhY4GH32WOPdHBt/PVXjI2NosWFzS6BwMI1SzV5fsBqTXYLyLQhR+YsrupsNP91XMDZ
+	 b7/yGA+JFoXYh4cHzEp/rCBSaMtRCc/+r36D3M6QFfKsyp+CuhZEhI0duN+ws8EfICQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=beagleboard.org;
 	spf=fail smtp.mailfrom=beagleboard.org;
-	dkim=pass header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=sUqnRfh2;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=VKxW1ODb;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E57E7606A32F
-	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 10:31:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E57E7606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A30606A32C
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 10:31:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58A30606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=beagleboard.org
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=beagleboard.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=sUqnRfh2
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5adf7eacdso1274475c88.1
-        for <rust-for-linux@vger.kernel.org>; Fri, 04 Dec 2026 02:31:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=VKxW1ODb
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so838033c88.1
+        for <rust-for-linux@vger.kernel.org>; Fri, 04 Dec 2026 02:31:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=beagleboard.org; s=google; t=1796380270; x=1796985070; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=v/7We0pCce+6shG7HZEM+vJPbpGJED6vonNt1RaeegM=;
-        b=sUqnRfh20kmvjrnQch/hYM+ij007nJ5zpDi+8BPDxoM/nr6bFonvKCUTWiRken3KXL
-         W2Z8Id8woxI0zmnZ2DQZmxHFLzt8+ZbRZd6vFsVRHxWQDKgcXQZdG9KYqRbeX8jcTffL
-         kOPL3XnIEGpiYm8zp2ZkSSB1PbtF+7Z83bD1lXKs0eANxR2oK6zZHratIFFTuySn1YUg
-         36hivWFrlVII8N+yebSjElVf+Ea2iSDiBVO4iXQyrgrCaK6r8zPCHH8MrN+C90dh070J
-         UuaW+vtGkNqpV35e5aTEtdsKpuA64pkZq1DVOhpkCiYNCkRVG6Wyc0S2Trdvla2To2GM
-         y7jQ==
+        d=beagleboard.org; s=google; t=1796380280; x=1796985080; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KN0VRRK9DalwYaPysSUjBNQVZno+UiLgTG1lUEBT7gk=;
+        b=VKxW1ODbDwv4l/Cf/goHN1nKj0QY+7cIoLKDRXWmVv3QFohV0gv/qZ3R94X3ocqai/
+         ulf1biWqIsW76wyGIs/kbCN7ZbHQ9SZB9b4UtXGs5fVYpFA+0VCM8zPOb+0huj1kQ5hP
+         UKtkqKPAdQ1eIxoCvchRxkoidNgox3jtLEqq4pqk8paweTlUNRUZWXrrUzni1Z0ckx2U
+         MzSJzszZPwpJBKaNKEWER4iI8tZufmDMGb5Jg3J9m358ub6qMWUi+wJzPw/gzBiCyxGl
+         TThdsUALyvqHRjgUTafR1Ag2eRDMjQ9XvTEPPGvOoluQbn4JCmRUVQ0I8gDKdsjGsBC4
+         uI1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380270; x=1796985070;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=v/7We0pCce+6shG7HZEM+vJPbpGJED6vonNt1RaeegM=;
-        b=oci5xd6vMh/YDUJN6GF5dp4yfKTGsubWHEjE6T9+/N7oLrDucB8lnFIdOnzAIWRDiu
-         YprIrLIsrPgj6/2Hf6XPxJrs6/+Saeb7YvD9+ijP3e8TffM3hUNQTdqRjxIUz/5AJzOv
-         Z3IzBjhKdI2SnQWn3OFUR3GTlbbEEtq0OqZixc2x0oHMLrieKOQMwg0Ko/6dwZHyeRWL
-         ruv9VibjR73Y89Jx7ENQtFpH+OIDajUS1t/FkXunRiORjmxj+H0pxCSpxjOegjfuvUcT
-         febSmRZ3NmJI6xzZMgbucYarmBTC+fb//1qryNfAcrkz/8rOZ2XtbPnoWBMnxntTDnNO
-         MsKg==
-X-Forwarded-Encrypted: i=1; AL+hErGHsh18c6Mo6kaeTanXxLZZgUauS3L+wvBGXEiujH+1oaA4qesjEZfF0cxloOdPwm6VBmxNA2SsVJBcXconpQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/rf54SUZHVJuGSJvNEmTFD8z3G46+m6x4szyEXtOU/ji7BYMKx
-	huCGivRUPRn0JDWeHjsIdnhK1Od57ibo2ydeG5I6bi4PFF8JmDPYpysuu2b+v5fQQw==
-X-Gm-Gg: AZFdTZezEMq+htGwIViZjd0THcacC2bnlsBZqMaY4iDoKtt5UzTa8Dbx2P0Z0wqVsir
-	G8M890tli1j3VeKD75i01OmmGsf+1rxwBv2wlwAa76UbFscvGlidxr/2fTdmU96z4BekZvNyxtg
-	t45kCabQs3scQhOZ42nLqFFC4HUZr3avyPiyjnaxUkOmhQkaz5TR2ZMHOT8S25a8X3VUfIRhQAu
-	9LxlOcfDJRwh7p3gnfDPEUbfdbFsdFqUDlVnciRM6UIpYt6wcE/Qv1dJrE8ilN+G3S1f98m4gWf
-	Mstfh3IFKMrsQmzCyXcGpRe+1sYG2kqbmrJ57oP3K71o3m0sSYQ+GWkNMR3FMmTdO+m0KepAQLM
-	bb9VCpXQih7gFNPNtchCFmEhA2BzFLr4RQa2lTVjAbZvasfr54FtKGrOPlJQwI8vO4s0O1s8gFe
-	AuTjZOufqwZUwMLoqDcye14hOSaMTnj4FPluVoMhNmdVX9o2BpHdTLmDk7BaL/6kdqrSeLTQOAZ
-	ZL0oA3I/lmG8nsf3FKum8XC4vFJ7vcRhUadOGeXXIE8W9ccNu6+vYVvFHFeEONA69zyySDPOXL9
-	MhkslW3gL8qGf5qoC5fKOhAis6B9nq0QZxnk9po9OgjcLANbLjE/I40faAhtwA==
-X-Received: by 2002:a05:693c:63d4:b0:386:e392:5031 with SMTP id 5a478bee46e88-387520db8fcmr1558638eec.14.1796380269656;
-        Fri, 04 Dec 2026 02:31:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796380280; x=1796985080;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KN0VRRK9DalwYaPysSUjBNQVZno+UiLgTG1lUEBT7gk=;
+        b=uCtDKZ3NlG2F7kmVxLbOqhKsRdtqNpKh6pf5wBTv0SCTfYJXv8Z3e8zmnnQkgzGF3S
+         LQuOgOaQ6cVeYRia5PKD2qO1XJ6oC6AjN4J0i0vTVTeEbotJRFMrLBQees5cJXboy87C
+         WpnEWK1yv4vBFWG2kZ8imhim5n6n1cx3NtX0O/fIdLSS3ypfYaxpID/P3RCJ8fonyt66
+         xjsMj0oIXUZiSML1g9EhLQeObMwBZpEYUYMdldlnIrdKq/MsMamwVN4prxUWRUrIQ9Eu
+         IDJikMrNiywsdPrhWJD3AZtKstoV/SLFPAs/IKPih5f/mQRFmcJ4hJQC9sZ1i7wppiX6
+         s/Lw==
+X-Forwarded-Encrypted: i=1; AL+hErEJzvSkbgrvBm/B9EZimdM+YAUqGsjpeIyQy0tZhWILSm1oxRwRYBtPRqd7/bhFsLkJ9T3o1DHmcNXbgGT8BA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ClXhBZwpsFFBoqRmQw+1xP8k2o+g56yuUutv8VGi885IUKg+8
+	jaXJYN6OvJeJXYib3KolhDa+MIhOEwvq3adWqHssLfOxOgWy/121JTey3f3EtIvrkg==
+X-Gm-Gg: AZFdTZd/NBtgq/TSivxof6hSLlkwwMYmU1CyxcQnJcSVVdz8VO8aGT7MzJXsGySnEzi
+	osEnRqjFcENompOs+x2Q3EN0GQoCvYCIX4wMa2ieKkYzcFnKsWe//UtnZUjqrx52I84GhZvrEhn
+	NiR03ctucJR+UmS5ftlFRMsPfkSKcguE/PFogH84SQWCn9IMwsRyMciie4I2naGk1DFB/HqTdww
+	9qEmW0zyHEuahg27LsQ8xxN9ryGHZp0Yy6uDOt1br9suboEx23g1USO6HVzsdMxNwGG3YEXkQ8F
+	7Pp7mRQXJm7eoKt6YZ8VeANP2JJopFyiJeVzjZivtylUZvT88ZwZ8Ie2j6BoDAm/ZJyrJTIPlGw
+	HReTo/GO/8l6rdAakaa/T8wJAjolEXkie5QDwJiqNqi11eMOLsSsHTxzym/TMyhwHM8nyIwiapL
+	bU5Q+Pvx0Y+gOZVXvbK1NHjQ2Q8SUIXEI3fW3cFAFoYku4ZEvkYp9muSlYy7xfUxxV4hl1EqV5Z
+	iY8Z/zugWRW6PIhfDK7wkQhKGlYz0nCLUQvMWRruNeXY7pMp7aQkze3JJPGBxVaNv2BwjLAOBpW
+	xfygIGFPG+PC2VAbY+Ap2TW02+nBUvhEQqYwpHND
+X-Received: by 2002:a05:693c:65d9:b0:387:4455:b38b with SMTP id 5a478bee46e88-38752194207mr1443014eec.24.1796380280341;
+        Fri, 04 Dec 2026 02:31:20 -0800 (PST)
 Received: from [192.168.29.54] ([2405:201:4019:32fc:3c55:6b24:5147:322b])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm9383608eec.10.2026.12.04.02.30.58
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm9383608eec.10.2026.12.04.02.31.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:31:09 -0800 (PST)
+        Fri, 04 Dec 2026 02:31:20 -0800 (PST)
 From: Ayush Singh <ayush@beagleboard.org>
-Subject: [PATCH v6 0/9] Add Greybus Sotfsvc and UART Node drivers
-Date: Fri, 04 Dec 2026 16:00:45 +0530
-Message-Id: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
+Date: Fri, 04 Dec 2026 16:00:46 +0530
+Subject: [PATCH v6 1/9] greybus: operation: keep request active across
+ message_send
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -94,12 +95,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XOy2rDMBCF4VcRs/aUGcmSVa/yHqULXR1BsYPsm
- pbgdy8JpQ1U3Z7Fd/4rrKmWtMIorlDTXtayzDAK0wkIZzdPCUuEUYAkacgy4eTx3dUNt+rm9bL
- UDZ+l1tFoPYQ+QCfgUlMuH3fz5bUTcC7rttTP+8XOt/Vbky1tZySUVkbHvfODH04+uekt+cXV+
- LTUCW7mLh+doeVIJHSkvOess4/cdtSPw8Sq5SgktBzJWccu5H96+gdHcsvpkTAosiFZybHXbUf
- /OkzNHo2E2SYlTTTacP7rHMfxBerHrn/YAQAA
-X-Change-ID: 20260810-gb-uart-transport-9255d6557c4c
+Message-Id: <20261204-gb-uart-transport-v6-1-668b333ae71d@beagleboard.org>
+References: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
+In-Reply-To: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
 To: Jason Kridner <jkridner@beagleboard.org>, robertcnelson@gmail.com, 
  Johan Hovold <johan@kernel.org>, Alex Elder <elder@kernel.org>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -122,236 +120,212 @@ To: Jason Kridner <jkridner@beagleboard.org>, robertcnelson@gmail.com,
  Markus Probst <markus.probst@posteo.de>
 Cc: greybus-dev@lists.linaro.org, linux-kernel@vger.kernel.org, 
  rust-for-linux@vger.kernel.org, linux-crypto@vger.kernel.org, 
- devicetree@vger.kernel.org, Ayush Singh <ayush@beagleboard.org>, 
- Conor Dooley <conor.dooley@microchip.com>
+ devicetree@vger.kernel.org, Ayush Singh <ayush@beagleboard.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10726;
- i=ayush@beagleboard.org; h=from:subject:message-id;
- bh=R22gxrcE13cQUQObeFKUTj6K/idYCIbpd8BvbsbeEzs=;
- b=owEBbQKS/ZANAwAKAQXO9ceJ5Vp0AcsmYgBrEpZhP7Rl8QSTa0HmuLwfPZQBvHMFmnOD17yTh
- vSYtvoCGl2JAjMEAAEKAB0WIQTfzBMe8k8tZW+lBNYFzvXHieVadAUCaxKWYQAKCRAFzvXHieVa
- dOu3EAC8l1AWl85T9DeNGOPJ9Es+G1sYRyUITmIO0bTEWXcl7F1pNFPMiA/rIG94k9ypkTm4adr
- p4zxPkoM7VY6b6ktkzCEI82qn1WXuDhLImnacjODIYFDjkjwFWJfUS8JQmEtje8f9AZQDALgXQZ
- 2czMQpbRyPXEDiAZ2Wz1RzJUHV4FoT2zy49n61P78aVkC9HC+EVVYWyE/AF7cQoB/6F8tiTdq2O
- x5t95zQCde0Zyg6Zntpx7H7Gm6DpXMRni5CeLjXsKaN+B/2szD8TMeU5CYelbWLSS8puvpPPW42
- W9S5CNzimVQ2/hvVbZLId2iLfSpZDnDgFdNtQz+ibtp8jT6gmBBdBlm6OGMg40dYPCJVBAPvRI6
- H3/0SnsIHN7IM/WKKTuntijRKB57VV7PgmW6s5WZzl2wOJlAtDIaCHVMxdJrMoiX5au6q1pUTeK
- lPGPIQbUWOje7tU0BcO8JMw17GrVWJZ4JJ0yHjlTEgNYa1hoEbFh+bCVm7t2EUsM9bUyUM+7q/I
- D7DKmJLFzGx/bvWlfgnObMdNJuyTxRESKn05Bo0sU9lxDMbeIyaaWXxSOKnLpJ4fFzbq/0yybVX
- QKPxRRjWd8bk+Cw3OauYkrLTyisRUv48+4MqjJZoE83GoAPWTEiHZ84GCLUhxqZQyN2ANffza2j
- d01H3at0tOeGBzQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7213; i=ayush@beagleboard.org;
+ h=from:subject:message-id; bh=opY7LrdvGiVDayifQtXgBozEr6oZIaPDGgoZ4pTDnMA=;
+ b=owEBbQKS/ZANAwAKAQXO9ceJ5Vp0AcsmYgBrEpZhSw3CNZJ8QBA2HVq5iZsevd1YeA7ak/ShR
+ hXK3VoU8z+JAjMEAAEKAB0WIQTfzBMe8k8tZW+lBNYFzvXHieVadAUCaxKWYQAKCRAFzvXHieVa
+ dNnYD/49erpwro1qw4moZn0UyfYelIkFA+9y6zF3rc7Vc/94PVSx/WV+EehVfcDL0tn6leOpHxb
+ 9GpWKzKwszu2T17QtWvUnq42By1y4Q+uKVMnDMOzdl6W6I4uGuTO9k1GiVhZJMZ7eok1GE9VvoA
+ RbTKt8g/6veAQ3DAUvVVO8U6pfdNv2lsHl4mtc4kUUK2I0uSPtG7cmWKzzDIudh7WiCL6l1+nCS
+ ky24EaXStJ6cYjjKB+zuIoPijVoh09S/ylb6Ah2793WKViB392VuyIS6KqfxuHd4GFt2si5cvem
+ n9x7oTto9W81+Buy33ObeTtZYzxckxIrlR6+o6YM3ewgZM7wShNXsUccPndSZ8zq2do1OouieeD
+ 64jJ0SGFt4EaxLiJ3ZLfHNsugBxkqxmYPNTt0yPqtvUGnuOLE5rJMfFR7/l+b9gaS2vYnL13UZx
+ NrW1+nBzmUQxFJFoK+XVbXQso1NB1IN/0NFmGDw6PwJtoPfSZjO//bzlvF990zPzHQovYxFarVI
+ 2MjH9TfVQpsDm5agVLkDh8Ii9Y7um2HySfwcR7Lhv4NSJ0PIIhQ3VmUCPQau9fcdylqv7Unl6cP
+ YmAeqXzi64l6LSgt5av2rOBMeMo0iAHUguwPX4NRfkxKxtHdg3IrHQ8IJr/eAso4kYZzRbvde0F
+ rsMHhRDD2Y6/xLg==
 X-Developer-Key: i=ayush@beagleboard.org; a=openpgp;
  fpr=DFCC131EF24F2D656FA504D605CEF5C789E55A74
 
-A Greybus network needs an SVC (Supervisory Controller) to bring
-interfaces up, assign device IDs and connect CPorts to the AP. On a
-UniPro network the SVC is a real entity on the bus. On transports that
-merely carry Greybus messages - a UART, an I2C bus, a network link -
-nothing on the wire plays that role, so the SVC has to be emulated
-somewhere: in a user-space bridge (gbridge), in coprocessor firmware
-(cc1352p7 in gb-beagleplay), or open-coded inside the host driver itself.
+gb_operation_request_send() takes a single active count, and completion
+drops it. This would be fine normally, but in case of cancellation (in
+gb_softsvc context, this would happen in module_removed), completion
+(gb_operation_work), can drop the active count, while message_send is
+running.
+The core does call message_cancel before dropping the active count,
+but in most normal circumstances, cancelling an operation that is
+already writing over a protocol (UART) is not really possible. So we
+are only left with making the core wait for the said write to complete
+instead of making active count 0 while message_send is in progress.
+The patch takes a second reference and active count before the send
+and drop them once it returns. If the connection starts tearing down
+between the two calls, return 0 and let the cancel complete the
+operation.
+Since it took at least me a while to truely understand what the initial
+sashiko-bot report meant, here is an example:
+       Thread A                     Thread B + worker                  active
+       ------------------------     ------------------------------     ------
+  1    get_active()                                                      1
+  2    gb_message_send()
+  3      GbNode::write() ...
+  4      ... blocked                state = DISCONNECTING
+  5      ... blocked                gb_operation_cancel()
+  6      ... blocked                  result_set(-ESHUTDOWN)
+  7      ... blocked                  queue_work(completion)
+  8      ... blocked                  wait_event(!active)  [sleeps]
+  9      ... blocked                [worker] gb_operation_work()
+ 10      ... blocked                [worker]   put_active()   [:292]     0
+ 11      ... blocked                  wait_event wakes, returns       <- too early
+ 12      ... blocked                gb_module_del() returns
+ 13      ... blocked                [softsvc] Module::drop finishes
+ 14      ... blocked                serdev port closed, unbind done   <- bad
+ 15      write() returns
+ 16    return to caller
 
-This series moves the emulation into the kernel and makes it shared.
-This was discussed in a prior RFC as well [2], but to keep things short,
-removing the need for an external SVC greatly simplifies the greybus
-network setup when nodes are directly connected over common transports
-such as UART, I2C etc.
-
-    gb-uart-node          gb-softsvc              greybus core
-   (transport, serdev) <-> (SVC + host device) <-> (bundles, protocols)
-        NodeOps            module_insert()
-     submit_message()      module_remove()
-
-gb-softsvc registers itself as a Greybus host device and answers the
-SVC-side operations the core expects during interface bring-up and
-teardown. A host driver implements the NodeOps trait to push data
-towards its node, calls module_insert() to announce a new node,
-submit_message() to hand incoming Greybus messages back to the core,
-and module_remove() on disconnect.
-
-The first user is gb-uart-node, a driver for Greybus nodes attached over
-a plain serial port. Framing is HDLC, with a one-byte address (0x01 for
-Greybus) and control byte, followed by the 16-bit CPort ID and the
-Greybus message. No SVC firmware is required on the far end, so the node
-can be a bare microcontroller speaking Greybus - a BeagleConnect Freedom
-over its serial link, in this case. The testing is performed with
-greybus-zephyr [0] implementation.
-
-Both drivers are written in Rust, which is why the middle of the series
-is abstractions rather than drivers. Only the APIs these two drivers
-need are covered: protocols.rs abstracts the SVC-facing parts of
-greybus_protocols.h, and types such as Greybus Interface do not
-implement AlwaysRefCounted yet. The intent is to grow this as more Rust
-host drivers appear rather than to abstract the whole subsystem up
-front.
-
-Patches 1 and 2 are small C-side preparations to the Greybus core:
-exporting gb_connection_get()/gb_connection_put() and adding
-gb_connection_hd_find_by_intf(), a lookup by remote interface and CPort
-id for callers that only know the far end of a connection. Patch 3 adds
-a CRC-CCITT abstraction, needed for HDLC frame checks. Patch 4 adds the
-Greybus abstractions, patches 5 and 6 the two drivers, and patch 7 the
-device tree binding for BeagleConnect Freedom.
-
-Open questions
-***************
-
-- gb-uart-node imports types from gb-softsvc, so the series carries the
-  Rust-to-Rust cross-module calling setup from nova-core [1]:
-  gb_softsvc_exports.c plus the Makefile plumbing that emits crate
-  metadata and generates the export list. This is a workaround for the
-  build system not supporting Rust cross-module dependencies natively,
-  and it should go away once that lands.
-
-- Connection create/destroy and interface activate/resume in gb-softsvc
-  currently just acknowledge the request. Callbacks into NodeOps can be
-  added when a transport actually needs to act on them; I did not want
-  to invent an interface without a user.
-
-- Zerocopy is currently not being used in grebeybus/protocols.rs. They
-  cannot be derived yet since types generated by bindgen do not have
-  them, and it seems explicitly forbindden to manually impl the traits.
-  So using old traits from transmute.
-
-- The bindings are supposed to be created for actual device, but any MCU
-  that supports Zephyr, can run the greybus-zephyr firmware with UART
-  transport. So not sure if adding a beagle,beagleconnect-freedom
-  compatible is the correct choice here.
-
-- The individual patches can be spun off into independent patch series
-  if required. The reason for this single patch series is to provide a
-  complete picture of usage.
-
-- Since gb-softsvc currently is not being used from a C driver, no C API
-  is provided. However, if required, it can be added.
-
-- Writing to UART from gb-uart-node is currently a bit broken. I am not
-  quite sure what the safe way is to go from a non-bound device to a
-  bound device. Any suggestions on this front are welcome.
-
-- I am not sure if Rust abstractions should have a seperate entry in
-  MAINTAINERS with me as the maintainer, or if they should just be added
-  to the respective subsystem entries. As mentioned by Miguel Ojeda
-  [3], this is upto greybus maintainers. So waiting on their inputs. I
-  am available to be maintainer for the Rust abstractions for greybus
-  if required.
-
-[0]: https://github.com/beagleboard/greybus-zephyr
-[1]: https://lore.kernel.org/all/20260622-nova-exports-v5-0-6191773fc977@nvidia.com/
-[2]: https://lore.kernel.org/all/ecca8eb2-8e5a-4770-bcf6-3fb49773088b@beagleboard.org/
-[3]: https://lore.kernel.org/all/CANiq72mA6pTmPJUk8g7y3Z=wetFMXdzHLiPEPChpY4OTg3OHiw@mail.gmail.com/
+This patch simply takes an extra active count when calling
+gb_message_send. in core. It also treats both requests and response
+the same, i.e. clear an active count when gb_message_sent() is
+called. Earlier, this was only being done for responses.
 
 Signed-off-by: Ayush Singh <ayush@beagleboard.org>
 ---
-Changes in v6:
-- Rework patch 1 from last series. Now updating the active count in a
-  single lock.
-- Fix sashiko-bot flagged problems.
-- Handle case when responses to SVC arrive with a non-success code.
-- Link to v5: https://lore.kernel.org/r/20261103-gb-uart-transport-v5-0-f8e326d6561f@beagleboard.org
+ drivers/greybus/operation.c | 61 ++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 43 insertions(+), 18 deletions(-)
 
-Changes in v5:
-- Remove AlwaysRefCounted impl from Interface. No longer required.
-- Fix invalid comments.
-- Fix interface drop in spinlock.
-- Impl AlwaysRefCounted for hd::Device only in normal context.
-- Match the bus device struct defination in device.rs docs.
-- Return GB_OP_PROTOCOL_BAD instead of ENOTSUP when encountering an
-  unknown message.
-- Fix possible race condition in SVC module removed. Flagged by
-  sashiko-bot. Involved, ensuring that operation_cancel cannot drop an
-  in-flight message.
-- Fix timer leak in a greybus operation.
-- Check write_all return.
-- Return E2BIG when frame lenght is exceeded in uart node driver.
-- Link to v4: https://lore.kernel.org/r/20261021-gb-uart-transport-v4-0-c308ce821d45@beagleboard.org
+diff --git a/drivers/greybus/operation.c b/drivers/greybus/operation.c
+index 7e12ffb2dd60..a9eada39ec79 100644
+--- a/drivers/greybus/operation.c
++++ b/drivers/greybus/operation.c
+@@ -37,42 +37,55 @@ static int gb_operation_response_send(struct gb_operation *operation,
+  * Increment operation active count and add to connection list unless the
+  * connection is going away.
+  *
+- * Caller holds operation reference.
++ * Caller holds operation reference and connection->lock
+  */
+-static int gb_operation_get_active(struct gb_operation *operation)
++static int __gb_operation_get_active(struct gb_operation *operation, int count)
++	__must_hold(&operation->connection->lock)
+ {
+ 	struct gb_connection *connection = operation->connection;
+-	unsigned long flags;
+ 
+-	spin_lock_irqsave(&connection->lock, flags);
+ 	switch (connection->state) {
+ 	case GB_CONNECTION_STATE_ENABLED:
+ 		break;
+ 	case GB_CONNECTION_STATE_ENABLED_TX:
+ 		if (gb_operation_is_incoming(operation))
+-			goto err_unlock;
++			return -ENOTCONN;
+ 		break;
+ 	case GB_CONNECTION_STATE_DISCONNECTING:
+ 		if (!gb_operation_is_core(operation))
+-			goto err_unlock;
++			return -ENOTCONN;
+ 		break;
+ 	default:
+-		goto err_unlock;
++		return -ENOTCONN;
+ 	}
+ 
+-	if (operation->active++ == 0)
++	if (operation->active == 0)
+ 		list_add_tail(&operation->links, &connection->operations);
+ 
+-	trace_gb_operation_get_active(operation);
++	operation->active += count;
+ 
+-	spin_unlock_irqrestore(&connection->lock, flags);
++	trace_gb_operation_get_active(operation);
+ 
+ 	return 0;
++}
++
++/*
++ * Increment operation active count and add to connection list unless the
++ * connection is going away.
++ *
++ * Caller holds operation reference.
++ */
++static int gb_operation_get_active(struct gb_operation *operation)
++{
++	struct gb_connection *connection = operation->connection;
++	unsigned long flags;
++	int ret;
+ 
+-err_unlock:
++	spin_lock_irqsave(&connection->lock, flags);
++	ret = __gb_operation_get_active(operation, 1);
+ 	spin_unlock_irqrestore(&connection->lock, flags);
+ 
+-	return -ENOTCONN;
++	return ret;
+ }
+ 
+ /* Caller holds operation reference. */
+@@ -726,6 +739,7 @@ int gb_operation_request_send(struct gb_operation *operation,
+ 	struct gb_connection *connection = operation->connection;
+ 	struct gb_operation_msg_hdr *header;
+ 	unsigned int cycle;
++	unsigned long flags;
+ 	int ret;
+ 
+ 	if (gb_connection_is_offloaded(connection))
+@@ -758,11 +772,17 @@ int gb_operation_request_send(struct gb_operation *operation,
+ 	gb_operation_result_set(operation, -EINPROGRESS);
+ 
+ 	/*
+-	 * Get an extra reference on the operation. It'll be dropped when the
+-	 * operation completes.
++	 * Take two references and active counts. One is dropped when the
++	 * operation completes, the other when the host driver is done with the
++	 * request, so that cancelling the operation waits for both. Take both
++	 * counts under one lock, so the operation can't be cancelled in between.
+ 	 */
+ 	gb_operation_get(operation);
+-	ret = gb_operation_get_active(operation);
++	gb_operation_get(operation);
++
++	spin_lock_irqsave(&connection->lock, flags);
++	ret = __gb_operation_get_active(operation, 2);
++	spin_unlock_irqrestore(&connection->lock, flags);
+ 	if (ret)
+ 		goto err_put;
+ 
+@@ -779,8 +799,10 @@ int gb_operation_request_send(struct gb_operation *operation,
+ 
+ err_put_active:
+ 	gb_operation_put_active(operation);
++	gb_operation_put_active(operation);
+ err_put:
+ 	gb_operation_put(operation);
++	gb_operation_put(operation);
+ 
+ 	return ret;
+ }
+@@ -880,6 +902,9 @@ void greybus_message_sent(struct gb_host_device *hd,
+ 	 * reference to the operation.  If an error occurred, report
+ 	 * it.
+ 	 *
++	 * The host driver is done with the message, so drop the reference and
++	 * active count taken when it was sent. If a response failed, report it.
++	 *
+ 	 * For requests, if there's no error and the operation in not
+ 	 * unidirectional, there's nothing more to do until the response
+ 	 * arrives. If an error occurred attempting to send it, or if the
+@@ -892,15 +917,15 @@ void greybus_message_sent(struct gb_host_device *hd,
+ 				"%s: error sending response 0x%02x: %d\n",
+ 				connection->name, operation->type, status);
+ 		}
+-
+-		gb_operation_put_active(operation);
+-		gb_operation_put(operation);
+ 	} else if (status || gb_operation_is_unidirectional(operation)) {
+ 		if (gb_operation_result_set(operation, status)) {
+ 			queue_work(gb_operation_completion_wq,
+ 				   &operation->work);
+ 		}
+ 	}
++
++	gb_operation_put_active(operation);
++	gb_operation_put(operation);
+ }
+ EXPORT_SYMBOL_GPL(greybus_message_sent);
+ 
 
-Changes in v4:
-- Remove gb_uard_node::GbUartNode::unbind. Suggested by Markus Probst,
-  since write is still valid after unbind.
-- Add inline attribute where suggested.
-- Remove patch 1. No longer required with modifications to the old patch
-  2.
-- Increse hdlc max buffer size to 512 bytes.
-- Send module_removed request before removing from map.
-- Also do not hold lock across interface drop.
-- Link to v3: https://lore.kernel.org/r/20261013-gb-uart-transport-v3-0-81d0a8a1acf7@beagleboard.org
-
-Changes in v3:
-- Fix incorrect email in MAINTAINERS.
-- Make CONFIG_RUST_GREYBUS_ABSTRACTIONS depend on sysfs like
-  CONFIG_GREYBUS.
-- Fix cleanup in hd::Registration::new in case of errors.
-- Fix comments.
-- Fix Msg AsBytes impl as suggested by sashiko-bot.
-- Use SpinLock for intf_map. This should be fine since we need locking
-  only for getting the interface. We do not hold locks across operations.
-- Properly drop message in case of buffer overflow in gb_uart_node.
-- Link to v2: https://lore.kernel.org/r/20260827-gb-uart-transport-v2-0-a03bb1f5fbd1@beagleboard.org
-
-Changes in v2:
-- Fix possible null pointer dereference in
-  gb_connection_hd_find_by_intf. Flagged by sashiko-bot.
-- Remove prompt CONFIG_RUST_CRC_CCITT_ABSTRACTIONS Kconfig symbol.
-- Add CONFIG_RUST_GREYBUS_ABSTRACTIONS to ensure that greybus is
-  built-in for rust abstractions to work.
-- Use gfp_mask in message_send callback.
-- Only provide a Message reference in message_cancel callback.
-- Add invariant comment for Registration.
-- Call Registration->add directly in new, before constructing
-  Registration.
-- Add Send and Sync bounds to T in Registration<T>
-- Set endo_id as 0. Is not used anywhere.
-- Fix module_insert intf_count. Was hardcoded to 1 by mistake. Flagged by
-  sashiko-bot.
-- Check for empty intfs slice in Module::new.
-- Remove module in serdev::Driver::unbind instead of on drop.
-- Make gb_uart_node write atomic. Using temp buffer to build frame.
-- Fix import style.
-- Reorder beagleconnect-freedom dtbinding patch to be before gb_uart_node.
-- Add vbat-supply and reg properties to beagleconnect-freedom dtbinding.
-- Reference spi-peripheral-props in beagleconnect-freedom dtbinding.
-- Link to v1: https://lore.kernel.org/r/20260820-gb-uart-transport-v1-0-282da14ab7b7@beagleboard.org
-
----
-Ayush Singh (9):
-      greybus: operation: keep request active across message_send
-      greybus: operation: arm request timeout before sending
-      greybus: svc: add gb_svc_flush()
-      greybus: connection: Add greybus_data_rcvd_by_intf()
-      rust: crc_ccitt: add CRC-CCITT abstraction
-      rust: kernel: Add greybus abstractions
-      drivers: greybus: Add software SVC implementation
-      dt-bindings: beagle: Add BeagleConnect Freedom
-      greybus: Add Rust UART node driver
-
- .../beagle/beagle,beagleconnect-freedom.yaml       |  62 +++
- MAINTAINERS                                        |  15 +
- drivers/greybus/.gitignore                         |   1 +
- drivers/greybus/Kconfig                            |  35 ++
- drivers/greybus/Makefile                           |  50 ++
- drivers/greybus/connection.c                       |  47 ++
- drivers/greybus/gb_softsvc.rs                      | 570 +++++++++++++++++++++
- drivers/greybus/gb_softsvc_exports.c               |  15 +
- drivers/greybus/gb_uart_node.rs                    | 270 ++++++++++
- drivers/greybus/operation.c                        |  74 ++-
- drivers/greybus/svc.c                              |  14 +
- include/linux/greybus/connection.h                 |   2 +
- include/linux/greybus/svc.h                        |   1 +
- lib/crc/Kconfig                                    |   7 +
- rust/bindings/bindings_helper.h                    |   2 +
- rust/kernel/alloc.rs                               |   6 +
- rust/kernel/crc_ccitt.rs                           |  26 +
- rust/kernel/greybus/hd.rs                          | 391 ++++++++++++++
- rust/kernel/greybus/mod.rs                         | 200 ++++++++
- rust/kernel/greybus/protocols.rs                   | 454 ++++++++++++++++
- rust/kernel/lib.rs                                 |   4 +
- 21 files changed, 2224 insertions(+), 22 deletions(-)
----
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-change-id: 20260810-gb-uart-transport-9255d6557c4c
-
-Best regards,
 -- 
-Ayush Singh <ayush@beagleboard.org>
+2.56.1
 
