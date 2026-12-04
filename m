@@ -1,69 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413242;
-	b=ae4gZ6rIc3xwdYs8/QIoralb0XLl7tKeVl/I0YokZX+eGM8sGk1m8S+nsWCB0SMzuiDO
-	 AeGqeT3Mg9c5k8XMoRusVyALtRgwMUnX7sxseCT6h5LsENo1TAPT/fnXDSm3x7PKtZrUY
-	 RNRPhSyLX5km9n8iZfX8Nezu0MQJI7KBLxtb7H8tLXlepFXsbsJCr4t/U7cFElf36f9OV
-	 SlY6OOGNF4QcJkvWAEvP3J5VSMmJr6z9HedMgmsdfu/RSxbzNgrkY+YP8vu5ceEWD5OVA
-	 ZM7wzbCmD9PXiiy1NVk/up5HdABeLD3ohv3cyhfuwNbtNL0o5M9zOCW02SC1YG0yY+Q==
+	t=1796414634;
+	b=yvQU+82lUqi/DJf4tD/Dx1Rw5z9WuqVQsb9NHUK5LgejRYfL8m1HxTWVQZfQbEYzBU2d
+	 3lZFGBWEliO7JfXMc55AJs07KJFdOhAjcsNJcNoMmecBxdAHCTxJE8bBg/pdV7kpohh0q
+	 4gLKPm025ohsIpwQohflR4rOO3LlgZGTVdMXxke2MTHT/kYcF1Fw7n0NMKxUj9BmwD6PU
+	 ue8Yo8/fOzPHfFPuJKnOVLqxlpNn0m8O5fg5pIYFY4oRAen0rvQ2j5GNR8ExUTCS9bkAG
+	 ybYDglSbdZBUUqlhT+Fjrs4KGx/CXhSvGRoIdQRexKfwINEEPpwNo06wtfR64CFKHkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414634;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=J5qJ08As+II+JOErXdLHwn1qGYJa0TuaFuoCUURamWo=;
-	b=wWLLkkm+dv9LzaeM2I/9wi0wo3VUn6l6icONHfbEVpbvslanvjNiGBUHUfBIdonylcq6
-	 RlQskcKdORjv4mURmV89HUylEJfcfF5htwIXFoOtaBReBmx8rWJqqYpwY9QViBftcLQaS
-	 a7qIEuTwGKDAvxRt4BcrP0cuMXkA6IJORAy48qQ4XTZPDGcF4w09ppn8iRZRMHuXcA0np
-	 +qKfnaKDbT6Ch7pFRREmCtYGUjvlkbjzlgG6WoKaoswwoplEjD7p1YdKx11+8XiBComWO
-	 m6u3/nUJ/SOTVapQcp8oCr6rEaWskMS98zIxJ6FL/LkYCAExibv5xLKtoe0IdX3ZnMQ==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ztWsWpF8RVetU4VLkWCY8jJJVbSIKICBPuoOhmu1/nE=;
+	b=tqk0PD8qUaFK+xkP7OMDRZiUv12HDcZGbu0iJbJi6EhgL0+nyItjqfdFgvYuWYWvA9d7
+	 Y1M7+VYVRBYY0GlV/ot0Y82Ew3OyWfFWaE6Pov4iLGJfVq3n4zOBUrohNKQCZcUYZpIDY
+	 gPnD09ti7sqRWIa3dWLpjwbySRHT7Aok5RIURhxAkjJMZQxwqr/w2YXaHyphYAZR9XVw/
+	 JOv9/f9Duy7GCKBMguBkzBlBXB6tUJ+KxxcTUL+l6R4pc5SGKJtEY3x5KaaBHGSvp6x5P
+	 Q4MNRlUwMQOQMgRXiMiPtp+Y89iAeGPlNrDlgNyWhNSil7QgPkm+F9xW2EOrvLDVg4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfQ7zo1I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnMPLosE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6A9606A681;
-	Fri,  4 Dec 2026 19:40:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDBF606A32D;
+	Fri,  4 Dec 2026 20:03:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfQ7zo1I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 984B31F0093B;
-	Fri,  4 Dec 2026 19:40:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnMPLosE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0AFD1F0093B;
+	Fri,  4 Dec 2026 20:03:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413242;
-	bh=J5qJ08As+II+JOErXdLHwn1qGYJa0TuaFuoCUURamWo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YfQ7zo1I687+SIC32v5F0/Tgb4aAfO8gnKEeIwMQCFieaJAI+swvvUUR9+2B88tEj
-	 53r7RNGXerkA0i77hpeQ/PGrlDpaaGi1Byrwxj5EcG/ZgiX3a3qfQ0U02D10mF6SuE
-	 vSfdqm+JmjU10JckxkZbiLnPgL0OoMPdOprj1LT9NRNYQyiZcKAnTsIrgpat0C9LSX
-	 /oQnkQEdD9icW4UL15Ws8TD98OAuOQewKO47LLs0ZiNgLR/4oM9uTqSFEhY2JI3OkZ
-	 UMChYNMXY5Fg060O5ulj5PWX/skWGdv8IXfgcslTWnp1E7bPN4qcvSdCz5g7Gd+Wjr
-	 Qz15nU0K0Owjw==
-Date: Fri, 4 Dec 2026 19:40:31 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Nicolas Schier <n.schier@fritz.com>
-Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, Kees Cook <kees@kernel.org>
-Subject: Re: [PATCH v5 00/11] kbuild: significantly speed up kernel builds
-Message-ID: <axMXEU_VJ09KEgLx@gremlin>
-References: <20261104-build-speedup-v5-0-0f6018be8dae@kernel.org>
- <axLT1tUkIwtwx4W7@monoceros>
- <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
+	s=k20260515; t=1796414634;
+	bh=ztWsWpF8RVetU4VLkWCY8jJJVbSIKICBPuoOhmu1/nE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=MnMPLosEvjIbde8NLOjm7+Z6ls+u42m6BWv4tEj94SOvGkAaZ6ofAkLF6NUuxmEId
+	 WJHU3ZyjgK2laU4738cbwtKQZjV/OmjH9pyR5cIxwxvPNrGHdIrDJXyrQ8sy3bmyra
+	 Zq5+pmxmNrTLozxjXdmQovUWOv2e/rTuqerisTGPRUgUcxKQEsFDFij3CH3bVYWklz
+	 VKxRNECNg6CrHjWWETRnQytnO0Qfy6UiCUHkhr2HhFP+LdX1bpFBqSGpmzh/FjrmZu
+	 4XybU09+NWr5fx6wLp6/YduKKTgRJnQpCqPlWj4Rafpkr/XGlXMU423B2Q33qFalit
+	 ZNcI/4Gz3tq9g==
+Date: Fri, 4 Dec 2026 20:03:44 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>, Miguel Ojeda
+ <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich
+ <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>, Alice Ryhl
+ <aliceryhl@google.com>, Daniel Almeida <daniel.almeida@collabora.com>, Mark
+ Brown <broonie@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, Shuai Liu
+ <847807867@qq.com>, linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams
+ AS5600
+Message-ID: <20261204200344.0d979b1d@jic23-hlaptop>
+In-Reply-To: <877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
+References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com>
+	<d644f5de-42e4-481e-a2d6-799f5bd1fb3d@kernel.org>
+	<CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
+	<877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -73,54 +69,63 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 05:02:47PM +0100, Nicolas Schier wrote:
-> On Fri, Dec 04, 2026 at 03:56:08PM +0100, Uwe Kleine-König wrote:
-> > On Wed, Nov 04, 2026 at 06:20:18PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > > A typical kernel build consists of a frustratingly large amount of time
-> > > spent stuck in single-threaded bottlenecks.
-> > >
-> > > It turns out that there's a lot we can do about this and doing so
-> > > significantly impacts kernel build times.
-> > >
-> > > This series makes allmodconfig builds up to 36% faster, incremental builds
-> > > up to ~70% faster, and noop builds up to ~90% faster.
-> >
-> > On top of next-20261130 a build test with ARCH=m68k of mine experienced:
-> >
-> > 	cp vmlinux vmlinux.tmp
-> > 	m68k-linux-gnu-strip vmlinux.tmp
-> > 	gzip -9c vmlinux.tmp >vmlinux.gz
-> > 	cp vmlinux vmlinux.tmp
-> > 	gzip: vmlinux.tmp: file size changed while zipping
-> > 	rm vmlinux.tmp
-> > 	m68k-linux-gnu-strip vmlinux.tmp
-> > 	m68k-linux-gnu-strip: 'vmlinux.tmp': No such file
-> > 	make[3]: Leaving directory '/home/uwe/work/kbuild/m68k'
-> > 	make[3]: *** [/home/uwe/gsrc/linux/arch/m68k/Makefile:107: vmlinux.gz] Error 1
-> >
-> > It built fine on retrying (which I guess isn't a big surprise).
-> >
-> > I didn't try to bisect, but it seems to fit the other errors reported
-> > here, so I just throw in my error, too.
->
-> Thanks for the report.  This is actually a long-standing issue that
-> shows up now.  'make -j2 ARCH=m68k vmlinux.gz vmlinux.bz2' was able to
-> trigger that before.  A fix is proposed at
-> https://lore.kernel.org/r/20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com
+On Fri, 4 Dec 2026 11:01:21 +0100
+Joshua Crofts <crofts@kernel.org> wrote:
 
-Ah nice, glad that this is being looked at and obv. that this one wasn't me
-:P
+> On 01-Dec-26 18:09, Muchamad Coirul Anwar wrote:
+> > On Mon, 30 Nov 2026 at 18:42, Joshua Crofts <crofts@kernel.org> wrote:  
+> >>
+> >> On 09-Nov-26 16:57, Muchamad Coirul Anwar wrote:  
+> >> >  create mode 100644 drivers/iio/position/as5600.rs
+> >> >  create mode 100644 rust/kernel/iio.rs  
+> >>
+> >> How about adding entries to MAINTAINERS for the driver and for the abstraction?
+> >> Would be good for you to get Cc'd on Rust related stuff for IIO.  
+> > 
+> > Hi Joshua,
+> > 
+> > That sounds interesting, and I am available to maintain the Rust IIO
+> > abstractions and the AS5600 driver, though I am not sure where to add
+> > them in MAINTAINERS.
+> > 
+> > What do the other IIO maintainers think? Maybe they could give some
+> > guidance on whether these entries should go under the existing IIO entry
+> > or a separate [RUST] section, and whether I should list myself as M: or
+> > R:.  
+> 
+> For the bindings and Rust drivers I'd do something like (only a suggestion):
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 02015eaec312..9f4f09dff554 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -12983,6 +12983,12 @@ S:     Maintained
+>  F:     Documentation/devicetree/bindings/iio/multiplexer/io-channel-mux.yaml
+>  F:     drivers/iio/multiplexer/iio-mux.c
+> 
+> +IIO RUST SUPPORT
+> +M:     Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+> +S:     Maintained
+> +F:     drivers/iio/*/*.rs
+> +F:     rust/kernel/iio.rs
+> +
+>  IIO SCMI BASED DRIVER
+>  M:     Jyoti Bhayana <jbhayana@google.com>
+>  L:     linux-iio@vger.kernel.org
+> @@ -13007,6 +13013,7 @@ F:      drivers/iio/
+>  F:     drivers/staging/iio/
+>  F:     include/dt-bindings/iio/
+>  F:     include/linux/iio/
+> +F:     rust/kernel/iio.rs
+>  F:     tools/iio/
+> 
+> Shame I don't know Rust, I'd offer to help with maintaining/reviewing this!
+> 
+The suggested changes look good to me.
 
-(Am sending out a respin in a second anyway)
+Jonathan
 
->
-> --
-> Nicolas
 
---
-Cheers, Lorenzo
