@@ -1,101 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796372997;
-	b=ILCuzqtP/Lq7CyKpepV1oDPcLYApdppQRgE6sfirVu8DRUTFhI8GVaxCN07pXPIW98BV
-	 cFhLN2wRef100H66QcO0yyibYTc5LStz2g+Fx/H6OB6D65+pPbbhrQaIaxqfE29TP26wO
-	 GNYKhhCANZmmkl4KUy+jgkPh8Q+/UnRTUbafCDbv+6rwUjDjx7FLp/jWLCPGpPAT7FptB
-	 v356a5E2slR7TeqhOlrDj1QOC0Hh9hz9B48ZVC0VDRU8tDlRR6S03EP18FJAWSAjKA2Xo
-	 PJv9ijwf7P1LEyw/bOJxrzlO3Pp2i28r88qbdK7dHsU3cmOw4zdVcDxlu5CZ0o49F8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372997;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796373272;
+	b=GcvlU1COaarHkFo+qyqXQ9jScNBluzHxT+5BPNU/6+c/4JZ1M3yhz1wNvXNUeba9bEr+
+	 9LReGpt/79S3hBgMapMtI/QhFh0Qi28+wRgJ1bYjGEeNge/37PamhGhSi9HcD6tgebpCh
+	 uVm0yuSVzSvazg+yyG+qnabzQCS4vqV8VS9v8rYGf3ptg5UhhicFBxVkcsdjnXAlnwbMU
+	 f50J/1zjl6fhbiQWnWdr5ntcybe63RBV6Vife1qSZ9GZz6A+nKl+Test7X0dRkv+1yKPa
+	 sJyuiwXVNlX6E6FE+o/5yxXReFC8xwYtNithEFrbqVbpeDlBBeIFcMwc8X9ea6OxNDQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373272;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BDztYbhwEHn5vPfqbWKsPXiRP/DWDblAfDOM4qBIJzY=;
-	b=R6KI8p7qqUUv7sKsCqR6sIGTUY5HvwPfKTxc6DA5vFYVozAJl8zeVqBIdps8bVDPp1HF
-	 8qtxTUg/7sAwSl5fUQKyj4DabLPKHKIUQFEXGqDjyT+LehhE+XYTEjGUAAA/5ClMd0yII
-	 55aOnBloLYl52Ik/iSmxiSSHwLZVelakktpu8tFp88gAcntV7vUqF3gEfmQzSbpmjIc6P
-	 wyvsyZ2jAp0Y6JVzT1QxWBo71u9Q87so0ShY3VZTkC6b7zkV18f0Wh+EjsNdGjmUuH6o2
-	 MvmHvbB2O1+o22GiXXQl53OTOBHaAFstyfvoPdXmvZXDo3TkG8WNWtbE11vIRbYgLsg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SJXTd8xH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EhE9HnkPmXgVynZPE7pWRNC5zyUOy8SrDl1C4CEHZzo=;
+	b=qkk2gdLP1fWJKbh/W7s4sA9LQLkGgr7JfV77ZILRoFG8D3gp0u2iQNnOejINYhrPRzKr
+	 O2KzM5jeYrYEllYl9HiaG2jPs+BhyTw/9V481EG2vQzJy1KPJU2Q1wd9Bcb7g2CN+sWX4
+	 pn+KfJxyyYB8hbOxFCByaYWfh1Z5ADdSJ4c3+Dor2CK41zXsQuO9sK86SHVZhnJ5rycaI
+	 nbuz5xa7bcanhnvfRq2j45CShvgcpVWpJYbCx7S5ZYp+zsd3bdyaiX59hwWcKtX+DXfps
+	 bOsHk6CX9HuDK0P/4Pat+YcWSc5EOpb7kN/e44tJGX0uTdvMO2r8gNOrfQmrpBQq/mQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HTJ1hjHl;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2C8606A32C
-	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 08:29:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C2C8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0037F606A322
+	for <rust-for-linux@vger.kernel.org>; Fri,  4 Dec 2026 08:34:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0037F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SJXTd8xH
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48e47347279so434032f8f.1
-        for <rust-for-linux@vger.kernel.org>; Fri, 04 Dec 2026 00:29:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796372996; cv=none;
-        d=google.com; s=arc-20260327;
-        b=j6XlbqyJF68k7zq4f1TqnAk3B0cZyP0F8xp8352uikReld6d6VtUr4DWhcizO6yR66
-         6BfT5PVqB+qzDOoQFZw/CL8qt30fiMOAvmYWUWxw4HPDyKSsEFrb8BTU4EsonqPTvrhr
-         9bi8f17fwmazPsBkTBU5G4OW1Vmg/UONfBPfPeJRdUJBd6IgJIudYzOsJeRaAcqRqcUe
-         mYKtj9efmhgRFmScp0vWqBIpzQvH0TVvdSClZ37+FYMHe5JPhOR8pZn4oMGBe6+GVUYn
-         s5c1QPX3RxA0wCK+9d+wKg6OFz8BatLeKgVVlJRzCqCAhOcKRjCv1SuepvXxX7SYMFIJ
-         pPug==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=BDztYbhwEHn5vPfqbWKsPXiRP/DWDblAfDOM4qBIJzY=;
-        fh=Mt0tVshpLtfgnL2ITirGLrwdt54/JJEPXd/Jcbnwig4=;
-        b=WNAhTRaPhRHdh0V4DLZwHrpx3rAef0c3EhT/HftWu8DKfnHeGci9Oo8fZl+DeoTG3m
-         MWI2ozGA/Ot/Yj9HJcOSd7V3rVKJttEAfzuLO2z++BVjfmVm9PGXvJ3viT/HR7EdJS7i
-         mYA9LNL0sTT5oTxWwIPzeutQ85qynnuNb5Q74nECAI285TucAN26HlbwUDVsddHfG8Ag
-         /1yNINU4l2rQ0x0xdr4JJKfHrT6nujxQi9jm46ToFVrFGobQgMCCp1G2Jcgxvd0qkZum
-         3x+mx6x5Qcv7p9pkgvWVS1QLlVOKLnroxlb5ajSPiPShxS+MaRrtcOxFW/EZ389B1/zW
-         l2KQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HTJ1hjHl
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso299299a91.2
+        for <rust-for-linux@vger.kernel.org>; Fri, 04 Dec 2026 00:34:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796372996; x=1796977796; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BDztYbhwEHn5vPfqbWKsPXiRP/DWDblAfDOM4qBIJzY=;
-        b=SJXTd8xHjmRtI7i+bG9xdF/y4MkvFfOb3iKgfX20oU8J5jUlzl4IFzGuRvXYd2kTdw
-         XnSMosug8psLXq9HNy9atQKAkEZVs/rtzeX8G/okZDoCcoayIuvyYnvwg4Kd1tx8Vl4Q
-         skXN655BZBSrqn8pfsHkex3hHzXf0Ybq1IARE7WB1LKeb7n8nACJfbJ42CP5R8zKug8S
-         1STlYYnT3xp3APlji5QJ+XBnDI6PbmiCxbwoFh4m+97a0W3Ni9+e3+eHUu6IWbTmT0iH
-         X2PeXWkeWElt9HfFZc2uSCFuzfxS+baRUfte12Obw/qZDMAZgPiSWdBSjTLh3PMIZqSy
-         R9xA==
+        d=gmail.com; s=20260707; t=1796373271; x=1796978071; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EhE9HnkPmXgVynZPE7pWRNC5zyUOy8SrDl1C4CEHZzo=;
+        b=HTJ1hjHlHl89GoWGOLzvxqfoopbEGQWjjG0shsbzZ/gm/31yLK+jANXXLYUC50kgTt
+         IbGhaozweyQUFu9PnXKwVLi907lIgvD1N2FVrNYJvWdf1iihemNUkU2i89iJ6MXBRI9M
+         ruQbR486YhSFhfZHfGe/YGrIWXIRZW+3BB1vJVqNaMmqfjpN743ji4YK+AEf/iCTnBbf
+         sJM9L2OmDgO96Zf30PYNr4/hnIggKr2yf0vS8ogp3ttBGZE7P5TJ/zj99ijVYHgG4lDG
+         U2ryvFAT/UHkf3rAJxdWMViQatUICTeNt2fEUmAlXTQzRnm6xgw0x4FFe3W4GTi3uzen
+         C4mQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372996; x=1796977796;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BDztYbhwEHn5vPfqbWKsPXiRP/DWDblAfDOM4qBIJzY=;
-        b=Xtgh8fEupnZoohtMSBblWntatY6R5ewqm3x9JVuYqbeK6U2D5f1HVpCyf8CP9ZTwrE
-         5ak5h3pftqRd5p8WrWvheqZFjK/LFD3OA3UacdtjAtcBBfHsloILS900VyjrJCeteHwv
-         MQ7s1hFfFksIMAWhP3G0DwJUdcbwWxF5w7tkxiqLVefPFEJ5TqL2cg3YX3rZ8hR0kvJN
-         gSA1+fFJ4YnfXyM0j7gEH05vayGayMNbzZk+r4rT5JrUryEoe0VtfXfQIJBiUpoN2Cco
-         5wljenvdlgEeSDJW/aUq/Qg8575q34z3kB4ta2SR0GBe+kVKLMMlsLkT3JHdeA2Cnlyy
-         hc4Q==
-X-Forwarded-Encrypted: i=1; AL+hErGBSaCOgcXSG2omeE2pwXnoXcTmum16ev7Hy6BWqcpNCHAqlDx6mHEU0WWamL3OiGRNC/wMngB9hGNDkL0fyA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BdyFLuyVDWnkZfL4ZJMzjM0KyV1P7RxWtaGZehMjINI4n9H3T
-	E7SaIjNwjDqMEqTMg5BTD4VLpJA/lKKQzF5/jFIfNUItmj5QkPC2EQLo3dBeV2TaDkqgJHjMcHZ
-	tXPgmUtBB9Lo7M7juyYCt5dND5XK5R29jOTDNaoog
-X-Gm-Gg: AZFdTZfGORNMgu97wM3pZ229Qmi+iW3fVzrjEe+mXFgP2EEpI1VDRF+sqK8vAJW4+tu
-	29Y3iZdUbJgm0rVPk5RAlFy0lRQTgOCo+vtN5q689E5kyXiiJBaQK2ng8mZpp1YjXZ6/831tpVu
-	P4DbEDJ8dQwGM4BSAL2nVyzje5K9Ddd9Y1NRDZQEOOJShj2WZQ0f76/SgWUzxHHEAkZ5S7kNB0e
-	nrPHA+gkYthQ0X2IlUH+Yr+EsJNMfl39aB1HSHN0SyWYQcWMJv0JUDRV1B/yqL8MJaaJjusqBUQ
-	qctZLlmGLCR6D8w+tFdmr3Epgw2rcovQ8dS1aU49CB1av+ANfjB1N6Kx3xYUfUZqohEe7iBKQvl
-	X4XcbcLVrpbpdAWhA/pjdZl0r2vqEMSdGvb3Yt7Bpkm7UDsfnYrdMjpARKkZKuJnSrGiqn5LsmR
-	BfSQSHMRwO8TaJ2JgBRYBR3883h7nkVdt4AEWRxj8LXAfn
-X-Received: by 2002:a05:6000:460c:b0:48e:7470:9e98 with SMTP id
- ffacd0b85a97d-4d1e9b1fabamr2357141f8f.39.1796372995193; Fri, 04 Dec 2026
- 00:29:55 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796373271; x=1796978071;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EhE9HnkPmXgVynZPE7pWRNC5zyUOy8SrDl1C4CEHZzo=;
+        b=Mlm7facAODIRfccmhUVhL+U9B7iFPXNs8MrvcPrNvgvRGH4dAPEPCYzL1EWieD5IKM
+         k4CuTPPdC5umUYkNneuQr+dwCEg3u+u9FzVOwkX1QfOl0W7bWTMrvJQC8P+l1Y1knUyP
+         D7u/mRkjX3WwjPgRcyiCWkQsH/03toVaIpyxQwWY3AzPrYAP8vwIy4jP6qze8bPfc8mB
+         5nCW1RojbnIx2O0ttyiFj9X94y97oHl+zJmi2H6k2XUt1TESAlOCD0bhe5XG+ZRQHQ4A
+         MLQX2IyPoZu9BSeeNI34phyDNHVX7HfiPLVc0wGmL8mOMdA6WIPRc5Qt+7K33u71irXQ
+         b6CA==
+X-Forwarded-Encrypted: i=1; AL+hErEyHv/wBfzGSFYQkLlpTElkMk56kXWfl2Q0BO2v6rZ6aI8SwA115m6syk8s626m7Fho/Q4RBG8onMf5ho9uLg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8fYDBW2Lub1SHhgQiFd0vYXtsWPPPxtxuA2nMM5C0D6ciIp9Lo
+	kQrWcwFDIqkIfymGgHYkXlMfJbxxPVuUBWMJJZBk13ikYuovIqZvlQHi
+X-Gm-Gg: AZFdTZcGBOXf012AmvMcF2fKGLih0tZBHNveqBBHYD+xzAZPdza08J7z9RNbJmZ505u
+	j0C/06fcsUCAE23eH1OPqOTePO860dT5U5LXJ2kC8vqVPPM0MGDWbZ7bfXyUiu0Zb5HWngE9PrK
+	7+YKFGEuKdzy/PPwAG8CB0HCnkysxMBC3L2qsffNwibJ4WL5Rjvb9tKEgCGv5dqXmRpEVrc+Qub
+	Af5CYz4KFuMuB7ssRO8VkTWyQPFJjenqZi4Ki8fy2MfmQWHnkg4lWvfe3ccE1cCyuR3GWHZ6aHP
+	IkLhqXZ2NMbLr9vkSHFGn4+0Q9KC6pQQHQzgk6vUdPtObgykoXqzwd0m1xVORJ4HqTRLR8aFIDq
+	qkUEzyXqRjCj++pxBGRlCa791k/CcqBnBe6sLwLkKfQC2wZOSNYkzF3imJlPdaPWlEPmJxS4SbD
+	3rc2SJkAywnC3apgH5ZoZdXWbxGXJIfBW9suo4JifDpAsEE9YIaQinRDQH2P+lxWu+zPgkTb/fS
+	G3P+/ynYtuZnr+pJHwzNjpzZhp8NTb0TlseOqz1LLS5EEPWcoMN2h5RZ27eGaEUyCNfZP6skLr9
+	vnTkR6JoDW66fU7iY6LPeod9slgZkaI2cdLAEw==
+X-Received: by 2002:a17:90a:d646:b0:3aa:fdad:7d6e with SMTP id 98e67ed59e1d1-3b5e0649444mr1151020a91.10.1796373270989;
+        Fri, 04 Dec 2026 00:34:30 -0800 (PST)
+Received: from ysq-QiTianM428-A376 ([111.201.209.250])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de13b6c3sm1228586a91.0.2026.12.04.00.34.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:34:30 -0800 (PST)
+From: Franklin-Qi <yusq77@gmail.com>
+To: Andreas Hindborg <a.hindborg@kernel.org>,
+	Lyude Paul <lyude@redhat.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>
+Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	rust-for-linux@vger.kernel.org,
+	Thomas Gleixner <tglx@kernel.org>,
+	John Stultz <jstultz@google.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
+	stable@vger.kernel.org,
+	Franklin-Qi <yusq77@gmail.com>
+Subject: [PATCH v4 0/2] rust: time: keep Instant invariant when adding/subtracting Delta
+Date: Fri,  4 Dec 2026 16:34:06 +0800
+Message-ID: <20261204083408.229840-1-yusq77@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -105,41 +107,43 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117-tyr-remap-2mb-v1-0-2a8efd4c8180@google.com>
- <20261117-tyr-remap-2mb-v1-2-2a8efd4c8180@google.com> <CAH5fLgjwOypVwBGaac100KiyCCwb+SqQU6Fz=CO98tJCd3zG4w@mail.gmail.com>
- <axJqZlh1WdkVO-Ua@8bytes.org>
-In-Reply-To: <axJqZlh1WdkVO-Ua@8bytes.org>
-From: Alice Ryhl <aliceryhl@google.com>
-Date: Fri, 4 Dec 2026 09:29:41 +0100
-X-Gm-Features: Aa3M54peI9wz7WQ8SL-_S4Tz5QzJBBkA5i_3cwcoU-WN5C4BZzWt2kJbV5_s2oc
-Message-ID: <CAH5fLghurmUZSi85PKg8Jf3x+yjcMX+tiumrmxbm6tA3VYYRbw@mail.gmail.com>
-Subject: Re: [PATCH 2/4] rust: iommu: pgtable: add iova_to_phys
-To: Joerg Roedel <joro@8bytes.org>
-Cc: Will Deacon <will@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Matthew Brost <matthew.brost@intel.com>, 
-	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Robin Murphy <robin.murphy@arm.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, iommu@lists.linux.dev, 
-	Deborah Brouwer <deborah.brouwer@collabora.com>, Sami Tolvanen <samitolvanen@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 4, 2026 at 8:23=E2=80=AFAM Joerg Roedel <joro@8bytes.org> wrote=
-:
->
-> Hi Alice,
->
-> On Thu, Nov 19, 2026 at 05:23:22PM +0100, Alice Ryhl wrote:
-> > Joerg, Will, any objections to merging this through drm-rust-next?
->
-> No objections.
->
-> Acked-by: Joerg Roedel <joerg.roedel@amd.com>
+Hi Andreas, Miguel,
 
-Thanks!
+This is v4 of the Instant + Delta invariant series.
+
+v3: https://lore.kernel.org/rust-for-linux/20261203092101.63850-1-yusq77@gmail.com/
+v2: https://lore.kernel.org/rust-for-linux/20261202080227.898512-1-yusq77@gmail.com/
+
+Changes in v4:
+- Address Miguel's review of v3 2/2: restore Instant::from_ktime() with
+  debug_assert!(ktime >= 0), and build the KUnit Instant fixtures through
+  that constructor instead of writing the private fields directly.
+- Add static_assert!(bindings::ktime_t::MAX == i64::MAX) in from_ktime().
+  bindings::KTIME_MAX is not exported by bindgen today; ktime_t is s64 and
+  KTIME_MAX is documented as i64::MAX, so this is the same upper-bound
+  guarantee Miguel asked for.
+- from_ktime() is only used by the time KUnit tests at the moment, so it
+  carries expect(dead_code) when CONFIG_RUST_TIME_KUNIT_TEST is off (it was
+  previously removed after HrTimer::expires() went away).
+
+1/2 is unchanged from v3. 2/2 picks up the constructor change above.
+
+Tested:
+- CONFIG_RUST_OVERFLOW_CHECKS=n, CONFIG_RUST_TIME_KUNIT_TEST=y:
+  rust_kernel_time: pass:12 fail:0 (includes the Instant clamp cases; one
+  expected "clamping" warning on the above-KTIME_MAX path).
+
+Franklin-Qi
+
+Franklin-Qi (2):
+  rust: time: keep Instant invariant when adding/subtracting Delta
+  rust: time: add KUnit tests for Instant Delta clamping
+
+ rust/kernel/time.rs | 176 +++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 156 insertions(+), 20 deletions(-)
+
+-- 
+2.55.0
+
