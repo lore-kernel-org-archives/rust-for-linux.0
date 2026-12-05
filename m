@@ -1,62 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.190
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796438723;
-	b=NOVP1ruphRI+9Cgwopye4qJBJdIDcId47ticrsT4f9aFGSWtqH3Ep9FrnNt47Un6GBlx
-	 Z+6HMYkNNre8BIPwpm+w3gaYZ3Ntmm73DdjhbdBq9+VxQEQd5EYAC9FA5aZvJTXtlAJzu
-	 tLQ67geOvlDqlQkpb8OhqlKgTrVURId3UHzw1fvyd0b14ULdOr4NqYRHnVFy2JBQ2F3Xe
-	 4KZ73ikn6MtmAzYRTH/rqq+wek72wHQsG5CSmx1wq3f4bdxkOZOC9x9QuIYP/WgUIRma0
-	 pXIRXVdoPcN9KR4KFu45ukYxDTpkBuc0+2fNFhIQJtZDe7Gg/gonSPcoVFQIhG468Xg==
+	t=1796463981;
+	b=RUcbVYaWbtpIvHrC+n+7Ew3BqWyQGFQaLXFGK8tQa8JN7Cju8cNIPdL1+Gk2id7XK/1T
+	 9XUKfWtEbvyTNaHba7JN/ySssaVqEyp24R6pDWHBfYquqQA62XPMfzLslwI78Fmk4V5uU
+	 95zSNui0vzCLg2gK1qbNQUtcDCs58qfdqqU1HJ1Rmm2njF/Fns70EAdylLOZ0ZqeKMQ3K
+	 7wAvjLbahwSbuLOUVk80RTYdHSf+FkP0QRsTnspPI6nRq3m2qWM0X1Ya49ACrrkRc6U9f
+	 mmviLH8xYX0hxGYCMLhF8H1/t/ZuBYAcJYI2ADO+BaRDHUHHwlNO7sz6zbfgpTdod2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796438723;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kZN9tC4kcRu6/E8YWG+CSRt11wn/FeVBBpn+kRr7KAk=;
-	b=m9d8JMI9cFbOeSPacKwRoKQ5NWCtbCg/q5/+Da70vrDvJqMtbQFZZinYtW29wdtfa4Yz
-	 uPk9IbYpHRsWW/zz/T5hffg4WHk/Sbq65PhIhq5lFvPRvH146Dc7PRtmPzZhM3Co3Yvo8
-	 L6T6qNUaGFJQJ9j8tmIJTy4fkOwQ/IlrWyCyPpM+QOFDiQk2dYN8AtzSGdPrZoDmtph8s
-	 zxpLxhgCoPHP0vgePxCO84+ohknTyePhSHgPHfZb8RY/OMs5KRmZ6Cj+torkaZGumEYt4
-	 /Yn8aQamLhu0PQ9+oNP/AzfoXoeFRJquLU2/QVstkrjhX1xvviyDQ3xWzBwalyWpjfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796463981;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CbFvhTlQAVMdI1j0NMZo5FchYCJCpEWMh4ntsNLz9H8=;
+	b=uGLDBDEDRht51s+bvdRHABDeW7rT5/uRNEmTbAAVN9JnPzAQPhhzytswkIQ8mLvi1U8V
+	 eqHQuY60qN9CLe2Ws6od+OIe778Z2wsrFV2IEovJuSBRCWPwShq+0whZPpmLG0+FTf9hP
+	 Q1MUsqlWckonqFx2G1NddT1FCsLnz3/14sY5Go12phc55BI96URnaF29LFKdbo7XHWnDZ
+	 YtlAQCACVbw8QkU+e0rz1UmVPn7aBhKXltUeumTYUdyvYKvxNrdjDCH8OyP4YhUIoTNGc
+	 F6n4uJlCRJGQzb2itmrRkwzI7YzT+lCz/SCAz7CC6oxxwY/EAaq+BbGfJLB/5hthzqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=bMujiros;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Lv6T57RR;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ULak8VfR;
+	arc=none smtp.remote-ip=203.205.221.190
+Received: from out203-205-221-190.mail.qq.com (out203-205-221-190.mail.qq.com [203.205.221.190])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D6CD606A333
-	for <rust-for-linux@vger.kernel.org>; Sat,  5 Dec 2026 02:45:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D6CD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FDF606A32F
+	for <rust-for-linux@vger.kernel.org>; Sat,  5 Dec 2026 09:46:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26FDF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=bMujiros;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Lv6T57RR
-DKIM-Signature: a=rsa-sha256; b=bMujiroscUihf3NEkp9ZxGCIHHdc7Fe7dJXD+u5YxMNMUjp7bV6FpeGgrJVcuYtPR1vNOqPS+JpGU8joPnoQjIq6tkGM7lwsXHCJZLh9eGOkbexyQ0Co1f0V4n4WSGC8+cqpE6gQsse/LdW3DWU+z8yR8TA3q0BdWe+uxRulaldSgc3jcWZYsL2hS2trasy4Bpj35gXNxA9ZwlPXLP/chZRnBQWsz/ixUzgDBxgzsYozdjDJbZUjPMLS3S7bmzwU9m2+Y4fU3AvJm4Q5CNT/63ksFTqIwJN4qrzY/rDQRlYD4uwzOLwX+qCxWW3SVPBbqIAyyEx2J1jVmjOmSW5g8g==; s=purelymail1; d=atomlin.com; v=1; bh=hMs8du287DaWThqx1y9U7r2f7xTM6ze7wHw+zc52Qs8=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=Lv6T57RRKFsfWd2p9cnMfbe9TkteL+dpsmavsrhrKKITgs+gnnfMJoA2eRlejAka4EvUX1unJizSwaf6wbIR1IFhmP5wd2Gd88dL8214UFnw2PFpj3SmiPgM/hyNCVx68VzFz8A+kJNTAGBzMlf3DKbdJ4O1/HO6fxMilTrhAbW7M8VNFVPlRBrhPuSu4JLfL9FEv5gSV8cwMKu8qO45JbhVMulscQC/xkFQ+7CT9Kv+XDp5Ab3WhCLzJij27gH8rKe5QkNiPx8yjOxjGVo6YR72G1aeeKR/4IM2uGiKHrAG8z+vMitygD+i3/LlopBAUW5lWNBMYe5tHjpKkGCA/w==; s=purelymail1; d=purelymail.com; v=1; bh=hMs8du287DaWThqx1y9U7r2f7xTM6ze7wHw+zc52Qs8=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: rust-for-linux@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1769384614;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 05 Dec 2026 02:44:30 +0000 (UTC)
-Date: Fri, 4 Dec 2026 21:44:29 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: jpoimboe@kernel.org, arnd@arndb.de, mcgrof@kernel.org, 
-	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
-	peterz@infradead.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net
-Cc: akpm@linux-foundation.org, gregkh@linuxfoundation.org, 
-	mhiramat@kernel.org, boqun@kernel.org, neelx@suse.com, da.anzani@gmail.com, 
-	sean@ashe.io, chjohnst@mail.com, mproche@mail.com, nick.lane@mail.com, 
-	linux-arch@vger.kernel.org, linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v14 0/3] module: Extend module_blacklist parameter to
- built-in modules
-Message-ID: <4jn4wweentbrpxjcac62gubxhsk6pirtxhf5g47oiqo52osejz@mxaj2w5ib2ga>
-References: <20261106164521.116168-1-atomlin@atomlin.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ULak8VfR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796463971; bh=CbFvhTlQAVMdI1j0NMZo5FchYCJCpEWMh4ntsNLz9H8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ULak8VfRdsi2XHVcYEiZSC2+5O6xh7ZoZGFUIZRDkvKQeQPVcGCC6DAT7bC6PkzrR
+	 XK78phaF8cJdSB0tnOr54jMMsqaDI3KGen8lfAXOf/rSSaPU1z45JxmVbIBhcxMxJJ
+	 R1Iduu2t/JCKnCJJXSSsIy/3EW/fQXo+Dj4RsDjY=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id B8794CE1; Sat, 05 Dec 2026 17:46:07 +0800
+X-QQ-mid: xmsmtpt1796463967tm5z9r7jq
+Message-ID: <tencent_DD14C9B737B5E33E88714C74BA1B4A3FB20A@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznL0IQPv3bfDWOVY81c8qejzzkll7fh+O9uF8oNGe7PkWFsB2M5k
+	 BB03/2ZYkWeVT/Bj4lkfA89K6tKq9yKGLYCEBBx/YbIvkJbEgD2wWzREWmOsr8O4j2MDvtRqBNje
+	 CKtuRTluQ+0PgtHOZeHP8LlxnH96TBgyQgshnbWVVk/BVJRSKPlvgaIIco5kiEmtthJbi+BDMeh1
+	 +PYd1lZNiXrS7T5sHQmEeDvaljlPTafcw8gpUCj2ERAEDSZNuX93/QrX+5Agr9HiAJTFMpEmkoVR
+	 ZqCP9n5495lEPcu2dPr5jzgROcKf0xVMQ52G88ciuVL8KiTCFJw4ottyaaP1+3e6E2AZYQJmATi7
+	 3v/RcraRw6x3vW6YhbWRie3zpr7gPDTe/jwVPvO9+QLDgcgPErzRqGOgVSQHzZnllNRkCRnxRACa
+	 5vRRuKv3sO1fOt7u5zMq3BcDq9px+M7OHiWgbr5Jhk/6xNtNjM15nbwszkAxljJSzUM8tMPho4tG
+	 sKKY3zfgiN+xBvruQIYYphlvUo2DsayxcK01wWOwsGvT+dSe9IsvZjAhzjockuqFlFEs32b12YoO
+	 sAB7gdY9PyGiy0c21XXlmIlkFKffFvgEX2aGWygpp5zsjqkj8RL7IqYVPtNWMIOQcJACMzvpnrRk
+	 8KvIvl8ymTu4e6sSL/usf72FZIiv8NlOBRQYG5Zk2n8sGY3fE4oDI3r5TttwHwqjIhLWf8LB3zGo
+	 Aqaa6uljQDI7hKtWa2vTnGIvSB1S3Ndaj+yz4z/ydNxyAYCaEv9zNV04JivUzgoiVSg7cqV96wKi
+	 Ti/fvABONOH6WWFa9Bf/mN23dFRGis+Uu8ntFpQ/xPSNGCVWqIzZIaFcvCI4q2697qwTEPCOBy8F
+	 hzb36yWdL0IydQ+VUKJf1k0fA80OeoEuKkdG+Ecka8Cs7haEwtGFZdoByJosM0aERS98v7msoLAb
+	 mYkDPR2++yX2348p/5sewKpiasLWbP0+geOenudnxKdHLTzvVA4J8xlJtd+C3+qsM5TcmPQM/kIb
+	 EbGrS0CQgFOvXA9l7IxqrZE74cMbMU8xzh7VWIxj/LGjSROF3Q8zBq0cX5hus=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Shuai Liu <847807867@qq.com>
+To: michaelkongboming@gmail.com,
+	rust-for-linux@vger.kernel.org
+Cc: acourbot@nvidia.com,
+	gary@garyguo.net,
+	yury.norov@gmail.com,
+	ojeda@kernel.org,
+	dakr@kernel.org,
+	aliceryhl@google.com,
+	boqun@kernel.org,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	tmgross@umich.edu,
+	daniel.almeida@collabora.com,
+	nova-gpu@lists.linux.dev
+Subject: Re: [PATCH v2] rust: bitfield: implement compile-time bitfield! overlap check
+Date: Sat,  5 Dec 2026 17:46:07 +0800
+X-OQ-MSGID: <20261205094607.1502679-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204034830.117532-1-michaelkongboming@gmail.com>
+References: <20261204034830.117532-1-michaelkongboming@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -66,64 +90,36 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261106164521.116168-1-atomlin@atomlin.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 06, 2026 at 11:45:18AM -0500, Aaron Tomlin wrote:
-> This patch series extends the module_blacklist= command-line parameter (and
-> its modern alias module_denylist=) to intercept built-in modules during
-> early boot. Currently, when a driver is compiled statically into the kernel
-> (=y), the parameter is silently ignored, precluding administrators from
-> suppressing problematic drivers during boot-time disaster recovery. This
-> series resolves that discrepancy by mapping built-in modules to their
-> initialisation routines via transient metadata that is freed post-boot,
-> providing a predictable and consistent administrative interface regardless
-> of whether a driver is built as a loadable module or compiled into the
-> kernel image. Below is a detailed breakdown of the motivation, operational
-> rationale, and concrete use cases addressed by this work.
+Hi Boming,
 
-Hi all,
+I verified this patch:
 
-Following up on this series posted on 6 November [1], as it has not yet
-received any feedback.
+- Applies cleanly on master (28a23309c8e4).
+- Full build passes with CONFIG_RUST=y and CONFIG_NOVA_CORE=y
+  (clang 18.1.3, rustc 1.100.0).
+- KUnit: rust_kernel_bitfield 7/7 pass, nova_core suites all pass in QEMU.
+- I confirmed the check mechanism itself by temporarily inserting two
+  overlapping untagged fields into TestU64: the build fails with
+  "overlap_probe_lo overlaps a previous field". So unlike what the note in
+  your patch says, this negative case can actually be exercised by anyone
+  building the tree, even though KUnit itself cannot assert it.
 
-Petr, Daniel, Luis, Sami: when you have a moment, could you please take a
-look and share any comments on the current revision? Also, Miguel, Boqun,
-Gary, Josh, any feedback on the Rust and objtool respective hunks in patch 2
-would likewise be very much appreciated.
+Regarding your note about a preferred way to test compile-failure: there
+is an in-tree precedent for compile-fail testing via rustdoc doctests,
+rust/kernel/types/for_lt.rs uses `compile_fail` on a doctest, and
+`make rustdoc` checks those blocks. A doctest in the bitfield module
+documentation might be a way to cover the negative case automatically.
 
-With regard to the earlier arm64 allyesconfig revert on v11 [2], the linker
-log showed "file truncated" in GNU ld alongside invalid $d references into
-discarded sections from unrelated sections (__patchable_function_entries
-and .init_array) in kernel/kheaders.o immediately after pagemap-headers
-triggered a kheaders.o rebuild, which suggests a truncated or stale object
-file rather than a defect in .initcall.modnames.
+One question: Yury suggested in [1] that embedding (a field whose range is
+fully contained in another) is common practice and should not require any
+annotation, and proposed an explicit `#[overlaps: foo, bar]` syntax instead
+of a per-field opt-out. v2 does not seem to address that yet. Should this
+wait until that design question is settled?
 
-Since v11, this revision has also fixed CONFIG_RUST=y build issues for
-built-in Rust modules (moving struct initcall_modname outside #ifndef
-MODULE for bindgen, adding the Sync wrapper InitcallModname, and allowing
-non_upper_case_globals) as well as handling __modname_ symbols in
-tools/objtool/klp-diff.c. It has been built and runtime-tested on x86_64
-under virtme-ng with both built-in C (kheaders) and built-in Rust
-(rust_minimal) modules, verifying module_denylist=, the legacy
-module_blacklist= alias, and hyphen/underscore equivalence.
+[1] https://lore.kernel.org/rust-for-linux/axBhDfHJWiJCM-Ne@yury/
 
-Provided there are no objections from the module maintainers, Andrew, would
-you be willing to queue the series into mm-nonmm-unstable for wider
-linux-next build and soak testing, or would the module maintainers prefer
-to carry it via modules-next?
+Best,
+Shuai Liu
 
-Incidentally, patch 1 ("module: Treat dashes and underscores
-interchangeably in module_blacklist") is a self-contained fix in
-kernel/module/main.c; I would be quite happy to split it out and submit it
-separately if that is preferable while patches 2 and 3 are under
-discussion.
-
-[1]: https://lore.kernel.org/all/20261106164521.116168-1-atomlin@atomlin.com/
-[2]: https://lore.kernel.org/all/d930924e-17ff-4b3d-82a0-7220abfd121e@sirena.org.uk/
-
-
-Kind regards,
--- 
-Aaron Tomlin
