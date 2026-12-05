@@ -1,56 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796428453;
-	b=PLYSAja+epk/gnmhtMKdr+1C72eDxh35rtVF522l6DkXBUdbUCc42aJspahUnNPclQrd
-	 Pkd0YPE9FkQZgU81ZEYRiEsdsO7Kt928yNU/kwQcMw3CyRfaHo20ZOyQq5fVLr9V1MMt/
-	 MDVvr51Rbve+TiwhE7LaUpO4ATUvVapTGsZ7H2k7YtBjtRq1DqzOulCcYoUGm7PsJCZo/
-	 xARyx2AfUFfIqZG+7IxQsU9ZQ22MD3LA4rwoAuOf4oj+Ve7P6BuneKZC+d9rMnPM0VbpW
-	 06PQdbpR9yAXOIGFTOYSYzhwmPNyFQYW+hN5rqW4616DtT9K5Q5gCL7g7JY9UgGG0WA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428453;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/OX8ZyV39tLPBZjjl50sF9FVi6wf/2FgDm7kPOqTAVQ=;
-	b=czWoFJZrTXs/9LlRdL5rcCwkKHKlWpBgtJvjTK6R9kkpDejn7ILnPfXurLcXfn72aU+q
-	 kTWOQXfaB52USW6nvLROpHX9xTpBFu8HmZNRLuz9PpMPbrxbOI6oQhiEoNs9V2OSaugwv
-	 grbW1vbSJQe5L4Q/lhQCfcHdKZyXiYd7FcuTQpO3Vv+nygeig5zqJrdKntt1+u4NXMCir
-	 loQw06SrffCSjYg8ulwgfehmOtzwCVnp8jucDualO910zaHgx6N6ASfnUX1hawjhNKnmt
-	 6THNbSMDxlO9fvmfh4LvnlRWxT7kmPgULAjdH60nnfXmnivHzh4r793hvdf57NL7i5w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=UjQ8Z19e;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796429356;
+	b=aMAMCD/Cx9Bng7QYAb6RvqFCKA1AI+nvf58vg5bvqO2zp9Xq5dbLJ+DTolpWa9D1n+It
+	 iDpsekvXcCePNNtO7MidIff/tJdocwUp6MKq1RoZTpgCZZSl7cobgVyVdZ/Ny04NKFg86
+	 kBHYeoKsOAxz/YWuH6uPOpJ+8f5zoEdF4HjBxfIpeyX3tYg/1MofqtOWClPS4o1aGZ72h
+	 oCTNE1/o9r4DVQocOuS3+yQstPSaf3mRjBvsfg+G1mWOPv+5alSR4BBOj+24HsaypuBWl
+	 Vdu7b5E9SxEVWJy36XoU6AiWHiu5m9JFOFAqr1HSDa8ULYkLN7gX/HreY/D/J/mNu4A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796429356;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=uF/2pYpCyg+9GqLX/ja7tkjIEMSGXcyCO7rbZZNK7m4=;
+	b=vzEbC2lWvhh2ByoWvLOSWwWEaa+6Y+e8dkQgJe48OVvol+Tki1Sh+Iimx2sCyzXhCJhP
+	 pvKNjYYU6UvV7q8+H8kVRu7F/WhYmAdBQnpV52ecECr8k3p22js14WWHZxZuwYzcKS3Mj
+	 i7D0gFXJ+eVlbU2n7q0oKWa5302Ki088jOgBaSLlmWloApzYBTxsUi5nyKmWB5erjdC3V
+	 G4GrKpv5JX4vDt638wA078N1pF3S8xQX6pjygjkOW8SAbV8RuGctFkau2O/ixeupwITMX
+	 tBNi+2ZdCap1JQVMHTJVEvu4KbpVnk5juavfHl6sLIkgBuTtiEbN/o8YKOCYxSkckQg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dIh/9L/E";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5A0606A333;
-	Fri,  4 Dec 2026 23:54:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA5A0606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C19C606A322;
+	Sat,  5 Dec 2026 00:09:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=UjQ8Z19e
-ARC-Seal: i=1; a=rsa-sha256; t=1796428427; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=C6OPmg88iF6iRq0l5d6EnpOVfzhxeEpCr8B79W1pFMLKkpjsKl6yuZsw1ixJeVPO0UZqILGbiiWGt4KAV0nCVaFDROWrEN1pNE4DTfSmIAtZ/Lg/fN9QeKMfMa3S7DOPkElKH41wvtlrwSMlPLp05s+HLH7DxCbsV64s/wReoXM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796428427; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/OX8ZyV39tLPBZjjl50sF9FVi6wf/2FgDm7kPOqTAVQ=; 
-	b=Tb73+zEWA5Y/uQIXuexBAc9vEmZZzqleoHUIHy3vLAFZsR4cAZ7ZVO87OKzt/WXcFFqf7LphGVSq82GVFdKIcngiorIONX+tU/ng7S3sSU5ezUKKrOPys1rE8DMu/5ORGvDcarvehxKDjNWBm9JPB0eD9nfobGx5QjahoGI52vo=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
-	dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=UjQ8Z19eSRnLbug/7QaFWCjm5GJlTat87mbV4nCJyitoa2c+fawFulVAIXdXFAp/oIWCgFe5yMFSUxTp+Y8a+WKdg5vul7zd3LOxKo3wi/G/iOpDTEqihn18CgVCfk966NG6cMCSsMQaKNtVPo4Kifcfa+ga0ULEAES2OrR6NcI=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=/OX8ZyV39tLPBZjjl50sF9FVi6wf/2FgDm7kPOqTAVQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796428425058403.8384233996078;
-	Fri, 4 Dec 2026 15:53:45 -0800 (PST)
-From: Deborah Brouwer <deborah.brouwer@collabora.com>
-Subject: [PATCH 0/2] drm/tyr: unmap regions out-of-sync with gpuvm
-Date: Fri, 04 Dec 2026 16:53:41 -0700
-Message-Id: <20261204-b4-mark_failed-v1-0-39a5dca6d594@collabora.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIh/9L/E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46671F0092B;
+	Sat,  5 Dec 2026 00:09:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796429356;
+	bh=uF/2pYpCyg+9GqLX/ja7tkjIEMSGXcyCO7rbZZNK7m4=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=dIh/9L/EUMvHeAncLZokYxre0Py2OWDS8p1Vhn2Ccjo1rdKy84M1znz1adftnmgdn
+	 WsgvywfeSJPVM4F5rTxNtpLB1sPy2DwkobCyBPuJUb6d9LVc20R9vZOh46GrZbTYMh
+	 0UFeBq/0EAJh2PHBRmMe3yxlhML5PjaAWMSq16hLRwPb60AI2n6XzE9P0WJ8mwr3r0
+	 6/dpKIKctfuBz5lpyI7pPZdHuGATkVuScQ+yaOM7S1EXdtoXnajCqu+2byxoTpdw6c
+	 Xf2+Op8sMDP+zmTnAhYv1kwo2xlIeRsYC4SnDR1wR3gXg/mMoIIXLzgxxqC1Qzcrvj
+	 QnBD70BScsp9g==
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -59,64 +48,123 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNUQ6CMBAFr0L67ZpuQUFijPcwxmzLFhspaItGY
- 7i7FT7nJW/mKyIHx1HU2VcEfrnohj4BrjJhrtS3DK5JLJRUW1SyAF2Ap3C7WHIdN2A12pw06l2
- pRTrdA1v3noWn88KBH8/kHZdRaIoMZvDejXW2MWWOZHLT5PJ/9xwjzdE6289NxBLGT4DAnu6gv
- IYXggRFFdumMBVW8tgOQ9vxOkkP4jxNPwQw41nVAAAA
-X-Change-ID: 20261204-b4-mark_failed-fb1f3ab1b97b
-To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Deborah Brouwer <deborah.brouwer@collabora.com>, sunke@kylinos.cn, 
- alvin.sun@linux.dev, Sami Tolvanen <samitolvanen@google.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1519;
- i=deborah.brouwer@collabora.com; h=from:subject:message-id;
- bh=Pp//u8JO4sSlsz37lM7XJAOXob5829KF9IBlq8YQkvI=;
- b=owGbwMvMwCVWuULzOU9c7WvG02pJDNnCQR0m7Vy5wZ6L/qnM/GfzZeo3pztNn6TmdZR0nl1/c
- ULV7nvXOkpZGMS4GGTFFFnO2hv1iFe9N9Kd/78ZZg4rE8gQBi5OAZjIslaG//Gb2M0V74bz885f
- Edmj5G6mWfTDWitV9vWB3maWY2s2FzAy3MgpmvUxXWNyq8LUNBFzp4ygFfc2ZCyOKziuP2V3vWY
- EGwA=
-X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
- fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 05 Dec 2026 01:09:05 +0100
+Message-Id: <DNCD20ALVCNJ.154U4LAFILO72@kernel.org>
+Subject: Re: [PATCH v5 2/2] vfio/nova-vgpu: add the Rust VFIO variant driver
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+ <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Manish Honap"
+ <mhonap@nvidia.com>
+To: "Alex Williamson" <alex@shazbot.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261204144900.286240-1-xinmengs@nvidia.com>
+ <20261204144900.286240-3-xinmengs@nvidia.com>
+ <20261204161200.59447621@shazbot.org>
+ <DNCC79MFJ5XJ.1SSP2B0CI7AYK@kernel.org>
+ <20261204163753.4b4a9df8@shazbot.org>
+In-Reply-To: <20261204163753.4b4a9df8@shazbot.org>
 
-This series prepares for the introduction of the vm_bind ioctl [1]
-by keeping track of regions that may be out of sync with
-gpuvm and allowing these regions to be unmapped.
+On Sat Dec 5, 2026 at 12:37 AM CET, Alex Williamson wrote:
+> On Sat, 05 Dec 2026 00:28:56 +0100
+> "Danilo Krummrich" <dakr@kernel.org> wrote:
+>
+>> On Sat Dec 5, 2026 at 12:12 AM CET, Alex Williamson wrote:
+>> > Why do we require VFIO_PCI_CORE is builtin?  This is not really an
+>> > acceptable requirement. =20
+>>=20
+>> This requirement does not come from the driver, but from the VFIO Rust c=
+ore
+>> code. It is an existing build system limitation that exists for all subs=
+ystems
+>> that have Rust code in the kernel.
+>
+> Suggestions for where we can make a RUST_VFIO_PCI_ABSTRACTIONS Kconfig
+> that depends on VFIO_PCI_CORE=3Dy, allowing NOVA_VGPU_VFIO_PCI to depend
+> on that and moving the requirement into Rust space?  Thanks,
 
-It depends on the fix for partial unmap requests for 2MB blocks [2]
-which needs to be rebased due to some recent casting changes made to 
-Tyr in drm-rust-next.
+I think something like this would be needed if you prefer a separate Kconfi=
+g for
+this.
 
-[1] [PATCH v7 00/10] drm/tyr: add VM and BO ioctl support
-https://lore.kernel.org/rust-for-linux/20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev/
+diff --git a/drivers/vfio/Kconfig b/drivers/vfio/Kconfig
+index b9d6e1c22aed..3b8a647d8ba4 100644
+--- a/drivers/vfio/Kconfig
++++ b/drivers/vfio/Kconfig
+@@ -14,6 +14,14 @@ menuconfig VFIO
+          If you don't know what to do here, say N.
 
-[2] [PATCH 0/4] drm/tyr: fix partial 2MB block unmaps on GPUVM remap
-https://lore.kernel.org/rust-for-linux/20261117-tyr-remap-2mb-v1-0-2a8efd4c8180@google.com/
+ if VFIO
++
++config RUST_VFIO_ABSTRACTIONS
++       bool "Rust VFIO abstractions"
++       depends on RUST && VFIO=3Dy
++       help
++         This enables the Rust abstractions for the VFIO API, used by Rust
++         drivers that expose devices to userspace through VFIO.
++
+ config VFIO_DEVICE_CDEV
+        bool "Support for the VFIO cdev /dev/vfio/devices/vfioX"
+        depends on IOMMUFD && !SPAPR_TCE_IOMMU
+diff --git a/drivers/vfio/pci/Kconfig b/drivers/vfio/pci/Kconfig
+index dd9b755262a4..02d7c1eebf98 100644
+--- a/drivers/vfio/pci/Kconfig
++++ b/drivers/vfio/pci/Kconfig
+@@ -7,6 +7,13 @@ config VFIO_PCI_CORE
+        select VFIO_VIRQFD
+        select IRQ_BYPASS_MANAGER
 
-Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
----
-Deborah Brouwer (2):
-      drm/tyr: get preallocated gpuva before mapping starts
-      drm/tyr: unmap regions out-of-sync with gpuvm
-
- drivers/gpu/drm/tyr/vm.rs | 136 ++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 124 insertions(+), 12 deletions(-)
----
-base-commit: 5c731ac3cd30650b7916556af51e60d4409a06fe
-change-id: 20261204-b4-mark_failed-fb1f3ab1b97b
-prerequisite-message-id: <20261117-tyr-remap-2mb-v1-0-2a8efd4c8180@google.com>
-prerequisite-patch-id: 87382cf093596d57a0799d05ebc84fa2cbbca893
-prerequisite-patch-id: 25bbb0f7ee801f6caf290fe3d02def94d5cbf302
-prerequisite-patch-id: 5e6cffc4f8b58f1e70315b1d340c9e5f0e3939fe
-prerequisite-patch-id: 197fccc7be72e6f52ffa2f82b8dd86add19b6019
-
-Best regards,
--- 
-Deborah Brouwer <deborah.brouwer@collabora.com>
-
++config RUST_VFIO_PCI_ABSTRACTIONS
++       bool "Rust VFIO PCI abstractions"
++       depends on RUST_VFIO_ABSTRACTIONS && VFIO_PCI_CORE=3Dy
++       help
++         This enables the Rust abstractions for writing VFIO PCI variant
++         drivers using the VFIO PCI core API.
++
+ config VFIO_PCI_INTX
+        def_bool y if !S390
+        depends on VFIO_PCI_CORE
+diff --git a/drivers/vfio/pci/nova-vgpu/Kconfig b/drivers/vfio/pci/nova-vgp=
+u/Kconfig
+index 29fad96340ce..ec1ab3528f69 100644
+--- a/drivers/vfio/pci/nova-vgpu/Kconfig
++++ b/drivers/vfio/pci/nova-vgpu/Kconfig
+@@ -1,8 +1,8 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config NOVA_VGPU_VFIO_PCI
+        tristate "VFIO support for the NVIDIA vGPU"
+        depends on NOVA_CORE && PCI_IOV && RUST
+-       depends on VFIO_PCI_CORE=3Dy
++       depends on RUST_VFIO_PCI_ABSTRACTIONS
+        help
+          This option enables VFIO (Virtual Function I/O) support for
+          NVIDIA virtual GPUs (vGPU). It allows the assignment of a virtual
+diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
+index 061e22fb09cf..6cb471b386b4 100644
+--- a/rust/kernel/lib.rs
++++ b/rust/kernel/lib.rs
+@@ -147,7 +147,7 @@
+ pub mod uaccess;
+ #[cfg(CONFIG_USB =3D "y")]
+ pub mod usb;
+-#[cfg(CONFIG_VFIO =3D "y")]
++#[cfg(CONFIG_RUST_VFIO_ABSTRACTIONS)]
+ pub mod vfio;
+ pub mod workqueue;
+ pub mod xarray;
