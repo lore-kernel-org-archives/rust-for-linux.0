@@ -1,76 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433694;
-	b=1Gk5Xsvo1jNvqxoad/hrZbUce/sg9tv0H6QaMFXftc/g2rAlrO+VaqGYyWRpr1yg6o1V
-	 HLCp0X/7pOVIn1D//oCjvPO99smXHNvYdMUtDWY5DeeP2p+2csQ9Hr3mZzVZldzta+C62
-	 uMK5NPKbf8Kv4NtcoPBbU4r6F5B2OhPD7oID5lZLhJGQKwUj4QJ3Oyayd2LRbjE0XqaSl
-	 8d+1sosNJRIn7syOhzNGGphr/R2GS7IdJTpf5A/vTv2fJHCkAfyzNaMcnxcjvwXrPDMlN
-	 X0nmH4BNolVQgofJQWNBtC29gTLS1IKWpCZ7ooN9WV1kx83i6E7vJ74ZZTGwKJvt5/g==
+	t=1796438723;
+	b=NOVP1ruphRI+9Cgwopye4qJBJdIDcId47ticrsT4f9aFGSWtqH3Ep9FrnNt47Un6GBlx
+	 Z+6HMYkNNre8BIPwpm+w3gaYZ3Ntmm73DdjhbdBq9+VxQEQd5EYAC9FA5aZvJTXtlAJzu
+	 tLQ67geOvlDqlQkpb8OhqlKgTrVURId3UHzw1fvyd0b14ULdOr4NqYRHnVFy2JBQ2F3Xe
+	 4KZ73ikn6MtmAzYRTH/rqq+wek72wHQsG5CSmx1wq3f4bdxkOZOC9x9QuIYP/WgUIRma0
+	 pXIRXVdoPcN9KR4KFu45ukYxDTpkBuc0+2fNFhIQJtZDe7Gg/gonSPcoVFQIhG468Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433694;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fJ17ELfTkzxA3cix+M6Tjk4Gl098qrgJ5+Bu/LohXwk=;
-	b=MXnEawn8JSesm4DAC9c1InCl7hSjzat7LhbMLk3+wjEImobIY6nebs9C06J0DjDLV1JF
-	 o4/nUjLCTQTTPdn+UzrTZnbhOEdjxFyt31ZaXpTUISbskHIWMHnLjzTndZ6My4Wz6n8it
-	 2QqxP6VpoL2iWMWg5Cgt2n/qEJGGMUCoLeRHl6L9+UTTVc7HlLgwKASRAn5NqHrkV2ls2
-	 hTWIaXmELs6R64/uY9ct9jyZyfkIShUN5kaOnn0eCEJExtaWcyYHAEwFhqEtGxIX3NRjt
-	 0Q78t68f5kzs6lajyXBtUGZ/9bgsAQG4BDM9fJrpekrn1TfvrgidS5qFw91qM072F7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796438723;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kZN9tC4kcRu6/E8YWG+CSRt11wn/FeVBBpn+kRr7KAk=;
+	b=m9d8JMI9cFbOeSPacKwRoKQ5NWCtbCg/q5/+Da70vrDvJqMtbQFZZinYtW29wdtfa4Yz
+	 uPk9IbYpHRsWW/zz/T5hffg4WHk/Sbq65PhIhq5lFvPRvH146Dc7PRtmPzZhM3Co3Yvo8
+	 L6T6qNUaGFJQJ9j8tmIJTy4fkOwQ/IlrWyCyPpM+QOFDiQk2dYN8AtzSGdPrZoDmtph8s
+	 zxpLxhgCoPHP0vgePxCO84+ohknTyePhSHgPHfZb8RY/OMs5KRmZ6Cj+torkaZGumEYt4
+	 /Yn8aQamLhu0PQ9+oNP/AzfoXoeFRJquLU2/QVstkrjhX1xvviyDQ3xWzBwalyWpjfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=uOu6JAzj;
-	arc=none smtp.remote-ip=162.62.57.49
-Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=bMujiros;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Lv6T57RR;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FEC606A322;
-	Sat,  5 Dec 2026 01:21:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05FEC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D6CD606A333
+	for <rust-for-linux@vger.kernel.org>; Sat,  5 Dec 2026 02:45:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D6CD606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=uOu6JAzj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796433687; bh=fJ17ELfTkzxA3cix+M6Tjk4Gl098qrgJ5+Bu/LohXwk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uOu6JAzj4kIPj0azJdRVRvL4XdsXAHAk8c1sQtPm6hg9CvbROLW/4KPtoOD3DI4Bw
-	 z557/eY3R5uYfYnN05L4Xy3ntfE0cv4crjD5wa1V3Liv3K1SGpp8GsjEzkWi+vpaXI
-	 mU8wjBwN4N5ERfKj9uFgLgBzfYPtTEDe5xn4mOR4=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 55A2382E; Sat, 05 Dec 2026 09:21:26 +0800
-X-QQ-mid: xmsmtpt1796433686tdz5e71m3
-Message-ID: <tencent_414D76B86A62D41357EE01D2132CB1F24908@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnL3LSOjiqNjlU3B3ybeF5x0FmzfwyKiAStfoQ2moifhlMNSyqSRU
-	 0O3FzkIyhgoMoKOSoPjghFOXjB1lPNBE6jAeGHk+gnLoZHqDtGrYGa2PWYaVYo2TnuysqTjeqQhY
-	 /RqOX2wOyXHell0ClCbWx84RuH4KT+Qf8LkMpr63+pzG1Ogl+yS5AwVOAKidCGhLGM3l7vGueTBv
-	 o3l2xE2BdM7ZuMceWS+YE22Ce4RPvTelt5pFiMaZA3X3GroqmkBjC9LcqAHwz6kAzACLHZNOr/g7
-	 X/Q1cVWlDCRZar9GwO2+0dfHYW9fUll2SDUJ32rhgKOAARhHSdMJEtaGxVtCDTHvhbe+b03HPlXe
-	 MXlkTMHQg5AKJOTbF1SogghlL8/qEWOnUz0Imunn26M/g0fcZ/KVxqQcqCM/4qBb5YtMjHSQo7hb
-	 X/NFtNLG/8X6/WYKBINZ+gi98lLme7so4iytJkP2gSmlsfC/ThXnjDEAUMW8AV+9WORp0FKUPS+P
-	 nVt2+3LqCpUoLj1ZjTaEMy3MOkVv6FLaNtWl1tPyHAn5TF1z2/eP/n4uljvOXTjkbF98o/4M6eRN
-	 YMJrPFWRSyytPwW4pc4T1EZEOgajeBMvFbEYZ+R86roq1pXuZsTYmh4vHEAOl8nWxFV9feLD21cY
-	 Qu+MW8dQLTJBY5ZUFRfjVvwU4gr+t9WhjoC3pF0JuO/n/a50M9+75uv1GzdSezPj7HDUG0PDe0Do
-	 6frOBCdD309KvX3JECVu+yNMdfYgWJoc5+nTEmf1WHnpAefZC+XwTIZ/bS/lKLQoEe5PTMC+KxBz
-	 g1l/eTwHSLnGBQb7ONUufNNjQA7CSX4//rsFa1efC/MhOcNTwTipqAc20PK3zKVN42DMM1Z/8qq/
-	 49irmLuo3TUan8DWj0REZIhyj46+8f222h4621AFcQ1hoy0mAPP0bftInaQJtU5NW8SuRQdSyy55
-	 S1s5Pcb/Umf2Pquy0y2QzPrX+0JJWGxRxm9ZQRQ9HjTnw4UHjWjYFDP68zQffcRMrG7LePdlgmRa
-	 I0pt5gXt3LDZjTjqnIv0/906RcLEJKOv2YpGxwQiNFwWbQOG/h6QVyU0YDPqjjZ1zMI/TEVoFPLH
-	 MG7VZb
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Shuai Liu <847807867@qq.com>
-To: Joam Brochard <joam.brochard@ecole2600.com>
-Cc: linux-spi@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH v8 0/3] rust: spi: add SPI driver abstractions
-Date: Sat,  5 Dec 2026 09:21:25 +0800
-X-OQ-MSGID: <20261205014500.110000-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CAPXVMWkuvmGy04B1am9shCPAMiqdu9HoKJmc=KO6Z6cAT2zSTw@mail.gmail.com>
-References: <tencent_5FBF490F375F4C66A2C8DD421A8E8542FE05@qq.com> <50ec630e-68c1-401d-b0a7-565c0c313ffc@sirena.org.uk> <tencent_9BE7B198CA373629E0AE898D4E0CB9A7490A@qq.com> <CAPXVMWkuvmGy04B1am9shCPAMiqdu9HoKJmc=KO6Z6cAT2zSTw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=bMujiros;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Lv6T57RR
+DKIM-Signature: a=rsa-sha256; b=bMujiroscUihf3NEkp9ZxGCIHHdc7Fe7dJXD+u5YxMNMUjp7bV6FpeGgrJVcuYtPR1vNOqPS+JpGU8joPnoQjIq6tkGM7lwsXHCJZLh9eGOkbexyQ0Co1f0V4n4WSGC8+cqpE6gQsse/LdW3DWU+z8yR8TA3q0BdWe+uxRulaldSgc3jcWZYsL2hS2trasy4Bpj35gXNxA9ZwlPXLP/chZRnBQWsz/ixUzgDBxgzsYozdjDJbZUjPMLS3S7bmzwU9m2+Y4fU3AvJm4Q5CNT/63ksFTqIwJN4qrzY/rDQRlYD4uwzOLwX+qCxWW3SVPBbqIAyyEx2J1jVmjOmSW5g8g==; s=purelymail1; d=atomlin.com; v=1; bh=hMs8du287DaWThqx1y9U7r2f7xTM6ze7wHw+zc52Qs8=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=Lv6T57RRKFsfWd2p9cnMfbe9TkteL+dpsmavsrhrKKITgs+gnnfMJoA2eRlejAka4EvUX1unJizSwaf6wbIR1IFhmP5wd2Gd88dL8214UFnw2PFpj3SmiPgM/hyNCVx68VzFz8A+kJNTAGBzMlf3DKbdJ4O1/HO6fxMilTrhAbW7M8VNFVPlRBrhPuSu4JLfL9FEv5gSV8cwMKu8qO45JbhVMulscQC/xkFQ+7CT9Kv+XDp5Ab3WhCLzJij27gH8rKe5QkNiPx8yjOxjGVo6YR72G1aeeKR/4IM2uGiKHrAG8z+vMitygD+i3/LlopBAUW5lWNBMYe5tHjpKkGCA/w==; s=purelymail1; d=purelymail.com; v=1; bh=hMs8du287DaWThqx1y9U7r2f7xTM6ze7wHw+zc52Qs8=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: rust-for-linux@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1769384614;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sat, 05 Dec 2026 02:44:30 +0000 (UTC)
+Date: Fri, 4 Dec 2026 21:44:29 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: jpoimboe@kernel.org, arnd@arndb.de, mcgrof@kernel.org, 
+	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
+	peterz@infradead.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net
+Cc: akpm@linux-foundation.org, gregkh@linuxfoundation.org, 
+	mhiramat@kernel.org, boqun@kernel.org, neelx@suse.com, da.anzani@gmail.com, 
+	sean@ashe.io, chjohnst@mail.com, mproche@mail.com, nick.lane@mail.com, 
+	linux-arch@vger.kernel.org, linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v14 0/3] module: Extend module_blacklist parameter to
+ built-in modules
+Message-ID: <4jn4wweentbrpxjcac62gubxhsk6pirtxhf5g47oiqo52osejz@mxaj2w5ib2ga>
+References: <20261106164521.116168-1-atomlin@atomlin.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -80,17 +66,64 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261106164521.116168-1-atomlin@atomlin.com>
 
-Hi Joam,
+On Fri, Nov 06, 2026 at 11:45:18AM -0500, Aaron Tomlin wrote:
+> This patch series extends the module_blacklist= command-line parameter (and
+> its modern alias module_denylist=) to intercept built-in modules during
+> early boot. Currently, when a driver is compiled statically into the kernel
+> (=y), the parameter is silently ignored, precluding administrators from
+> suppressing problematic drivers during boot-time disaster recovery. This
+> series resolves that discrepancy by mapping built-in modules to their
+> initialisation routines via transient metadata that is freed post-boot,
+> providing a predictable and consistent administrative interface regardless
+> of whether a driver is built as a loadable module or compiled into the
+> kernel image. Below is a detailed breakdown of the motivation, operational
+> rationale, and concrete use cases addressed by this work.
 
-Thanks for the interest! Reviews are welcome - please post them on the
-mailing lists (linux-spi and rust-for-linux, Cc'd here) so the whole
-thread stays public and traceable. The v8 series is available via
-b4/lore from the cover letter Message-ID. Note that Danilo Krummrich
-(driver core maintainer) is already planning a review, so you may want
-to follow the thread for his comments first.
+Hi all,
 
-Best regards,
-Shuai
+Following up on this series posted on 6 November [1], as it has not yet
+received any feedback.
 
+Petr, Daniel, Luis, Sami: when you have a moment, could you please take a
+look and share any comments on the current revision? Also, Miguel, Boqun,
+Gary, Josh, any feedback on the Rust and objtool respective hunks in patch 2
+would likewise be very much appreciated.
+
+With regard to the earlier arm64 allyesconfig revert on v11 [2], the linker
+log showed "file truncated" in GNU ld alongside invalid $d references into
+discarded sections from unrelated sections (__patchable_function_entries
+and .init_array) in kernel/kheaders.o immediately after pagemap-headers
+triggered a kheaders.o rebuild, which suggests a truncated or stale object
+file rather than a defect in .initcall.modnames.
+
+Since v11, this revision has also fixed CONFIG_RUST=y build issues for
+built-in Rust modules (moving struct initcall_modname outside #ifndef
+MODULE for bindgen, adding the Sync wrapper InitcallModname, and allowing
+non_upper_case_globals) as well as handling __modname_ symbols in
+tools/objtool/klp-diff.c. It has been built and runtime-tested on x86_64
+under virtme-ng with both built-in C (kheaders) and built-in Rust
+(rust_minimal) modules, verifying module_denylist=, the legacy
+module_blacklist= alias, and hyphen/underscore equivalence.
+
+Provided there are no objections from the module maintainers, Andrew, would
+you be willing to queue the series into mm-nonmm-unstable for wider
+linux-next build and soak testing, or would the module maintainers prefer
+to carry it via modules-next?
+
+Incidentally, patch 1 ("module: Treat dashes and underscores
+interchangeably in module_blacklist") is a self-contained fix in
+kernel/module/main.c; I would be quite happy to split it out and submit it
+separately if that is preferable while patches 2 and 3 are under
+discussion.
+
+[1]: https://lore.kernel.org/all/20261106164521.116168-1-atomlin@atomlin.com/
+[2]: https://lore.kernel.org/all/d930924e-17ff-4b3d-82a0-7220abfd121e@sirena.org.uk/
+
+
+Kind regards,
+-- 
+Aaron Tomlin
