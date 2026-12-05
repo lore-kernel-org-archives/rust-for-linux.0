@@ -1,54 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796497623;
-	b=be2h3ioEX3U8PMrfgoJUFi7pI7/Kq+y3RVqyT5fGOagtR/HzsrCYaAKhSDzSfIItYVi5
-	 Pd/EUihCerJVKOPn5sWDFHlTcghsc9GlTG5slJQ018n+1TFDSvfOZJdbtKM1ueF0142ue
-	 bKm711LC/vHwL9zAymgnevGn4/jWtBvUEYF2k5f20e+YPxAjYzTG6DBp3NBzAv/YO18Wt
-	 l/bkylR6tm21Bif4PWFIPoR7wbJMq+MVE/1e/Bpf9qrI/oGtgD4VNPTBk3fJ+cibzCB9o
-	 4D4dS9GjGFT7tHG8tseF0wyJsSwj/87PJ3q523PTyBmPmKVCLatyZhglYhK379QBorQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796497623;
-	h=DMARC-Filter:DKIM-Signature:Received:Content-Type:Mime-Version:
-	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-ZohoMailClient;
-	bh=+8hxKWfjrhCH2lOGX3R93gBjZ/3azXcdFhBDfO1CpTQ=;
-	b=DnylF1sHDvjRa1Tjbrwp0cB97nKDMwGak/DrLb8y4ncdi6rStOhnswwcfnk6Vu1XtRFQ
-	 1msx0iJSrFcbZzQx+aAnXxHRD4MipjOdBXIYyZ8Yyv7WAly8w/LWRtZvjcL0/U5RqXajp
-	 hVt0ewgVWkTzZuO32WlHLmaYoAjG5NMkN9q/hspjCl83ItksqIOJG5Glvr9u+Hp2m4ceB
-	 10GMWknji3/6bPCD62WNrU4pXUcGSoq07tnJBHtUIOmmySY4TEA0SsqK3wk2+P/OtioYQ
-	 yCoWMLz5jDpOfoVnJZmcVNnKctFLSUzyqkT00L4GnplXNvMBCtA49QCJegvvnJgT1rw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=BT8Uznzf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796508422;
+	b=BlcKDgzlI449CdZSyUJ3WlD7/pGxt9LZ4LTqbpm6q7bfsO56bWb8ZanfJzMpqYjHv7GJ
+	 bTxMXMmuOMXE9fEaoOMLl1UZZmvFirAxBebtrIbHYEMRiRAGKBBvTn490gMA9favHRPS9
+	 WIJw+rChjaBt91+UK9+SRlVf6hnQp8lYnMHSAuy+W/9KBKMmq+pAnDIKWMrwCPfHhoToM
+	 /VSn3CqXXkCpgmzfwy2X9V/4iiKDw5mY+UxD/wSK7F1b/VR+JrOu097Ls4THdVs8d62T1
+	 2WYNo/g7qcQ/GOOxxzCfvJBrrf2YWnbadbpyrm3aUYR5Igp7E3IzQP/sYuPki2If4nQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796508422;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-MIME-Autoconverted;
+	bh=bbF0B21p08QsWoOunMPoC3X8xwGluS7U3enxZzOzB6E=;
+	b=G17MAmqBglsy826Geky0xLWKzf3FDWcau+Ig1gxwaSMExiGRD8gOp0JzDyIW+S6sMOGo
+	 B0OfnuQGQSGVvhhLdKanFjwHlRwreErAcaA1DwLnu0J0imokkkxgDmkRj4e31d4579ZUe
+	 8yCaEyy1VB+0iibYn5SfBKLqKc95smZsv3o5KpnwLGv8gcuVjU9Xq0dIHI0feSY4ARHzA
+	 /AZzdh0TnKHwPAJf+hSX5GJHnbyWUtYvgLMFI54/rFc7ONZXkq9yXEAflVtNno/JL2X/d
+	 M4vGIe9aRBM4p214FVcNQMrynKfsd/JkueRYFRujU47jHaesdkCzwbqfpcHmJa0Rv1Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=LSbY3od4;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=NkfEbKvH;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FDEB606A31F;
-	Sat,  5 Dec 2026 19:07:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FDEB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35CE7606A31F
+	for <rust-for-linux@vger.kernel.org>; Sat,  5 Dec 2026 22:07:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35CE7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=BT8Uznzf
-ARC-Seal: i=1; a=rsa-sha256; t=1796497578; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=IXKUgD7von0SGm7Uf5ytrgJxOT/kmVIWjTZ+4n2YcuiqQzHp8ZZemP7x6yHqKQraHMW8DsHo7QcqTXiwD0ODpONX0q69NHD7H57FMDb4sJ0Q/UvXvNikGRaTVFqJ7ihY5YCjnQaUJVzs1W7px3PiVAp95lPlRQdKZnhRKLdS42A=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796497578; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=+8hxKWfjrhCH2lOGX3R93gBjZ/3azXcdFhBDfO1CpTQ=; 
-	b=PpipvutRaKaIy1vF26YZx9iFTTAF5+eSTMJesovzFhSBdmllUS9wB6LjAHL8Du/9oS7WZVGc+aDWJ+lxV0qe6jYLR7M97UbBCnrLTuxsKaj0iQsIXAQGOkl8hc8xZaiF8MSOzO8iwePKJWwK/77xD7nPEeOQgpJxx5QVFwJpBVc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
-	dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=BT8Uznzf7uM/nUso5A1zWak4F0p/fNQVkv2q7yZydbmkluw8v5uBZcWOgkT2aoe3cX1Cp4WT0uxohFbnM/cf2lMAbxw3MpQAXDyvAyuO/9nHbCffRt4XjDHfII9+zXqJcTOHrwk6CirxB4uoau1mzNpVn9+63Vz55PPqw9jLtew=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=+8hxKWfjrhCH2lOGX3R93gBjZ/3azXcdFhBDfO1CpTQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796497576501736.2092759093401;
-	Sat, 5 Dec 2026 11:06:16 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=LSbY3od4;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=NkfEbKvH
+DKIM-Signature: a=rsa-sha256; b=LSbY3od4FxrHxzmPydMRwsHc2q08OSHOE/vLgEoQ495kQHiQDr18hTTfDXJWioJVSLXzFRpri46JoU9Ca51WzCRICkLjiXi7JWdxgoW3f5atcjkOw/UuUKIOQ6ycl7H8ve4z1XtQ4OtSeE4YCjQPA8PFe3LnbUgleab9N3NLgj2q5g/oI+xRnvzGshQNzQlDUP1R1hj0oWsu6FsM9veEHPGcUoCPcGQcCj4PTFuKpPUuTRKb5T76Zces0etNc8ptatXS7fZ/Mw3BfDXba9zk2Vwl/DKVBdZj8vxgM6mK4cZBsuFYI4kwvkSpsu36v91nl3tI/6c0gTE5YpxRvvtofg==; s=purelymail1; d=atomlin.com; v=1; bh=bbF0B21p08QsWoOunMPoC3X8xwGluS7U3enxZzOzB6E=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=NkfEbKvHR5zCe545a4d6KhL84rC0wwYN8RHxyM+8m+ttb0Ik+UsJCdtw0mB9d0+en/h+CZBj+Osl/Fr4M3elz6nmm/OtZoBYBLIcA2ur30MnNq5vFUmD/f0nrfQiqcU8lKmWB6Q+N6SKX3t8FrPEdJh4f6IjzyvDeX1BYyrY7cRMPndMLVIlZ1HfrlvpcgKAeBeBNlIWarAyJB5Il4GMAYJ4sAlMKc2+59/gU40vhfCNENWJr6KC5HQxZwc6HRKLdAcSzdQ5lbAVP4xRleSWkE3ZFk3VbJuPu6iQ/4nInpswdk+WHrahtjC0b5zagDODxsz+ocUnpBCKfGfzTII2Wg==; s=purelymail1; d=purelymail.com; v=1; bh=bbF0B21p08QsWoOunMPoC3X8xwGluS7U3enxZzOzB6E=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: rust-for-linux@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1097824853;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sat, 05 Dec 2026 22:06:26 +0000 (UTC)
+Date: Sat, 5 Dec 2026 17:06:25 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: jpoimboe@kernel.org, arnd@arndb.de, mcgrof@kernel.org, 
+	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
+	peterz@infradead.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
+	akpm@linux-foundation.org, gregkh@linuxfoundation.org, mhiramat@kernel.org, neelx@suse.com, 
+	da.anzani@gmail.com, sean@ashe.io, chjohnst@gmail.com, mproche@gmail.com, 
+	nick.lane@gmail.com, linux-arch@vger.kernel.org, linux-modules@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v14 0/3] module: Extend module_blacklist parameter to
+ built-in modules
+Message-ID: <w5c4657xatem337iz7biehhedspr3kdatk4dm6vqhivrmcwa6g@fj44zbcgubb2>
+References: <20261106164521.116168-1-atomlin@atomlin.com>
+ <4jn4wweentbrpxjcac62gubxhsk6pirtxhf5g47oiqo52osejz@mxaj2w5ib2ga>
+ <CANiq72k_fYQXEHT_dtTYz4P6ooA=6DTSbdqqrOeQQBeqA-tZvg@mail.gmail.com>
+ <CANiq72mBXcRsO7eS8XugniQxH9cZcMDGD2iMFXgh81t5ErrABg@mail.gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -57,44 +69,31 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 6/7] rust: usb: remove the disconnect() callback
-From: Daniel Almeida <daniel.almeida@collabora.com>
-In-Reply-To: <20261112005455.1224352-7-dakr@kernel.org>
-Date: Sat, 5 Dec 2026 16:05:57 -0300
-Cc: gregkh@linuxfoundation.org,
- rafael@kernel.org,
- johan@kernel.org,
- david.m.ertman@intel.com,
- iweiny@kernel.org,
- leon@kernel.org,
- ojeda@kernel.org,
- boqun@kernel.org,
- gary@garyguo.net,
- bjorn3_gh@protonmail.com,
- lossin@kernel.org,
- a.hindborg@kernel.org,
- aliceryhl@google.com,
- tmgross@umich.edu,
- tamird@kernel.org,
- acourbot@nvidia.com,
- work@onurozkan.dev,
- igor.korotin@linux.dev,
- bhelgaas@google.com,
- kwilczynski@kernel.org,
- markus.probst@posteo.de,
- driver-core@lists.linux.dev,
- rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- linux-pci@vger.kernel.org,
- linux-serial@vger.kernel.org,
- linux-usb@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <E9FD32AB-0B63-4EFB-9441-1A2CF84C0E0B@collabora.com>
-References: <20261112005455.1224352-1-dakr@kernel.org>
- <20261112005455.1224352-7-dakr@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-ZohoMailClient: External
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <CANiq72mBXcRsO7eS8XugniQxH9cZcMDGD2iMFXgh81t5ErrABg@mail.gmail.com>
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 
-Acked-by: Daniel Almeida <daniel.almeida@collabora.com>
+On Sat, Dec 05, 2026 at 04:45:38PM +0100, Miguel Ojeda wrote:
+> On Sat, Dec 5, 2026 at 4:42=E2=80=AFPM Miguel Ojeda
+> <miguel.ojeda.sandonis@gmail.com> wrote:
+> >
+> > Thanks!
+>=20
+> I just got a few email bounces -- is the Cc up to date?
+
+
+Hi Miguel,
+
+Sorry about that. I have updated the Cc list accordingly.
+
+> By the way, if you send a new version, please also take the chance to
+> send it to all the people mentioned in the "RUST" list.
+
+Will do.
+
+Kind regards,
+--=20
+Aaron Tomlin
