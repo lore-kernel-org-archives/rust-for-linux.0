@@ -1,65 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508534;
-	b=0WTYTfinIpvTXAcemrfdwA2cMv1MqEwXwtmoSvstHHMI+XS66qPo4S8Q9mAeoexaTm+0
-	 W74Bu7oZHb1XihrmOIN2AbOtWMr5knPssh0S9SUvf/ZzAOwHOiSWWSFymy3kVQ1zGiTTv
-	 8gcCNnNJQ5XVZc4sNtMxvQPC+1FFAbVXfB/UDjNmzlBS5WrvvTZ92DpMGMHjc/ZEkubO5
-	 r6VeR2CxJhpMshKDxw6/mruIchtKg+xHlDGq5SS3gMSaYW9m9YtJqOM/gZuClrxkq0FI7
-	 F4uOBxuCTlLEniesQjcmfZfhCMMhKXgC+mm2VCeWE0B1+YhIKqt12QYM0o5xnowi81Q==
+	t=1796511716;
+	b=oNpd8RWJQco088WX3wiR7LFC/n4WRD4Nle6oA74JEwWT3XndOLY6//n83qn4N7/4Fut0
+	 +F7RlAHCsTXfskxqyrtYTa4SEIMCzXMTgJWf3UDkhqgY743F0Hj+3H+dGTKeCUQArtv9i
+	 24LrITYqOyOFyvAvyXNN4Amb/lJww2u+kKvfuEFjCuzFyYNu1DihF9DHEEfDSkdG6H6Pn
+	 BEtc3HfFhJXvdqJDChWakJbutJd1BjL53BbSTtLi25uzykmNb0aORWaAPmMym0VMjSrCw
+	 3V0I1iOwqPkeJHw0R/v0qUJRPdOicGEIBns2yjM5gEbAYyD4yU63JCyI+40huNHNDvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508534;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-MIME-Autoconverted;
-	bh=7DmA4C4NVEGommX4JB1KnEpeJ573nI4NriJWreJFpBc=;
-	b=gI8e9C7ZY8O236Q2fHfRh6648XTMQrx8hzYLyuAbNhSWpFtSob/xZSRS3tYRdUUSq9ys
-	 bwnTlnbRJhkTYFwoxEGEaULtVEV3Qx2AYZWWBQWOStEM5hHmOsyku7eVhKnpdJztZc7zO
-	 /QXmI0S7G/g7jit72AqRoz77i+fUUA+yMYV70N10BhC+bq1nQZXZzgD+cWSUb/tSjrXh4
-	 VWCtQbGoDrsIyPx/ixV+bcPnWYct2PF0HoxnJ5IpzgrORYHsRo+ScFESKFDSwb5osU6Ju
-	 yjYhTTm8juFlnXx/B1482qFmeDABiL7O9pin+o/bfgPdMIX2rstNYqpWkGGj1FgtDZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511716;
+	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=2dC0x1qlEVs7+haND4qOqvHSMWUXBzP/BeLoZaC/IaQ=;
+	b=CHIHQ0zX999uN6305NKbF9b0NQWoja2oe4grTvjfwhmi120edGYGKNSU6STQLbNCKmCf
+	 5JlZiDK2KklRHOXMfbD1fk4W1aYDjaiKQ7LTbz8fi6+CoaPu10L+LqN1I/Rfy1URWEBCS
+	 YzCcUaVU44Twb9Q4IMVu77fIOUlf1w5dkD52lRtu/eCcA7WhbTBowgdXZymy9eluMPY4y
+	 j7BNv4qLSrepo27feEt7sGuid6tUJwZdnH7X52EAE1QzSFqEKYELTrEw5kSiSFUlqDoy7
+	 y4YE3QHqSStzIny5I9OsXNzz50M4u8PZTeqVKJ+cdXpYK50i06wTZuPpEmB7Gg9Vddg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=SoXEO9BL;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=N9rEZc7W;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kM5sXf+D;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2FEC606A322
-	for <rust-for-linux@vger.kernel.org>; Sat,  5 Dec 2026 22:08:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2FEC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C0B606A322;
+	Sat,  5 Dec 2026 23:01:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87C0B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=SoXEO9BL;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=N9rEZc7W
-DKIM-Signature: a=rsa-sha256; b=SoXEO9BL7OtB067KNu7kV2dtZfGrlDqzdIG+aVJTeaa/XE4Lpl559eJ5m3CzTE/bYzqtb68RzTtGURvGZ8WGF63IH8x/RH9SWI+VD/agywwmUS9t5m9R0KsfMmDgrPk0Vmyv6n8z8U1Ng8QhnxtLSIcGXAbxJ4WJdDvRFTPuT7mklAbw9DIn6Iknm4oUto1AHdltaOsbDIoIB40shmm1MF1V1Z0cxq+ZKEaopztHfJ5g0hQlmzQtm2Tntk/XUuvz58fUDpYQax8asI9QiK3dR7hFcZfhfTMhYih19TReHKnmqzaxLgqjpI7HdgQP9Ebg9V85TwbC2fOQhqexaeO3nw==; s=purelymail1; d=atomlin.com; v=1; bh=7DmA4C4NVEGommX4JB1KnEpeJ573nI4NriJWreJFpBc=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=N9rEZc7W6BFbqODyBkYm/v0DgVDor7YgU07+s6Pw6oqiFYRjT5PScJ7InGttYAVJPEX/vn6QI/KUtVPAVFqPiyzgpMObW+fF4fnWU26OKZX4X4OSts+SejmcWglkBJUelqqnM44f/SymzeDW0Te5ixVX1vybC5wY56RVF179M/A6EWBMP3oHRR0WiXWmsbxAY6TToPZmnWnRZmpWY7/bV419kqouvBebMdJWZJ+pjdW7NVTH+K+rxkgbmuxsiHiTy4TMIcDZlix4etN7ECoimaepytcK7qHo38nP2Mt65o1tSHDToHyLyRL+FneS+qIO57k3ezwJ46Q7JtCSbrUuDA==; s=purelymail1; d=purelymail.com; v=1; bh=7DmA4C4NVEGommX4JB1KnEpeJ573nI4NriJWreJFpBc=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: rust-for-linux@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1450677699;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 05 Dec 2026 22:08:18 +0000 (UTC)
-Date: Sat, 5 Dec 2026 17:08:17 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: jpoimboe@kernel.org, arnd@arndb.de, mcgrof@kernel.org, 
-	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
-	peterz@infradead.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
-	akpm@linux-foundation.org, gregkh@linuxfoundation.org, mhiramat@kernel.org, neelx@suse.com, 
-	da.anzani@gmail.com, sean@ashe.io, chjohnst@gmail.com, mproche@gmail.com, 
-	nick.lane@gmail.com, linux-arch@vger.kernel.org, linux-modules@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v14 0/3] module: Extend module_blacklist parameter to
- built-in modules
-Message-ID: <4abdj7qez46t26dd3yghsnjvbaspiihgzlxeffulgf4o62ftyw@jbyj6nmnmmsw>
-References: <20261106164521.116168-1-atomlin@atomlin.com>
- <4jn4wweentbrpxjcac62gubxhsk6pirtxhf5g47oiqo52osejz@mxaj2w5ib2ga>
- <CANiq72k_fYQXEHT_dtTYz4P6ooA=6DTSbdqqrOeQQBeqA-tZvg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kM5sXf+D
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jhkQ06ldPzKqRH;
+	Sun, 06 Dec 2026 00:01:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796511705;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2dC0x1qlEVs7+haND4qOqvHSMWUXBzP/BeLoZaC/IaQ=;
+	b=kM5sXf+D3dCRUQEqUNorFahJnfvQZd+qSBltfFElrt9w3b9ss3+nwDRVzInTBH1+vTyQCO
+	D7JMpn2Q2bf3o1VnlgafzuVfnN7zKJNGDML7TY26HwmHmqTqRtxa+NU7JdfzUUFQklLPP0
+	h+SoT7ckP/nOqdYRH9NlX9ROq8zHJGchLjWKdE1AB2MzxJEBUNERK+Bgl37oGqEyWE9fV8
+	GbStuS8kjAXYIhRrMpP0uP7YtBScdl4bjmmYx6bEtI5FSIlraeef/58DlU24Xw3ZnSnAJn
+	p1zBQS9eoew7ofY045ee3ojb/Uxd1Ht1jY0R+wKSqJNa/EUTKNuc0LonnHMKIw==
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -68,64 +59,70 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <CANiq72k_fYQXEHT_dtTYz4P6ooA=6DTSbdqqrOeQQBeqA-tZvg@mail.gmail.com>
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 06 Dec 2026 00:01:38 +0100
+Message-Id: <DND68WYGTG91.3CLX14DX1QXDM@mailbox.org>
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>
+Subject: Re: [PATCH v3 7/9] rust: vfio: add PCI variant driver abstractions
+From: "Maurice" <mhi@mailbox.org>
+To: "Danilo Krummrich" <dakr@kernel.org>, "Simon Song" <xinmengs@nvidia.com>
+X-Mailer: aerc 0.22.0
+References: <20261119215046.2892839-1-xinmengs@nvidia.com>
+ <20261119215046.2892839-8-xinmengs@nvidia.com>
+ <DN4P1UAAVP8G.2TUW0Q8UEQVCG@kernel.org>
+In-Reply-To: <DN4P1UAAVP8G.2TUW0Q8UEQVCG@kernel.org>
+X-MBO-RS-META: bauqzmjwcbf6iw1mc66qngcezebk9z98
+X-MBO-RS-ID: ccb4cfdbd45a0e1a604
 
-On Sat, Dec 05, 2026 at 04:42:42PM +0100, Miguel Ojeda wrote:
-> On Sat, Dec 5, 2026 at 3:45=E2=80=AFAM Aaron Tomlin <atomlin@atomlin.com>=
- wrote:
-> >
-> > Since v11, this revision has also fixed CONFIG_RUST=3Dy build issues fo=
-r
-> > built-in Rust modules (moving struct initcall_modname outside #ifndef
-> > MODULE for bindgen, adding the Sync wrapper InitcallModname, and allowi=
-ng
-> > non_upper_case_globals) as well as handling __modname_ symbols in
->=20
-> This is referring to issues introduced in the series themselves,
-> right? i.e. the new `initcall_modname` struct. If this is not correct,
-> then please use a separate Fixes patch.
->=20
-> I am also not sure I understand the "MODULE for bindgen" bit -- unless
-> I am missing something, it is simply that one shouldn't add the
-> entries to the sections if it is not a module, just like in `init.h`.
-> In other words, it is unrelated to `bindgen`.
->=20
-> Thanks!
->=20
-> Cheers,
-> Miguel
+On Thu Nov 26, 2026 at 12:51 AM CET, Danilo Krummrich wrote:
+> On Thu Nov 19, 2026 at 10:50 PM CET, Simon Song wrote:
+>
+>> +
+>> +/// A VFIO PCI file position, encoding a region index and an offset wit=
+hin that region.
+>> +pub struct Position<'a> {
+>> +    raw: &'a mut i64,
+>
+> Shouldn't this be just file::Offset?
+>
+> I don't remember if file::Offset is still an alias of a primitive or a ne=
+w type.
+>
+> I remember I sent a patch to convert it to a new type in the past, but I =
+don't
+> remember if I ever followed up on it and if it was merged.
+>
+> If not, I should probably resend, or please also feel free to pick it up =
+if you
+> want. In any case, this can happen subsequently and doesn't need to be pa=
+rt of
+> this series.
 
-Hi Miguel,
+It was not merged, file::Offset is still an alias of loff_t in linux-next.
 
-Thank you for your prompt response.
+Danilo, Simon: if neither of you plans to resend it, I'd be happy to pick u=
+p
+your "rust: fs: add new type file::Offset" patch from last year [1].
 
-Yes, all three items were fixes to earlier revisions of this series itself
-for the new struct initcall_modname and .initcall.modnames support, not
-pre-existing mainline issues.
+[1] https://lore.kernel.org/rust-for-linux/20251022143158.64475-2-dakr@kern=
+el.org/
 
-On the bindgen point, in v11 [1], I had placed the struct initcall_modname
-type definition itself inside the #ifndef MODULE block in
-include/linux/init.h. Because cmd_bindgen in rust/Makefile unconditionally
-passes -DMODULE when generating bindings_generated.rs, bindgen did not see
-struct initcall_modname and therefore did not emit
-bindings::initcall_modname.
-
-Moving just the struct definition above #ifndef MODULE made the type
-visible to bindgen, while the actual .initcall.modnames section entries
-remain restricted to built-in modules (#ifndef MODULE in C and
-#[cfg(not(MODULE))] in rust/macros/module.rs).
-
-Please let me know if the Rust-specific changes in patch 2 look reasonable
-to you.
-
-[1]: https://lore.kernel.org/all/20260908203230.401020-3-atomlin@atomlin.co=
-m/
-
-Kind regards,
---=20
-Aaron Tomlin
+Best,
+Maurice
