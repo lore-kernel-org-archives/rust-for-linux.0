@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796601199;
-	b=pRcGHsEIyZCMcYBwabZ4p5gN9pRK2PvN2nzXib1pep3b3PVhVbY0BPlptuUIlzKDi5o7
-	 q97z96a7TZy12yMFx5PJ9amke0ImfCmIlCjdb3RmgnKlnJrRKypAl4VZktB97jBjasMtv
-	 Cl+VBe+04bjG3x1RLH1cvFS1Hj+mdL3FZ2Jfwv+6HETXuq+oUQpqhfeqLxWXeAHmN6B5N
-	 KGepbeTYw5FPc6RD+97Myt4A622DpZPtUdFDarkF9vjcOzQAjEkDIk9FjkhJjjS5l6p21
-	 /88gbNZAEZCqsSwDoRYAFRBe4jliBI0KpQ9zU1GStlkXXM4Cy6YvsPTjMMIg95a+v+Q==
+	t=1796601206;
+	b=NHrYAkEGgAlwXgQ/lFf6Irw04neX8G4N+9X7MVzM1a/iLr7UJzohc3Jyd4l55NWlJf/3
+	 xqAeh15QHfn2htY7LIOdcga0ERDtNcNJXZTYW1460DJ4MSoVFNP5Ae0bAivLJGEuYPNDh
+	 83ekL/zXT4e+IOQnqF/rkVocOJwyaJY2TCTUGjoaKb39Mr6VKNesuDEBLRtRT0OzifNdd
+	 WXoqUwZ8aj/+7oXZ50r/5Qk9Vs8BZcMcs6gNP7cJ/Ygy1pEo8PLy6VsIOfbkammWfRJq/
+	 6cZKZ9ggch4SsdjMSY9/WgaX6UPo2Eu6j90pKlFWQr/Np7SAwFO5BDbn8dWKeXgaHEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796601199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796601206;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=sT9ufp+luUpzlnjGdpsBpxc5fkEKfkwHuj8E/ib85aM=;
-	b=hNXk8nJFbBBaDVqDByjso76tCaBa+t/nSjc1Ygo5ow9FRYTx8eHmb9Usztk6QU7sMyH0
-	 /qpRbrNWST62toVWJdFRHiPa1CYijC+b8UmHYR/fAmFJx057E1PXW3VWSkJH+6pKRDeMC
-	 m9ymlsY/D5usyr9SyFluo56V6jEpdvNFzbJzuyv05D9ayR7sI5DO4Kte8OwG2u8yTKm8Z
-	 +3P1FK2j1NE0btV7ExxpYua23KYvRbDb6OMUVvCNvKLWXoeG7cGrT7CAedQQ6HFSUmgqE
-	 lUDLCRTTgsynJdE7L1jNjcr/BFQzTIXhWVIFzqc1Tt30dMwaN5Dg2EMnkDJmJxhaktw==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=iIpYWKFMcVFMGM1DwxrFyTlbvO/TFB+bgHVdYhu/iIg=;
+	b=RmU7auHdoMo9fZHAeA4xNrDjpVJwWndlhBI0B1wD5OUKTo6+H2EkVUCGGtrA6gyl6S9i
+	 bNVe8miHUHGdf9koUNGJ8ob2/eWKJOH4n7Q8aJ4DRu3Y9IGq4lZ29N3U0o+UkLOqV7oIq
+	 da2KMdQSGT3fQrlkKEvzBiBvw8je44txKQqjHhtS+xZq0Zqocj6b7b0JQJVorwj5jXKF/
+	 PEY2bp6OzWBs04Jxx+/kZTPrct35D7is9JSRga2Etv2cjRBnwciqGV/wro2cwf72szlsB
+	 PSuWPGOClnYMlVN++/IA1ZeZJ7yw/SV80f9pEAPKGDkmPhAmPHAm8yYOYZMvV0UmZYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tIftMCBA;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vp5Dvmki;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 895BA606A321
-	for <rust-for-linux@vger.kernel.org>; Sun,  6 Dec 2026 23:53:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 895BA606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F09606A32F
+	for <rust-for-linux@vger.kernel.org>; Sun,  6 Dec 2026 23:53:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1F09606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tIftMCBA
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so1737143b3a.1
-        for <rust-for-linux@vger.kernel.org>; Sun, 06 Dec 2026 15:53:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vp5Dvmki
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso241729b3a.2
+        for <rust-for-linux@vger.kernel.org>; Sun, 06 Dec 2026 15:53:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796601198; x=1797205998; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=sT9ufp+luUpzlnjGdpsBpxc5fkEKfkwHuj8E/ib85aM=;
-        b=tIftMCBA1TudwVEzhmyhtDEYp59Hh9edSo2BUG3eYyBwt2CBm4RngKxbXtZZEEOsym
-         wJRHcrgqxAzN/f5XzXeCkE3DHMNBRIYvwZNRWT/QStHGaZg2dgj55hqRXph9eTYMtzWn
-         cFrCaYWyEiyvNbSJPoT9w4F9RrQoATMbDtM8pHRjEsEZQJcqrtK/okfGUXkyUVuQ7Pv7
-         zvMMO9oQVkJoicFpECIzsyDixOrxyy2Z49ZbaNe9X1Vf4c8qSJBqQh0rFh1brIy2bFIW
-         kI2zThipZfW6enItgsiYbSfEnGYfE01oQti0gViu4Nsjm5/QDg3/CMLvHNEM2EyQ8S4+
-         HVfw==
+        d=gmail.com; s=20260707; t=1796601205; x=1797206005; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iIpYWKFMcVFMGM1DwxrFyTlbvO/TFB+bgHVdYhu/iIg=;
+        b=Vp5DvmkiHFSSa3/2BBf+7ISAPWyo98q/tyLudviii9C50jio5VRcW7/jOp9zakK1OP
+         89w4jPQSxW9CY3vqBSB9UeVPJdqT2wQB3sF6bpCC1bKxh4e9DL6EF0BVmEFwTAbcoA90
+         WLvXwENAMY8BySBKqW7FVzWy6OcBwLmlwtqmDmM/YqDRikoFjoW9Pf1l3IPpK3ulAKL4
+         0DKuFif8Axws62LOG7Za3KW+1TYuBwZ7NFwv9bJnNo67JMFGewysaNa1ZWwnwyKHJRU+
+         WaBp3R80UIxD9gt6M7aNBAowvWxHVZWo8mFkuaKYAmeNj2h9QywqFP0weBinc68GxLVx
+         LIdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796601198; x=1797205998;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=sT9ufp+luUpzlnjGdpsBpxc5fkEKfkwHuj8E/ib85aM=;
-        b=LANmHbsJg55YpKNC/C02ymBpeSoBIIvoePh5I0CPn+HjJ0ccBHBxiiokMMCsAtUUUI
-         5jJi13qDxrjhDOTmMw9N0bAh+YBKC0Y2bY5X2VZ/eG98pBtjVMZmVl7rB/KopVo8oKeQ
-         InDEDWayBs96F//NtocqzYEXlqMdUtu2IfYMBHD6Ku+Q4rOPDil/Q30BNP/4Q28PORqj
-         oYTtiIGHYkXzHLKTOY0lL13Ny5tTOBm4ViYNrLH1DQGoPK2c56cdJLxrq3Psa7hLPfwW
-         TmmOugT+jTR6Pv+Wg4hfdlxL9TaI+gF5wsp9UPv00ovAHnySPJj+KRoly6P/Z2T9vCe4
-         bCNA==
-X-Forwarded-Encrypted: i=1; AL+hErFfEn213kdh8CmZee4YfNL8/b7dmdkwepV+WPmsLunGdmVpQ3fAITJxX5bZtXZ2R95De6VS8l8m8XKNLMEyWg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8o0warLDdf8MRYwbNVqUvhuDqo/z293bhIoFNyEpZX6kOg1msZ
-	sHK5KRbXKav/hyMqPFXfT5LKR0bilfKI/lY7WySE2V3ohpp/a87tckmx
-X-Gm-Gg: AZFdTZe4JYtSkVTxx42gAFHdwdGXrZeCEdBX8hsifVnPPmZxyHESHRdbgLB4tE05W8G
-	eyD0KhjvN6Xn5cd0gVDvCb5pf4eFtcBicFqslg4fcH/ozImJv1bm90mtNYSrN1PUGKqv5tV4/bZ
-	BuhFe1GwbXkHdcqBP9rGch/YgyOytwJ9nPKaoRubHcuvNfeWL9myefljUVhJTD04mXAC0FHgyJY
-	q90pP9q6vTGh0FVdoZfzzG/cLr+fgGGZKi82elx/qZsrmXOqmDm2HdTpsxezLK6Wp96SR5S5sJC
-	PbWoXkwI+avmAwEc82b+xnoprgoeZOLXCgp5lq6N9mYfEtRdzEHLT4fL5Nm/pWn03etH+PiOl1Y
-	rvXd2QXt89NVO6GqffGjTkmxRz/IAxubg0FgzIRgU5Ke2eTHYLu2gGkYQB9UUNFCIRRrrKGsJ2Z
-	2E7hwg8F3GCMJJpQ1+ktrUc1z/UZY6WhV+vHNRXUphHaknSXTjASiqlJg5InCDDK6jw8nxWejba
-	T3xk03wbgsOUgBRt1qCwStqJpOHBxVWpcIPcGNydb8erfZ/MoK9oh5Hb2Yh4cmuoPOKcYMv0k/8
-	dgSTEI325hSU1WNWkDorEWtYpE7DBw36IsDWCZwznr9uDL9a5ij/3tCW/oocwOYk9Y4jSwi9J6o
-	VRLmtpuZ7y4ee0LCQdobctNb3uiUzDazU31m6IL5vzm3NK4LJLC/BNbLR+jXVWuJIDFgVhfpkDf
-	VAh34hNZjk/W8=
-X-Received: by 2002:a05:6a00:2ea5:b0:8e0:d2ac:6ed1 with SMTP id d2e1a72fcca58-8e0d2ac7518mr3001742b3a.19.1796601197851;
-        Sun, 06 Dec 2026 15:53:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796601205; x=1797206005;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iIpYWKFMcVFMGM1DwxrFyTlbvO/TFB+bgHVdYhu/iIg=;
+        b=moFqIqJkphAIx2M3lwJh0MdDRquyzmrt60aBEQ//vq50ho3iszJwdUfpDcyiwrXo1F
+         dbYENZpFSMZkZy2334ISkPyeMHBV0uJcdQZPCOK1TZNawLXT/L8c1IAG9gBoYcZcGN7/
+         lETlrL+0xiNsYVzNO+VANURb7R5eLrMAQLNu9c6UQIxMffeA2o4rEeY/0t0XLslBzEQj
+         OCWZGnbYJUkaL1GWUccVNcnnFTjQg9SCLPh+qd06XJVHBOeF9Nji7xNdWosrfbtaBvBX
+         m+dKsTy+nXr1xBerIOOIPimpCW2sEqHHMwT07cRN9E5dA1gkg1Thj+2HXGiI4306nxdK
+         uovw==
+X-Forwarded-Encrypted: i=1; AL+hErH35OAJuubw4IvtAEbwDFZqE9EhMnY6bfD3ZGsPbv2bH2dLhVVS0p3eTlipVpTl3SXHEAeDD/7PbHoe6ZQe4Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9QN5ehFyNCSgarPiqRg5OQ4UoJWwgiSBH/NYxvUciScFa5Qq1+
+	m45lLIBBKdqEiXtvdqV3uUEH1H/kJBF3d9sVz+C5uvafJeKtmXpcFpVa
+X-Gm-Gg: AZFdTZdn7xVE3o8iqIkKpQrMwnmxZkwP6Gp6jlQLOSbbI8QGRLKNnz3pD3wQLTETWrx
+	1ZvymiW1Lv+c+BJ5LxIaYAge2wl+iO8O6i4Pn5n6ilD4naJXKpN+lVAoLlveCUu42U7jZaXZvnJ
+	k9yBh5k2XCdtYesxLxbJqKtqmLJm5q8MacA+0xmiwLnatpG5Peifsp2SdJVXBSiVKyiw/UNaUt3
+	2ACFbg8esBKH1ViYqsJt0WwSIOBip6deIKUPB0XWollmfISxWrqvrMyAPJdcjHajUHjRnE6yc2F
+	7CeraitiNQIIFB3z9x1i+MUjzbEORT8hAVIxxZn5l1tyiWKlBxFFtLidLpPE0kTS4gcEGiVv/BL
+	qd5Oh3NOB5EG34KyeUYtIQXii3Dsl9rLx0VHULUTLhrn1p0K0RpSqMHyP8kaNAK8j+24ceX4GFf
+	0iZjPM/oQzVW5rUPyefZwxw3hr5h7KfSmU6j6FNNBeVSg7f2mVjDMWTa6/orVSz6AjJ7T6HBO1R
+	8vUbwCtFa2wOMVOGCmnXDeVl8KHbrAnAHxn8EwGM5oQsZh90Hj80d2wodhslwx8xXCu1LqAf0Wz
+	k3tBAdEyCjrU+byBI3uqVep2NL8ptmzEKQl3mh2abN2JjQhNYEUBiZom6/acc5TNOsHeSwf3Tbn
+	ghDMd8QRlg1BQtVnoFTbLNiE8QisyF1drUm7nkz4QTWMIdkPuNReIwoYMd5rrPlJFd3eYmuhE78
+	Cqf12fz5Lch6g=
+X-Received: by 2002:a05:6a00:1f11:b0:8e1:ee46:aebb with SMTP id d2e1a72fcca58-8e1ee46b075mr1188743b3a.12.1796601204909;
+        Sun, 06 Dec 2026 15:53:24 -0800 (PST)
 Received: from SeungJong-Mac-mini.local ([210.117.237.143])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de122e861dsm4727576b3a.9.2026.12.06.15.53.10
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de122e861dsm4727576b3a.9.2026.12.06.15.53.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:53:17 -0800 (PST)
+        Sun, 06 Dec 2026 15:53:24 -0800 (PST)
 From: SeungJong Ha <engineer.jjhama@gmail.com>
-Subject: [PATCH net-next v5 0/2] rust: net: phy: pass &Device to callbacks
- without exclusive access
-Date: Mon, 07 Dec 2026 08:52:56 +0900
-Message-Id: <20261207-exp-phy-rs-maybelocked-v5-0-d4aca7b67e1f@gmail.com>
+Date: Mon, 07 Dec 2026 08:52:57 +0900
+Subject: [PATCH net-next v5 1/2] rust: net: phy: take &self in methods that
+ do not need phy_device->lock
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -96,12 +96,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFj1FWsC/4XPyY7CMAwG4FdBOZNR9hJOvAfikMWlGeiipFStU
- N990s6lg1TN0bL/z/YbJYgBEjof3ijCEFJom1zI4wG5yjR3wMHnGjHCFKWUYBg73FUTjgnXZrL
- wbN0DPPbeSa01h9IalMNdhDKMK3xFDfS4gbFHt99OetlvcP3iLrNVSH0bp/WGga6J/9YNFBPMC
- ePOaSIl6Mu9NuH55dp6XTKwLSN2GZYZqo3wXsmTVfaT4Vum2GV4ZgTQEzcFV8oUn4zYMEztMmK
- 5RpXaUGKtLP48Nc/zDzLPvSOtAQAA
-X-Change-ID: 20261110-exp-phy-rs-maybelocked-ddc59993efba
+Message-Id: <20261207-exp-phy-rs-maybelocked-v5-1-d4aca7b67e1f@gmail.com>
+References: <20261207-exp-phy-rs-maybelocked-v5-0-d4aca7b67e1f@gmail.com>
+In-Reply-To: <20261207-exp-phy-rs-maybelocked-v5-0-d4aca7b67e1f@gmail.com>
 To: FUJITA Tomonori <fujita.tomonori@gmail.com>, 
  Trevor Gross <tmgross@umich.edu>, "David S. Miller" <davem@davemloft.net>, 
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
@@ -121,95 +118,404 @@ Cc: netdev@vger.kernel.org, rust-for-linux@vger.kernel.org,
  linux-kernel@vger.kernel.org, SeungJong Ha <engineer.jjhama@gmail.com>
 X-Mailer: b4 0.15.2
 
-The Rust PHY abstraction gives every driver callback a `&mut Device` and
-says that PHYLIB holds `phy_device->lock`, but phy_suspend() calls
-`suspend` without it, also right after the state machine drops the
-lock, and read_mmd and write_mmd run with the MDIO bus lock held
-instead. This was found while auditing the SAFETY comments of Rust
-abstractions against their C callers, and confirmed with Clang's
-context analysis [1].
+Every callback gets a `&mut Device`, which assumes exclusive access to
+the device, but some callbacks run while another path holds
+`phy_device->lock`.
 
-As FUJITA suggested on v3, the series uses `&Device` and `&mut Device`
-for this instead of new context types. Patch 1 makes `&mut Device` mean
-exclusive access to the state that `phy_device->lock` protects, fits the
-method receivers to that, and documents when the `&mut Device` callbacks
-run without the lock. Patch 2 passes a `&Device` to suspend, read_mmd
-and write_mmd. The generated code of ax88796b_rust and qt2025 does not
-change.
+Make `&mut Device` mean exclusive access to the state that
+`phy_device->lock` protects, so that safe code cannot use that state
+without the access. The methods that use it take `&mut self`, including
+state(), is_link_up() and the autoneg getters, which read it.
 
-The audit, the patches and their changelogs were done with an AI coding
-assistant (Claude Code, Claude Opus 5.5) and reviewed line by line by
-me. Compile-tested only.
+Document when PHYLIB calls the `&mut Device` callbacks without the lock,
+with the phy_mii_ioctl() path outside the guarantee, and fix their
+SAFETY comments.
 
-[1] https://docs.kernel.org/dev-tools/context-analysis.html
+phy_id(), read(), write() and genphy_suspend() do not use that state:
+the MDIO bus lock serializes register access, and phy_id does not change
+after the device is created. They take `&self`, so that callbacks that
+get a `&Device` can use them. This lets `match_phy_device` access
+registers as C implementations do, and the callbacks that get a
+`&Device` in the next patch keep using them.
 
+No functional change.
+
+Suggested-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+Signed-off-by: SeungJong Ha <engineer.jjhama@gmail.com>
 ---
-Changes in v5:
-- Add that `phy_device->drv` points to a valid `phy_driver` to the
-  `&mut Device` invariant, the from_raw_mut() safety requirements and
-  the SAFETY comments of its callers, and refer to it from read_paged()
-  (FUJITA)
-  https://lore.kernel.org/r/20261130.184633.1152374256389299845.tomo@flapping.org
-- Say that `Device` methods taking the MDIO bus lock deadlock in
-  `read_mmd` and `write_mmd`, instead of naming read() and write()
-  (FUJITA, netdev AI review)
-  https://lore.kernel.org/r/20261130.185431.878720321458571811.tomo@flapping.org
-- Link to v4: https://lore.kernel.org/r/20261126-exp-phy-rs-maybelocked-v4-0-16f9a10bb579@gmail.com
+ rust/kernel/net/phy.rs     | 157 +++++++++++++++++++++++++--------------------
+ rust/kernel/net/phy/reg.rs |  12 ++--
+ 2 files changed, 94 insertions(+), 75 deletions(-)
 
-Changes in v4:
-- Use `&Device` and `&mut Device` instead of the `Locked` and
-  `MaybeLocked` context types (FUJITA)
-- Keep `read_mmd`, `write_mmd` and `match_phy_device`. Pass `&Device` to
-  `read_mmd` and `write_mmd`, and document that read() and write()
-  deadlock there (FUJITA)
-- Make read(), write() and genphy_suspend() take `&self`.
-  `match_phy_device` can access registers as C implementations do,
-  while read_paged() stays `&mut self`
-- Make the getters of the state that `phy_device->lock` protects take
-  `&mut self`
-- Name the fields that `phy_device->lock` protects in the `Device`
-  documentation
-- Say that the phy_mii_ioctl() path is outside the guarantee (Andrew,
-  FUJITA)
-- Link to v3: https://lore.kernel.org/r/20261117-exp-phy-rs-maybelocked-v3-0-4e183a7366a7@gmail.com
+diff --git a/rust/kernel/net/phy.rs b/rust/kernel/net/phy.rs
+index c4e7b1d6c6f4..6430725f4a55 100644
+--- a/rust/kernel/net/phy.rs
++++ b/rust/kernel/net/phy.rs
+@@ -57,50 +57,75 @@ pub enum DuplexMode {
+ /// A [`Device`] instance is created when a callback in [`Driver`] is executed. A PHY driver
+ /// executes [`Driver`]'s methods during the callback.
+ ///
++/// A `&mut Device` has exclusive access to the state of the `phy_device` that `phy_device->lock`
++/// protects, such as `state`, `link`, `autoneg`, `autoneg_complete`, `speed` and `duplex`, and the
++/// methods that use that state take `&mut self`. A `&Device` makes no such claim.
++///
++/// PHYLIB calls the callbacks that get a `&mut Device` with `phy_device->lock` held, except:
++///
++/// - [`Driver::probe`] and [`Driver::get_features`], which `phy_probe()` calls without the lock
++///   before the device is attached.
++/// - [`Driver::soft_reset`], which `phy_init_hw()` calls without the lock while the state machine
++///   is not running, or from a MAC driver that then ensures exclusive access. `phy_mii_ioctl()`,
++///   which PHYLIB documents as "use at own risk", is outside this guarantee.
++/// - [`Driver::read_status`], when a MAC driver calls `phy_read_status()` directly. The MAC
++///   driver is then responsible for exclusive access.
++///
++/// `phy_probe()` sets `phy_device->drv` before it calls any of these callbacks, and it stays valid
++/// while the driver is bound.
++///
+ /// # Invariants
+ ///
+-/// - Referencing a `phy_device` using this struct asserts that you are in
+-///   a context where all methods defined on this struct are safe to call.
+-/// - This struct always has a valid `self.0.mdio.dev`.
++/// - `self.0` is a valid `phy_device`, and `self.0.mdio.dev` is a valid `struct device`.
++/// - For the lifetime of a `&mut Device`, no other thread accesses the state of the `phy_device`
++///   that `phy_device->lock` protects, and `self.0.drv` points to a valid `phy_driver`.
+ ///
+ /// [`struct phy_device`]: srctree/include/linux/phy.h
+-// During the calls to most functions in [`Driver`], the C side (`PHYLIB`) holds a lock that is
+-// unique for every instance of [`Device`]. `PHYLIB` uses a different serialization technique for
+-// [`Driver::resume`] and [`Driver::suspend`]: `PHYLIB` updates `phy_device`'s state with
+-// the lock held, thus guaranteeing that [`Driver::resume`] has exclusive access to the instance.
+-// [`Driver::resume`] and [`Driver::suspend`] also are called where only one thread can access
+-// to the instance.
+ #[repr(transparent)]
+ pub struct Device(Opaque<bindings::phy_device>);
+ 
+ impl Device {
+-    /// Creates a new [`Device`] instance from a raw pointer.
++    /// Creates a new shared [`Device`] reference from a raw pointer.
+     ///
+     /// # Safety
+     ///
+     /// For the duration of `'a`,
+-    /// - the pointer must point at a valid `phy_device`, and the caller
+-    ///   must be in a context where all methods defined on this struct
+-    ///   are safe to call.
+-    /// - `(*ptr).mdio.dev` must be a valid.
+-    unsafe fn from_raw<'a>(ptr: *mut bindings::phy_device) -> &'a mut Self {
++    /// - the pointer must point at a valid `phy_device`.
++    /// - `(*ptr).mdio.dev` must be valid.
++    unsafe fn from_raw<'a>(ptr: *mut bindings::phy_device) -> &'a Self {
+         // CAST: `Self` is a `repr(transparent)` wrapper around `bindings::phy_device`.
+         let ptr = ptr.cast::<Self>();
+-        // SAFETY: by the function requirements the pointer is valid and we have unique access for
+-        // the duration of `'a`.
++        // SAFETY: By the function requirements the pointer is valid for `'a`.
++        unsafe { &*ptr }
++    }
++
++    /// Creates a new mutable [`Device`] reference from a raw pointer.
++    ///
++    /// # Safety
++    ///
++    /// For the duration of `'a`,
++    /// - the pointer must point at a valid `phy_device`.
++    /// - `(*ptr).mdio.dev` must be valid.
++    /// - the caller must have the exclusive access that [`Device`] describes.
++    /// - `(*ptr).drv` must point to a valid `phy_driver`.
++    unsafe fn from_raw_mut<'a>(ptr: *mut bindings::phy_device) -> &'a mut Self {
++        // CAST: `Self` is a `repr(transparent)` wrapper around `bindings::phy_device`.
++        let ptr = ptr.cast::<Self>();
++        // SAFETY: By the function requirements the pointer is valid for `'a`. `Opaque` permits
++        // other references to the same `phy_device`, e.g. in a concurrent `&Device` callback.
+         unsafe { &mut *ptr }
+     }
+ 
+     /// Gets the id of the PHY.
+     pub fn phy_id(&self) -> u32 {
+         let phydev = self.0.get();
+-        // SAFETY: The struct invariant ensures that we may access
+-        // this field without additional synchronization.
++        // SAFETY: `phydev` is valid by the type invariant of `Self`. `phy_id` is set by
++        // `phy_device_create()` and never written afterwards.
+         unsafe { (*phydev).phy_id }
+     }
+ 
+     /// Gets the state of PHY state machine states.
+-    pub fn state(&self) -> DeviceState {
++    pub fn state(&mut self) -> DeviceState {
+         let phydev = self.0.get();
+         // SAFETY: The struct invariant ensures that we may access
+         // this field without additional synchronization.
+@@ -124,7 +149,7 @@ pub fn state(&self) -> DeviceState {
+     ///
+     /// It returns true if the link is up.
+     #[inline]
+-    pub fn is_link_up(&self) -> bool {
++    pub fn is_link_up(&mut self) -> bool {
+         let phydev = self.0.get().cast_const();
+         // SAFETY: By the type invariant of `Device`, `phydev` points to a valid
+         // `struct phy_device`, and there is no concurrent write to this field.
+@@ -136,7 +161,7 @@ pub fn is_link_up(&self) -> bool {
+     ///
+     /// It returns true if auto-negotiation is enabled.
+     #[inline]
+-    pub fn is_autoneg_enabled(&self) -> bool {
++    pub fn is_autoneg_enabled(&mut self) -> bool {
+         let phydev = self.0.get().cast_const();
+         // SAFETY: By the type invariant of `Device`, `phydev` points to a valid
+         // `struct phy_device`, and there is no concurrent write to this field.
+@@ -148,7 +173,7 @@ pub fn is_autoneg_enabled(&self) -> bool {
+     ///
+     /// It returns true if auto-negotiation is completed.
+     #[inline]
+-    pub fn is_autoneg_completed(&self) -> bool {
++    pub fn is_autoneg_completed(&mut self) -> bool {
+         let phydev = self.0.get().cast_const();
+         // SAFETY: By the type invariant of `Device`, `phydev` points to a valid
+         // `struct phy_device`, and there is no concurrent write to this field.
+@@ -178,21 +203,21 @@ pub fn set_duplex(&mut self, mode: DuplexMode) {
+     }
+ 
+     /// Reads a PHY register.
+-    // This function reads a hardware register and updates the stats so takes `&mut self`.
+-    pub fn read<R: reg::Register>(&mut self, reg: R) -> Result<u16> {
++    // The MDIO bus lock serializes the access, so this takes `&self`.
++    pub fn read<R: reg::Register>(&self, reg: R) -> Result<u16> {
+         reg.read(self)
+     }
+ 
+     /// Writes a PHY register.
+-    pub fn write<R: reg::Register>(&mut self, reg: R, val: u16) -> Result {
++    pub fn write<R: reg::Register>(&self, reg: R, val: u16) -> Result {
+         reg.write(self, val)
+     }
+ 
+     /// Reads a paged register.
+     pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
+         let phydev = self.0.get();
+-        // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+-        // So it's just an FFI call.
++        // SAFETY: `phydev` is pointing to a valid object, and `phydev->drv` to a valid
++        // `phy_driver`, by the type invariant of `Self`.
+         let ret = unsafe { bindings::phy_read_paged(phydev, page.into(), regnum.into()) };
+ 
+         to_result(ret).map(|()| ret as u16)
+@@ -239,10 +264,10 @@ pub fn genphy_resume(&mut self) -> Result {
+     }
+ 
+     /// Suspends the PHY via `BMCR_PDOWN` bit.
+-    pub fn genphy_suspend(&mut self) -> Result {
++    pub fn genphy_suspend(&self) -> Result {
+         let phydev = self.0.get();
+-        // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+-        // So it's just an FFI call.
++        // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`. The C
++        // function only sets `BMCR_PDOWN`, serialized by the MDIO bus lock.
+         to_result(unsafe { bindings::genphy_suspend(phydev) })
+     }
+ 
+@@ -309,10 +334,11 @@ impl<T: Driver> Adapter<T> {
+     /// `phydev` must be passed by the corresponding callback in `phy_driver`.
+     unsafe extern "C" fn soft_reset_callback(phydev: *mut bindings::phy_device) -> c_int {
+         from_result(|| {
+-            // SAFETY: This callback is called only in contexts
+-            // where we hold `phy_device->lock`, so the accessors on
+-            // `Device` are okay to call.
+-            let dev = unsafe { Device::from_raw(phydev) };
++            // SAFETY: `phy_init_hw()` calls this with `phy_device->lock` held, or without it while
++            // the state machine is not running or a MAC driver ensures exclusive access. The
++            // `phy_mii_ioctl()` path is outside this guarantee, see `Device`. `phy_device->drv` is
++            // set, see `Device`.
++            let dev = unsafe { Device::from_raw_mut(phydev) };
+             T::soft_reset(dev)?;
+             Ok(0)
+         })
+@@ -323,11 +349,9 @@ impl<T: Driver> Adapter<T> {
+     /// `phydev` must be passed by the corresponding callback in `phy_driver`.
+     unsafe extern "C" fn probe_callback(phydev: *mut bindings::phy_device) -> c_int {
+         from_result(|| {
+-            // SAFETY: This callback is called only in contexts
+-            // where we can exclusively access `phy_device` because
+-            // it's not published yet, so the accessors on `Device` are okay
+-            // to call.
+-            let dev = unsafe { Device::from_raw(phydev) };
++            // SAFETY: `phy_probe()` calls this before the device is attached, when no other PHYLIB
++            // path accesses it. `phy_device->drv` is set, see `Device`.
++            let dev = unsafe { Device::from_raw_mut(phydev) };
+             T::probe(dev)?;
+             Ok(0)
+         })
+@@ -338,10 +362,9 @@ impl<T: Driver> Adapter<T> {
+     /// `phydev` must be passed by the corresponding callback in `phy_driver`.
+     unsafe extern "C" fn get_features_callback(phydev: *mut bindings::phy_device) -> c_int {
+         from_result(|| {
+-            // SAFETY: This callback is called only in contexts
+-            // where we hold `phy_device->lock`, so the accessors on
+-            // `Device` are okay to call.
+-            let dev = unsafe { Device::from_raw(phydev) };
++            // SAFETY: `phy_probe()` calls this without `phy_device->lock`, under the same
++            // assumption as `probe`. `phy_device->drv` is set, see `Device`.
++            let dev = unsafe { Device::from_raw_mut(phydev) };
+             T::get_features(dev)?;
+             Ok(0)
+         })
+@@ -354,8 +377,8 @@ impl<T: Driver> Adapter<T> {
+         from_result(|| {
+             // SAFETY: The C core code ensures that the accessors on
+             // `Device` are okay to call even though `phy_device->lock`
+-            // might not be held.
+-            let dev = unsafe { Device::from_raw(phydev) };
++            // might not be held. `phy_device->drv` is set, see `Device`.
++            let dev = unsafe { Device::from_raw_mut(phydev) };
+             T::suspend(dev)?;
+             Ok(0)
+         })
+@@ -366,10 +389,9 @@ impl<T: Driver> Adapter<T> {
+     /// `phydev` must be passed by the corresponding callback in `phy_driver`.
+     unsafe extern "C" fn resume_callback(phydev: *mut bindings::phy_device) -> c_int {
+         from_result(|| {
+-            // SAFETY: The C core code ensures that the accessors on
+-            // `Device` are okay to call even though `phy_device->lock`
+-            // might not be held.
+-            let dev = unsafe { Device::from_raw(phydev) };
++            // SAFETY: `__phy_resume()` asserts that `phy_device->lock` is held. `phy_device->drv`
++            // is set, see `Device`.
++            let dev = unsafe { Device::from_raw_mut(phydev) };
+             T::resume(dev)?;
+             Ok(0)
+         })
+@@ -380,10 +402,9 @@ impl<T: Driver> Adapter<T> {
+     /// `phydev` must be passed by the corresponding callback in `phy_driver`.
+     unsafe extern "C" fn config_aneg_callback(phydev: *mut bindings::phy_device) -> c_int {
+         from_result(|| {
+-            // SAFETY: This callback is called only in contexts
+-            // where we hold `phy_device->lock`, so the accessors on
+-            // `Device` are okay to call.
+-            let dev = unsafe { Device::from_raw(phydev) };
++            // SAFETY: PHYLIB holds `phy_device->lock` when it calls this. `phy_device->drv` is set,
++            // see `Device`.
++            let dev = unsafe { Device::from_raw_mut(phydev) };
+             T::config_aneg(dev)?;
+             Ok(0)
+         })
+@@ -394,10 +415,10 @@ impl<T: Driver> Adapter<T> {
+     /// `phydev` must be passed by the corresponding callback in `phy_driver`.
+     unsafe extern "C" fn read_status_callback(phydev: *mut bindings::phy_device) -> c_int {
+         from_result(|| {
+-            // SAFETY: This callback is called only in contexts
+-            // where we hold `phy_device->lock`, so the accessors on
+-            // `Device` are okay to call.
+-            let dev = unsafe { Device::from_raw(phydev) };
++            // SAFETY: PHYLIB holds `phy_device->lock` when it calls this, or a MAC driver that
++            // calls `phy_read_status()` directly ensures exclusive access. `phy_device->drv` is
++            // set, see `Device`.
++            let dev = unsafe { Device::from_raw_mut(phydev) };
+             T::read_status(dev)?;
+             Ok(0)
+         })
+@@ -410,9 +431,8 @@ impl<T: Driver> Adapter<T> {
+         phydev: *mut bindings::phy_device,
+         _phydrv: *const bindings::phy_driver,
+     ) -> c_int {
+-        // SAFETY: This callback is called only in contexts
+-        // where we hold `phy_device->lock`, so the accessors on
+-        // `Device` are okay to call.
++        // SAFETY: `phy_bus_match()` calls this without any PHY lock, possibly on a device
++        // that is bound to another driver. A `&Device` makes no claim about the lock.
+         let dev = unsafe { Device::from_raw(phydev) };
+         T::match_phy_device(dev).into()
+     }
+@@ -428,8 +448,8 @@ impl<T: Driver> Adapter<T> {
+         from_result(|| {
+             // SAFETY: This callback is called only in contexts
+             // where we hold `phy_device->lock`, so the accessors on
+-            // `Device` are okay to call.
+-            let dev = unsafe { Device::from_raw(phydev) };
++            // `Device` are okay to call. `phy_device->drv` is set, see `Device`.
++            let dev = unsafe { Device::from_raw_mut(phydev) };
+             // CAST: the C side verifies devnum < 32.
+             let ret = T::read_mmd(dev, devnum as u8, regnum)?;
+             Ok(ret.into())
+@@ -448,8 +468,8 @@ impl<T: Driver> Adapter<T> {
+         from_result(|| {
+             // SAFETY: This callback is called only in contexts
+             // where we hold `phy_device->lock`, so the accessors on
+-            // `Device` are okay to call.
+-            let dev = unsafe { Device::from_raw(phydev) };
++            // `Device` are okay to call. `phy_device->drv` is set, see `Device`.
++            let dev = unsafe { Device::from_raw_mut(phydev) };
+             T::write_mmd(dev, devnum as u8, regnum, val)?;
+             Ok(0)
+         })
+@@ -459,10 +479,9 @@ impl<T: Driver> Adapter<T> {
+     ///
+     /// `phydev` must be passed by the corresponding callback in `phy_driver`.
+     unsafe extern "C" fn link_change_notify_callback(phydev: *mut bindings::phy_device) {
+-        // SAFETY: This callback is called only in contexts
+-        // where we hold `phy_device->lock`, so the accessors on
+-        // `Device` are okay to call.
+-        let dev = unsafe { Device::from_raw(phydev) };
++        // SAFETY: PHYLIB holds `phy_device->lock` when it calls this. `phy_device->drv` is set,
++        // see `Device`.
++        let dev = unsafe { Device::from_raw_mut(phydev) };
+         T::link_change_notify(dev);
+     }
+ }
+diff --git a/rust/kernel/net/phy/reg.rs b/rust/kernel/net/phy/reg.rs
+index 80e22c264ea8..f96cc06bfe3a 100644
+--- a/rust/kernel/net/phy/reg.rs
++++ b/rust/kernel/net/phy/reg.rs
+@@ -44,10 +44,10 @@ pub trait Sealed {}
+ /// ```
+ pub trait Register: private::Sealed {
+     /// Reads a PHY register.
+-    fn read(&self, dev: &mut Device) -> Result<u16>;
++    fn read(&self, dev: &Device) -> Result<u16>;
+ 
+     /// Writes a PHY register.
+-    fn write(&self, dev: &mut Device, val: u16) -> Result;
++    fn write(&self, dev: &Device, val: u16) -> Result;
+ 
+     /// Checks the link status and updates current link state.
+     fn read_status(dev: &mut Device) -> Result<u16>;
+@@ -104,7 +104,7 @@ pub const fn vendor_specific<const N: u8>() -> Self {
+ impl private::Sealed for C22 {}
+ 
+ impl Register for C22 {
+-    fn read(&self, dev: &mut Device) -> Result<u16> {
++    fn read(&self, dev: &Device) -> Result<u16> {
+         let phydev = dev.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
+         // So it's just an FFI call, open code of `phy_read()` with a valid `phy_device` pointer
+@@ -116,7 +116,7 @@ fn read(&self, dev: &mut Device) -> Result<u16> {
+         Ok(ret as u16)
+     }
+ 
+-    fn write(&self, dev: &mut Device, val: u16) -> Result {
++    fn write(&self, dev: &Device, val: u16) -> Result {
+         let phydev = dev.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
+         // So it's just an FFI call, open code of `phy_write()` with a valid `phy_device` pointer
+@@ -196,7 +196,7 @@ pub fn new(devad: Mmd, regnum: u16) -> Self {
+ impl private::Sealed for C45 {}
+ 
+ impl Register for C45 {
+-    fn read(&self, dev: &mut Device) -> Result<u16> {
++    fn read(&self, dev: &Device) -> Result<u16> {
+         let phydev = dev.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
+         // So it's just an FFI call.
+@@ -206,7 +206,7 @@ fn read(&self, dev: &mut Device) -> Result<u16> {
+         Ok(ret as u16)
+     }
+ 
+-    fn write(&self, dev: &mut Device, val: u16) -> Result {
++    fn write(&self, dev: &Device, val: u16) -> Result {
+         let phydev = dev.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
+         // So it's just an FFI call.
 
-Changes in v3:
-- Give `suspend` the `MaybeLocked` context, and make `genphy_suspend()`
-  available in both contexts (netdev AI review)
-- Move `soft_reset` and `genphy_soft_reset()` back to `Locked`, since
-  `genphy_soft_reset()` in `MaybeLocked` could race with lock holders
-  in `suspend`, and document phy_mii_ioctl() as an existing PHYLIB race
-  instead (netdev AI review)
-- Drop `match_phy_device` as well (netdev AI review)
-- Fix the `get_features`, `soft_reset`, `read_status` and `resume`
-  SAFETY comments, and name the context at each `from_raw()` call
-- List the exceptions in the `Locked` documentation, including MAC
-  drivers that call phy_init_hw() or phy_read_status() directly
-- Link to v2: https://lore.kernel.org/r/20261115-exp-phy-rs-maybelocked-v2-0-8fa7897a0352@gmail.com
-
-Changes in v2:
-- Keep `&mut self` on the moved methods, so that `match_phy_device` does
-  not gain register access (netdev AI review)
-- Give only `soft_reset` the `MaybeLocked` context
-- Drop `read_mmd` and `write_mmd` instead of leaving them `Locked`
-- Document how PHYLIB calls the `Locked` callbacks, and fix the
-  `from_raw()`, `phy_id()` and `genphy_soft_reset()` SAFETY comments
-- Link to v1: https://lore.kernel.org/r/20261110-exp-phy-rs-maybelocked-v1-0-3023cc9055e9@gmail.com
-
----
-SeungJong Ha (2):
-      rust: net: phy: take &self in methods that do not need phy_device->lock
-      rust: net: phy: pass &Device to suspend, read_mmd and write_mmd
-
- drivers/net/phy/ax88796b_rust.rs |   4 +-
- rust/kernel/net/phy.rs           | 175 ++++++++++++++++++++++-----------------
- rust/kernel/net/phy/reg.rs       |  12 +--
- 3 files changed, 108 insertions(+), 83 deletions(-)
----
-base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
-change-id: 20261110-exp-phy-rs-maybelocked-ddc59993efba
-
-Best regards,
---  
-SeungJong Ha <engineer.jjhama@gmail.com>
+-- 
+2.54.0
 
