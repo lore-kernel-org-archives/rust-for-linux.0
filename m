@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651275;
-	b=KASy/uq0OlvnzkFNawbCi6vZWUSKBGBGk0VNotziu5vNnzPOmxlqbvnIuS/qbz0wdsOU
-	 N2ryrLYOpQKFXQBkgdAREpVM7umvv31eJHK2E7F4MDC4pLaTMs49g2r+JwBJXArWlh04F
-	 efe70CjkleSN6xs9FST3J/yqlcuN+0twcpcxMPdZm1Gmysx1j4FnQVA62cAWT3WIXmBaE
-	 1oMIWo3Kw097qYy19b7GwYBCH22+6T1bPDdFUwt90iuPkmVizqkYi8uXcg68cDXMZX9O0
-	 09e+WkmzHdDHFSGWw8MLl2zX00KIEaNfKeAocl2e/2/cZpW2o6AI8cs7Azmsfx2aJ4Q==
+	t=1796651292;
+	b=wVQQkSmXN9hDv515KA259AS7SFUImzOtPYmm2qoVAQE+0lOu4l6JbgtJEE7dW/h87FL2
+	 lHZhwjHmtu6mgRJ1+mEe6J+Bv/1LFoGVwyRYa209G8Gf6+tvvZiRFujTc7CYdNv6WhEut
+	 UQL31bTIBfmfDgp9PyeQMt+OrQYUcxxzb1nw+aUVbSfvhJAv91qW/IhOLNB6HbafLdnAk
+	 3CXG2J6y5qpQvcNccyQ/GlM5QC7SXphvkg5/CcItghOBNSFZqRrhpI8wFyrmpB6975ISk
+	 l6yXCX3e9acQqV6d2WPdEcwyYr7rSSOeyFnRTWry9Wm7dRfN4tcWLjjx1cGTb6opbYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651292;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
-	bh=GCmglwDwL4F0mA42adb1Le+RQElN3Va8SUau71oShmU=;
-	b=ZdCichA/s+uebbEFkOqJG19gCXy0d17UpCe/ph8WD8klxwRAjHc7Gxp35PDM9+aWdJrT
-	 aIg6EoxLheMEpu3l6rD8NIcid/UlezUlw4moj46p3uGrsCjBKKxbnU6FX3mSbeJgA9/mH
-	 uhqMSX6yvCBOuhWQV6dzHaadhcc+Uj8djpAbuDRbPLBB7kucAO+M3kumpLAOGv0+d2vkW
-	 RHpZAZ0tALY8D6LCZKIwlosCeaBJ77xFZHqKDMQFstaN2T/x8HMa8ql/QVnAEbqvQptxu
-	 G0TnkD7GGyRcSa0JMDtnxZykct5s0SOFIkvRLfIWmgXDbGm7Ddpgjmtlk0dG8XuebJQ==
+	bh=+X6Z9nlEN2zqSywaarOyOMahCv3yiGg/WV+hIPPoAOM=;
+	b=hAGek1oFBG4MIld4+8V69lvumhsAiD3U8TSsgONXVcnvIt1ZJcn6/t7d/NAyNJ5nJQoa
+	 q3jdJ542w+Supbwq7imTU4VrNRiVCkb6SDDmOuhLd/ThUPurwuH2HhKwXSEilvA0di0Ks
+	 F0lpe9GWzBLnyVg7fFPinKLC9B5wNsw9pWmws1lZL7OOKEvCE6v2zw64C6wac2CwHLlE8
+	 ZvxbYRpH1M7bYgi1vinx9TZBrILysCentu2twBYPmYhgXg7oiVwEKo91gr51YTYVk+cNU
+	 KvbgPmCvYDPjJyUYswW7p1gKJSZ+hkDFdlfhJwksmcyHII00VVjcTLpunz6v3+1+nFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="X6u+LSM/";
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZH9nYSw;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C229606A31D
-	for <rust-for-linux@vger.kernel.org>; Mon,  7 Dec 2026 13:47:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C229606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4AE606A321
+	for <rust-for-linux@vger.kernel.org>; Mon,  7 Dec 2026 13:48:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE4AE606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6u+LSM/
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce14634f546so503646a12.2
-        for <rust-for-linux@vger.kernel.org>; Mon, 07 Dec 2026 05:47:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZH9nYSw
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso1994503a91.3
+        for <rust-for-linux@vger.kernel.org>; Mon, 07 Dec 2026 05:48:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796651275; x=1797256075; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796651291; x=1797256091; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GCmglwDwL4F0mA42adb1Le+RQElN3Va8SUau71oShmU=;
-        b=X6u+LSM/Ai/4WRUQQIjL2qewuifYTh6gwSwkMkA/RIyr3kByYeHMHrfE1GLG0rKKeK
-         0Iu78nZBBwkx6z3Fn0NNG7WrxGACWvHcBSJyhXdM8N2UjfwgR0mupYhWjryI50KXnGTs
-         R0GgKJ2gmaeg7F8VnOlrEUf3L1VBLGvzcBQ4T8yZO6w+Bl+po+1lq1x1VE6VOkf4jB0B
-         zcPmCohkW3Op6B1+RIIviNmXskBGPyT6gaKrCFT/8m3YIVFWuErRHqo4MasR+8oVQgJa
-         489TCBzFCSA4yROZ1nfahXtgKC7BQqO11OenbG8ik1nbZAFaJkRmcZ5mwtj+C6mBmUiy
-         fipQ==
+        bh=+X6Z9nlEN2zqSywaarOyOMahCv3yiGg/WV+hIPPoAOM=;
+        b=KZH9nYSwcyFxcHDeXZcX5CtzW9Cy9AJmlNprr69sboBdr2SCQcsDzUzsMiFJPluCTh
+         FF2nIsEAIfJrZt28xhXwa/qbgysyYcxXsy9WI2TQdoE68ZcDKN3KppNBcr0x6MCvDfLV
+         rjY0QLfW+kKfCrzY2rzO7pwcsWvvtdS6butl5H6hbujo+TzXF5rJZHgqts0vbdk15TMZ
+         T2PJuLGNDQLUeCz5qh/unqLFtVzTsj7CuluY1mKvF60pY3O+cK295zzg3XB9a1TRp486
+         nIGfN8EJWQzPYRmVk2629vtBYNMpUSpxtaVj7KI8FCoB3VT9VBPbcPy5FdvQL2+Knf8+
+         dpHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796651275; x=1797256075;
+        d=1e100.net; s=20260707; t=1796651291; x=1797256091;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=GCmglwDwL4F0mA42adb1Le+RQElN3Va8SUau71oShmU=;
-        b=ILxs5qKgkSDy0uSETvq3TiCSF9MhqyQ4sbR1BqhD9rXe+cS3Ku00MKRd7yU+2JBZFG
-         sQykCIgMB3yYHJ+07TYkf3ELyZResDQNcVY2okR4u7HvbwF71DZR3A/heQE0n9idQkbq
-         Z7ubwitdoeacd6QOrRgurVllxS1KLX4UIMTBrNslXWqHyK3rdnc0TtanOCUBsZvo7kpH
-         SEKKP4+uU4mIGeP8lL5omXXXnABddSt74j1RrYEU9opLY2LC+WGleLG3Ra2VbJSTMdo3
-         MDmlNiyqPkpc66zloX3Siax+YVaENgZPreifHb0u7zwTU72Dosq8kfbgvAJJgNyyva36
-         b1Uw==
-X-Forwarded-Encrypted: i=1; AL+hErFzGzH3Q7zQb6/NbO8NBKj1WAQeAGhYOQ3pTn8CWAQNhZNTmYQqpwro91rMeFdG7CBsrfrenNIR70AB3ilgaQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/vhBIJcV6hAW27zXDl6MxlX1PCSfJz4+Xb1o/7Y+MjwOIhAxjl
-	GknYJuRGtDev0ZEu1/+/F59vUZBlRNmDXzzaBIGKoedBe4Zx+N9vTXzE
-X-Gm-Gg: AZFdTZd9hNQd2vH/2a23gJxC3PkH7Q4W1scLQ6/vYXAqm2P6m3aXd6Wk6Cw/L/pZHFF
-	DX489tiNHiRKVXF9pc3iMtl8Q3O44DDTh59/eLYU4xmGDvBqADuMVUyAmclVNPmwoPkG84/cjUb
-	guIS6NHJcyJ/ugOfnFURdQxhKAZJsTre+Uj0Eq1U5zQk+bMffnru3HxDykf9XIq/oQZjzzTvyu9
-	p3WStrjNTLDoKI4AiKYfTzoJCL6v/FE/0smZtdj8lCqNdTE710+kJlWWD1r5HRtqFVxYRUrFdwT
-	t/iTiXtNhrLdhU2yjCbs4WWF1ON4iDAMaoAfEDytp2/mlcU1ShmW/vEyoSJUfiLVrDwXd/paV1F
-	jNmxPxVuToGCJIfCW6Qn7kek0tBDvByFb5Y4KhHiD9gVnjZwqo0BjmtIafFdOF5QR145WaXL6jG
-	q//nWGVV/X8XcA4Wu3qLFgWbhYOlQn/gurpaekSSr2IwjLoBcwILFYDqQEG5RknmR8Y+eNub83k
-	Vft/ByvGGBdWfr3yapY339jygTA1sq5rLaue9XPDrOC7MGxUrHppc2md04aFI/R39+ijQx2aHzx
-	fo6wZF9cm0M+wESRk8YOCFU1bQCHX0fzkfWyCXMk/LwCUxFiiyoicoTieE9lAcwN15jP7xT8RSh
-	UcKJOXvkGOrdv1YV7tT0Pw84r
-X-Received: by 2002:a05:6300:67c1:b0:3e1:a4ac:2d5b with SMTP id adf61e73a8af0-41561f2cd53mr11454238637.41.1796651274745;
-        Mon, 07 Dec 2026 05:47:54 -0800 (PST)
+        bh=+X6Z9nlEN2zqSywaarOyOMahCv3yiGg/WV+hIPPoAOM=;
+        b=gP3CVtDfr9rJVnSEBxVyMuviK5hegeNcxoTD0QkxP8G3kth8d32UUIX7oXZc2Lvw/z
+         Ik2Zh9I3xWD0O1eX7oMHddwppO4y71LoSSSClPrpyayLPWkIU9/0lpGrz9c3p3xZ9HbW
+         i4ZCh3kd+mSaYibGISpYo84eIF//f3jN2nZBy94zl28b8lxlXuIdja9GGHTHakxWkfrB
+         EBxl+8VITohL2tJcKqujSa9IpXE1xAOpsGFwr6EsS9IJgmHz8KHfkHOPxTXwn7o4i8sE
+         iHrcanRfW8/WUDPTyeLUG6h++Msw0BmvbcyQWBSNth5jz+5Y35uGP6VnJin8uPl1rjCW
+         IDIQ==
+X-Forwarded-Encrypted: i=1; AL+hErF7vQ/Zr9tMcWPSBcGXUTcue/qEKO4LfGyjJPv0yvP1SKH8QTAlU8jsKZBSMHve0PDNuSBsnw40iF2L6+PZmw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpCYVA1GZOgj4e1/+JGJ8eS+6K/+2dZixaeBhHBqajSdvO3ZxI
+	i/XCE9bUllhL7QJ0eE7WNSFVX8z9RFmKx+01frpdx7AuZQ6vxMWUDUNC
+X-Gm-Gg: AZFdTZfz66NALvMLtw4EfkAkkBMeFTsjvoQdr+GeMrvRva54wKVw4EXHma+Wo1ykbj4
+	JwZgqnpb8NYZHnOG8jiT5ZXJHqy8O+qhFkSJJQuMLmDWouKZod4KvAp4pDxXjwFmmBXwH2XkYsp
+	ei8W2VUqGVNgJtA7AvFzH+z5PYReaFVv6fySSFiqvnSWLyHbqHPLjAnjnNni2vuAEKZynNpkX4N
+	WwUGqhm9fUoOXVtxIxJRfApY3cYsQejBVbt5fImOSsQLNbl2jB1bQLzIxGzDd0c3cZo7PmfKVo1
+	2LSWDP+zI4qlpLZDQ53sHQlnFuL0laGMQu/bCD7xxm8+FJhXWf/cdpQ73ojP5biws4O/Aan68GV
+	Rvn7Ix8vqhaNtsNJLQ5hRVfTP055LOfGNoNFkY92h+ZBsgbRjYHYguPmui3uAj+ThViGa/xKyop
+	6qStbnCj1QghmQ4SvNTWsaDlEm0CvfVXLpOJOdmQZR5u3MbwEhHeDlTT878HOWdDUhW+/gYZioE
+	D3u/Q0OQ1aft6MHd4PI9b24g3QwLi0v1/B/8WZfIdkVTxLgLCktkvkPV+Qfu11utQ333vzBruVH
+	BuTdW9Do90GyaHDazhpjOn4WzSr0BRtp4E8FuWrBW1zJhtdOuG3tW6tTtCG8bRsrH80G4koV0eT
+	oH9HzCv+iGeRkU6EoKr/FgYeICpwwLZpbpYjSQsBnSfa5RpU=
+X-Received: by 2002:a17:90b:3807:b0:3b5:32db:11b with SMTP id 98e67ed59e1d1-3b5e0658b61mr10356563a91.22.1796651290724;
+        Mon, 07 Dec 2026 05:48:10 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.134.25])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e81c0sm5023626a12.26.2026.12.07.05.47.43
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8df62c4e1ddsm4017804b3a.25.2026.12.07.05.47.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:47:54 -0800 (PST)
+        Mon, 07 Dec 2026 05:48:10 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
-To: Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>,
+To: Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Miguel Ojeda <ojeda@kernel.org>,
 	Boqun Feng <boqun@kernel.org>,
 	Gary Guo <gary@garyguo.net>,
 	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
 	Benno Lossin <lossin@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
 	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
 	Tamir Duberstein <tamird@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
 	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
@@ -97,12 +99,12 @@ Cc: Miguel Ojeda <ojeda@kernel.org>,
 	Nick Desaulniers <ndesaulniers@google.com>,
 	Bill Wendling <morbo@google.com>,
 	Justin Stitt <justinstitt@google.com>,
+	dri-devel@lists.freedesktop.org,
 	rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>
-Subject: [PATCH] rust: configfs: set the module owner of attributes
-Date: Mon,  7 Dec 2026 21:47:38 +0800
-Message-ID: <20261207-emailbox-review-0007-v1-1-c2c2e1ee8118@gmail.com>
+	llvm@lists.linux.dev
+Subject: [PATCH] drm/tyr: stop polling AS slots after a command timeout
+Date: Mon,  7 Dec 2026 21:47:55 +0800
+Message-ID: <20261207-emailbox-review-0008-v1-1-2c9eff3e39ca@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
@@ -114,22 +116,25 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261207-emailbox-review-0007-c2a7695799d6
+X-Change-ID: 20261207-emailbox-review-0008-8a3b667d648b
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-Attribute::new() initializes ca_owner to NULL. configfs_open_file() uses
-this field to take a reference to the module supplying the show and
-store callbacks. Without an owner, an open attribute file does not hold
-that reference and its callbacks can outlive the module.
+An AS command that leaves AS_STATUS active causes every subsequent
+command to wait for the full 10 ms polling timeout. Tyr currently has
+no reset support to recover the slot.
 
-Pass the module owner from configfs_attrs! to Attribute::new(), matching
-CONFIGFS_ATTR(). Update the expanded macro example for the new argument.
+Remember slots whose readiness poll returned ETIMEDOUT and return EIO
+for subsequent waits on those slots. Validate the slot before accessing
+the register or shifting the fault mask, and record only polling
+timeouts. Other errors retain their original meaning.
 
-Fixes: 446cafc295bf ("rust: configfs: introduce rust support for configfs")
+The first timeout is returned unchanged and logged once. A faulted slot
+stays unavailable for commands until the address space manager is
+destroyed. This limits repeated waits during error handling.
 Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
-Local patch ID: 0007
+Local patch ID: 0008
 
 Reviewed the error paths, revised the code and commit messages, and
 ran local validation.
@@ -139,59 +144,67 @@ CLIPPY=1 for rust/kernel.o, tyr.o and rnull.o. Hardware timeout and
 module-unload behaviour have not been tested on a running kernel.
 
 ---
- rust/kernel/configfs.rs | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/tyr/mmu/address_space.rs | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/rust/kernel/configfs.rs b/rust/kernel/configfs.rs
-index dbed72844b31..0c9d61c7a159 100644
---- a/rust/kernel/configfs.rs
-+++ b/rust/kernel/configfs.rs
-@@ -643,11 +643,13 @@ impl<const ID: u64, O, Data> Attribute<ID, O, Data>
-     /// Create a new attribute.
+diff --git a/drivers/gpu/drm/tyr/mmu/address_space.rs b/drivers/gpu/drm/tyr/mmu/address_space.rs
+index 76e3d2df6afd..969729818012 100644
+--- a/drivers/gpu/drm/tyr/mmu/address_space.rs
++++ b/drivers/gpu/drm/tyr/mmu/address_space.rs
+@@ -148,6 +148,9 @@ fn as_config(&self) -> Result<AddressSpaceConfig> {
+ /// Coordinates all hardware-level address space operations through MMIO register
+ /// operations including enabling, disabling, flushing, and updating address spaces.
+ pub(crate) struct AddressSpaceManager<'drm> {
++    /// Bitmask of AS slots with a command timeout, retained for this manager's lifetime.
++    as_fault: u32,
++
+     /// Parent device used for logging.
+     dev: &'drm Device<Bound>,
+ 
+@@ -177,6 +180,7 @@ pub(super) fn new(
+             return Err(EINVAL);
+         }
+         Ok(Self {
++            as_fault: 0,
+             dev,
+             iomem,
+             as_present,
+@@ -215,16 +219,28 @@ fn validate_as_slot(&self, as_nr: usize) -> Result {
+     /// Waits for an AS slot to become ready (not active).
      ///
-     /// The attribute will appear as a file with name given by `name`.
--    pub const fn new(name: &'static CStr) -> Self {
-+    /// `owner` identifies the module implementing the attribute operations.
-+    /// Opening the attribute takes a reference to this module.
-+    pub const fn new(name: &'static CStr, owner: &'static ThisModule) -> Self {
-         Self {
-             attribute: Opaque::new(bindings::configfs_attribute {
-                 ca_name: crate::str::as_char_ptr_in_const_context(name),
--                ca_owner: core::ptr::null_mut(),
-+                ca_owner: owner.as_ptr(),
-                 ca_mode: 0o660,
-                 show: Some(Self::show),
-                 store: if O::HAS_STORE {
-@@ -872,7 +874,7 @@ fn as_ptr(&self) -> *const bindings::config_item_type {
- ///                 }
- ///             };
- ///             C
--///         })
-+///         }, kernel::module::this_module::<crate::LocalModule>())
- ///     };
- ///
- ///     static CONFIGURATION_BAR_ATTR: kernel::configfs::Attribute<
-@@ -893,7 +895,7 @@ fn as_ptr(&self) -> *const bindings::config_item_type {
- ///                 }
- ///             };
- ///             C
--///         })
-+///         }, kernel::module::this_module::<crate::LocalModule>())
- ///     };
- ///
- ///     const N: usize = (1usize + (1usize + 0usize)) + 1usize;
-@@ -1044,6 +1046,7 @@ macro_rules! configfs_attrs {
-                             unsafe {
-                                 $crate::configfs::Attribute::new(
-                                     $crate::c_str!(::core::stringify!($name)),
-+                                    $crate::module::this_module::<crate::LocalModule>(),
-                                 )
-                             };
-                 )*
+     /// Returns an error if polling times out after 10ms or if register access fails.
+-    fn as_wait_ready(&self, as_nr: usize) -> Result {
++    /// After a timeout, further waits on this slot return [`EIO`].
++    fn as_wait_ready(&mut self, as_nr: usize) -> Result {
++        self.validate_as_slot(as_nr)?;
++        if self.as_fault & (1 << as_nr) != 0 {
++            return Err(EIO);
++        }
++
+         let io = &*self.iomem;
+         let op = || {
+             let status_reg = STATUS::try_at(as_nr).ok_or(EINVAL)?;
+             Ok(io.read(status_reg))
+         };
+         let cond = |status: &STATUS| -> bool { !status.active_ext() };
+-        poll::read_poll_timeout(op, cond, Delta::from_micros(50), Delta::from_millis(10))?;
++        let result =
++            poll::read_poll_timeout(op, cond, Delta::from_micros(50), Delta::from_millis(10));
+ 
+-        Ok(())
++        if matches!(result, Err(ETIMEDOUT)) {
++            self.as_fault |= 1 << as_nr;
++            dev_err!(self.dev, "AS {} command timed out", as_nr);
++        }
++
++        result.map(|_| ())
+     }
+ 
+     /// Sends a command to an AS slot.
 
 ---
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261207-emailbox-review-0007-c2a7695799d6
+change-id: 20261207-emailbox-review-0008-8a3b667d648b
 
 Best regards,
 --  
