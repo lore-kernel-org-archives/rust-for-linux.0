@@ -1,110 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.94
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796650192;
-	b=EMQJXez1mwYtrh/Rv95CNBzMAgSbUWe/OWX7LcEu89Y2Kz1yWv030Q3cHw5YDEOmOwAZ
-	 4YI1f5yyiwAQXSZZNlUPK50kXWtx+z0xxc2e456CeDTjdHVLngZNZx2OjcMBxpfT7aZw2
-	 ngdn6Q3ZJff8tXbPgSDr31d0jolZRuEE41Y7Fhq1dD5dd3IjpNY5PQlD6A6zbDn0IObFQ
-	 7SsYoh1cuJYKaf9rTr7ptMXMcCpE8rWYVtHn+njUHEDZyHNf2H3JNIVMgEtMpQCOYHYdz
-	 KdQ+E5en+uvtXc5uOMjsEq8VCbOjw+EoLpIIYJkicHHTsGwme/6EIAx2k/MUMV7wDIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650192;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RB/UT5wicdJW7PIZ1b4OTyFhDNUjtAm3pGS0NZUhJqI=;
-	b=hHzfBQDPzsW2PdUcnJ6DH4FEA1EARLq2YAxrdsY0Kcj0VJfQecnR9wnPZETX2H4Ll8Vb
-	 tprcFoSQq56Y4yFiLMV8e4Fd7iWla6vUGAxBybLOoYaH7nDXxeOn+dPIzdV0brJhQPhsh
-	 tJV2YTbRdkru3xjbSAJYHHJf6Ox1viv2zh2ysfnaf5A+7/quFt0knuVwODRi+tuIi9BTf
-	 Yb4HHfwsNgGxgECDRVUWpAyLBoSfEGel8xNDKNhglX6Dns4OE5H1Xq/0+cSs2jmfAk02p
-	 9MM02TCp54pqunizkBu1VslXCQL9rfsbLiTcbBwmV7auZ10txNv8L6S+HBolTNB8SmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=AnCxmXz3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.94
-Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022094.outbound.protection.outlook.com [52.101.101.94])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796651235;
+	b=CxRIKnRl/orZGDwXpG8Hv/PbyleN8lo3uo5tbRQOzo1Al84IQOW11hqyjBwqyPHz6Qoj
+	 VskmmGKkzfYkU3fGudj//MccVXg3H1cm8K6jjsYm1ujmf6mSsVGNLi9uslfy4tCW6IeQB
+	 s7e8z0qj94iHJO1mLa1KG41BdV6ZtlfD0zbB7GPBzQlUwcBS54+Ed4ta4z7fMpvHwE5Vw
+	 X9obZgnQkR2bhRUfYqAOf0/75ytBRhomZYfm8lZ3v2bB1b62BBMdZw2SuMsXEpCABGYqJ
+	 aHCaVwd46npIT/z36uwc/ux2rH5Z/QyNO57VDwrOhk3XzEjbU3qj8y9ypGhys9JMUyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651235;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
+	bh=jTpEKR4PCw96JeUMYApvE7vlZau/dTbp824H6oNcGdc=;
+	b=ZyrYgXYcJyp7i6ZDktTzJ7CVO8YZ7udFI2poWud1ioz/+wO+/TGaBoZW3wYS2HJdgY3T
+	 1NuW1vaxxT4aKossev+s/uXlP8HsXS6SWejLzFc8TmNME9eX5M764ANHksvV1YqTFa/RO
+	 YuDTGnYVpgsFIRgPEFpCucH9NeAj1hUreT7G1ifDAmLJarAwO6SvKHmvrLdZyEXUfVabP
+	 3ZSHHDZLYXrSyC/VLLD8WcEV0RU6EJcZkcPEGjyhO9yWyokoxoxZCo/xpl45tSB/V4TyZ
+	 Re/mFjHO+IkSnJz3ZCDq2ohi3Qz9uLe8FNyuYwYe0MYt9MTDZfgmHs4H+eJbtoTabXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F8DtFMpv;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2658B606A31F;
-	Mon,  7 Dec 2026 13:29:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2658B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6611A606A321
+	for <rust-for-linux@vger.kernel.org>; Mon,  7 Dec 2026 13:47:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6611A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=AnCxmXz3
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xHYEUSkN8kIO+esqqNEm3HahJWvYaTbR54S7YUj5Mbm+rwhxzaAzimmh0cgMISg8kiy05VMws5EfJuEBMfrqljbzBpHvVioHzCgyJHpknMZpo1GsQe5em/1jtPjrHhD/9XEQLhjFdIcyXfOAJn3kJ0j4IjX+ggmRdvKlD5P7wDbHfCG8k24Y8TB6hTAUSZgetOb9HvhUu13DC2anwuzm2NcgECtl8/RhvgNbws7ooppP42TmUSKONFF3L1o87w9idnm5JHR2qk8ZR+k5ibF9WKK09m6MK8SOGataYB9qCHiIi2sKr9pPcR7oJ9sySKpSNZsdchhn5uwzoUBTkxX6UQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RB/UT5wicdJW7PIZ1b4OTyFhDNUjtAm3pGS0NZUhJqI=;
- b=QRjWhurmVKJKG2bvphC3/OVokpxCpCax5xVddO2B7wT03wQ4f5i6DgM7cTrlDU4b0S4zuj9wzui7ofWUEWhfWbpuQeigwdTgwY3uBzWW7wNU7szgnNSTI1/26RV4yDKAsrOtj5r5a2wcj1oxy4CiPBYYS2ilqGyk/rBIcbhvwLOZxW5z1NMyy9lKV5uXOgeEDrlR9LGAo3JKLYMEpGnw6J7h9IJtYyqcp8NGp2o6Tk3LF53RYSi+oWtNSl7YzipqNuEOUvhw6ht77L/UJBnvsI8vty9WsouE2gMg4paH99nnytCOIBZfQgIy9oSwUWCikef8y+JFZrdb1/0C0lDiCQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RB/UT5wicdJW7PIZ1b4OTyFhDNUjtAm3pGS0NZUhJqI=;
- b=AnCxmXz3dACb6dnf/tfE2BCP1ybWft10nAv28LyAyvewmX1hr8dLvfmImmOS5ff9JFkUUO6UjR/x8TMT8q7gTTrr8X0kS/GcI9m2OlKkC0WPLgaBpwrrOokFgIB3e+9DtxDqbP/65yNcKKEQkCueiAHnHOuUNB61/Jcravq3BOA=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CWXP265MB1863.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:3b::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 13:29:48 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 13:29:48 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 13:29:47 +0000
-Message-Id: <DNEJC5SCTKAF.1KGWG8SYM6QSE@garyguo.net>
-Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
- <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
- <tmgross@umich.edu>, <jhubbard@nvidia.com>, <ecourtney@nvidia.com>,
- <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
- <alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-Subject: Re: [PATCH v5 1/4] rust: uaccess: support bounded forward buffer
- traversal
-From: "Gary Guo" <gary@garyguo.net>
-To: "Simon Song" <xinmengs@nvidia.com>, <dakr@kernel.org>,
- <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261204041727.4021092-1-xinmengs@nvidia.com>
- <20261204041727.4021092-2-xinmengs@nvidia.com>
-In-Reply-To: <20261204041727.4021092-2-xinmengs@nvidia.com>
-X-ClientProxiedBy: LO0P265CA0009.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:355::20) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F8DtFMpv
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f03920c477so29503895ad.2
+        for <rust-for-linux@vger.kernel.org>; Mon, 07 Dec 2026 05:47:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796651233; x=1797256033; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jTpEKR4PCw96JeUMYApvE7vlZau/dTbp824H6oNcGdc=;
+        b=F8DtFMpvutTRQDsvwGUYV1wsneUeDK6TzSfSinHvD325GdF2fGDuvcGkiG/TL0HXaQ
+         FmB6VdbaCKpn216mk6XUMbfruBBftX1DjvZ83M3IDkQglfA37dftgNzKXDzCFGe5Tgvv
+         btEyOmsKvJw//9RknybNt0IuTLWvgcU0ubOOLx/urqo8ozxEd6g9LzwsMkDnwVp09+Ni
+         H5H+R5rcJSltzbb/ySV9CcoMgPQVZmjqbrCmCS0H0TzdUhXJOBQJAJaGaMB08HYLYLR+
+         +mFC7Af7zPrlNBn9fcPpvnEBXMPIuRdsqrE2ahbaiOD+lYwH/hcYEOtSat+dAmEEModo
+         Qy9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796651233; x=1797256033;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jTpEKR4PCw96JeUMYApvE7vlZau/dTbp824H6oNcGdc=;
+        b=ciCN89KHvCTLnog+K/xf1nXxKTWxxa8syWUgqkGXi8xyxtPjTjrqsBR9OZakHooiwC
+         ZHeT5k9SP+H5YTqMbdDIbBWl4GRolNJf2UPUJuSMKb0msrDobdAkJESX7elsGrBDqtPi
+         iBvqYr9PSbLeFeiVcJ3CUuNK2s8Hpjz1w71gQ8sC0OtBXYrmYYh+EzrZbvqXMFuWTDue
+         AzWr6aV7Fklf8aVWTpiIXMq3zlAAk0gosgnJ99Rk5QbGFEWpQ8voXd1zNSeyO/mnVFbw
+         Jtqwg1C6GgFoxv/D+Bd/jPukhN432SOtEOr4z+XupTSjOfREl8ZOMBTsysiFQRX+eojS
+         NvzQ==
+X-Forwarded-Encrypted: i=1; AL+hErFZdumrfyNWc5DVyUB20xHplFKhm5yH0Ykfr2Hmms/9ByCXzhPjKsT+U8yw/24Nth35VOiSNxvyisWr+STkIQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHggNLmlPZJvDq0qcDVBdAm9GtHgYvikrnVMQjniV247tDeIBMM
+	85JEsSYVV4ZbJJPHyfQKIFL+dHX8U3bf8wbZJ0aIyZlgELOSEN92LupQ
+X-Gm-Gg: AZFdTZdSVkn0L4JTRdkCaMWFmAtn8lRApBQlGpPAtxhxRVk7HjwTpnc55Grg+6gzGLd
+	ii5yi3MpWTidkJ4Rl73s1dq9SMFhdnOvn/ApR91utrdGG5JJMQptZ3Du74oP+iJbRqiYoWIhKgS
+	cqBke9i9FY+pRwFMYPr0BNm14OTxqPgyYEnlxr8VJG59QSTznETgqcFuWJbBaqFU0NZMWU9ddY3
+	Al+63Uns2BXMDAk8GRiBn2hHw7v1TFbN3xQIS/YMqc52qfQ0wFC/y4nnhGZtW6WzJHk8l1Nhg6k
+	P3PT34/VfcyeCuew+UllgVZ3K3GYl5NSPeaxJpkJQI1lpFSCjAN1prP76jxg7VEm9RayBeHMiYQ
+	7pRwvA0JxOxTMmvijZ30rHmyOQfVmfzM6odT5pSaB4EmNm8eYkVg+usPW7vIC2JUeRJdhRxl9iD
+	9+P59xgRo+3W3FUG6mLl4d4dxNK4I8rwvpA5X8rNT+j23uRO2L2CU7Ii7KmRnBGEyW5yVGPgGmH
+	PweLQM8jMiaJRU4fzf2KwH7l6/4y0A8mKOI2dMiw3aegC0MTtPqp0Wi5Ss4dMHaBTbsbgDoCMhs
+	f5QKQo6s0MNSoGKB5blQj2n/eOujgBtyfNoszfecoWRnuAnzAmd+MvIv4V7VCCMLT4NXU2dP66D
+	SFSG6Fg2lNhufkJo946a3VTDQ
+X-Received: by 2002:a17:903:2f85:b0:2f0:4ebf:84e3 with SMTP id d9443c01a7336-2f1ba25a6afmr103227695ad.60.1796651233403;
+        Mon, 07 Dec 2026 05:47:13 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.134.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1e21ba94csm40286235ad.41.2026.12.07.05.46.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 05:47:12 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Deborah Brouwer <deborah.brouwer@collabora.com>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	dri-devel@lists.freedesktop.org,
+	rust-for-linux@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: [PATCH] drm/tyr: retain slot data when activation fails
+Date: Mon,  7 Dec 2026 21:46:53 +0800
+Message-ID: <20261207-emailbox-review-0005-v1-1-e19c1da33991@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -114,177 +117,143 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWXP265MB1863:EE_
-X-MS-Office365-Filtering-Correlation-Id: d318c192-3ee8-4e8b-eb47-08df54662a72
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|10070799003|23010399003|366016|1800799024|376014|10067099003|56012099006|261028144727099003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261026121527099003|261009223027099003|261102123227099003|22082099003|18002099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	BYW/dVaiS93TFiE+h+/X5Un62OIPdgg5SNEmW5NxsOvE+SavzZ1NyztEvRdHOfjHy/cJXf/jsdlRmwdCdMZ0JfbDNosszHWTRaeZ+lynCXee1/t97Gp/b2w7FsdkFliTgfWGU1pg6onsdVM87jpXbN1+w2Ivj8b6Ihah16FaD6Fnprwi7oYzvqylWG94zJkVuIlir6yaDDLb9OdKBZpK+AHyJML0BXUVCIXX82R4pQVPhDfbu5Lsthz6wk9Tv1xK1ygGSgyi55jO+Y+AX8DgnsLUM2cldBkOGnBVOMAd+KCGrAKL/mkywbjQRdW8Rh1U1+oq4yalgZXTIkeEpxeWMFxihmAN3dQp6P/9rjH/h8C+vIjXbNTXEkS8unYkBMAjLxxmkbIqzM4OS7jxWW3i7uslFaA9yEVz1jYxcG6yKsMlaoJ39l9+Q+0dsTygNs9edlgDvYzzuBBsgc+evmxNgNEocOHHuqc38Us/Vt83rKpTIsuoM3vom0fBIYnlxhVRIF0Nm0fgTJ5NgEIFnIvrXdRncnwJmDAvKPE1j6MlYH9VdPDhVTWu2GJ821ZL5JEQVGc4+BQG2X2AdxLZ2Q0xY8yIM7vA7yW60OrVAmez64eh3YHmbC69oqm47c7NPz4WW/sZSJsr+BZu+M+tlMANZkETR+fP+otfGmczsfCpz+8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(10070799003)(23010399003)(366016)(1800799024)(376014)(10067099003)(56012099006)(261028144727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261026121527099003)(261009223027099003)(261102123227099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ODZPQlAwZE1DbUYyNzgvdTkvaThma0t3VFVraWM5UUk0VW43bExGNGQ0emNa?=
- =?utf-8?B?UTZ5b25GWkltaFhKajNyNmR5N1cvbWpwV0RYdkw4c0twdW5wcDk0YUFLSXI2?=
- =?utf-8?B?TjZFUmYwemJVM203UnJKbUR3TnUvcmFJMUlQS2t1OVN0VWx0YmdTS2lKSHVF?=
- =?utf-8?B?cXFkUXB4OHZScUVoUTN0bzZrNE1iUzhJTFZIQWJQbW4ydnloOHI1eFkxaWpO?=
- =?utf-8?B?bCtGN3IwT29HV05tZ29iZFRqa1ZzUjlDS0M4NUY3SGwyR0xjc0tlZXNzbVZE?=
- =?utf-8?B?T2lBSytVMUpqSWtMZCszcEIrTkhKeUZSdU9UMHZ4UXRQZ0VrYkZWKzJ6dU5k?=
- =?utf-8?B?ZGZKSnlab0tkSmZIR0p5QVc1Nm5PejhiUVY4SEp1dmg1OC91QVVOdXB3bEs1?=
- =?utf-8?B?VmE5SmkxNExXTFFsS0x6SEtpT0Z1Y1dBM1IwRjZRV0pRZklmK0tkYmNDVDUw?=
- =?utf-8?B?dWs4VTVWM3Bubkp4Zkp5dkFsOUMzMnNTUkM4WHJQaGVNQzFCL05DVjlXYkwv?=
- =?utf-8?B?dS90T3loN3JhczE2ZmI0eWsyRVNxRndmUlU3S1NtQ0dYU1RYekdzTm54WXBE?=
- =?utf-8?B?NHZJNVVTamxtcStyWjN1YUMwMGhQSFpFZlpDbG1CVi9TZjJ4TmhZZmpBTlIx?=
- =?utf-8?B?M0ZrMElYenFFYkZGZEFOMVRYcEpWaDBLNEhlRUE2Q1JESnZ3bUN0T2NQMms0?=
- =?utf-8?B?akZxR0FJU3hGZ0R6WWhqeVBPUmI1NW5hQXRzckZvdVl3YkdsZi8zdHNtNUM3?=
- =?utf-8?B?NjFjSFh0aHdOb2JyQVFESVB6OWFsZWRLeEpSYlJtMkxNR3g1SFRDTjRBaGI5?=
- =?utf-8?B?ZWxRMjUvN1lIUmViY0JpN0hjbVROSlJYRnZCUkpqVi9xZjZ3anh4WTBxYmVt?=
- =?utf-8?B?Ly9ML01LbytJVDM1N2hlNXVYSkYrZHVPOXhOUVZ4M09oT0VIK2Q5aTRSRmJx?=
- =?utf-8?B?N2xUUWpWRy81UlI4Q3huR015UnpsTnJYcUkrcWtUcUM5cExNbzJqZ2FSZEdM?=
- =?utf-8?B?czZ1Z01TZ3hiaVhtMHdTSEhNcEJTWTBSTmorM1piOFZWcnZrWUc3R0U3SlRJ?=
- =?utf-8?B?VU52dkJQVHZXZ01KbU1PQWZJTU9nZHFZdmFuNnZ5aVdJR1UxRmFGcVNpTDVV?=
- =?utf-8?B?am4vanAwU2pOZHV4MHBjakxJcFg4anMzZUNWYjQ1YndubXZ1dkk5aWVwR3NV?=
- =?utf-8?B?UXhwVUxmaEFEOWEvV1BiSHlvRXQ3ellXWWRSZDM2WW9FeFVMWkFBcUNQUlB3?=
- =?utf-8?B?UGVuVnh4VFpyMWRVYVp2Z0p3U3RvT0JmQjN3Z3BKQzhtNFpxN1o1c0toaVRt?=
- =?utf-8?B?MVVKSzJRZ3IzZzBZcTVYUnpDNzVtbnpzQi83ekZvSDV6S0h0dTUwNVRNYUpQ?=
- =?utf-8?B?V2RadUZuTjQ2M3c0NzhjL3JhZ2NBSWtWS0ovYzNRSDI2Vjl3SmVsamNYQitk?=
- =?utf-8?B?STFPR1h2aERuQmwzcFE4Z2hJQUxJcVhScExQOGhGVmd6eXhQSzk4UUt3Y0pm?=
- =?utf-8?B?MkRXemNBcXVTeHo1VmhLN2FKM2NzcTNqQ0xCd1o2ZFJ4RGVWdklqWEtmMkpl?=
- =?utf-8?B?RmF1TWpvYTB2ZVhsL2xWRXlqTlRxSThxNmVYVVBXM3laZ0JQbTRKWjBRc09j?=
- =?utf-8?B?WjhvVUVsUVhPV2hGS3ViQjNsQmdCa3AxWW9YSjF3dC9EQWg3YlMzOGhPSWxC?=
- =?utf-8?B?dEliSlpZYmtuTjFUWFkyMmlhbFZPa0xWa0pKZ3BqMTloSTVCWFkrMXoxOXVH?=
- =?utf-8?B?Ynl0MndjVk1mdmZ2bDhyVGt4YkxYUTQxWG9XeDVoMFIxdGdVeFB4bUlPQjl4?=
- =?utf-8?B?dmw2cGw5L0hhOUxFWnFtb3VsUEtvS0hrMDRNVUFaMW9kU2E4Zi9BdzNRb2hj?=
- =?utf-8?B?WUpOdC9uQ3RZMTNZNVJtZGY3RU5CVDF6NjZ5V2huRTlPM21JSVNGV0VRbDVC?=
- =?utf-8?B?N3BpbnVVOERFQ2ZQaUxaeGpFcHh5UW5PcmRybm8zcXNyZDE1a21mVEtHS2pa?=
- =?utf-8?B?MGdBMWtkaFFnUThkUzZvcU94N1hLZjBrZHU4RXpNb21lSHVDK3hNNjArTW0y?=
- =?utf-8?B?dytmc1A2MURMMnhIM0gxazlmMlBZTE96U0VwYnBIR3lOdHovWllmZ2xCWGJz?=
- =?utf-8?B?bTcrZ2ZiZ0xaSTdLNnE1WTVMNVMreG83RkVjZlVSWE5zTU9SRWwxdW80ZmE5?=
- =?utf-8?B?eWl0N0JQUjkwaWFKMkV4MTVpZjV3cVo0ZVhIcitYcSttUFZTV2xSYStVQ1Jx?=
- =?utf-8?B?V3ZVOWJWVHFVSHM1ZnVnejU5bWdFUGtPQzJXYnFLZGN6WTdkU3NwR0FmS1ox?=
- =?utf-8?B?NS9nSW82U2FENDFZWGF6NDBla0FGR1phV2VPQnMzZzYvNlNuTkdSZz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: d318c192-3ee8-4e8b-eb47-08df54662a72
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:29:48.6700
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6XCftZaog6F1eXPnXXduuWATYkEPC2BN+EG1bazQ/Bo33BTzhqErMRN7+OcVkRhZIx1odaXJprd7YM3yVZSq7g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWXP265MB1863
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261207-emailbox-review-0005-a0640523a1d5
+X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
-> VFIO PCI drivers need to bound user-buffer transfers delegated to C
-> and traverse device-specific fields without fetching preceding bytes.
-> UserSlice should cover that use without a separate VFIO buffer type.
->
-> Suggested-by: Danilo Krummrich <dakr@kernel.org>
-> Signed-off-by: Simon Song <xinmengs@nvidia.com>
-> ---
->  rust/kernel/uaccess.rs | 44 ++++++++++++++++++++++++++++++++++++++++--
->  1 file changed, 42 insertions(+), 2 deletions(-)
->
-> diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
-> index ab6b34a0fc97..d002769f21e9 100644
-> --- a/rust/kernel/uaccess.rs
-> +++ b/rust/kernel/uaccess.rs
-> @@ -15,7 +15,13 @@
->      ptr::KnownSize,
->      transmute::{AsBytes, FromBytes},
->  };
-> -use core::mem::{size_of, MaybeUninit};
-> +use core::{
-> +    cmp,
-> +    mem::{
-> +        size_of,
-> +        MaybeUninit, //
-> +    }, //
-> +};
-> =20
->  /// A pointer into userspace.
->  ///
-> @@ -226,13 +232,25 @@ pub struct UserSliceReader {
->  }
-> =20
->  impl UserSliceReader {
-> +    /// Returns the current userspace pointer.
-> +    #[inline]
-> +    pub(crate) fn as_ptr(&self) -> UserPtr {
-> +        self.ptr
-> +    }
-> +
-> +    /// Limits the remaining buffer to at most `length` bytes, keeping i=
-ts current address.
-> +    #[inline]
-> +    pub fn truncate(&mut self, length: usize) {
-> +        self.length =3D cmp::min(self.length, length);
-> +    }
-> +
->      /// Skip the provided number of bytes.
->      ///
->      /// Returns an error if skipping more than the length of the buffer.
->      pub fn skip(&mut self, num_skip: usize) -> Result {
->          // Update `self.length` first since that's the fallible part of =
-this operation.
->          self.length =3D self.length.checked_sub(num_skip).ok_or(EFAULT)?=
-;
-> -        self.ptr =3D self.ptr.wrapping_byte_add(num_skip);
-> +        self.ptr =3D self.as_ptr().wrapping_byte_add(num_skip);
+SlotManager::activate_slot() drops the supplied slot data when the
+activation callback returns an error. The callback can have programmed
+hardware before failing. In particular, AddressSpaceManager::as_enable()
+writes the page-table address before issuing UPDATE, which can time out.
+Dropping the last Arc<VmAsData> then releases a page table that hardware
+may still reference.
 
-This is unnecessary change. Just keep using `self.ptr`. Using `self.ptr` on=
- one
-side and `self.as_ptr()` on another is strange enough that I had to look up=
- if
-`as_ptr()` is doing something fancy.
+Keep the slot data in a faulted slot when activation fails and exclude
+that slot from subsequent allocations. Leave the seat unassigned so a
+retry cannot bypass the activation callback. This extends the resource
+retention already used for failed evictions to failed activations.
 
->          Ok(())
->      }
-> =20
-> @@ -458,6 +476,28 @@ pub struct UserSliceWriter {
->  }
-> =20
->  impl UserSliceWriter {
-> +    /// Returns the current userspace pointer.
-> +    #[inline]
-> +    pub(crate) fn as_ptr(&self) -> UserPtr {
-> +        self.ptr
-> +    }
-> +
-> +    /// Limits the remaining buffer to at most `length` bytes, keeping i=
-ts current address.
-> +    #[inline]
-> +    pub fn truncate(&mut self, length: usize) {
-> +        self.length =3D cmp::min(self.length, length);
-> +    }
-> +
-> +    /// Skips the provided number of bytes without writing to them.
-> +    ///
-> +    /// Returns an error if skipping more than the length of the buffer.
-> +    #[inline]
-> +    pub fn skip(&mut self, num_skip: usize) -> Result {
-> +        self.length =3D self.length.checked_sub(num_skip).ok_or(EFAULT)?=
-;
-> +        self.ptr =3D self.as_ptr().wrapping_byte_add(num_skip);
+Faulted slots remain unavailable for the lifetime of the slot manager.
+Recovering them requires hardware recovery support.
 
-Same for this, just use `self.ptr`.
+Fixes: ae047468e047 ("drm/tyr: add Memory Management Unit (MMU) support")
+Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+---
+Local patch ID: 0005
 
-With these fixed:
+Reviewed the error paths, revised the code and commit messages, and
+ran local validation.
 
-Reviewed-by: Gary Guo <gary@garyguo.net>
+Validation used Linux 7.4-rc5, rustfmt, checkpatch and LLVM kbuild with
+CLIPPY=1 for rust/kernel.o, tyr.o and rnull.o. Hardware timeout and
+module-unload behaviour have not been tested on a running kernel.
 
-Best,
-Gary
+Host tests using slot.rs reproduce resource loss on the baseline and
+check retention, retries, allocation and eviction after the fix.
+---
+ drivers/gpu/drm/tyr/mmu/address_space.rs |  8 ++++----
+ drivers/gpu/drm/tyr/slot.rs              | 27 ++++++++++++++++++++++-----
+ 2 files changed, 26 insertions(+), 9 deletions(-)
 
-> +        Ok(())
-> +    }
-> +
->      /// Returns the amount of space remaining in this buffer.
->      ///
->      /// Note that even writing less than this number of bytes may fail.
+diff --git a/drivers/gpu/drm/tyr/mmu/address_space.rs b/drivers/gpu/drm/tyr/mmu/address_space.rs
+index 76e3d2df6afd..cadf400d2f19 100644
+--- a/drivers/gpu/drm/tyr/mmu/address_space.rs
++++ b/drivers/gpu/drm/tyr/mmu/address_space.rs
+@@ -135,10 +135,10 @@ fn as_config(&self) -> Result<AddressSpaceConfig> {
+         Ok(AddressSpaceConfig {
+             transcfg,
+             // SAFETY: The SlotManager holds an `Arc<VmAsData>` as SlotData while this
+-            // TTBR is programmed and stores that Arc in the active slot before
+-            // returning. Eviction flushes and disables the slot before releasing
+-            // the Arc; if eviction fails, the slot retains it. Therefore the page
+-            // table cannot be dropped while the GPU is using it.
++            // TTBR is programmed and retains that Arc in an active or faulted slot
++            // before returning. Successful eviction flushes and disables the slot
++            // before releasing the Arc. Failed activation or eviction retains the
++            // Arc, so the page table cannot be dropped while the GPU is using it.
+             transtab: unsafe { pt.ttbr() },
+             memattr: MEMATTR::from_mair(pt.mair()).into_raw(),
+         })
+diff --git a/drivers/gpu/drm/tyr/slot.rs b/drivers/gpu/drm/tyr/slot.rs
+index d194ead53f71..1aa4d220b729 100644
+--- a/drivers/gpu/drm/tyr/slot.rs
++++ b/drivers/gpu/drm/tyr/slot.rs
+@@ -127,6 +127,12 @@ enum Slot<D> {
+ 
+     /// Slot is idle.
+     Idle(SlotInfo<D>),
++
++    /// Activation failed and hardware may still reference the slot data.
++    Faulted {
++        /// Retained until the slot manager is destroyed, as with a failed eviction.
++        _slot_data: D,
++    },
+ }
+ 
+ pub(crate) type LockedSeat<T, const MAX_SLOTS: usize> = LockedBy<Seat, SlotManager<T, MAX_SLOTS>>;
+@@ -140,6 +146,9 @@ pub(crate) trait SlotOperations<const MAX_SLOTS: usize>: Sized {
+     fn seat(slot_data: &Self::SlotData) -> &LockedSeat<Self, MAX_SLOTS>;
+ 
+     /// Called when a slot is being activated for a seat.
++    ///
++    /// On error, the slot is made unavailable and its data is retained until the
++    /// slot manager is destroyed, since hardware may already reference it.
+     fn activate(&mut self, _slot_idx: usize, _slot_data: &Self::SlotData) -> Result {
+         Ok(())
+     }
+@@ -214,7 +223,8 @@ fn reactivate_slot(&mut self, slot_idx: usize, slot_data: &T::SlotData) -> Resul
+ 
+         let mut slot_info = match mem::take(&mut self.slots[slot_idx]) {
+             Slot::Active(slot_info) | Slot::Idle(slot_info) => slot_info,
+-            Slot::Free => {
++            slot => {
++                self.slots[slot_idx] = slot;
+                 *T::seat(slot_data).access_mut(self) = Seat::NoSeat;
+                 return Err(EINVAL);
+             }
+@@ -235,7 +245,14 @@ fn reactivate_slot(&mut self, slot_idx: usize, slot_data: &T::SlotData) -> Resul
+ 
+     /// Activates a slot for the given seat.
+     fn activate_slot(&mut self, slot_idx: usize, slot_data: T::SlotData) -> Result {
+-        self.manager.activate(slot_idx, &slot_data)?;
++        if let Err(err) = self.manager.activate(slot_idx, &slot_data) {
++            // The activation callback may have programmed hardware before failing.
++            // Keep its resources alive and prevent reuse of the slot.
++            self.slots[slot_idx] = Slot::Faulted {
++                _slot_data: slot_data,
++            };
++            return Err(err);
++        }
+         self.record_active_slot(slot_idx, slot_data);
+         Ok(())
+     }
+@@ -260,7 +277,7 @@ fn allocate_slot(&mut self, slot_data: T::SlotData) -> Result {
+                         idle_slot_seqno = slot_info.seqno;
+                     }
+                 }
+-                Slot::Active(_) => (),
++                Slot::Active(_) | Slot::Faulted { .. } => (),
+             }
+         }
+ 
+@@ -288,8 +305,8 @@ fn idle_slot(&mut self, slot_idx: usize, locked_seat: &LockedSeat<T, MAX_SLOTS>)
+             // Preserve an already-idle slot.
+             Slot::Idle(slot_info) => Slot::Idle(slot_info),
+ 
+-            // A free slot remains free.
+-            Slot::Free => Slot::Free,
++            // Preserve free and faulted slots.
++            slot => slot,
+         };
+ 
+         // If the seat was active, make it idle, or keep it idle if it was already idle.
 
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261207-emailbox-review-0005-a0640523a1d5
+
+Best regards,
+--  
+Shengqiang Zeng <poilandgginchi@gmail.com>
 
