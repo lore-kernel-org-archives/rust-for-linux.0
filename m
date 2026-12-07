@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796663483;
-	b=CD/BoaUoql4BqkE7QFbMPr9f8CLHp12Ar8ayaxAmHAPctEZ9yLkafZI002LZUKNUS4if
-	 dxU6mMN0HP8KpY91vK/hY0UROZ0xRliqQSMB8qDuOkeK5h+8uXomyz+bNM+sCghK5mSYw
-	 a95M5BUGSPcTQXthj8iBFZ6sI92XM+aBbapMH1Sc6ypUhdohryREXtueAIpK/z3n48+NR
-	 8j2sEK4aUcZd0lZSz+wth9hlMuqk1jmezSNj5LcQuJ2Z+emYnD5Qx9nmBIV7/aNTmHSAG
-	 45XZbK2ped3A6JnP7gKuL8SMxTNLJOKjEEf9m9tVuTNIhEZpejRwAZpjjrlQJ53NdFg==
+	t=1796663811;
+	b=NdZbEjmi7KyBSII3uwnHHkbC90qrL4bJFUSWcMfPgf6gfRkHLZylbhRjKp5xw9iGTFR/
+	 oZsX+Ae/fOybT3BJsuz/s0FDETEHJwfUXFuqMgjEV7BAWu35uOj/LYYMWwfOGxzFMDXlJ
+	 5g/omBFL8UtwKlA3U1Nc4b2bWs72O1Z0RTg/JoAVgNP3G542eyDUFitHhSnhFbyznKiZi
+	 eXDS81vtjRQj8tF7bnixdpAKEKNfgGG2LWmSXm78e4cBU13zuM3UJsHHcMLBm1dw3ifJA
+	 uEiCxQ6BJgTYx1HjNnPKQ077t2KaGPdyCCwp4fjz5cmGHBzFE9bGeWhq9KHhEaIXGqA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663483;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6j7CbHjJAyUVze82n7sA6atA8LBbe0+8yfWVLZGd5M8=;
-	b=zeZUuRqcYvx6KFpFIEV5LF7RFrIQTB0YLQO63WsqKhXPtdM5eA4dFlMxeOLD41Kx3e/v
-	 u9RzZibe2eXAbVnyiIazAkUl986FG7JLicxtQ+strRt+NWPrvnUMMKuxuF9OsrlVBmad1
-	 O1Ygq4MmrGFMYeYmzteQPzxMgVwx580imOudG0wcw+AQvU3AvJj/sr3lPq+XVHGP1j6In
-	 oc3yZB5UP4iyTU3pjaUynQ3IneEc6Q8z58UqCEXdVMaiT9VLo9CFmu7/5DHJB5kHnFGp+
-	 w2i8kGs7BFPvIvzoVZUBSD/3gmHGtPZocJQWD+PuU7qXd1boBtbfhq9US3u7eN22W/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663811;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Xwfe7yrvHTxX8HG/wNJVxm9CFMHyTPuP7JQ8P7UIUUM=;
+	b=j4ydXEfGNgjLPTChZJY7XqRYDARtTxkNgRfL+9BaMFNP+4P1NXIawyO0XSM5IOyomotS
+	 Ax/VqevN/4BKSRA1KFsMmbtS8BVMsl6ak/MfQvRtP2Lma3ISU7bplsXJFt+RBeVFI72ps
+	 1JA7o4Sju78HEwKfNksu2aCQdtVMC0bEMnZQPsmfVcN+If1Cg2sC46pndZBgcweLNO2pv
+	 7KBYQG48w2mtoRXglBIttmSlpRpMG8BPobn/oVVSRQSd0AiD62a64g8Vl5Z9D8tWufhvf
+	 KMdB9Zevx3qyVMoNX9mHcpMP1rYneVWU6KGKaUarB00aDQCS04GQL3n7GPe75yLzZZA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cr6eFG7u;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=c40o9zsf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.10
+Received: from sender5-op-o10.zoho.com (sender5-op-o10.zoho.com [165.173.182.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0425D606A321
-	for <rust-for-linux@vger.kernel.org>; Mon,  7 Dec 2026 17:11:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0425D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96CB8606A322;
+	Mon,  7 Dec 2026 17:16:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96CB8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cr6eFG7u
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b025eca586so1163191fa.1
-        for <rust-for-linux@vger.kernel.org>; Mon, 07 Dec 2026 09:11:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796663481; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Lb5blBeKnA6/9FPeBia+zeFe5/4rXTXGsQeEja0en8cIoQ/eJ98b79uOHJiFUjS+Ru
-         2mbuFqUd/dt4y1XGtcozgjUxh5sPXHmQFzU7ajTZxqPAcwZc3ZIAYKF/AsvL6/9qlkpf
-         mPw8ZEVFChP4l5HaMJPVjMUtPQkjX4UDt9Yql7u18XzBsK+bqNzd2sRts4CQM6sPs5J6
-         pdG2/x356jbmqXz0Qmias4dIK/v7BqonltCWgwCU+sbThELmwjCc2O5F6R3na6sKIR8b
-         nsrGAGbeogMgNPR5POTkZ44kRhamk1I6B/1/NK7mji5iijWAyI9y0+kxtBHKCBqD6iaO
-         hSBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6j7CbHjJAyUVze82n7sA6atA8LBbe0+8yfWVLZGd5M8=;
-        fh=nBpuB1XTXl57PzyNTuj0uZdZYkxKjvDM19YKlEXbINg=;
-        b=eJ62EHf4Cl7f/Oa7pMy9/GID38plYjSaJAGfM27uHkma2A/mH0TwQJ8yh/F7siU8w2
-         +oOw2vs4qoTf9ECvLVVLSckp9gHl2NOpVgDbSLRCko6A/YCUg9Q7jJ4JzkuEPfR4Gvyt
-         4BhUATf+WdaovJ9dohvrZuxvWb5O0aPKl4DK6lrInyifVA1AyrAFogO8YIlslblxbFKP
-         tESDc3AwfM+AmPDPwxbVsRUE5EFl6ZYbPO6zbDq3f+Ng0yByBHmxtT16auP9vCGbgXzK
-         LQv/+JMzM0LrvKix7SkrcMegFHQi9j55o3ZbKgHV4O+29isHHFNS59T8NB4KqoC/YI6z
-         m5Nw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796663481; x=1797268281; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6j7CbHjJAyUVze82n7sA6atA8LBbe0+8yfWVLZGd5M8=;
-        b=Cr6eFG7uk2L0Yq6R04k+DuCvdrrcXpSLSW13cRDmNEkF+85T+YyP6Qt1dvF8VX9plM
-         Q0u6Qxha0xQhoEw1su0W8y4oTWyLtGTrhL8Fn1+4SwTpmfBIZ8VghW44yUh9e0RBR3rQ
-         oCo8UjBrB5CD/6QRq7V/5LhgH1ILs3bC2YeJoocYW/kevaIZa4Tthrlj8+3XLoX3Njvo
-         ZpVkElhs7XI8keWVn/41WEMhXIfAQpbHCwA3cMSvyF/Tvif9+KGET4mE92xCdOBtkgOK
-         WirvW9Oofs9EO16/oTLkguiKCEmk72Wxp6slxnbcjshr4kxVobsuz9wzPFUrHki7KCwc
-         eOiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663481; x=1797268281;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6j7CbHjJAyUVze82n7sA6atA8LBbe0+8yfWVLZGd5M8=;
-        b=wFQjzXKmdv/nFKW5BuKUZ+yMkTm3iWfn4P8WHsrmhqk9rn9jWT7BbWvxvf8AeslCz8
-         8TyUKId/2suP/mpaBJBqtydCGSbWYArpEjXmf4q63xJbpF2nY7vhhPHxONanPyBFO76w
-         CZp2Sz++49QRbTUd/0KwjBYtVBu3RRMOCQoNcF+iAg+QWhc2gq9gT5jRWMhW9vgFwZuR
-         I0xX3eOnl+wuuZhOPE3BQtPNvYHxV0YjPC6dw9x+YW0ewobfKMCeT5QCeB5E/RIZJOYy
-         U8PsCHAiRV4SmQeGq4FLfq2vbtGG3PwkTfQs1pS6ajwfnJ37JEBLSc2gmxUu5h+xpn9m
-         IGNg==
-X-Forwarded-Encrypted: i=1; AL+hErH/I3fNsAFIe8okpROnYSOEBWUdLUm/VzVhVYbJdsncug2fb60ZJqKrkBkfynH0wg1ok+oyohY22yrwRyqa0w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJ87X747951zA8PPcnE+4N3E8ACUEv5FX2QphQFkbrwfk+/Hrw
-	8dETb88H54WKt+nUZ7GwSs6ibEWHxz/ccTDfK7MDKoINKBFkLEEmtrQiDbE9Zi5xmNOMHNhH80M
-	+9Vm22tE4GsqWs4qE5uRoJtA/Ulpm8Zk=
-X-Gm-Gg: AZFdTZfWWARmCjuSwfClu9P5+1ZxMkomuizsDXVUxYXoogdp6W+2dOs2npNiz03zgPO
-	Aa0GZeNxpXmFs4myjl0JlVBV7bb9T2Mf1UfohQjC7qlimqfYg47MNGisj5vAZtnGzN5RTdL+ADJ
-	XrLpzrJoLKI6V9qxdSdRj4ccSmOSh/2cpehVxiSIFQkGmnxkakLW2am6gQZS0Otl73+tc6QPMR+
-	+ujBm9ApyNimRA7pBjvcd4OKP/qEUc/U+tuR658k27xl3dA6fdRpunqSWuj1PNEHDC/KoC2BoP0
-	uNggRNqOLa1E5p5X5aRIugo7jDYB5n7UWyRmJQTsUtevOnBxrv6pyhAwvJcyffiwKxjGLm95tQx
-	1n82O6LOJZ7H/+Px+WHjjljEDK7vNK9WLkGh/zyEGhveh34nRmBIrUD9ntaCoFdUoBhTdO0Bont
-	EIzJsk3Fz4WXo+e8Ikqum/b7KZYkTol9B6tqpOZ0A8mc/UOsGjn//Gxlut/ZvbG5jJ9pdKO36po
-	M4SPxw69cTbbncoldGhWT4YwHh8gxNB2he/7NJCrbxgBZNzsChEiFgNiG/G41yXtinbrYwB
-X-Received: by 2002:a05:6512:3e0e:b0:5c1:57ce:d4b4 with SMTP id
- 2adb3069b0e04-5c38ba44936mr2639553e87.2.1796663481084; Mon, 07 Dec 2026
- 09:11:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=c40o9zsf
+ARC-Seal: i=1; a=rsa-sha256; t=1796663791; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=h6CNH9/+wK8lGjkKZCTnuda1K1qsecl/CP2vMNBlQhNkrpH9Mm8HRPqYi6vrIKSGdf+j+UYpSsOgWyyofppRitkF6lQmhFeCjOO3/7E6t0u9pcW/VcxeSd7EvynxaLCgqjRmmGYkHkoRceIOYZlmQcdhSSeVAQC7h9fgpp0STV0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796663791; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Xwfe7yrvHTxX8HG/wNJVxm9CFMHyTPuP7JQ8P7UIUUM=; 
+	b=eyt/utaVxaaP2hvrL9dtBwoE8AgYYRD4lzNad6Wu8LN93hdZ9t3brEtsUIt7DJ3elbc23m549CWoCOfaLreucvb1KIGj5RYFcRDhIDo0mLmeQNBUEVsXI2GPKPstKeeLMOGp3YgCh8ZQxg6DIhisPbX3fZgl6W5ci/JxntH5f9Q=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
+	dmarc=pass header.from=<deborah.brouwer@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=c40o9zsfxfulrL9q/5Z6kG9XPPtNIsVE1eGtSsOC+1HLoEP+BKCFMtI1GrN5txlsUucA4jNCJuh9I9bllZWDZ6C9SLpNh/zjiFhkTDZpTRFm9XQIDKzCy+fGRts3XKy/biPK+LHJ6Pi7s5sinvW2V2+hYC51yWtEUURKTN2iM7s=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=Xwfe7yrvHTxX8HG/wNJVxm9CFMHyTPuP7JQ8P7UIUUM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796663790468624.6690348393125;
+	Mon, 7 Dec 2026 09:16:30 -0800 (PST)
+From: Deborah Brouwer <deborah.brouwer@collabora.com>
+Date: Mon, 07 Dec 2026 10:16:04 -0700
+Subject: [PATCH v2 2/2] drm/tyr: unmap regions out-of-sync with gpuvm
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -106,59 +59,270 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-emailbox-review-0007-v1-1-c2c2e1ee8118@gmail.com>
-In-Reply-To: <20261207-emailbox-review-0007-v1-1-c2c2e1ee8118@gmail.com>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Mon, 7 Dec 2026 18:11:09 +0100
-X-Gm-Features: Aa3M54p65v63uArtIpgbxQ5hRqT0jI8ZFlInTfjAPyxIHMQSvIHvqdnxtSAni8Q
-Message-ID: <CANiq72ne-P50G6avBYjiU+q52SVhfffYcG0CNK40mPwcB+E-sQ@mail.gmail.com>
-Subject: Re: [PATCH] rust: configfs: set the module owner of attributes
-To: Shengqiang Zeng <poilandgginchi@gmail.com>
-Cc: Andreas Hindborg <a.hindborg@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	rust-for-linux@vger.kernel.org, llvm@lists.linux.dev, 
-	Breno Leitao <leitao@debian.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-b4-mark_failed-v2-2-ff64d4da1553@collabora.com>
+References: <20261207-b4-mark_failed-v2-0-ff64d4da1553@collabora.com>
+In-Reply-To: <20261207-b4-mark_failed-v2-0-ff64d4da1553@collabora.com>
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>, sunke@kylinos.cn, 
+ alvin.sun@linux.dev, Sami Tolvanen <samitolvanen@google.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10140;
+ i=deborah.brouwer@collabora.com; h=from:subject:message-id;
+ bh=L31Nqg9aCH5gWBlEtDBHzH60zwLMHFGVoynwAMyqe/Y=;
+ b=owGbwMvMwCVWuULzOU9c7WvG02pJDNliL+/u65++bZvRkafbK3IYdwXvN0/iP9PDd6rx2RqjL
+ 9fm2Fbbd5SyMIhxMciKKbKctTfqEa96b6Q7/38zzBxWJpAhDFycAjCRk28Z/nD+ikrZttfk45cz
+ 2ZWhy3UMJ609EOhTukjo/+qID4zui2wYGU4frprcfJDTsUZ5/7LbgU+bExSZGyfNeXsi8NiyJZL
+ 5ZowA
+X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
+ fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
 
-On Mon, Dec 7, 2026 at 2:47=E2=80=AFPM Shengqiang Zeng <poilandgginchi@gmai=
-l.com> wrote:
->
-> Fixes: 446cafc295bf ("rust: configfs: introduce rust support for configfs=
-")
+If a mapping fails either during sm_step_map() or on sm_step_remap(), an
+error is returned without updating gpuvm so that a page table may be left
+partially mapped and out of sync with gpuvm bookkeeping.
 
-Should this be backported? Would it need prerequisites?
+Keep track of the range that may be out of sync and make the unmapping
+functions aware of these potentially inconsistent regions so that they can
+unmap the remaining mapped pages without failing on holes in the page
+table.
 
-> Local patch ID: 0007
+Marking the VM unusable and disabling its hardware address space following
+a failed page-table update will be addressed in a follow-up patch when
+the vm_bind ioctl is enabled.
 
-Hmm... Should this be here? (I am replying to this email mainly
-because I noticed this line, which seems out of the ordinary... :)
+Co-developed-by: Sami Tolvanen <samitolvanen@google.com>
+Signed-off-by: Sami Tolvanen <samitolvanen@google.com>
+Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+---
+ drivers/gpu/drm/tyr/vm.rs | 132 ++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 121 insertions(+), 11 deletions(-)
 
-> Reviewed the error paths, revised the code and commit messages, and
-> ran local validation.
->
-> Validation used Linux 7.4-rc5, rustfmt, checkpatch and LLVM kbuild with
-> CLIPPY=3D1 for rust/kernel.o, tyr.o and rnull.o. Hardware timeout and
-> module-unload behaviour have not been tested on a running kernel.
+diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
+index 345d3e9c2b32..ed16bd4e230f 100644
+--- a/drivers/gpu/drm/tyr/vm.rs
++++ b/drivers/gpu/drm/tyr/vm.rs
+@@ -71,6 +71,25 @@
+     regs::gpu_control::MMU_FEATURES,
+ };
+ 
++/// With a 4KiB granule, 2MiB is the smallest block mapping size
++/// and corresponds to a 2 MiB huge page.
++///
++/// ARM64 LPAE stage 1 translation (4 KiB granule):
++///
++/// L0 (512 GiB per entry)
++///  |
++/// L1 (1 GiB per entry) ---- 1 GiB block
++///  |
++/// L2 (2 MiB per entry) ---- 2 MiB block
++///  |
++/// L3 (4 KiB per entry) ---- 4 KiB page
++///
++/// See [AArch64 Memory Management Guide - Translation granule].
++///
++/// [AArch64 Memory Management Guide - Translation granule]:
++/// https://support.arm.com/documentation/101811/0106/Translation-granule
++const PT_MIN_BLOCK_SIZE: usize = usize::SZ_2M;
++
+ impl_flags!(
+     /// Flags controlling virtual memory mapping behavior.
+     ///
+@@ -327,9 +346,64 @@ fn drop(&mut self) {
+ /// Implements [`DriverGpuVm`] to provide VM operation callbacks (map, unmap, remap)
+ /// and associated types for buffer objects, virtual addresses, and contexts.
+ pub(crate) struct GpuVmData<'a> {
++    /// Range that failed page-table updates may have left out of sync with
++    /// the VA tree. Outside it, the page table matches the VA tree. It is
++    /// empty until the first failure.
++    pt_out_of_sync: Range<u64>,
+     _phantom: PhantomData<&'a ()>,
+ }
+ 
++impl<'drm> GpuVmData<'drm> {
++    /// Records the region potentially left out of sync with gpuvm
++    /// after a failed page-table update.
++    fn mark_failed(&mut self, _context: &PtUpdateContext<'_, '_>, region: &Range<u64>) {
++        // Out of an abundance of caution, expand the affected region
++        // in case it was mapped as a block (i.e. a huge page).
++        let block = Alignment::new::<{ PT_MIN_BLOCK_SIZE }>();
++        let end = region.end.align_up(block).unwrap_or(u64::MAX);
++        let region = region.start.align_down(block)..end;
++
++        let span = &mut self.pt_out_of_sync;
++        *span = if span.is_empty() {
++            region
++        } else {
++            span.start.min(region.start)..span.end.max(region.end)
++        };
++        // TODO when vm bind is enabled:
++        // 1) Turn the VM into a state where it can't be used.
++        // 2) disable the hardware address space so that gpu can't access failed mapping
++    }
++
++    /// Unmaps `region` from the page table.
++    ///
++    /// A failed update can leave holes in the range it covered, so only the
++    /// part of `region` inside `pt_out_of_sync` is unmapped page by page.
++    fn unmap(&mut self, context: &PtUpdateContext<'_, '_>, region: Range<u64>) -> Result {
++        // Determine if any part of the region may be out of sync with gpuvm.
++        let span = &self.pt_out_of_sync;
++        let to_probe = region.start.max(span.start)..region.end.min(span.end);
++
++        if to_probe.is_empty() {
++            return self.unmap_in_sync(context, region);
++        }
++
++        self.unmap_in_sync(context, region.start..to_probe.start)
++            .and_then(|()| pt_unmap_mapped(context.dev, context.pt, to_probe.clone()))
++            .and_then(|()| self.unmap_in_sync(context, to_probe.end..region.end))
++            .inspect_err(|_| self.mark_failed(context, &region))
++    }
++
++    /// Unmaps `region`, which lies outside `pt_out_of_sync` and so is fully mapped.
++    fn unmap_in_sync(&mut self, context: &PtUpdateContext<'_, '_>, region: Range<u64>) -> Result {
++        if pt_unmap(context.dev, context.pt, region.clone()).is_ok() {
++            return Ok(());
++        }
++
++        self.mark_failed(context, &region);
++        pt_unmap_mapped(context.dev, context.pt, region)
++    }
++}
++
+ /// Per-mapping private data stored on each `GpuVa`.
+ ///
+ /// A remap splits an existing mapping and may have to rebuild page-table
+@@ -395,6 +469,7 @@ pub(crate) fn new<'b>(
+                 range.clone(),
+                 reserve_range,
+                 GpuVmData::<'res> {
++                    pt_out_of_sync: 0..0,
+                     _phantom: PhantomData::<&()>,
+                 },
+             )
+@@ -707,6 +782,7 @@ fn sm_step_map<'op>(
+                             start_iova..(start_iova + total_mapped),
+                         );
+                     }
++                    self.mark_failed(context, &(start_iova..start_iova + op.length()));
+                     return Err(e);
+                 }
+             };
+@@ -719,7 +795,9 @@ fn sm_step_map<'op>(
+             let total_mapped = iova - start_iova;
+ 
+             if total_mapped > 0 {
+-                let _ = pt_unmap(context.dev, context.pt, start_iova..iova);
++                if pt_unmap(context.dev, context.pt, start_iova..iova).is_err() {
++                    self.mark_failed(context, &(start_iova..iova));
++                }
+             }
+ 
+             dev_err!(
+@@ -746,7 +824,7 @@ fn sm_step_unmap<'op>(
+         let length = op.va().length();
+ 
+         let region = start_iova..(start_iova + length);
+-        pt_unmap(context.dev, context.pt, region.clone()).inspect_err(|e| {
++        self.unmap(context, region.clone()).inspect_err(|e| {
+             dev_err!(
+                 context.dev,
+                 "Failed to unmap region {:#x}..{:#x}: {:?}",
+@@ -823,7 +901,7 @@ fn sm_step_remap<'op>(
+         if region_end > region_start {
+             let region = region_start..region_end;
+             context.extend_lock(region.clone())?;
+-            pt_unmap(context.dev, context.pt, region.clone()).inspect_err(|e| {
++            self.unmap(context, region.clone()).inspect_err(|e| {
+                 dev_err!(
+                     context.dev,
+                     "Failed to unmap remap region {:#x}..{:#x}: {:?}",
+@@ -842,7 +920,8 @@ fn sm_step_remap<'op>(
+                 head_paddr,
+                 unmap_start - aligned_start,
+                 prot,
+-            )?;
++            )
++            .inspect_err(|_| self.mark_failed(context, &(region_start..region_end)))?;
+         }
+         if let Some(tail_paddr) = tail_paddr {
+             pt_map(
+@@ -852,7 +931,8 @@ fn sm_step_remap<'op>(
+                 tail_paddr,
+                 aligned_end - unmap_end,
+                 prot,
+-            )?;
++            )
++            .inspect_err(|_| self.mark_failed(context, &(region_start..region_end)))?;
+         }
+ 
+         let (op_remapped, remap_ret) =
+@@ -948,8 +1028,8 @@ fn get_pgsize(addr: u64, size: u64) -> (usize, usize) {
+ /// virtual address `iova`, using the protection flags specified in `prot`. It
+ /// automatically selects optimal page sizes to minimize page table overhead.
+ ///
+-/// If the mapping fails partway through, all successfully mapped pages are
+-/// unmapped before returning an error.
++/// If the mapping fails partway through, an attempt is made to unmap
++/// all successfully mapped pages before returning an error.
+ ///
+ /// Returns the number of bytes successfully mapped.
+ fn pt_map(
+@@ -1054,10 +1134,10 @@ fn pt_unmap(dev: &Device, pt: &IoPageTable<'_, ARM64LPAES1>, range: Range<u64>)
+ 
+         // SAFETY:
+         // No other io-pgtable operation can currently access this range because Tyr holds
+-        // the gpuvm_unique mutex for the entire sm_unmap() operation.
+-        // We know that this page table has one or more consecutive mappings
+-        // starting at `iova` with the total size of `pgcount * pgsize` because
+-        // gpuvm callbacks provide exactly the range that was previously mapped.
++        // the gpuvm_unique mutex for all vm update operations.
++        // Every range passed here is fully mapped, so this page table has one
++        // or more consecutive mappings starting at `iova` with the total size
++        // of `pgcount * pgsize`.
+         let unmapped = unsafe { pt.unmap_pages(iova_usize, pgsize, pgcount) };
+ 
+         if unmapped == 0 {
+@@ -1072,3 +1152,33 @@ fn pt_unmap(dev: &Device, pt: &IoPageTable<'_, ARM64LPAES1>, range: Range<u64>)
+ 
+     Ok(())
+ }
++
++/// Unmaps the pages of `range` that are still mapped, skipping any holes.
++fn pt_unmap_mapped(dev: &Device, pt: &IoPageTable<'_, ARM64LPAES1>, range: Range<u64>) -> Result {
++    let mut run_start = None;
++    let mut iova = range.start;
++
++    while iova < range.end {
++        let iova_usize = usize::try_from(iova).map_err(|_| EOVERFLOW)?;
++
++        // SAFETY: The VM update holds the `gpuvm_unique` mutex, so no other
++        // io-pgtable operation runs on this page table.
++        let mapped = unsafe { pt.iova_to_phys(iova_usize) }.is_some();
++
++        match (mapped, run_start) {
++            (true, None) => run_start = Some(iova),
++            (false, Some(start)) => {
++                pt_unmap(dev, pt, start..iova)?;
++                run_start = None;
++            }
++            _ => {}
++        }
++
++        iova += u64::SZ_4K;
++    }
++
++    match run_start {
++        Some(start) => pt_unmap(dev, pt, start..range.end),
++        None => Ok(()),
++    }
++}
 
-Build-testing is of course fine, and it is always expected. But for
-something that changes behavior, one should run it before/after the
-patch to verify it does fix the issue (and in many cases that allows
-you to e.g. copy into the commit message the errors/logs that get
-triggered before the fix etc.).
+-- 
+2.56.0
 
-(Of course, sometimes there may be reasons why that cannot be done,
-which is good to mention, e.g. one doesn't have the real hardware and
-there is no easy-to-setup emulation available.)
-
-Thanks!
-
-Cheers,
-Miguel
