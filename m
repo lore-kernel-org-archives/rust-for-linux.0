@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661371;
-	b=DaKzyCAhjP4Dr9yASJ5DlqhB41pC/X01SDvglQWVHyMXG6D9Lo3XimVrO14eduRTrg6E
-	 vS7RakIQxJ6D+hMvuA7qhyu93K4A7KG6HDxHsGxju0xs/w3g8Afsza/BsD8X7W4KYww5g
-	 ARXDivCn35Kyy5Rge029wu7x1joZNz+DeQv8+0MyG3+oXV5APT/+BXO3kmF3DqmWR8b27
-	 HeUHQ/QFDLJgcBzb21T5qBGZjjREEpLUjwEiohAkKMJ4m0FcAy2NHE/GyjdrBYS+5kR33
-	 pJ9YHjsoDJH63v8Uob8ecmGqjRxXrTYRH5Ui90976W9W63FbTbhqHD4cvLiAwToshkw==
+	t=1796661379;
+	b=H3hWOrWQ/vPZqHqHsqB45gMQ3Nx0ctUxHjSfWVDZr6DbNmnUnQlF3lgjTY59z3xCGNM/
+	 D8UUnsDd6sR3/j11ko8agUrnP8Lp2LPOjaxee1+kQ8a1/9fL8drxyzd6bqHcnp2nhMgk3
+	 FqjPzL777f771VLstOhBs6TApwbl0WW679jz3g/Qhus8EAor6pKyMiWyDV8QPER/P+n4G
+	 Xuqz2UrvM4HmJDO3lO5hf5EXhXuRX+DWtSGu/p0ddQVyOnICOAicoDCBZ437QgJM8sRWj
+	 3SNMSPX8RWEjtuVDudteBfeKq0b5tM2ILv0ktcj3nktz43VgRqHF9hDePLgTrcN4TBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661379;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Nz+sRYw/k+ZHoqkoL9HNNlfAySjfX7WAFgV3coBogAQ=;
-	b=kk6VpbPCMht/K9SvrqE9iCFaoUhLDpHvxt+l9PXol/r5XJUxUObAsEpGkIxJS/1dVqUL
-	 cB52QZ9DxhPrc6Vcss/sTUVPpSsPOJaFqvOwgkPqaCswyVxs4ugtFCRJyclnrGESSm9pd
-	 ZDQZ3S4t7YKa7X8BYm83a9k6rM9FilbLE0+vVO6tf8RPA7EiGMWJQO42OQNmwNXAFnCjf
-	 u4vSmJFhk3rElp698DJJ7fP9vjN+XnwWTnm6WCKHSYr4SPAzX9LiCWzXpE6eupq7qVrD1
-	 wvA8V7BpWqiYHZSLYqiniA3v1of3zNADnsBImvWp37FeeXhoaMeUrjgjybRIN2T5Prw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=c9BtdyPX+1xOZi0i5TVYJLdr5nzg2E2QiYi8F/eozzA=;
+	b=AGKWju32zM8KCa218lO402fR8MYjxePH4jPRxcjhNIpmddA3dsgUmZoiZKKVfKjuOOXF
+	 UOfSnKKqpOsbyw1OgNxH52OkphIvOAtgL2bReI8Jw6XNHpCIe2tWogUune2m9QfnP8uw7
+	 Vuzpv+odYaU84VFyOVYcUDV8UFwikJ2pk4bUQf2EjpZQZfjt8ZQeqzr8Mzcwd1EDxkB36
+	 wwZEYANrcv7hHB5aL0qXCZEEsF9l8AyeBjXxKWBhvfXJ2hmuyA5cbQ6869VYvCRAKvpKK
+	 XyJgS0X1H7/AH/MDNufeYYziBkRsmO+uKrhG7ZA4JsAHrpLIqnSYkjTvkfcSs4FpXSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7tuXI0z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZTDXCSj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BBF92606A321;
-	Mon,  7 Dec 2026 16:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4BD1A606A33C;
+	Mon,  7 Dec 2026 16:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7tuXI0z
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E687B1F0093B;
-	Mon,  7 Dec 2026 16:36:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZTDXCSj
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3A43F1F00A07;
+	Mon,  7 Dec 2026 16:36:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661371;
-	bh=Nz+sRYw/k+ZHoqkoL9HNNlfAySjfX7WAFgV3coBogAQ=;
-	h=From:To:Cc:Subject:Date;
-	b=S7tuXI0zaCyoZNmxcB2tyi2jlii3YhPVwXwSzaPYTgyNeRYAYH2Yt25YC2ehlc6Us
-	 Jc3Tr5CGEtJHf9KtfK72L6wlHgZbQHm4Bfm2Df+n28IodptG43LU4BZkcmbMK41hK/
-	 ansIDYNinPavV4x2wbb+Vp1sxLSq22nGrCn2uGj9tyXgoND07m5cX5DqViNoIQ/Jpp
-	 CA4Ngat+sB9p8qxs/4ZKMSLuDcBeT4wki4ZWOn5mH680r8Em5WAhVsXNE1Q//Nq48R
-	 7xRroTkv1N11rkjuVnX4qIAK/SQ4c1ZouLDyaTnJLJyjeS2CVDHQ2dQQABVZb6mUjf
-	 ZbcLp2xdK5U4w==
+	s=k20260515; t=1796661378;
+	bh=c9BtdyPX+1xOZi0i5TVYJLdr5nzg2E2QiYi8F/eozzA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PZTDXCSjhHnxiQJi5R89rsRm8FGR2HFJ+dTH4A+hQJNbWkB7lRRQl37JnGnX1FsJJ
+	 054wW9rkFaxVP8B84F1lUBYRv80KcImyGaJhyV2PD0fG0aK9kEs0g8YYo6TVQUerPq
+	 9GTgB+gcCTHGLz20FGkMA9eI2I7DPEaRGS10fC2dXXLWXQG7N4ted4jNUqyUAMhVMK
+	 n3Aj0awrUXjdbq0iqS4v3ZiaKg4o3zqO35QwO8boebw/mSI3c+HxIriwY/0K1BlKjz
+	 cCrsftgrl3Zlieazn7olxAyD2UYPY/50AfYbgpkijUs468wBJYZueValpziqu93779
+	 qbYC1bGP3LrCg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -72,11 +72,15 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Tamir Duberstein <tamird@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>
-Subject: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
-Date: Mon,  7 Dec 2026 18:35:40 +0200
-Message-ID: <20261207163555.1045690-1-jarkko@kernel.org>
+	Trevor Gross <tmgross@umich.edu>,
+	stable@vger.kernel.org,
+	Jonathan McDowell <noodles@meta.com>
+Subject: [PATCH 02/14] tpm2-sessions: Drop TPM2_NAME_SIZE
+Date: Mon,  7 Dec 2026 18:35:42 +0200
+Message-ID: <20261207163555.1045690-3-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207163555.1045690-1-jarkko@kernel.org>
+References: <20261207163555.1045690-1-jarkko@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -86,164 +90,75 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OVERVIEW
-========
+TPM2_NAME_SIZE was left to include/linux/tpm.h when the base definitions
+were consolidated. Switch struct tpm2_auth to TPM2_MAX_NAME_SIZE and
+convert TPM2_NAME_SIZE users to TPM2_NULL_NAME_SIZE, removing the
+redundant TPM2_NAME_SIZE definition.
 
-Seal data in userspace and load it into the kernel as a trusted key. The
-TPMKey blob carries the policy alongside the sealed object [1]. This lets
-the kernel open its own TPM session and unseal the data when the policy
-is satisfied. The plaintext stays in the trusted key.
+Cc: stable@vger.kernel.org # v7.3+
+Fixes: 88c5a62c3af7 ("tpm: Move TPM common base definitions to the command header")
+Reviewed-by: Jonathan McDowell <noodles@meta.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ drivers/char/tpm/tpm-sysfs.c     | 2 +-
+ drivers/char/tpm/tpm2-sessions.c | 2 +-
+ include/linux/tpm.h              | 8 +-------
+ 3 files changed, 3 insertions(+), 9 deletions(-)
 
-By large all the implementation is derived using [2] as the reference
-implementation, and cross-checking with [1] in order make sure that
-all match.
-
-This not an RFC patch set because it completes an incomplete feature
-i.e., there is no existential question on merging it.
-
-EXAMPLE
-=======
-
-Use a disposable TPM with an empty-auth storage parent at 0x81000042:
-
-    data=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
-
-Load a sealed object without a policy:
-
-    tpm2sh seal 81000042 sha256 --data "$data" -O plain.pem
-    tpm2sh load --kernel plain-key -I plain.pem 81000042
-
-Bind a sealed object to PCR 7 using a policy expression:
-
-    tpm2sh seal 81000042 sha256 --data "$data" --policy 'pcr(sha256:7)' \
-           -O pcr.pem
-
-With embedded-policy support in tpm2sh load --kernel, the load would
-read the policy directly from pcr.pem:
-
-    serial=$(tpm2sh load --kernel pcr-key -I pcr.pem 81000042)
-
-Change PCR 7 and try loading the same blob again:
-
-    keyctl unlink "$serial" @u
-    printf 'change PCR 7 in this VM\n' > event
-    tpm2sh pcr-event 7 -I event
-    tpm2sh load --kernel pcr-key -I pcr.pem 81000042
-
-The first load would return a trusted-key serial. The second would fail
-because the current SHA-256 PCR 7 value no longer matches the policy.
-
-tpm2sh load is yet to be updated to support trusted keys with policies
-but this how that would look like:
-
-     data=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
-     tpm2sh seal 81000042 sha256 --data "$data" --policy 'pcr(sha256:7)' \
-            -O pcr.pem
-     tpm2sh load --kernel pcr-key -I pcr.pem 81000042
-
-BREAKDOWN
-=========
-
-1. Patches 01-06: Clean up the TPM command paths and make TPM buffer
-   reads fallible.
-2. Patch 07: Accept 1-128 bytes of unsealed TPMKey plaintext. The old
-   32-byte minimum still applies to generated keys and legacy blobs.
-3. Patches 08-10: Resolve owner, endorsement, and platform hierarchy
-   parents by recreating the storage primary from the TCG H-2 ECC template.
-4. Patches 11-13: Validate the embedded commands and compare their
-   SHA-256 policy digest with the sealed object's public area. Replay
-   the sequence in a kernel-owned TPM session to authorize unseal.
-5. Patch 14: Document the TPMKey format and supported policy commands.
-
-VERIFICATION
-============
-
-- x86-64 builds passed with CONFIG_TCG_TPM2_HMAC enabled and disabled.
-- QEMU with swtpm and HMAC enabled: tpm2sh 1.2.6 loaded the policy-free
-  blob with load --kernel. The PCR-bound blob was loaded with keyctl add
-  trusted: it loaded before extending PCR 7 and failed after.
-- Owner and endorsement hierarchy seal/load round trips passed. The
-  platform hierarchy attempt returned TPM_RC_BAD_AUTH.
-
-RESOURCES
-=========
-
-[1] TPMKey format draft, section 3.1.8 (Embedded Policy):
-    https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-3.1.8
-[2] tpm2-library Rust crates:
-    https://github.com/jarkkojs/tpm2-library
-
-Cc: keyrings@vger.kernel.org
-Cc: linux-doc@vger.kernel.org
-Cc: linux-integrity@vger.kernel.org
-Cc: linux-security-module@vger.kernel.org
-Cc: rust-for-linux@vger.kernel.org
-Cc: Alec Brown <alec.r.brown@oracle.com>
-Cc: Alexandre Courbot <acourbot@nvidia.com>
-Cc: Alice Ryhl <aliceryhl@google.com>
-Cc: Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Benno Lossin <lossin@kernel.org>
-Cc: "Björn Roy Baron" <bjorn3_gh@protonmail.com>
-Cc: Boqun Feng <boqun@kernel.org>
-Cc: Daniel Almeida <daniel.almeida@collabora.com>
-Cc: "Daniel P. Smith" <dpsmith@apertussolutions.com>
-Cc: Danilo Krummrich <dakr@kernel.org>
-Cc: David Howells <dhowells@redhat.com>
-Cc: Gary Guo <gary@garyguo.net>
-Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
-Cc: James Morris <jmorris@namei.org>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Miguel Ojeda <ojeda@kernel.org>
-Cc: Mimi Zohar <zohar@linux.ibm.com>
-Cc: "Onur Özkan" <work@onurozkan.dev>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: Peter Huewe <peterhuewe@gmx.de>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Ross Philipson <ross.philipson@gmail.com>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Tamir Duberstein <tamird@kernel.org>
-Cc: Trevor Gross <tmgross@umich.edu>
-
-Jarkko Sakkinen (14):
-  KEYS: trusted: Validate public_len before reading key attributes
-  tpm2-sessions: Drop TPM2_NAME_SIZE
-  KEYS: trusted: Open code tpm2_buf_append_auth()
-  KEYS: trusted: Remove dead branch from tpm2_unseal_cmd
-  tpm2-sessions: Re-orchestrate tpm2_read_public() use
-  tpm-buf: Make tpm_buf_read*() fallible
-  KEYS: trusted: Accept short TPMKey unseal payloads
-  tpm: Export tpm2_create_primary()
-  tpm: Add persistent hierarchies to tpm2_create_primary()
-  KEYS: trusted: Resolve TPMKey hierarchy parents
-  tpm2-sessions: Add SHA-256 policy sessions
-  KEYS: trusted: Verify embedded TPMKey policies
-  KEYS: trusted: Replay embedded TPMKey policies on unseal
-  docs: trusted-encrypted: Describe TPMKey policies
-
- .../security/keys/trusted-encrypted.rst       |  74 +-
- drivers/char/tpm/Kconfig                      |   4 +-
- drivers/char/tpm/tpm-buf.c                    |  56 +-
- drivers/char/tpm/tpm-chip.c                   |   2 -
- drivers/char/tpm/tpm-sysfs.c                  |   2 +-
- drivers/char/tpm/tpm2-cmd.c                   |   9 +-
- drivers/char/tpm/tpm2-sessions.c              | 735 ++++++++++--------
- include/keys/trusted-type.h                   |   1 +
- include/linux/tpm.h                           |  47 +-
- include/linux/tpm_buf.h                       |   6 +-
- include/linux/tpm_command.h                   |   9 +
- security/keys/trusted-keys/tpm2key.asn1       |  19 +
- security/keys/trusted-keys/trusted_core.c     |   2 +
- security/keys/trusted-keys/trusted_tpm2.c     | 559 ++++++++++---
- 14 files changed, 981 insertions(+), 544 deletions(-)
-
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
---
+diff --git a/drivers/char/tpm/tpm-sysfs.c b/drivers/char/tpm/tpm-sysfs.c
+index d915307ae833..0f726cf65189 100644
+--- a/drivers/char/tpm/tpm-sysfs.c
++++ b/drivers/char/tpm/tpm-sysfs.c
+@@ -318,7 +318,7 @@ static ssize_t null_name_show(struct device *dev, struct device_attribute *attr,
+ 			      char *buf)
+ {
+ 	struct tpm_chip *chip = to_tpm_chip(dev);
+-	int size = TPM2_NAME_SIZE;
++	int size = TPM2_NULL_NAME_SIZE;
+ 
+ 	bin2hex(buf, chip->null_key_name, size);
+ 	size *= 2;
+diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+index 2aaaad69760d..7afcfaaf84d9 100644
+--- a/drivers/char/tpm/tpm2-sessions.c
++++ b/drivers/char/tpm/tpm2-sessions.c
+@@ -137,7 +137,7 @@ struct tpm2_auth {
+ 	 * we must compute and remember
+ 	 */
+ 	u32 name_h[AUTH_MAX_NAMES];
+-	u8 name[AUTH_MAX_NAMES][2 + SHA512_DIGEST_SIZE];
++	u8 name[AUTH_MAX_NAMES][TPM2_MAX_NAME_SIZE];
+ };
+ 
+ #ifdef CONFIG_TCG_TPM2_HMAC
+diff --git a/include/linux/tpm.h b/include/linux/tpm.h
+index 0db277af45c3..84c8fe226235 100644
+--- a/include/linux/tpm.h
++++ b/include/linux/tpm.h
+@@ -94,12 +94,6 @@ struct tpm_chip_seqops {
+ /* Fixed define for the curve we use which is NIST_P256 */
+ #define EC_PT_SZ	32
+ 
+-/*
+- * fixed define for the size of a name.  This is actually HASHALG size
+- * plus 2, so 32 for SHA256
+- */
+-#define TPM2_NAME_SIZE	34
+-
+ /*
+  * The maximum size for an object context
+  */
+@@ -166,7 +160,7 @@ struct tpm_chip {
+ 	/* saved context for NULL seed */
+ 	u8 null_key_context[TPM2_MAX_CONTEXT_SIZE];
+ 	 /* name of NULL seed */
+-	u8 null_key_name[TPM2_NAME_SIZE];
++	u8 null_key_name[TPM2_NULL_NAME_SIZE];
+ 	u8 null_ec_key_x[EC_PT_SZ];
+ 	u8 null_ec_key_y[EC_PT_SZ];
+ 	struct tpm2_auth *auth;
+-- 
 2.47.3
 
