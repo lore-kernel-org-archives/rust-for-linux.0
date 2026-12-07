@@ -1,135 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654433;
-	b=gvJaxuxR7XgcswoT0FREwtaNAcJQTq0oQGQPxukgGakNZGhMhe9FAL2ZnoL/F/R+Xghl
-	 c7sEQs0t6ymByOtuCWem7OPQbtlEQsCs8/iInoFfBscvu1U+OUVdhzvCLpceylfO1DVct
-	 9COVQ/+Y5bnxyrCjhDM04abm2xNMQkusytaR6BK48CBTck9ILL/oCHYutmS+hmQ2OL256
-	 BuWNx9N2Hb7rVIjmZmyNDXNlwnrN4YjrZct7k9EeXQJ/Ca8DFPvqgVXjF6I2iWkxGu1pO
-	 5OQh5INxjxMJANXpr4h0r+k+OP+BKkgfhjP/rvjtAuYFTf1bktrONHlnDpRnelWcYpQ==
+	t=1796654529;
+	b=lMa7StMyI5osV2Pjobww9j5TLamRzXkweHnChR1u3tgoPtYhNvFvLtsg/biecSwcgy+V
+	 VEWwRRhGqwsOkSLxkRKLDrUlhzhoDVzkdnlHLpTPtYBtuo4JGvn11zAGfevIMlNj98let
+	 VSiwUaVZhBTrKx8sAedgYriPCUtWKIKVVDfj4hPUF/SLpJnVZ8mxdCdM6H8UbNNnPwvB2
+	 Al6urzANf/3MD6AvrykleC0rH74GEnrzP16OAKaoHn00HrbPqJWZepKNQgxq9yklUaMcL
+	 /m5t4c3JlcqrEwJQYfUr5Mnyk3vkuGKtSnq1taOkQ9NxerhqJZep/cswG6lm4QhdT3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654433;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZO/T37HLuep1JBLYItZurLGCgSYUdfgJ8ODBdW1jX64=;
-	b=FXSDD98kDG9szmOLYfy2BCMuMb6wtj6g/48ZtXxEcAxzEmbi4APB2U9zYctdkA7JtgSS
-	 csb1pVtgmFX17uLYo5vv0Ge6ZGQDu2G4cp0F2/3gUZi4HFwwCFR1eQlJehNsR9fEWSzsk
-	 UAwjOSQg+6vvhA1UMQIw7POYCfyX7wc10IhSnDDQIWKj/BIQm2bTnA54A4MX5behmPeQR
-	 Xen8nbQCCjKrA6cCuUsGiMP1T2bfmw6sILfWwuk1ZLQJA7SBjt63bQzk1Wty5m42d57BC
-	 /Q25ShFr7PuAruAoA75fRcwd8ftPQWA2tr1DHoCFaA88uh2z8abKgC4fGb4ePilMcOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654529;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hVUD0xb2bjwJrbIwNCHJfzIcHXPlwba40MtwzvIWCE8=;
+	b=D/EKpw63X2Y1XBJ6mnlBikNPcgbPYwbEVIIGIMVMUhrMuRebqjCSMTyT0PlX6iYwO+/S
+	 8jgITEiZGBsh+duDxi2ShKyhakL2bGa6v/+DAUy5v/pN9d+UhnyaVaPaYW2w1/NWlCAus
+	 CKIjIDr5hxVvnIdSKyfnHyKdADfeYZ7O5yU7PVPfbrSlH8a6/NYP0nkjq0+bcuczzdeC+
+	 CxBqh0g1Y1f+Sutd3sg5LXbOXhBVBqI+56DvNGdn11uysD+V2CA0Jf3Ow1OkdwaMjtSYI
+	 RKW9OSfNi3bC2dRTtFu+8nxfJ7kGWFaANHKFXVlWbvegRFPVeE6KKFo21SHkr9L3GRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=K7rsRBcR;
-	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BNPEjvPO;
-	arc=none smtp.remote-ip=202.12.124.154
-Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku6Zt2yT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B517606A31F
-	for <rust-for-linux@vger.kernel.org>; Mon,  7 Dec 2026 14:40:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B517606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719EB606A31D;
+	Mon,  7 Dec 2026 14:42:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=K7rsRBcR;
-	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BNPEjvPO
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 0920D7A02CB
-	for <rust-for-linux@vger.kernel.org>; Mon,  7 Dec 2026 09:40:27 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 09:40:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1796654423; x=1796740823; bh=ZO/T37HLue
-	p1JBLYItZurLGCgSYUdfgJ8ODBdW1jX64=; b=K7rsRBcRTrokubHaP28GpHw4I1
-	vVhf7qdnYuI/9nQRLzDj6GCkpgjiyYSxoftDiewvAFSuRwdAci2E14Mt/DrFRycx
-	bDIi19qjU58qJx1/1HXh0F+fVVDOHygy8P+a4vaStxKmQBooFtWNCMJLZ/wxNpNk
-	43UkmMx8+hZLpiBbnLbIQKpRrND2Oo4GS9ut5QZ3d0Bpr2j3p5no9nRK7deAer4l
-	mRaAi2MCyXWiyz4k/iDtG88gNR4ITIbdM9V1OA6xIVTgbk67OG4NsnJrwebhIcgM
-	SrueSq0J7tVSKFvu74NGTsAHaf8r0KL78hgKockQzf4HKdntfselCsWMuwdw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796654423; x=1796740823; bh=ZO/T37HLuep1JBLYItZurLGCgSYUdfgJ8OD
-	BdW1jX64=; b=BNPEjvPOSFffsWiJWHznQ5kM3UYfTvWLUiRnw1J33uJiwhB/xSk
-	F+n7pJLp+FAWjsFw2oAZ31ITLGebyILlEqZy3rRkNwQjaH26EoPoKzT+lbZ1HHtm
-	8P6ad/9/qQVvj+vv3RjSgnnlGg8T2i8luAba3aIno0zNA2aGzZXL3roSCVxDAggM
-	0FJWPDUFLxB9RnL20qNAlYPIybe9HyrFaWnL3GSqHZhd+X4NQ3glR+kj1653sTME
-	BLLgpxZuRil004ohSu3V9WeiG7RQcfc86lhigsVMW+9BkGHV1nb3k1SyjwhPt0jJ
-	eVBcIRaAQglJDD8aD3V2mhTTHaTk+sGg4YQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796654423; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=;
-	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:5mm0eXYKyd5hgtLgTUxL+gdpz2a99gW59/9jy/0uqiVzFxw
-	+pGn3507sU9pIPY2BcKPZuZsf4n80SXMuZdpBZmAcyBGI6beaKBOpGKP4nEAy1bY
-	TC0Okwj/6IG6qbJmxxLEt37JNDfQG+6yAh3oe0Hrftfl5y0jkJIKPNtnXam2kLBk
-	KQnlI5+BwCU8Il5j4wVfYk2EkzyfHZArnuPDCmVBgFFewwQkhjUB2tkZ2LUm7VDa
-	jKvBMLK/2uiwqXOxX8CYawtM2D2/J0cZ2NJM8zgbCbaSZlMNHwDsbg18/Y7lFCx0
-	8vhA0XH8OuiNv+/N9MPXU1E0HpV07FrveQ+O8eQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Vn4+5htbNI97tH7lv2mxOvzGr4Vt80yxC8H+VJ7Uh24=:ZO/T37HLuep1JBLYItZurLGCgSYUdfgJ8ODBdW1jX64=;
-X-ME-Sender: <xms:VsUWaxpXa3gtKAr-nRooIF-QspsCsyCOu65ZqKrzQ3m3O-6OwuR0qg>
-    <xme:VsUWa_GDNo1JluE554UJi9emhr2FrEyJlDBzlDP5OR7lgw1KVPbIX7iPBTiRsLYhI
-    g7YLPIrs-EycxKDHmXjdUXQzpqVh9uJvFHJVd8FOaXiAbcPPLkalGFY>
-X-ME-Received: <xmr:VsUWa87Z3QowQea4ooaX3_5OSETi-4GuXescUPoMrPtzH-a5To3p4X_WHAEzQj-s3Ljq3d-JA9g-U6kExmf8gV9MrTPaTKczGQ>
-X-ME-Proxy-Cause: dmFkZTFSAEkWQRC6BL4bMyUQalrCYBnd0HxRf5HBWxeDh+lX7DEm3a5S2/TixeRzaqhPpK
-    mRwWXDp9AqssCpU6hYVQbemW6qvqmRagHfsIn/dWwmoki5uhGyIYcrBAjiu5hYNE+ibwoj
-    Dv9gN2L/Ks46xBxC8koHJr2zTttVtKKDZDQSiUcgkUcSgheLkP+g9pMlVp/uklDhDQfVPr
-    mJQx8vjaY4truwUDDEGJc/Fq/5yIxSGtbyRq6MH8/J3Z5MekWEPi97QCODn/6HCkTgUJww
-    0QKsPkyg9szWkw/n4eSUeOyDl4DoYcFq8BO+SCubmtSqd7ta7NVz8zl9M8kHUxYLgj77MK
-    1DUfvU76biMVP+thP7N3ZD3iAwtc4+tS76pVl3cnnI4NdgmWqlK+aJB6LO4myhg3mnBWZz
-    ym+C9a0LqyxuLa2k3StNfvb/FSo93XJXnLBof4slm6ltxcT4oIwtzvHbxn3+e+q0GCq0ul
-    WPrNBK7h9QF4H7lMv6AIiv0ynl86KRsDUZLyFH5Id3cwMfyugiS6hO8wndWSZKYNuwkkwA
-    MpjPfZ6EEcDUMLif9HPcRGt9VTtCyLP7bRfY2ZWrkBk8F0Hq8izCSUMRwscVP8hEzE6Jnf
-    y8E4E1Dt52tznu5/tBTq+mQe6QeRfeuwjkGr65cDHFbp83hpT+i22GPiF1xw
-X-ME-Proxy: <xmx:VsUWa6D_rri46v8c4ITBQtiEU9vqifrzfbWvNJNdE32iE8fQ09mNOA>
-    <xmx:VsUWa3Tj9msMbiE1YzECn0-LIGRKy2GeGZ-P6fB6tt48kg_up9VSJg>
-    <xmx:VsUWa6erxaIFn1qh3ocI4oUUnVL53bxByI41CT2i_Z04wi5FpfcBsw>
-    <xmx:VsUWawTRVPMUUNhuCwUayvyBtvtpIROEX9S_WWKFGN1QIqFT3lj_tw>
-    <xmx:V8UWa3LPmSIuCHHviNDpPLI7DfuakAgJlMXYjf-l0-xB9Z4jIXcvEQqe>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 09:40:21 -0500 (EST)
-Date: Mon, 7 Dec 2026 15:40:19 +0100
-From: Janne Grunau <j@jannau.net>
-To: Shengqiang Zeng <poilandgginchi@gmail.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Asahi Lina <lina+kernel@asahilina.net>,
-	Lyude Paul <lyude@redhat.com>, dri-devel@lists.freedesktop.org,
-	rust-for-linux@vger.kernel.org, llvm@lists.linux.dev
-Subject: Re: [PATCH] rust: drm: gem: validate the object type when looking up
- a handle
-Message-ID: <20261207144019.GA998229@robin.jannau.net>
-References: <20261207-emailbox-review-0006-v1-1-71ac62a864d7@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku6Zt2yT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00D711F00A13;
+	Mon,  7 Dec 2026 14:42:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796654529;
+	bh=hVUD0xb2bjwJrbIwNCHJfzIcHXPlwba40MtwzvIWCE8=;
+	h=From:Subject:Date:To:Cc;
+	b=Ku6Zt2yTdj7pxGJMuOQnokKPjHCiBhr5ugPkXbdYRfwTjebBydaaw34WCz/25xgja
+	 08G9qLMTZ6LEFroJ7B6JyTt83UyZPBO0fDk4r3noGtLi+jalRj+MORbkYoXWjFsMgu
+	 zbvQFRfhu8STnEdKupUrpCs4Be9Jnp+kYxtnJVNZHWvB4X/yIbfmujT01vUW+aT2Y9
+	 DqN+E4zapCa//n1ei/j7dE9HeZ3kpn1Aetk7zgjCQFH66X0/XoOpRtPL6+SJeC8MVp
+	 46f6lFgkoWdWQhTXOrKGOpEjnj3zLmsKqgpYvb8Y2eBvkdGdiXyft9mgqn+ASiBiNT
+	 nNx4+LZeqHEoA==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Subject: [PATCH v7 00/10] rust: xarray: add entry API with preloading
+Date: Mon, 07 Dec 2026 15:40:53 +0100
+Message-Id: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -139,33 +53,233 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261207-emailbox-review-0006-v1-1-71ac62a864d7@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAHbFFmsC/33Q3UrEMBAF4FdZcm1k8jdJvPI9xIvYTHaD0kqyl
+ C1L3910QVdp8PIMzHeGubJKJVNlT4crKzTnmqexBftwYMMpjEfiObbMJEgjJCh+CaWEhdN4Lgu
+ vNEYOIBUksFoTsrb3WSjly818eW35lOt5KsutYhbb9D9tFhy4J5NSNKSGBM/vVEb6eJzKkW3cL
+ L8JBAnYI+RGiEELtCpFtSfUb8L3CNWIZK0d0Ly5QHJH6DuBoHuE3q5Ak1qHsx5oR5g74UH2CNO
+ IKFyIgTRYcDsCfwjR/tkjsBEioY9WOZPs31+s6/oFSHt1OQICAAA=
+X-Change-ID: 20251203-xarray-entry-send-00230f0744e6
+To: Tamir Duberstein <tamird@kernel.org>, 
+ Andreas Hindborg <a.hindborg@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Matthew Wilcox <willy@infradead.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Uladzislau Rezki <urezki@gmail.com>
+Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+ Philipp Stanner <phasta@kernel.org>, Sashiko <sashiko-bot@kernel.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9663; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=FbzYXZIQXGSTm84cm3qKm6cfpV55OUdkArjrwbUt2s0=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrFsWLNVz9oPTtND+LjXdka8rZXpMvQxzvMsxyb
+ Nnq7b6y2i+JAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxbFiwAKCRD6UCkIqsW9
+ 0HjuEACmleWstlFofN6DCGBu1F3qt3CDeYzev0uLR4JH0dz1i8a5tBvrBcNOjcG32RCdOBV4YLh
+ BNco7vfIqsfRhBjD79/ttnLIqvjKZ4L1ZkBdOlgZaYcRk7A/yVojTM15bkKAcF51S6tS1Ejfy36
+ 4o7oeR8GlCo8VsuUQiaBzDP1PMRCzc9mdSvR30Gmp/xXeUnmwDICIb54GrJ2brsDbwZ8/Cihlrl
+ b816rMgs/L1d8JPv8U3/6A8UJEJ2WHcTUn9I1Me12K+ywQBbA42Sn4J6Yem4pKyI0OGs8dobl5U
+ Ra2MMRKD3ypo5ozChGEzHfbeeC+r7ndrQXVmPdOmZQ14VMLmGOZu0Yt2vd8inL2i4C9Bwh9zqVu
+ rRP+7mJ0LiBLukcLEP0+OchAzo53OS2w7c0C0dnd+JM0+fwbTOhsskGGJRpCOMAgFhqNxnt4cMN
+ VWg63+0TG2pWaIqIlVc8JlqDXnkbMJclbCjrKuBvD74eZyZYITkrE3kYasyHfyCqW7Ti43awm/9
+ /zQlYERGLzJ+zOZw1JARt941vDZaU4TglYKfPlG6ZP00EBs/Hk3KECAd6rLs6r4nMJh4wMCx0AT
+ I6j/ZpNsEb/76u7hyUURvq1uJbMPvmZVvPLI485JVrC3iQhCae/TXIoYYSud24Oc9nYi1wSm13O
+ MT7MUkovPMhvWdw==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-On Mon, Dec 07, 2026 at 09:47:14PM +0800, Shengqiang Zeng wrote:
-> The GEM handle table belongs to a drm_file and can contain objects
-> allocated by the C helpers as well as Rust objects. The shmem allocation
-> operations expose drm_gem_shmem_dumb_create() and
-> drm_gem_shmem_prime_import_sg_table(), which can create plain C shmem
-> objects. Looking up such a handle and converting it to the driver's Rust
-> object type interprets memory beyond the C allocation as Rust fields.
+This patch series adds an entry API with preloading to the Rust XArray
+abstractions, along with the sheaf abstractions that preloading builds on.
 
-This is addressed in my "Fix import of dma-buf buffers as DRM GEM shmem
-objects" series [1] by avoiding creating GEM objects by C helpers. With
-the gem shmem Object in the Rust bindings allowing C allocated objects
-is fundamentally broken.
+ - Patch 1 moves two static C helper functions to the xarray header so
+   that they can be called from Rust helpers.
 
-> Check the free callback before converting a lookup result to Self, and
-> release the lookup reference if the object belongs to another
-> implementation. Require both sealed IntoGEMObject implementations to
-> provide this check and document the pointer validity requirement.
+ - Patch 2 adds an abstraction for the C `xa_state` structure and uses
+   it in `xarray::Guard::load`, removing an unnecessary rcu lock. This
+   is a prerequisite for all the subsequent patches.
 
-lookup_handle() is not the only place where such check would be needed
-in current upstream. I don't think the simple check for valid objects
-would work for prime imported DMAbufs. So avoiding with C helper
-allocated GEM objects in the first place is preferable.
+ - Patch 3 is a simplifying refactor of `xarray::Guard::load`.
 
-Janne
+ - Patch 4 adds two new methods for finding items with keys that are larger
+   than a given integer.
 
-Link: https://lore.kernel.org/rust-for-linux/20261205-rust-drm-gem-shmem-imported-sgt-v4-0-f6ccbdafbb76@jannau.net/ [1]
+ - Patch 5 adds an entry API.
+
+ - Patches 6-7 add abstractions for sheaf-based object caches to the
+   `alloc` module.
+
+ - Patch 8 enables sheaf support for the xarray kmem_cache.
+
+ - Patch 9 adds preloading to the new entry API.
+
+ - Patch 10 documents that `Guard::store` may temporarily drop the
+   xarray lock.
+
+The feature additions in this series are dependencies for the rust null
+block driver, most of which is still downstream.
+
+Best regards,
+Andreas
+
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+---
+Changes in v7:
+- Rebase on xarray-next and drop the two patches that were applied there.
+- Create the arrays in the examples with `new_xarray!`.
+- Move the sheaf abstractions to the `alloc` module (Danilo).
+- Replace `Deref` and `DerefMut` on `OccupiedEntry` with `get` and
+  `get_mut`, which borrow for the lifetime of the entry borrow and work for
+  any `ForeignOwnable` (Sashiko).
+- Keep the walked `XArrayState` in the entry returned by `Guard::entry`
+  (Sashiko).
+- Fix the documented failure condition of `VacantEntry::insert` and
+  `VacantEntry::insert_entry`, and the documentation of
+  `OccupiedEntry::swap` (Sashiko).
+- Do not mention `Guard::insert_entry` in the entry API commit message
+  (Sashiko).
+- Allocate from sheaves through the `kmem_cache_alloc_from_sheaf()` macro
+  so allocation profiling hooks run (Sashiko).
+- Use `pin_init::raw_init` in `Sheaf::alloc` (Sashiko).
+- Carry the cache mode in `SBox`, so `SBox::into_ptr` and
+  `SBox::static_from_ptr` are only available for static caches (Sashiko).
+- Take a `&'static KMemCache<T>` in `SBox::static_from_ptr`, and document
+  the `CacheRef` invariant where it is established (Sashiko).
+- Add missing `#[inline]` annotations to small sheaf functions (Sashiko).
+- Use the vertical import style in the sheaf module (Sashiko).
+- Link to v6: https://msgid.link/20261120-xarray-entry-send-v6-0-1f69d7385f70@kernel.org
+
+Changes in v6:
+- Rebase on v7.4-rc2.
+- Assert pointer alignment when inserting through the entry API (Sashiko).
+- Correct the documentation of the sheaf capacity: the requested capacity
+  is a minimum, and requesting a larger sheaf yields an oversize sheaf
+  rather than a warning (Vlastimil, Sashiko).
+- Describe static and dynamic caches by whether they are destroyed, rather
+  than by the language creating them, in the sheaf documentation and commit
+  message (Vlastimil).
+- Document that dropping a `Sheaf` never destroys its cache (Sashiko).
+- Document the reference counting done when allocating from a dynamic cache
+  (Sashiko).
+- Merge the two identical `Sheaf::alloc` implementations.
+- Add missing `#[inline]` annotations to small forwarding functions
+  (Sashiko).
+- Move the trailing empty comment to the last item of the import list and
+  mention the `crate` to `kernel` change in the commit message (Sashiko).
+- Remove the `drop` call from the `Entry::is_occupied` example until `Drop`
+  is implemented for `XArrayState`, to keep each patch clippy clean.
+- Link to v5: https://msgid.link/20260902-xarray-entry-send-v5-0-d18adae40708@kernel.org
+
+Changes in v5:
+- Rebase on v7.2.
+- Update the cover letter.
+- Adapt the entry API to the new lifetime bounds on `ForeignOwnable::Borrowed` and `ForeignOwnable::BorrowedMut`.
+- Squash the `xas_load` conversion into the `XArrayState` patch (Tamir).
+- Replace the `GuardRef` trait with a `Deref` bound on `XArrayState` (Tamir).
+- Filter internal `XA_ZERO_ENTRY` entries in `XArrayState::load` and `load_next` (Sashiko).
+- Add a new patch moving `xas_result()` and `xa_zero_to_null()` to the xarray header instead of duplicating them in the Rust helpers (Tamir).
+- Require an exclusive guard reference for `XArrayState::insert`.
+- Add `XArrayState::replace` and `XArrayState::restart_at` helpers and use them in the entry code (Daniel).
+- Clear `XA_FREE_MARK` when inserting through the entry API (Sashiko).
+- Reset the `xa_state` cursor before retrying a failed store in `XArrayState::insert` (Sashiko).
+- Check for NULL before running the object initializer in `Sheaf::alloc` (Sashiko).
+- Set cache object alignment to the alignment of `T` in `KMemCacheHandle::new` (Sashiko).
+- Restrict the `SBox` raw pointer round trip to static caches (Sashiko).
+- Implement `Send` and `Sync` for the sheaf types and `Send` for `XArrayNode` where sound (Sashiko).
+- Add `#[repr(transparent)]` to `XArrayNode` (Sashiko).
+- Document that dropping the last `KMemCacheHandle` reference may sleep (Sashiko).
+- Add a new patch documenting that `Guard::store` may temporarily drop the lock (Sashiko).
+- Import `kernel::fmt` in the `StoreError` `Debug` implementation (Tamir).
+- Add the `__rust_helper` attribute to the new C helpers (Sashiko).
+- Add `#[inline]` to small forwarding functions in the xarray and sheaf abstractions (Sashiko).
+- Fix the SAFETY comment in `OccupiedEntry::insert` (Sashiko).
+- Fix the `KMemCacheInit::init` documentation (Sashiko).
+- Update the `Guard::load` simplification commit message to note it establishes the untyped pointer style for the rest of the series (Tamir).
+- Remove a stray blank line in `Guard::get_mut` (Tamir).
+- Expand the entry API commit message to describe and motivate the added API surface (Tamir).
+- Collect Daniel's Reviewed-by tags. The tag for the `XArrayState` patch is dropped due to substantial rework of the patch.
+- Link to v4: https://msgid.link/20260604-xarray-entry-send-v4-0-965f6028790e@kernel.org
+
+Changes in v4:
+- Rebase on v7.1-rc2.
+- Drop `contains_index` patch (Tamir).
+- Use `kernel::fmt::*` rather than `core::fmt::*` (Tamir).
+- Add `into_guard` to `VacantEntry` and `OccupiedEntry` for releasing the entry borrow while keeping the lock guard (Alice).
+- Refactor `XArrayState` over a new `GuardRef` trait to support both `&Guard` and `&mut Guard` borrows.
+- Improve the `XArrayState` type invariant and update SAFETY comments.
+- Document the `(size_t)XAS_RESTART` cast in `bindings_helper.h` (Tamir).
+- Use GFP_ATOMIC when allocating under spinlock in the examples.
+- Link to v3: https://msgid.link/20260209-xarray-entry-send-v3-0-f777c65b8ae2@kernel.org
+
+Changes in v3:
+- Fix a misconception about sheaf availablility under `CONFIG_SLUB_TINY` and `CONFIG_SLUB_DEBUG`.
+- Add missing patch to enable sheaf support in xarray kmem_cache.
+- Update commit messages for last 3 patches.
+- Link to v2: https://msgid.link/20260206-xarray-entry-send-v2-0-91c41673fd30@kernel.org
+
+Changes in v2:
+- Rebase on v6.19-rc8.
+- Update the cover letter.
+- Implement preloading with sheafs.
+- Investigate generating RUST_CONST_HELPER_XAS_RESTART as pointer -> Not possible.
+- Correct wording of commit message for patch "rust: xarray: use `xas_load` instead of `xa_load` in `Guard::load`".
+- Correct wording of commit message for patch "rust: xarray: add `find_next` and `find_next_mut`".
+- Remove last patch (lockdep static key fix) from series, to be sent separately.
+- Expand note on why store to occupied slot cannot fail.
+- Change signature of `OccupiedEntry::swap` to match core::mem::swap.
+- Move // NOTEs about storing NULL closer to relevant checks.
+- Move `insert_internal` to `XArrayState`.
+- Share logic between `find_next` and `find_next_entry`.
+- Rename `XArray::get_entry` to `XArray::entry`.
+- Make `load_next` a method on `XArrayState`.
+- Move load logic to `XArrayState`.
+- Use `PhantomData` to capture lifetime of `Guard` for `XArrayState`.
+- Link to v1: https://lore.kernel.org/r/20251203-xarray-entry-send-v1-0-9e5ffd5e3cf0@kernel.org
+
+---
+Andreas Hindborg (10):
+      xarray: move xas_result() and xa_zero_to_null() to the header
+      rust: xarray: add `XArrayState`
+      rust: xarray: simplify `Guard::load`
+      rust: xarray: add `find_next` and `find_next_mut`
+      rust: xarray: add entry API
+      rust: alloc: add abstractions for allocating from a `sheaf`
+      rust: alloc: sheaf: allow use of C initialized static caches
+      xarray, radix-tree: enable sheaf support for kmem_cache
+      rust: xarray: add preload API
+      rust: xarray: document `Guard` lock drop semantics
+
+ MAINTAINERS                     |   1 +
+ include/linux/radix-tree.h      |   3 +
+ include/linux/xarray.h          |  26 ++
+ lib/radix-tree.c                |  19 +-
+ lib/xarray.c                    |  12 -
+ mm/slub.c                       |   4 +
+ rust/bindings/bindings_helper.h |  11 +
+ rust/helpers/slab.c             |   7 +
+ rust/helpers/xarray.c           |  15 +
+ rust/kernel/alloc.rs            |   1 +
+ rust/kernel/alloc/sheaf.rs      | 790 ++++++++++++++++++++++++++++++++++++++++
+ rust/kernel/xarray.rs           | 577 +++++++++++++++++++++++++++--
+ rust/kernel/xarray/entry.rs     | 417 +++++++++++++++++++++
+ 13 files changed, 1837 insertions(+), 46 deletions(-)
+---
+base-commit: fe0612239662b50da2fb7b95409be1f3aa7a2f1f
+change-id: 20251203-xarray-entry-send-00230f0744e6
+
+Best regards,
+--  
+Andreas Hindborg <a.hindborg@kernel.org>
+
+
