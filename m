@@ -1,86 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640949;
-	b=vPPKw45yIFNspE+UZfJKa7PyDtI3/XurSmq2e3tktD1VVB5V9LAD6NigBaoE/HzLoe1J
-	 WlrD72V67ROEMy5SJPRuwG8NplIKqkYzDE4cndhh0aCMDkOmexokDeLuBdw1oKrDEsI29
-	 zVfvnQJ0hj/k92+L1gkur1ON/Zz4clJ0v5euAeOaDmvYyEg344auiVWc/W9tiy9iBGUly
-	 F9nTFagXShc7wVolOYf85XnE1bWgxTI2gEPUb5h5TwgN23cgjOJC7lKaPs31BpfrTjP2L
-	 DipQhTuZQzOI/LYbA2CUBvjpDeNsPZE+thFFAwl3rx9I/NsE5HVDkD82aOKidjhIa4w==
+	t=1796643617;
+	b=WYn8/ZixHwj3BlgvCVJKjdkfSAO0wGxdpk1aenrOlEL8h9lRCRV+mapcJWggvO+ibo1F
+	 fN20NAIMUxdMWk3wxbPZv7F/VSCmczXeqCFb8Zn+kjeCC22D2VUUpriGVM135iHztD5Xv
+	 u06Ejmyr3F7unwS+Ovv0Xo9RKRVeNIdr+hxdxoNs/xNRGDYGW421AdyLXTwg7DNdVRQ9X
+	 0hv+GdROzCu+RhWIyLc2y7DrTkcvoUJciXPcjnDqA6h+e57zce6mr9XawAjzgAXttmQlK
+	 JTlyPL6hveBPoXSbp7ueobbkiie3ynYbF6Jg4SiIoFKWMg5+UyS4wC5RlGfGhTyPCkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640949;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=TbDMllwuwhvLcARsTo5uZZH0Gr5tNOS9LNzJ4PjNpUQ=;
-	b=Mv3wA5pOQkn8dpQAuwSHhDKE9lXjrsnWso98NQwvP2FizZOgzdKljae5cV15Kkmhkfm8
-	 zhq8IBBYUHtxxelchqTdDY6/z3+zf1rKPTv9kFdTmua5u1U2D43wEisddYoAe7j5aqhiu
-	 O7Eq9HlBA5gqtdPfTZtXv6kUOLNHaeVndkVhqDykisT6S5FU1K/rWem/B/Tw6WPamVXce
-	 I+7+TwKVWxPUOED1EjqNlrbmCzp5hsNHd+lYa8NbOHJZNIm64FlTihd9RMo5L3cHEmurc
-	 jPB5rY6PXls4nzZB21Ikt+FgagjHdJRvqN3ojZ1a1QRWk8XRm6zfcyBlf46YR5HyU6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643617;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=etoSlEH+9QdunvMLmK5GsIBX3Ic4Gm5h6jcYRkArtO8=;
+	b=TQ73K9jw5lXQsJCAXGDMb4DSPd1OQifhXjP2GCw6DBwN1EaG+OD5848t+X1JTTX9gshT
+	 xnOk7I6f8dJi0QTfeyleDAAyS9AxLhyrcIWlFQnWoKBK51iV+9IekotMZ3wO5nJK+MtzW
+	 k6zX6waoFyx81ARGwZWcg5pM9OEy7EApt8nHupfPFWngYlaENmIS37Xc+8zm99ZZEjnDI
+	 kNzKjc08QDRl9LQbrx7AVPmb+lTceaqjqad45mMpeKjn2rtrNk/Bn+/sA2yP2IZVnCraO
+	 U8JYko5DFVxDqhOi7qqOdEIA9ctYCOzrZEb+NvdRGGCbFs53OSmMQQARe1C84BoQzzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmDulwX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=epNj1Kf4;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C212606A31D;
-	Mon,  7 Dec 2026 10:55:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7729B606A6AC
+	for <rust-for-linux@vger.kernel.org>; Mon,  7 Dec 2026 11:40:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7729B606A6AC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmDulwX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B8381F0093B;
-	Mon,  7 Dec 2026 10:55:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796640948;
-	bh=TbDMllwuwhvLcARsTo5uZZH0Gr5tNOS9LNzJ4PjNpUQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=LTmDulwXzMSEC4ZPBUPK8aioFmIaqRSYYXt4B8mYNxdnst5FBL2zJcG9p/7ly+vOU
-	 daWW6SXaBbAETlzEJ2GaD5ReW3GN0LCa4n9oJ1JusTvLUtSdDUhjOFULkFXuRnqXic
-	 3WSksTbR8eJXAzcvrEdOAbcO2zTw41lnf2hjVZRoTyWhnmX/axiloLQUwcbs0G7KWU
-	 t6uhJlMoIUwoKIivBprOjdcNkuq8N+CuYA9QdSJtNYT/5OFxHsMe3eqSQWySzDjYiY
-	 1VsiL+pR6XUPfMs0JMHvn6Fk6dbGhaaor/p5jE9ir3Yw4DLYt9oo9Gjhl/4Bj9NyS8
-	 b6bLMHbIJbEKA==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Wilcox <willy@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka
- <vbabka@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"
- <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, Suren
- Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Brendan
- Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>,
- Mike Rapoport <rppt@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Gregory Price <gourry@gourry.net>, Ying
- Huang <ying.huang@linux.alibaba.com>, Danilo Krummrich <dakr@kernel.org>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo
- <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?= Roy Baron
- <bjorn3_gh@protonmail.com>, Benno
- Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Trevor
- Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
- Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Arve =?utf-8?B?SGrDuG5uZXbDpWc=?=
- <arve@android.com>, Todd Kjos
- <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, Carlos Llamas
- <cmllamas@google.com>, Igor B <igor.b@beldev.am>, Vitaly Wool
- <vitaly.wool@konsulko.se>, linux-mm@kvack.org,
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, Jens Axboe
- <axboe@kernel.dk>
-Subject: Re: [PATCH v22 0/6] rust: page: add page kinds
-In-Reply-To: <410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org>
-References: <20261118-page-ownable-v22-0-d63ff73f4075@kernel.org>
- <37B6D4A8-288E-40E8-9214-EDABBFE49C39@nvidia.com>
- <871p8iue5y.fsf@t14s.mail-host-address-is-not-set>
- <3C3421E5-5B7D-42B8-ABD2-185375693D7A@nvidia.com>
- <87se0vu2ul.fsf@t14s.mail-host-address-is-not-set>
- <C1137621-6CF4-4C52-A40A-C2875D37EC6F@nvidia.com>
- <874id3vqd4.fsf@t14s.mail-host-address-is-not-set>
- <513DF0BA-DC37-4A90-ADD7-9FCCCFC00623@nvidia.com>
- <87h5gxs2yh.fsf@t14s.mail-host-address-is-not-set>
- <879166BB-179A-412E-99C9-A3570DFA6890@nvidia.com>
- <875wx96uwq.fsf@t14s.mail-host-address-is-not-set>
- <410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org>
-Date: Mon, 07 Dec 2026 11:55:31 +0100
-Message-ID: <87cxrd5pi4.fsf@t14s.mail-host-address-is-not-set>
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=epNj1Kf4
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=etoSlEH+9QdunvMLmK5GsIBX3Ic4Gm5h6jcYRkArtO8=; t=1796643616; x=2112003616; 
+	b=epNj1Kf4z9rep8AIt8Mz8L3Ho+NvZ4Zi9GY9dDTBAplR01byioyjiwwqi+PI0LPjyDVj8gwMlNU
+	RFCjTzaqQpXxP+zi2oGPDomGWe8muEIReMDj6OUonqMXsZiKRnonemEMQ07929+qWpYQXiIxqhLGK
+	FhAchCPkf6rkeHl/FRx5Eb3+0m6WlLMZWShKQLNAiE2Xdx0M39PiCJi54zNpVCUbTH1g8A1ojngOX
+	1B+usvpPaaWLUmv/+2rXxFOEbJEjWiPk5wb3XcSkVsEg93XXlrxLj9zAjvDZg/IgJGZ56QVp5RyhQ
+	0U1jpdN8HPjsBxINXghzkr74wcSOEIyG16vw==;
+Received: from [179.105.94.163] (helo=[192.168.0.4])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <mcanal@igalia.com>)
+	id 1xaX4h-0000000316g-2RkX;
+	Mon, 07 Dec 2026 12:40:07 +0100
+Message-ID: <35d3ad47-cc71-4897-a23a-3d2d39298270@igalia.com>
+Date: Mon, 7 Dec 2026 08:40:00 -0300
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -90,66 +59,124 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/4] drm/panfrost,panthor: Refuse to export WB_MMAP BOs
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Faith Ekstrand <faith.ekstrand@collabora.com>,
+ Boris Brezillon <boris.brezillon@collabora.com>,
+ Rob Herring <robh@kernel.org>, Steven Price <steven.price@arm.com>,
+ =?UTF-8?Q?Adri=C3=A1n_Larumbe?= <adrian.larumbe@collabora.com>,
+ Liviu Dudau <liviu.dudau@arm.com>, Akash Goel <akash.goel@arm.com>,
+ Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Alice Ryhl <aliceryhl@google.com>
+Cc: kernel-dev@igalia.com, dri-devel@lists.freedesktop.org,
+ rust-for-linux@vger.kernel.org
+References: <20261122-pan-drop-dma-buf-hooks-v2-0-2ed42dce9db6@igalia.com>
+From: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
+Content-Language: en-US
+Autocrypt: addr=mcanal@igalia.com; keydata=
+ xsBNBGcCwywBCADgTji02Sv9zjHo26LXKdCaumcSWglfnJ93rwOCNkHfPIBll85LL9G0J7H8
+ /PmEL9y0LPo9/B3fhIpbD8VhSy9Sqz8qVl1oeqSe/rh3M+GceZbFUPpMSk5pNY9wr5raZ63d
+ gJc1cs8XBhuj1EzeE8qbP6JAmsL+NMEmtkkNPfjhX14yqzHDVSqmAFEsh4Vmw6oaTMXvwQ40
+ SkFjtl3sr20y07cJMDe++tFet2fsfKqQNxwiGBZJsjEMO2T+mW7DuV2pKHr9aifWjABY5EPw
+ G7qbrh+hXgfT+njAVg5+BcLz7w9Ju/7iwDMiIY1hx64Ogrpwykj9bXav35GKobicCAwHABEB
+ AAHNIE1hw61yYSBDYW5hbCA8bWNhbmFsQGlnYWxpYS5jb20+wsCRBBMBCAA7FiEE+ORdfQEW
+ dwcppnfRP/MOinaI+qoFAmcCwywCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQ
+ P/MOinaI+qoUBQgAqz2gzUP7K3EBI24+a5FwFlruQGtim85GAJZXToBtzsfGLLVUSCL3aF/5
+ O335Bh6ViSBgxmowIwVJlS/e+L95CkTGzIIMHgyUZfNefR2L3aZA6cgc9z8cfow62Wu8eXnq
+ GM/+WWvrFQb/dBKKuohfBlpThqDWXxhozazCcJYYHradIuOM8zyMtCLDYwPW7Vqmewa+w994
+ 7Lo4CgOhUXVI2jJSBq3sgHEPxiUBOGxvOt1YBg7H9C37BeZYZxFmU8vh7fbOsvhx7Aqu5xV7
+ FG+1ZMfDkv+PixCuGtR5yPPaqU2XdjDC/9mlRWWQTPzg74RLEw5sz/tIHQPPm6ROCACFls7A
+ TQRnAsMsAQgAxTU8dnqzK6vgODTCW2A6SAzcvKztxae4YjRwN1SuGhJR2isJgQHoOH6oCItW
+ Xc1CGAWnci6doh1DJvbbB7uvkQlbeNxeIz0OzHSiB+pb1ssuT31Hz6QZFbX4q+crregPIhr+
+ 0xeDi6Mtu+paYprI7USGFFjDUvJUf36kK0yuF2XUOBlF0beCQ7Jhc+UoI9Akmvl4sHUrZJzX
+ LMeajARnSBXTcig6h6/NFVkr1mi1uuZfIRNCkxCE8QRYebZLSWxBVr3h7dtOUkq2CzL2kRCK
+ T2rKkmYrvBJTqSvfK3Ba7QrDg3szEe+fENpL3gHtH6h/XQF92EOulm5S5o0I+ceREwARAQAB
+ wsB2BBgBCAAgFiEE+ORdfQEWdwcppnfRP/MOinaI+qoFAmcCwywCGwwACgkQP/MOinaI+qpI
+ zQf+NAcNDBXWHGA3lgvYvOU31+ik9bb30xZ7IqK9MIi6TpZqL7cxNwZ+FAK2GbUWhy+/gPkX
+ it2gCAJsjo/QEKJi7Zh8IgHN+jfim942QZOkU+p/YEcvqBvXa0zqW0sYfyAxkrf/OZfTnNNE
+ Tr+uBKNaQGO2vkn5AX5l8zMl9LCH3/Ieaboni35qEhoD/aM0Kpf93PhCvJGbD4n1DnRhrxm1
+ uEdQ6HUjWghEjC+Jh9xUvJco2tUTepw4OwuPxOvtuPTUa1kgixYyG1Jck/67reJzMigeuYFt
+ raV3P8t/6cmtawVjurhnCDuURyhUrjpRhgFp+lW8OGr6pepHol/WFIOQEg==
+In-Reply-To: <20261122-pan-drop-dma-buf-hooks-v2-0-2ed42dce9db6@igalia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-"David Hildenbrand (Arm)" <david@kernel.org> writes:
+Hi,
 
-> On 12/4/26 14:24, Andreas Hindborg wrote:
->> Zi Yan <ziy@nvidia.com> writes:
->>=20
->> <cut>
->>=20
->>>>
->>>> If this is the wrong approach, I can just as well use the refcounted
->>>> page underneath. I picked the frozen one because of Willy's suggestion
->>>> on an earlier version of this series.
->>>>
->>>
->>> I talked to willy and David in today=E2=80=99s THP cabal meeting about =
-this.
->>> The consensus is that in the memdesc world, refcount should be only
->>> used by userspace memory like anon folio and pagecache folio and
->>> other kernel and driver allocations do not need it, unless there
->>> is something special. But we are not there yet.
->>>
->>> To get to the memdesc world, we need to understand why drivers want
->>> to use alloc_pages() instead of kmalloc(). kmalloc() can return
->>> up to MAX_PAGE_ORDER memory, the same as alloc_pages(). And why
->>> Rust chooses Page as a data access abstraction? Maybe we should
->>> discuss this in LSFMM.
->>=20
->> The concrete reason for rnull to use page allocation rather than kmalloc
->> and friends, is that this is what C null_blk does. rnull is a reference
->> Rust implementation of null_blk, meant to facilitate an apples to apples
->> comparison between the same functionality implemented in two different
->> languages. If we use backing memory allocated via a different allocator,
->> the comparison becomes less useful.
->
-> We don't want people to work on raw pages, especially not in new driver c=
-ode.
->
-> At some point pages will stop having a refcount and other fields. Anybody=
- that
-> needs metadata assigned to a page frame then needs to use a proper memdesc
-> (folio, ptdesc etc).
->
-> We'll have plenty of stuff to do to clean up all the C side of things alr=
-eady,
-> we certainly don't want to clean up the rust side as well "just because C=
- also
-> did it".
-
-I understand. It's not "just because" though. It is there to facilitate
-a comparison. If I deviate from the C driver and the rust driver ends up
-being slower (or faster), I'm never going to hear the end of it. Thus, I
-want to keep the two implementations as close to each other as possible.
-
-But looking at this from a different angle, given what you wrote, would
-you say that changing the C null_blk from using direct page allocation
-to using kmalloc or vmalloc is due?
+Kind reminder to Panfrost and Panthor maintainers. I'd appreciate to get
+some feedback on this series.
 
 Best regards,
-Andreas Hindborg
+- Maíra
 
+On 22/11/26 19:14, Maíra Canal wrote:
+> This series follows up on the discussion in the V3D cached maps series
+> [1], about how to handle CPU-cached BOs that are shared through dma-buf.
+> 
+> As pointed by Faith and Boris, when a buffer is shared through dma-buf,
+> there's no way to ensure that a client will properly bracket their CPU
+> accesses with DMA_BUF_IOCTL_SYNC. With WC mappings, waiting on fences is
+> enough to guarantee consistency. However, with WB mappings, a missed sync
+> can leave dirty cache lines behind, which another client can end up
+> writing over.
+> 
+> PanVK already keeps WB_MMAP BOs private, so this series only makes the
+> kernel enforce the same policy on Panfrost and Panthor. As discussed in
+> v1, the custom dma_buf_ops are kept, as they're still needed for
+> IO-coherent GPUs.
+> 
+> - Patch 1 adds the drm_gem_shmem_sync() helper, taken from [2], with
+>    locking around the sgt walk and handling of unbacked/purged BOs.
+> - Patch 2 converts Panfrost to drm_gem_shmem_sync(). V3D will also use it
+>    to implement its cached maps, which I'll send in a separate series.
+> - Patches 3 and 4 refuse to export WB_MMAP BOs in Panfrost and Panthor.
+> 
+> The Panthor changes were tested locally on hardware and the series was
+> also tested in Mesa CI (Panfrost and Panthor) without regressions.
+> 
+> [1] https://lore.kernel.org/dri-devel/20261030-v3d-cached-maps-v1-0-0a6a6b363382@igalia.com/T/
+> [2] https://lore.kernel.org/dri-devel/20251126124455.3656651-1-boris.brezillon@collabora.com/
+> 
+> Best regards,
+> - Maíra
+> 
+> ---
+> Changes in v2:
+> 
+> - Dropped the patches "[PATCH 3/6] drm/panfrost: Drop custom dma_buf_ops"
+>    and "[PATCH 6/6] drm/panthor: Drop custom dma_buf_ops" (Boris Brezillon)
+> - [1/4] Dropped Steven Price's R-b, as the locking changed.
+> - [1/4] Added a resv lock across the sgt walk, similarly to what's done in
+>    panthor_gem_sync() (Sashiko)
+> - [1/4] Stop populating pages on purged or unbacked BOs (Sashiko)
+> - [2/4] Move right after the drm_gem_shmem_sync() patch, add Fixes: tag
+>    and reword the commit message.
+> - Link to v1: https://lore.kernel.org/r/20261119-pan-drop-dma-buf-hooks-v1-0-6c6f1629e7f9@igalia.com
+> 
+> ---
+> Faith Ekstrand (1):
+>        drm/shmem: Add a drm_gem_shmem_sync() helper
+> 
+> Maíra Canal (3):
+>        drm/panfrost: Use drm_gem_shmem_sync()
+>        drm/panfrost: Refuse to export WB_MMAP BOs
+>        drm/panthor: Refuse to export WB_MMAP BOs
+> 
+>   drivers/gpu/drm/drm_gem_shmem_helper.c  | 108 ++++++++++++++++++++++++++++++++
+>   drivers/gpu/drm/panfrost/panfrost_gem.c |  78 +++--------------------
+>   drivers/gpu/drm/panthor/panthor_gem.c   |   4 ++
+>   include/drm/drm_gem_shmem_helper.h      |  17 +++++
+>   include/uapi/drm/panfrost_drm.h         |   1 +
+>   include/uapi/drm/panthor_drm.h          |   2 +
+>   6 files changed, 141 insertions(+), 69 deletions(-)
+> ---
+> base-commit: ce335050d9a670491139f5e4337934c3e963e7f4
+> change-id: 20261119-pan-drop-dma-buf-hooks-98f7f19f3b51
+> 
 
