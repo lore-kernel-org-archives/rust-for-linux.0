@@ -1,49 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654592;
-	b=YC2usdknaebQZ+9leKfYB6WEPSUUlX0/rcr2o1H4OMmVCh6xXD5moqP+//5zOCG7N/Tx
-	 oBCoD2UdUjE/s9AdDTGznHFltcy9amLSo8fICZO+W3ClgYXlIhc5TpWWEawqPvNg4N4aD
-	 5zvMm3QxhdLcHRE+eh2uDeTqxwV/56EKuqX5YsrVQJzItipvnIrDOmWTVQ+cN1S+FOEeG
-	 bWw/Dei6drbFM2Ia00Ms/RfAkCJqi5r5UPV6TNPCAl2dmxm5kXuf/5pY55EvoNIo1xCDk
-	 WodL9GKzdEv/xedZgCQLb7nfebhB6Fee9a/rIPFnVDhqOoZ0hcCT7l8U4kOo9oZ9vXw==
+	t=1796655937;
+	b=4hP0t2MeM4rI+YBTIC5g2P2rSNXaX/01VdvsfTRQoMqW5yeGWbtv9W6bgN8H01kGrBNf
+	 3iNcOphAZULqm7Ev2f6BLb6/P62tmwPf6p1jAIsFTybLzSOCoG95CJAvvvfwf+nOA3D4a
+	 mvEfKXjijU0qMuDh+0SsQsxxW3ExRlDZ8tu84fkACRFWiplWiPFsAZw4gpVkDTnFrXDLW
+	 q1aMDVxmRrG38pY+FG3OxhEPTYXuNyRQYcP+XZUESHcJDIN/XU13GhCCity2QGg/gIutu
+	 F8m0VRgkPM2xqfPaqvZJtPbPZtCOkpIiaBI8tgH2aGqh6ss7QngUQOm24Zjec5arnmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654592;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=1DVaWNG2Pt7DYzWF+J+VrIS0kXld3kbPWNPtgh83fFE=;
-	b=NaPcg0sYRS7Hs2N4B72bNEXLKvBsy9s7RUCcb7r0GwpEY55sWayaO8qnK40LAva8uonC
-	 948XfDQu7W4hN60y9Q/xwuws7dGcW/tMkTpiuyJcjoM3aAU1ujMYSiFlf2SSwNW6B1IZx
-	 7cH1hZ5OGfR4jBQPzoQhZckP5tqHQ9F7TMN/G2a9tfTjXULcalb01vxywW4HKbud6wvYi
-	 +Rz4DkfDnITmr9IXzx58ujNLEufN/7ANIjJPVqR4aZckzMy7w5Vkn7Q6R+1a1OqCyERLu
-	 kJqPQDncLQgFpVcf19gT8tnA66FIMOjGwnAEYk2heksHs+02AVIK95q8z1hoaJrAYlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655937;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=OHqZhD+curtmSReJGl4HRlBMnMZd9jlIGcMn2Vi8Wug=;
+	b=xyMiAxdLP5vH7H70EKGu0AJgYrNXedwhUpcMthc3PtY5pzulCG0Q2Y+gyZy7hj9OnyqY
+	 YZhMiByLa+Uk9DThXZ4lsDIb7rh/XtLIghLFPvne73SrqdCsriVYsQ1l8MIRNVDKbIaez
+	 dXg6yTxf5ftlHTM9K3rb6tqvg8Qc9ZCmJ7BE/j35wCoEtPOsDcJyqwEstbceeaoBz2Isv
+	 KPFbgfgz4I+HdiBlBZhfwEBwNda6JsUrK03fjMeWZqfs3KgH4zP48QquWQBauMssNMr7T
+	 /iV3HwxRcQ0huBabfsuT3WDvmUVSpIb+TqupplrXKHo08XP06aflnP7xdR7v9gK1YzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvJjH9VQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdKvQZqo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD13606A333;
-	Mon,  7 Dec 2026 14:43:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12820606A321;
+	Mon,  7 Dec 2026 15:05:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvJjH9VQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A06091F00A1C;
-	Mon,  7 Dec 2026 14:43:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdKvQZqo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E4571F00A11;
+	Mon,  7 Dec 2026 15:05:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654592;
-	bh=1DVaWNG2Pt7DYzWF+J+VrIS0kXld3kbPWNPtgh83fFE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=MvJjH9VQarV2mvKOwr2/kQFWxerNCyI4AfIYin6d89oBLjeGDzuwCTIDPKOPrI5hN
-	 tY2J9GMIdDNFND4qZ8KtdhEIpiCCJqAeWmQzz03nIWWuuptmforHACXf3FXADK3w2G
-	 mbuz2f03mxK7uG4urGC331cUi55sGJ5Hnp6NvEisyT6mSbMNNILsW1mxETBzVZ/BEn
-	 n5HZARnE5XSLkX+DEc5beM5dBNxgb+fz9TEkyB5qMw9zy1db7oEgT05lkh//0JbHDc
-	 fsbLPoTreSugCfvWo38mTJMRZbSvUSzusqYda9LQw294b1FCRM81OEbR/XnvikdFx/
-	 fSrY2wY38syNA==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Mon, 07 Dec 2026 15:41:03 +0100
-Subject: [PATCH v7 10/10] rust: xarray: document `Guard` lock drop
- semantics
+	s=k20260515; t=1796655936;
+	bh=OHqZhD+curtmSReJGl4HRlBMnMZd9jlIGcMn2Vi8Wug=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=BdKvQZqo6oSWOsXfeNVwI80Z4M77Kh/ym5YnZRcMarnHY7AtgzG9TfhQY9uQYh8vI
+	 cAc8HnMSafUa5Fv8P4DFHSY9qJRvlP1PArzv2qICKZ57iUILXY48l1456fuGs88F5i
+	 rKr4rYPzDUPeyJvtUM24+Tba9KObR57wlvpIs9NzDC7QE9iIA8igajDgWPyiec9Evb
+	 dpInC8aFFkL30tFbsafcoE2kvPGQXtQoJHXLoScygdK962T+5ErbAKdv5zkiRbItQR
+	 wStcueaK+nePg8cSmsJ5/JA32ZI6uxZYn6owufYXet2rxzzFIH3th5++yFC4+QcTq7
+	 ToMlJncS4qPRg==
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -52,108 +48,61 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-xarray-entry-send-v7-10-a49dd24aa827@kernel.org>
-References: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
-In-Reply-To: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
-To: Tamir Duberstein <tamird@kernel.org>, 
- Andreas Hindborg <a.hindborg@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Matthew Wilcox <willy@infradead.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Uladzislau Rezki <urezki@gmail.com>
-Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
- Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2687; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=puBYr/ZhkxJwLODNgSCcIBgBhVCrwJrzsKYSGr3JWqQ=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrFsWwd2x234mc2NfRzdBtMa3lkY3CTA4B9t7t/
- KnZFTCTFlaJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxbFsAAKCRD6UCkIqsW9
- 0LU1D/9nY3VQHSJQBAdOiRzqvh2X7yuydHOlGyEHc5cJzpl0tTswW4Yj0BdfVsViMAmMkwm6e2L
- nnph1EcF+XDpZ2yf63Bx0be/jT7zDfvr9KZNvi57TKYBSOWX1fnicOoPWt9k5a9/uFUYGIPdXYW
- DUXr+0CVvym7mbUgqZl2scgfr9+QmpVxNSSGKVhoX1UXimIG+RptYMUrkEURY4vr9AhYN9Rv/vN
- AEEDSZ3OhvNZDAR2G3RLE21+Wk3TgqkpMjjRR6CcnoSsZ7rqqjronsVPK6VtS5hEbGlizGRUfO0
- +y1O3e84gHZs3rdNtH/kxp6TZ5eZDgTy1xOhQFtnCH0AaIyVURklBIL434IQN3d1SlAfWYz1deh
- tT/rkxZupybauMs+mxh4k5DxCrLqAd7FyAcp59E35Hw/V9ui1mmG7jRyY+l6rR7T5TepyvRgaDh
- I5mMR+gnMJ2NCtCmpVLd0kVkJDVhec32qSH877zDk9AhEsJKiBn7yMrZgG4APIxKypVLVKObBwH
- VG46sxPCP5sMsP2dxF2A8pCsXInUxXMKjS8OSlGoTI8+NIBlkeAohxHRDL0m7jFRol1GTGF+nCa
- 8oRadalQcfiEHVCOdFO8vm7MrIPY5VlcPT7exlCdHDvkp1hueq/isnyQ+iGYxQdeshItMIw7cc/
- GdINvxz3n/2EFbg==
-X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
- fpr=3108C10F46872E248D1FB221376EB100563EF7A7
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 16:05:26 +0100
+Message-Id: <DNELDEE1SACX.222H35TE8YWEA@kernel.org>
+Subject: Re: [PATCH v5 2/4] rust: vfio: add common VFIO device handling
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, "Zhi Wang" <zhiw@nvidia.com>,
+ <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+ <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+ <tmgross@umich.edu>, <jhubbard@nvidia.com>, <ecourtney@nvidia.com>,
+ <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+ <alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+To: "Simon Song" <xinmengs@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261204041727.4021092-1-xinmengs@nvidia.com>
+ <20261204041727.4021092-3-xinmengs@nvidia.com>
+In-Reply-To: <20261204041727.4021092-3-xinmengs@nvidia.com>
 
-`Guard::store` calls `__xa_store`, which drops the xarray lock to
-allocate memory when called with blocking allocation flags and
-reacquires it afterwards. A Rust lock guard is normally expected to
-provide continuous mutual exclusion for its entire lifetime, so this
-behavior can surprise users: a check-then-act sequence spanning a
-blocking `store` call is not atomic.
+On Fri Dec 4, 2026 at 5:17 AM CET, Simon Song wrote:
+> From: Zhi Wang <zhiw@nvidia.com>
+>
+> A VFIO PCI device contains a VFIO device. Expose that relationship in
+> Rust so common device handling is independent of PCI resources.
+>
+> Add vfio::DeviceBase, a C VFIO device structure followed by pointers to
+> callback data, and vfio::Device, its alias for struct vfio_device. The
+> data is registration data and data kept from the first successful open
+> until the last close, which can borrow the former. Share reference
+> counting and callback-data lifetime handling in vfio.
+>
+> The helpers are unused until the next patch adds the PCI abstraction.
+>
+> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+> Signed-off-by: Simon Song <xinmengs@nvidia.com>
 
-Document the behavior on `Guard` and expand the `store` docs,
-pointing to the entry API with preallocated memory as the way to
-modify the array without dropping the lock.
+Reviewed-by: Danilo Krummrich <dakr@kernel.org>
 
-Suggested-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
----
- rust/kernel/xarray.rs | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+>  create mode 100644 rust/kernel/vfio.rs
 
-diff --git a/rust/kernel/xarray.rs b/rust/kernel/xarray.rs
-index 58206d615052..032a707878bf 100644
---- a/rust/kernel/xarray.rs
-+++ b/rust/kernel/xarray.rs
-@@ -268,6 +268,21 @@ pub fn lock(&self) -> Guard<'_, T> {
- /// A lock guard.
- ///
- /// The lock is unlocked when the guard goes out of scope.
-+///
-+/// # Temporary lock drops
-+///
-+/// Unlike a typical Rust lock guard, holding a `Guard` does not guarantee
-+/// continuous mutual exclusion for its entire lifetime: [`store`] may drop and
-+/// reacquire the lock to allocate memory when called with blocking allocation
-+/// flags. Other threads may lock and modify the array in that window, so a
-+/// sequence of operations on the guard that spans such a call is not atomic.
-+///
-+/// To modify the array without dropping the lock, use the entry API with
-+/// preallocated memory, see [`entry`] and [`insert_entry`].
-+///
-+/// [`store`]: Guard::store
-+/// [`entry`]: Guard::entry
-+/// [`insert_entry`]: Guard::insert_entry
- #[must_use = "the lock unlocks immediately when the guard is unused"]
- pub struct Guard<'a, T: ForeignOwnable> {
-     xa: &'a XArray<T>,
-@@ -518,7 +533,12 @@ pub fn remove(&mut self, index: usize) -> Option<T> {
- 
-     /// Stores an element at the given index.
-     ///
--    /// May drop the lock if needed to allocate memory, and then reacquire it afterwards.
-+    /// If `gfp` contains blocking allocation flags, this method may drop the
-+    /// lock to allocate memory and reacquire it afterwards. Other threads may
-+    /// lock and modify the array in that window, so callers must not rely on
-+    /// this method being atomic with respect to other operations on the
-+    /// guard. To store without dropping the lock, use [`Guard::insert_entry`]
-+    /// with preallocated memory.
-     ///
-     /// On success, returns the element which was previously at the given index.
-     ///
+This should come with an entry in MAINTAINERS.
 
--- 
-2.54.0
+> +        // SAFETY: By the same reasoning above, the open data is valid f=
+or this callback.
+> +        let open_data =3D unsafe { open_data.as_ref() };
 
-
+Use ForeignOwnable via Pin<KBox<_>>::borrow()?
