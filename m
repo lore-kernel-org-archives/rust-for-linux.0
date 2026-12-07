@@ -1,90 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796601213;
-	b=01oCbK+KSJHjf885Q3RCCyBz/AeB65LLuIQsNg1U02DzF4nG2uKngFn19GhoXT+ilLIv
-	 xx2rq021CgUtZG2NkvVNOPFZ64my2Lo7Ff380Zu0dgBepH0UzoBVNOyB7Dfbj6wj9Mij3
-	 NhHOB6gXvUJs2dWW+CdRguMOt3TK4qXUDWV7PXQz1XNKg0x7zcYmTF4kiKWhFEXxsOhEq
-	 hiR/gaQTDwv8LKFUhUYs/Dh8snq0CMxA7ovzdSGSJbKzVsLTmqoq1Cl24UQE8mf6tTn/c
-	 Q+RNJRk4Fqwe1+xIA8h73HsSDFU1Z9Jjc3iZhtgoSJCOi9mbD/n4iqIiGhOybdqjaeg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796601213;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ju3IuFxRVT9kvJBWg51EHwbz/+CcAiKvOx+8Zo8jiG0=;
-	b=AJ9mfnC5t/OCjN1Ut7vle3a58HfS1xSSfywrISqc1ABx0TaOAcmhL7Pu6C6o7ItGUQQk
-	 rjQqhxXxAJa0ZI03LGk9Hg/Ju4bEOA6AwPMnLmyrvBsfp7nCeRJMUoiZrsQ3m6ms/IYyb
-	 j16rFNZHPkeOw153/fxQEZsJydpyUq5mNlGv2qeca5RJ1xD0mpVGqabEG5PvsiMPp3KnY
-	 DoriYOUy37JTz5phHw0Ftz8n/2qcXsdbm1xFonxDJO5q+5Yha8ZT31A2zRqDtnD0uO28U
-	 kb9ayWmcNdvsSDyYJRK2bVYcpqVfZzEMzrnL/nA9zdAUDYb92XzG36AGb2tOwZsrreg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RFP4oJjF;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.24
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796607296;
+	b=enJ2qJN0ZjkOpy30Od83SwbZaWiayI/AqyaTlZWUs1hS4cohoribWK/2Z6FDzyfl4t/k
+	 alXLwV5xRvbzjtTQspqpDcc3mhsXgJT3DBp9jNUu2ENEORzREgZxTl8dxTTae58xDnqVa
+	 Xdr+gAJ+ws05zUgGkgnoiwdmIb3Rx0ApVakbFyiv1X+IuseV4fB49GQWL9GBdGtc2pO2f
+	 aDD3Cut2B/UKp+yOPMqHkQukV8n8alJ0sJpN4DumGBDrc+eaq/hCVzyTeKZa6t0KxJVMR
+	 HFYGd3Ge42UQxK9M5MKbQEbM7kaS9c360hTaaazU2/vYNRByCmYLYGr5qL/ZSgfOEfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796607296;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7n2K6gj/4QVinTIy7aFfMePHzkIj31H2sfjVJQUPMWk=;
+	b=zYkGUGQi+haqooVnHeByM0jFNPw8W9fyrjGRzfTki5GNvkMmNzuAYHYRvSF69HYWcSiO
+	 aARcYJEVPFTVVxLr624p+EGgIYGwAroxGqiosBMJ0t9fhocw6UEwW0LoIz1p+i/0rKUcq
+	 fFCAVqOLbEUJYLWkqqsh88OXl7urNBTA0Vm4dBg1Fax4ZMn35ygeDg4IRURHKD3BXBZG+
+	 /1EfvdzMer1S8okj6ENOJ/CLKCxN75FdCBqGbGto/uAJVvBjKXdU8O5OTbJrHFVDazuXP
+	 m+0k9ZFz+LRJfYLC8TFFiPTUjLHf0GwCSzYi2UShIKsShPZvj2TAUhH+k3O3u/m02Tg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SuVdOqXm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.24
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010024.outbound.protection.outlook.com [52.101.85.24])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5D8606A332
-	for <rust-for-linux@vger.kernel.org>; Sun,  6 Dec 2026 23:53:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E5D8606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC6F606A31F;
+	Mon,  7 Dec 2026 01:34:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AC6F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RFP4oJjF
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8b271e573adso1148819b3a.2
-        for <rust-for-linux@vger.kernel.org>; Sun, 06 Dec 2026 15:53:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796601212; x=1797206012; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ju3IuFxRVT9kvJBWg51EHwbz/+CcAiKvOx+8Zo8jiG0=;
-        b=RFP4oJjFgjKDMCcwcPTo8fSnXzAaNTk27rRtBhTmKEZ1YLKbkSXBKcZiq8n+Hpm6i4
-         /eTRrcvgfiZyPW8OpXWXRzrkmwVr7Zt3mrWOZzrIBXFrK5f3er9P6oXJYYBm1Df1xMnp
-         c5nD9VvEsN1okGeYhM/BhzY6ptahhpz2lq7H1nxMw3odQNzUPQBnT3I2JsgLx0iSgmyG
-         6SJgTmOruLBROq8cvjqkyF7jIgdaGLvsM4Wqpk7v2SVy8d4d7+L10NXNXsa167to27xx
-         cPzy3rn56qcHHWW6KZLpRNV0P8rAXJeQYLD9HzEfIUFRwmsuBtWy5krrpReBVVTZ6TyG
-         5YSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796601212; x=1797206012;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ju3IuFxRVT9kvJBWg51EHwbz/+CcAiKvOx+8Zo8jiG0=;
-        b=DnK+J/KsovNqNk7bI2zGKxDs8Fv+LwE+Or3On9pCPv5e/TC5gXXI4H/T4y6TP+jbqX
-         mUy4CCiSAQ/P5rqyTpGaSIj/7ybbGL5vuTN9TasPSJAt+f5uNhmqtLnLixEJsXlVGKfa
-         VxBcgBQESzctIfeOSQd0jJleurZkOxQvguDb9goF7DGo6FVg6kl2x3V+kToHM7ZOa9oK
-         MzGuTEwscBR2utuJ4udt/eKeNMt624ON/vX/zdcDVIzTfh/MxiJww+3NAFGMmUvRt8Wm
-         BQ+VtxzaPvk1Zw9lrKAFEh0m3ohkMln9l66Gt8Yh4kVMzCOPvKrHxnNKC4wwj/cDI3wI
-         TL8Q==
-X-Forwarded-Encrypted: i=1; AL+hErFurAiBUP1aUioQEysLRunhFG0sZmhRIvKUavsRgMTKwVvNR6B0KwEqXBegequf4LKoCNJdfeKXae3i0hlMJA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/YPbvXPNgMDtNGHiF1LZGs9C4imcxO+b0B3V0X/IO+eWPM8SXC
-	qR3BsMHjX2TLA3OuNhUSyjZORiUNNe1gt5V0Halrmvf+3LkwRfkGkSpr
-X-Gm-Gg: AZFdTZfwGFSsIfW9MnJzA9WZkfCDakBzbJwJy8d4jGQk7uPaBV974b7ejU2Vnp2uUIV
-	st8hKOnGD1l70uySRn0OT0tZ6gcywSWtLfDSHlkidaRHvqkIMkcUzb2FNcpPVnCfOKQ7iq4hxqH
-	mKanCrhPlgcCZLLIVe9zVBdUG/xEXJMBKdwVR3kQkHUmcGP1a+QrPEVV6y/LowFM8HcZ/kQG0BQ
-	smsPXZ4io+duWHxOqz4sN2UCHIPF3dj3l2Ht0BRQxip2Dy3/u3h8oh/2DxfdQjknwfzTemDmG6p
-	3HAgu8s8M1CEEa1YFKhnucm4ka1vHW+0EjX7S5Zb6Ox3kqG7F9WUXjPSsCV4nAdfJBLc6o+VZMf
-	ITlQI78jPer+nIBrfRue9Xg25v3VmN9InwNALgkjnZMbkIKLfRSqmABuxpvufO1Lhm723TXCIci
-	UsA/Hf4MI90jGi+yws0t0fbxu4io6vTC9+DWGSDcMK5dPMtM6DD/qwhMBPXcV1EHApuvRVCwMKp
-	Dkfq5ciK5bWEYpOtDuNQym4HraMM3PeqANYDRgKUR9IaT/Ga4gven351thQce2oUmvWWgtJF78a
-	C8yHYJ4q82XT5J53x6Hn187uMawriPcVC52xQNcmUOuP2uMp6RjYVR446a94bYXloEE4h/6HxUD
-	Rd7g0MDYp6G6sgTpHJ1gtpn8nb2OwSXBkr2Ub5yYDPaqbkngljUPAigMFaPQfnMZXkiHRM7XfMy
-	mXP/WKPBZFgwY=
-X-Received: by 2002:a05:6a00:4c17:b0:8a0:76ea:36a2 with SMTP id d2e1a72fcca58-8de2eda9b8dmr7594150b3a.54.1796601211896;
-        Sun, 06 Dec 2026 15:53:31 -0800 (PST)
-Received: from SeungJong-Mac-mini.local ([210.117.237.143])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de122e861dsm4727576b3a.9.2026.12.06.15.53.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:53:31 -0800 (PST)
-From: SeungJong Ha <engineer.jjhama@gmail.com>
-Date: Mon, 07 Dec 2026 08:52:58 +0900
-Subject: [PATCH net-next v5 2/2] rust: net: phy: pass &Device to suspend,
- read_mmd and write_mmd
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SuVdOqXm
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=o64aboLyp7zTKwstiSMrsVVu7Kf+JyTVf2QXPS/swiKXJic2V9DMUP/5WA7H0mVbZSCMKdEm2Nd1ACtpr8P+pH3Hiq52ThBIiD4mkZsVTAdxJO9IKemUH2K2/Ft7P0n+IusLSsAXmYbqKbjUyTU4ZrLAd+UdWbfODL9Pd7+xedX99jE4sG4eTFPw819LWC6HXFSBYMQaya5TR/Gb7cfwg00elOrLzQYR5iyAABDh7kl3ss6OVSe14bQc7LYtu1Gm3zkoPl0cw83zQFRQm0bVMcsPTA2GQi3al2QWAYBnMezAhA8Wb1Bzwl0MFnVUjHz7FpPUliXkcyagwzXTzJTBGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7n2K6gj/4QVinTIy7aFfMePHzkIj31H2sfjVJQUPMWk=;
+ b=i+fphXGGIbE5GlKlJm7c7qPKUe61y07CpxTrHlEUXXCupNWXm4lQQXn2cRL6rompsTsylmRns9qKhWa9EAFneJx/9MsOvA1TH1PtXYu0dzgB0ml6EjctBkjPYbaSoorXPkSij+MbYTg5odvf8sDYUPAvI0KkvJdvtPDKtielNR1MI7iy2bpafdhJXNUXSFgh6OpHFxtQ/w9a2trFc7hr3Hzdr7ftRYTHf6FGcmZylLOw+NizhJcalMQ5S8EMipwbGMIGi+47pdsMLTuGK1tscrxXqJnaLlUtD+VNKX3X8NOYPM8b4kzFD/xvomfB+00cwpitQylryz6AyGncM5hcwA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7n2K6gj/4QVinTIy7aFfMePHzkIj31H2sfjVJQUPMWk=;
+ b=SuVdOqXmxR0fR3XQYvXntVP4BrESyDov7EGZTA2tTvsK99/lJQdI4vD00YzMztyoD+Rk7Sl7fdunJYUofyLNHXTsDPIQEkrsW8mzHoW28cDRDmP4UL3iNGxfmcBIJzBrjK3n67kSNFzpBxxY5GWUZ2fJqd01kdOrq4KFJSqfWQcnxQmiiJ15t+wAFwyYBu64YZzsc4G6y2Rv8NBdyJ8SNFDcIdiZlhiHPBZUwLb+kKjd0lEv8CYrlNCwhEVXwsrGbkybwxBEMDSE+kJfgEPs8i0NM2NMLUPUnSCoL6W1dE4JzXBmzWTdUodDlVh2VvMrdw9PJRrtyiowfQ57QzgTxw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ MN2PR12MB4189.namprd12.prod.outlook.com (2603:10b6:208:1d8::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 01:34:50 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 01:34:50 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 10:34:24 +0900
+Message-Id: <DNE44F620LXC.A2OBQ98DK3QM@nvidia.com>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH 1/5] gpu: nova-core: fsp: compute the FRTS offset like
+ OpenRM 615
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Benno Lossin"
+ <lossin@kernel.org>, "Gary Guo" <gary@garyguo.net>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261204-r000-followups-v1-0-17164ae87e31@nvidia.com>
+ <20261204-r000-followups-v1-1-17164ae87e31@nvidia.com>
+In-Reply-To: <20261204-r000-followups-v1-1-17164ae87e31@nvidia.com>
+X-ClientProxiedBy: TY4P301CA0010.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:405:26f::8) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -94,150 +106,144 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-exp-phy-rs-maybelocked-v5-2-d4aca7b67e1f@gmail.com>
-References: <20261207-exp-phy-rs-maybelocked-v5-0-d4aca7b67e1f@gmail.com>
-In-Reply-To: <20261207-exp-phy-rs-maybelocked-v5-0-d4aca7b67e1f@gmail.com>
-To: FUJITA Tomonori <fujita.tomonori@gmail.com>, 
- Trevor Gross <tmgross@umich.edu>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>
-Cc: netdev@vger.kernel.org, rust-for-linux@vger.kernel.org, 
- linux-kernel@vger.kernel.org, SeungJong Ha <engineer.jjhama@gmail.com>
-X-Mailer: b4 0.15.2
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|MN2PR12MB4189:EE_
+X-MS-Office365-Filtering-Correlation-Id: cdee73bf-9018-4d61-cf9d-08df5402490d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|10070799003|22082099003|18002099003|10067099003|56012099006|261022105027099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|4143699003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	P63BP2OCr3H9oW1QDWzfIi3ojzsoPUvH4ZP95Y6BXecnaarWvRp0iWWbCr/sPLj/XaD1jKlF9uFEzQcS4Kk2ysloXORO/xqDAL7HCExK7EYdbzPdAh6Jui4fSlw6ORPyrmWhYM4Q1F6/KXJ/gU8yxLyocWOCB9T7vAxi6+tLWtFKRr3M1mgALaeMFdf8Tkk8DlXxPn49pTqCDIMHNK6DkNt3yUe5qnbSGAicksEq9sMGK59juPBK/wGV4FNOXSTgHxGhQ1QQkgo9+3MgqHyAQgYo5rrnelyL7iTdWtN3XV4u2olKiaO/Vh0+ImAkUiAvUEQbUocG4zb8vHhfIDhLGatfOCyMmwFOR8T5KSULZ7+JmZq1a+zmw+k6vnqiTVysjsv70sUZP0N4N3/MU9DBSJkuknZbEJmJC1G8IGxaPYnyNx3H/A9S1HOmwuBHyH4w7qHelx5rpciklAhcEqoj07oFjg+yd8buM5XrtxQcfeqQ9c7IZ7Z4PMz6dQXwucJLeGXekyEgVkiyWpsJ1O3iIktdft4i+dtm+n5dKVTxVTxUKLVZfHPqgo1BhEoPrX9JHgmtGXp4oH/QoaBcPhvOQbJnFaHQmCg33RNd3PMZlRi8fVREkng3ffgWTGLoemEb35xtAQVoiVvLgqPGo0CSQhGI19PC0P80+h3XK0lsO9w=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(10070799003)(22082099003)(18002099003)(10067099003)(56012099006)(261022105027099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MGtjQlVwb2FramgwREswaUZieWw4N1BuS2hZQ1dwanJBUDNzNS8vbUNoSnlG?=
+ =?utf-8?B?RWVqN1NxeS9vME05YkF6bGc5RFlYK0VoYys3bzBjQk1SUmhucDU2S0QzWHE0?=
+ =?utf-8?B?c211UG9FYno4eWhMQVJmWGtuRnRsUENnQndDQUQ2dGh2VS84TlFBMVZrcyty?=
+ =?utf-8?B?b2NqVllUQW0vSlVhMk1veHdPZ1Zpa2s3YUNQUE9RUEJYdVdTL1N2RXhYWW5i?=
+ =?utf-8?B?WlkxUHpZSzNpUGhhQk5wU2JNaGhrdit3WEtDS3NWeSszYlBnbEZpVi8vWEtp?=
+ =?utf-8?B?QmFYSGQrR0RHZlJaZUhwWGxRelp2bGlOa2dyR1V5L3ZZU0R5UUVuOHVhVDYx?=
+ =?utf-8?B?R2ZrTWw5VzArRDFIU2x6a3BDKzhXajZBVFRWY2dPQzI3V3RrWEE2NllsYkUr?=
+ =?utf-8?B?U285U05mdkxPMjdRY1A3OXVMM0wzZElEU1JtMWZyMENldm9PT0ViM1BnZVJs?=
+ =?utf-8?B?Njk3eXVrRUNPZW9najRjWjVwM3BoUkJVZ05XZjFFMk1CcFBKWnN6WS9ObTNP?=
+ =?utf-8?B?bmJHYVB4SVRqSy95L1l5dDBna3lWMlZpQ3RWbVlOTWlSV0Jwa0w3d3JWTWJ2?=
+ =?utf-8?B?bENjUnpIbDVJLzdUNTVMR0hrS3kvMFQwNUxob1k4eGN4TC9vakUwRlBLR29K?=
+ =?utf-8?B?OFZBZUg3RGhmNkZYQkxwT3VHNmRiOHhxRTI0MFJXUmJjb3pUaXVnWkh1SnM2?=
+ =?utf-8?B?T3pZTFAyblBEYVBuTUp5TFlncFlldWxzUm8yeFFHOUE4SnRxWEtJWFdRSVh6?=
+ =?utf-8?B?enoyT0FFbjA0U09BSFF1SktTZVpJRGRZNWFuYTJtWTVTd3NnWFlrUElOZEpR?=
+ =?utf-8?B?T3VZTjByOFh5ZTZiRzRpVEEzcjAzbjF5K2JENFZMdU9pRTArcWFVTm9UWmM4?=
+ =?utf-8?B?dHVJVE5STUZFK2pIQlBEQ2JTdGN0SkR2UkduUEhtZTJySmZCZU5PSU5kMEgv?=
+ =?utf-8?B?cVZtSVY2VEdNeWN5NER2eHhUcEtIb1U5QW04VGRQNDVsbWJLUjBaSDNSTDND?=
+ =?utf-8?B?SjhEdWpvUXNib1JHT0JyVzN0S1RsTng5ZTVDZElHYXZOektJTnRrejN5bjA1?=
+ =?utf-8?B?OVI5K1NYS1g0cTR0a3BkSnpWMjRaQWo2blZWdG9tOWNuTXB1WitPVnl1Ym9y?=
+ =?utf-8?B?SWVPZjA0MjMxbkdSV0JpaXAzUFZjS05LcHdKT1VOZXFNV2JNa212WnB0KzRt?=
+ =?utf-8?B?M2RnQlplc0VBelhJWGNvaEpnWVYrVjhxTms2YUJKdnhwTUZOTGMwbjlNOXVm?=
+ =?utf-8?B?THJ4KzhXQ25nVW5GUFE2cHlhdkFjWFJ1alJ4eXZyS3pzSjRSZ2s3R0hKdWRs?=
+ =?utf-8?B?UER0cWdKcnNtdGtibW95dHYyWDRDRjJhcThHSjNtdzRzUEUvOFFRVFJuTHFM?=
+ =?utf-8?B?NmRZVU1wdWplTjIyYVllb1VpQnorR3EvQXBhZlFNZ2gySTg4QzRMb0hUTFpi?=
+ =?utf-8?B?NWgzb1crbHZwcW1samx4NXV4cmkxaFVYY2lLNjdDR3Q1aW1NRzRsaE9abDlF?=
+ =?utf-8?B?bm5hd0t0TXhzdktFRFFNaldScXdpclFEUW90RTVCbmZTaWVZZXIvd2xRQitL?=
+ =?utf-8?B?VTB6aGJGbTk5MTg4T1B2NnpaTERPYXBaeHpnWG84b0VSZ2ZpZ3l2bmxZblZj?=
+ =?utf-8?B?anNnTDZXZ3krcUk3UjUwU3VHRHRKNS9Rd1ZvMHBIR05HeGFJdzUyaWdMZGgv?=
+ =?utf-8?B?QWMxRFV4SDhmNisrc2NzK1FNamVibTRSZVNMeXdSQklPYXdhWHZXRE9KZFJn?=
+ =?utf-8?B?ai80WjlmSXdyRTBRNzFQK1hjSUsvNlpXM0Y1V29wZ3A2Q2kwbEtDYmtJVXFU?=
+ =?utf-8?B?T3laaGYxOFBTNUN1bUJ3NXJsbmtMUXZJcEdMZE5hVnEwT2YyM3NYTENzZTNT?=
+ =?utf-8?B?bmgvakQxUTFiQlE4M0VIUnZzZUIyQXlMditXR1pFVzJTciswRHd2SVczTmhO?=
+ =?utf-8?B?eUhGcDJpOEx5eUxwSWRTS3JwZ2Z6Z05tcmY2YTNHOHFFRXlYK0JPeTJFYmd2?=
+ =?utf-8?B?WVJzUFZEK3hacTNEZmZudGtYaW5mN3hJdGU3VHg2cjZDVmROZTgwN2swZWxJ?=
+ =?utf-8?B?WHY2cnRFaWE1U2RlNTFNK1hBa0FKVEw3OGpZeWdXbUVVTFltalJDN004TlBp?=
+ =?utf-8?B?SnJCaVAwM3dRQjJReVNhTVFzeGxUOWdwUkIremc5eVNkbzZkSUEzcWlvNDZm?=
+ =?utf-8?B?Mi9SZW1UVGJsNWpTd2NmelBiNFNDUFFjckhqbTdpeWdQL25GYWNXVDZrRjRG?=
+ =?utf-8?B?OVdlUUg1b3pzUWV1UmY4KzlzVVlwMjRRRmlrRVJ0aWV6Q3JMa1ZRNjJyaTJ2?=
+ =?utf-8?B?ZktETXJWazU4Z1ZTc1BEOEZPNHIxS2ZtVERYb2Vwbml2UmZMN01GRHZpQmNN?=
+ =?utf-8?Q?BZEsBtREU8m5yyGYuyKCrUsNPUflHBAPR1kU9WZ7/Je36?=
+X-MS-Exchange-AntiSpam-MessageData-1: e0zyxVEU6IF3LQ==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cdee73bf-9018-4d61-cf9d-08df5402490d
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 01:34:50.4363
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: M/Lm1csglZBk7FSTvXNjwHDrWwm7xuhTgS2k5rKYGW195Gjj4dIrY5jfRE32ybgAejr9UkxA/NFhb6kQXjNrTg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4189
 
-phy_suspend() calls `suspend` without `phy_device->lock`, also right
-after the state machine drops it, and __phy_read_mmd() and
-__phy_write_mmd() call `read_mmd` and `write_mmd` with the MDIO bus lock
-held but not necessarily `phy_device->lock`. Yet these callbacks get a
-`&mut Device` and can call methods such as set_speed() that rely on the
-lock.
+On Fri Dec 4, 2026 at 1:16 PM JST, Alexandre Courbot wrote:
+> The FRTS offset sent to FSP is still computed the r570 way: an estimate
+> of the memory reserved at the end of the framebuffer plus the PMU
+> region, aligned to 2 MiB.
+>
+> OpenRM 615 (kfspPrepareBootCommands_GH100) starts from the 128 KiB VGA
+> workspace instead, and aligns the result to the 128 KiB WPR granularity.
+> Do the same in Nova.
+>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> ---
+>  drivers/gpu/nova-core/fb.rs            |  3 +++
+>  drivers/gpu/nova-core/fsp.rs           | 19 ++++++-------------
+>  drivers/gpu/nova-core/fsp/hal.rs       |  4 ----
+>  drivers/gpu/nova-core/fsp/hal/gb100.rs |  6 ------
+>  drivers/gpu/nova-core/fsp/hal/gb202.rs |  9 +--------
+>  drivers/gpu/nova-core/fsp/hal/gh100.rs |  9 +--------
+>  drivers/gpu/nova-core/gsp/fw.rs        |  5 +----
+>  7 files changed, 12 insertions(+), 43 deletions(-)
+>
+> diff --git a/drivers/gpu/nova-core/fb.rs b/drivers/gpu/nova-core/fb.rs
+> index 5ceb7760c78e..4893a36d05a7 100644
+> --- a/drivers/gpu/nova-core/fb.rs
+> +++ b/drivers/gpu/nova-core/fb.rs
+> @@ -327,6 +327,9 @@ pub(crate) struct FbSizes {
+>  }
+> =20
+>  impl FbSizes {
+> +    /// Size of the VGA workspace at the end of the framebuffer, in byte=
+s.
+> +    pub(crate) const VGA_WORKSPACE_SIZE: u64 =3D u64::SZ_128K;
+> +
+>      /// Computes the framebuffer region sizes for GSP-FMC boot.
+>      pub(crate) fn new(chipset: Chipset, bar: Bar0<'_>, vgpu_state: VgpuS=
+tate) -> Result<Self> {
+>          let hal =3D hal::fb_hal(chipset);
+> diff --git a/drivers/gpu/nova-core/fsp.rs b/drivers/gpu/nova-core/fsp.rs
+> index 5976a1730981..23150b5f7648 100644
+> --- a/drivers/gpu/nova-core/fsp.rs
+> +++ b/drivers/gpu/nova-core/fsp.rs
+> @@ -253,19 +253,12 @@ struct FspCotMessage {
+>  impl FspCotMessage {
+>      /// Computes the FRTS vidmem offset for the Chain-of-Trust message. =
+It is measured backwards
+>      /// from the end of the framebuffer.
+> -    fn frts_vidmem_offset(hal: &dyn hal::FspHal, fb_info: &FbSizes) -> R=
+esult<u64> {
+> -        let mut offset =3D hal.fb_end_reserved_size();
+> -
+> +    fn frts_vidmem_offset(fb_info: &FbSizes) -> Result<u64> {
+>          // As per OpenRM's `kfspPrepareBootCommands_GH100`.
+> -        if fb_info.pmu_reserved_size !=3D 0 {
+> -            offset =3D (offset + u64::from(fb_info.pmu_reserved_size))
+> -                // This must be aligned to WPR alignment (128 KiB) and b=
+e at least 128 KiB in size.
+> -                // 2 MiB satisfies both.
+> -                .align_up(Alignment::SZ_2M)
+> -                .ok_or(EINVAL)?;
+> -        }
+> -
+> -        Ok(offset)
+> +        (FbSizes::VGA_WORKSPACE_SIZE + u64::from(fb_info.pmu_reserved_si=
+ze))
+> +            // FRTS must start on a WPR boundary.
+> +            .align_up(Alignment::SZ_128K)
+> +            .ok_or(EINVAL)
+>      }
 
-Pass a `&Device` instead, and document that methods taking the MDIO bus
-lock deadlock in `read_mmd` and `write_mmd`. Update ax88796b_rust, the
-only user of `suspend`; it only calls genphy_suspend().
-
-Suggested-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
-Signed-off-by: SeungJong Ha <engineer.jjhama@gmail.com>
----
- drivers/net/phy/ax88796b_rust.rs |  4 ++--
- rust/kernel/net/phy.rs           | 36 +++++++++++++++++++++---------------
- 2 files changed, 23 insertions(+), 17 deletions(-)
-
-diff --git a/drivers/net/phy/ax88796b_rust.rs b/drivers/net/phy/ax88796b_rust.rs
-index 2d24628a4e58..890ae79d8561 100644
---- a/drivers/net/phy/ax88796b_rust.rs
-+++ b/drivers/net/phy/ax88796b_rust.rs
-@@ -77,7 +77,7 @@ fn read_status(dev: &mut phy::Device) -> Result<u16> {
-         Ok(0)
-     }
- 
--    fn suspend(dev: &mut phy::Device) -> Result {
-+    fn suspend(dev: &phy::Device) -> Result {
-         dev.genphy_suspend()
-     }
- 
-@@ -107,7 +107,7 @@ impl Driver for PhyAX88772C {
-     const NAME: &'static CStr = c"Asix Electronics AX88772C";
-     const PHY_DEVICE_ID: DeviceId = DeviceId::new_with_exact_mask(0x003b1881);
- 
--    fn suspend(dev: &mut phy::Device) -> Result {
-+    fn suspend(dev: &phy::Device) -> Result {
-         dev.genphy_suspend()
-     }
- 
-diff --git a/rust/kernel/net/phy.rs b/rust/kernel/net/phy.rs
-index 6430725f4a55..e16c116fe188 100644
---- a/rust/kernel/net/phy.rs
-+++ b/rust/kernel/net/phy.rs
-@@ -375,10 +375,10 @@ impl<T: Driver> Adapter<T> {
-     /// `phydev` must be passed by the corresponding callback in `phy_driver`.
-     unsafe extern "C" fn suspend_callback(phydev: *mut bindings::phy_device) -> c_int {
-         from_result(|| {
--            // SAFETY: The C core code ensures that the accessors on
--            // `Device` are okay to call even though `phy_device->lock`
--            // might not be held. `phy_device->drv` is set, see `Device`.
--            let dev = unsafe { Device::from_raw_mut(phydev) };
-+            // SAFETY: `phydev` is valid for the duration of the callback. `phy_suspend()` does not
-+            // take `phy_device->lock`, and `phy_state_machine()` calls it right after dropping the
-+            // lock, so this gets a `&Device`.
-+            let dev = unsafe { Device::from_raw(phydev) };
-             T::suspend(dev)?;
-             Ok(0)
-         })
-@@ -446,10 +446,10 @@ impl<T: Driver> Adapter<T> {
-         regnum: u16,
-     ) -> i32 {
-         from_result(|| {
--            // SAFETY: This callback is called only in contexts
--            // where we hold `phy_device->lock`, so the accessors on
--            // `Device` are okay to call. `phy_device->drv` is set, see `Device`.
--            let dev = unsafe { Device::from_raw_mut(phydev) };
-+            // SAFETY: `phydev` is valid for the duration of the callback. PHYLIB calls this with
-+            // the MDIO bus lock held but not necessarily `phy_device->lock`, so this gets a
-+            // `&Device`.
-+            let dev = unsafe { Device::from_raw(phydev) };
-             // CAST: the C side verifies devnum < 32.
-             let ret = T::read_mmd(dev, devnum as u8, regnum)?;
-             Ok(ret.into())
-@@ -466,10 +466,10 @@ impl<T: Driver> Adapter<T> {
-         val: u16,
-     ) -> i32 {
-         from_result(|| {
--            // SAFETY: This callback is called only in contexts
--            // where we hold `phy_device->lock`, so the accessors on
--            // `Device` are okay to call. `phy_device->drv` is set, see `Device`.
--            let dev = unsafe { Device::from_raw_mut(phydev) };
-+            // SAFETY: `phydev` is valid for the duration of the callback. PHYLIB calls this with
-+            // the MDIO bus lock held but not necessarily `phy_device->lock`, so this gets a
-+            // `&Device`.
-+            let dev = unsafe { Device::from_raw(phydev) };
-             T::write_mmd(dev, devnum as u8, regnum, val)?;
-             Ok(0)
-         })
-@@ -625,7 +625,7 @@ fn read_status(_dev: &mut Device) -> Result<u16> {
-     }
- 
-     /// Suspends the hardware, saving state if needed.
--    fn suspend(_dev: &mut Device) -> Result {
-+    fn suspend(_dev: &Device) -> Result {
-         build_error!(VTABLE_DEFAULT_ERROR)
-     }
- 
-@@ -635,12 +635,18 @@ fn resume(_dev: &mut Device) -> Result {
-     }
- 
-     /// Overrides the default MMD read function for reading a MMD register.
--    fn read_mmd(_dev: &mut Device, _devnum: u8, _regnum: u16) -> Result<u16> {
-+    ///
-+    /// PHYLIB calls this with the MDIO bus lock held, so calling a [`Device`] method that takes
-+    /// the MDIO bus lock here deadlocks.
-+    fn read_mmd(_dev: &Device, _devnum: u8, _regnum: u16) -> Result<u16> {
-         build_error!(VTABLE_DEFAULT_ERROR)
-     }
- 
-     /// Overrides the default MMD write function for writing a MMD register.
--    fn write_mmd(_dev: &mut Device, _devnum: u8, _regnum: u16, _val: u16) -> Result {
-+    ///
-+    /// PHYLIB calls this with the MDIO bus lock held, so calling a [`Device`] method that takes
-+    /// the MDIO bus lock here deadlocks.
-+    fn write_mmd(_dev: &Device, _devnum: u8, _regnum: u16, _val: u16) -> Result {
-         build_error!(VTABLE_DEFAULT_ERROR)
-     }
- 
-
--- 
-2.54.0
-
+Patch itself LGTM and is a definite improvement. But I wonder if these
+values are still firmware dependent. For example,
+kfspPrepareBootCommands_GH100 changed several times in openrm releases
+(alignment changed from 2 MiB to 128 KiB; fb_end_reserved_size ->
+replaced with vga_workspace_size based computation). Is it safe for
+fw stability to do this? Another part of this patch removes a TODO to
+consider storing the relevant values in firmware TLV. WDYT?
