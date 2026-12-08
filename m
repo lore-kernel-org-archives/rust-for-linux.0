@@ -1,85 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746533;
-	b=tAJxBpuZHE6nXXU4b01KSKkVuagQiPsOudbnDfw3BfVc3n6XVkUhy6Ridf1GctTiVz8F
-	 phSbc01ThB8Qp7tdYzS8kIBjs5lr6UVTknvaOqTuRV+gdUYDdIscRQuHAmaLlyw4+nFFg
-	 ycXLdeVkkmYW7X0oHXFdcIOOgCdpovBmgXqSx4oOHWZuCBWvv4AKJZz/dw0LTPxXhq+CK
-	 TJN9dEvvCaWRwwQrWQ+rAyLxL4xaKjA38VkJs5VPNXA3cnnSj6eSvNqKXcwenKuhfvw5U
-	 JCMfPvLDpxt8TwPBYuXtqHWhexxDDrNBvZ1nkgXanvdE++UY6yRsKTYY8u1fq2K77zA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746533;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
-	bh=7mrgPGTjl36iHVLTROmWsLlbkScvcpiR6x1AuvUEo9k=;
-	b=NmRiFF7nAYCNkB27Hv1B81hRzz0n9c55syBB/dVUyhSGA/rMmmsJCaWlpEC9D9xcv8F9
-	 ad+Hgy/7TRkFVDx/ucaOvn3XgfQeBF4w5q9X63jbYH5wY0Mm6C1PobxiqkUyEIgaUjsMA
-	 wABHBQ4BcXXwt5lwBrr96q4aQHlBgO2smKKjETw51h/1pDbSz3LdDPD6TTBoBRV4Kz+zN
-	 PLO5PgBme+DV/lyQboakubQFw277ptE8ebWWATm+QWxalqVIfj9C+Gc2SPhCeIF1J2fM4
-	 HW8YH24q+BYEwG2+LHHdbSsWVtZeGNAsDmu+dRJsHZaSRW4TqbALFSNTjevg6iTqEdw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nSK1s921;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.39
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796746573;
+	b=BKKEzyuoal/2JzUkbT1+RlxI0iv7d7Ofr1/u3TU6wn4IlrFXCIRLXY4EUhofFyu/yPGW
+	 TniOSaEVHUvp5aHpbDp04E3X/wkoIl/FOkr9WY1hQ5yhSawopDmFo6ge80AUtwHhuiJA5
+	 0oXAut+dn9FOdFCz4A+zH8YEMUP/IEs4uBIma9STo+UKN4+RtnKQIvwv46lPS/hfXXwbf
+	 GrhU8c2xod9SinKJMQIiw+7qGNxKOGxvYcMm6O9x1EYYs5nV8IF9Ja+PGKLNfPwofr3/e
+	 NzFrlVcBJW85EU/5+6ihch+HvNBGNet0FnniVEQPWFFyiMSwK9PMV5HxbQ8oKniBdsw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746573;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1NfqBJF/2WIEzDqx17pgXbHsYSUXVuJ1vOgwXWmveIE=;
+	b=ED1UUUoJXkI2v5bmGNccLoIM05Erc78ZbP9S9gtH8Jnm7ULung5HualFqz1roAAlIj6B
+	 6OkoB+8tvT0UsugQFPrKIBjnHd26bYu/1XtNqJ3NoDCtLKErB+WcMnycxMlxyXvwznz2e
+	 sMaQ4eTJMIH/yblzqaoS8zbJbGHuPemdt9dB7TdMjhZHqlXQDb9+2YHHiUUIQrMbE9FI3
+	 Yif9jLyPOebWWSsiahkUciSP5YAnzI1Ws0b/Go+u1z7Lh2r6KuWmy02H4JcuinvJSz74P
+	 20QoPQGmJ8VQVM4BQrpBUoaUnVwpUb6KB9h+XM7wprQwnbgcY1+VRoHz4oyBg3vRgvA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="ZoGkK7J/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.39
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012039.outbound.protection.outlook.com [52.101.53.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA75606A336
-	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 16:15:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDA75606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1617F606A33A
+	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 16:16:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1617F606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nSK1s921
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1aefd1bf74aso803273c88.1
-        for <rust-for-linux@vger.kernel.org>; Tue, 08 Dec 2026 08:15:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796746532; x=1797351332; darn=vger.kernel.org;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7mrgPGTjl36iHVLTROmWsLlbkScvcpiR6x1AuvUEo9k=;
-        b=nSK1s921KlsB3zsBJ5mM/7rGZwM50CIyKsHNwLJL1Vh0U3OZsKukVKS83zuJ04DQf9
-         xVJrn1fAonKZv9BhL9jH6h36K26nN9CKY1fC8FNhBMN7l+N/XZsY8ZL7QmH8gqwq/qUt
-         +eQvKiqCvq38Cyh+FoAXmvKbvNZF5UAreUQ/lQL6scCzjKYl/1wx2UDU1KR9VETWyRk8
-         CMen7ftSYdKgOxQM36o2YO0GklrsAW7Ksx9azknPjkk9vhQUrQDVhi2m97IqTHeMdBrw
-         xKwD/A23YfNoyyGqeMMzWPvtcG7Ufjk4FwqJRev4FlB8U/UokbtyYprMmLdNPDCUsG2h
-         4cRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796746532; x=1797351332;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7mrgPGTjl36iHVLTROmWsLlbkScvcpiR6x1AuvUEo9k=;
-        b=uEvUBj2rAADN8bSHrvk0KxST28JHU0Nzzcg+ZM+4xJs+/XIX3ZauloTAPE/+vD67/y
-         BwW4mutrhcmyDd+RaUXDe1eLBop2p4im0My1Vy89tqctDLh/FnS7T8rSScmUjqX6oqcL
-         bhCo1wNhaMMCr4dT4aBwcBkzoWF/HYzmt5J/et4St/vczeCQJi7nijK/+3MuGY22vNE/
-         JMd/RWYl3MNzzvNPHXmy1m2hsO8yLpr+2C+r68H2jpwF/HUeE2ktxLibUTEwZF7MghgH
-         x34i60LnkCozuZYiO0HKRSe3xcOPKwj1/EanKhEFJmJpXO1QbXgJNzgLJPMjBC27rFRo
-         y0nQ==
-X-Forwarded-Encrypted: i=1; AL+hErEdleEcaB7AodKCg5jfYzWHHVwTLE7LSosgPnwkMGjMHjocgOwNhhX4Gej2WECci6+d0z3ufyB5qerQj7Dz6g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/I+ESiPRPnBB6PXbsJktdLlGrcf/wIeT8dxq13jn8STRkZmC4z
-	Vb9JPYSrgXQilrCvCLcxAYUy5BFm7jbbn0XBsAJjVf2MU+Nw3XFgips=
-X-Gm-Gg: AZFdTZeX7o02qAEDWffJey9QVRzjq4wVa2Jm7le9cUVZiUOv3o4KZ0OXG4Z9jIKI5Uw
-	RVhSsAQifXD5A9r00jS339rqu9Pa4mek54t3GWqmIacg5QmwUnLJ6D2JmiREtMa+/QO5g/GtUR5
-	zVuhnHnw4hWaiJJLzrd+e8s5z4CNScnMrW+KKgLk8jZKmTQN1213L2PR7HdOQGqYuA22dy0E83H
-	A9iZXu9UgaR0fTCAr3IXyeFGHw7UPnHWiO3sYnglWmdf33alVxSrI+i8H0Nd9xFJzGViuB8dd91
-	YmAWm4pVyHuULuKz1WvNqHIetE7boBkxfo8UYUDTGhLAnXerxJoT5yaiK5Q0wfpSwemsf0Easrj
-	ifSJf4WOD0e9pJxb3QuChB0TVew7fpAS9AUvufCT/nABDMu6uDLNeJEjddIFtglCE4K+hwoj+Oh
-	MHDH7ywKlCPdiulLqwKMkTai/bMpSvN2pozNAQp6n4jU/f8P8lI4vKJWoZTBnT9Vrp/ZHhilLFt
-	mISKVnV2hVFt8WmxoPc0W62//oFwYieAqkKn8y0O1NnUKQ7tgYN8AOKRfzE0mSleligRfGCmWh2
-	9lNsXrRXIbH9PdFq6u/RWfSpLkwYvivAch3Lq6xwVbJC9+bp5qcdcm6A85f3v5WIrj+KpQeDwwh
-	0k6FB7R6+fIhPuqJFrvzkHY6V
-X-Received: by 2002:a05:701b:231b:b0:1b2:67f9:43cb with SMTP id a92af1059eb24-1b5f3859a6cmr2655473c88.17.1796746531845;
-        Tue, 08 Dec 2026 08:15:31 -0800 (PST)
-Received: from localhost ([186.158.238.108])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm43578189c88.15.2026.12.08.08.15.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:15:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZoGkK7J/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Sp0G4ywfb56py1M0LouqmrK33C+T2WdInvPNIeHKF9qgVjlhPGDGS+mHEjD11bFuLxGm761qQIZqGAQMMzKpeUJkwZFqGIM7eSEVOmOLPAjM5r/G4e4Weg9oLtg+6vzUT7rGhJ0NPbRtv0hteJ0NdqpV83Qgu+Ajn7a4ku6EnFWIJ7WU5OXaSmwS8NHCxBmA16tnTsBpP0Sw9e4i1hT+LqKOUb+ZbyJuzXUQcTZ2sEbNLx8OA/siQRWstZvCaCElhmbKyLslrtMnGT7ig6gzNs1yLkNwx7cyJqMa1v0kHu3wr4rbsFA6JYzpU0E7DRok26SSqz4ZK370jU0C9Esx4w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1NfqBJF/2WIEzDqx17pgXbHsYSUXVuJ1vOgwXWmveIE=;
+ b=WCWojFpphuMX3SUaOWfmAZWki8VPn1/Evz6Mq77FWOXTGIkE+u0BC6XOGV5HSzZpIOgzKS/ZS7nZ2TRorPQNGxwPxGkLH4EVVGNjArkmeqeKKMwkSeuATqy2mI6bovQfjwkoLrtMlIJfSDBNvPEoTiDDDheDQzqRLptJEUNT/z3JRnk7pR3T5mhProv/Y3/dWCJ71WZQKxk3wBl8ERZ+//I27wqtQI4e8vRQTs0mwyddmoO8RKNw48lH2nCTvrarWFiqcLzIiXLB5vNhUejf/15K6LsqRHMkfs9AxbOnX8OSIU2mKsWWJd2uFM4S9U8AHZli+e5bcN7kYyRoR8ysbw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1NfqBJF/2WIEzDqx17pgXbHsYSUXVuJ1vOgwXWmveIE=;
+ b=ZoGkK7J/u82XRGClD5dHqx/NTnzooh1+kMknXn52vsOXiQ2uL/wYtgpdsoc8dPjc5Xj6Cj6Sn7dAmzmi7ydVPPro1Z4/Tb3Ryt3Gg6VjDm76KcOr/WdZFsLLrKS+0TyVj09FcgSMdSdZtLx88hb7VnirWCfIk5ZlApRrt6s9Egt+YF+xTXDddXPvq9o2C8fl1NCLH9gkJxrPWrQRptDu7fJXCH98YafGJvHTYThJs0tpddEFvZ7sL4yhzEsKjbEQ6Z2BiabaznbeioXfYJfbwc8oUlf9JGjkiEbRdLDclvYg8NNJnjK7+4axxFu4azz/g+31kVE1t9KjN1CMQ28R8w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
+ by LV0PR12MB243158.namprd12.prod.outlook.com (2603:10b6:408:3fc::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 16:16:08 +0000
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59%2]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 16:16:07 +0000
+Date: Tue, 8 Dec 2026 11:16:04 -0500
+From: Yury Norov <ynorov@nvidia.com>
+To: Alexandre Courbot <acourbot@nvidia.com>
+Cc: Boming Kong <michaelkongboming@gmail.com>,
+	rust-for-linux@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net,
+	Danilo Krummrich <dakr@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>, Yury Norov <yury.norov@gmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Jens Axboe <axboe@kernel.dk>, nova-gpu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v2] rust: bitfield: implement compile-time bitfield!
+ overlap check
+Message-ID: <axgtRAuj74s18vxn@yury>
+References: <20261204034830.117532-1-michaelkongboming@gmail.com>
+ <axQVXbwbR-U8aMIp@yury>
+ <CAPmuOwBgk9Nkvxw=oHfr9zXwzS3NWSNvSM6_5G-Q9Ji6w6D2uQ@mail.gmail.com>
+ <DNFF0QTH8LDF.19U1486HZMO7R@nvidia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNFF0QTH8LDF.19U1486HZMO7R@nvidia.com>
+X-ClientProxiedBy: BY5PR03CA0008.namprd03.prod.outlook.com
+ (2603:10b6:a03:1e0::18) To SN6PR12MB2814.namprd12.prod.outlook.com
+ (2603:10b6:805:72::33)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -88,202 +115,139 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 13:15:26 -0300
-Message-Id: <DNFHHJ607RXV.155FQVKFOTYCI@gmail.com>
-From: =?utf-8?q?Nicol=C3=A1s_Antinori?= <nico.antinori.7@gmail.com>
-To: =?utf-8?q?Nicol=C3=A1s_Antinori?= <nico.antinori.7@gmail.com>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>
-Cc: "Alexandre Courbot" <acourbot@nvidia.com>, "Alice Ryhl"
- <aliceryhl@google.com>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Benno
- Lossin" <lossin@kernel.org>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Boqun Feng" <boqun@kernel.org>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Tamir Duberstein"
- <tamird@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- <k@chaosmail.tech>, <asahi@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>
-Subject: Re: [RFC PATCH 0/2] add platform device registration abstractions
-X-Mailer: aerc 0.20.0
-References: <cover.1796745115.git.nico.antinori.7@gmail.com>
-In-Reply-To: <cover.1796745115.git.nico.antinori.7@gmail.com>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|LV0PR12MB243158:EE_
+X-MS-Office365-Filtering-Correlation-Id: a1474a01-4e09-4191-dc84-08df554690a6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|10070799003|4143699003|11063799006|261009223027099003|261021121427099003|22082099003|18002099003|56012099006|261102123227099003|261026140227099003|261022075727099003|261028144727099003|261026121527099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	Akw1jwrFQrJd0k1vfsSZNMXjTGpewFOCtlxFurn/XWVsdOvtwLYDPJGEGWt0IssAryBHG8w8WRHTvLTm7zbCCIOdSGxbnqHDCZ49XUrBbKzeSrZAtLX0Iv2pa9oKJMgSplYFym+gyGHzYYnOqHM9ZbpfLrWchE/07ZvZFByyqvrFCisv+7pi4p1wHPpOlnRblKYLwzWYg3/OQ6aqoV6UN1MjrXuxepqw1zxU5KhZpQyIBundYIgVhmllbKo6lw8Zf8Dh8jwHvJvBrwnor0rRHAFn9Sg3enstL5/RrMHMkj6gRDD9iWyRBeB8SD07Zqftc6km3Wv05nvNfp2v/agKyMZTG2XtcVjnBJal6pkeX9v6UKOHXw3feDO68L210yxJ/jFLaxYgjrgXPlk7cnuvqxo9LV/4AxpNWEiTUrryygVzpqgIOScL+ExBnhWUJUwl8toPNZRsKc/SnilNy98qshjtYNHCn9x7J7ZCo3kvRq0XRU9VRIyyQjANhG7UB5GH+YzI7KLZTjbwwNNQu3kZnsl/87dV68XsWuaYmirHdCxdcSZBN8DqOtSTwHnMCoGdl2WChyjqaY+sxHEk+6gHKCbwbT5LD9eMINduJ0gTmtUY1y+y5MMayW0Ulwm3++SrMlxMmx4npCtPxGQWFDgkY8YvCU8rPDEgRiiPwrbdcF0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(10070799003)(4143699003)(11063799006)(261009223027099003)(261021121427099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026140227099003)(261022075727099003)(261028144727099003)(261026121527099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?MpC07Rtj3eafpJosafklbB+Uf5GLFKrHYTZsQ8EM8W3qUfieReVSYT33nV3U?=
+ =?us-ascii?Q?Wx3e0OkZMZy6I2iX65nOEmYm5AE9uvL0X6YngW6P10W4rjOkrDlt2VD3+gzs?=
+ =?us-ascii?Q?Qegrk4dfwmvbiwLr2krPS5X+NpTGPr7IMuITzrSesCBdSd54J523aja4PSbL?=
+ =?us-ascii?Q?okUBphEVi0vEShW90Yf7rLQuf70BRc97KqcVeSMWd1cNuSNCr4u3Bza7jqv6?=
+ =?us-ascii?Q?zE/WBRA0CHey1Emlp8I17kT772nH5JLXJP6ir8Vm9PCdBt38P2kdpAh4aK3u?=
+ =?us-ascii?Q?q1Tj7DrQmo8DY+dsL/f4XuBPmsVGULYMjiJdh3mR1NvTwilYtqmaowlgMDz3?=
+ =?us-ascii?Q?vFgXMBhJ9o/dudgx324sJlspqLe4rXV28/FgyRmmzJma3Dw5GbC8iK2lJR7v?=
+ =?us-ascii?Q?B8Uzz6jxhQ++nZDs0ict5BMJcmF28KVUw01Y9n8ws9Q3CwllBByVSz+Fr7vN?=
+ =?us-ascii?Q?gm4G1+wHSguFciHwz+mbOrIDf3smp3mdaHGjXZAYvTnctMbhFkkr3IuFBUC5?=
+ =?us-ascii?Q?lbaDVirN+ZM3BVh9Zg5DJQnCqYlDILgfZ4dUhl99FwLPrLse8GL4ptOZQJVN?=
+ =?us-ascii?Q?hCPlrUvA1vKXY6Vj8YQSMvR8x6rS7/6/DDt4seJnjho1w6ryUU90ZOAPywBy?=
+ =?us-ascii?Q?pk0jtHsYK2VsiDApBrkcguEIJFhkOSABx+y7cOR9sb1QLasiHyW2oZmpCasP?=
+ =?us-ascii?Q?nzEBQxC3AmPJtnGYp8vImtiOrUnHHa+0uG6n61MUqciSrdhEDKhQ1lwgMwFm?=
+ =?us-ascii?Q?mw26hBrllav8J+qcMT7Pb6QCz6YVWDteWi/iQyA7aQcqfl7tuhijwNNf3dHB?=
+ =?us-ascii?Q?NGWuWvCMA08q9kw20T++fr9CDeuwxVv5MDIPMZptMkqY8Ta5a0VFQ7G05+VL?=
+ =?us-ascii?Q?bG3IRxk1wgbusIiam1Ztf43hHZUhoJDt1rub8EREFVUnr6uVA6Bxi2XCgLSF?=
+ =?us-ascii?Q?2P68c5VTryhykDiIUJqcy4aJd8/m22+WUpSAzO1x6R7XjJT6ZRAED3SlhMFz?=
+ =?us-ascii?Q?5nTYvxUGFOdLYZlOx2cxQ4DKBp60MicFvmyKOAMp4GSAAa7C3HcLEIBZwN9I?=
+ =?us-ascii?Q?1XFFbRIs/ibTgyofFBpUR7mp9RcRgJ5Q6sVEr1aNjB0qWEEBPipNwHBq00k3?=
+ =?us-ascii?Q?N0f9ynyVCp5ggd5TF55BSKh6/zWhNxCE3NbrPs6TkFPonXbmmCrQjZLVFkXv?=
+ =?us-ascii?Q?6NFpH5gHFM34l14+GIaaxRoTVyh87BwBWfcImlZoAdzyaA+wL767QAScfohq?=
+ =?us-ascii?Q?5ML4aWp5pVysnTyIKPimGFOlcaoal6g0uIFQIXfLTG7HG2x18e4lHbYsoYzw?=
+ =?us-ascii?Q?WzEAGw7SN7Pjh4USOVgPR3XbqmaS7ardzsEorOMV5Gy8a433vkbhazIRDzYs?=
+ =?us-ascii?Q?EmeUDC8ne6oEiWdm/mTOsu3WOtRNZApDuM+NJZc8ZVbe6gvv8xCejVL5mi8u?=
+ =?us-ascii?Q?QOP8BHa9Cr43AF1Hmqmn+/v1duMyQ53qughB1tXZDBpoun5N+nRz2LK+m1f2?=
+ =?us-ascii?Q?wac/un/hhXGOGNtn6SW6smcQcKI6An10uLbl/T9LxllTvgRC8kdQ38NfzqY3?=
+ =?us-ascii?Q?/cGUgSjw170si2azin7vp9ozzO+D0Wdwu5RpTyyvY7K50ggfclzzKXfwupT1?=
+ =?us-ascii?Q?XdiT/ayDEFshR3L8GKKntJU9v3/HYOYPoS3iATPyKJcyv/+43ZlnPhYsu+/r?=
+ =?us-ascii?Q?2zOUikFvdnQj+TPswmDxXIWm3wAY1cT6DyIGeSPfJUId7mIr4w0AFq3y5fqG?=
+ =?us-ascii?Q?+25Rg1ky7zL4ldfjxnBdVQ645oIjD+y27HYTzkSARYI4m1SgKh50?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a1474a01-4e09-4191-dc84-08df554690a6
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:16:07.7147
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +AMVj3coo6T0sAYZCSxqYpolvHo7WfHBGCkiOyOr7mgNI5RA5ap0B519+pro0sGjY8BDrry3LhhTqAa0U0a3Jg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB243158
 
-On Tue Dec 8, 2026 at 1:09 PM -03, Nicol=C3=A1s Antinori wrote:
-> The implementation was tested with a mock module and devices an in the
-> Asahi tree as well with a M3 MBP. I will reply to this message with the
-> code of the mock module and the logs to keep the cover letter concise.
+On Tue, Dec 08, 2026 at 11:19:28PM +0900, Alexandre Courbot wrote:
+> On Sun Dec 6, 2026 at 1:42 PM JST, Boming Kong wrote:
+> > (Resend due to html message)
+> >> Unfortunately you ignored my comment in v1. Repeating it here.
+> >>
+> >> This is not overlap, this is embedding, and it should not require any
+> >> annotation. If it's overlapping like
+> >>
+> >>           53:8    table_frame_sys => Pfn;
+> >>           32:0    table_frame_vid => Pfn;
+> >>
+> >> then yes, it may need stricter rules.
+> >
+> > Sorry for not addressing your comment from the v1 thread. I agree that
+> > it is more reasonable to exempt embedding from the check, and will do
+> > so in v3.
+> >
+> > Regarding the choice between #[overlapping] and the #[overlaps: foo,
+> > bar, baz] syntax you suggested in v1 thread, I'd prefer to keep the
+> > simpler `#[overlapping]` for now. There's no place in the current
+> > kernel tree that has real overlapping fields(the one in
+> > mm/pagetable/ver2.rs is embedding), so I would keep the syntax simple
+> > and extend it when a real need for it appears in future.
+> >
+> > I will also add documentation in v3 documenting the difference between
+> > embedding and overlapping.
+> >
+> > Alexandre, Gary: please let me know if you disagree with exempting
+> > embedding, otherwise I'll send v3 in a few days.
+> 
+> I understand Yury's argument, but I still think that both embedding and
+> overlapping should require tagging. The reason for introducing tagging
+> is people making mistakes when writing bitfields; embeddings are not
+> more protected than overlaps in that respect. Say you want to write:
+> 
+>   15:8   high;
+>   7:0    low;
+> 
+> And inadvertently input `0` instead of `8`:
+> 
+>   15:0   high;
+>   7:0    low;
+> 
+> ... and you have an unwanted embedding that goes unnoticed.
+> 
+> There is also the fact that 1-bit fields are very common, and for these
+> every overlap is also an embedding, so that's another class of mistakes
+> we would not detect.
+> 
+> In practice, we currently have 2 structs with embeddings out of 234
+> bitfields/registers in the code, and zero pure overlaps. This says that
+> embeddings are actually not common, and that if we don't take them into
+> account then the proposed `#[overlapping]` tag would have no user in the
+> tree.
+> 
+> So I don't see the benefit of distinguishing between embedding and
+> overlap and think we should detect both the same way.
 
-Tested on a Raspberry Pi b3+. Here are the logs (I added some prints in
-the Drop implementation of Registration that are not present in the
-series, also removed timestamps from dmesg):
+2 out of 234 is roughly 1%, which is a lot.
 
-$ sudo modprobe ./test_subdevices.ko
-rust_platform_subdevice_parent rust_platform_subdevice_parent.2.auto: paren=
-t probe
-rust_platform_subdevice_child rust_platform_subdevice_child.3.auto: child p=
-robe with Some(ChildDeviceData { _channel: 1, _endpoint: 11 })
-rust_platform_subdevice_child rust_platform_subdevice_child.4.auto: child p=
-robe with Some(ChildDeviceData { _channel: 2, _endpoint: 12 })
-rust_platform_subdevice_child rust_platform_subdevice_child.5.auto: child p=
-robe with Some(ChildDeviceData { _channel: 3, _endpoint: 13 })
-rust_platform_subdevice_parent rust_platform_subdevice_parent.2.auto: finis=
-hed parent probe
+I'm totally fine if you implement that on register level. Doing that
+on bitfield level is simply over-restrictive.
 
-$ echo -n "rust_platform_subdevice_child.3.auto" | sudo tee /sys/bus/platfo=
-rm/devices/rust_platform_subdevice_child.3.auto/driver/unbind
-rust_platform_subdevice_child rust_platform_subdevice_child.3.auto: rust_pl=
-atform_subdevice_test: child unbind with Some(ChildDeviceData { _channel: 1=
-, _endpoint: 11 })
+That said...
 
-$ sudo rmmod test_subdevices
-rust_platform_subdevice_parent rust_platform_subdevice_parent.2.auto: rust_=
-platform_subdevice_test: parent unbind
-platform rust_platform_subdevice_child.3.auto: Unregistering...
-rust_kernel: Unregistered device
-rust_platform_subdevice_child rust_platform_subdevice_child.4.auto: Unregis=
-tering...
-rust_platform_subdevice_child rust_platform_subdevice_child.4.auto: rust_pl=
-atform_subdevice_test: child unbind with Some(ChildDeviceData { _channel: 2=
-, _endpoint: 12 })
-rust_kernel: Unregistered device
-rust_platform_subdevice_child rust_platform_subdevice_child.5.auto: Unregis=
-tering...
-rust_platform_subdevice_child rust_platform_subdevice_child.5.auto: rust_pl=
-atform_subdevice_test: child unbind with Some(ChildDeviceData { _channel: 3=
-, _endpoint: 13 })
-rust_kernel: Unregistered device
-platform rust_platform_subdevice_parent.2.auto: Unregistering...
-rust_kernel: Unregistered device
+There's at least one in-kernel example of overlapping fields in the
+NOUVEAU driver:
 
-And the code:
+ #define NVC36F_MEM_OP_C_TLB_INVALIDATE_PDB_ADDR_LO                       31:12  // only relevant if PDB_ONE
+ #define NVC36F_MEM_OP_C_ACCESS_COUNTER_CLR_TARGETED_NOTIFY_TAG            19:0
 
-use kernel::{
-    device::Core,
-    driver,
-    platform::{self, Child, PlatformDeviceId, PlatformDeviceInfo, Registrat=
-ion, Root},
-    prelude::*,
-};
+And much more in non-gpu code. My AI found over 75K in-tree examples,
+which is 1.06% of the individual bitfields covered by the scan.
 
-const PARENT_DRIVER_NAME: &CStr =3D c"rust_platform_subdevice_parent";
-const CHILD_DRIVER_NAME: &CStr =3D c"rust_platform_subdevice_child";
+For the hardware register described with GENMASK(), the number of
+non-disjoint cases is over 7K, or 0.39%. In C (structures + unions),
+57% of structures have overlapping: 12,669 of 22,163.
 
-#[allow(missing_docs)]
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-#[repr(C)]
-pub struct ChildDeviceData {
-    pub _channel: u32,
-    pub _endpoint: u8,
-}
-
-struct ChildDriver;
-
-impl platform::Driver for ChildDriver {
-    type IdInfo =3D ();
-    type Data<'bound> =3D ();
-
-    fn probe<'bound>(
-        pdev: &'bound platform::Device<Core<'_>>,
-        _id_info: Option<&'bound Self::IdInfo>,
-    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-        // SAFETY: Registered as `ChildDeviceData` in the parent
-        let data =3D unsafe { pdev.platform_data::<ChildDeviceData>() };
-        dev_info!(pdev, "child probe with {data:?}\n");
-        Ok(())
-    }
-
-    fn unbind<'bound>(pdev: &'bound platform::Device<Core<'_>>, _this: Pin<=
-&Self::Data<'bound>>) {
-        // SAFETY: Registered as `ChildDeviceData` in the parent
-        let data =3D unsafe { pdev.platform_data::<ChildDeviceData>() };
-        dev_info!(
-            pdev,
-            "rust_platform_subdevice_test: child unbind with {data:?}\n"
-        );
-    }
-}
-
-struct ParentDriver {
-    _children: KVec<platform::Registration>,
-}
-
-impl platform::Driver for ParentDriver {
-    type IdInfo =3D ();
-    type Data<'bound> =3D Self;
-
-    fn probe<'bound>(
-        pdev: &'bound platform::Device<Core<'_>>,
-        _id_info: Option<&'bound Self::IdInfo>,
-    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-        dev_info!(pdev, "parent probe\n");
-        let mut children =3D KVec::new();
-        for i in 1..=3D3 {
-            let data =3D ChildDeviceData {
-                _channel: i,
-                _endpoint: (i + 10) as u8,
-            };
-            let info =3D PlatformDeviceInfo::<'_, Child<'_, _>>::new(
-                CHILD_DRIVER_NAME,
-                PlatformDeviceId::Auto,
-                pdev.as_ref(),
-            )
-            .set_data(&data);
-            children.push(Registration::try_new_full(info)?, GFP_KERNEL)?;
-        }
-        dev_info!(pdev, "finished parent probe\n");
-        Ok(ParentDriver {
-            _children: children,
-        })
-    }
-    fn unbind<'bound>(pdev: &'bound platform::Device<Core<'_>>, _this: Pin<=
-&Self::Data<'bound>>) {
-        dev_info!(pdev, "rust_platform_subdevice_test: parent unbind\n");
-    }
-}
-
-struct SampleModule {
-    _parent_driver: Pin<KBox<driver::Registration<platform::Adapter<ParentD=
-river>>>>,
-    _child_driver: Pin<KBox<driver::Registration<platform::Adapter<ChildDri=
-ver>>>>,
-    _parent_device: platform::Registration,
-}
-
-impl kernel::Module for SampleModule {
-    fn init(module: &'static ThisModule) -> Result<Self> {
-        let child_driver =3D KBox::pin_init(
-            driver::Registration::<platform::Adapter<ChildDriver>>::new(CHI=
-LD_DRIVER_NAME, module),
-            GFP_KERNEL,
-        )?;
-
-        let parent_driver =3D KBox::pin_init(
-            driver::Registration::<platform::Adapter<ParentDriver>>::new(
-                PARENT_DRIVER_NAME,
-                module,
-            ),
-            GFP_KERNEL,
-        )?;
-
-        let info =3D PlatformDeviceInfo::<'_, Root>::new(PARENT_DRIVER_NAME=
-, PlatformDeviceId::Auto);
-        let parent_reg =3D platform::Registration::try_new_full(info)?;
-
-        Ok(Self {
-            _parent_driver: parent_driver,
-            _child_driver: child_driver,
-            _parent_device: parent_reg,
-        })
-    }
-}
-
-module! {
-    type: SampleModule,
-    name: "rust_platform_subdevice_test",
-    authors: ["Nicolas Antinori"],
-    description: "Rust platform subdevice registration sample",
-    license: "GPL",
-}
-
+Thanks,
+Yury
