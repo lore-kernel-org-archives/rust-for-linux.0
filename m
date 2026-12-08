@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739073;
-	b=EbjBK1MyIVfpGsnpIwq6OWLxBM8Nz2gfACYDML27+GU2maAmv3XcceEuJWdGMLhe3MMh
-	 f1nV37PPwDoPCs4DJCbUexHkT91uKVnt3Wao119lewvThNeYTmamOCASSshSUDcCzuVRb
-	 smNmp9BhmLwVCKJlNqIYW0/j+OKGtDFymnp+QvFhRT011EM9J6OLd95Fw1RrkBMVL6y1Q
-	 Lm2KXP4Pb47lrVLzDzjuOtQyuf6rrJ/wm9K049S+PQkAb0gKYqMmUZjpr7UoWAGOlPXaE
-	 dbhsEB0QAm1ZBJY7UCgrT+8Pg3TynLr2XOeGNs4KlpQheXKdGaphDqGbd76OB172pnw==
+	t=1796739081;
+	b=kialqafHKUUFALQWh5ty99GVRoVUUhy3Io+c6t37XvzS4rX/011j1NavQN0Ny2QU01V5
+	 n/00m5jnwUU37G++R1g4qQlZTXLlcFRPMFSbDvca9pQFRmDsbQ+X2kosSll4AvFulYivJ
+	 qxXWDED/NnlA45aPsCUOI/UWNT266yJnsII3PQXdbF1N54WVgwZc47h+eMvBqHTm9NYIt
+	 LLWWhh6MHphIE2cUjfo0BA151ZNFIiFivZ9ix9lmpIY6tsOqY8IRnwWJ6fIF9cl08pKW9
+	 Z2sdDqNX6/fTgCpO5rOZE4iLU0lDeqKQUESjakG5CssncUDC0bB7PQeoN+N1tEbkpdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739073;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=WyNxLrgR8HTQG2MA86h24rFp/Yh/ld1rByEILXdLX80=;
-	b=LuPz5k12Un5tupfyBIU3TzsJEk4GJ4suM6UeR6Py8sdXEQn+ggEnn/DD7LnNHs3LZ41L
-	 xb2DxkhLEzF5nzSdI8whbPlK6Ur/wgJyiUtu4JCqMBqL/ctc8fV9YsdvSL0lkzbFx+Z1O
-	 dqcHGdUpK0Xoa28hTXVsZnp+VN03iazdvVsfvyxbft421LimtXrJzVpnygd/uepSdbObO
-	 +haSAQt9+mIcFu45cNePoSi61WDIuPrjkydSTm7X1K76dBFvfYJoClyM+Aa4tq8/xgTky
-	 97Tf5MzYJJ6AXvaV3TRCXMXAthVk1fRw7aq+C3V2JmItYsjniqgeFsoa9fQNHlM4Nsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739081;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=huRmKbvThL8XuifoWb2nvZIpPE7dBH14IfpdtBs2/bo=;
+	b=MBftXOu2gTj0GgkhU1xqa46Afg0M4kWH+S5ZC2XkuoofasTTQFAelANRFN5fE0SvoIGd
+	 +JHGG+1z0dwMO8Qeew0Jpg9xW/XzfGHLTZnv0ykXnMarUgk13Ge8dLfMLqIc0DfMx4w3t
+	 3I4LtgO4TvLGnD45h6xB5XqeQyBLFHn4ICMvTClbPVkOojkLzNNqlETYy8q/ogczB0nKy
+	 UuYSbSonIi8vsIL4feytiX+dgIX/LzZW9cudf2buuxZ53X2qGSHWFpVd67qJUHyejTj5x
+	 E63EZrQ1h5lDlUE44c4KUsAlCRVlHyIxs+pCSUThmq2kKO0wZX2xmwkv2ilCUCVbPaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eB3e15b/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rt2NgIG5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500AA606A682;
-	Tue,  8 Dec 2026 14:11:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60603606A339;
+	Tue,  8 Dec 2026 14:11:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eB3e15b/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ED371F0092B;
-	Tue,  8 Dec 2026 14:11:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rt2NgIG5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A25E01F0092B;
+	Tue,  8 Dec 2026 14:11:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796739072;
-	bh=WyNxLrgR8HTQG2MA86h24rFp/Yh/ld1rByEILXdLX80=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=eB3e15b/iOFOwINlnxjx1oaYJCyuEBQvMjthstXR6VNSKBAWOhES52Pv1b8iLATsF
-	 OZnzpFu91nJUdIuSvjHLK2vv3XrfVqszJncl9trE0+onV1IVIh5nuzZ75cdhjN8STS
-	 ERzyt+WUNaeBAjTAgtYox5v8DBDiSgvJAcR7JCqS2Xorh6YSFWDXvfDGrtShbQAyj9
-	 jRP7LNR5sH2jKRgfETd/12apOyB9Besen7VK1WDNtjgkXM4IcQGhiU9ie2fV5sqGzv
-	 LCrX103PdoLVkcWn3wfSIdb7Ks3GmWzOn894WsPeL/uFLaAov5QAxZXsSuTHfWd8/X
-	 5hmbyFCytPfnA==
+	s=k20260515; t=1796739081;
+	bh=huRmKbvThL8XuifoWb2nvZIpPE7dBH14IfpdtBs2/bo=;
+	h=From:Subject:Date:To:Cc;
+	b=Rt2NgIG5a9jI/AguZKOQJCg2F9zvQISmdIEoo3diRtMhr+AvhbjgV8mlE6Lb41ga5
+	 2IOabhkeVwQhUY1FcsNoVVMzel3XaropjDC8JKuCs/Pn+yXtkjEUU4bjahTCkR084Z
+	 5PI5raUSWjf2otRRpTZGJ/a6K0PHHYnmAr1JRvZ7CvjJVqmWLbPNX//g+YmTcLdjn9
+	 MDgr+0kE8N6pTonto4mlmEfTrBWhIvtMzkZsKSAMS608l/pOf4C6zHQBFqTMziX1w8
+	 6Zl+eAim65gQTLPnSpHwDa9WrvPHvTdMFx4cjf9+D4u7hzTXQqWIQxTiDS1ZKUMhVH
+	 m3AMrwy3iF9Wg==
 From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Tue, 08 Dec 2026 15:10:57 +0100
-Subject: [PATCH v4 2/2] rust: impl_flags: add bitwise operations with the
- underlying type
+Subject: [PATCH v4 0/2] rust: impl_flags: add convenience functions
+Date: Tue, 08 Dec 2026 15:10:55 +0100
+Message-Id: <20261208-impl-flags-additions-v4-0-e4590231cbd4@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -55,9 +55,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-impl-flags-additions-v4-2-e4590231cbd4@kernel.org>
-References: <20261208-impl-flags-additions-v4-0-e4590231cbd4@kernel.org>
-In-Reply-To: <20261208-impl-flags-additions-v4-0-e4590231cbd4@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAO8PGGsC/33PTW7DIBAF4KtYrEvEjPlxvOo9qiwMBgfVxgk4q
+ FXku5c6VZuqSpdvxHxvuJJko7eJtNWVRJt98nMogT9VxBy7MFjq+5IJMpQMQVA/nUbqxm5ItOt
+ 7v5T3ibKaM+eM7oTek7J6itb5t419OdxytOdL0ZfbkOguWWrmafJLW2W14zQaIPetbfXVifedP
+ gQbqZGwV1yj0tC0uSafHUefljm+bz/JsJX8f3QGyqgUdWMapxsO5vnVxmDH3RyHTcz4o0j2SMG
+ isB4VcnRcMv1Hqb8VgIdKXRShQRkGBjWIX8q6rh/QtwC+qQEAAA==
+X-Change-ID: 20260215-impl-flags-additions-0340ffcba5b9
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
  Gary Guo <gary@garyguo.net>, 
  =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
@@ -71,115 +74,103 @@ To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
 Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
  dri-devel@lists.freedesktop.org, Andreas Hindborg <a.hindborg@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3125; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=oW/11c6+5KPv+jKNr/op6eBA30Lw1S8E5ae5LC7eqg4=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrGA/1VGwsEV+7SOdVs0vsfPz4HH6fmxFk99M6P
- 11JfZJkYJqJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxgP9QAKCRD6UCkIqsW9
- 0PfWEACTxn+WuBxOv6HACa3ElDKTDX8BJYumQ6xr12QoYbWbVC2N7DYNPIZe/EB+ddjdSSBkYrY
- x1BvbVD7BL47yWnKqj/4WEkwrqR4/bETZ9KP6nwfK4NjErdbggqex5u3x82at2TKCinasBkSPKE
- JC1Abri9sKh4Vl0XQosLm54o4qf7Yd93mCP3LMtp9S364MHFQMI/6UJeeJozLAk1cwNsaDEFoaN
- k6aavCt6CTgtcAhBqJHnS+AU1JRvakE5pmCYrxebqmJxH7PSimchQxvxtY59gd4Ia5S/iagyAgB
- a/GxA8lqndeGMH344NkNYH0ozOFyw6s+3YxbYpIxbkngxMBpHMpEhyNHObtb/GWlR9tyy5tjUAm
- /mVerhSxBXnXbDiNcOgL03az5EdAo4y9Q1VA5fe4DxlVSj9/mGl6F5aclaesufqOnHR7ZFpNQjb
- 0RBPviawRcmA2QCmrvrihXZO7b40nnewV3lmugXLbWLQuAv2coJMjRv9QcAQQplWquBKmfVgjLY
- i0iOmi1lvQd/kbF45HpMZA8PRcmvzjgDHfTLvlvYsZldw1WXU+AjZf7pEmfndez6e0puUL+I7sA
- WeyFQnQ2ruZsDMQYOmxE8f6Q4xR+LjcsFa9uunaEllv0PDYux0tPVixZs744czNJSpzHehg7pu3
- 3JwTyIYjyY0lmHQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3296; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=gnz4vZs3nL5i1HT+dHk74rmkSmk5YSau2dj1YALzC54=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrGA/w8aeY3heBPpLm9l69e3/NMLeA60LxXj5V3
+ p/UWFCddcmJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxgP8AAKCRD6UCkIqsW9
+ 0OOQD/9ddYWgmTu7/RdzMAFcrrIgVbdf0C5zWMMXA85J5Y/6z8zhTfrHdfcYSfrAGvHH0vepSG9
+ ksKQ82Xzi+SFGqFYoeNkQnBMLQWoG9Gp7KSAyppREjVX4RuGrPRF3S5UoaMN861OJCseuCgoawJ
+ gaRAPxRA8sE5J29JETOHuUhySzEPGW0c8UGZ84Az0kirhEMPs1ssRyDO2Og26jZ+Eg69X1/ytGg
+ bRZocXsBLRhHJvOCYKoFnpkzZLW5gBAosMlp9ORv2p6ibw/hgJut8dbuaR73/ZAvYro0Tv7+RkY
+ wDKEySFsZgfSLk2/fMg13UI5jvqBjL1vfJad8rzwb2qGoaE61o86ENq1hyqnIzpyNCG5v3vLlxk
+ tI+5MPFZSXTmsXxGIN3PVao2vcNLUCaEcbyGf6doofnnuW1WF1ZoypZxKY682BqZqOpArJir88S
+ 7/24IVID5pcewq50wIi3AbTDBmfNyuyCN9qUYvHtXiaUvqqJs/bMUhDvMLFREFFQJzCX82ZtSCU
+ HUKPY0g0gHOsDn16S5bU+Li9IdL0BaI4jU9+osfQUKWxrW5XBL4UNOuCsEbTJcaXZ+kkxBxUxjN
+ R/BT636BHGwIxzId4e9FcbzEqTQUnxlOVK9s1kb+3UbEDE0+br2750PFzzFIT/tgTQmBNT4EfAp
+ NnK4hG5CzVGu0sA==
 X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
  fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-Add bitwise or operations between the flag value enum and the underlying
-type, so a flag value can be combined directly into an integer field of a C
-struct.
+Add a few convenience functions that makes it easier to work with the
+`impl_flags` module and C APIs.
 
-Rust abstractions that configure a C struct assign to a raw integer field,
-often conditionally and from more than one place. The upcoming
-`block::mq::gen_disk` conversion declares a `Feature` enum with
-`impl_flags!` and folds individual flags into `queue_limits::features`.
-With only the `From` implementation from the previous patch, that reads:
+These conversion functions are useful when assigning flags to C structs in
+Rust abstractions:
 
-    let mut lim: bindings::queue_limits = pin_init::zeroed();
+  let mut lim = bindings::queue_limits::zeroed();
 
-    if self.rotational {
-        lim.features = Feature::Rotational.into();
-    }
+  if self.rotational {
+      lim.features = Feature::Rotational.into();
+  }
 
-    #[cfg(CONFIG_BLK_DEV_ZONED)]
-    if self.zoned {
-        lim.features |= u32::from(Feature::Zoned);
-    }
+  if self.write_cache {
+      lim.features |= Feature::WriteCache;
+  }
 
-    if self.write_cache {
-        lim.features |= u32::from(Feature::WriteCache);
-    }
+Or when providing flags from C to Rust:
 
-With this patch:
-
-    let mut lim: bindings::queue_limits = pin_init::zeroed();
-
-    if self.rotational {
-        lim.features = Feature::Rotational.into();
-    }
-
-    #[cfg(CONFIG_BLK_DEV_ZONED)]
-    if self.zoned {
-        lim.features |= Feature::Zoned;
-    }
-
-    if self.write_cache {
-        lim.features |= Feature::WriteCache;
-    }
-
-Note the asymmetry of the first assignment to the rest. The plain
-assignment can be written `Feature::Rotational.into()`, but the compound
-assignments cannot use `.into()`: `u32` implements both `BitOrAssign<u32>`
-and `BitOrAssign<&u32>`, so the target type of `.into()` is ambiguous and
-inference fails with E0283. Without these implementations, every compound
-assignment has to name the underlying type explicitly.
-
-An `as` cast is one way around that, but we try to avoid casts, and unlike
-`u32::from` it would keep compiling silently if the field type were
-widened.
-
-The other option is a container temporary: accumulate into a `Features`
-value using the operators the macro already generates, then assign
-`features.bits()` to the field at the end. This requires a new temporary
-per flag field we want to assign and clutters the code.
+  impl<T: Operations> RequestInner<T> {
+      pub fn flags(&self) -> Flags {
+          // SAFETY: By C API contract and type invariant, `cmd_flags` is valid for read
+          let flags = unsafe { (*self.0.get()).cmd_flags & !((1 << bindings::REQ_OP_BITS) - 1) };
+          Flags::try_from(flags).expect("Request should have valid flags")
+      }
+  }
 
 Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 ---
- rust/kernel/impl_flags.rs | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Changes in v4:
+- Return a dedicated error type, `UnknownFlags`, from the generated
+  `TryFrom` implementation instead of `EINVAL` (Gary).
+- Drop `#[doc(hidden)]` from the `impl_flags` module, so that
+  `UnknownFlags` is documented.
+- Link to v3: https://msgid.link/20261105-impl-flags-additions-v3-0-5b17c01c2b15@kernel.org
 
-diff --git a/rust/kernel/impl_flags.rs b/rust/kernel/impl_flags.rs
-index 016d9908a760..43bfd165ff14 100644
---- a/rust/kernel/impl_flags.rs
-+++ b/rust/kernel/impl_flags.rs
-@@ -309,6 +309,22 @@ fn not(self) -> Self::Output {
-             }
-         }
- 
-+        impl ::core::ops::BitOr<$flag> for $ty {
-+            type Output = Self;
-+
-+            #[inline]
-+            fn bitor(self, rhs: $flag) -> Self::Output {
-+                self | <$flag as Into<Self>>::into(rhs)
-+            }
-+        }
-+
-+        impl ::core::ops::BitOrAssign<$flag> for $ty {
-+            #[inline]
-+            fn bitor_assign(&mut self, rhs: $flag) {
-+                *self = *self | <$flag as Into<Self>>::into(rhs)
-+            }
-+        }
-+
-         impl $flags {
-             /// Returns an empty instance where no flags are set.
-             #[inline]
+Changes in v3:
+- Use `Self` instead of `$flags` in the `TryFrom` implementation (Miguel).
+- Drop the hand-written `TryFrom<u32> for VmMapFlags` in
+`drivers/gpu/drm/tyr`, which is equivalent to, and now conflicts with, the
+implementation generated by the macro. Without this, tyr fails to build
+with E0119.
+- Expand the commit message of patch 2 with a before-and-after
+  comparison of the `gen_disk` call site, the alternatives considered
+  (`as` cast, explicit `From`, container temporary), and the trade-off
+  of offering operators on the underlying type (Miguel, Gary).
+- Use `pin_init::zeroed()` instead of `core::mem::zeroed()` in the
+  patch 2 commit message example (Miguel).
+- Rebase on v7.4-rc1 and on v3 of the `bits()` prerequisite patch.
+- Link to v2: https://msgid.link/20260605-impl-flags-additions-v2-0-0d27242f460b@kernel.org
 
--- 
-2.54.0
+Changes in v2:
+- Use an `as` cast instead of `core::mem::transmute` in
+  `From<$flag> for $ty` (Miguel).
+- Replace the `match` in `TryFrom::try_from` with an early-return
+  `if` (Miguel)
+- Construct the result directly instead of via `transmute` in `try_from`
+  (Miguel).
+- Use `Self` in the new conversion impls (Miguel).
+- Mark `TryFrom::try_from` `#[inline]`.
+- Extend the rustdoc example to demonstrate both new conversion
+  impls (Miguel).
+- Link to v1: https://msgid.link/20260215-impl-flags-additions-v1-0-6538c8fb841c@kernel.org
+
+---
+Andreas Hindborg (2):
+      rust: impl_flags: add conversion functions
+      rust: impl_flags: add bitwise operations with the underlying type
+
+ drivers/gpu/drm/tyr/vm.rs | 13 --------
+ rust/kernel/impl_flags.rs | 82 ++++++++++++++++++++++++++++++++++++++++++++++-
+ rust/kernel/lib.rs        |  1 -
+ 3 files changed, 81 insertions(+), 15 deletions(-)
+---
+base-commit: bc71431221f5ba8bb33918399552636e059c2c45
+change-id: 20260215-impl-flags-additions-0340ffcba5b9
+prerequisite-change-id: 20260212-impl-flags-inner-c61974b27b18:v3
+prerequisite-patch-id: 4f477e1886497d4ba3898867e2765c7324b62ba4
+
+Best regards,
+--  
+Andreas Hindborg <a.hindborg@kernel.org>
 
 
