@@ -1,46 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759303;
-	b=E81G8mQu/8ooRr8pyIzHQgicfVt8VLvk5bcRznUpOpiKedFh9xRR+28hJ631vm9rO3cY
-	 Nwi6e5mBNg3HPOdbnsqHH1hKbkVIwuO88NcXCZOs1fkEeJgR/fjzy/8FFUq8Zl+pqLGaE
-	 LhbskYtBFSfmhmnh8erupI24E/CfLuGdN1bfz197KJYU1/89t1rQjSc+oFLbybHUr2Dc0
-	 lTdKmrl4EVWv639Lu4ZDpCKgUJFgN/nm4irecG5/8/gB4Ig1GBtOJmBPYfv+qXwR4N5II
-	 Pe0lFDV6xflbR12Fr9tkubIVHl8s+BNFCs7K/y3m2k7e3ZSHPF80IQDShUZlofQimdA==
+	t=1796759836;
+	b=UdjM1RZid6IGN0Zfhw8fGt8lX8sBXBEk22RsFifmiI1/+6uGvK/tlD3CovAsU1TT4CtJ
+	 u7ioRR/T4zW+X6pr4VnnW0bVMaiAVNtQCuYu4ou9mBiv6RKJWqXVrRQXk0w+Z72dO32/b
+	 OiZv8+rA//3vyuKOw2zn7/ndS6ifL4VaS41hl+HfMXxGY5GXDnWiOYdbRWChXiJb4igmM
+	 COb+U3U0wobgj6527b8vd9bNuPhBB5WVWlXjhscBi1aQtARnxVSQARUFUjgb4HdK5pfxQ
+	 pC1dBxdilQ0ckv7l5UZFpJnJ7NG+Aprxez0tLp0My0fb4oVlG2ZqRykBMir9MMYhsCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759303;
-	h=Received:DKIM-Signature:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:From:To:Cc:Subject;
-	bh=Rtkg9a5HrJCQmkomaoJ0yfh6LSk/4yj0SkLQ3FiKIZg=;
-	b=uLpA1LaNc9WQHfWI4LeCjJOEPiqppnmOWJBJ/hdzFY+WXZ57qVhzhgMXXEUWdNloB6W2
-	 A/KQXSxQOygHbBcveJnmhK5xbPCqYM3Lje5Zfw8y5VJzEaBrbUufYqnIhHjQqZvWU8Aoj
-	 Ehn99Mw19il2opWGKql2+C3ykEt2W84/Pou5KTLmrvY4W2mGL4cKkkLoZ3P4FLM73mRaO
-	 JUmuwrOAJIKwRPcl6gC/DHN43DHFWPFw1hJ7+lW/3IeIrtrpp3duvjAHnzobT1UHTD9eG
-	 m7aBMG+NV+StgygutCNI6BHes8xWxpSw2P73hTb5Zbi7Q7OXpbimngAmiyIuEwdY/vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759836;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
+	 In-Reply-To;
+	bh=CcKUl4FPako/ay9231lBx3k80cBHeAmUokiGO8WXoag=;
+	b=mOcaqObe+lDZIR/ed+Ly3MA6s70wAzote4/CR8+5r48bmkKgSuqtmUOfj6JIIWkx9izL
+	 U3Hum2aHCd5GsRh2J/GCfN4lCM2Hwe6C82ZlCFtf71seQWbB4tDs6yHmLRLUIpmesEvO/
+	 UjFTRzMBxMSrNBP/xbP1ElaY7slFrVWvn5w4RxqVvdFfLARjg3ZPQpeV67oz7oAJkFBSR
+	 jhGp3JH8gXlY8DEH4R9Bh/Fy82N6rNF2RBE1qqGSh4mB5YHhZaFvBvWV2IuuAYH4uLWGh
+	 Djh/7b5EWrwwpnGOphOhxjo1kITiOgrDftJExpQb1hNI7igAESozQybAwWYnkhGmfYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AlfdzzjB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvXQppuH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01AD2606A31D
-	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 19:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46DCF606A31D;
+	Tue,  8 Dec 2026 19:57:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AlfdzzjB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B20B11F0092B;
-	Tue,  8 Dec 2026 19:48:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvXQppuH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D46D1F0092B;
+	Tue,  8 Dec 2026 19:57:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759302;
-	bh=Rtkg9a5HrJCQmkomaoJ0yfh6LSk/4yj0SkLQ3FiKIZg=;
-	h=Date:From:To:Cc:Subject;
-	b=AlfdzzjBfLZ40crRtljtVxRcl0DHwa3W4kcjaHtmBup7Gv1d1KJAieUsuD7fFMk36
-	 jSKRjO4vbP0HhhxDftUUIHrwAW6gILZIuIXkkmDKqEAHy+Sca884/LoP/Gp4Am4zQA
-	 yLe26hUVy8aRm50b6UIFmnwZFQWzPrsAkOicvrZ2wrTS+YuvDR2CgQDXHgUc/2N+AP
-	 jsZcAa6HM7CLKc8exVUZxaHfwFz0F5wn7qLpsBanCOOMi3O0kVQ2kC1ZAuf2toYKGW
-	 wp7Dg6rnV8axeDPHCtg3Q43oa3Ju0PIdhESKtrcRQGMHsQTQPfwXchNKfhKwcQZWKC
-	 7amQdPU1R6Q2Q==
-Date: Tue, 08 Dec 2026 20:44:14 +0100
-Message-ID: <20261208204414.81a0c506c8904ad4@kernel.org>
+	s=k20260515; t=1796759835;
+	bh=CcKUl4FPako/ay9231lBx3k80cBHeAmUokiGO8WXoag=;
+	h=Date:From:Subject:Cc:To:References:In-Reply-To;
+	b=YvXQppuHM21EBipDBoPrdHs13wB1nbpy5us8BkrwL40zWZFr9akBv+skEyeaxqwCA
+	 FnEbAsd/IhpRRSwrQCH/DMKgSNCvJsiiTHDp+bMe6d+ovYoOePU6hcvcWcDhZFcG9A
+	 4ukyqvViTu9kFlaJ1a4n33PqeXZoZ3CtI7NUbs9RvLMBo1Cwtv8ZrPKqk4VE2jmBfo
+	 UByOx4o0EIYEZ6qs9Kh3Yg9xLL0XientgG3cRQLBK0yVUjqhXMzIBfeigdV/EOYS/J
+	 l7+7Db4jRF+fgkGRX/oFdVJVMMI0y+pHGKsVTyoXfMbgGHsNxmP1Z0rhNT4PxCXYEl
+	 D+rsVWNLAScEg==
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -49,55 +48,50 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Miguel Ojeda <ojeda@kernel.org>
-Cc: Tamir Duberstein <tamird@kernel.org>,
- rust-for-linux@vger.kernel.org
-Subject: [GIT PULL] Rust xarray for v7.5-rc1
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 20:57:09 +0100
+Message-Id: <DNFM7AMFETGP.1MGCJG38BFAA3@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v2] rust: bitfield: implement compile-time bitfield!
+ overlap check
+Cc: "Alexandre Courbot" <acourbot@nvidia.com>, "Boming Kong"
+ <michaelkongboming@gmail.com>, "Yury Norov" <ynorov@nvidia.com>,
+ <rust-for-linux@vger.kernel.org>, <ojeda@kernel.org>, <gary@garyguo.net>,
+ "Alice Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>,
+ "Simona Vetter" <simona@ffwll.ch>, "Yury Norov" <yury.norov@gmail.com>,
+ "Boqun Feng" <boqun@kernel.org>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Jakub Kicinski"
+ <kuba@kernel.org>, "Alex Deucher" <alexander.deucher@amd.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Jens Axboe" <axboe@kernel.dk>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>
+To: "Miguel Ojeda" <miguel.ojeda.sandonis@gmail.com>
+References: <20261204034830.117532-1-michaelkongboming@gmail.com>
+ <axQVXbwbR-U8aMIp@yury>
+ <CAPmuOwBgk9Nkvxw=oHfr9zXwzS3NWSNvSM6_5G-Q9Ji6w6D2uQ@mail.gmail.com>
+ <DNFF0QTH8LDF.19U1486HZMO7R@nvidia.com>
+ <CANiq72nu9aMzB887LM+vvnVhmtXCUn8NYA2n=TMdTD8_kji=zg@mail.gmail.com>
+In-Reply-To: <CANiq72nu9aMzB887LM+vvnVhmtXCUn8NYA2n=TMdTD8_kji=zg@mail.gmail.com>
 
-Hi Miguel,
+On Tue Dec 8, 2026 at 4:20 PM CET, Miguel Ojeda wrote:
+> On Tue, Dec 8, 2026 at 3:19=E2=80=AFPM Alexandre Courbot <acourbot@nvidia=
+.com> wrote:
+>>
+>> In practice, we currently have 2 structs with embeddings out of 234
+>> bitfields/registers in the code, and zero pure overlaps.
+>
+> Agreed, if those are the numbers, then both should be tagged.
 
-Please pull these changes for Rust xarray for v7.5-rc1.
++1, it is good to catch those subtleties and be explicit about it when it i=
+s
+intentional.
 
-The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
+If it actually turns out to be a burden, we can always drop it.
 
-  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
-
-are available in the Git repository at:
-
-  https://github.com/rust-for-linux/linux.git tags/rust-xarray-for-v7.5-rc1
-
-for you to fetch changes up to fe0612239662b50da2fb7b95409be1f3aa7a2f1f:
-
-  rust: xarray: add debug format for `StoreError` (2026-11-23 16:30:55 +0100)
-
-----------------------------------------------------------------
-Rust xarray changes for v7.5-rc1
-
- - Fix false positive lockdep warnings caused by all 'XArray' instances
-   sharing a single lock class. 'XArray::new' now takes a name and a
-   'LockClassKey', and the new 'new_xarray!' macro supplies a unique
-   class for each call site.
-
- - Add a 'Debug' implementation for 'StoreError'.
-
- - Clean up the formatting of 'use' clauses and of a documentation
-   example to follow the kernel coding guidelines.
-
-----------------------------------------------------------------
-Andreas Hindborg (3):
-      rust: xarray: fix false positive lockdep warnings
-      rust: xarray: minor formatting fixes
-      rust: xarray: add debug format for `StoreError`
-
- rust/helpers/xarray.c | 17 +++++++++++--
- rust/kernel/xarray.rs | 66 ++++++++++++++++++++++++++++++++++++++++++++-------
- 2 files changed, 72 insertions(+), 11 deletions(-)
-
-
-Best regards,
-Andreas Hindborg
-
+Thanks,
+Danilo
