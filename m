@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723113;
-	b=W1N//Yge1lvHVqRbkYXc3qjwJYPJVryqzLRc6CDjRwKshcyAxmFKO2fcQ4S+6dvmlY8n
-	 UX7/vPgUzifesjy60bhdEhLZBVpzTN04y0JG+Tm0iAvFfSQsBK5+tN76aGdOp7A9ctRZm
-	 i94zqVeQtaiR0MGcFcdHICC6MZpxVgjt1E7+TUEmmXTft/jzIAGTYRvwaxMzatjB40EMz
-	 QS/+tmhPxxSdb5SYofYxFZWhm6wU/20F0E9nmBlUVA4mozAPNua/4AfcyPwBfZRAEfHvI
-	 h+FILI3/7yirtrjsRpJZuqVST1pD5JEJNsU/rRfD4VZbQhL+f63Ori41iVCbuZ2tQww==
+	t=1796723132;
+	b=HeFgnTQs799+VbheJyzw+ciQ1dTx0QucmxRXh+pV7v/WoW31vUyqbcEMBo9QDz2vDVdq
+	 SdLyy7gqX9gokqBFNnY1H7Iwdl2l3jJf+tNxjZQlFcq1C7s5ilBI7fiJpmYFNvqSV7FaQ
+	 uDPWGWwmwDaNEw2YZOUuBMTmu2SBKg2mA2W9XRxQpqdxKdyCQAXzGuZ+izaWthqcRSigV
+	 e5Ur8basNYrADnh3miD4JVYygFuV8M4i/0l8vaLxF4L0RKDCeZ593OlKlCmQLKOIZpXWO
+	 PWYOuRyGAcI1LUVJmm6rilmLL25C/DxQclEFZj5TTCGe5SrV4QAHMZRvsdoTm2jN9QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723132;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Qfr1wSddq7nRLidCofdxyvllxiHCrxZE1pZffs1ObM0=;
-	b=b4m0rljnpMCuNFoT0h2uKmHMNLSYA5PsiduWb+WG4uQMcDT+trcMLl+UCzbCrBxdFNvf
-	 FX8VtMtQkhcxyO2GxFag3/1Fz5hMF3i8Kw0Xkts4bitqk/Uv2bXVpjXFvo72jgMNyvhfA
-	 vHekKhLsIa7nWNDJPRpUbej4CT6VCUzLVf1dDMA4FzqI3z/GP28uNMqFbZZ5vMX8U5B9z
-	 uyqP/RYtIPI8NnFOi0yQKPwIdFldE+Gyi7gNXAipfb7ayCX5s/f7CpofY6Ou/ZAcOmxre
-	 5YM2wXIYBKroS+iQa3o4hFh2LT3JaeYyS9TIPuEehhTNeT3YblG0UNKLD3Jxlf1KLbw==
+	bh=pQkRzvLl83lvxNIorD/wQEwY8dd/6/BemSjL2HW+dSE=;
+	b=03OZnQR7sYYAqXD8ZbLxtYeVucbJ5/dp2yVap4JshH/7+xKttGPF/bDQL+PuBjFaTkph
+	 P3M3XRj871Bo41piOqFJ0IfPgBgBFTcYI/RLuDgmTLmXTSHVNyFcZqL6PObbJgnRqgWIe
+	 S9A0E7CJSfYDXsbsRKGKSGLQxhWOPx/Zk4lLSZHxdkf46H8PKnWZT2Y+QXcMsHP12NNBN
+	 xwIYHrmn1jiiPmP1q2tB31iKAwGUVtjxUezpdgfb8kR5gbE6AFx7R7LVL8sXhvaVbdSMg
+	 rcxd7h8gd5lM/V27TqHAQHJjLsFQj3wPG9SEWuLSa25zccnF4B4BYQ6EwzlPQIYlSig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=BKdOIf6r;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=aYXbJK13;
 	arc=none smtp.remote-ip=140.207.15.114
 Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 485FE606A31D;
-	Tue,  8 Dec 2026 09:45:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 485FE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41328606A32D;
+	Tue,  8 Dec 2026 09:45:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41328606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=BKdOIf6r
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=aYXbJK13
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1796723212;
-	bh=Qfr1wSddq7nRLidCofdxyvllxiHCrxZE1pZffs1ObM0=;
+	s=smtp-int; t=1796723234;
+	bh=pQkRzvLl83lvxNIorD/wQEwY8dd/6/BemSjL2HW+dSE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=BKdOIf6rEa/jhw1nmejly1GKpBXFJub9+3DdBnHGRF/tcUQDnzqtC8zgOoyL0XBID
-	 rDaYQJbNfVGdvr0b5EPqXum7FoP0Bavv1qZv8oBzg2LLIy1GNLU7eby4Vas/n/8aYG
-	 Wwo2hIfvYmY1SjqXtTjieIGg58Pm/hXPp9JFqClbQaKd87EtaJwFnrTby3VSl5oTiw
-	 +dtO54dn54y8q+X1DEVhuI/gTkcB7LqJWAdkOAeK6yltYCnW+HhykB73iHLuC0DYLI
-	 1gEIzcTa6lQ7NgStdChVEgc5ShOAim/msAa/2TpEakDClppEzVnWIqFjZwiWah1uxF
-	 dW6x+sc1EtfEw==
+	b=aYXbJK13IJRt7pRqTKpJlcYpZ4tytD0JDzjI3HkErAxw7U8xPlIoqBnsX94EWzY6v
+	 wb1N8/gpJ8e5ls/8qQKA7Uq/xmab9oLP6WZ0O+LNSk3r1gQPpgQSDuEW+/Ez9pRfGJ
+	 +CvqD5LIIr1a9BKWZ5m/y5X7w7KKxkEadYRwznbbmEKzuoSgqBvj2a+vdxUZhK1EuM
+	 bSgAA7AQz1Hsp+4MZBzH4+n8R4eOL8S8P7N3r8GfyDTJZ2lki8B98T420X46XBT0/K
+	 lSjqlg1oCo/cFW1iGMAr6eX3mvvIqlGN0yt/Q25L+Eye4GtZ3BQDBfRXJev24JKpn7
+	 jrOo+wWuYrLig==
 From: Cunyuan Liu <cunyuan.liu@cixtech.com>
 To: boris.brezillon@collabora.com,
 	steven.price@arm.com,
@@ -72,9 +72,9 @@ Cc: akash.goel@arm.com,
 	cix-kernel-upstream@cixtech.com,
 	robin.wang@cixtech.com,
 	cunyuan.liu@cixtech.com
-Subject: [PATCH v4 1/6] iommu/io-pgtable-arm: Support PBHA bits for AArch64 stage-1 PTEs
-Date: Tue,  8 Dec 2026 17:44:15 +0800
-Message-ID: <20261208094420.1363742-2-cunyuan.liu@cixtech.com>
+Subject: [PATCH v4 2/6] drm/panthor: Add optional external reset support
+Date: Tue,  8 Dec 2026 17:44:16 +0800
+Message-ID: <20261208094420.1363742-3-cunyuan.liu@cixtech.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
 References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
@@ -89,144 +89,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ARMv8.2 AArch64 stage-1 page table entries provide a 4-bit Page-Based
-Hardware Attributes (PBHA) field in bits [62:59].
+The GPU on CIX Sky1 needs an external reset before the driver first
+accesses the hardware. Without this reset, the GPU hardware cannot be
+accessed correctly.
 
-Mali CSF GPUs (drm/panthor) use ARM_64_LPAE_S1 page tables and can use
-PBHA together with GPU SYSC_PBHA_OVERRIDE registers to control the
-system-level cache (SLC) policy per mapping. On SoCs such as CIX Sky1,
-display and other bus masters cannot access the SLC, so GPU mappings of
-imported dma-bufs need to bypass the SLC while keeping GPU L2 caching
-enabled. Clearing IOMMU_CACHE would also disable GPU L2 caching, so
-PBHA is needed to override only the SLC policy.
-
-Add IO_PGTABLE_QUIRK_ARM_PBHA for ARM_64_LPAE_S1 (rejecting it on
-ARM_32_LPAE_S1) and define IO_PGTABLE_ARM_PBHA() and
-IO_PGTABLE_ARM_PBHA_MASK in <linux/io-pgtable.h>. Reject non-zero PBHA
-bits in arm_lpae_map_pages() when IO_PGTABLE_QUIRK_ARM_PBHA is not set.
-Keep these definitions in <linux/io-pgtable.h> instead of
-<linux/iommu.h> because PBHA is an ARM-specific page table attribute
-used directly by io-pgtable users.
+Acquire an optional exclusive reset for all platforms and apply it after
+enabling the clocks during initial probe. Platforms without a reset keep
+working through the reset framework NULL handling.
 
 Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
 ---
- drivers/iommu/io-pgtable-arm.c | 21 ++++++++++++++++++++-
- include/linux/io-pgtable.h     | 13 +++++++++++++
- 2 files changed, 33 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/panthor/panthor_device.c | 13 +++++++++++++
+ drivers/gpu/drm/panthor/panthor_device.h |  5 +++++
+ 2 files changed, 18 insertions(+)
 
-diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-arm.c
-index 476c0e25631a..2d9c0f08df48 100644
---- a/drivers/iommu/io-pgtable-arm.c
-+++ b/drivers/iommu/io-pgtable-arm.c
-@@ -10,7 +10,9 @@
- #define pr_fmt(fmt)	"arm-lpae io-pgtable: " fmt
+diff --git a/drivers/gpu/drm/panthor/panthor_device.c b/drivers/gpu/drm/panthor/panthor_device.c
+index 9687c59de350..a3a32abec5f7 100644
+--- a/drivers/gpu/drm/panthor/panthor_device.c
++++ b/drivers/gpu/drm/panthor/panthor_device.c
+@@ -229,6 +229,11 @@ int panthor_device_init(struct panthor_device *ptdev)
+ 		return ret;
+ 	}
  
- #include <linux/atomic.h>
-+#include <linux/bitfield.h>
- #include <linux/bitops.h>
-+#include <linux/build_bug.h>
- #include <linux/io-pgtable.h>
- #include <linux/sizes.h>
- #include <linux/slab.h>
-@@ -95,6 +97,7 @@
- 					 ARM_LPAE_PTE_DBM)
- #define ARM_LPAE_PTE_ATTRINDX_SHIFT	2
- #define ARM_LPAE_PTE_nG			(((arm_lpae_iopte)1) << 11)
-+#define ARM_LPAE_PTE_PBHA_MASK		GENMASK_ULL(62, 59)
- 
- /* Stage-2 PTE */
- #define ARM_LPAE_PTE_HAP_FAULT		(((arm_lpae_iopte)0) << 6)
-@@ -577,6 +580,11 @@ static arm_lpae_iopte arm_lpae_prot_to_pte(struct arm_lpae_io_pgtable *data,
- 	if (data->iop.fmt != ARM_MALI_LPAE)
- 		pte |= ARM_LPAE_PTE_AF;
- 
-+	if (data->iop.fmt == ARM_64_LPAE_S1 &&
-+	    (data->iop.cfg.quirks & IO_PGTABLE_QUIRK_ARM_PBHA))
-+		pte |= FIELD_PREP(ARM_LPAE_PTE_PBHA_MASK,
-+				  FIELD_GET(IO_PGTABLE_ARM_PBHA_MASK, prot));
++	ptdev->reset_control = devm_reset_control_get_optional_exclusive(ptdev->base.dev, NULL);
++	if (IS_ERR(ptdev->reset_control))
++		return dev_err_probe(ptdev->base.dev, PTR_ERR(ptdev->reset_control),
++				     "Failed to get GPU reset\n");
 +
- 	return pte;
- }
+ 	ret = panthor_devfreq_init(ptdev);
+ 	if (ret)
+ 		return ret;
+@@ -511,6 +516,12 @@ int panthor_device_resume(struct device *dev)
+ 	if (ret)
+ 		goto err_disable_stacks_clk;
  
-@@ -602,6 +610,10 @@ static int arm_lpae_map_pages(struct io_pgtable_ops *ops, unsigned long iova,
- 	if (!(iommu_prot & (IOMMU_READ | IOMMU_WRITE)))
- 		return -EINVAL;
- 
-+	if ((iommu_prot & IO_PGTABLE_ARM_PBHA_MASK) &&
-+	    !(cfg->quirks & IO_PGTABLE_QUIRK_ARM_PBHA))
-+		return -EINVAL;
++	if (!panthor_device_is_initialized(ptdev)) {
++		ret = reset_control_reset(ptdev->reset_control);
++		if (ret)
++			goto err_disable_coregroup_clk;
++	}
 +
- 	prot = arm_lpae_prot_to_pte(data, iommu_prot);
- 	ret = __arm_lpae_map(data, iova, paddr, pgsize, pgcount, prot, lvl,
- 			     ptep, gfp, mapped);
-@@ -997,11 +1009,15 @@ arm_64_lpae_alloc_pgtable_s1(struct io_pgtable_cfg *cfg, void *cookie)
- 	typeof(&cfg->arm_lpae_s1_cfg.tcr) tcr = &cfg->arm_lpae_s1_cfg.tcr;
- 	bool tg1;
+ 	panthor_devfreq_resume(ptdev);
  
-+	BUILD_BUG_ON((IOMMU_READ | IOMMU_WRITE | IOMMU_CACHE | IOMMU_NOEXEC |
-+		      IOMMU_MMIO | IOMMU_PRIV) & IO_PGTABLE_ARM_PBHA_MASK);
+ 	if (panthor_device_is_initialized(ptdev) &&
+@@ -553,6 +564,8 @@ int panthor_device_resume(struct device *dev)
+ 
+ err_suspend_devfreq:
+ 	panthor_devfreq_suspend(ptdev);
 +
- 	if (cfg->quirks & ~(IO_PGTABLE_QUIRK_ARM_NS |
- 			    IO_PGTABLE_QUIRK_ARM_TTBR1 |
- 			    IO_PGTABLE_QUIRK_ARM_OUTER_WBWA |
- 			    IO_PGTABLE_QUIRK_ARM_HD |
--			    IO_PGTABLE_QUIRK_NO_WARN))
-+			    IO_PGTABLE_QUIRK_NO_WARN |
-+			    IO_PGTABLE_QUIRK_ARM_PBHA))
- 		return NULL;
++err_disable_coregroup_clk:
+ 	clk_disable_unprepare(ptdev->clks.coregroup);
  
- 	data = arm_lpae_alloc_pgtable(cfg);
-@@ -1194,6 +1210,9 @@ arm_64_lpae_alloc_pgtable_s2(struct io_pgtable_cfg *cfg, void *cookie)
- static struct io_pgtable *
- arm_32_lpae_alloc_pgtable_s1(struct io_pgtable_cfg *cfg, void *cookie)
- {
-+	if (cfg->quirks & IO_PGTABLE_QUIRK_ARM_PBHA)
-+		return NULL;
+ err_disable_stacks_clk:
+diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/panthor/panthor_device.h
+index 31f9341b5aed..562606be9093 100644
+--- a/drivers/gpu/drm/panthor/panthor_device.h
++++ b/drivers/gpu/drm/panthor/panthor_device.h
+@@ -21,6 +21,8 @@
+ 
+ #include "panthor_device_io.h"
+ 
++struct reset_control;
 +
- 	if (cfg->ias > 32 || cfg->oas > 40)
- 		return NULL;
+ struct panthor_csf;
+ struct panthor_csf_ctx;
+ struct panthor_device;
+@@ -169,6 +171,9 @@ struct panthor_device {
+ 	/** @soc_data: Optional SoC data. */
+ 	const struct panthor_soc_data *soc_data;
  
-diff --git a/include/linux/io-pgtable.h b/include/linux/io-pgtable.h
-index e19872e37e06..3339f3a440d1 100644
---- a/include/linux/io-pgtable.h
-+++ b/include/linux/io-pgtable.h
-@@ -2,9 +2,17 @@
- #ifndef __IO_PGTABLE_H
- #define __IO_PGTABLE_H
- 
-+#include <linux/bitfield.h>
- #include <linux/bitops.h>
- #include <linux/iommu.h>
- 
-+/*
-+ * Optional 4-bit Page-Based Hardware Attributes (PBHA) encoded in prot
-+ * for ARM_64_LPAE_S1 tables configured with IO_PGTABLE_QUIRK_ARM_PBHA.
-+ */
-+#define IO_PGTABLE_ARM_PBHA_MASK		GENMASK(27, 24)
-+#define IO_PGTABLE_ARM_PBHA(val)		FIELD_PREP(IO_PGTABLE_ARM_PBHA_MASK, (val))
++	/** @reset_control: Optional external GPU reset. */
++	struct reset_control *reset_control;
 +
- /*
-  * Public API for use by IOMMU drivers
-  */
-@@ -93,6 +101,10 @@ struct io_pgtable_cfg {
- 	 *	kernel bug, which would justify the WARN_ON().  But for GPU
- 	 *	drivers, this could be under control of userspace.  Which
- 	 *	deserves an error return, but not to spam dmesg.
-+	 *
-+	 * IO_PGTABLE_QUIRK_ARM_PBHA: (ARM 64-bit S1 format) Encode 4-bit
-+	 *	Page-Based Hardware Attributes from IO_PGTABLE_ARM_PBHA()
-+	 *	into leaf PTE bits [62:59].
- 	 */
- 	#define IO_PGTABLE_QUIRK_ARM_NS			BIT(0)
- 	#define IO_PGTABLE_QUIRK_NO_PERMS		BIT(1)
-@@ -103,6 +115,7 @@ struct io_pgtable_cfg {
- 	#define IO_PGTABLE_QUIRK_ARM_HD			BIT(7)
- 	#define IO_PGTABLE_QUIRK_ARM_S2FWB		BIT(8)
- 	#define IO_PGTABLE_QUIRK_NO_WARN		BIT(9)
-+	#define IO_PGTABLE_QUIRK_ARM_PBHA		BIT(10)
- 	unsigned long			quirks;
- 	unsigned long			pgsize_bitmap;
- 	unsigned int			ias;
+ 	/** @phys_addr: Physical address of the iomem region. */
+ 	phys_addr_t phys_addr;
+ 
 -- 
 2.53.0
 
