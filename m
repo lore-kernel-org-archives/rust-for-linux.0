@@ -1,124 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728014;
-	b=OSQl4znveUMY2bwmNduhRFZvwLK1L3iz+2BW0QiHiJ6WcJRjcrmqj01bo5qFo6J1lrP9
-	 tcVRg2EaE6wUj0O6mopfw934CvudeiX54hv3dOzqb3hwi2vsahYfU6+xXXHto582WBf7T
-	 kEoovX2UI0T17gMO5XhuRrQcPPh6p2VVMuel36Mxw9FbH3JrWuUNTfVCH2KNWeNvjk78G
-	 A/oHIhUmmXEA1hK1H8w/d8eebkzcduAvSfiyVhmtbLvzDm8GHO7Q9O96CyxQyrJXcc6k4
-	 zg8vMHiLD/V+oZgorL4ebU8YlwbJgYqHwO5mSoRDcCQrjfe+uzZ+/8er+/8Gq/2YtJw==
+	t=1796728299;
+	b=irah0TuYJirdvtanIIV3gOCgo4BRGf4kpDRQhUAUUo/t0H1sw0p+NfCJXxA2Z7tOx1yd
+	 XMDiN/ORbUDktTubV8bRBr12EuLQjuOpw8qk79E4PqrX08+9+tBAg3iVcp+WWFCVaXj2E
+	 WfcJe2/RFjsKJVlTQpzix6Hxp7vOf/mYbpUKTofFhm22lYpWZ5h0wWfr26p9aXSnqK6Xe
+	 OWMo40cL2y6araz9lDc93I2x23YnZEdegF8P2urY2CuvqbSkj0GlOI/d9rLs5UlZR3yQr
+	 6FcOcr77SCxANeau+f0lp5XQb9/zKHNg8vq1G2MIfZWRvl0VHk90WHP3ZauYe0Mvilg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728014;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=r+8tLsKuQ45cHtr6Omt5HkQPwaAIYpigYgBOdWr9aVk=;
-	b=KYS2nhzX9JuF7b28dfWVmrSik3wuBdwlrsXlnNPa0jMpLjQEs/Xo/mpohrN7TjBl7DeH
-	 8YtakGsdECh7lTa3uLo/YhJ50zrcNAvDN9lzfLkYmSytnLIIzEsBl2I3UELtTx44G8jC6
-	 9Hv5zpiksLnNSyD3tNk8pqUecCseJohCrR86U1hF/s/cy7XP06GaHG29HQ91p8mBGjUwm
-	 KDTipFbXo8CLfcGngJ48YB/kKQgM09+uud0/6EBnQ0Ji2dJhlwomvj5xjQy+5GIBJyw0d
-	 v15WjOM9P4TqommJpKr0Me70SF0bN6xuuId0GiBuF3vT0NcIPkv9wC5pJGvA5hpd5HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796728299;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9GjBaTF03xwM3NT/azrG2MhVJFOj7/HvpRa5H/vuy4U=;
+	b=jZNut3CH3IsZtA7breM5pFlz7+J/qvDtLmqd9fbssH+AVkieiANDXa/k27iM3E5BsBHs
+	 TRpRO5Gd/EywmZnj2IMUi29+p4y07uWeesP6k6JcKuubd4T55jbIoECgD80i+hx2JlkG4
+	 LYwhHE9xF/PDGI1LDGQ1U2E+REDtoJYxi7EGVoPoP1e65+QHqzpnCK6Sum2o+drT3qKIy
+	 HyukPjNs4PV3OFZgwzWqWxEa14OwoLCb/vxeVLSYKkfCsAyD+aRHW03GX7687fXMsEJ2M
+	 rtAstEduB4lry5fbqb3g5Qe5tS3ypzoOLksuhe8OoYuD0m304k1KSMLzFKvAzzegg0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=oER0y6qI;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FRBKqoR+;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3sKzr8r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C712B606A330
-	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 11:06:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C712B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 47BD9606A32D;
+	Tue,  8 Dec 2026 11:11:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=oER0y6qI;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FRBKqoR+
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.stl.internal (Postfix) with ESMTP id CF42C1D001C0
-	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 06:06:52 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Tue, 08 Dec 2026 06:06:52 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796728011;
-	 x=1796814411; bh=r+8tLsKuQ45cHtr6Omt5HkQPwaAIYpigYgBOdWr9aVk=; b=
-	oER0y6qIY+zhAibGiqDniUB2GrrdiNQHl7bXWCQr+d16pbj0cDxZsUoORzYhOUCd
-	OzB70E5Gshe4TjfvmgA+pGcSMDjERXSK4b0oCf4X0MYH/Pf1Gdr/0un6nuHRfC98
-	p3lvT/YqDCsRCbybbGTemoHNsX4abKxLBvoZSOUjF/VDr0jhxTwYXoH74DgRGhie
-	UNZTGyfVvX2fzhbBIHVR9Z2Ilphzalq2luhEBH8+hvVoikKo033fUkEyqx8EBkYf
-	WOBiS505mz6TgxwvOOsqBef8ZkuoJCgMp84F7rtxJX7B/teWoizpO2LXmeCtrwfn
-	EVB61ziohVf/VdpT7fhcLQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796728011; x=
-	1796814411; bh=r+8tLsKuQ45cHtr6Omt5HkQPwaAIYpigYgBOdWr9aVk=; b=F
-	RBKqoR+2Lo75hiA+sTBDL4hzUp5Ed9H3kUb74xwDu1MEpB57yVnnF5fm0Vd7HDcO
-	ypmhbo/auKUhEnJxlzOd5GqXFqo3wpyysf4964iuhjvLhTSSuwGx2cQWDwvLnR41
-	JMA2O5kl94HvZ4qN4pjtLEDxVqIuEbhwsz78xxnCmBibgolnSQTDJV1rHvtJLgxT
-	7Crt+6t/nC5hrxYVS7wpcDx8CVre4MuyLJffK/eSU1vDfvZZuteg1fCwzMWdmwKZ
-	fn+dAYJZBT3q/4vXGInzwsaDK2cFuBlTUkoC+EL+bb/WcdWIkkzptd+63y6t+cs8
-	/gocoC0TmwaYAND4KPIbg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796728011; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:MPAkn410rDvFTw5BA9yHYY+z1M+uKXJSSZ6mvp1KAvk1oqu
-	JL6lXuS/efI1rH2GkPKHsiljDrpAJAMo7fFWtyx+khx8L/NeX/xjFkC2OrOHbruf
-	TyAW8+TYH+nZGrqJTcnL6mwZLbkqhGwsDVrj/mpXdsAVUq14Byo7puGSfmmdd6H9
-	4NNLh8PeWjqQz8cq/7N09JA6wV8un1yCOMVn2B5i3aQzxZEq1ZhNTGgFUDe3Cxh/
-	2nlRAeGCGS21iid/v0LAJ4IIxtyupQC46qB3uItr0M+8irQguXX33AmZYkkgY8i2
-	yGoSQF5rf2HYrLMiWpmxzASqSbvvdN/myFqbILg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:EWWO6Cb0yw0tJL0PFYyufoT/ASxxKQ5ugx0XY2CyEuE=:6nvkDCHoH6lYRGibot0Qx7MBw/jmKRV8Kvl4rkEH5fQ=;
-X-ME-Sender: <xms:y-QXa83Lp9qabhgsOXPShifPneyhzCr03Qj65VZjJxpv4zTHIJt2IQ>
-    <xme:y-QXa-rDGdgQlm_klFr1-M0-73tc1ef7s2pMyf4yE3B2SgKLEVKKvoaHt3dlp7fhr
-    1WLMGZ0BSukwv4DL1DWSCMzBNQj-pE7C6_KaiLQ-E_fdK9hzYCkMfka>
-X-ME-Received: <xmr:y-QXa0ixX8s3k790hsfSZ-suvVbL_6yeEXONkcV-xViTmUGq5fMkEJCih5mOBLTvJhrRACkDBAxqacTFXL6vkxok>
-X-ME-Proxy-Cause: dmFkZTEQPnyYTJohBLlHA11Nxwne+dgFLtJgujEE5XyJixjI3gB+nRa3qLV47BCZ6weMEk
-    1ZDBvxE4FbhuPGebP3SFjWcE7agic8FFTg57X0R3lWXnYyOhD3Uh5qIXzwjUTnxD9dHVKl
-    mvkNmoMpJjSm2gKARMF+dPUD53I7PE47scQehq1MFUS5bNeT1mumrIEf+hEOYWhyDj5Otj
-    olVrGaL2Pfu6iWQ6pJA4TCL7uEB9SZuUbT+8N+ldIyzmRKUdI7PfiOk7TvaFtntnWU6xWB
-    +SH/wURyllI9CTvBBKy/ctrwV1Sl6z60I9GeoOq8Mrqv3Qlm/i0CUbdXQdnG3LUEAN+ePB
-    MoWAdE1ffdVmHXpj87hxoI9kEByfg2PTlNa5eQ0YGTmc8SugtTRR5uYyZ3ur1seJcbz/mj
-    PEWiyHFggR67kqEazzrtcpdZe9tnp0CHOis0UpJhJ0wZG24azy/LAAfOarUSQh9qHds+9l
-    Njw9jnPhIMfiVg048nL79inYcV54L64vOCtBVZKbX/DDSPl/4dUHPRvuiGf5KJHsZQbNgn
-    WbZ4Bgs1tXDyCxXa4H/PgaCtcDp1Hi6frCDdL4ZS/E6Slljonjq9t1xhkJQJBOTlSGdQlY
-    23z9b40oFjwdbL3XMIRbgAjy44qY1rSrHtV526NW5o8Z1mtSwbXNyrUZz6tg
-X-ME-Proxy: <xmx:y-QXaymLGCOlfVlcI53dRclkCrDebbKSy2lNiGW0_KGdIfxXi1a6mw>
-    <xmx:y-QXa1qel-qHz3bPgdwenSI_e7JBjCPfYaXISq5TeYinvnPLs2Wtig>
-    <xmx:y-QXa2KGUQGtO91XoHK1LXFdd1ZMrQ8hQYcKee7yUfWIGJMJHsjr8A>
-    <xmx:y-QXa5BfxiJUProhbERQO51Q3oprWaLRjot9rDjiV7SHaTzTkRp83A>
-    <xmx:y-QXa8KxOizg0NdKWKUUU5S_-doXCYpWkuAAsu7TcYn2_dC8YcG1vaUh>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 06:06:47 -0500 (EST)
-Date: Tue, 08 Dec 2026 20:06:43 +0900 (JST)
-Message-Id: <20261208.200643.1368180304479947926.tomo@flapping.org>
-To: yusq77@gmail.com
-Cc: a.hindborg@kernel.org, lyude@redhat.com, ojeda@kernel.org,
- aliceryhl@google.com, fujita.tomonori@gmail.com, boqun@kernel.org,
- dakr@kernel.org, rust-for-linux@vger.kernel.org, tglx@kernel.org,
- jstultz@google.com, sboyd@kernel.org, frederic@kernel.org,
- anna-maria@linutronix.de, georgeandrout13@gmail.com, stable@vger.kernel.org
-Subject: Re: [PATCH v5 1/2] rust: time: keep Instant invariant when
- adding/subtracting Delta
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <20261208075259.10310-1-yusq77@gmail.com>
-References: <20261208075259.10310-1-yusq77@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3sKzr8r
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 37FBC1F0092B;
+	Tue,  8 Dec 2026 11:11:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796728298;
+	bh=9GjBaTF03xwM3NT/azrG2MhVJFOj7/HvpRa5H/vuy4U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=I3sKzr8rt+3tZHmd10qkiAT/UXY6jESASlDdwFHuBMC6dOwl6L7mmEFsYBbBqaNCQ
+	 TTSBGN/+dZ2f6R5pKn/9MvEn63rLkPw3AMdWP8tPU9IfsJVM/513qEkYufKDac77w/
+	 F2uVbKDy0Y/KB1VhlXoUC+y8pQUb4VNVlySGqnt8U16SHI6M3wLJWpxdK+5dwOr8vE
+	 7H2NN7yEwKL9REqMS3tBId5dU3rE173o6HR27YvFqeZUpwP4+BE6wN6jwIyWjbLzAV
+	 Gb9rp2Scbo3X+Np65FNWF9fXp86a5ppXrViU/jqHvYho+lKabHPIlPqPNluB0hI9Uy
+	 q3wYpjsiX4Z/g==
+Date: Tue, 8 Dec 2026 12:11:35 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Shuoqi Yu <yusq77@gmail.com>
+Cc: Michal Wilczynski <m.wilczynski@samsung.com>, 
+	Miguel Ojeda <ojeda@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, linux-pwm@vger.kernel.org, rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH v2] rust: pwm: remove unsound Device::chip helper
+Message-ID: <axflxyjesQg71Jwr@monoceros>
+References: <20261203104241.101453-1-yusq77@gmail.com>
+ <20261208072642.7500-1-yusq77@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -127,25 +62,54 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="iws3bfrq4qrqnx75"
+Content-Disposition: inline
+In-Reply-To: <20261208072642.7500-1-yusq77@gmail.com>
 
-On Tue,  8 Dec 2026 15:52:59 +0800
-Shuoqi Yu <yusq77@gmail.com> wrote:
 
-> +    /// Create an [`Instant`] from a checked [`i64`] arithmetic result.
-> +    ///
-> +    /// The [`Instant`] operand is in `0..=KTIME_MAX`, so `None` means the result went above
-> +    /// `KTIME_MAX`. A `Some` value below 0 means the result fell below zero.
-> +    ///
-> +    /// # Panics
-> +    ///
-> +    /// Panics if `CONFIG_RUST_OVERFLOW_CHECKS` is enabled and `res` is out of range.
-> +    #[inline]
-> +    #[track_caller]
-> +    fn from_checked(res: Option<bindings::ktime_t>) -> Self {
+--iws3bfrq4qrqnx75
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2] rust: pwm: remove unsound Device::chip helper
+MIME-Version: 1.0
 
-#[track_caller] on from_checked() alone only moves the reported
-location from from_checked() to add() or sub(), both in time.rs. To
-report the caller, add() and sub() need it too.
+On Tue, Dec 08, 2026 at 03:26:42PM +0800, Shuoqi Yu wrote:
+> Device::chip::<T>() is a safe API that forges &Chip<T> for an
+> arbitrary PwmOps type, after which Chip::drvdata() reinterprets the
+> chip private allocation as &T. Callers can therefore type-confuse
+> drvdata from safe Rust; with a larger forged T this is a slab
+> out-of-bounds read under KASAN.
+>=20
+> PwmOps callbacks already receive a correctly typed &Chip<Self>, and
+> there are no in-tree callers of Device::chip. Remove the helper.
+>=20
+> Fixes: d8046cd50879 ("rust: pwm: Add complete abstraction layer")
+> Closes: https://github.com/Rust-for-Linux/linux/issues/1274
+> Reviewed-by: Michal Wilczynski <m.wilczynski@samsung.com>
+> Signed-off-by: Shuoqi Yu <yusq77@gmail.com>
+
+I replaced the v1 patch that I already applied with that one and readded
+the Cc: stable tag.
+
+Best regards
+Uwe
+
+--iws3bfrq4qrqnx75
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsX5eUACgkQj4D7WH0S
+/k6M0Qf/dKiiYCUMluCBO2eFWVzW9JAftcwj/1i/tB8ZbuXyn7gIdMcXqsUER8LW
+BWBT4pmR/+RsbyVlpqUCEb/lUAooNmaUs+UdWdCRU0Vts7ZCCAF1CUaSrJpL7/Gc
+nZpl07ReJt5st1HO3soLpMk0cxh91GB16+lfwDnZekVxV62a2HkoFRxjezSl31GU
+dQZVAyeFWRYx7I7YPUA1Wo7k3IL8X44YTAzcSz9PCZuameg8vFjMlvSJ9U4G6wj4
+/nQX3bUQeaD71e3aanZ2joMciUgzRElMT0aKXjCtSule0O9ATPsFudm6l8T43o6J
+Lb7tfyxo89Kajrv2RCqUvoHdjvsC1Q==
+=khqS
+-----END PGP SIGNATURE-----
+
+--iws3bfrq4qrqnx75--
