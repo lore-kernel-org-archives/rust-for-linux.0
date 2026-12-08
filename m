@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746260;
-	b=rhYwscfqJCuTtRFs9khBL4boQZzrhMSnSz800G8xvRS8xdzuhJbVcEBzMI2wYSQeNork
-	 A5De5csokjOBmfVVH5H/2BkeaL1w5UUzR6fkYnCE7p35fivPty4YdxYyXd2sTEpwRT7Cz
-	 f8Ng/lf5/yzdmyNT1upHQOtzhGvUb3leCDqrPJjz9yLZWT/1jELCllMh1cSK69D4+enh5
-	 esdDEHnAqphct1GNS8S2cQGNecYhG9ijF0To7zRxy0tUXVwQAu6B5MXZkn2iYm2/TDiuK
-	 x1++S5laVutvuhziXcu6z8aaihCl6KT+oGRCQllPymBsJT2Je+BAIb3wuz/MztH32KA==
+	t=1796746264;
+	b=IiHNYQtEXhtcr9r5now0SOZmJHh1k5QnNbvJHg7Fr8Q6mS7ffE8qw4W13GhLHeOhi4yX
+	 yfzQhukfBg+Y3CHsb8kqsUSvFVj4/jD2ZmMPumRT8dwgE8HV1ssO8WB3Zy2dpfXfqJBAp
+	 aqe77vYMBVkNSj9YqmqWFy3iwpLIJzzCbqccy2L3bjyd9W3j0UjZkmxzrv14FAYjZvwKZ
+	 ugLMkwdV70PU16TkjXuk9hyCJ53oeFH6JbvCNO84Tv21s2LNKIOGIyBSj4BTN47HPSV/X
+	 Ui9rwgCrEQuMyHIHLFUj7cDlvg5xBr+I+ZtYuD9oBnvtgc2wltb1wc98G2YccxFMtAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746264;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Inox2cICgl0cX2Uv8iRAJJz1e7vNLHeUZGYMOIEVkbY=;
-	b=kDAZYpz7KbksgvRepbP1WLOvtYY5cw6YXXkuREGZmBdoGo2buWfICbao6ozUsjW6oPPk
-	 d91bzJFaKUQXyofLoDiJEq3rUFYSq54hNuSku0snmKjy85mL40+yI5q8CHlTuYhNNplBY
-	 vUbLcd9fej0dhdteHsYpLt4c/Ka6hU2VXFOWnBqNypwMjbqd6XWLBEBwII+AT6+ExPqbK
-	 otkFaqzD3NlD8KQs7BGqA2WXwTMvTXTezC6mfIlTs02C3RhMOudTMFQnhQ4Qa7/m54zX7
-	 ryJHco/BdWgBF2H9xzVAsStHHa3jwgaehg+fJ6NOkI6wmSfarXtZ8KiXFcrUGuJQLtQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=TxfC1v5XFEw+oAflK/dInKXS79ZZWNb1T8GX1x/Xmvs=;
+	b=tIQdPVScD1wkLuZu/isr55hZhOQqCbmJ0uJGgi5yBA53Lcs2rtCc+RUvrMkHhW4Yp7WI
+	 f3+vBABSRuZx95DKGJNGq0x3DBnTVUb4PYOZKf2U12UZCp1WylHejr2yMjsI5TWlJGMwm
+	 mI5K0XLmqYH1nJxdm7aoM4003j+HFIlVnJjnPhb4BXO1hb0eQElstd5W+GQGkEcrdYd0V
+	 Fy9Hsz9jQvhSXVDfq9Tto7pEXuVa3V9HP4ra6TQcSRB1HIiz8wrMIhubZTzgcuAvP5x20
+	 wZas0iPXM9J5h33KbPVJNyXR0VfCfsb4ggEWmtgBqzFBx8YF6l+FTjgDOXYTqCk94yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dYQLDDQa;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OzTSokoR;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A64D606A32F
-	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 16:10:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A64D606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A26606A32D
+	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 16:11:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34A26606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dYQLDDQa
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38692f62b22so9621828eec.0
-        for <rust-for-linux@vger.kernel.org>; Tue, 08 Dec 2026 08:10:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OzTSokoR
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3282db206d3so115253eec.0
+        for <rust-for-linux@vger.kernel.org>; Tue, 08 Dec 2026 08:11:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796746259; x=1797351059; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Inox2cICgl0cX2Uv8iRAJJz1e7vNLHeUZGYMOIEVkbY=;
-        b=dYQLDDQaRmNrxjsW8neNTmSwI4t/L5J1Mo91Zit/WsUg8OtfALqwt97S5euniwveHl
-         dyPdCbFJ2ChjFHQqoXwP898CiczoVpwvQepDc7DAL4lbzzcDqiCmazrE4CB5sKequmXi
-         4UeH5LRxjZZvW16Fc3PPdQey80t9JEDcT6QUZzLPkg07/n4VrEODFuE0KyGKhRpXpnYI
-         Mu1BKhsqpI7EHJO3VxhNDOMbazA2Pt13XfyyDacuOs0wdVjpwWPdmcrkaz3y5oU0KHtz
-         LglmisdoskWlk/XJ/U+ViqoER+szXoghuDSzdP1Ob9Cf4t09FR+PivXYDSqL5DAVyWxG
-         JBhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796746259; x=1797351059;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796746263; x=1797351063; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Inox2cICgl0cX2Uv8iRAJJz1e7vNLHeUZGYMOIEVkbY=;
-        b=d+xhQXEAMw0PGtGRX6Pq8SpU/P7rIaa/PNc5NAoe1/UuZVq27kI0U1pJ3mr3AW3zzm
-         C+45Eh1/szYGDdpdRIsQRFR3gss0vcwGH2f5BrJT5jjKNuVzjMjZm56FgytVRi9IGc6p
-         QFeBhU91UEt9XsF3uWWXpOwUWe6aXhhazlCoUoVHJAwkiof8De4dhJ+arTosGoyFx+Hd
-         jdqQjtgFL2qUqoe36xjgruEvwlZrZ0RHTSPbO87KS45ToV9StntcB5lhcEVqqO0O+SWQ
-         M6VeyCamLRNROe1h9zVmrDNX1kGvloutqIykTtoOqhEov/9yhcL9eg2SHW/8VL5hOG9o
-         exsw==
-X-Forwarded-Encrypted: i=1; AL+hErHoPytzCRZljVJziCX49d0eCi6KtEoUaGoLfHsUoQ9ZaVoK7FUpD/e5zgQHaA6ImXdvr1nE3WowB/njlzuhzw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/kUU71PxdOM67H1xoV42efcdewfRaq1sXDn2BPKu4dACdSIVzf
-	Zi14GuuDFSubHJKe914uimjcqy2BYYcnU9yCbyuVtDi8355PSJgafWU=
-X-Gm-Gg: AZFdTZdQ1Qmv3sV405xfCEm9Sho3pf55mvS/LETIch1pF2vTip5r+8aApiAnMztoFw1
-	TNiOHvl5l7rO8p4Tb9q1HYz1T0xTRbxYRjMzAMg3kOsj9ebJRhTm/Ox5iftlNXen3ew4APuoGYY
-	cflBynee1g5zJGo9vdRqJNZ+ShwRHmdcsRLY1OzJsAnaUDqVujgYmzEgGCvi3u+EbifVPuCppgT
-	IBUSAnfWFbbsEVkytSpQw1HjbN5LmQDT782eHhRv0RgbMi1OtNpYvGYgAlg+gCWqASRDw5/KVu4
-	HgJeJCSJYO4rdAQAIc7xZcj5T77uKCHwRjf2x5YoFyVDihkeSUbH5G8X9u2PScfJSX6ApD3hZ3G
-	aKYpT/WWXZ6qrsilAeLxfBkC00UuMtgZLjBDkftDWqdY5KTTvavWwTLJCKEBD71EDNv7f05vXE0
-	lmyG4EiLLLHpt9SnjdXPdmLfslQ7HNqGuor827q8qXZXa6eu4IPexs/CwEU+HOCt3zV87fLEX86
-	gTffAPq2CS9XLuHWZJGyyviGLmNlIsNAFXR3vlgfb9TrJi6T6Yx06cg8VurTsQl7ItX2s2UxAJ0
-	yd9R8lTw5kjtJr/F9W7w9Mt1WA14s7tsaBZAUilLvPJ2IXvT+ujre+JjJaducC06K1+MZuPZA3v
-	fOWxmnjmEc2G9hoH4lf6YNPHZX8sDD/Wb1jBUUhe8
-X-Received: by 2002:a05:7301:279f:b0:387:4ea2:b362 with SMTP id 5a478bee46e88-387521de23amr14873273eec.30.1796746258379;
-        Tue, 08 Dec 2026 08:10:58 -0800 (PST)
+        bh=TxfC1v5XFEw+oAflK/dInKXS79ZZWNb1T8GX1x/Xmvs=;
+        b=OzTSokoRtyvZccozqOGmSNB8pmteeVPGZ95KkTBJbrZeGFKapisvyNv8UiFjvXEnX5
+         kRBfz59K4qwALLlv39sm7UM3yBPbkiJ9gF99BTlbOz0rlAPRyNskUAuDjgRIktw3Z0KG
+         sNGfPhy1wCLcPla4KZI7i/qFke447QFejLST+dS6uGDJwOnFMw+MHymem/xHSp4ag/Mc
+         WYedNft46wl77dqFSjeWZk6F+facK9oODCygasG106tVHAclyYjDi6ihdt5BXYe3osz6
+         vz/2hHGKn+8F8XjXWI0WWdZsIjOSmrzu7XOa/25aVVtuLeTdNkUcG0ote7fM78qZzOlg
+         l+cw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796746263; x=1797351063;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TxfC1v5XFEw+oAflK/dInKXS79ZZWNb1T8GX1x/Xmvs=;
+        b=TZZheNjkmViswUdXriTgamJP44SptE02O4V3Dgs6SWvltVXmDoIRrLHFKOD7Lb8Zfy
+         ErIVqrOPSI7ME0HTgtc33ktxhEoRom1DJxbITOGhVpeWNxeToUS4uK0fI9scG8d7oOZE
+         tji8U53VshO8i64dRX9UARPQX9IDxvVi1HXuqoUdVyjgMU/LBSrOInKs59pVfhD1UdYc
+         gO6MdyjK0yfv2nVHiD7Tn9ui2+lFAXRHLjLpYfV/97T6MGNWGEGDa7tIEQ0ApJhYp8Po
+         VfIe6DT7mLKbNC53MGB6vy2cHUmDAxqI5CAUgIyAYY845aaIeYolmkVmB5ca0+WAAb/K
+         9VrA==
+X-Forwarded-Encrypted: i=1; AL+hErGOIeuA84ZwGCEOaC3mXmlV2UsFYq5xMdjUWzqP6AVcV95I+x2IVfl3cHtFa7d+9Aq2tQn56vXSEdwsyWi+ew==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOrhuN5rU8ey1vkVs/Kfepac4HDsBhk1Qv6ZHqtjOFNf522xo4
+	qxgEl3XDMjXvxggUvEfAad6w2/98LvcLri0bHVBhVSAcIf+R2zT3Xtg=
+X-Gm-Gg: AZFdTZeZMl4syTEV1ZrI5bnrLUZiBvYyiUVhRaWUCA1mBH9WlMORSElXb+dnb9sFsxP
+	P/sDpOaRrORsTfWcXYAbAM8tu+rSWdN25dDRN+GGuBXhxldmt0HGSrDj/0nw1o8mQ5+17Mjv79b
+	01p38D+4DI8MgTxDceX8n5ik8CLDo8MlCSBeKE3n41N6R8KTdLX60w/F+xCA7QCEXY9C4Fb/kpY
+	5sSzMzE3UkUEJBQhMJTiPx2JmLNu/qeAXG/J+mf8H+KMvY1Gky/iKldFJF4/F3M3ddItLAbLUcu
+	kLo2RUnLWpgzioBXKM3sRITf7ydQ32AElDrfM/0eKDSnSxTmo7Yh0oHcukhHufwWFuY1hqzDpdq
+	RLR2PfZpriV+p6bUDNH0MjgQFUbT9VdRbntaZZG963NH0Z1iaDgKIN1xS1cOBRib2to5FPna3Nt
+	1h3HZNd21NaAnyFZ5uEDlaNqe3reVqB0KkCIVqLAVYyBbOjB+gfmTmUGZMvYovuM6KmL1CwnIG5
+	reiB4foMBzeqn04Bez6wJoplhoFAy92D82/6q+Tr2a3iJ2knO7upRMZrwgD/ZViyWtPW5RZkfsC
+	l7Qvt2EXE95HHQA/Rxa6L6fqg1fATvxMdNjC7XqS3KEQgd85e07hkEYlF8NC7rAjwRJj5/KrC+I
+	JLRHjDUp5bjkxwlfKsERuhaZOTwCDs+4zysjN/ukT
+X-Received: by 2002:a05:693c:415a:20b0:386:a0cc:b97d with SMTP id 5a478bee46e88-389bc2085famr48059eec.4.1796746263054;
+        Tue, 08 Dec 2026 08:11:03 -0800 (PST)
 Received: from localhost.localdomain ([186.158.238.108])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm56757916eec.4.2026.12.08.08.10.54
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm56757916eec.4.2026.12.08.08.10.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:10:57 -0800 (PST)
+        Tue, 08 Dec 2026 08:11:02 -0800 (PST)
 From: =?UTF-8?q?Nicol=C3=A1s=20Antinori?= <nico.antinori.7@gmail.com>
 To: Miguel Ojeda <ojeda@kernel.org>,
 	Danilo Krummrich <dakr@kernel.org>
@@ -98,10 +99,12 @@ Cc: =?UTF-8?q?Nicol=C3=A1s=20Antinori?= <nico.antinori.7@gmail.com>,
 	asahi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	rust-for-linux@vger.kernel.org
-Subject: [RFC PATCH 0/2] add platform device registration abstractions
-Date: Tue,  8 Dec 2026 13:09:22 -0300
-Message-ID: <cover.1796745115.git.nico.antinori.7@gmail.com>
+Subject: [RFC PATCH 1/2] rust: platform: add device registration abstraction
+Date: Tue,  8 Dec 2026 13:09:23 -0300
+Message-ID: <8337ed03fe779a6a17d170416b1b4331aac8cc99.1796745115.git.nico.antinori.7@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796745115.git.nico.antinori.7@gmail.com>
+References: <cover.1796745115.git.nico.antinori.7@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -114,88 +117,245 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello!
+Add a Rust abstraction for `platform_device_register_full()`, allowing
+to register platform devices from Rust.
 
-This patch series implements a safe abstraction for platform device
-registration (with `platform_device_register_full()`), following the
-`Registration` pattern used elsewhere where dropping the guard
-unregisters the device.
+The device hierarchy is encoded in the type system, so mistakes such as
+registering a child without a parent are not possible.
 
-This would be used by the Asahi Linux AOP (at the moment downstream)
-driver [1] to register subdevices. The series consists of two patches:
+Signed-off-by: Nicolás Antinori <nico.antinori.7@gmail.com>
+---
+ rust/kernel/platform.rs | 198 +++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 196 insertions(+), 2 deletions(-)
 
-1. Implementation of the registration interface.
+diff --git a/rust/kernel/platform.rs b/rust/kernel/platform.rs
+index ac0a012ae1bb..ffda0a207f50 100644
+--- a/rust/kernel/platform.rs
++++ b/rust/kernel/platform.rs
+@@ -7,13 +7,15 @@
+ use crate::{
+     acpi,
+     bindings,
+-    container_of,
++    container_of, //
+     device::{
+         self,
++        property::FwNode,
+         Bound, //
+     },
+     driver,
+     error::{
++        from_err_ptr,
+         from_result,
+         to_result, //
+     },
+@@ -33,9 +35,13 @@
 
-I tried to keep the interface as minimal as possible, implementing only
-the elements needed by the AOP driver. There are a few design choices
-that may need review:
-
-- `DeviceHierarchy` trait: Indicates via the type system whether the
-  device we are trying to register is a `Root` or `Child` device. I
-  believe doing things this way has some advantages:
-
-  - It is made explicit in the code whether the device we are
-    registering is a child or root.
-
-  - Requires a parent when registering a `Child` device via
-    `PlatformDeviceInfo::new()`, using the type system to avoid
-    registering a child device without declaring a parent.
-
-  - This would allow expanding the implementation to use `Devres` (as
-    done in pwm [2] and cpufreq [3]) along with manually handled
-    `Registration` structs if needed and using the type system to
-    require a `Bound` device. For example:
-
-    pub fn try_new_full_foreign_owned(
-        pdev_info: PlatformDeviceInfo<'_, Child<'_, device::Bound>>,
-    ) -> Result<()> {
-        let parent_dev = pdev_info.parent;
-        let registration = Self::try_new_full(pdev_info)?;
-        devres::register(parent_dev, registration, GFP_KERNEL)
-    }
-
-  - `Copy + 'static` bound on `PlatformDeviceInfo::set_data()`: Chosen
-    to keep the interface safe and because those bounds are sufficient
-    for AOP's current use case.
-    When creating a new device with `platform_device_register_full()`,
-    the C code makes a `kmemdup()` of the data passed to `set_data()`. I
-    ask for `Copy` to avoid structs that, for example contain a `KBox`,
-    and `'static` to avoid structs that contain borrowed data that may
-    outlive the platform device registration.
-
-That being said:
-
-- Is the `DeviceHierarchy` trait an overkill? would asking for a
-  `parent: Option<...>` be enough?
-- Are `Root` and `Child` the right names?
-
-2. `platform_data` accessor for `platform::Device`.
-
-Adds `platform::Device::platform_data::<T>()` to retrieve device data
-without using raw bindings directly. It is `unsafe` (the caller must
-guarantee that the data is `T` or is null) and is used by AOP subdevice
-drivers [3][4].
-
-The implementation was tested with a mock module and devices an in the
-Asahi tree as well with a M3 MBP. I will reply to this message with the
-code of the mock module and the logs to keep the cover letter concise.
-
-Regards,
-Nicolás
-
-[1] https://github.com/AsahiLinux/linux/blob/201be96df5654336bdcbe1da2103f193d7a0b940/drivers/soc/apple/aop.rs#L686-L700
-[2] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/rust/kernel/pwm.rs#n684
-[3] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/rust/kernel/cpufreq.rs#n1075
-[4] https://github.com/AsahiLinux/linux/blob/201be96df5654336bdcbe1da2103f193d7a0b940/drivers/iio/common/aop_sensors/aop_als.rs#L124
-[5] https://github.com/AsahiLinux/linux/blob/201be96df5654336bdcbe1da2103f193d7a0b940/drivers/iio/common/aop_sensors/aop_las.rs#L51
-
-Nicolás Antinori (2):
-  rust: platform: add device registration abstraction
-  rust: platform: add platform_data method to `Device`
-
- rust/kernel/platform.rs | 215 +++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 213 insertions(+), 2 deletions(-)
-
+ use core::{
+     marker::PhantomData,
+-    mem::offset_of,
++    mem::{
++        self,
++        offset_of, //
++    },
+     ptr::{
+         addr_of_mut,
++        from_ref,
+         NonNull, //
+     },
+ };
+@@ -587,3 +593,191 @@ unsafe impl Sync for Device {}
+ // SAFETY: Same as `Device<Normal>` -- the underlying `struct platform_device` is the same;
+ // `Bound` is a zero-sized type-state marker that does not affect thread safety.
+ unsafe impl Sync for Device<device::Bound> {}
++
++mod private {
++    use crate::device;
++
++    pub trait Sealed {}
++    impl Sealed for super::Root {}
++    impl<Ctx: device::DeviceContext> Sealed for super::Child<'_, Ctx> {}
++}
++
++/// Trait to indicate if the device that will be registered with [`PlatformDeviceInfo`] is a child
++/// of another device.
++///
++/// The `struct platform_device_info` contains a `parent` field that points to the parent device of
++/// the platform device to be registered.
++pub trait DeviceHierarchy: private::Sealed {
++    /// Platform device parent device.
++    type Parent;
++}
++
++/// The [`Root`] device hierarchy is used to represent a platform device information with no
++/// parent device.
++pub struct Root;
++impl DeviceHierarchy for Root {
++    type Parent = ();
++}
++
++/// The [`Child`] device hierarchy is used to represent a platform device with a parent device.
++pub struct Child<'a, Ctx: device::DeviceContext>(PhantomData<&'a Ctx>);
++impl<'a, Ctx: device::DeviceContext> DeviceHierarchy for Child<'a, Ctx> {
++    type Parent = &'a device::Device<Ctx>;
++}
++
++/// Enum representation of platform device instance ID.
++pub enum PlatformDeviceId {
++    /// Use this variant if there is only one instance of the device.
++    None,
++    /// Use this variant to let the kernel automatically assign a unique instance ID.
++    Auto,
++    /// Use this variant to assign a custom ID.
++    Custom(i32),
++}
++
++impl PlatformDeviceId {
++    /// Gets the numerical representation of the ID.
++    pub fn id(&self) -> i32 {
++        match self {
++            Self::None => bindings::PLATFORM_DEVID_NONE,
++            Self::Auto => bindings::PLATFORM_DEVID_AUTO,
++            Self::Custom(id) => *id,
++        }
++    }
++}
++
++/// Abstraction for the platform device info structure ([`struct platform_device_info`]).
++///
++/// In the C API, the `struct platform_device_info` is used to hold information needed to create
++/// and register a platform device using `platform_device_register_full()`.
++pub struct PlatformDeviceInfo<'a, H: DeviceHierarchy = Root> {
++    device_info: bindings::platform_device_info,
++    _p: PhantomData<&'a FwNode>,
++    _parent: H::Parent,
++}
++
++impl<'a, T: DeviceHierarchy> PlatformDeviceInfo<'a, T> {
++    /// Sets device-specific data for this platform device.
++    pub fn set_data<D: Copy + 'static>(mut self, data: &'a D) -> Self {
++        self.device_info.data = from_ref(data).cast();
++        self.device_info.size_data = mem::size_of::<D>();
++        self
++    }
++
++    /// Sets the firmware node associated with the device.
++    pub fn set_fwnode(mut self, fwnode: &'a FwNode) -> Self {
++        let fwnode_ptr: *mut bindings::fwnode_handle = from_ref(fwnode).cast_mut().cast();
++        self.device_info.fwnode = fwnode_ptr;
++        self
++    }
++}
++
++impl<'a> PlatformDeviceInfo<'a, Root> {
++    /// Creates a new [`PlatformDeviceInfo`] struct containing the minimum information needed for
++    /// the creation of a [`Root`] platform device.
++    pub fn new(name: &'a CStr, id: PlatformDeviceId) -> PlatformDeviceInfo<'a, Root> {
++        let mut platform_device_info: bindings::platform_device_info = pin_init::zeroed();
++        platform_device_info.name = name.as_char_ptr();
++        platform_device_info.id = id.id();
++
++        PlatformDeviceInfo {
++            device_info: platform_device_info,
++            _parent: (),
++            _p: PhantomData,
++        }
++    }
++}
++
++impl<'a, 'b, Ctx: device::DeviceContext> PlatformDeviceInfo<'a, Child<'b, Ctx>> {
++    /// Creates a new [`PlatformDeviceInfo`] struct containing the minimum information needed for
++    /// the creation of a [`Child`] platform device.
++    pub fn new(
++        name: &'a CStr,
++        id: PlatformDeviceId,
++        parent: &'b device::Device<Ctx>,
++    ) -> PlatformDeviceInfo<'a, Child<'b, Ctx>> {
++        let mut platform_device_info: bindings::platform_device_info = pin_init::zeroed();
++        platform_device_info.name = name.as_char_ptr();
++        platform_device_info.id = id.id();
++        platform_device_info.parent = parent.as_raw();
++
++        PlatformDeviceInfo {
++            device_info: platform_device_info,
++            _parent: parent,
++            _p: PhantomData,
++        }
++    }
++}
++
++/// The registration of a platform device.
++///
++/// This type represents the registration of a [`struct platform_device`]. When an instance of this
++/// type is dropped, its respective platform device will be unregistered from the system.
++///
++/// To register the device, the `try_new_full` method can be used. This method will return a
++/// [`Registration`] struct.
++/// ```
++/// # use kernel::{
++/// #    device::Core,
++/// #    platform::{
++/// #        self,
++/// #        Child,
++/// #        PlatformDeviceId,
++/// #        PlatformDeviceInfo,
++/// #        Registration, //
++/// #    },
++/// # };
++/// struct ParentDriver {
++///     _children: KVec<platform::Registration>,
++/// }
++///
++/// impl platform::Driver for ParentDriver {
++///     type IdInfo = ();
++///     type Data<'bound> = Self;
++///
++///     fn probe<'bound>(
++///         pdev: &'bound platform::Device<Core<'_>>,
++///         _id_info: Option<&'bound Self::IdInfo>,
++///     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
++///         let mut children = KVec::new();
++///         let info = PlatformDeviceInfo::<'_, Child<'_, _>>::new(
++///             c"child_subdevice",
++///             PlatformDeviceId::Auto,
++///             pdev.as_ref(),
++///         );
++///         children.push(Registration::try_new_full(info)?, GFP_KERNEL)?;
++///         Ok(ParentDriver { _children: children })
++///     }
++/// }
++/// ```
++#[repr(transparent)]
++pub struct Registration(NonNull<bindings::platform_device>);
++
++impl Registration {
++    /// Registers a platform device.
++    pub fn try_new_full<H: DeviceHierarchy>(pdev_info: PlatformDeviceInfo<'_, H>) -> Result<Self> {
++        // SAFETY: `pdev_info.device_info` is a fully initialized
++        // `bindings::platform_device_info` struct.
++        let pdev_ptr = from_err_ptr(unsafe {
++            bindings::platform_device_register_full(from_ref(&pdev_info.device_info))
++        })?;
++
++        Ok(Self(NonNull::new(pdev_ptr).ok_or(ENODEV)?))
++    }
++}
++
++impl Drop for Registration {
++    #[inline]
++    fn drop(&mut self) {
++        // SAFETY: `self.0` contains a valid pointer that comes from
++        // `platform_device_register_full` in the creation of the `Registration` struct instance.
++        unsafe { bindings::platform_device_unregister(self.0.as_ptr()) }
++    }
++}
++
++// SAFETY: A `Registration` of a `struct platform_device` can be released from any thread.
++unsafe impl Send for Registration {}
++
++// SAFETY: `Registration` offers no interior mutability (no mutation through &self
++// and no mutable access is exposed).
++unsafe impl Sync for Registration {}
 --
 2.47.3
 
