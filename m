@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796727145;
-	b=mfVVdEOz/ap5qtRxkOnHAegTq1+M+8ejx6nOzsjd/ABDISgDgQz9icmiAIPmhlqgUJ6D
-	 bG8VQgPD68QZMcQur7NJb2O7AZZbI6kMJwgZwvby96fq9Xb6FdwafPHbra9ScOBLVYgy+
-	 SVkmoPaw+jTRxGo+mwLsIrz788qI+TDzpVJSuteZzztSnEkIaKW3YsV5c9zsxu/rF+qKy
-	 yla4zZ7dMUGAnq2BKQcdNGWCR/7s+oU6t3zpcrbi180qwWJOdb41Tun0d5YzjrZucfGxl
-	 MVWh+fAX82Q3cr41Mz5DULdn6IDQyqnGt1b2kOJB6awqXMN7kq3RV0Lh6lXTItTeb/A==
+	t=1796727172;
+	b=3xH8GWtKzFEiGtLyx4abcp0AA6P+a7vBDCu8ILU0qqszNXsWnMz/Zh0qWqyro/DQ/t5E
+	 kT8nXAXpYnbVjcdZ/Gbo1GINj0bp9h7hwb1oxZ/fR8+hT5V0FdVg+EIDCq6oIAidzh0Ar
+	 wArR+XIudiOP0z7mCW/w9kvv7XtQsqZTgTRyJQCz3BkUVcNTuf5SBfYiIGoNobAj+dUKB
+	 wvMtM070laZzqXk25Rm+yT850Ewp0bnID3u/0EWyvULAbYpspDI7GXCll0xmOyn+6B08G
+	 zuO38lEP3WPGkQZrioGVa06gzKpr+mnfKlrZ9J44fVmXjqQyWySikDzwDIpVPQSDb5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796727145;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9jfk6oYSVx9CMPSKkKqfvVZixo3sV9XBp0VQ5YIoB1E=;
-	b=T8ZoG7qDaMqye6uEMkqa3v4NCFcRAWTzMfXD7mKHiXKz4ZtW84WzDb0ulNZYMCySd73R
-	 TBr0Z/1WDMh5gpyGfvyQ+lATSA1cVrBAckB6y0lp9DGgPwukXtUhUpGU4CDpujRUNK1xr
-	 BzdqSmSJ7XLmAQM1AJtxJcO5ePcRPrB4M2cquLpcPsIYavPQf3eBQj5knZigHsjTu1CFH
-	 xXrGVeAhtAjSNseUiZKEVm8PJ+gDM4/O9pRyyZd7BXYxcHUOBk7PwsDq5AIz78LvT4pci
-	 hBfO4TmFJUIL2sMVI3UgZt3MJ2zVyyqGXp52czRm5wpI5gf+c0n6v5hmEelcCne7RAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727172;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=qZ19fDrzRSGj8vxWg9HXL5Lu4h8vB9rspqNhtpg0h3c=;
+	b=PIqk9WnB6OzIF605ft/1YEUnp0E+GqErjmGHc6+hF9iQ357gH/gnY5ATda3auBn4+jK5
+	 luOxY1iLbrDa4rbiCpgdl4V4Smc3UbuU7NvT1IzfzPI+W9cuY34xDGCfBpJz4JmmapQIu
+	 YYpLKJQCHviaf5cIbON4W+owhmx2SnCoJIpD2Pac+n4weXciLK/9nSldYnQ70nDZHZDE+
+	 nB1p1qzXVD6YhpgSfVDAU9VskBATCAJ4ajbpNle7vdcqEjcu6Ty+zK7gznhcMoZM7Ib6Q
+	 acctN0e4nWG4J0t1S2w5KAljPExxT6nfFaWyMZnww4XoiSLiUIWEsnzX81nXne/D/dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c+R9pPw/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4+xmGz4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A703C606A31D;
-	Tue,  8 Dec 2026 10:52:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1434606A31D;
+	Tue,  8 Dec 2026 10:52:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+R9pPw/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCFBA1F0092B;
-	Tue,  8 Dec 2026 10:52:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4+xmGz4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B71F1F0092B;
+	Tue,  8 Dec 2026 10:52:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796727145;
-	bh=9jfk6oYSVx9CMPSKkKqfvVZixo3sV9XBp0VQ5YIoB1E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c+R9pPw/5P2PRPknBvcfEbNWfg+i7Oqb/cFWR7hn2zCHoZijX0gYaurtmvGL6swFX
-	 GktKUSmLVTxRf6HxnidSV+nBypIBPCM/ejGRWNNBKRgNlkppyOOub8PQ5/GN5eA4SO
-	 9rOCQXOSOVSJm9AwIEyptuB9rn7xwFS1Po1Ne8KwbeXDzp6iQseoeCR+5K4tnMQTXt
-	 AOh3GlZctuKa4crnCJKVCiphmwx/wjsS8eEOJpWq+dF2+mIFWEwDwPXd0VB1cnUAG6
-	 aEtHLqCgYd80EbBw+su1BX0l5a+aisJSkbLsjj3T+hHUKl/QHoNS4xhLZue21PSigv
-	 lEfcG8sSs1VcQ==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: aeesec@126.com
-Cc: aliceryhl@google.com,
-	boqun@kernel.org,
-	linux-kernel@vger.kernel.org,
-	ojeda@kernel.org,
-	rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH] rust: rbtree: call rb_erase() before KBox::from_raw() in remove_current()
-Date: Tue,  8 Dec 2026 11:52:15 +0100
-Message-ID: <20261208105215.12090-1-ojeda@kernel.org>
-In-Reply-To: <20261127120553.1233-1-AeeSec@126.com>
-References: <20261127120553.1233-1-AeeSec@126.com>
+	s=k20260515; t=1796727172;
+	bh=qZ19fDrzRSGj8vxWg9HXL5Lu4h8vB9rspqNhtpg0h3c=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=G4+xmGz4XIbH4cbz9oOSlXu19Rek0RRRz78M/mvs9IFRPnmUwEmvRXBF3kUEi2yZi
+	 YrREOyDY6ax38lNM4QMQD1YBLLZbrTgXSyjnAPWtStzzzO91c9qUE6pZg10/wMCsbU
+	 Uqhy0IaBwFP5XBXEQMlv9UcLNxlpwpJBN4WuEZwjqtBrPp09ITroesXz4pTLVivFBf
+	 JbRKf3P3yM6/c8+CP6WRc6I9W/PzU0byuTccVCWFjZrWUvQl+HCBHffU3/9miisUrT
+	 KRfc0AM4PqeoHHFov3jIxy9uD7cjjYh8CkMSuDoVS6D1vhfVXe6jmHptzCMNqRyu2M
+	 liANhVRpoph1w==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Shuoqi Yu <yusq77@gmail.com>, Lyude Paul <lyude@redhat.com>, Miguel
+ Ojeda <ojeda@kernel.org>, Alice Ryhl <aliceryhl@google.com>
+Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>, Boqun Feng
+ <boqun@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ rust-for-linux@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, John
+ Stultz <jstultz@google.com>, Stephen Boyd <sboyd@kernel.org>, Frederic
+ Weisbecker <frederic@kernel.org>, Anna-Maria Behnsen
+ <anna-maria@linutronix.de>, Georgios Androutsopoulos
+ <georgeandrout13@gmail.com>, stable@vger.kernel.org, Shuoqi Yu
+ <yusq77@gmail.com>
+Subject: Re: [PATCH v5 0/2] rust: time: keep Instant invariant when
+ adding/subtracting Delta
+In-Reply-To: <20261208075225.10280-1-yusq77@gmail.com>
+References: <XF1ne1EGeOgLZkAdCO5jGSL-G11YoKn5uuaYGkvi56qrAyG4Rpn8r5H4xHao19VwP422LRFrT2vzbE_86J6U7A==@protonmail.internalid>
+ <20261208075225.10280-1-yusq77@gmail.com>
+Date: Tue, 08 Dec 2026 11:52:41 +0100
+Message-ID: <878q2059ja.fsf@t14s.mail-host-address-is-not-set>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -60,32 +66,23 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On Fri, 27 Nov 2026 20:05:53 +0800 Bilal Hashim <AeeSec@126.com> wrote:
+"Shuoqi Yu" <yusq77@gmail.com> writes:
+
+> Hi Andreas, Miguel, Tomonori,
 >
-> In CursorMut::remove_current(), KBox::from_raw(this) is currently called
-> before bindings::rb_erase(&mut (*this).links, ...). Constructing and
-> moving a KBox asserts exclusive (noalias) ownership over the allocation,
-> which invalidates the raw pointer `this` and aliases with the subsequent
-> bindings::rb_erase() call that mutates the rb_node links in C.
->
-> Move bindings::rb_erase() before KBox::from_raw(this), matching the order
-> already used in CursorMut::remove_neighbor().
->
-> Tested with LLVM=-22 and Rust KUnit doctests in QEMU (372/372 passed,
-> including all 11 rbtree doctests).
->
-> Signed-off-by: Bilal Hashim <AeeSec@126.com>
+> This is v5 of the Instant + Delta invariant series.
 
-Applied to `rust-next` -- thanks everyone!
+Looks like something broke your series apart. I got all the pieces, but
+in the future, please make sure you use the "In-Reply-To" header so that
+patches get threaded with the cover letter.
 
-    [ Alice writes:
+I can recommend using the `b4` tool [1] to send patches, it handles this
+for you.
 
-        Note that `KBox` doesn't actually emit `noalias` today, but it is of
-        course still semantically wrong.
+Best regards,
+Andreas
 
-          - Miguel ]
+[1] https://b4.docs.kernel.org/en/latest/
 
-Cheers,
-Miguel
