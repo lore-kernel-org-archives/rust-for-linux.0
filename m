@@ -1,98 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.142
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796746327;
-	b=qWG8oq4Q6lN8jhJ3ZRPaz3HvnlQ0rK/JCkpDO9qB+U9vwtxrA/nSOaphYQeuZREK5OR7
-	 7rWQ68mHUMNx2QXAgF7CLSqYUKO2Mq1NUn67dqq+ObcB2Oi1kub3BkDOAfiQ9HhhtRaoW
-	 FObFWHNAlKKRRwrW/Okybf/s3RZE6bgeojLzmre2hPcj7r3VBWqPicoGYzAEm/rJmXR73
-	 8FLB//Lx1n2XbxTLdp6xkGDgOXf70V69sA6kIzU9/GLXtY4ZxyNp9j9Dmq+HmmmHRetTP
-	 6dOyilE+CEEsiAGyqFBh+ftXSHJNHEvG4r0A2qpTnYtvyjMAfukl6ahmKJtuL/GDBgg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746327;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uHUZh9uNOMq3cCuxmzKzp6Cfdz+aCLNNRk7TmNUfbfU=;
-	b=lfISpmpCS8pn4t3khIov6Na9dl7AiSaiQLN5u6pRAAoBvdFa9wTGREGW2GknwwXZVfOx
-	 sKm+DCRUKaVShG2ATTIbwTc8LbIUxa0YeRCvqG+rG4Xu8imuvXXpZf4nFF/U8GieOZUOR
-	 QRglJv90nyx10UhLT9Pai2I8A/OWk4SQW/+WQiOrOUL7yzIj1dtH/YUhqcf4iNBjnD+6c
-	 dn8FeOQ3qIf3bJx4Z676t1SmRkLUQsifcw7BFgC3wtmc+spPa1+T2VdfaLDSlAaxLzZBA
-	 47VBW4llOhascI1CilDKOmf0T6oHd0kUO77SwTeY++NLgn+Ijq+fS7oFOqyZD1jOcXw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=fsFzeP3i;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.142
-Received: from LO3P265CU004.outbound.protection.outlook.com (mail-uksouthazon11020142.outbound.protection.outlook.com [52.101.196.142])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796746533;
+	b=tAJxBpuZHE6nXXU4b01KSKkVuagQiPsOudbnDfw3BfVc3n6XVkUhy6Ridf1GctTiVz8F
+	 phSbc01ThB8Qp7tdYzS8kIBjs5lr6UVTknvaOqTuRV+gdUYDdIscRQuHAmaLlyw4+nFFg
+	 ycXLdeVkkmYW7X0oHXFdcIOOgCdpovBmgXqSx4oOHWZuCBWvv4AKJZz/dw0LTPxXhq+CK
+	 TJN9dEvvCaWRwwQrWQ+rAyLxL4xaKjA38VkJs5VPNXA3cnnSj6eSvNqKXcwenKuhfvw5U
+	 JCMfPvLDpxt8TwPBYuXtqHWhexxDDrNBvZ1nkgXanvdE++UY6yRsKTYY8u1fq2K77zA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746533;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
+	bh=7mrgPGTjl36iHVLTROmWsLlbkScvcpiR6x1AuvUEo9k=;
+	b=NmRiFF7nAYCNkB27Hv1B81hRzz0n9c55syBB/dVUyhSGA/rMmmsJCaWlpEC9D9xcv8F9
+	 ad+Hgy/7TRkFVDx/ucaOvn3XgfQeBF4w5q9X63jbYH5wY0Mm6C1PobxiqkUyEIgaUjsMA
+	 wABHBQ4BcXXwt5lwBrr96q4aQHlBgO2smKKjETw51h/1pDbSz3LdDPD6TTBoBRV4Kz+zN
+	 PLO5PgBme+DV/lyQboakubQFw277ptE8ebWWATm+QWxalqVIfj9C+Gc2SPhCeIF1J2fM4
+	 HW8YH24q+BYEwG2+LHHdbSsWVtZeGNAsDmu+dRJsHZaSRW4TqbALFSNTjevg6iTqEdw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nSK1s921;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E14B606A6A0
-	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 16:12:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E14B606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA75606A336
+	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 16:15:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDA75606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=fsFzeP3i
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=B72slR1UCT/YPuiJqRA50eVXnVO1lLqAr8InSMJKpMfCDqGSwGvC9/S7EWjG2vJ7Hf9FBw6OcEQtf+px+GJeaqmwW3kpHU3RWCF7AIThhqmumNuv/n9bmiLtt928N1V0LquqOeRUINL+3kPeMX8Y7lunaE0XXLFZ6i1x5Ul3a/aspf6IjuVc+qhdNDM7Gclwc7eR6wi8sP/kQW2w3m//xsek9rXWdyV/H/08BLqGrIj2Ks/Nu9amcREl1dYr8KNttZGxBn01pSDOJ3eUzTEzqKiQ21eAqjX2PW49kRxgS33UDldn+BgzMUQsrSnpqbhb39OsrYNcWS3FOnPYqdmqRg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uHUZh9uNOMq3cCuxmzKzp6Cfdz+aCLNNRk7TmNUfbfU=;
- b=k9pS+XlYN2Mi6LTU7XDEPiueG17lGv8ElbXDbr2vXS4XLe1x+Neor3yuTTyCXgUSy40jscOMqqkPOGEx+943bQkBlAu4M9EKcvDXMMRGNXSp5VG/Iq1y/lbubc7sh82x9PpcpWSjVzhmPoTa0KorijVRPge1OazCtXkKATcsAlDWoUHo1hbPs+cK64gIURTyjTRpAb5dt+Yzmq3trlSdCjdUC4oHGXI9zak7Ab1/Waoi6a4uSy3nzorCPRx4Pk1f5y9aIA5lVZxgcQLiMgWHK9tIcADcNCirYjujdnyOc30ET/gR+tA+HWnAcpLcmuNG5h7QZBVJRZtIJHQnXrBLNQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uHUZh9uNOMq3cCuxmzKzp6Cfdz+aCLNNRk7TmNUfbfU=;
- b=fsFzeP3iZzTlRShbKyAgsnAKoJU1Neb79TvhD2AVEn91ZpX9HB4BWGqBe6oLQC7y+7TAUemeLxZaukTVxSEJMMIev0rEcQCmSlKUlac4m36bMqKoL4TyIS9zlRlLlcnwzG7xUon9mUCGBrQAZJpycNJ7B2j+NeOPncW8WZFoi7o=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO7P265MB7849.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:419::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 16:12:03 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 16:12:03 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 16:12:02 +0000
-Message-Id: <DNFHEXK4TJ5Z.389I8KLN9ZY0Y@garyguo.net>
-Cc: <a.hindborg@kernel.org>, <acourbot@nvidia.com>,
- <bjorn3_gh@protonmail.com>, <boqun@kernel.org>, <dakr@kernel.org>,
- <daniel.almeida@collabora.com>, <gary@garyguo.net>, <lossin@kernel.org>,
- <mbkchelofficialdev@gmail.com>, <tamird@kernel.org>, <tmgross@umich.edu>,
- <work@onurozkan.dev>, <rust-for-linux@vger.kernel.org>, "FUJITA Tomonori"
- <fujita.tomonori@gmail.com>
-Subject: Re: [PATCH v3 2/2] rust: bug: add warn_on_once!
-From: "Gary Guo" <gary@garyguo.net>
-To: "FUJITA Tomonori" <tomo@flapping.org>, <aliceryhl@google.com>,
- <ojeda@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261204231941.2321126-1-tomo@flapping.org>
- <20261204231941.2321126-3-tomo@flapping.org>
-In-Reply-To: <20261204231941.2321126-3-tomo@flapping.org>
-X-ClientProxiedBy: LO4P123CA0547.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:319::16) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nSK1s921
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1aefd1bf74aso803273c88.1
+        for <rust-for-linux@vger.kernel.org>; Tue, 08 Dec 2026 08:15:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796746532; x=1797351332; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7mrgPGTjl36iHVLTROmWsLlbkScvcpiR6x1AuvUEo9k=;
+        b=nSK1s921KlsB3zsBJ5mM/7rGZwM50CIyKsHNwLJL1Vh0U3OZsKukVKS83zuJ04DQf9
+         xVJrn1fAonKZv9BhL9jH6h36K26nN9CKY1fC8FNhBMN7l+N/XZsY8ZL7QmH8gqwq/qUt
+         +eQvKiqCvq38Cyh+FoAXmvKbvNZF5UAreUQ/lQL6scCzjKYl/1wx2UDU1KR9VETWyRk8
+         CMen7ftSYdKgOxQM36o2YO0GklrsAW7Ksx9azknPjkk9vhQUrQDVhi2m97IqTHeMdBrw
+         xKwD/A23YfNoyyGqeMMzWPvtcG7Ufjk4FwqJRev4FlB8U/UokbtyYprMmLdNPDCUsG2h
+         4cRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796746532; x=1797351332;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7mrgPGTjl36iHVLTROmWsLlbkScvcpiR6x1AuvUEo9k=;
+        b=uEvUBj2rAADN8bSHrvk0KxST28JHU0Nzzcg+ZM+4xJs+/XIX3ZauloTAPE/+vD67/y
+         BwW4mutrhcmyDd+RaUXDe1eLBop2p4im0My1Vy89tqctDLh/FnS7T8rSScmUjqX6oqcL
+         bhCo1wNhaMMCr4dT4aBwcBkzoWF/HYzmt5J/et4St/vczeCQJi7nijK/+3MuGY22vNE/
+         JMd/RWYl3MNzzvNPHXmy1m2hsO8yLpr+2C+r68H2jpwF/HUeE2ktxLibUTEwZF7MghgH
+         x34i60LnkCozuZYiO0HKRSe3xcOPKwj1/EanKhEFJmJpXO1QbXgJNzgLJPMjBC27rFRo
+         y0nQ==
+X-Forwarded-Encrypted: i=1; AL+hErEdleEcaB7AodKCg5jfYzWHHVwTLE7LSosgPnwkMGjMHjocgOwNhhX4Gej2WECci6+d0z3ufyB5qerQj7Dz6g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/I+ESiPRPnBB6PXbsJktdLlGrcf/wIeT8dxq13jn8STRkZmC4z
+	Vb9JPYSrgXQilrCvCLcxAYUy5BFm7jbbn0XBsAJjVf2MU+Nw3XFgips=
+X-Gm-Gg: AZFdTZeX7o02qAEDWffJey9QVRzjq4wVa2Jm7le9cUVZiUOv3o4KZ0OXG4Z9jIKI5Uw
+	RVhSsAQifXD5A9r00jS339rqu9Pa4mek54t3GWqmIacg5QmwUnLJ6D2JmiREtMa+/QO5g/GtUR5
+	zVuhnHnw4hWaiJJLzrd+e8s5z4CNScnMrW+KKgLk8jZKmTQN1213L2PR7HdOQGqYuA22dy0E83H
+	A9iZXu9UgaR0fTCAr3IXyeFGHw7UPnHWiO3sYnglWmdf33alVxSrI+i8H0Nd9xFJzGViuB8dd91
+	YmAWm4pVyHuULuKz1WvNqHIetE7boBkxfo8UYUDTGhLAnXerxJoT5yaiK5Q0wfpSwemsf0Easrj
+	ifSJf4WOD0e9pJxb3QuChB0TVew7fpAS9AUvufCT/nABDMu6uDLNeJEjddIFtglCE4K+hwoj+Oh
+	MHDH7ywKlCPdiulLqwKMkTai/bMpSvN2pozNAQp6n4jU/f8P8lI4vKJWoZTBnT9Vrp/ZHhilLFt
+	mISKVnV2hVFt8WmxoPc0W62//oFwYieAqkKn8y0O1NnUKQ7tgYN8AOKRfzE0mSleligRfGCmWh2
+	9lNsXrRXIbH9PdFq6u/RWfSpLkwYvivAch3Lq6xwVbJC9+bp5qcdcm6A85f3v5WIrj+KpQeDwwh
+	0k6FB7R6+fIhPuqJFrvzkHY6V
+X-Received: by 2002:a05:701b:231b:b0:1b2:67f9:43cb with SMTP id a92af1059eb24-1b5f3859a6cmr2655473c88.17.1796746531845;
+        Tue, 08 Dec 2026 08:15:31 -0800 (PST)
+Received: from localhost ([186.158.238.108])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm43578189c88.15.2026.12.08.08.15.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 08:15:31 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -101,186 +88,202 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO7P265MB7849:EE_
-X-MS-Office365-Filtering-Correlation-Id: c2dcc4e5-b59c-4d27-5047-08df5545ff17
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|10070799003|1800799024|366016|23010399003|4143699003|5023799004|6133799003|18002099003|22082099003|261022105027099003|10067099003|56012099006|261021123027099003|261028144727099003|261026140227099003|261021121427099003|261026121527099003|261102123227099003|261102130727099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	W2wTgBZXAT4b3qmXzGxO0VGIuCXoi+8R+5FyoxsGyWyit9NeXFRk5G7LxXSQ+2r9F1eFcSXDIIvDxUGXsYIT2ZFmS76UlbLt6twFVpenHNgKZcpKwIlnujaVkoo7LChRyzYN+uL1aW72gmTfM5hE5e7hKmUkDnCBLkuKFifpcIFuVwNkJgH1KOxcRQ6UXOM4uilzSi12TpRHVfx/e0FOhdsoLf6gkEB3XOTLVs4f9T6rKfUMiiQ8AWldamv16kllohnZyHErigRhXtoOSRAV57b3NLZWog5tPNTqOfsTFmMfl4+XwHIddWQ95GVt+1BdiuTsbnleXyaeEiRFxCm0sr1I3wkGnlYH6B5QuNy7pUUAihXjsNEi4bxH6JnyGoYGeSzoSShWoCPl30A2XMFHvV6rmi59tMldYeZbr6hk+U92mGM5jHQfEzY1TEw8SN6VAl+mMoue8UlcOEfmb1qVadzNUVsA807I7s8yh9Tyfb1xg0/Jt6tzBVh4ktbvO3lelQXLHJRp/1eHRAVcJyGH2svnVSVeGMZpI2i9rbkaBr567k0CWVRMFZ+XlTOJ2botNEAZrAWMaCjoGK/iqdPl3FoqOvvDsUrX6psA4VryoKdsMS7e0jnjF+Je/eTbrxye72VR9/v4nUCspjD+K1a607qPz2v2nZ7Fqi+xc5liSR4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(10070799003)(1800799024)(366016)(23010399003)(4143699003)(5023799004)(6133799003)(18002099003)(22082099003)(261022105027099003)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261026140227099003)(261021121427099003)(261026121527099003)(261102123227099003)(261102130727099003)(261009223027099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eDB2MG1LYWpXU2h1MWdJYnN0TnJYNllpYXVuRHNFMFEwcmFwTEFBY3hteUxq?=
- =?utf-8?B?UGFOSldha3NjeG1Rb1dMbTd1YTRnRlVXN2V5dTdnVUFTUzREdnBSYUp0SHQy?=
- =?utf-8?B?NDA2RFhpNnNPU3RkQ3VBVGpMaS8yaSttd1JlTHYwSXZPWWdML2xRbnQ4djNr?=
- =?utf-8?B?U0YwakNYd0IrYlZMSnE3SW95cVh4SHlMcjFwL3duZnlZeHVta0VneXFRR3J3?=
- =?utf-8?B?UXBHV1RBR0Jrb2VHczRMajZDL0RsbzFiOE9nMk1xaE1LTWZoOUIvMnpyekhD?=
- =?utf-8?B?UW9iWUsxdzBwT1pkRWhwaWkxY2JaSThTb093ODlpVzRyd00wT1REa3F1UHFz?=
- =?utf-8?B?VEdHMGpkcFFpcVU1dGdPRDVTcTlac21lVVdrYmVtZXRoNDFGL1B6RzhWVDhm?=
- =?utf-8?B?WG1VbTl2bEp4VUxDampJSlRrZGdZcGljWUdnY0I1ZlpTc3VVQyt3bHdVczBO?=
- =?utf-8?B?cnNGZG1XRnBxUjJKZFdPU0pNSnp4RnlYTnNXUXAydm9UbHhkOGdoV0NoV2Nr?=
- =?utf-8?B?MHVLczBJOWp2ZmRkZHFMU01rRkZteWJ4SmRYSEozWG12ajhZSURSN2gyUW5n?=
- =?utf-8?B?TksybzRBdngxMEwyZHJueHNwcURhQmo3ZjhiRitveXVieG9WWTcwZmdpQnla?=
- =?utf-8?B?VEtyZDQ0QWtKdGVVeWlwbEg0NVJ1UjlvYUpVR2oyNlE1WEx3UXl4dmVJRkg3?=
- =?utf-8?B?WkdWWWxQbW1ESGdvVTQyamxFUkFNZmNJRVFUQmZMeEUvZm1iL1pQTE9EbHRk?=
- =?utf-8?B?WHJDVGN6cW5FY2ZSM1BNb0hOVmFoaUo5NkUvVXlsVFcrWUdKOHpWQ3lmbkJ3?=
- =?utf-8?B?d1JQb3BSWkc5N3NYQllKMzBSZ1JMSEdhK2x6R3FUVWJaV200L214aEZDREh6?=
- =?utf-8?B?c2JIZy80aUJnNWZCTHdTcGxvWFJwOHVLRE9rVEwrMmN3eVV5RzVBanNvVFAx?=
- =?utf-8?B?N3ZSbGhRNDdxV0NHUDkyMjQ0VkVmQW1iU0xqQ1pCcWlsemFkMHNiSnNOUHlm?=
- =?utf-8?B?NXhVWFdNMUtDa2wyeGpKMkJDUms1eTRMM21VU29POHBMOGF1Z3RSaFljV1BN?=
- =?utf-8?B?cHlHNi8zekJ6N29OMVNhSlNuNXFDVUlXVTM1KzBhYWNiVzMrNWJRQm9UeHN5?=
- =?utf-8?B?NnFreWE5a3Z6S2ExamVoc0xDcHpzdDQxNTYxZWd6Y29SbkJCYVdwVVJpQ1Rk?=
- =?utf-8?B?bnUreHVHSlhmcVhablVGRFlINWJtY1JPWE5Cak54dDNjUHVyVkVXMDNPSEFV?=
- =?utf-8?B?eEpGYmJmMnhwdVhLLzVaczMrRlJjWmd4UjRQODQxL2hvYzM5djU5RmFkbTJ6?=
- =?utf-8?B?bVRWNlpKWVBURlpwdFJXOTRMWkpKRjNWQjhzT0VKbHZSNjB5b3hoWVJYbUI1?=
- =?utf-8?B?SWtKVUM4VHF6aUcvMng5eGc3VFlUWWVuekNHWjhPUXdhSUpxdG1JYzdoWDZ2?=
- =?utf-8?B?VzNTVlZIdXh0a0RqVkw0SFVZaVFZL0JxenJrRWJhTm03am1zZ25jRTFJc1N2?=
- =?utf-8?B?Qjhld2J1MktRWUdGMHpEV3hYdG11Y2NDTnRlUGY3L2dhY0U0QTllVWRxTnhI?=
- =?utf-8?B?R3djTm1tZFliTEd2RlUybFF0clB6MmdtU201Y1dWclI5UGFFUnJJYURlcm40?=
- =?utf-8?B?dFNJc0xyeVU4cE1Uam1scHRVSWJaOWJheGw1U1B4N1F4NlFibDZyK2IycGF3?=
- =?utf-8?B?dlErWXB5RC93TlFPNTB5M3hGby9PQmttQk1JOHZrQkp3N05SQ0RpRlJiUGVa?=
- =?utf-8?B?VUF5TVN5VTRlSnFmK0lRR3VyNmIrYjFuR2IvaXpEVUlwbm9BbHBaNUtvWlBk?=
- =?utf-8?B?YmpNdE9HeUZjNnJmK2d6azhuKzJCSXFsaFdOKzNkUnNCem9JZXRubzVnQVpK?=
- =?utf-8?B?aVY1Z2UweW5EVmRCK1ZFVVQ4MjY2VVZFTy9wajJXVlNVdU5xRHVwd3l5Q0tx?=
- =?utf-8?B?V3dybFVTN1lISFRQZkV3T29DRG1LNzhLenVJYytScjQ5aHN6ekhOR0hMU0pL?=
- =?utf-8?B?S1QxUHpmUy9GVW4wbmM5eVB3cTE3azR1eW8xT3ZGNUFzY09CMnNjaFRQZUsw?=
- =?utf-8?B?OFpSN0ZlNFdFSkVNSkJOVE1ieUFtalFJbzdydG1vR1FUS3pjV2RlaS8vWWh4?=
- =?utf-8?B?d2dYdmRBaS9BMnBZb0sxanA1bEh3eEtRdk1tZ3J5SDBQYy9KSnNNbFJFZmlq?=
- =?utf-8?B?S2ZZcVphaGVncElMbVhRWnFLbVVrd0lyS2ZBRWY4UXllTTJSVC9qemdLcmRy?=
- =?utf-8?B?dGcrWHF1ci9zWms0YlhFWElsenRDN2xHdURPdTZJZlZDUnh5eksxZTdOdWZy?=
- =?utf-8?B?QkQxR2Z0ZmVYRUt5a2NkM09wWXNLU3lwU0k1WmwwczFHKzlyU0liQT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: c2dcc4e5-b59c-4d27-5047-08df5545ff17
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:12:03.1934
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kJMs+wdQcY7NnMF2Gncai6Ox92DmFL/nFaoASezNS2Z4R/VainzYP68DRqAooCnafFDJJ9B5qNMHVYpwrTrOHA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO7P265MB7849
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 13:15:26 -0300
+Message-Id: <DNFHHJ607RXV.155FQVKFOTYCI@gmail.com>
+From: =?utf-8?q?Nicol=C3=A1s_Antinori?= <nico.antinori.7@gmail.com>
+To: =?utf-8?q?Nicol=C3=A1s_Antinori?= <nico.antinori.7@gmail.com>, "Miguel
+ Ojeda" <ojeda@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>
+Cc: "Alexandre Courbot" <acourbot@nvidia.com>, "Alice Ryhl"
+ <aliceryhl@google.com>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Benno
+ Lossin" <lossin@kernel.org>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Boqun Feng" <boqun@kernel.org>, "Daniel
+ Almeida" <daniel.almeida@collabora.com>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Tamir Duberstein"
+ <tamird@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ <k@chaosmail.tech>, <asahi@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>
+Subject: Re: [RFC PATCH 0/2] add platform device registration abstractions
+X-Mailer: aerc 0.20.0
+References: <cover.1796745115.git.nico.antinori.7@gmail.com>
+In-Reply-To: <cover.1796745115.git.nico.antinori.7@gmail.com>
 
-On Fri Dec 4, 2026 at 11:19 PM GMT, FUJITA Tomonori wrote:
-> From: FUJITA Tomonori <fujita.tomonori@gmail.com>
->
-> Add warn_on_once!, the Rust version of C WARN_ON_ONCE(). It reports a
-> warning only the first time the condition is true, and it returns the
-> condition every time.
->
-> Move the body of warn_on! to warn_inner!, which takes the once flag, and
-> make warn_on! and warn_on_once! call it.
->
-> Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-> Tested-by: Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
-> Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
-> ---
->  rust/kernel/bug.rs | 52 ++++++++++++++++++++++++++++++++++++++++++----
->  1 file changed, 48 insertions(+), 4 deletions(-)
->
-> diff --git a/rust/kernel/bug.rs b/rust/kernel/bug.rs
-> index 6ca323051dba..b675b0654431 100644
-> --- a/rust/kernel/bug.rs
-> +++ b/rust/kernel/bug.rs
-> @@ -153,10 +153,10 @@ macro_rules! warn_flags {
->      };
->  }
-> =20
-> -/// Report a warning if `cond` is true and return the condition's evalua=
-tion result.
-> +#[doc(hidden)]
->  #[macro_export]
-> -macro_rules! warn_on {
-> -    ($cond:expr) =3D> {{
-> +macro_rules! warn_inner {
+On Tue Dec 8, 2026 at 1:09 PM -03, Nicol=C3=A1s Antinori wrote:
+> The implementation was tested with a mock module and devices an in the
+> Asahi tree as well with a M3 MBP. I will reply to this message with the
+> code of the mock module and the logs to keep the cover letter concise.
 
-`warn_on_inner` perhaps?
+Tested on a Raspberry Pi b3+. Here are the logs (I added some prints in
+the Drop implementation of Registration that are not present in the
+series, also removed timestamps from dmesg):
 
-Other than that,
+$ sudo modprobe ./test_subdevices.ko
+rust_platform_subdevice_parent rust_platform_subdevice_parent.2.auto: paren=
+t probe
+rust_platform_subdevice_child rust_platform_subdevice_child.3.auto: child p=
+robe with Some(ChildDeviceData { _channel: 1, _endpoint: 11 })
+rust_platform_subdevice_child rust_platform_subdevice_child.4.auto: child p=
+robe with Some(ChildDeviceData { _channel: 2, _endpoint: 12 })
+rust_platform_subdevice_child rust_platform_subdevice_child.5.auto: child p=
+robe with Some(ChildDeviceData { _channel: 3, _endpoint: 13 })
+rust_platform_subdevice_parent rust_platform_subdevice_parent.2.auto: finis=
+hed parent probe
 
-Reviewed-by: Gary Guo <gary@garyguo.net>
+$ echo -n "rust_platform_subdevice_child.3.auto" | sudo tee /sys/bus/platfo=
+rm/devices/rust_platform_subdevice_child.3.auto/driver/unbind
+rust_platform_subdevice_child rust_platform_subdevice_child.3.auto: rust_pl=
+atform_subdevice_test: child unbind with Some(ChildDeviceData { _channel: 1=
+, _endpoint: 11 })
 
-> +    ($cond:expr, $once:tt) =3D> {{
->          let cond =3D $cond;
-> =20
->          #[cfg(CONFIG_DEBUG_BUGVERBOSE_DETAILED)]
-> @@ -165,12 +165,29 @@ macro_rules! warn_on {
->          const COND_STR: &str =3D file!();
-> =20
->          if cond {
-> -            $crate::warn_flags!(COND_STR, false);
-> +            $crate::warn_flags!(COND_STR, $once);
->          }
->          cond
->      }};
->  }
-> =20
-> +/// Report a warning if `cond` is true and return the condition's evalua=
-tion result.
-> +#[macro_export]
-> +macro_rules! warn_on {
-> +    ($cond:expr) =3D> {
-> +        $crate::warn_inner!($cond, false)
-> +    };
-> +}
-> +
-> +/// Report a warning the first time `cond` is true, and return the condi=
-tion's
-> +/// evaluation result every time.
-> +#[macro_export]
-> +macro_rules! warn_on_once {
-> +    ($cond:expr) =3D> {
-> +        $crate::warn_inner!($cond, true)
-> +    };
-> +}
-> +
->  #[cfg(CONFIG_RUST_BUG_KUNIT_TEST)]
->  #[macros::kunit_tests(rust_kernel_bug)]
->  mod tests {
-> @@ -199,4 +216,31 @@ fn test_warn_on() {
-> =20
->          assert_eq!(suppressed_count, 1);
->      }
-> +
-> +    #[test]
-> +    fn test_warn_on_once() {
-> +        // SAFETY: `kunit_get_current_test()` is always safe to call (it=
- has
-> +        // fallbacks for when no KUnit test is running).
-> +        let test =3D unsafe { bindings::kunit_get_current_test() };
-> +
-> +        // SAFETY: This function runs only as a KUnit test case, so `tes=
-t` is a
-> +        // valid pointer to the running test.
-> +        let handle =3D unsafe { bindings::kunit_start_suppress_warning(t=
-est) };
-> +
-> +        // The once behavior is not tested. With the bug table, a suppre=
-ssed
-> +        // warning does not set `BUGFLAG_DONE`, so a second call is coun=
-ted
-> +        // again.
-> +        assert!(!warn_on_once!(false));
-> +        assert!(warn_on_once!(true));
-> +
-> +        // SAFETY: `kunit_suppressed_warning_count()` accepts any value =
-returned by
-> +        // `kunit_start_suppress_warning()`.
-> +        let suppressed_count =3D unsafe { bindings::kunit_suppressed_war=
-ning_count(handle) };
-> +
-> +        // SAFETY: `test` is valid as above. `kunit_end_suppress_warning=
-()` accepts any
-> +        // value returned by `kunit_start_suppress_warning()`.
-> +        unsafe { bindings::kunit_end_suppress_warning(test, handle) };
-> +
-> +        assert_eq!(suppressed_count, 1);
-> +    }
->  }
+$ sudo rmmod test_subdevices
+rust_platform_subdevice_parent rust_platform_subdevice_parent.2.auto: rust_=
+platform_subdevice_test: parent unbind
+platform rust_platform_subdevice_child.3.auto: Unregistering...
+rust_kernel: Unregistered device
+rust_platform_subdevice_child rust_platform_subdevice_child.4.auto: Unregis=
+tering...
+rust_platform_subdevice_child rust_platform_subdevice_child.4.auto: rust_pl=
+atform_subdevice_test: child unbind with Some(ChildDeviceData { _channel: 2=
+, _endpoint: 12 })
+rust_kernel: Unregistered device
+rust_platform_subdevice_child rust_platform_subdevice_child.5.auto: Unregis=
+tering...
+rust_platform_subdevice_child rust_platform_subdevice_child.5.auto: rust_pl=
+atform_subdevice_test: child unbind with Some(ChildDeviceData { _channel: 3=
+, _endpoint: 13 })
+rust_kernel: Unregistered device
+platform rust_platform_subdevice_parent.2.auto: Unregistering...
+rust_kernel: Unregistered device
 
+And the code:
+
+use kernel::{
+    device::Core,
+    driver,
+    platform::{self, Child, PlatformDeviceId, PlatformDeviceInfo, Registrat=
+ion, Root},
+    prelude::*,
+};
+
+const PARENT_DRIVER_NAME: &CStr =3D c"rust_platform_subdevice_parent";
+const CHILD_DRIVER_NAME: &CStr =3D c"rust_platform_subdevice_child";
+
+#[allow(missing_docs)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[repr(C)]
+pub struct ChildDeviceData {
+    pub _channel: u32,
+    pub _endpoint: u8,
+}
+
+struct ChildDriver;
+
+impl platform::Driver for ChildDriver {
+    type IdInfo =3D ();
+    type Data<'bound> =3D ();
+
+    fn probe<'bound>(
+        pdev: &'bound platform::Device<Core<'_>>,
+        _id_info: Option<&'bound Self::IdInfo>,
+    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
+        // SAFETY: Registered as `ChildDeviceData` in the parent
+        let data =3D unsafe { pdev.platform_data::<ChildDeviceData>() };
+        dev_info!(pdev, "child probe with {data:?}\n");
+        Ok(())
+    }
+
+    fn unbind<'bound>(pdev: &'bound platform::Device<Core<'_>>, _this: Pin<=
+&Self::Data<'bound>>) {
+        // SAFETY: Registered as `ChildDeviceData` in the parent
+        let data =3D unsafe { pdev.platform_data::<ChildDeviceData>() };
+        dev_info!(
+            pdev,
+            "rust_platform_subdevice_test: child unbind with {data:?}\n"
+        );
+    }
+}
+
+struct ParentDriver {
+    _children: KVec<platform::Registration>,
+}
+
+impl platform::Driver for ParentDriver {
+    type IdInfo =3D ();
+    type Data<'bound> =3D Self;
+
+    fn probe<'bound>(
+        pdev: &'bound platform::Device<Core<'_>>,
+        _id_info: Option<&'bound Self::IdInfo>,
+    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
+        dev_info!(pdev, "parent probe\n");
+        let mut children =3D KVec::new();
+        for i in 1..=3D3 {
+            let data =3D ChildDeviceData {
+                _channel: i,
+                _endpoint: (i + 10) as u8,
+            };
+            let info =3D PlatformDeviceInfo::<'_, Child<'_, _>>::new(
+                CHILD_DRIVER_NAME,
+                PlatformDeviceId::Auto,
+                pdev.as_ref(),
+            )
+            .set_data(&data);
+            children.push(Registration::try_new_full(info)?, GFP_KERNEL)?;
+        }
+        dev_info!(pdev, "finished parent probe\n");
+        Ok(ParentDriver {
+            _children: children,
+        })
+    }
+    fn unbind<'bound>(pdev: &'bound platform::Device<Core<'_>>, _this: Pin<=
+&Self::Data<'bound>>) {
+        dev_info!(pdev, "rust_platform_subdevice_test: parent unbind\n");
+    }
+}
+
+struct SampleModule {
+    _parent_driver: Pin<KBox<driver::Registration<platform::Adapter<ParentD=
+river>>>>,
+    _child_driver: Pin<KBox<driver::Registration<platform::Adapter<ChildDri=
+ver>>>>,
+    _parent_device: platform::Registration,
+}
+
+impl kernel::Module for SampleModule {
+    fn init(module: &'static ThisModule) -> Result<Self> {
+        let child_driver =3D KBox::pin_init(
+            driver::Registration::<platform::Adapter<ChildDriver>>::new(CHI=
+LD_DRIVER_NAME, module),
+            GFP_KERNEL,
+        )?;
+
+        let parent_driver =3D KBox::pin_init(
+            driver::Registration::<platform::Adapter<ParentDriver>>::new(
+                PARENT_DRIVER_NAME,
+                module,
+            ),
+            GFP_KERNEL,
+        )?;
+
+        let info =3D PlatformDeviceInfo::<'_, Root>::new(PARENT_DRIVER_NAME=
+, PlatformDeviceId::Auto);
+        let parent_reg =3D platform::Registration::try_new_full(info)?;
+
+        Ok(Self {
+            _parent_driver: parent_driver,
+            _child_driver: child_driver,
+            _parent_device: parent_reg,
+        })
+    }
+}
+
+module! {
+    type: SampleModule,
+    name: "rust_platform_subdevice_test",
+    authors: ["Nicolas Antinori"],
+    description: "Rust platform subdevice registration sample",
+    license: "GPL",
+}
 
