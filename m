@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759301;
-	b=jZGYBVp4RVRqq+cqIfWV9GU0wtqSCKIsfTVesFi4879wcK+gtvHrZyx3Ftfo5+1U8+l4
-	 w0Hp8LBbO1EGx6t4tovDoctpsMubI7jyTYBwYniTkflovXh+taFG09OE4sTq3BbKectFQ
-	 zIZMs44AjQtG9BVyWd+Ds3IJW64lCictDdA6BFmI/ij+BSw3k8F7zH97bcZcI4ynM284d
-	 GpX2bI8pojFbMg4jxJIYpxG/DzCLorh1neTa3yfMHigeS7eWnZkIde2LyNSWFggq967+Z
-	 Upy4nzGpRdQHVcGD19jy9nqGkX8d1RUpZrMsRrUZrDlkG2O6b3djlTO4NLaEXh9egqA==
+	t=1796759303;
+	b=E81G8mQu/8ooRr8pyIzHQgicfVt8VLvk5bcRznUpOpiKedFh9xRR+28hJ631vm9rO3cY
+	 Nwi6e5mBNg3HPOdbnsqHH1hKbkVIwuO88NcXCZOs1fkEeJgR/fjzy/8FFUq8Zl+pqLGaE
+	 LhbskYtBFSfmhmnh8erupI24E/CfLuGdN1bfz197KJYU1/89t1rQjSc+oFLbybHUr2Dc0
+	 lTdKmrl4EVWv639Lu4ZDpCKgUJFgN/nm4irecG5/8/gB4Ig1GBtOJmBPYfv+qXwR4N5II
+	 Pe0lFDV6xflbR12Fr9tkubIVHl8s+BNFCs7K/y3m2k7e3ZSHPF80IQDShUZlofQimdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759303;
 	h=Received:DKIM-Signature:Date:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:From:To:Cc:Subject;
-	bh=u4pEFxu4U9ypfCbQQVUTqdvO3ef32AfrCtWdh3PPi2Q=;
-	b=iEbHo7KwyB/FzuY0z6OPvAJAV9Sr/TRRIJ9dk8Zmli2ikPF4KdmG0m9o/46InSc2JwzU
-	 5nA1OJJYVhSE/p6bTzNgBHsH7MxieCiGs+J8Wl76pgye9k32hYJKwRsF90MMLuZ2pBpmZ
-	 QhiZ1oLVTt5J3+MQV5GPzxDirYYsUBcgq9gvtUL0wrAin0jt9S4pPXrkLWnUEPiHdec5Q
-	 qn6CxYpvahKh8PX83dPj6J/MeJp5IhfcM/3VNDipzRxjy/+YQKiLVXFBbFBHeDulicukw
-	 SoIr8ogm0lN7aauLRn3fi/sYC6CnOo4bn8mCXSVtDyXHy1UFoToy7cy1TTe7KsFXO1w==
+	bh=Rtkg9a5HrJCQmkomaoJ0yfh6LSk/4yj0SkLQ3FiKIZg=;
+	b=uLpA1LaNc9WQHfWI4LeCjJOEPiqppnmOWJBJ/hdzFY+WXZ57qVhzhgMXXEUWdNloB6W2
+	 A/KQXSxQOygHbBcveJnmhK5xbPCqYM3Lje5Zfw8y5VJzEaBrbUufYqnIhHjQqZvWU8Aoj
+	 Ehn99Mw19il2opWGKql2+C3ykEt2W84/Pou5KTLmrvY4W2mGL4cKkkLoZ3P4FLM73mRaO
+	 JUmuwrOAJIKwRPcl6gC/DHN43DHFWPFw1hJ7+lW/3IeIrtrpp3duvjAHnzobT1UHTD9eG
+	 m7aBMG+NV+StgygutCNI6BHes8xWxpSw2P73hTb5Zbi7Q7OXpbimngAmiyIuEwdY/vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0zHa+PV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AlfdzzjB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DD8606A31D
-	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 19:48:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01AD2606A31D
+	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 19:48:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0zHa+PV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C81331F0092B;
-	Tue,  8 Dec 2026 19:48:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AlfdzzjB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B20B11F0092B;
+	Tue,  8 Dec 2026 19:48:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759301;
-	bh=u4pEFxu4U9ypfCbQQVUTqdvO3ef32AfrCtWdh3PPi2Q=;
+	s=k20260515; t=1796759302;
+	bh=Rtkg9a5HrJCQmkomaoJ0yfh6LSk/4yj0SkLQ3FiKIZg=;
 	h=Date:From:To:Cc:Subject;
-	b=k0zHa+PV8TNAcOchEmXLapYO/zl0WR/GEHieXnEyIhSKraSnoMeNN+W6jX0bXbyFW
-	 h5lE1lPwk43Q1KWOsPaznfxzSBna8tca17z0hFbGtDjGDFub6707tQVlsg1+loXTI3
-	 ztdGd7NCp4Z6vBsYxbNKocaEZYWN1sMNOY6QJiifrUo+j1ZGcIMz17jEaQsHRfTSAW
-	 70NLHIoonDQsHbUsi2Pid5HbvnWVVvNOZJyfk4IuhngWxvk/oKkSuVeLo1J7Xrf+Q8
-	 M97qYZ+b1DzRTqqFzCPqv/I4z4pmTqlglHsZPOuSPALx3Q5Bp1WsmVqMDYXyGU1v4Y
-	 LxPD3z4C0SSNA==
+	b=AlfdzzjBfLZ40crRtljtVxRcl0DHwa3W4kcjaHtmBup7Gv1d1KJAieUsuD7fFMk36
+	 jSKRjO4vbP0HhhxDftUUIHrwAW6gILZIuIXkkmDKqEAHy+Sca884/LoP/Gp4Am4zQA
+	 yLe26hUVy8aRm50b6UIFmnwZFQWzPrsAkOicvrZ2wrTS+YuvDR2CgQDXHgUc/2N+AP
+	 jsZcAa6HM7CLKc8exVUZxaHfwFz0F5wn7qLpsBanCOOMi3O0kVQ2kC1ZAuf2toYKGW
+	 wp7Dg6rnV8axeDPHCtg3Q43oa3Ju0PIdhESKtrcRQGMHsQTQPfwXchNKfhKwcQZWKC
+	 7amQdPU1R6Q2Q==
 Date: Tue, 08 Dec 2026 20:44:14 +0100
-Message-ID: <20261208204414.cb0bf59d305025f2@kernel.org>
+Message-ID: <20261208204414.81a0c506c8904ad4@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -54,26 +54,13 @@ Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 From: Andreas Hindborg <a.hindborg@kernel.org>
 To: Miguel Ojeda <ojeda@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>,
- FUJITA Tomonori <fujita.tomonori@gmail.com>,
- Frederic Weisbecker <frederic@kernel.org>,
- Lyude Paul <lyude@redhat.com>,
- Thomas Gleixner <tglx@kernel.org>,
- Anna-Maria Behnsen <anna-maria@linutronix.de>,
- John Stultz <jstultz@google.com>,
- Stephen Boyd <sboyd@kernel.org>,
+Cc: Tamir Duberstein <tamird@kernel.org>,
  rust-for-linux@vger.kernel.org
-Subject: [GIT PULL] Rust timekeeping for v7.5-rc1
+Subject: [GIT PULL] Rust xarray for v7.5-rc1
 
 Hi Miguel,
 
-Please pull these changes for Rust timekeeping for v7.5-rc1.
-
-Note that this pull request carries one patch for the C hrtimer core,
-"hrtimer: Add hrtimer_forward_safe_from_callback()". Thomas reviewed it
-and said it can go through the rust tree [1].
-
-[1] https://lore.kernel.org/r/871p8tvhf4.ffs@fw13
+Please pull these changes for Rust xarray for v7.5-rc1.
 
 The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
@@ -81,63 +68,34 @@ The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
 are available in the Git repository at:
 
-  https://github.com/rust-for-linux/linux.git tags/rust-timekeeping-for-v7.5-rc1
+  https://github.com/rust-for-linux/linux.git tags/rust-xarray-for-v7.5-rc1
 
-for you to fetch changes up to 8ecc26b396a2b587088e8ffd4d4b77d878f1eb33:
+for you to fetch changes up to fe0612239662b50da2fb7b95409be1f3aa7a2f1f:
 
-  rust: hrtimer: add active() method to query timer state (2026-11-30 17:08:48 +0100)
-
-----------------------------------------------------------------
-Rust timekeeping changes for v7.5-rc1
-
- - Make 'Instant' generic over the time unit and add 'Sec' as a unit, so
-   that 'Instant<C, Sec>' reads a clock in seconds.
-
- - Make 'Delta' division and remainder panic consistently on 32-bit and
-   64-bit when the divisor is zero or the operation overflows, document
-   the panic conditions and add '#[track_caller]' so that the panic
-   message points at the caller.
-
- - Add 'hrtimer_forward_safe_from_callback()' to the C hrtimer core and
-   use it for 'HrTimerCallbackContext::forward()' to close a race with
-   a concurrent start of the timer.
-
- - Remove 'HrTimer::expires()', which read the expiry without holding
-   the base lock and had no users.
-
- - Add 'HrTimer::active()' to query whether a timer is started or
-   running.
-
- - Add examples and KUnit tests for the 'Delta' conversion methods.
-
- - Replace leftover "clock source" wording in the documentation with
-   "clock".
+  rust: xarray: add debug format for `StoreError` (2026-11-23 16:30:55 +0100)
 
 ----------------------------------------------------------------
-Andreas Hindborg (1):
-      rust: hrtimer: add active() method to query timer state
+Rust xarray changes for v7.5-rc1
 
-FUJITA Tomonori (9):
-      rust: time: make Instant generic over the time unit
-      rust: time: add Instant in seconds
-      rust: time: remove leftover "clock source" wording from doc comments
-      hrtimer: Add hrtimer_forward_safe_from_callback()
-      rust: hrtimer: Use hrtimer_forward_safe_from_callback()
-      rust: hrtimer: Remove HrTimer::expires()
-      rust: time: add examples to Delta methods
-      rust: time: add KUnit tests for Delta boundaries
-      rust: time: add #[track_caller] to Delta division and remainder
+ - Fix false positive lockdep warnings caused by all 'XArray' instances
+   sharing a single lock class. 'XArray::new' now takes a name and a
+   'LockClassKey', and the new 'new_xarray!' macro supplies a unique
+   class for each call site.
 
-chenhan (2):
-      rust: time: rename the rem_nanos() divisor
-      rust: time: make Delta division and remainder fail consistently
+ - Add a 'Debug' implementation for 'StoreError'.
 
- include/linux/hrtimer.h     |   4 +
- kernel/time/hrtimer.c       |  30 ++++
- rust/helpers/time.c         |  10 ++
- rust/kernel/time.rs         | 333 +++++++++++++++++++++++++++++++++++++-------
- rust/kernel/time/hrtimer.rs | 108 ++++++++++----
- 5 files changed, 409 insertions(+), 76 deletions(-)
+ - Clean up the formatting of 'use' clauses and of a documentation
+   example to follow the kernel coding guidelines.
+
+----------------------------------------------------------------
+Andreas Hindborg (3):
+      rust: xarray: fix false positive lockdep warnings
+      rust: xarray: minor formatting fixes
+      rust: xarray: add debug format for `StoreError`
+
+ rust/helpers/xarray.c | 17 +++++++++++--
+ rust/kernel/xarray.rs | 66 ++++++++++++++++++++++++++++++++++++++++++++-------
+ 2 files changed, 72 insertions(+), 11 deletions(-)
 
 
 Best regards,
