@@ -1,104 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716440;
-	b=w7LXOMzAtIuLu2eJokzFnyqZzjlI1ToMAjIUHxQQieBcS8NUCWH80dX6pXIKzvio7rqQ
-	 yhHve0E921gJ7Dvog9a4aaF10BVCcuzIBm3GmRovRUUoQtl9SXIfGEtLdIaNHZtp9qvIH
-	 MCIAoigZwaePUn6iGSn1InlVlxth5WTKkoWj/55YbIJ9wVSmsIiFAzbuDNdj2Y340bKUq
-	 OpPpu5Fu45adOhGEVLzNpeRtuij8KiBeTwpvK/GepTiyAyKatgSbgKfLs037h/nJwUqaE
-	 XR+HWWiZZw3QCmCJkmMv7wcCKjWoqZ1QDfeq0CXvGqSovBlq7W7zizOy/lRnTXseH+A==
+	t=1796720659;
+	b=QqpoqIz4YzW3618Ozx0NTiYbsTgVE5V+tyBL4vQnDSWFMVyBUfB+hBTKUpIEalH6SGx2
+	 cuziwkBFLqvymdf5NPrLt49rz9lJx8aa7noNR8bGXqazbrQw6dRPDWIMKdJ663/bnRtyq
+	 1Wx5FUfWoYvTaUVeRsOWA0/bRiwCuyKbXxFuhekAuVos53hP378WGjFZdaLN/hoD1gCJ1
+	 JEIeoeiYjcYOR1gmqvBoJRee6CMzx68Rwkfg9hE+fTNxk/rrSuemvEtHMEyuJcVpdP9IB
+	 OrY5Fkp2HDNA4k5GnVjU3jKWCe/wh2Xvic0uSojD31X6E40CEdVl3T344YUTo3YzUgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720659;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ic2PXfnjkLA2B7xD2+ipGewiBQW2PAGXBUz4MXLgtV4=;
-	b=FY6h/yxZ/K1nYyjZgmPbUI5RiBV2Xw0scOeWrXEY0qFsYooGb9Wn+4upj56QYt0bIfTt
-	 9P8Y3o0XqHdKf18Ot0FkDkoXXwD5JWTUZjRHaZpB5fx6lhiwjv7MxZ6pswZwqZ8JbHjyi
-	 Oip+3tFRSf5AMqAw/ehxSmmb0jY6m/E8GJ/Gdulc+S+EOKWXIVvCsTQL2+WL9S7gJT0O+
-	 5toFWUW42J6jURaI+wcp+j9F2+cPz2sSThQvefMRVJItwIA1FvKK+2Zhq7aSkdt/EWN2m
-	 7zZ7VQVfSgAo/aglyCfhfUbJZ3QCspihdMMH1dgzN7cI7A+pWtchcG1XRhmCai+TS1g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=BXQQN78j38pMYyHI5u4u4W7Q1/wBwmjsROr1UtX7l8c=;
+	b=2IRgDHtMxogpFVdHZml4ypMx8FhB4kiOYzw0rDb4OdBpMWL0wCVNcmK73MIYoxFRZY7u
+	 LStvLHEX0MLeNLwYiPCTDj2dOFd/FRWA2ThhjH/sfnRCxNU83CLy5wkxZPM96YtrbmCNY
+	 wVgs2At3SXURIQNkX94dR4xAUkk6wsB1DXMlTCAp5p1CR/iHxFPPkapdzoTBgt0CPa9Di
+	 WA2jHPDwn/W/pM+zZApoWKkaxE7hBYnpcmdQAh42gG4f4K/hAGZtSjH2He415i4lJL6lc
+	 cyVkeOYKuySBi8vQDTgGnwhnz9QSrgpbRD0UuBValPKtbuFUp3hsg54qWhGvKUWWN8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UuKxR8tb;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vylugcjn;
+	arc=none smtp.remote-ip=209.85.218.70
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68FE606A32D
-	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 07:53:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D68FE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 852ED606A684
+	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 09:04:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 852ED606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UuKxR8tb
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cd69954c755so3509987a12.3
-        for <rust-for-linux@vger.kernel.org>; Mon, 07 Dec 2026 23:53:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vylugcjn
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c5274178075so274230766b.2
+        for <rust-for-linux@vger.kernel.org>; Tue, 08 Dec 2026 01:04:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796716439; x=1797321239; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ic2PXfnjkLA2B7xD2+ipGewiBQW2PAGXBUz4MXLgtV4=;
-        b=UuKxR8tbb01jidH+6amjo14xm00iOm95nQQ7S02UHVy2RZZ+adxlhg4ir4Kh6H/+e1
-         XAOvC4xEOMTaAlku0gLuRqnDafF95IVaQBItq6QonPEZsjK6KroX6Yxp9Ed46pH65h/U
-         m20XyDaQ6JrWB2ouNtvoKs+5/NWFRZoAIWiFFDjfqDywpnb+6SgbBxJKLw7IgTKcgRA7
-         N7UCXNK6r2EKg4KHfiIc8kVq5IyYabVRD0WJ+L3zttxM35xnlTiRFYp8ItDmUy0q7DBn
-         8AXcMMH/3ubkeaGkO6vGpdW9jT/wd1U0bO4zevJTuoyCGFhBeTwTzdGHufKUOWAOO2iw
-         DU8A==
+        d=google.com; s=20260707; t=1796720657; x=1797325457; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BXQQN78j38pMYyHI5u4u4W7Q1/wBwmjsROr1UtX7l8c=;
+        b=Vylugcjnu7uiOBpD2IKd7YAD1Vx+AAMpz6MJF47x9TVx9UjCAyWI4yh3L2HEdXHfsD
+         ehVaRFY8kZ2AUrWrL86/Qzw/v1yOPHtvGNw4wQvL3ypH/0UQAs/ppqF1Pn6aC4ukousY
+         G/sWbr27f2T6Z54Sr7iI468QS64+99El1uxSVNTO3F6tdHa/bAr2T3LQNxfJc4YR4wl7
+         aSd/Z8+XZaL+0XETrWGcM0dPn9DKT+YyOTsgSRD2DDyoZHUxVhApPtnC+450jy7HWl81
+         1CMdppGg0am1LRrAj+HzF+7u77p+24PtWETGuiEIGyZOvj0ZwlFkanIcenYCAlz3jaoa
+         YQoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796716439; x=1797321239;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ic2PXfnjkLA2B7xD2+ipGewiBQW2PAGXBUz4MXLgtV4=;
-        b=YInnMr15XEXjIvhuwBA9GyZ/Ur/a8xLC/Vg+zaz1ra8kxVjDLz3NatA//PK0UKh52W
-         uJ/UEuVnvjxa9axO2OvzOXZPuW9q6OSehjmZY/vuLU8m0ThmLr8rx9vnjzqHz8sY6Ixk
-         d2XA32uEcfo0CYEb4+12ZKqUzs9vyCe7QpbkFAJjR530em5P9+BrOqhpkJTq/qEdOdRO
-         4llFSSxgqaBu3a07pTXakk4VhtXTq7OYoLVI2DzXn+27+FEKA/bjuEUH4WXM2T7OPFIb
-         B0iPRuco0yUyRtDIgFmLOgAB8bd5EQtKtunUEFDts3Ovy2sdalldaFOHaou0Yq8iOBbM
-         Ii5Q==
-X-Forwarded-Encrypted: i=1; AL+hErF4QKa6RkjJA88DAYdd9BI4ih9jfto5EdP7fEHAOb5Wiocg4ZV2QEIpuL7AbkzgQtS/KSEr0pLCTq22EF9bSg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8YDZoRFtJsb40PCEju1EL2FS5MDLcMejXnNoTKJz5EDqv1RKvR
-	W6UmBlzFvCm2+6Nv3+P5dwxUXJQHhzVuIYMG6A1uNYYDS/RevKnzTkwN
-X-Gm-Gg: AZFdTZcrXhhcDWa/dNHkjxzhlqaaD5pUGlY+gJ3dsZVgrsK0XnGXrPSoJ1tR4+AdU+v
-	opRGRDjuhwV2WvAe95OJw5oTXftW2cNQRqoMYlrBqacKbtJLIeAblb5BOJFinWSwP45vohfUFxa
-	avEzXoY0awiUBdjdrnPaQnjJG7hMyQT8I3pf+tWzx1iRTbq9pL7iPeR2ZHRPjXeDXhmEWN/c+DZ
-	WhzuMvnec8kGyJTR2C8UI9xhSP26U6j9bbMIlHg0UdTDXIdObqdDOG/lQNNvahbGaLSphs/T4I8
-	TRJeUnfNDL+5XOePeiyznRACDaytrIA2VW/WY5Ek+HoZPSv5lA16pN6DewyJFW0hwNMOq9WbncG
-	4FidBsuoNtxqVK3+82weEd4GfJNX4usri9LnTDC9wrz4UTtglJKfvXzWQs05IaluzaX8zuvg+iU
-	YZuqdaCUBtDGsfZHrZC79tgnCSeb1b4HCpBBTk4EoVfs6Nmgvr42/vkeoKaeFgVMeO/NdXF3nMb
-	U/yymFIwZUm52DZwQHIKzdQEL6BlkmNqOE9qODDeMymkYZ4kUp5zOjgZHhpX2Ue9tF5y46QqO7s
-	wyZB0ZrOEKn7w3CgQIEFn2DdkMlkvVINa4yB0ZsTlJrgj8dze2HcVA==
-X-Received: by 2002:a05:6a21:3a46:b0:3e2:6b5a:fea3 with SMTP id adf61e73a8af0-41563ee8c88mr13194404637.71.1796716438975;
-        Mon, 07 Dec 2026 23:53:58 -0800 (PST)
-Received: from ysq-QiTianM428-A376 ([111.201.209.250])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce16644060fsm643004a12.30.2026.12.07.23.53.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 23:53:58 -0800 (PST)
-From: Shuoqi Yu <yusq77@gmail.com>
-To: Andreas Hindborg <a.hindborg@kernel.org>,
-	Lyude Paul <lyude@redhat.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>
-Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	rust-for-linux@vger.kernel.org,
-	Thomas Gleixner <tglx@kernel.org>,
-	John Stultz <jstultz@google.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
-	stable@vger.kernel.org,
-	Shuoqi Yu <yusq77@gmail.com>
-Subject: [PATCH v5 2/2] rust: time: add KUnit tests for Instant Delta clamping
-Date: Tue,  8 Dec 2026 15:53:37 +0800
-Message-ID: <20261208075337.10399-1-yusq77@gmail.com>
-X-Mailer: git-send-email 2.55.0
+        d=1e100.net; s=20260707; t=1796720657; x=1797325457;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BXQQN78j38pMYyHI5u4u4W7Q1/wBwmjsROr1UtX7l8c=;
+        b=Usk32FTU6VY3eD0PPhhAbF0y+S7BSokkApaRmkzUnbehD18NF8Q3tM2K0AaThOqHi4
+         yfOvVr+Ol242bAilDfIPRm8QK5QZ+WU2pTLZH37bkDCBtYuYx7QaxnCzBW8xqtVWHhId
+         cbvTGl9/gC6yqU48ni+W9N6BD+9jEsIq7adArVXIA9IRq4SYtTe5UJiM2/KnCRCuVBnO
+         4GRet4yT4cRVvtephwNPRE6jfXm1g1oTm7lQMYeHirwSdhyyJL60iHHFp3VIi9dxiGZ/
+         c2V4Y2jaIAd5RJ2Yn9dJYmEmre01GWj/NO/xC+Pu6VXANqDRlZStJDPcI+844mEDjM4G
+         hVDw==
+X-Forwarded-Encrypted: i=1; AL+hErEhCpwRZl/m4EnJqMDzE0vqJv5fiiquIpTonOzdDY8+owq1nIqB3dyLuux6zKT+OzbvAwhZeCiqkwzIiyK5nA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8PSeGuOgaXKB9NG+lAkn0FojzassTZNYmMfShv+yr5W3gjmRcw
+	XnEPZGQqwjkMcSCCXNpLQHtnDzbEHxPHhV6IWep23zPYGt3WySUSwo4PzCqNjCVoslxJQmhTGga
+	6LnXUvp7C4gc6WJZUXA==
+X-Received: from wrpt7.prod.google.com ([2002:adf:f607:0:b0:48d:f22e:ef1f])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:906:c4a:b0:c52:7015:5e88 with SMTP id a640c23a62f3a-c52701563b2mr513986466b.33.1796720656596;
+ Tue, 08 Dec 2026 01:04:16 -0800 (PST)
+Date: Tue, 08 Dec 2026 09:04:07 +0000
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -107,111 +76,112 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAAbIF2sC/x3MQQqEMAxG4atI1gZsUalzFXHRxl8NgiMNyIB49
+ ykuv8V7NxmywuhT3ZRxqen3KHB1RbLFYwXrXEy+8b3zTeAZV4ZxFIEZywbZue1C8IO4FFKiUp4 Zi/7e6zg9zx/pZ4DsZQAAAA==
+X-Change-Id: 20261208-devres-access-check-458829c1b8bb
+X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3067; i=aliceryhl@google.com;
+ h=from:subject:message-id; bh=TpVXJPRiu4DvztbkRWS49cxw8jCjwChgcSEkrPydal4=;
+ b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrF8gKRUokY+BvSdz4yIO5NGTu5AYF7pC9LP99x
+ 1ROEV6MCMGJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxfICgAKCRAEWL7uWMY5
+ RujeD/4+ObUzdrUiQCEA74bl18VRLR1S1bczhEZcuGAjzX7grq6WGSclcNhEAcIekWsFfxRV3H/
+ dqzr9feHionCVHoQcM+iOmbQ1NReiSWPvXyFcwM10cAVPsd+kUouF4suDlAbI8E7QmUMkVyLaXa
+ u0ErDatttqVz3JqwNIYtXyephLVmACDjKIDDGyKoRE1vKD3v6IrdBOIq5Z1T+JMDcg1phCTMMFB
+ R6szHkGaZKzexHAAkRuzRMMVDGHjr6wFKwfpinlnmEzYrw9xxzVHiT60V1kHb4ey33RFHfqMAHO
+ ZyUZskJsl+5eDJ+Zfem4Tdj4Tpd9hmF8rr0e0jQ7qL1LmZcmNioS0K7ZYuKf8mkC99NZzU/BRnZ
+ fxtMKBNHR+1Ry+2Gnf/SyJHPe9UU5nQRmoVXd+eSp4DN5ZccnMWMZTpv6IS7/S7jl7Y8ebKy155
+ KSxITdeZrG1IwIu92jMaC8o9lJARjV/tLBn2b2bOEGE7Lb992Z8OPMikxGljabu9nLciz/4f42c
+ 6v6GD3fbPSGexl/sSwv1ffvC3poSESX04KobGl9yvOFYxzKkGDM/QGuFn0m00Mri3UL8vs0InWd
+ nCm3+TnujYpsvegpjC9hriUQjXTg+cN9ASBkI9Z/4rww1S2RSVrhFKES5CFBsrsA0Mne9vmm3+N 75ka6mjYycBBlNw==
+X-Mailer: b4 0.14.3
+Message-ID: <20261208-devres-access-check-v1-1-7df0e77b38e9@google.com>
+Subject: [PATCH] rust: devres: check that data is still valid in Devres::access()
+From: Alice Ryhl <aliceryhl@google.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Johan Hovold <johan@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, 
+	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, 
+	Joel Fernandes <joelagnelf@nvidia.com>, Christian Schrefl <chrisi.schrefl@gmail.com>, 
+	driver-core@lists.linux.dev, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Alice Ryhl <aliceryhl@google.com>
+Content-Type: text/plain; charset="utf-8"
 
-Add KUnit coverage for Instant + Delta and Instant - Delta after the
-invariant-preserving arithmetic change.
+Devres::access() currently assumes that presenting a bound reference to
+the same device guarantees the encapsulated data has not been revoked.
+However, if the device is unbound (or probe fails) and later re-bound
+while the Devres instance is still alive, the device pointer matches
+even though the data has already been revoked, resulting in a
+use-after-free. Thus, check that the underlying Revocable is still
+available and return EINVAL if it has been revoked.
 
-Test an in-range add/sub path, and the clamping paths used when
-CONFIG_RUST_OVERFLOW_CHECKS is disabled: a result below 0 clamps to 0,
-and a result above KTIME_MAX (i64::MAX) saturates at KTIME_MAX. The
-out-of-range panic paths under overflow checks are left for later
-should_panic support.
-
-Build fixtures in the test module with an assert that ns is in range,
-rather than restoring Instant::from_ktime() only for tests.
-
-Suggested-by: Andreas Hindborg <a.hindborg@kernel.org>
-Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-Suggested-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
-Signed-off-by: Shuoqi Yu <yusq77@gmail.com>
+Cc: stable@vger.kernel.org
+Fixes: f301cb978c06 ("rust: devres: implement Devres::access()")
+Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 ---
+ rust/kernel/devres.rs    | 11 ++++++-----
+ rust/kernel/revocable.rs |  5 +++++
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-Changes in v5:
-- Build Instant fixtures in the test module with assert!(ns in range);
-  do not restore from_ktime() (Tomonori, 0day dead_code with KUNIT=m).
-- From / Signed-off-by: Shuoqi Yu (real name).
-
-Changes in v4:
-- Temporarily restored from_ktime() for fixtures (Miguel); dropped in v5.
-
-Changes in v3:
-- Add KUnit tests for in-range Instant±Delta and the nochecks clamping
-  paths (Andreas, Miguel).
-
-v1: https://lore.kernel.org/rust-for-linux/179610727734.137620.3884652165779521586@gmail.com/
-v2: https://lore.kernel.org/rust-for-linux/20261202080227.898512-1-yusq77@gmail.com/
-v3: https://lore.kernel.org/rust-for-linux/20261203092101.63850-3-yusq77@gmail.com/
-v4: https://lore.kernel.org/rust-for-linux/20261204092910.253781-1-yusq77@gmail.com/
-
- rust/kernel/time.rs | 54 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
-
-diff --git a/rust/kernel/time.rs b/rust/kernel/time.rs
-index 29041afd9b4f..190ee2db9e8c 100644
---- a/rust/kernel/time.rs
-+++ b/rust/kernel/time.rs
-@@ -977,4 +977,58 @@ fn to_jiffies_timeout_saturates() {
-         let negative = Delta::from_nanos(i64::MIN).to_jiffies_timeout();
-         assert_eq!(negative.as_jiffies(), 0);
+diff --git a/rust/kernel/devres.rs b/rust/kernel/devres.rs
+index d2924aaae008..691394fda8f4 100644
+--- a/rust/kernel/devres.rs
++++ b/rust/kernel/devres.rs
+@@ -309,7 +309,7 @@ pub fn device(&self) -> &Device {
+     /// # Errors
+     ///
+     /// An error is returned if `dev` does not match the same [`Device`] this [`Devres`] instance
+-    /// has been created with.
++    /// has been created with, or if the encapsulated data has already been revoked.
+     ///
+     /// # Examples
+     ///
+@@ -335,13 +335,14 @@ pub fn device(&self) -> &Device {
+     /// }
+     /// ```
+     pub fn access<'a>(&'a self, dev: &'a Device<Bound>) -> Result<&'a T> {
+-        if self.dev.as_raw() != dev.as_raw() {
++        if self.dev.as_raw() != dev.as_raw() || !self.data().is_available() {
+             return Err(EINVAL);
+         }
+ 
+-        // SAFETY: `dev` being the same device as the device this `Devres` has been created for
+-        // proves that `self.data` hasn't been revoked and is guaranteed to not be revoked as long
+-        // as `dev` lives; `dev` lives at least as long as `self`.
++        // SAFETY: `dev` matches `self.dev`, so `&'a Device<Bound>` prevents `self.dev` from
++        // unbinding for `'a`, and `&'a self` prevents `Devres::drop()` for `'a`. Thus, no
++        // revocation can occur between the `.is_available()` check and the end of `'a`, so
++        // `self.data()` has not been revoked and will remain available for `'a`.
+         Ok(unsafe { self.data().access() })
      }
-+
-+    /// Build an [`Instant`] with a chosen nanosecond value for boundary tests.
-+    ///
-+    /// `ns` must be in `0..=KTIME_MAX` (`i64::MAX`).
-+    fn instant_at(ns: i64) -> Instant<Monotonic> {
-+        assert!((0..=i64::MAX).contains(&ns));
-+        // INVARIANT: `ns` is in `0..=KTIME_MAX` by the assertion above.
-+        Instant {
-+            inner: ns,
-+            _c: PhantomData,
-+        }
+ 
+diff --git a/rust/kernel/revocable.rs b/rust/kernel/revocable.rs
+index 0e55e2a0fb37..bc754ab3fc38 100644
+--- a/rust/kernel/revocable.rs
++++ b/rust/kernel/revocable.rs
+@@ -150,6 +150,11 @@ pub fn try_access_with<R, F: FnOnce(&T) -> R>(&self, f: F) -> Option<R> {
+         self.try_access().map(|t| f(&*t))
+     }
+ 
++    /// Returns whether the wrapped object is still available (i.e., has not been revoked).
++    pub(crate) fn is_available(&self) -> bool {
++        self.is_available.load(Relaxed)
 +    }
 +
-+    #[test]
-+    fn instant_add_sub_delta_in_range() {
-+        let t = instant_at(NSEC_PER_SEC);
-+
-+        assert_eq!((t + Delta::from_secs(1)).as_nanos(), 2 * NSEC_PER_SEC);
-+        assert_eq!((t - Delta::from_secs(1)).as_nanos(), 0);
-+    }
-+
-+    // Clamping only applies when overflow checks are disabled; with them enabled the
-+    // out-of-range cases panic instead (covered manually / once `should_panic` lands).
-+    #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+    #[test]
-+    fn instant_add_clamps_above_ktime_max() {
-+        let t = instant_at(i64::MAX);
-+
-+        assert_eq!((t + Delta::from_nanos(1)).as_nanos(), i64::MAX);
-+    }
-+
-+    #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+    #[test]
-+    fn instant_sub_clamps_below_zero() {
-+        let t = instant_at(0);
-+
-+        assert_eq!((t - Delta::from_nanos(1)).as_nanos(), 0);
-+    }
-+
-+    #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+    #[test]
-+    fn instant_add_negative_delta_clamps_below_zero() {
-+        let t = instant_at(5);
-+
-+        assert_eq!((t + Delta::from_nanos(-10)).as_nanos(), 0);
-+    }
-+
-+    #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+    #[test]
-+    fn instant_sub_negative_delta_clamps_above_ktime_max() {
-+        let t = instant_at(i64::MAX);
-+
-+        assert_eq!((t - Delta::from_nanos(-1)).as_nanos(), i64::MAX);
-+    }
- }
+     /// Directly access the revocable wrapped object.
+     ///
+     /// # Safety
+
+---
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+change-id: 20261208-devres-access-check-458829c1b8bb
+
+Best regards,
 -- 
-2.55.0
+Alice Ryhl <aliceryhl@google.com>
 
