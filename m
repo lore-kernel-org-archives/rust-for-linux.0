@@ -1,105 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741671;
-	b=uqCQcNDvu4NqP9eVy5Fmoh+qWT/Mc5byoS8A/FknYwHJqf/Vg4rSE10pyLFAKMj0chZs
-	 vDwVhY+sCDpWVlxeILpPd3zuLTemMzNgnJokSFjdhjMO+ccJDSBTZtuNzX6ClUvb5PABR
-	 9HuAkS5Y5pHGtPAdtuMSpBT6IqtgVzmnTkR4QM5pEhCTVAsNnya9hopvWUp/RAO94cKPv
-	 2ioTOcv5Nc9xSUHFvgs4OZues+86iA939rRvZihL9FPhBrJc2fFBtWe0HIg9/gR91mYYb
-	 1B3SdFmxUC/2D8J0EQqYrKG4V+Xtj5a7HMzaAUvtOPJNgcUIUZ3UBPL7dndnTd0s8nQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741671;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=7WoPmjPuB9g9WcVYei0nQfZ4nrF2KpblHBpC+DSkNAk=;
-	b=ohR8PXx3KKOK1XvvdXOXmeTIxADPBl0egzC4Y+Hicon5/vwGXdeeSxEvCgdVXSTGMY1O
-	 WfhzRb1gQVmGTXABXdumKqT5RgKwz50GCf+lDPx4mxocZDu7ZAifWY+TT8yuHYDl1HKVl
-	 pr+LrW0BUycOiu3imUv+Z5t50U69ca/gBC9r38+/OGsQrmNXVwxZO86hCjmCj3nW2wA+w
-	 Q0xFtISTO9PdWBccd+x963imAtFwlUHc+IXfzPrThhqStj2Oz2Tm1qeNS7Ul8/RcbEXHo
-	 NgtWCxuy43LRFdW+WLldlCvrhzSmHo3E2EwwSCQEoIwL0FFoKT6F0ds/t4Y/zt9fRdQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=DGapFBdi;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796743234;
+	b=jyQEVpoJxy1Kfv66pvzpECfaQH8SGsEc03Xycpd5GLCxQWDVXjwxOAGrehHYsABWwZHv
+	 2VqrUTB4vecgSyPltkys9e756Ck4BqpOnOSBcntBKLO/48N5TJuv9+9/Sp+o7R6lr7AkY
+	 4NuAW4DrOR8flXZ1AM2RmihGennructpHN8HlHbirHkfe7/oHkldewsJ9QW11LKnavYBP
+	 1xBSZR31Uahx6y+u8UQYTyB90PKUyWuX8oT1cH5Txc/wq5SO27kXhgKF6pN6ft8Vi4NVf
+	 EI4DX7wHxfn5znZLvfh4Rj9PprbQl5CH59nzepYeJt1G4pVe1dtvNLkLBJiLrtjxmnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743234;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=UIsw8jLJswfrm3zaEABZLE7MPNm2iu579KQzCrZ/yTM=;
+	b=u+1AI0uS1S0ululmBcG3BZtK1bmHtgzd6euivYkz81Kq+0H8W1m07opzfvh4bR4bXITs
+	 jDXTpoaPPrnC5bhs7D3lNIOglTaUAbupJrAQlFj9ucIxqv7yX85KVDkKacOyCP+DDuTAI
+	 mcUlSMw7Q46ooY1io9RKTaiDYJbULkw6Rf65rLDNbYiukGk5e64zQayWisvn0YEuVtr6p
+	 YshUnHfjHfzZgcNbwipB0TgWnBexs6YGt1mxdMdTscgr9xp7IrwSuO3rrBDNwHCy7Du3X
+	 U25YDvzTkHDsp0DCkXY4TPukA4aKXzCBdGI6X1IyDQybHculdTtB88gAK6VBOqtQrAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sruN3KOj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0616606A69E;
-	Tue,  8 Dec 2026 14:54:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0616606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEEFF606A31D
+	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 15:20:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEEFF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=DGapFBdi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1796741668;
-	bh=VG24Wj9qWAcHjCMRnhVtFcfJII5fUz8Pm5TBKgOcryg=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=DGapFBdizKPZfyqPAIkI0b56HoL3rJv5+m1W6moEaxuYvDEkRwhHptVJerHZoa3ES
-	 cylRJ/XIA6S1k+Uxb6XJprudqEIrTcrqmII1LJn8VAIl5DLLNE1hCpqloXPxH6pB74
-	 gB0a2e1TuYFbxkOfUpmfmg0D/bxQEaFUlFeTrz0U=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 77BAD1C0421;
-	Tue, 08 Dec 2026 09:54:27 -0500 (EST)
-Message-ID: <15917eba5c145f581c671aab9b553c862110f205.camel@HansenPartnership.com>
-Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, rust-for-linux@vger.kernel.org, Alec
- Brown <alec.r.brown@oracle.com>, Alexandre Courbot <acourbot@nvidia.com>,
- Alice Ryhl	 <aliceryhl@google.com>, Andreas Hindborg
- <a.hindborg@kernel.org>, Benno Lossin	 <lossin@kernel.org>,
- =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	 <bjorn3_gh@protonmail.com>, Boqun Feng
- <boqun@kernel.org>, Daniel Almeida	 <daniel.almeida@collabora.com>, "Daniel
- P. Smith" <dpsmith@apertussolutions.com>,  Danilo Krummrich	
- <dakr@kernel.org>, David Howells <dhowells@redhat.com>, Gary Guo	
- <gary@garyguo.net>, James Morris <jmorris@namei.org>, Jason Gunthorpe	
- <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda
- <ojeda@kernel.org>,  Mimi Zohar <zohar@linux.ibm.com>, Onur
- =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>, Paul Moore	
- <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>, Randy Dunlap	
- <rdunlap@infradead.org>, Ross Philipson <ross.philipson@gmail.com>, "Serge
- E. Hallyn" <serge@hallyn.com>, Shuah Khan <skhan@linuxfoundation.org>,
- Tamir Duberstein	 <tamird@kernel.org>, Trevor Gross <tmgross@umich.edu>
-Date: Tue, 08 Dec 2026 09:54:26 -0500
-In-Reply-To: <20261207163555.1045690-1-jarkko@kernel.org>
-References: <20261207163555.1045690-1-jarkko@kernel.org>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sruN3KOj
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c00c727a26so316367e87.2
+        for <rust-for-linux@vger.kernel.org>; Tue, 08 Dec 2026 07:20:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796743232; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ociDs/LyFBraVkFg84ApHZwSblHzkAHzowYKnZv+1nl/tM+hX/yUqN65UNFeM9uMEh
+         6OCYYxsA+jIYyFXQ88dO82aNr0v02Z54mkRDV8yPMo2dmMvDupKOb/C3EutXxJMMQrsG
+         1K8kDmey4MOtye0zbiUGPTwvS87+3lRDMaELZWtdAtw/UkYr2RGRsTEJOMisu0/z4OXz
+         ahfmT59HEK93BxlAvCIkRqzGBZTDa9e4u+8FhDDu2TDLKKaGo0zTyQYkiLinqyzwDh2r
+         Fs8rRE4MGgIrTFlObx1QcApJ6GLaL5IHdtGGsfg7c0JVI3dH0yjMEezKb2nr639KX66D
+         dghg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=UIsw8jLJswfrm3zaEABZLE7MPNm2iu579KQzCrZ/yTM=;
+        fh=V6kzqx64x0HEoZK4YhJUHFC6iA5ytwEgSeEaEN7iSFY=;
+        b=FmFFC8yx68OldAe7PYfkaxPOkx686uPJH5hQpREts55s+quK/+RyzVTgxDu2m39uAz
+         4Kpe7k9zUNMstTl93uQVCVgOGecT2HiAk/a3uooq4LqjnLMs27JcOM2voQR4u0MB45uz
+         ZRUXDTlijMBNHcXQbwPNV17Tkee80BnNODCsMRjmuqX8jGZGO2kwim1eZlxs4tftR/QK
+         H+L43rPkUK2TygTJGQj+ucwD4bVnXvDxyzJHhOqIa4s8ObckeZ0fUTL4FNzDDc3NQqAd
+         SJNWCxmzfm6HGp2DC7JR5OLcT1jXK1aPR4n0UNOcnTULTegMNaWL1FrTrpY9i4XRQpTl
+         7xjQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796743232; x=1797348032; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UIsw8jLJswfrm3zaEABZLE7MPNm2iu579KQzCrZ/yTM=;
+        b=sruN3KOjgrUYRPkr5qHi/r9b1OLVRCQW42DNx6urTZyMl8iSGtBusZfMYJkAnu4IJu
+         E9fQlmU9rnpIxlDHupuqdsCTwVdWtM9bZs16ltjlA+1+4tY2KjGFs5IA4RlmXhVSI0+y
+         CaH3m4VuOeSoU7qbBI2M0UW8HEmXcdlEbFvsEKWmtZXifWWSTAiYXSZUYPNHGokQHPlU
+         +0OBbuml4RP5ulNj1tfWUdrIoxF9AHh7EAGy/A1xZ41sXBbsWfZ2R/X2DBSx+gjQOJn3
+         EPIkkpfs1dYQMBqVD1tJZqL5B+Wx+HRl4ekwcHImQLCvpHOUgtX2VxeUiDlehpF8iq8s
+         /dqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796743232; x=1797348032;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UIsw8jLJswfrm3zaEABZLE7MPNm2iu579KQzCrZ/yTM=;
+        b=JPIBB8E/X3ZsrrQz2WN+dSoCpq7l1T0IFoyAiVBB2c9YO2tPgYK380pnh25q5zoRZa
+         kHdqJ0Dzi7Jt5ZFUTTYQjKaEGu66+WwMi44yRKQIXVvgAJxv2uAzdTa18LxaL6KNxARS
+         po08SmB+bL3EM3QV9eiVKH9RWymaIzF0vygC3BOwezTV/DNvtkpXhH3Fv/CeX5r5ph4C
+         8UEeX7cANp7B9dDxUCDU6MIX2VRfDDGpyEAM0zY6Ef9Gb+DoJt6IUorJR7EDbKTU+zgm
+         Xj3wEzslfl0xWyzcs+t9N9p7pfpJs+gP0YyFt4DReIi+tIb1FGIKX5yt1PCWYby/0yCD
+         Jr3A==
+X-Forwarded-Encrypted: i=1; AL+hErGvpGnZ/D6375lNrQDpLzxpKfAiMgGtYgstl3HHZ6qsyMy0X9ndMLdzfv7lbJqJf8ExzOnxAFxKtnps+mKVwQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFW62vvxdDO3zeI/w1Ki84JZCs35+V36gEwBWr6c9JDl88K8jup
+	T/p3Na76zs0+mOMnrvqdPCH+4j/suBibRYrlmTTzzrJlQLEcx1EtytDrDNLrQWmultL2i6w6qos
+	L/JPzZYqul62x0fIsHFUi6KgqIml85wo=
+X-Gm-Gg: AZFdTZcbi8LE6gp7080ejLA1oWw1nAucavnR6p49e0rszgmTu0yugsAUYfeZ0d438WG
+	d5NCGGbbvcWDjsaHydtagEZ+X5SP0e5o1rKU2y2Op4WR23A7rPdIB5OHvexmop4BnXTawpSa5+5
+	9EBrU7vpsKSyFcSJWm/L7tX4jyc3nhx+PasQR1Cv4qBDCR2nRome3TShxU5R90/mPJBc8x5hhEL
+	DuTgbE1Iv2/25haA4tWtSOBUiG7KR1uuEynw1MPDLbEzmaGkI0U4Zs1DtqRdTLNqYdVr7WpbNPe
+	H+fC4W1k4Dr5AIQSay3SD/1vcyp9j5XmUKcbZ8Bk94Gc5Hf0/kXWrdwjAJfDkZSiPboWdksxrbS
+	+0FRKtF0Go7IhlePYaWM8kC82GKlcAE8cSImTV9ed7DsMsBZbbpHcrpgK2AMZkjfyl/SfbK9odo
+	G6ainle2/NoVT7j7ixPvAMknvcgOCujDi5n61ofuByCg1kUIRA/Eush5JTFZKRotjHkJCQn3Iy+
+	KFQEyzduRwqEx/ovZ2GH0oX3Fck4/GeoFRVUKsedE3r7Psxe0ZbAigjpwNdRDxgpizXnnA=
+X-Received: by 2002:a05:6512:2312:b0:5c3:a067:567e with SMTP id
+ 2adb3069b0e04-5c3a0675909mr2000439e87.5.1796743231849; Tue, 08 Dec 2026
+ 07:20:31 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -109,48 +106,44 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261204034830.117532-1-michaelkongboming@gmail.com>
+ <axQVXbwbR-U8aMIp@yury> <CAPmuOwBgk9Nkvxw=oHfr9zXwzS3NWSNvSM6_5G-Q9Ji6w6D2uQ@mail.gmail.com>
+ <DNFF0QTH8LDF.19U1486HZMO7R@nvidia.com>
+In-Reply-To: <DNFF0QTH8LDF.19U1486HZMO7R@nvidia.com>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Tue, 8 Dec 2026 16:20:20 +0100
+X-Gm-Features: Aa3M54rhknnmj3nsrO_gsVir_hWBzzOXy7JJPmr5CySkt1GC-pprutsLHdGYy_M
+Message-ID: <CANiq72nu9aMzB887LM+vvnVhmtXCUn8NYA2n=TMdTD8_kji=zg@mail.gmail.com>
+Subject: Re: [PATCH v2] rust: bitfield: implement compile-time bitfield!
+ overlap check
+To: Alexandre Courbot <acourbot@nvidia.com>
+Cc: Boming Kong <michaelkongboming@gmail.com>, Yury Norov <ynorov@nvidia.com>, 
+	rust-for-linux@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net, 
+	Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Yury Norov <yury.norov@gmail.com>, Boqun Feng <boqun@kernel.org>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Alex Deucher <alexander.deucher@amd.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Jens Axboe <axboe@kernel.dk>, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 2026-12-07 at 18:35 +0200, Jarkko Sakkinen wrote:
-> OVERVIEW
-> =3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> Seal data in userspace and load it into the kernel as a trusted key.
-> The TPMKey blob carries the policy alongside the sealed object [1].
-> This lets the kernel open its own TPM session and unseal the data
-> when the policy is satisfied. The plaintext stays in the trusted key.
->=20
-> By large all the implementation is derived using [2] as the reference
-> implementation, and cross-checking with [1] in order make sure that
-> all match.
+On Tue, Dec 8, 2026 at 3:19=E2=80=AFPM Alexandre Courbot <acourbot@nvidia.c=
+om> wrote:
+>
+> In practice, we currently have 2 structs with embeddings out of 234
+> bitfields/registers in the code, and zero pure overlaps.
 
-It would have been nice to cover the history of this as well: Key
-policy was actually part of the original ASN.1 key handling patch back
-in 2019 (in a very rudimentary form) and the last policy implementation
-patch was posted in 2024:
+Agreed, if those are the numbers, then both should be tagged.
 
-https://lore.kernel.org/linux-integrity/20240524130459.21510-1-James.Bottom=
-ley@HansenPartnership.com/
+...unless we know they will not scale like that in the future. Perhaps
+Yury is thinking of other use cases where embedding is very common?
+Still, even then, we could introduce later on a way to allow embedding
+by default within a particular type for those use cases, rather than
+allow it globally for all bitfields.
 
-One of the benefits of looking at the history is that it shows the
-subtle regression that this series introduces: before this, a key could
-have any name algorithm the TPM allows; after this it must have a
-sha256 name algorithm or policy will fail.  The reason for this is that
-the hash algorithm for HMAC sessions doesn't depend on any property of
-the key, so it was fixed at sha256.  However, the hash algorithm for
-policy sessions has to match the name algorithm of the key for the
-policy to succeed.  The 2024 patch does this, but was based on the old
-shash forumulation which got replaced by the library based one by Eric
-Biggers.  However, the problem with the library implementation, as I
-noted at the time, is that it doesn't accept hash type as an input
-(hash is the function prefix), so, to fix this, you have to either to
-go back to shash for sessions or add the hash variable functions to
-lib.  I do have an updated patch that does the former, but I suspect
-the latter would be more acceptable to Eric.
-
-The reason this all matters is that CNSA2.0 (the US NSA crypto
-requirements doc) doesn't allow sha256 so CNSA compliant TPM keys are
-going to have to use larger hashes for name algorithms and thus policy.
-
-Regards,
-
-James
+Cheers,
+Miguel
