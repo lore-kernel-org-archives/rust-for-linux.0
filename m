@@ -1,112 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.82
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796758750;
-	b=Tq+3EnMvCqDhuW6vr0xH8DV7LPWB2MbN/3Nu2P9NR9gFmrb/fqX57nj+ReoajUQfl5S9
-	 +sWg9XKBDjNYc4oM9W1nnrjcIq4qTmJF6Js/ba1hlNC/6zXJ1RV/0WHZ7+iF5hi9pcttT
-	 3cDouA9Br3nGigEzl7xvhrKlHrGWF7WMxl6BUJWiAfvaZK2RmcbfvqS5gJaesMgMC5u+p
-	 z74v5MlEvi+zLU2PPqMNBdAA6R4nzz6D4258WhKiknDVbdG/2+ekmRi/NjB3Lno2nQP6b
-	 HBigpsNS7+o0J6eFG2v4XPTOr+zAJ0tYihy0pP/VTcu3sGUpzwJm3sVG8ZVoiRQYxBA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758750;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=TbcltNRAyOM4e6hAUiUTSXS5b1rnv/N4mnOZuEsLZKc=;
-	b=Zhyd+7asyMMV0LVlSmdoVfBL1maIac0LX5Y9s/DBoHnzxPct6B+Pgu3OecXCzPidxTPv
-	 oX5MqotPngwGjiRzC7X6qTOTI2NUHY1v9ia2EHjjCb41JfK54NdgRHVgmIcpYqGtydbIu
-	 LHVvjUbET820txq4CgvVs5bKgYW4ZPMPAaLVG5FvLguwZT2SqYc3GkEJeGTEewXR/UQL8
-	 UfdBnVkJ30T7ByrdvTdwBYeUtvOgigyEGgB0SDYVACNuV8pCxe0JYLmbSW7sopyPU/93O
-	 IGDxkfmz97u88TaGb0Z/Lm4/vavOghW8Li9h3FVorrGZNPfU0RH9Bwyjk2490EsWK9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=u6rsx6wV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.82
-Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022082.outbound.protection.outlook.com [52.101.101.82])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796759301;
+	b=jZGYBVp4RVRqq+cqIfWV9GU0wtqSCKIsfTVesFi4879wcK+gtvHrZyx3Ftfo5+1U8+l4
+	 w0Hp8LBbO1EGx6t4tovDoctpsMubI7jyTYBwYniTkflovXh+taFG09OE4sTq3BbKectFQ
+	 zIZMs44AjQtG9BVyWd+Ds3IJW64lCictDdA6BFmI/ij+BSw3k8F7zH97bcZcI4ynM284d
+	 GpX2bI8pojFbMg4jxJIYpxG/DzCLorh1neTa3yfMHigeS7eWnZkIde2LyNSWFggq967+Z
+	 Upy4nzGpRdQHVcGD19jy9nqGkX8d1RUpZrMsRrUZrDlkG2O6b3djlTO4NLaEXh9egqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759301;
+	h=Received:DKIM-Signature:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From:To:Cc:Subject;
+	bh=u4pEFxu4U9ypfCbQQVUTqdvO3ef32AfrCtWdh3PPi2Q=;
+	b=iEbHo7KwyB/FzuY0z6OPvAJAV9Sr/TRRIJ9dk8Zmli2ikPF4KdmG0m9o/46InSc2JwzU
+	 5nA1OJJYVhSE/p6bTzNgBHsH7MxieCiGs+J8Wl76pgye9k32hYJKwRsF90MMLuZ2pBpmZ
+	 QhiZ1oLVTt5J3+MQV5GPzxDirYYsUBcgq9gvtUL0wrAin0jt9S4pPXrkLWnUEPiHdec5Q
+	 qn6CxYpvahKh8PX83dPj6J/MeJp5IhfcM/3VNDipzRxjy/+YQKiLVXFBbFBHeDulicukw
+	 SoIr8ogm0lN7aauLRn3fi/sYC6CnOo4bn8mCXSVtDyXHy1UFoToy7cy1TTe7KsFXO1w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0zHa+PV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC4AA606A31D
-	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 19:39:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC4AA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DD8606A31D
+	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 19:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=u6rsx6wV
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iskbQML9GZmphyvPSeiYxJshvnO7Y/c1zZyuPw3AgsGot74RMqK4RW+3rSYh+iGaDCDEelHLanhajMYXe+gD7oEAE8YG/V+13GDg+vkHQb5v2AoMerORVBM2XFvtCFmhZHQzOJBbpjY/JKfPLjK81GaI0tW+VyvCzdl2B4W5H32HsAtkg4Sj9tfKzIruO9P7wIfN5K62cZ4X4wHT4TIykXaGMNmM1LMJm1YILu29FnU+bWk5V8ZPCjv8tQ36Sx7qtZmBy4MMG+oBLMxzHAZnoUYKiP+I++KWOZQAwcO9CMiezIU8mJoi82a+x/Doiety/5Z60pRqBEa28n45TTYopA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TbcltNRAyOM4e6hAUiUTSXS5b1rnv/N4mnOZuEsLZKc=;
- b=aNsV3cEQHjDY5sf4k5GBWaJ9bb0Cg60Gf1Ue3hnVzfTVMihHEkwU+kFbOFQWgjk3WFRBhi7obnzST5tmFPFkE1wTVIZeCSJDXsGflfGYs+gVUw95PckYb5zM4mA/bKPeHGhxweMa3SBKCP5u9LumF85qAfvvIyoKq3faYZSiHDPZeMHpCa3iTfY4GewM6fQEiIydXPLlWyEfz3TADMstAIvRVVRRZNlqcBznwBoXIrT/DhmBIro3LSnrGxsLJHmUjCgCuUhMBwSmXSQFfbndHPIs/sjM1iexl5opfRaVOo+a22Lfcqc2dD19ZDwQj2zOjrlLaJlewdz+bowetEzigQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TbcltNRAyOM4e6hAUiUTSXS5b1rnv/N4mnOZuEsLZKc=;
- b=u6rsx6wVndfMp+y/XBlS2HFf54e64gJUsTfh18J/LMSuMR1816/UQneJG8pVKhtMGyP48bRat2hVgkvroBZ2IsOmKRpJNuUuUzt2yXd4kZifjinCU+7xMghaMqF7dQmD3l+9WdFHO6t5JqgHtUomZC8iC6nspJR2S4+qZMBzVM8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CWLP265MB7211.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1f3::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 19:39:05 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 19:39:05 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 19:39:03 +0000
-Message-Id: <DNFLTFK1YXO8.165RSQU01Y5W8@garyguo.net>
-Cc: "Alexandre Courbot" <acourbot@nvidia.com>, "Boming Kong"
- <michaelkongboming@gmail.com>, <rust-for-linux@vger.kernel.org>,
- <ojeda@kernel.org>, <gary@garyguo.net>, "Danilo Krummrich"
- <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Yury Norov"
- <yury.norov@gmail.com>, "Boqun Feng" <boqun@kernel.org>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
- Gross" <tmgross@umich.edu>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Greg Kroah-Hartman"
- <gregkh@linuxfoundation.org>, "Jakub Kicinski" <kuba@kernel.org>, "Alex
- Deucher" <alexander.deucher@amd.com>, "Andrew Morton"
- <akpm@linux-foundation.org>, "Jens Axboe" <axboe@kernel.dk>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v2] rust: bitfield: implement compile-time bitfield!
- overlap check
-From: "Gary Guo" <gary@garyguo.net>
-To: "Yury Norov" <ynorov@nvidia.com>, "Miguel Ojeda"
- <miguel.ojeda.sandonis@gmail.com>
-X-Mailer: aerc 0.22.0
-References: <20261204034830.117532-1-michaelkongboming@gmail.com>
- <axQVXbwbR-U8aMIp@yury>
- <CAPmuOwBgk9Nkvxw=oHfr9zXwzS3NWSNvSM6_5G-Q9Ji6w6D2uQ@mail.gmail.com>
- <DNFF0QTH8LDF.19U1486HZMO7R@nvidia.com>
- <CANiq72nu9aMzB887LM+vvnVhmtXCUn8NYA2n=TMdTD8_kji=zg@mail.gmail.com>
- <axguyyLV3E3n5baE@yury>
-In-Reply-To: <axguyyLV3E3n5baE@yury>
-X-ClientProxiedBy: LO4P123CA0314.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:197::13) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0zHa+PV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C81331F0092B;
+	Tue,  8 Dec 2026 19:48:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796759301;
+	bh=u4pEFxu4U9ypfCbQQVUTqdvO3ef32AfrCtWdh3PPi2Q=;
+	h=Date:From:To:Cc:Subject;
+	b=k0zHa+PV8TNAcOchEmXLapYO/zl0WR/GEHieXnEyIhSKraSnoMeNN+W6jX0bXbyFW
+	 h5lE1lPwk43Q1KWOsPaznfxzSBna8tca17z0hFbGtDjGDFub6707tQVlsg1+loXTI3
+	 ztdGd7NCp4Z6vBsYxbNKocaEZYWN1sMNOY6QJiifrUo+j1ZGcIMz17jEaQsHRfTSAW
+	 70NLHIoonDQsHbUsi2Pid5HbvnWVVvNOZJyfk4IuhngWxvk/oKkSuVeLo1J7Xrf+Q8
+	 M97qYZ+b1DzRTqqFzCPqv/I4z4pmTqlglHsZPOuSPALx3Q5Bp1WsmVqMDYXyGU1v4Y
+	 LxPD3z4C0SSNA==
+Date: Tue, 08 Dec 2026 20:44:14 +0100
+Message-ID: <20261208204414.cb0bf59d305025f2@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -116,134 +50,96 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWLP265MB7211:EE_
-X-MS-Office365-Filtering-Correlation-Id: e379a5ab-64ad-4c97-f568-08df5562eb0b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|366016|56012099006|261028144727099003|261026140227099003|261022075727099003|261022105027099003|261026121527099003|10067099003|22082099003|18002099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	NE70qmmCGIAvDxeHR8tY5iBco61SBcvvfcwvsZIFofc9rSOr3mELWuvX5X17rSi+DmXy7/QKhh/faE0TlpcskwhJc++y8xoqoFJUFBBFR3rAC5lF/MFlG90efgd1mc9Gdg7coOu2sg8OVEeCcFabobm0qw7joRtNZk0Ofg4kERVrTg93MO1PEHLtO5j6shJ5ZpM3HmmiEax0Kr2wzmsxXWgQsdZMzGjaUsi++kPUTUzXihDz8xTK60sEy5FNPsQUeQZN+XMQQqt3tDYIPNKjsi+6+o2NscQEuizH6+dc7q/ruGN/rI6RI0+6qeqvcWiM9Lu9WMSuQLHPpfoqtGCXRUbF/kk/KxcGSNRvM9RZtwm0ZDl/SRKnjxVucVmBRY1k2vIMQ0o8VlhtCPviXf631ccWYtqXNU/NQZtykfMQTSnBLEkVbjKfVlOete+TavMUC+i/xeNKLGDtfSkpUptU+Rhvrr6Hsy1oZPg82qYBhMd3aGFAQz7tvT4eL3lROWGzwhjca4zwB0qcb9n1KhN/oml2AVMA3bUgzp+rJG0prXeyTs9UCy4KrA3euK4PwDdRLLaw6niS6XDvqMItt0wnyJsMksvJDOwhlYi4elWfoQOln4XLz4mbqRO8YeLmWsm6060jrp+on2shNcCuyiTf70z3UbcMtEnGHKYmdpBOg4Q=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(56012099006)(261028144727099003)(261026140227099003)(261022075727099003)(261022105027099003)(261026121527099003)(10067099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?R0JWbHlrbHNrNTVWd2pBWEZYSEZweFFseDVLOTc4Wk5NU1l1UUNKS3g5SFlT?=
- =?utf-8?B?eHRvWFpidU5MbWhWSHdRckU3MjlBTW4rT3VrMW1YNkIvbkdybDFQbVlLbUVO?=
- =?utf-8?B?NHlsQ3U3YmlZQVF5bHhib1g1bHcxSG9TRUJTcEl6THhOQ2wyTTFxYUVadXdV?=
- =?utf-8?B?R3YxUE9XWkp2WUNydEJiY2xseUFobHozam01d1dON3k1ZUpXcU5JU1RkZUZR?=
- =?utf-8?B?ODdod2JqcE1MS2IwN3o4bWcvN3J0ajhuV1NVSU9MNHl5QkJRT2E0eGZWODhR?=
- =?utf-8?B?cmJFSHA4SVBic3RyUFBtdjI3eFZYb2N5bENLK2w0UFNkV2lnTEM1cEQzWEQx?=
- =?utf-8?B?MTIydE0yUm5wUHRxRXdQcEtDMEFqRXBGWHZzUnRNbzhqNXBaakdsWklpUUFs?=
- =?utf-8?B?S2dScW5mbk9HL3JlZC8xNm5tTXJjblBNZ3dLZUNrOHNMRkJDNFN3cnZCKy9M?=
- =?utf-8?B?OXEzTHR6ZjUwbEliSmgxREVZL0ErTUdpWlVSdU5aT2xVNFdud2VCeklicm1B?=
- =?utf-8?B?ck5WMDFveHJ2dlhlby8yL0djTlRZRHAzYkNmcDM5Z2VyL0twTVFiY2Z6L0Rj?=
- =?utf-8?B?SkRUQ1hTOGVpTXVsZSt6ZlgvSkVsVzBTUk9hLzN6TnVBS1dYUmZsbDBZM1lF?=
- =?utf-8?B?UzUrdDBQb2J0RFRyVzdzeWtSMXhxUE4vbjVwZUkrbEtkVDJiVUgvMUg0cGhW?=
- =?utf-8?B?VWpWbVgvSit6MXZ4bTd2cXpTWVVRSkpHQm9HRHhYMDVoeDRseEkvZGowaUZT?=
- =?utf-8?B?bSswYWlaQ3QxRHh6T3A4bkwvS25GbmpyMzZnRFVmcVpOZWI2eDA1ZFMwSlFL?=
- =?utf-8?B?ZWIvak15N2JGVWFLTEFQZHBVc2lBQlRzeHI0djUyUFFkYmpIZEJTbmlvb3Vz?=
- =?utf-8?B?MGtScEtqYVVSa0dhMThKVVhYYjgrQXByeFcwaUJIOWF2eXV0M21oYUwyRnh2?=
- =?utf-8?B?bndFN2RzazdPMlFma04zRVdNZTdWemkrY1g1Mk9ReDl0WFpzWXd4VmFHKzIz?=
- =?utf-8?B?dk5acHIvYWRtWjZiRFFsL09US2E3d2YyVUczUG40WTd6Ymx4VTZqM3RZU3J4?=
- =?utf-8?B?Q1dIMGhJd0dhWnN5YlNKTU1oWW9SYjBWSXJ1MEs1VEkyaFFBNE9qeTg5N3dO?=
- =?utf-8?B?WGkzbnVvWUdyRU9EaTJscGNUR09jNitDL1VTcUpQYXYzUHIzUG9YenJVNzFn?=
- =?utf-8?B?S3dNNVlXQlV1TitKUVRkY1kvMlNZSnp2UkFhdmJ6Q3k1cUNxUisrdEVsTUEr?=
- =?utf-8?B?TVFPcGU0Z0N4NGxmZkRFY2FZSmlWZzlPWmk1ZUdmL3JVUmQ1SHlKMmNNTTNU?=
- =?utf-8?B?blg2SExad0h2UWU5cUpraklkZHpUQ2Z4NG44VlVZOEpFME1nTEhWYUpOTG5u?=
- =?utf-8?B?ZGt4OXA2M2RSaVJhWjZGcjk2T2I3dzdOK0hndjdjeFFNc2Q1NGhSalZ6Wnla?=
- =?utf-8?B?OHpSS05wemlQV2lxcmNPMU90c0FKdGpiOFJsdXJZbE9hVW5LOWV4VEd1ZGZU?=
- =?utf-8?B?OXpMWFJHbWJ1VUR1eGd4bUtXNW1obm85TlhTV0V2Q3dEdE5mWFJGM3FZQkl1?=
- =?utf-8?B?YkljRnMzejVJbndsVnk2MkpTQ1U5OHlIK0FycUZsR3B4ei9hTk9udjc0WVIw?=
- =?utf-8?B?dSs4U3N0SVEwaURQR1Z2M1l1Rkh4OXpsTXpscS9PSnZaems2cWhQSHpyRDhn?=
- =?utf-8?B?TlYyRmlOQWNrVno3dTdTZWk2L2hJaWJJWUc2WUt3eklNNi9YS2VNckg4L3Fo?=
- =?utf-8?B?TWtIWFBaMjNGdXlTLzVVKy9KRnU2Zlg2ZmlsYVJ6MStRMFV6RERIVUNnOW13?=
- =?utf-8?B?WnRVWnJ6c01PcVdQNEhtZktDdTJOcWdQTzVoaW1VaUtkTWVQYyswaW9OcEQw?=
- =?utf-8?B?VE1EZHovdEVPcmhqOXYrakVra3BCMFNGbnRlZXlUaTlCc0FSQ2FmeFYxNkRF?=
- =?utf-8?B?UFMvWUZtVloxSzlLN3NTbEQ4UXdWU1dpbnVEOEZqd3BFWnE2cTA0UzU5bDZW?=
- =?utf-8?B?Y0RzcXh5RjgrQU41cjZJR0lLdnZQNDdVTEM1U1ZQRDFITThkYXBsbGZxZHZV?=
- =?utf-8?B?RXJRWnRWVnp2N0NISmhGM2w0SzExNjlBZVdyZVgzRm9Ra0ErQVBURGhOUEM0?=
- =?utf-8?B?eE4yenVwV3kvTnd2NnhLMGk1c0E5a3J2WlNraXZEV1VKUkJxcWR0anBycmhT?=
- =?utf-8?B?ZTcvMzVyRWVMZ0VqTGhjY1RrYUtaYWtlY0pWNWNXZnJZeFh4VjZFZ2dDQ0VX?=
- =?utf-8?B?VU5NVlJGWklqUUo3RDNRUlNVQTRTMDl0SG1sekVOcjNrM0lhc3RxQ09kUFpQ?=
- =?utf-8?Q?B9M8CxOW4A9lhxxNeY?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: e379a5ab-64ad-4c97-f568-08df5562eb0b
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 19:39:05.2676
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vjcZb40x6+HrNElRRtn5yRbILrSNcJpay8yHcRZiyWryTmdX7FVmu2k4oxEnDnLSNIEgYRHtcTRtKDun1rUBmA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP265MB7211
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+ FUJITA Tomonori <fujita.tomonori@gmail.com>,
+ Frederic Weisbecker <frederic@kernel.org>,
+ Lyude Paul <lyude@redhat.com>,
+ Thomas Gleixner <tglx@kernel.org>,
+ Anna-Maria Behnsen <anna-maria@linutronix.de>,
+ John Stultz <jstultz@google.com>,
+ Stephen Boyd <sboyd@kernel.org>,
+ rust-for-linux@vger.kernel.org
+Subject: [GIT PULL] Rust timekeeping for v7.5-rc1
 
-On Tue Dec 8, 2026 at 4:22 PM GMT, Yury Norov wrote:
-> On Tue, Dec 08, 2026 at 04:20:20PM +0100, Miguel Ojeda wrote:
->> On Tue, Dec 8, 2026 at 3:19=E2=80=AFPM Alexandre Courbot <acourbot@nvidi=
-a.com> wrote:
->> >
->> > In practice, we currently have 2 structs with embeddings out of 234
->> > bitfields/registers in the code, and zero pure overlaps.
->>=20
->> Agreed, if those are the numbers, then both should be tagged.
->>=20
->> ...unless we know they will not scale like that in the future. Perhaps
->> Yury is thinking of other use cases where embedding is very common?
->> Still, even then, we could introduce later on a way to allow embedding
->> by default within a particular type for those use cases, rather than
->> allow it globally for all bitfields.
->
-> In C, embedding and even overlapping is not uncommon beyond the
-> registers description business, see my reply to Alexandre. I expect
-> the same in Rust simply by analogy.
->
-> Let's implement those checkers on the register level, at least for
-> now. Then we'll revisit it in a couple years and decide if it's worth
-> to apply them to bitfields.
+Hi Miguel,
 
-`register!` doesn't parse the bitfields any more after we extracted it to
-`bitfield!`, it simplify forwards everything to the `bitfield!` macro.
+Please pull these changes for Rust timekeeping for v7.5-rc1.
 
-Currently
+Note that this pull request carries one patch for the C hrtimer core,
+"hrtimer: Add hrtimer_forward_safe_from_callback()". Thomas reviewed it
+and said it can go through the rust tree [1].
 
-    regsiter! {
-        ...
+[1] https://lore.kernel.org/r/871p8tvhf4.ffs@fw13
 
-        Reset(u32) @ 0x100 {
-            0:0 reset;
-        }
-    }
+The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
-is just
+  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
 
-    bitfield! {
-        struct Reset(u32) {
-            0:0 reset;
-        }
-    }
+are available in the Git repository at:
 
-    register! {
-        ...
+  https://github.com/rust-for-linux/linux.git tags/rust-timekeeping-for-v7.5-rc1
 
-        Reset: #[unique] Reset @ 0x100;
-    }
+for you to fetch changes up to 8ecc26b396a2b587088e8ffd4d4b77d878f1eb33:
 
-So the feature should be implemented in the bitfield macro. That said, if
-`bitfield!` makes any of the checks opt-in or opt-out the `register!` expan=
-sion
-can simply add that.
+  rust: hrtimer: add active() method to query timer state (2026-11-30 17:08:48 +0100)
 
-E.g. `register!` can expand to
+----------------------------------------------------------------
+Rust timekeeping changes for v7.5-rc1
 
-    bitfield! {
-        #[check_overlapping]
-        ...
-    }
+ - Make 'Instant' generic over the time unit and add 'Sec' as a unit, so
+   that 'Instant<C, Sec>' reads a clock in seconds.
 
-while absence of that attribute would mean do not check.
+ - Make 'Delta' division and remainder panic consistently on 32-bit and
+   64-bit when the divisor is zero or the operation overflows, document
+   the panic conditions and add '#[track_caller]' so that the panic
+   message points at the caller.
 
-Best,
-Gary
+ - Add 'hrtimer_forward_safe_from_callback()' to the C hrtimer core and
+   use it for 'HrTimerCallbackContext::forward()' to close a race with
+   a concurrent start of the timer.
+
+ - Remove 'HrTimer::expires()', which read the expiry without holding
+   the base lock and had no users.
+
+ - Add 'HrTimer::active()' to query whether a timer is started or
+   running.
+
+ - Add examples and KUnit tests for the 'Delta' conversion methods.
+
+ - Replace leftover "clock source" wording in the documentation with
+   "clock".
+
+----------------------------------------------------------------
+Andreas Hindborg (1):
+      rust: hrtimer: add active() method to query timer state
+
+FUJITA Tomonori (9):
+      rust: time: make Instant generic over the time unit
+      rust: time: add Instant in seconds
+      rust: time: remove leftover "clock source" wording from doc comments
+      hrtimer: Add hrtimer_forward_safe_from_callback()
+      rust: hrtimer: Use hrtimer_forward_safe_from_callback()
+      rust: hrtimer: Remove HrTimer::expires()
+      rust: time: add examples to Delta methods
+      rust: time: add KUnit tests for Delta boundaries
+      rust: time: add #[track_caller] to Delta division and remainder
+
+chenhan (2):
+      rust: time: rename the rem_nanos() divisor
+      rust: time: make Delta division and remainder fail consistently
+
+ include/linux/hrtimer.h     |   4 +
+ kernel/time/hrtimer.c       |  30 ++++
+ rust/helpers/time.c         |  10 ++
+ rust/kernel/time.rs         | 333 +++++++++++++++++++++++++++++++++++++-------
+ rust/kernel/time/hrtimer.rs | 108 ++++++++++----
+ 5 files changed, 409 insertions(+), 76 deletions(-)
+
+
+Best regards,
+Andreas Hindborg
+
