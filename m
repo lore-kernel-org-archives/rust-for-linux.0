@@ -1,134 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796767860;
-	b=oNvJGLQE09SKsCoU6tfzEPfSQWuobxEf55HlG/LzCCS8ICsk6qxoTxd8ugFSPxvur52P
-	 k5sq8ng22zSCNxUKD6N+UCbjyY9gFMGBn6XNOwMyTgBou1n+LlCTaeg8/O56BeZHUTFzk
-	 YmGlwEtCkNpzNIDY7WkRvMUp6cyurbwE1RPDLWuUNjEPWu7dmxaPB9Rro26Skx7MT4/v+
-	 ZP6/zN9f+tIOhqEBCVU1vvfA7bjhecAV8y5L7372ugneKqKsBg8hot+S7dYLCw4ESMFTx
-	 sAQBi1qEFhyXmplp4ZATYsc2Sm24yPS9ZZOeYAuknFmto4PwVNRWifZ/U+FBhvBzUvQ==
+	t=1796772811;
+	b=ztWrKIp1jpjUubbXFMtCgPVIIaxwL2WnClGXzLmd7aNsHz0W48XbFZZFH04tUQh7NKeE
+	 5Pfqevl5460TsUaN9f8gtdyN/MrxyVCDU82ysF9suFnIQs5q8GliWB4E03bpbtRQeSpSc
+	 2LXuzcMkgIV+/Ls9gfnWvQn+wxcFj2UwXlCzrsfATOm60JwTJUd3Z9jBipMMnWnFnzDHO
+	 /ADYzBlR8aUUESWdk/vcBq5W+ahHOKy8wFx4QK6f4+TdVCn+MoWEGYL6TytVbCEinOVIt
+	 enHhm2iPESzIiChWkEl5RygnQ8s2y5MTgi87POOJV/Ty+KH9/pAPaPsMYrmfmM+qX3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796767860;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=IQPh9KaCBgrtkI5UU8oXhsog37uzuoolLEexx/5zSME=;
-	b=jckBNZpHfVSLVO6QMOgKaWytp+AkhlAFT7qV3TD5zgW2OSgTl5F6ttIcQJa1BgG2U0DC
-	 p4/0UiZMbPt6URtqLrEUqKt8iODozkNbkRvhFmKWTYIFQ4fJVYMLPlnNORZOFI14Am1Fc
-	 pii0wMNT8Fc/clPHIWSsbXG6rh3TdYSCbyzUwDqnTdPNMyjOqSCqzzL3JomfEK3Fs+rJ2
-	 /G1K481KXbuzWRTPPQKg7RivAyhAeZINtuG8T6wdyqSJgaYfDoo5/DC2xv/zOJ1+Oa186
-	 4uqozAIBzfrzVf5r8in0UHfUccO5JwQXLoGhde1fZfJXPslObxrPKRVJjj1B8mu/YoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772811;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wMs34Xb7SlKb/nv+6Rwh9t4Z1ALwqoUGgqhQeLUgiTc=;
+	b=TJIN91+1ic0+tOaBl87TYffD3wXoUcpX+O8UNpT6zo5ENo/pc30xRmo3TkaYCAxTAgHR
+	 DTJ+sKjcXKf6V5DYNAZi/DAk8LfgJBk97LIILXetUme3vu2sqtMVilqzdZtwZt7+jxSXJ
+	 /OF/XqPvydzPAKuinGR72TfGYSU+VoyAAAkFMKkRMIFKPmO1RlF1DnO/SkWiWNSdUjTQa
+	 rVdVeFqHrSRk5ufgXY6cX6uqoF+Azm5nqjbIFBVjiG6ow7eD1UMrdQOFzZuBYDHw1Kat1
+	 Aqdodeg0i3/60FmR6xnAPiLLKTtk+Gkj4L+TWxKqQmuIYQ35o5pv/XYhb98EilkKQwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=LiEvmQ4W;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=jL2hqUgv;
-	arc=none smtp.remote-ip=202.12.124.153
-Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=uci.edu;
+	spf=pass smtp.mailfrom=uci.edu;
+	dkim=pass header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=J0cF8Bck;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B87C606A32F
-	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 22:11:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B87C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDED606A31D
+	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 23:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDED606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uci.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uci.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=LiEvmQ4W;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=jL2hqUgv
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 8F6587A0283
-	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 17:10:59 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Tue, 08 Dec 2026 17:10:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm2; t=1796767857; x=
-	1796854257; bh=IQPh9KaCBgrtkI5UU8oXhsog37uzuoolLEexx/5zSME=; b=L
-	iEvmQ4WV7aqIKgM/y9vc1fKFaXYwKECIduRR+hT+7OsTYxvE56zPjnH3nRN0cNy2
-	LeXiUDULvJTZ9am3INWuKhNJ3/1dFNwG740wpd/Jr/EHO7Z9yNaQWRt3j4+qVwio
-	j3TD0TcQkDTRSvpqC/DmV1JyPoT41zk9pSU4AYc5Lq8pA2uSef4iZeYll2LcSiEN
-	Axzg4kuKVPdBRZWTReABI022FOYtK8wS2Cg41vkvkkZ731R3iczwP/bO8BCcYGYB
-	aA5W8r5KHO+iSxr7aIlubxRnLFsFvPiiIORYS89H60K6C0RoBfMitat0w0wBRe7P
-	yE5cPh9gebUBAjS3h6MCQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796767857; x=1796854257; bh=I
-	QPh9KaCBgrtkI5UU8oXhsog37uzuoolLEexx/5zSME=; b=jL2hqUgvqojTgfhgE
-	p7/WH9hNSNCapXg2LR9h5jOOYcrdxtnZAjV7d+jOw3J+1zCVT0h9BXUqOSQdquCu
-	8HmIapyXrYLTu31sTrTwk1dbObfbJ/mRHbXjUJ6E1LZkGp1UFVyq7ZoEcwk70f98
-	AW0q70Y6LDytdvfhCvtSOOZaskKQH+BpbixuqXTVSrH12wclGCPv+J5c8XadmIui
-	q8S+d6zoUTZaFKK+MwlI/Wg2i1ww1kve8+plIeu2M/f6QrqVF1rt6wFnZRKY+1LH
-	PF8u2uPFGWNdOrgbMLa4hpV55YsD7CW/OqWj6TXMDrCaGOMotYI7vdyVNwH9suzy
-	BOyTA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796767857; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:WwObEz6KuUdm4BMmQC87J7jIkKbeM9snvdRDcLWJgn/ZY6O
-	U8cSYG+uCGs79/vjw9Jg8p1yUwHIBInRso0BFfKAd8kYVIQoEnZbLT15/At0dtYb
-	z8d1gh2mZz/t7UmsR5X6moSKonv5z60ijWSdcDD5UdROKxFNQBZ8WCmnlc4cJYBq
-	PLjmzqcPXlTquQcwg6v1FglizJQsbzewYrH5wdWXFxilZYbC+3nOmNJxO+OfFrwV
-	+345AbQq52+TOo14+MbmatAQWJV2TE4vsY+LJWjh/8bd0epHpEJ3ELbm1Buj+1LG
-	IP3IJaqUdjZpKnUKHmcekrNS5Utks46IRtW/O/Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:6B48jdpoGtOWh6f8iWrANu6/NrDWsgr4gLpbiTlk+Hw=:Sqa8YR3Mw9QTjc2xAGQSJfiRZHjVjhHkpi9vmBohhUs=;
-X-ME-Sender: <xms:cYAYa05YFvyn6LDTMeoaoferpeTLA6p_rMWYJNst6GHETVZWyWoxcg>
-    <xme:cYAYa2UgbKhpibpwsFxIAw2Sd9WsxDJ0F0kYRLpGNZKoqOngpqIA-0br8kb5dbFFj
-    zlT6KRuAnRVbloQiOiBaMwPXHul89dakiEmpjPlGQn4Os3eIC57tMDK>
-X-ME-Received: <xmr:cYAYazP5I6-qxQgJBchij6-eU5RQQbr20eDpfa9aEpsnZvmZ6AqA9nHNyEUTWw1PQupEt1QMW1rAYDfWlU0>
-X-ME-Proxy-Cause: dmFkZTGqf5JISQLM17ZrBsy88egp2V3pV8XvDrd+cZ9EOgOTn6CeohGrqw7utaMhhO6Ula
-    lG8NVbsuIWSGzyS3itk9WmijU76oxt6cCUptjv8vbWLFzgr0Aoxl7s/FqY/mjCfJ7mRALD
-    U0OsNYGG1XjkZjGF+n5Vcpm6/LGM/OxJqGodg+VM7RTjkRB7i/xbPSviUcRfVaVPRQfDxb
-    qAvCO3n8xN6qFcmVdSPWSkr6wQOyEoAFbSLPTnHj7i70P85ZV9qJ/NwNqRx+lN7CWu/nt2
-    7AP4gliSiUaYn8NnuL2y4cpqMNXHV/43RZ4L6iA3lFu0fXhDm9v8RzvEokH58I3ZzKKFQR
-    fE9U9NSUKTOf/8qm2xVd3rOE85uwbKGPkb+uDr4ZMeKax+7n0XV5rPbQxbI1dLXeMJZWPJ
-    liRhw9jMIA6pnhhERJ+HEjjqnnqT1rbpAm8XTxpbV8oZUotxLJYyZ18YDaY+ZK4E28fhz5
-    k2ncptppccQSabsjxKeuRxl7AA5daws5nxjg+W5zJYIH79EzszF4pz44X0jmLqKQMAUaQU
-    w4SFxJ/lF36UBdBNMXe6XESsh6clZTC3jGS0NqDQ53kNJPsXZYAumHB+AnT7FyNX9xRVPP
-    MjSsxpw2bePko3XCsmU5snxIWn5muws/VFq5lm4UDJQ558Jr5gjdM7rA0ZmA
-X-ME-Proxy: <xmx:cYAYa1i8yi-W9EV-lkmGBpXlXI61kVwGX65Y8L79q3WcbGrMARB5Zg>
-    <xmx:cYAYax5MVIr-yYvugKkMRaiVuYo7T03-W1jMzNIutjydU5_H8N3hUA>
-    <xmx:cYAYa0e8ooW9tuDdoI-1hPCcg7Cp2YRvqd2xxcONm3xQfCfFi33YxQ>
-    <xmx:cYAYayB8N1PucfC9xyR_jX2ZsCL80cMOxMx0yuGBp3JP5tg9D9X5dQ>
-    <xmx:cYAYayP2vAYpDBK-_STMFJ86AFYNlOxo9Bz92P0YDB-NObCA_I11xBQH>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 17:10:53 -0500 (EST)
-From: FUJITA Tomonori <tomo@flapping.org>
-To: aliceryhl@google.com,
-	ojeda@kernel.org
-Cc: a.hindborg@kernel.org,
-	acourbot@nvidia.com,
-	bjorn3_gh@protonmail.com,
+	dkim=pass (2048-bit key) header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=J0cF8Bck
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-385c497bf94so635704eec.1
+        for <rust-for-linux@vger.kernel.org>; Tue, 08 Dec 2026 15:33:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=uci.edu; s=google; t=1796772810; x=1797377610; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wMs34Xb7SlKb/nv+6Rwh9t4Z1ALwqoUGgqhQeLUgiTc=;
+        b=J0cF8BckwffdGazyUM6cXxH5lEcFfEmFNCK1MtN2Zgbr40MEH1t2aE/TMHscinbPCA
+         KpjE8D2gKsqvhIU/QouJuMOM80tesbsGhe8fh1mqn1kNPzohzSk+lCfzUPxj50ED+f92
+         1LffKEDnZJfyxuPe0GeIRVingSiNXbuZUg1EGV9iY5PajFYT8nHmZxV08IyfcT0hHPTE
+         bS0yPq5DOuIEgdDoar8pyJTFepVCxcg6mHyNqT8C9hVihjtOmHcG/XYymCEXEw0xjya/
+         AS/PQ1dyCtb9b4Tru0o2gSFNFeue9g8BNiagidfmBWhThis+8MeGLp/nRw+SBsa4Z44m
+         Trwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796772810; x=1797377610;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wMs34Xb7SlKb/nv+6Rwh9t4Z1ALwqoUGgqhQeLUgiTc=;
+        b=kqjdgoa9W5g+dGyzZI3fTq/8OZGSEQnPmUgPqjacGzvo10bjBuJA+XWyXNfsvbd/6H
+         ao2gHNB5m/KSvTvD8qQMbaEkDdqkvM/XNOXFX80I0JPls2gmgxUYGohRXPNqbdWKxkLU
+         cZDi1k/tKNWssHsCg59nSJTcpZUL7zF+Ph4vnRFhzLySISfTC6dgzrj++JKqJ/Vh+HvE
+         nI+WFlOw5BaiMQd2FVq0uHID9EwxJVSpbXF4feNh3h+rLEsqn6K0eEYBzm4iQ11nxVhH
+         Dv6TnIHyqq1v0j2zCGcf/xogZAtUEDnDS6xD+SQAByx6nLjSv07yFvv9yX0pN8nAxtPG
+         BOhw==
+X-Forwarded-Encrypted: i=1; AL+hErFTHQ6bwnXfOJs5MlIVYo4gyPnK5MgHqp6DYD9IdFVnoy4RMNDBcM9IdB5MiTrIXolRw4PfD1rFD3rH2FddpA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQoCLrmOgQthIBNVANwvx+hIINGg3ijMqNz2h1+3/T/3SS0ISo
+	YkMbOa+MHhiMLaTTraRdhioT2WxGuWIjed7WgxDHr6o+XY10/SFI8d7gPrAO5SWNbPM=
+X-Gm-Gg: AZFdTZewqtjarPy0i8SWMGq9uokf+wmN6blODj79p5HUbrPGQQFdG4REkhsBd+KajUT
+	mr5yPzBf3Q93DVz1bU7lrwT+gT/96gSiWhniubxdNliU5Gysrjmi+BMinez5wtHV1vsqodXgAwR
+	t/nth7nG9kB+kc2CfJUe8YFsOvqMJJozvUCOWJwql2OZBE46sqBiVR+HNYC/0Slyrkq1YhN/wAw
+	h1HRR4lIhPfCLYl5CT/pUkn49bItIvK+i/YPuGz7tmOBXKBFY40sFG7BkLUF6Uj9U6am5iMweYu
+	eA2k2dQ5f+PPB+7Yeg3nfUXGKvwSsqYdiG5x8fT9S7jwYfLtKyQsa0FN0j57e4mjGqJCmm+ByEO
+	7lEEeNQ+WeyHhr5oBwpP8la7SNNLVCLP3DyuJ6D38WtXBCpES4f+QnpZ7FT8phQa/YeiwivleYX
+	4YZdsbsoAZhd/nUBPI9dAzv3emj1wCGn8EdrnuhF5Ac/p8Kv1VHwkGx0q5RwF3xPBeTXLpX3nxQ
+	+EIuv1lvVwPfA6lfMTgOnWH2/Jt4O6oNcYiQEmpEvYc5V6fuGmLqlk/XKYoSqSWWrukiV/eUyjY
+	6MJLZAjEDyuvI0JgFxxAEanGb+0g9GmRgTI6zvLB/Nh3ps4DKXqcq44PQ9FbuhpFzFnw0tbJOcJ
+	nfUAHVTCuf15tag==
+X-Received: by 2002:a05:7301:da86:b0:386:b089:3520 with SMTP id 5a478bee46e88-389bc52126cmr826713eec.19.1796772809614;
+        Tue, 08 Dec 2026 15:33:29 -0800 (PST)
+Received: from guest1.. (charm.ics.uci.edu. [128.195.4.118])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-389bef2620dsm1373286eec.6.2026.12.08.15.33.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 15:33:29 -0800 (PST)
+From: Priya Bala Govindasamy <pgovind2@uci.edu>
+To: rafael@kernel.org,
+	viresh.kumar@linaro.org,
+	ojeda@kernel.org,
 	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
 	dakr@kernel.org,
 	daniel.almeida@collabora.com,
-	gary@garyguo.net,
-	lossin@kernel.org,
-	mbkchelofficialdev@gmail.com,
 	tamird@kernel.org,
-	tmgross@umich.edu,
+	acourbot@nvidia.com,
 	work@onurozkan.dev,
+	nm@ti.com,
+	sboyd@kernel.org,
+	zhongqiu.han@oss.qualcomm.com
+Cc: linux-pm@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
-	FUJITA Tomonori <fujita.tomonori@gmail.com>
-Subject: [PATCH v4 2/2] rust: bug: add warn_on_once!
-Date: Wed,  9 Dec 2026 07:10:32 +0900
-Message-ID: <20261208221032.3473486-3-tomo@flapping.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208221032.3473486-1-tomo@flapping.org>
-References: <20261208221032.3473486-1-tomo@flapping.org>
+	ardalan@uci.edu,
+	zhiyunq@cs.ucr.edu,
+	dzueck@uci.edu,
+	pgovind2@uci.edu
+Subject: [PATCH v3 0/2] rust: cpufreq: Add `Send` and `Sync` bounds for `Driver::PData`
+Date: Tue,  8 Dec 2026 23:33:26 +0000
+Message-Id: <20261208233328.213037-1-pgovind2@uci.edu>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -138,106 +116,47 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: FUJITA Tomonori <fujita.tomonori@gmail.com>
+Dear Linux kernel maintainers,
 
-Add warn_on_once!, the Rust version of C WARN_ON_ONCE(). It reports a
-warning only the first time the condition is true, and it returns the
-condition every time.
+We are developing a tool called FerroLens to detect potential unsound
+behavior in Rust code in the Linux kernel. The tool internally uses an
+LLM to detect bugs. We then perform manual analysis to verify these
+reports. FerroLens reported the following bug in rust/kernel/cpufreq.rs:
 
-Move the body of warn_on! to warn_on_inner!, which takes the once
-flag, and make warn_on! and warn_on_once! call it.
+`Driver::PData` can be moved between threads and shared across them, but
+it is not required to be `Send` or `Sync`. This is a soundness issue and
+no known failure is currently triggered by any in-tree users.
 
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Reviewed-by: Gary Guo <gary@garyguo.net>
-Tested-by: Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
-Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+Patch 2 adds `Send` and `Sync` bounds to `Driver::PData`.
+Patch 1 first removes an unused `CpumaskVar` field from the `PData` used
+in rcpufreq_dt, so the driver still builds once the bounds are added.
+
 ---
- rust/kernel/bug.rs | 52 ++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 48 insertions(+), 4 deletions(-)
+Changes since v2:
+ - Split the rcpufreq_dt change into its own patch (patch 1).
+ - remove unnecessary copy of policy CPUs into `mask` in `init()` of 
+ rcpufreq_dt (patch 1).
 
-diff --git a/rust/kernel/bug.rs b/rust/kernel/bug.rs
-index 6ca323051dba..cebcabbee69c 100644
---- a/rust/kernel/bug.rs
-+++ b/rust/kernel/bug.rs
-@@ -153,10 +153,10 @@ macro_rules! warn_flags {
-     };
- }
- 
--/// Report a warning if `cond` is true and return the condition's evaluation result.
-+#[doc(hidden)]
- #[macro_export]
--macro_rules! warn_on {
--    ($cond:expr) => {{
-+macro_rules! warn_on_inner {
-+    ($cond:expr, $once:tt) => {{
-         let cond = $cond;
- 
-         #[cfg(CONFIG_DEBUG_BUGVERBOSE_DETAILED)]
-@@ -165,12 +165,29 @@ macro_rules! warn_on {
-         const COND_STR: &str = file!();
- 
-         if cond {
--            $crate::warn_flags!(COND_STR, false);
-+            $crate::warn_flags!(COND_STR, $once);
-         }
-         cond
-     }};
- }
- 
-+/// Report a warning if `cond` is true and return the condition's evaluation result.
-+#[macro_export]
-+macro_rules! warn_on {
-+    ($cond:expr) => {
-+        $crate::warn_on_inner!($cond, false)
-+    };
-+}
-+
-+/// Report a warning the first time `cond` is true, and return the condition's
-+/// evaluation result every time.
-+#[macro_export]
-+macro_rules! warn_on_once {
-+    ($cond:expr) => {
-+        $crate::warn_on_inner!($cond, true)
-+    };
-+}
-+
- #[cfg(CONFIG_RUST_BUG_KUNIT_TEST)]
- #[macros::kunit_tests(rust_kernel_bug)]
- mod tests {
-@@ -199,4 +216,31 @@ fn test_warn_on() {
- 
-         assert_eq!(suppressed_count, 1);
-     }
-+
-+    #[test]
-+    fn test_warn_on_once() {
-+        // SAFETY: `kunit_get_current_test()` is always safe to call (it has
-+        // fallbacks for when no KUnit test is running).
-+        let test = unsafe { bindings::kunit_get_current_test() };
-+
-+        // SAFETY: This function runs only as a KUnit test case, so `test` is a
-+        // valid pointer to the running test.
-+        let handle = unsafe { bindings::kunit_start_suppress_warning(test) };
-+
-+        // The once behavior is not tested. With the bug table, a suppressed
-+        // warning does not set `BUGFLAG_DONE`, so a second call is counted
-+        // again.
-+        assert!(!warn_on_once!(false));
-+        assert!(warn_on_once!(true));
-+
-+        // SAFETY: `kunit_suppressed_warning_count()` accepts any value returned by
-+        // `kunit_start_suppress_warning()`.
-+        let suppressed_count = unsafe { bindings::kunit_suppressed_warning_count(handle) };
-+
-+        // SAFETY: `test` is valid as above. `kunit_end_suppress_warning()` accepts any
-+        // value returned by `kunit_start_suppress_warning()`.
-+        unsafe { bindings::kunit_end_suppress_warning(test, handle) };
-+
-+        assert_eq!(suppressed_count, 1);
-+    }
- }
+Changes since v1:
+ - Add `Send` and `Sync` bounds for `Driver::PData` instead of just `Send`.
+ - Implement `Sync` for `FreqTable`.
+
+Link to v2: https://lore.kernel.org/all/20261204010823.10596-1-pgovind2@uci.edu/
+Link to v1: https://lore.kernel.org/all/10e19c83b81a221cfe2f01b3756e530b9742bf84.1796073594.git.pgovind2@uci.edu/
+
+Priya Bala Govindasamy (2):
+  rust: rcpufreq_dt: Remove unused `CpumaskVar` from `CPUFreqDTDevice`
+  rust: cpufreq: Add `Send` and `Sync` bounds for `Driver::PData`
+
+ drivers/cpufreq/rcpufreq_dt.rs |  4 ----
+ rust/kernel/cpufreq.rs         | 10 +++++++---
+ rust/kernel/opp.rs             |  9 +++++++++
+ 3 files changed, 16 insertions(+), 7 deletions(-)
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 -- 
-2.43.0
+2.34.1
 
