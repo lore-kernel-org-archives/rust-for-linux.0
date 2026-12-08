@@ -1,117 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722672;
-	b=QLV4X+pr1JrPqcyg0zcHpIKBj1YpoyvVI3I2z7nN2eUgY5Es5Pf/I0tH328MccKLSHib
-	 Q1gWPJ0i9uMuoO1W2wrC0jepaSjgWUfdrkmiOaQ28BwC3od/VHpAW3fDSQfKwglIuZ+gc
-	 bJaXoWGipo7PjDHETK+DLoDaAFHGsZ32YS5BjuQrvStruqUB6q1KCCF97RyV5SftqiRJ5
-	 Jkduh78vnCbhqjzHRfI0WSU30cXni6URy9+HBITyjSd0IZsnkjglxiehG0IAxGGozySej
-	 CQwqvm6FFTmBMBc2qqWHqzxKBdtXXJ3D7Xy7KoMi90yDAVV6uvMyofmDU9p2l3paUUA==
+	t=1796723090;
+	b=c/zlmZdlBxOlNSCz6XsgrfxpNEpwDBIzmzH+lutiXuAcPX26sQM5udJ6JTEA/4jbY2WV
+	 8GYGispy2WuJIT+O2MjxfJKhilLF/MYWb5d/6liOBwpzXinHZMsK/zq1PE2m5xGisUCGY
+	 lEmmORxouOHuugzbzWfFnHFaouqFu6x3JuvTTdsG85SoVMrMcbS8pU6ivNz0G3DiNO3Au
+	 zhhjdP91Rf1Zc9cUC6/3TQ/tHu8Hw08oYNeUfGgv+bg5ShX5y2gYqLJkhyxot/+e90GME
+	 m268wcGsKarJinSPS/DYhb1UPRiJrcD7B17RtDm6X2P+cO5i9UruQcub6mOrdFZ5zAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722672;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Jbi9ZCrqeYhKspu0xJlKP01tp8A/8L2nMceS9I65e48=;
-	b=1jVu5lwL1kZtbAB2xlCPglK3E8kMtQb1J2c72mx0ErhNwt9jLfhM1aEfo9v76IHY/Vol
-	 UAyanzLicCuwLpk2X+y1eC9ZrMfStA5zMQQNcmiUL2RBE4iaqEup6AT3fzLqFNON/pnuB
-	 uU2zI/lpCnMrfi2bBZXzvKtamDgUlmwFI6LjVuT2j5xxqNiQdXuAdAXjP7kmvcR6xlauk
-	 Tr4YRk/2TjdgiAsD0glK1Obz4TLIFzcHXY+0fQmX7o6/oDhjTwYUWB84d7Rgy5KdwWfEe
-	 y4WGaWzrCDjea6QEcByjwUUd1zvrMDCPU51XMtTEAsfoE2ISwOwH1XfVc2J2esZBBeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723090;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=c361/oLMwHOwpanxvd5n/2YdXMM1RwzY+dEs/dExQ6w=;
+	b=FH/fd+7lIA83yu2x8oIWF4cdwl+tlUA5puBtfSWYWbrfoPrAS+6pKpMD+2FAIGZQqRUy
+	 7mlth02f6sdB5Ior/1uVq/XZELR8le2iwJMrJBS9652xal+bJ5PHZ/nNCrtCj03itRt8U
+	 jLPV1/uMc8AxztNw2RCpYAKij2meSM9jzyw8rWWHnVdNzloGpx3RqF6S8tYKtOeylfyZm
+	 qcsjOPBovEX81sj+Sooz7bY0arBcPJULLM43sQ1CCcLKBg8sMW420rrdfj/JoHAvFGFJC
+	 4ELghNwdSDWecggsSAQ9XsoxtCYl3n3SNdmHC7Jzo+NBa7Ujuza9BgkhqKJ0AZ+YvhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YHZMR6N0;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=iBUjs4g+;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7E1606A32D
-	for <rust-for-linux@vger.kernel.org>; Tue,  8 Dec 2026 09:37:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F7E1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10201606A32D;
+	Tue,  8 Dec 2026 09:44:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10201606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YHZMR6N0
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f0634667aaso3972225ad.0
-        for <rust-for-linux@vger.kernel.org>; Tue, 08 Dec 2026 01:37:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796722672; x=1797327472; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Jbi9ZCrqeYhKspu0xJlKP01tp8A/8L2nMceS9I65e48=;
-        b=YHZMR6N0DnzZqb9XedHydbYPR2oakUoFydgyKudfmIOKEooSx5BRoMdJ/tAtZXsw++
-         pLGHMNqCn5r7jD6Kb/WM6g8M0u++p/GOQQkHW5clV3xCrV+Bo/aJom7i1ccvNbjMUPMs
-         o5Wm7JJjCDkiPPy60fCjAwwVWQwGqId4vpoIaZeo4Ogoi16edKFeM4VicFvZEiAX7OW5
-         /WQ3BiSvE5hfdz9j/K42JvWOROW4D5s4dqTAvYHhKUQdDDQmdAFxMMiMKp10UBoZmEOf
-         fq8S8D/MImdaZMeyTqCY4BOl9IOZJI6aP3uXhPzebFQLsfjrMkiqw4RmikojCOaDgGrg
-         QsZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796722672; x=1797327472;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Jbi9ZCrqeYhKspu0xJlKP01tp8A/8L2nMceS9I65e48=;
-        b=gCw9Z4+M5xb3DuSfqSRjHcspwzMBOXsziaFLWmkPoRRUxVPfxLa3wTBSGr94oabzwZ
-         4ewWlmzuSnVIVaBw2SEEcSXw9201LY1qbNZGdX5GKz7kHxzgoYHWcRmHVzZH7xjnHC7S
-         nDKbVMz2yizphIZB1EN9G98P5tQFSojVlJeWu24M1m5eTKZsuHS/cN9HHpfdsjelOvU1
-         nwPa/yVqJEUb6xaDqNtQA1tUPtNWVfBa6Z5kP0WkG1UasIu7m6By8WXb1AYTS9knerbT
-         rpyjmnrSMswTuGFAbqGuPVFXWLcFqRBgD4gTvkiU7IzUroN1/NZPNwe/f+2TbmVPEKiU
-         tqCg==
-X-Forwarded-Encrypted: i=1; AL+hErHEFWi65rF4sOcpthFO8IwxNY1hxzF3VuAZUgmnxzLgbvfH643bo25yggFI1tzc4ULkQtrXAcBlJ7qU/y2V0g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4VYDFbTBjKH/ahBxfbVZR4pqa2vTqRszk8w7YTCs4X412uhpc
-	q5JnxppYC4p2Bt4xpE2vg0WH41bSHuw/FIEAZOcw7VvUCLQwOHTrKzxg
-X-Gm-Gg: AZFdTZcGap8GTAoLAFL6TSXBreplKqqNVSvbPu5HZrv5W0dFe9h3VPPqddL6QP3p2kR
-	ouwdHxPMC2vzYvTmM79Fla17lZZK9+SVnjTS1DpekIHJSM70cj6Ti53W48HBq1MkDx/UyBN/DRl
-	ImCtw6lqCQd8pe/ma9HK+r+4ZdCvjRRDJXoDA5xlrDEoM6IX+H+c0whs9SmNiq6j49a5mGbwG3x
-	9+VwMgWY9jspLjP16DiRZ5QdIjAr76O/ML3oR5iBjRcehjgAqn1E5X40ph+wtaypSYBjB24Hd8j
-	FkQZwTvdZAIm/eDA9NYqTJ5sgW6DzLDvo7ITuqLGt3fQWxBcPWoFrBHmdN25SII6hYQJQssZ/aS
-	I9G2UwSDHJ7dy68gWj/f/WupB12ayQgTVuJc2zxrjwOYv93d3zqbBpmI58RfiojYMLMZrNDbNXg
-	19ZXkH0z3wvWkCgYSpgZPNmJhQmTnXpoabWp7apmxFDlosC4EQ64yRUp2ZTA8R2u1bBUrb3PMah
-	Kms1JfqzLUVWlS1NWtZ2QULlr47buYXbmaUjXYrE6baNzNdIMuzMwsWJ82OM5sVdeCY1MMjNP7o
-	DPdwWDBF2IIQBkq3g4jzuKwJOYdYbtthUmzk2XLlwvbKOyeUaabtIObUUL4h8N4ZoGMDPydeMZF
-	k4uyP0U5I2jw1IHtdLJDQl5Ox
-X-Received: by 2002:a17:902:dac7:b0:2ef:f6dd:87f7 with SMTP id d9443c01a7336-2f3fe7ac937mr16117505ad.7.1796722671683;
-        Tue, 08 Dec 2026 01:37:51 -0800 (PST)
-Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.134.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9e7dsm63726775ad.26.2026.12.08.01.37.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 01:37:51 -0800 (PST)
-From: Shengqiang Zeng <poilandgginchi@gmail.com>
-To: Janne Grunau <j@jannau.net>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Asahi Lina <lina+kernel@asahilina.net>,
-	Lyude Paul <lyude@redhat.com>,
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=iBUjs4g+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1796723181;
+	bh=c361/oLMwHOwpanxvd5n/2YdXMM1RwzY+dEs/dExQ6w=;
+	h=From:To:Cc:Subject:Date:From;
+	b=iBUjs4g+uRoAnmNqC5znAUDhm9xkVzMbNbxpe1EiRSKHidWaIzdOaOgZyBvaano2+
+	 8tlWrJ9lXkKsA4lH9ZEImaE85ymXTRU5triJCVtJxlvrGOMHdMWWr6CYnpuBSdF8+P
+	 0UoCWBfY8zFwJcdAzmstbCRX9ezsiLIDo15Edv/9mQvDyb8vVpk45IQvMqWxEwEnYm
+	 rBQOirnKLZEuEsuN+ALREvalTxVkPoHaFIbIU5tw7wMMQy2Vy3/xdoovmztavw1cVQ
+	 KrAjNOOUIbRP2bOkhHhSCEZUmzEJz5Hnrpisf2fUevEDWDmcYjdtQmRXXrCqA1fMoF
+	 OXWoZ1Ri7JL5w==
+From: Cunyuan Liu <cunyuan.liu@cixtech.com>
+To: boris.brezillon@collabora.com,
+	steven.price@arm.com,
+	liviu.dudau@arm.com,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	joro@8bytes.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	gary.yang@cixtech.com,
+	fugang.duan@cixtech.com,
+	daniel.almeida@collabora.com,
+	aliceryhl@google.com,
+	p.zabel@pengutronix.de,
+	daniel@fooishbar.org
+Cc: akash.goel@arm.com,
+	karunika.choo@arm.com,
+	lukas.zapolskas@arm.com,
+	chris.diamand@arm.com,
 	dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: Re: [PATCH] rust: drm: gem: validate the object type when looking up a handle
-Date: Tue,  8 Dec 2026 17:37:36 +0800
-Message-ID: <20261208093736.2174156-1-poilandgginchi@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207144019.GA998229@robin.jannau.net>
-References: <20261207-emailbox-review-0006-v1-1-71ac62a864d7@gmail.com> <20261207144019.GA998229@robin.jannau.net>
+	cix-kernel-upstream@cixtech.com,
+	robin.wang@cixtech.com,
+	cunyuan.liu@cixtech.com
+Subject: [PATCH v4 0/6] Add initial Mali GPU support for CIX Sky1
+Date: Tue,  8 Dec 2026 17:44:14 +0800
+Message-ID: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -121,20 +84,113 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Janne,
+This series adds initial support for the Mali GPU on CIX Sky1 and
+enables it on the Radxa Orion O6 board.
 
-Thanks for pointing me to your series. I've read it and agree with your
-approach of avoiding C-helper-allocated GEM objects in the Rust shmem
-abstraction. This addresses the allocation and import paths more fully
-than adding a check in lookup_handle().
+The series is based on drm-misc-next (commit 215a33db8347).
 
-I'll study the design of your series to better understand how the Rust
-GEM wrappers should handle object allocation and dma-buf imports.
+The GPU requires an external reset before the driver first accesses
+the hardware. Add optional reset support to Panthor to perform this
+reset during initialization.
 
-Thanks for the explanation.
+This initial version keeps the PM firmware default clock settings and
+disables devfreq via struct panthor_soc_data. It does not read firmware
+OPPs or request a performance level. The clocks remain provided by
+SCMI. On the tested board, the core clock is 1000 MHz. No devfreq
+governor or GPU cooling device is registered in this configuration.
+
+On Sky1, devices on the MMHUB bus (such as the display controller)
+cannot access the system-level cache (SLC). Without special handling,
+GPU display output is corrupted. Following review feedback on v3, drop
+the DT-based SYSC_ALLOC configuration and use Page-Based Hardware
+Attributes (PBHA) instead:
+  - Extend ARM_64_LPAE_S1 in io-pgtable-arm to support 4-bit PBHA in
+    PTE bits [62:59].
+  - When imported_bo_no_sysc is set in struct panthor_soc_data,
+    configure SYSC_PBHA_OVERRIDE3 before L2 power-on so PBHA=15 uses
+    the NEVER_ALLOC policy.
+  - On user VMs (excluding the firmware MCU VM), set PBHA=15 only for
+    imported dma-bufs (drm_gem_is_imported()), so they bypass the SLC
+    while keeping GPU L2 caching. Normal GPU buffers keep PBHA=0 and
+    continue to use the SLC as usual.
+
+With the arm,sysc-alloc property removed from DT, the Sky1 binding
+patch matches v2 again and Conor Dooley's Acked-by is restored.
+
+The series contains six patches:
+[1/6] iommu/io-pgtable-arm: Support PBHA bits for AArch64 stage-1 PTEs
+[2/6] drm/panthor: Add optional external reset support
+[3/6] drm/panthor: Support disabling system cache for imported BOs
+[4/6] dt-bindings: gpu: Add CIX Sky1 Mali support
+[5/6] drm/panthor: Add CIX Sky1 compatible
+[6/6] arm64: dts: cix: Add GPU support for Sky1 Orion O6
+
+Tested on Radxa Orion O6:
+  - Driver probe and offscreen rendering with pixel readback
+  - SYSC_PBHA_OVERRIDE3 register readback and PTE PBHA check
+  - kmscube and glmark2 at 1080p (using local Komeda display support)
+  - Runtime suspend and resume
+
+Changes in v4:
+  - Rebase onto drm-misc-next and use devfreq_disabled in
+    panthor_soc_data instead of the v3 no-OPP fallback patch.
+  - Drop the arm,sysc-alloc DT binding and SYSC_ALLOC policy register
+    support.
+  - Add PBHA support to io-pgtable-arm and bypass the SLC for imported
+    dma-bufs on Sky1 via SYSC_PBHA_OVERRIDE3 and PBHA=15.
+  - Restore the v2 Sky1 dt-bindings patch and Conor Dooley's Acked-by.
+
+Changes in v3:
+  - Split optional reset, no-OPP operation and system-cache support into
+    separate patches, as suggested by Liviu Dudau.
+  - Move system-cache policies to DT and use separate read/write values,
+    as suggested by Liviu Dudau and Daniel Stone.
+  - Drop Conor Dooley's Acked-by because the Sky1 binding added
+    arm,sysc-alloc.
+
+Changes in v2:
+  - Use devm_reset_control_get_optional_exclusive() unconditionally,
+    remove the redundant NULL check before reset_control_reset(), and
+    drop needs_external_reset, as suggested by Philipp Zabel.
+  - Add Conor Dooley's Acked-by to the then-unchanged binding patch.
+
+Link to v3:
+https://lore.kernel.org/all/20261119123850.2994625-1-cunyuan.liu@cixtech.com/
+Link to v2:
+https://lore.kernel.org/all/20261109120902.125242-1-cunyuan.liu@cixtech.com/
+Link to v1:
+https://lore.kernel.org/all/20261106104735.1651267-1-cunyuan.liu@cixtech.com/
+
 
 Best regards,
-Shengqiang Zeng
+Cunyuan
+
+Cunyuan Liu (6):
+  iommu/io-pgtable-arm: Support PBHA bits for AArch64 stage-1 PTEs
+  drm/panthor: Add optional external reset support
+  drm/panthor: Support disabling system cache for imported BOs
+  dt-bindings: gpu: Add CIX Sky1 Mali support
+  drm/panthor: Add CIX Sky1 compatible
+  arm64: dts: cix: Add GPU support for Sky1 Orion O6
+
+ .../bindings/gpu/arm,mali-valhall-csf.yaml    | 51 +++++++++++++++++++
+ arch/arm64/boot/dts/cix/sky1-orion-o6.dts     |  4 ++
+ arch/arm64/boot/dts/cix/sky1.dtsi             | 16 ++++++
+ drivers/gpu/drm/panthor/panthor_device.c      | 13 +++++
+ drivers/gpu/drm/panthor/panthor_device.h      | 11 ++++
+ drivers/gpu/drm/panthor/panthor_drv.c         |  6 +++
+ drivers/gpu/drm/panthor/panthor_gpu.c         | 17 +++++++
+ drivers/gpu/drm/panthor/panthor_gpu_regs.h    | 14 +++++
+ drivers/gpu/drm/panthor/panthor_hw.h          | 33 ++++++++++++
+ drivers/gpu/drm/panthor/panthor_mmu.c         |  7 +++
+ drivers/iommu/io-pgtable-arm.c                | 21 +++++++-
+ include/linux/io-pgtable.h                    | 13 +++++
+ 12 files changed, 205 insertions(+), 1 deletion(-)
+
+
+base-commit: 215a33db83473a5e9826301b7648084d1568092d
+-- 
+2.53.0
+
