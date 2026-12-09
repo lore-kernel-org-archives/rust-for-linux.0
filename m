@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796938;
-	b=06Zv5mr2ox7NjWFcMqmnXDAIlX9bbq3qXeienriMGgCoDh6i/mOmwAly2qJjZ/TP6TVn
-	 y+DcrPMXKpmRGWmCxxib1taMSJy8kdNbDjFXksgTRFD7mshBAanrmMnFBBNO1MYChVffW
-	 lIApiUg1wbYLdekPM9wFzQFBfb8yd0VpDO8OEb6ri0s4bv6zkOS4HJtB1lRGmzl8ndhoH
-	 MZt2kkM6hBR0+ZjVinDYs9LwhRxakT6hzJc8z2aTemo3ZojM7bKazIvpfba6LoSo2BnIj
-	 CQ6fKW0I7TEGjaLPIS0wEcSt6P9C7EMHRBnaYCGDjtvF/mCulJqz/ZlJbxBy/i9V7Fw==
+	t=1796798108;
+	b=2DeXg73INqJjXkPKmhflNdxaKD11vWr7d8xyaAGE8r2aSTbDWTUTyCCQOh14kcVIfeyH
+	 QGwrbL7mfMce9nqd5uKDlu5vXXmo3tqzhW5IwE7lRX/rj//HVKF6nLbMYiintdZhnUND2
+	 2mziDHJNrTdh/rjBFsVrXgHMZNde2zrhz/t0gNQmD3xdt+C3Aig2rZDyIJiSpsU43P5np
+	 37IrADwh0hb0fGn6gBf7kP19oo7e/85QswIZojRT5BRIQ2tPl++pgSvT208ZM635fKtBt
+	 IpbJIP1U+PEd4Ch1MQzsGtPejQ9BgCMvqcuW8GlXpbdjHuFuuj7buKBjCKNJDipdt5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796938;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=W1MPpDqPYQiiC/J+nl1y3BU1hMQYg1mrznvFWAMelsk=;
-	b=nkPXaeInQvZw994/FgpwpxMutIyOupRwViayQ/cFubuUa7Rtx7wDwj9wbNV+1PoL1fQp
-	 nRaS8HcFTROExp0bYTTGmji0h97iFprfBnbdpsud22oBcn+8Hg+2xNkJFI1WZ9slhaozr
-	 Epm6Ra4dsc6i0ws4OnLiKsIY5TT3T5NALhSqgrn+6wmiNLt5lWMMwEfCSLze1UDZLtKWP
-	 j9+1oLPJnYNcGsIJ7xZsccQwLi0NeaAOrEbvwosOLJ0uj2C9MN5NoNDWcu81TFCw7oOdG
-	 tBAn2VUqGadObKCb31iCBtA5njKPuE/0Z82k1BFSM8UXjbz6t9W/mnWnILcbdJ3CQlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798108;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eriL7YXvQpC6TRuFV3OR4ufI85QFBkg7TXYGvaULA3c=;
+	b=xRk+ODJ7Iesf9NeeDPOY6mnvI7f+2NRUu8NStuTdO5ej4iDsDgtM7FuYS0KwZ5ZHHOyy
+	 m4DLQPh60dbjTokElUZmU3V2pZG8mXAVYQ1hei+UVTt+AYoNP2g7o63xG/9IeNDFn/5ZN
+	 lxa9vc2jH5To5RB0gh5IqnBXux5sULZxDN1H66bLL5YrkjP29NHRUUPrb1qUQH9G9pNMd
+	 joVoJzIsrCtwh1VmxeM13ZvKcthcEZzlAVuuya983RtWROruPFH+kDzCQvu4U6ev0Oi+n
+	 NY8zSg4hYjWoPdLesIzo+te4warRKjuzJJ1N9tJV1cdlf49I1SVsD3CgLxfdW00B/CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BSql7hxp;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NOrYcj5q;
+	arc=none smtp.remote-ip=209.85.221.71
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com [209.85.221.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C677E606A31D
-	for <rust-for-linux@vger.kernel.org>; Wed,  9 Dec 2026 06:15:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C677E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270F9606A31D
+	for <rust-for-linux@vger.kernel.org>; Wed,  9 Dec 2026 06:35:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270F9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BSql7hxp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=W1
-	MPpDqPYQiiC/J+nl1y3BU1hMQYg1mrznvFWAMelsk=; b=BSql7hxpkW7HmC077I
-	u5wxhakISBfetAvAXX4dLSypJbza1KwUNA+M7UBsTH4kqPLCliQvZp6djZr44d25
-	z0yHlX87SvmadBAlnxQ91O9qTmLvA36/icHyMEYwk2RkZHaqJZWTA4NcP09ZN6TZ
-	grJ29EI/H0g92C87k8pQqSAKE=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wC3vxjk8RhrsvB7Mg--.15698S3;
-	Wed, 09 Dec 2026 14:15:02 +0800 (CST)
-From: liujinlong176@163.com
-To: aliceryhl@google.com
-Cc: liam@infradead.org,
-	linux-mm@kvack.org,
-	rust-for-linux@vger.kernel.org,
-	liujinlong <liujinlong@kylinos.cn>
-Subject: [PATCH v3 2/2] rust: mm: refactor zap_vma_range() to use contains_range()
-Date: Wed,  9 Dec 2026 14:14:59 +0800
-Message-Id: <20261209061459.361239-2-liujinlong176@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261209061459.361239-1-liujinlong176@163.com>
-References: <20261209061459.361239-1-liujinlong176@163.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NOrYcj5q
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48e0fc747a7so487753f8f.1
+        for <rust-for-linux@vger.kernel.org>; Tue, 08 Dec 2026 22:35:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796798106; x=1797402906; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=eriL7YXvQpC6TRuFV3OR4ufI85QFBkg7TXYGvaULA3c=;
+        b=NOrYcj5qlL3a1PPNo0IhkK/T+X4Rd7dS+ZHmcsORjd9VFelVJsYoEuWueiX0ft4DC3
+         gFZe4cQHRSlVTwt+EVK+EBSKRscSEe2KqWargzXqXVEm2wF9jPAGhOZUg4BPa0Nx6wAd
+         T7iCXuW35Ywyi0cN5Qa/OQGH3c3paJgGEGBf8n1I7XEnliQFDf2dlYaPI93cH7pLZpN+
+         90cxLd6krTFIHCZ7fmhsheQeRXlXmdOwWVhAtXwTiKIDtr3IiPR926tqvIiE8LAzN4H3
+         EoLg+OLyXw7cLvUZg+xb8V9stat4X/IFWWoXmP16Z64zUqAKiw+wpFd2csofiMOS99Q8
+         LVTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796798106; x=1797402906;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eriL7YXvQpC6TRuFV3OR4ufI85QFBkg7TXYGvaULA3c=;
+        b=UDZbhGQiMRGI7WMxXnTcSqRn461sr4HiUpQobIvq8LhUL2ax+wHINg1MbRXlIKpfrB
+         +5uWJCiSKyw7bK8Yqhb+GFpJBpKxxjZ0qDLbkY3rhFFOICk0IHebJLpDK/1GenaNWSwq
+         dVtT50jJ+DEnAv/HF/Z19c783CiZozdTMH3fnRxmpi1gzsLaDogDf6QDLBfqnlxUnIUP
+         AuwNVvbKBfPpCJwL8coaERSd+PVelmdDUFttTkLeudbkS1OKNzkRXQpnaJLK8pFV18T2
+         EFI6ukPjn+t8HlMa4HmQj3XsOR0v+Iv96WiQmuGnwqYC22IbmG0c1zWfGwk2nW/IKjqX
+         B6pg==
+X-Forwarded-Encrypted: i=1; AL+hErFdGr6SQ0Pkd1ssMrsYwM0pxwwDYeQW8IbF5WUFfvg6CTa9NLO9T4PkgJasrqZEdPTUrN6TjmbC3aWnKOGf+A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4Q+FN0W80cdd9wTI4ebezdG9Ss/jMHJqG1Aq/g0mxNmsx+HcN
+	rH3Afme/1kkws1WIZUzFSpmconcYO2XOOo88oVd3wORQrH0bh+3S31qENsw9UHzTmWTnmszo1YU
+	k8EgLks8KWNYQgaOlyw==
+X-Received: from wmjq10.prod.google.com ([2002:a7b:ce8a:0:b0:4a1:7a50:46c9])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:8b84:b0:4bc:d9d:f46 with SMTP id 5b1f17b1804b1-4bc0ecc56afmr35987885e9.3.1796798106416;
+ Tue, 08 Dec 2026 22:35:06 -0800 (PST)
+Date: Wed,  9 Dec 2026 06:35:04 +0000
+In-Reply-To: <20261209015319.1395201-1-ivanrwcm25@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -63,50 +79,39 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wC3vxjk8RhrsvB7Mg--.15698S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ar1xWF4rKFy3CFyxArWfAFb_yoW8Gw1Dpr
-	WDGa15Krs8uF1DCwsFvF18Xa45Cws8XF4rJF4DAw45CF15Ar17urWDKF1F9r1vvr4Iq3ya
-	9FyDZw4ayw18uFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbHUgUUUUU=
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5waWqWsY8eY5ngAA3d
+Mime-Version: 1.0
+References: <20261209015319.1395201-1-ivanrwcm25@gmail.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209063504.335918-1-aliceryhl@google.com>
+Subject: Re: [PATCH] rust_binder: return ENOMEM if shrinker allocation fails
+From: Alice Ryhl <aliceryhl@google.com>
+To: "=?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?=" <ivanrwcm25@gmail.com>
+Cc: Alice Ryhl <aliceryhl@google.com>, linux-kernel@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>, 
+	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
+	"=?UTF-8?q?Arve=20Hj=C3=B8nnev=C3=A5g?=" <arve@android.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: liujinlong <liujinlong@kylinos.cn>
+On Tue, Dec 08, 2026 at 10:53:19PM -0300, Iv=C3=A1n Ezequiel Rodriguez wrot=
+e:
+> Shrinker::register() turns a NULL shrinker_alloc() into
+> Error::from_errno(ret). ret is still zero: __list_lru_init() already
+> succeeded, and shrinker_alloc() does not write it. from_errno(0) is
+> EINVAL.
+>
+> With flags 0, shrinker_alloc() fails only when the shrinker, its
+> debugfs name, or nr_deferred cannot be allocated. Those are ENOMEM.
+> Destroy the list_lru and return that.
+>
+> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+> Signed-off-by: Iv=C3=A1n Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 
-Open-code the overflow and range check in zap_vma_range() with the
-contains_range() helper added in the previous patch.  Drop two local
-variables and three lines of hand-rolled arithmetic in the process.
+Thanks for the patch, but this was already fixed by a previously submitted
+and reviewed patch [1].
 
-No functional change.
+[1]: https://lore.kernel.org/r/20261128153529.143070-1-adhyanshverma2010@gm=
+ail.com
 
-Signed-off-by: liujinlong <liujinlong@kylinos.cn>
----
- rust/kernel/mm/virt.rs | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/rust/kernel/mm/virt.rs b/rust/kernel/mm/virt.rs
-index c11fb4c089bd..32749039f7c4 100644
---- a/rust/kernel/mm/virt.rs
-+++ b/rust/kernel/mm/virt.rs
-@@ -144,15 +144,14 @@ pub fn is_page_aligned_range(addr: usize, size: usize) -> bool {
-     /// we must only assume that the leaf level is cleared.
-     #[inline]
-     pub fn zap_vma_range(&self, address: usize, size: usize) {
--        let (end, did_overflow) = address.overflowing_add(size);
--        if did_overflow || address < self.start() || self.end() < end {
-+        if !self.contains_range(address, size) {
-             // TODO: call WARN_ONCE once Rust version of it is added
-             return;
-         }
- 
-         // SAFETY: By the type invariants, the caller has read access to this VMA, which is
-         // sufficient for this method call. This method has no requirements on the vma flags. The
--        // address range is checked to be within the vma.
-+        // address range is checked to be within the vma via `contains_range`.
-         unsafe { bindings::zap_vma_range(self.as_ptr(), address, size) };
-     }
- 
--- 
-2.25.1
-
+Alice
