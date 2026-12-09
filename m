@@ -1,69 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849893;
-	b=1XREBNCRqlc9y+zQYPcyzkiil4/M3JwAO+B5FNjSl22XBUJEwaW7iAe5DBivtBw7OxUN
-	 KYxCiC0sS1qWnR+VaEAsMnVmUOVXz1m6KWplHR3xaUND5WsKnzN5CrhFWTKOtSqth4gnq
-	 A0nvzm4hhTtvuRJfBrCWXrQwaqEIeJpCFv58f5dBEQ+0EYrig6MJ7J9oKOGYzI4zHZ9/2
-	 8cAM7C5zCDxTzUiXicR1qCZ2gwhveSWmpZvoS3EUOVzcN8BqPt2fs4yZUWTZa2KAfb+1P
-	 FAVmAS60Y8INenKWUlOH1axfa7MlGC/EhQUpIEHO2afZ1m2i9lCkjOiHZqCJ1bm790g==
+	t=1796850729;
+	b=QdIMFKCwEpZEBU8ZLIePz1iHLFL/MaBSnz3xxFABIXRJ8YxBr9TbeBsd2tAono4iJLEE
+	 Q82tdfVbwYqXXwhAW+rry1rX/tgOQ9X0X02rnxJmVoHYQEopw4PYCAxyvCQ5573B1y9Se
+	 GX+oRs7RQ8/BdrgRA3R2cwzPtXCUdZvUd8R4Sbuyo+UjPNEMTdLQUo8RWpNqdfbSNH9Sb
+	 Ml2ton0I76A7w9O+QcNsJp9Mb72JgjZp+UsD424y+95ZzNToBYIwnoPwjEzuCdyCc0D9q
+	 B/hN9bilAoZOSsGg7sy6TE54dq6L/xCVKZHGtgV4c/uyGSJ0QRZ2H6v0syJRWjfrvQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849893;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=QuKg8qZHQyU/BPFqxUa5pCR0SaSrIaeCdpkm4tSCDCY=;
-	b=maH5vR6EkWoaSn3JvXCqnlczW+zcHM2J7r85T0axuREnPandJCmDdWjGpIoz7pw/gfnz
-	 gRoZBwBg5Fvl7r4fbQXfEXrA267eeFY3OiPaLeIy4uAxjuo+YhUOp7tiAkRobrEqvnvIs
-	 uSNDk6+Zx3qf6urzTHKu+NczhKNiEuuYhyN3Kzz7I8AzY0VvTloa1JHKMe1n3mlKv7wHs
-	 QIhn9dox0bOc1AwQlYNVXXuZjIzDO2oYFxe5qmWfByVgqlnI6/q+BWYEVKDa2o88vbB63
-	 0g9TYPgpv4KJF3IAzmGR6Aqc5hYVQOGCkzzEzom5sBqf2jA34WngWCj+pat3zBcLohw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850729;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=lZcpp4sesRm4nkIOaydT8ZVRSbytXMzTbn6mqV+ghjY=;
+	b=N1wICIZO+LnBOaB6qCLKJA/CZ3mf7zNZTCfgwEfKmfyss47VvANoTBgH+2uJXWam3Snv
+	 OPLCjzywiK+4Ezp2ZODLa0DHUAyS8p32Cjuh0OmGUwSTOzv3vz9+2xYnZCjdiPU9ezYHl
+	 Zc9AOHouTQjdUZodkkJSo3UqQRO5rJ3liTg9iQFI61qElNtEdAZtP0KE4lKBxV9fW3M9/
+	 Ub5HWfc/H0cmnjJhYTRXgv41MwI9ztfWRWWSDbaYMWajy5jvnZfxwaZexU2rqki+MOAxV
+	 i7WtKhCzxu0OcomXy2e6M7z2T7yP+JXvP2FYqlwUSmGyPnKK+0WsgctoELAeJt1PwGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjSUvySB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Het+ONfC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09C3606A31A;
-	Wed,  9 Dec 2026 20:58:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844CA606A31A;
+	Wed,  9 Dec 2026 21:12:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjSUvySB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 047581F00936;
-	Wed,  9 Dec 2026 20:58:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Het+ONfC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31F1E1F0092B;
+	Wed,  9 Dec 2026 21:12:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796849892;
-	bh=QuKg8qZHQyU/BPFqxUa5pCR0SaSrIaeCdpkm4tSCDCY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WjSUvySBU4y6fyZY9b2oSnrbTQKU9ow/5lcIE4zwOywoGHGUxbHKTweADgmZjZUEQ
-	 Loa6uE8QiFSPXjdXF6YEi6HaXQJTIme1la5iX8dDJTflpgTetXVPPWf5u/lIsn/Fdt
-	 4SBPtJDY0UyE1aB67P7ORLLJ3DhQQs00oqYSwTTRg7S1CSkrNdmxEdxBmVmKNDRdKS
-	 mfJBnevFdqkeYTJR3Mb5duFo8VchtPNeN//5CMCOUNW036QuRp9gxqQYQi/OgXhThz
-	 DoGJyEaDhvrrjkWF/xcccbZR+VlS0/a198JVuXFsNJS38DFhlRHfkFo4eXQixxfr6a
-	 r3vXYput0svSQ==
-Date: Wed, 9 Dec 2026 13:58:05 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Nick Desaulniers <ndesaulniers@google.com>
-Cc: Janne Grunau <j@jannau.net>, Kees Cook <kees@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>, linux-kernel@vger.kernel.org,
-	linux-hardening@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH] compiler_types: Disable __counted_by_ptr for bindgen
-Message-ID: <20261209205805.GA795583@ax162>
-References: <20261209-bindgen__counted_by_ptr_fix-v1-1-28c9b78d6773@jannau.net>
- <CAKwvOdkdfKomtSU-m_fbtAx=Cx2CsUJ1OTXoeyxffAKB0k9jyA@mail.gmail.com>
+	s=k20260515; t=1796850729;
+	bh=lZcpp4sesRm4nkIOaydT8ZVRSbytXMzTbn6mqV+ghjY=;
+	h=From:Date:Subject:To:Cc;
+	b=Het+ONfCRdX/g3mM9BaTt9ncUqlk3y3WyKhy4LDoTYHvunWTsmLUJed9kJpL+0R1Z
+	 IVlZGWX3/+d+pBK8DqUEBz2U/GVU7sRu/I/RDhgxOF9LDpkmTgvQrrlMDVYp9G8GHy
+	 vMrQIgLMhJuGOXHXgcajHKvdTqv4d9xKsFbkVLOSbQsXWhHb/buluh2UCL3uxltIt7
+	 pm6w0HISUm4N1j864Hd4mulZU+4psWBrjYXXQvhefcbsPRa+FAcwNC3qmYjhLaHLMc
+	 +wSZZ1+qaQY1nDxMmUBUQCNjye5cyNE0ecZdzyQfnovjvIUmq4YoAOgl2Tys0j7EM+
+	 IPauJsN8TRCtA==
+From: Daniel Almeida <daniel.almeida@kernel.org>
+Date: Wed, 09 Dec 2026 18:12:01 -0300
+Subject: [PATCH] rust: regulator: remove devm_enable() and
+ devm_enable_optional()
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -73,74 +53,162 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKwvOdkdfKomtSU-m_fbtAx=Cx2CsUJ1OTXoeyxffAKB0k9jyA@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-regulator-remove-devm-v1-1-2d9187c4ec2b@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQqDMBCE4VeRPTcQgxT0VaSHrJnaFTVlo0EQ3
+ 71pe5vvMP9JCSpI1FUnKbIkiWtBfatoePl1hJFQTM66e+1saxTjPvstallLzDABeTHcsA3cskf
+ DVL5vxVOOX7d//J12njBs3xhd1wfu04LCeQAAAA==
+X-Change-ID: 20261209-regulator-remove-devm-b4b0db9bae4b
+To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: Jaemyung Lee <jaemyung.lee@samsung.com>, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Daniel Almeida <daniel.almeida@kernel.org>
+X-Mailer: b4 0.15.2
 
-On Wed, Dec 09, 2026 at 09:54:58AM -0800, Nick Desaulniers wrote:
-> On Wed, Dec 9, 2026 at 6:37 AM Janne Grunau <j@jannau.net> wrote:
-> >
-> > rust-bindgen fails with "use of undeclared identifier" if the counter
-> > field is declared after the field annotated with "__counted_by_ptr". This
-> > became apparent after commit a1b818879100 ("iio: add __counted_by_ptr
-> > attribute to channels in struct iio_dev") added
-> > __counted_by_ptr(num_channels). The num_channels declaration follows
-> > channels and results in following error:
-> > ```
-> > include/linux/iio/iio.h:663:56: error: use of undeclared identifier 'num_channels'
-> > Unable to generate bindings: clang diagnosed error: include/linux/iio/iio.h:663:56:
-> >     error: use of undeclared identifier 'num_channels'
-> > ```
-> >
-> > This is not the only occurrence of __counted_by_ptr annotations followed
-> > by the counter field declaration in include/linux/. Work around this by
-> > expanding __counted_by_ptr only when __BINDGEN__ is not defined. Bindgen
-> > does not seem to make use the attribute.
-> >
-> > Reported as bindgen issue in [1].
+devm_enable() and devm_enable_optional() have had no users in the tree
+since they were added in commit 2e0fd4583d0e ("rust: regulator: add
+devm_enable and devm_enable_optional").
 
-Yeah, it seems like bindgen would need to implement the equivalent of
-'-fexperimental-late-parse-attributes' to make this work?
+A driver that keeps a regulator enabled for as long as it is bound can
+store a Regulator<Enabled> in its private data instead. Since devres can
+lead to subtle ordering issues with the lifetime design used for device
+resources in Rust, devm_* helpers that add little benefit are better
+avoided [1].
 
-> > Link: https://github.com/rust-lang/rust-bindgen/issues/3570 [1]
-> > Fixes: 150a04d817d8 ("compiler_types.h: Attributes: Add __counted_by_ptr macro")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Janne Grunau <j@jannau.net>
-> > ---
-> > This seems to be the least obtrusive workaround for the bindgen issue.
-> > If __counted_by_ptr had a #ifndef guard it would be possible to override
-> > it without source code modifications with `-D'__counted_by_ptr(x)='` in
-> > bindgen's CFLAGS.
-> >
-> > This currently not a problem since the problematic pattern is not used
-> > in any of the headers bindings are generated for. There are downstream
-> > drivers which use bindings from linux/iio/iio.h and there have been iio
-> > related changes submitted to rust-for-linux recently.
-> > ---
-> >  include/linux/compiler_types.h | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
-> > index c5921f139007..99c1c24e03b2 100644
-> > --- a/include/linux/compiler_types.h
-> > +++ b/include/linux/compiler_types.h
-> > @@ -388,7 +388,7 @@ struct ftrace_likely_data {
-> >   *   gcc: https://gcc.gnu.org/pipermail/gcc-patches/2025-April/681727.html
-> >   * clang: https://clang.llvm.org/docs/AttributeReference.html#counted-by-counted-by-or-null-sized-by-sized-by-or-null
-> >   */
-> > -#ifdef CONFIG_CC_HAS_COUNTED_BY_PTR
-> > +#if defined(CONFIG_CC_HAS_COUNTED_BY_PTR) && !defined(__BINDGEN__)
-> 
-> Why aren't these guarded by a __has_attribute guard?  (Guessing the
-> kconfig check guards buggy initial implementations?)
+Remove both functions, their C helpers and the doc example that uses
+them.
 
-Because there is no way for __has_attribute to probe whether or not
-__counted_by__ supports both pointer and flexible array members or just
-FAMs unfortunately.
+Link: https://lore.kernel.org/all/DNB8AEF8FZAL.2BM2TS3G55AMO@kernel.org/ [1]
+Signed-off-by: Daniel Almeida <daniel.almeida@kernel.org>
+---
+ rust/helpers/regulator.c | 13 -----------
+ rust/kernel/regulator.rs | 61 +-----------------------------------------------
+ 2 files changed, 1 insertion(+), 73 deletions(-)
 
-> >  #define __counted_by_ptr(member)       __attribute__((__counted_by__(member)))
+diff --git a/rust/helpers/regulator.c b/rust/helpers/regulator.c
+index b1ac904fe33f..cdfc0e4d8b02 100644
+--- a/rust/helpers/regulator.c
++++ b/rust/helpers/regulator.c
+@@ -42,17 +42,4 @@ __rust_helper int rust_helper_regulator_is_enabled(struct regulator *regulator)
+ 	return regulator_is_enabled(regulator);
+ }
+ 
+-__rust_helper int rust_helper_devm_regulator_get_enable(struct device *dev,
+-							const char *id)
+-{
+-	return devm_regulator_get_enable(dev, id);
+-}
+-
+-__rust_helper int
+-rust_helper_devm_regulator_get_enable_optional(struct device *dev,
+-					       const char *id)
+-{
+-	return devm_regulator_get_enable_optional(dev, id);
+-}
+-
+ #endif
+diff --git a/rust/kernel/regulator.rs b/rust/kernel/regulator.rs
+index 1eaae86a2e21..84b5a8cca538 100644
+--- a/rust/kernel/regulator.rs
++++ b/rust/kernel/regulator.rs
+@@ -18,7 +18,7 @@
+ 
+ use crate::{
+     bindings,
+-    device::{Bound, Device},
++    device::Device,
+     error::{from_err_ptr, to_result, Result},
+     prelude::*,
+ };
+@@ -72,43 +72,6 @@ pub struct Error<State: RegulatorState> {
+     /// The regulator that caused the error, so that the operation may be retried.
+     pub regulator: Regulator<State>,
+ }
+-/// Obtains and enables a [`devres`]-managed regulator for a device.
+-///
+-/// This calls [`regulator_disable()`] and [`regulator_put()`] automatically on
+-/// driver detach.
+-///
+-/// This API is identical to `devm_regulator_get_enable()`, and should be
+-/// preferred over the [`Regulator<T: RegulatorState>`] API if the caller only
+-/// cares about the regulator being enabled.
+-///
+-/// [`devres`]: https://docs.kernel.org/driver-api/driver-model/devres.html
+-/// [`regulator_disable()`]: https://docs.kernel.org/driver-api/regulator.html#c.regulator_disable
+-/// [`regulator_put()`]: https://docs.kernel.org/driver-api/regulator.html#c.regulator_put
+-pub fn devm_enable(dev: &Device<Bound>, name: &CStr) -> Result {
+-    // SAFETY: `dev` is a valid and bound device, while `name` is a valid C
+-    // string.
+-    to_result(unsafe { bindings::devm_regulator_get_enable(dev.as_raw(), name.as_char_ptr()) })
+-}
+-
+-/// Same as [`devm_enable`], but calls `devm_regulator_get_enable_optional`
+-/// instead.
+-///
+-/// This obtains and enables a [`devres`]-managed regulator for a device, but
+-/// does not print a message nor provides a dummy if the regulator is not found.
+-///
+-/// This calls [`regulator_disable()`] and [`regulator_put()`] automatically on
+-/// driver detach.
+-///
+-/// [`devres`]: https://docs.kernel.org/driver-api/driver-model/devres.html
+-/// [`regulator_disable()`]: https://docs.kernel.org/driver-api/regulator.html#c.regulator_disable
+-/// [`regulator_put()`]: https://docs.kernel.org/driver-api/regulator.html#c.regulator_put
+-pub fn devm_enable_optional(dev: &Device<Bound>, name: &CStr) -> Result {
+-    // SAFETY: `dev` is a valid and bound device, while `name` is a valid C
+-    // string.
+-    to_result(unsafe {
+-        bindings::devm_regulator_get_enable_optional(dev.as_raw(), name.as_char_ptr())
+-    })
+-}
+ 
+ /// A `struct regulator` abstraction.
+ ///
+@@ -184,28 +147,6 @@ pub fn devm_enable_optional(dev: &Device<Bound>, name: &CStr) -> Result {
+ /// }
+ /// ```
+ ///
+-/// If a driver only cares about the regulator being on for as long it is bound
+-/// to a device, then it should use [`devm_enable`] or [`devm_enable_optional`].
+-/// This should be the default use-case unless more fine-grained control over
+-/// the regulator's state is required.
+-///
+-/// [`devm_enable`]: crate::regulator::devm_enable
+-/// [`devm_optional`]: crate::regulator::devm_enable_optional
+-///
+-/// ```
+-/// # use kernel::prelude::*;
+-/// # use kernel::device::{Bound, Device};
+-/// # use kernel::regulator;
+-/// fn enable(dev: &Device<Bound>) -> Result {
+-///     // Obtain a reference to a (fictitious) regulator and enable it. This
+-///     // call only returns whether the operation succeeded.
+-///     regulator::devm_enable(dev, c"vcc")?;
+-///
+-///     // The regulator will be disabled and put when `dev` is unbound.
+-///     Ok(())
+-/// }
+-/// ```
+-///
+ /// ## Disabling a regulator
+ ///
+ /// ```
 
--- 
-Cheers,
-Nathan
+---
+base-commit: ea2869a85a3c0ec1e9878580595bf69624821011
+change-id: 20261209-regulator-remove-devm-b4b0db9bae4b
+
+Best regards,
+--  
+Daniel Almeida <daniel.almeida@kernel.org>
+
