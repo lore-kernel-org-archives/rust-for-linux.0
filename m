@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796810416;
-	b=LH5MnBsQYpTd/HlkSO8emLTZ1jVAkmd65NNev7YRjJo+1W7z1UeRIidlBwfrYGnsQZxl
-	 siyG+29PEOKcLr3LP3a5Xczti0T4JJZ3IU7UPvVKYm1aJjSokTfW2ZZAT15vHwE/Vf0Xz
-	 iNylhVaxFBv98+n5+jhf54eP7KO4AUnAXd8Znt3dKYDSCfhzA8GsjNUjf8dHmDbWA0/+Y
-	 NTpY1OrAPD6toxJrtRmXDvcHh0ZpbK8CGv3z0c7j8HOAMlHeG59eb3MBGW9yisMNF0iX8
-	 IeXCAfCXE8bqQ9FNkEoy+Gfh2y9jZmWUeZ6BXuyLZFZFmz7aZGyjPKlCT7AveawkgTQ==
+	t=1796810417;
+	b=Tq8IkFnJ/jMrznquIS8BarKHs1bBqUR1nRzVZI9ixIWFhOa4S2OPQeyRKAcMGdD32CQ7
+	 BJKtYDy4WDyTvcCxlQzNmMozoVZvmoje11jIWL2enXdX4Bf1fg0n7Q7ZghdyZnVmhr9k4
+	 +sRexvnisRUuSlPWwa9Wsiisg89LL+K+/kgZeLDnQ62wXewt1QjUH/T3CoXBKLVuVplDV
+	 0xEAkJWLuYuoKYaktxE+CbnDDSeQDo6ZHr9Rl1HWtwC0ICcfpg7QTPFIAtkfN0VO7dL0r
+	 V6odJmV+RTS3T0CAXkJMWjEvNwmHQIGidX0vWOuAtUGjDTeTHUOpxzSWz6IfoCf4lKA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810417;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=O5NfBceJnwL1BZm44uX9+AuUi46OycXFKNNjuUA6ZdQ=;
-	b=Gi0/wbnLKCVu6rfcJg1aF+FmDwVJQ3e7yCWZ3/WhrLRxBO+q9x2UgCbN7Ph5HJ6uHwI5
-	 VdhqPh+ar7wWvzvzyRlcjQsoKkn/7BsKV0J8BEV/7Gj76wyWsiBxBCinrSlYNCGscSW28
-	 5gE3zbkrBUNG4B0MCgLcAaMNZTCJrBOcGhdVrgIKAdacbWc91sKK53HqbPNrZH7MnhoG9
-	 DWaLJqmsg9DCDMJIJzqUBK1XL4NGXWcC3+ZtgMcPiDdQJjJA6+NPWiL2o99sAS6G8oMAE
-	 OtiY6yOpOIrBR3KPV7ek09nwnPSeifbL7leJZqW5bmoeiBtNpzO/WK/MAC+ht30Vycg==
+	bh=RuhSm2Ip5Lg45lmflPq4qT1+oiG+XeouaBOevWngb+o=;
+	b=1RXpeRxOPyp/CALWyH99N+O9HrKclR0Tp/f9LoWYt5wrbAYTjV15Q0yvlvtXyH2c5J3a
+	 Tj31MVF3GnEZIb5vYIxBMCtTVO0jlP4TLceawyvUxlwGRWlLr7ioIHwVJETMYNP7CGUuR
+	 KJyyA+Xd34VOpJyknYXJJMaIOXFsCbiQFCYv3ENsbGlmoyOwMGEF2St96zLO9vw5fBh34
+	 89eA44x5jdlXZky3KtlEz7ueq4ZRuhwOnfkl7TZeDijjv3lTOwKhavpw8CtZUQTuqZ0/X
+	 rjLDoy82X9tMl1J9vzwp6THLhBLnlY4WC2ExdEZVMldl0DK3y5xbeVydmZCjfwhUQlg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdmYGMNJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e/ux0iMp";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBFE606A68A;
-	Wed,  9 Dec 2026 10:00:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBE0606A699;
+	Wed,  9 Dec 2026 10:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdmYGMNJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e/ux0iMp
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796810416;
-	b=Nbl7ANMlBk4tnJNW+vvnTAJSmuVdanFxh2/sg2pugiX1tbwt6cTjGBN+NF/nS/AAisJd
-	 Y9lb9hMS2B6sCnDYtWEygXV37G4CY+FtfgE+dBTpBfr2ppD4pHPs/VguTQ1NlLy9VBlSc
-	 TmlFIok7k+jRoZBENNjd3aG+fcvsmHYxgjzgDv41O3a76eC1jyBHG8HyIphb0wbS4segw
-	 zAnAv8cLHD4drcH1oT9oyWn8+qsRJNMRBx4mcHGpe5dYlpFt2XzBX9DJFSYIt2R9vvygN
-	 e710NQ939izxxk+u8uF2zbcFJcZeh+d+tb9nyVHeeHiMTlYw9rGY9p1gkE7wLjEuFVw==
+	t=1796810417;
+	b=HTsqIsswzic2vTSNIpaLAfAmyKeyESCCrFJjgo0XvYkIGa0ovRt+b7UiMhB6ppk1iD0z
+	 astOkj2XAMtCY/H4rIRjkyz2H1Y375QYRM/iaAytYWKLt3/WTr0Rg3ymb7IJCFf9L4oxp
+	 g5tUyUiqI3rx8PiELK90eaHS/GbBQl5xFjXEDp3MYkbC/qmZikczB7JDiFV0Q7etROv71
+	 pmgtEnVmufl2OLhwS6Bv8tiL1h3Jv0EZB2eP3EKRekUFo7/taGZpzFOsSShjfMeLq8giN
+	 1pSQDndTTYWszagPBRxo/3BY4gbRrAd6kwPddaXiT3AjERjZUbrLvnTrLUekhJWrY+w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796810416;
+	c=relaxed/relaxed; t=1796810417;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=O5NfBceJnwL1BZm44uX9+AuUi46OycXFKNNjuUA6ZdQ=;
-	b=1e7/g1PqurZj/UeHRC0hmN+OmB76pg9w4KnkkJqXGRObgWhFNirCTD2+9/CC0uDPnyLj
-	 EZJXSa9+FMt2526Rskh7RDcwVumayiNRA/JaXSheQjwEZYrDlSOMVaM2lPNl2Z55tJKNx
-	 L3IwAWjESMRn3jBybjM6QpO9frexvcEJnUHB5fWbXPrE5gokox/YBXrIxHSJxmRLXT/X1
-	 w8bouqY9V7yng9cOJ8qrDrecdTSz+7bDqRAOgrggPUvON8ZePuh8fYsFMRuAvCFqQL1RG
-	 VElh+jyyBXhZ185EY2q0ziDlfm4S7wiGLdIxcLauQhbIAqHCd/xN7fBI/jMDIHfsKjw==
+	bh=RuhSm2Ip5Lg45lmflPq4qT1+oiG+XeouaBOevWngb+o=;
+	b=FxS3iekHgiKeYWS1u6wyT3FrvFa9B8IOtdRM4RefDHhdlGeODDhv1lNLqyTtoC8ZnWTk
+	 uQolOairqnfAeGkYiDRhKW+lemdUPDnHypE+1p6kGnD0Zdu6ZZVhWnqQRG868kYNqugsQ
+	 lQJcBtAm9o4j+xmk87la1hVveC6TvurXMUJBJE9VeuK8TWmn8vJNVB/ttqDdvVk4ZcT2w
+	 XgRFJDlqj8qNbS2GMZPpV58m3Kz1xUlkvJhoRSmCrBugmC8MypzhbXWT3/Cnmd/0P/upH
+	 M7FkYmydyk64iSOejgLgoMU0BQNOvvIqP1EQtmDo2Mydz78wyFlCDWwVgGXN/6l7ojQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9AA441F00A10;
-	Wed,  9 Dec 2026 10:00:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 319141F00A14;
+	Wed,  9 Dec 2026 10:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796810416;
-	bh=O5NfBceJnwL1BZm44uX9+AuUi46OycXFKNNjuUA6ZdQ=;
+	s=k20260515; t=1796810417;
+	bh=RuhSm2Ip5Lg45lmflPq4qT1+oiG+XeouaBOevWngb+o=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MdmYGMNJNFAInfAr0o/Z4H6YE4ZSwGyetApzKUGMiWY47gE2yNjhHLyevPs0ndvkt
-	 b1uLVMz6yK6DftUhSCNxn4dhR3U1N3zZk3ZaiCjgPPFkpVNXMYCBBuumdYKh9mLFcJ
-	 pE9B/DHVg7hUVtMZe1V49aWAbiTmVs/S6QDoHN1dPVRzWXdD1pakwzbfrnj7J4Fxr7
-	 B1nsTC6C+BmN/zaOOnBmvDUaIHbdk/Q7tZkONoCLZ734YBlv87XGA4awoL0zqVJ5zT
-	 XTZ7Ij3huQxtiTioOaocBfvSGi1ED2bJJIQlODKZNwlIHGohK7eyqqbH2VqVMGnZAm
-	 BCb4FsKndaySg==
+	b=e/ux0iMpWWMI1mR60k1qdttCd/vm6qqxRUMkTOzgAT3hVPzGPOHGtCHqcJko7MdlV
+	 kAGzEGhyO+pEPJ8KyrSZg8smq7XhESleDn3Rm3EpI1tgEMTZnaM+gRoygY3luJyeLD
+	 9KrY2SsPxiQY6nrjz8oIe3IeG+zFSF3A+h/JELOAU9DbRAKMXUrKyWHdy1foijULme
+	 EE8UySXbEQf/2nKtH/EQOY1xN82jvpJFYnJ+2MpvzqldTUEPK5Sjc4mxebaZWKBcz6
+	 4as4oZ1gds+YTgm40SoytTxq3mhbTgOW72WjtUJ9+awf/wOV557xNfHdRCQCageOtl
+	 q25fSSRMq07KA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 21894517FA;
+	by lkml.kernel.org (Postfix) with ESMTP id A99415181F;
 	Wed,  9 Dec 2026 10:00:15 +0000 (UTC)
 From: Nick Dowsett via B4 Relay <devnull+nick42d.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 17:58:19 +0800
-Subject: [PATCH v2 1/4] platform/x86: clevo-laptop: add minimal WMI driver
- skeleton
+Date: Wed, 09 Dec 2026 17:58:22 +0800
+Subject: [PATCH v2 4/4] platform/x86: clevo-laptop: register 5-step white
+ keyboard backlight LED device
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-clevo-laptop-v2-1-dfb810482782@gmail.com>
+Message-Id: <20261209-clevo-laptop-v2-4-dfb810482782@gmail.com>
 References: <20261209-clevo-laptop-v2-0-dfb810482782@gmail.com>
 In-Reply-To: <20261209-clevo-laptop-v2-0-dfb810482782@gmail.com>
 To: Hans de Goede <hansg@kernel.org>, 
@@ -103,11 +103,11 @@ Cc: Armin Wolf <W_Armin@gmx.de>, Werner Sembach <wse@tuxedocomputers.com>,
  linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
  rust-for-linux@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796810413; l=4822;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796810413; l=6764;
  i=nick42d@gmail.com; s=20261127; h=from:subject:message-id;
- bh=SQAew1jvXYB4T2bYnGQnH5+nWq2fer3W6b6IIO85FUI=;
- b=jUFyJC1/mHJS1/5nnMNfA7nOxAdmYPVltV3Yc6fNOSSJRGD58NUQZssX7W9dIb6bJzYZ+OYsL
- lbZHwyOm8VEARUz7NYXo/9YXzSM+T9r1R/odgl2LDkYoWpiIyfsK2Ah
+ bh=S/0A3LakF0oycd/irADy+bKHWJ7S5HMsZo2LFxlnlSs=;
+ b=p86latJEmHFzFxdSffbFwq5P0Vhp43mNnkPmJbuXsR8H1ZLXyspl8baSbbwLZjG7NklR1QADY
+ Sw4Fx+K8C/NCcYs47pqVhMjG9VbnCTSvRAuZ1mQALEPKTWnGUzBX6UR
 X-Developer-Key: i=nick42d@gmail.com; a=ed25519;
  pk=rewGRrQm8GTjt8ii+wLiI2tUWP5gtTF4pntVEMNXrj8=
 X-Endpoint-Received: by B4 Relay for nick42d@gmail.com/20261127 with
@@ -118,153 +118,202 @@ Content-Transfer-Encoding: 7bit
 
 From: Nick Dowsett <nick42d@gmail.com>
 
-Adds the new Clevo Laptop module, which at this stage does nothing but
-probe and register.
+Adds SetWhiteBrightness and GetWhiteBrightness EC methods, and implements
+the keyboard backlight as a LED class device.
 
 Signed-off-by: Nick Dowsett <nick42d@gmail.com>
 ---
- MAINTAINERS                          |  6 +++
- drivers/platform/x86/Kconfig         | 16 ++++++++
- drivers/platform/x86/Makefile        |  3 ++
- drivers/platform/x86/clevo-laptop.rs | 72 ++++++++++++++++++++++++++++++++++++
- 4 files changed, 97 insertions(+)
+ drivers/platform/x86/clevo-laptop.rs | 121 +++++++++++++++++++++++++++++++++--
+ 1 file changed, 116 insertions(+), 5 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 90988a824d26..058981b4353d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -6568,6 +6568,12 @@ F:	scripts/Makefile.clang
- F:	scripts/clang-tools/
- K:	\b(?i:clang|llvm)\b
- 
-+CLEVO LAPTOP DRIVER
-+M:	Nick Dowsett <nick42d@gmail.com>
-+L:	platform-driver-x86@vger.kernel.org
-+S:	Maintained
-+F:	drivers/platform/x86/clevo-laptop.rs
-+
- CLK API
- M:	Russell King <linux@armlinux.org.uk>
- L:	linux-clk@vger.kernel.org
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 9ce384e0475e..5c546af578c2 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -1059,6 +1059,22 @@ config OXP_EC
- 
- source "drivers/platform/x86/tuxedo/Kconfig"
- 
-+config CLEVO_LAPTOP
-+	tristate "Clevo Laptop Platform Driver"
-+	depends on RUST
-+	depends on ACPI_WMI=y
-+	depends on DMI
-+	depends on LEDS_CLASS=y
-+	help
-+	  This driver provides platform support for Clevo barebones
-+	  laptops. Currently only Clevo NLx0AU boards (e.g. Metabox Edge
-+	  NL57AU) with a 5-step white keyboard backlight are supported
-+	  over WMI. It is intended to be extended with additional Clevo
-+	  models and EC features over time.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called clevo-laptop.
-+
- endif # X86_PLATFORM_DEVICES
- 
- config P2SB
-diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
-index 229057234d00..070af05a2064 100644
---- a/drivers/platform/x86/Makefile
-+++ b/drivers/platform/x86/Makefile
-@@ -158,6 +158,9 @@ obj-$(CONFIG_SILICOM_PLATFORM)		+= silicom-platform.o
- # TUXEDO
- obj-y					+= tuxedo/
- 
-+# Clevo
-+obj-$(CONFIG_CLEVO_LAPTOP)		+= clevo-laptop.o
-+
- # Winmate
- obj-$(CONFIG_WINMATE_FM07_KEYS)		+= winmate-fm07-keys.o
- 
 diff --git a/drivers/platform/x86/clevo-laptop.rs b/drivers/platform/x86/clevo-laptop.rs
-new file mode 100644
-index 000000000000..57098f42782a
---- /dev/null
+index 35e836485413..94c69d732ca9 100644
+--- a/drivers/platform/x86/clevo-laptop.rs
 +++ b/drivers/platform/x86/clevo-laptop.rs
-@@ -0,0 +1,72 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+//! Clevo Laptop Driver.
-+//!
-+//! Currently supports only the 5-step white keyboard backlight on Clevo
-+//! NLx0AU boards (e.g., Metabox Edge NL57AU).
-+//!
-+//! Copyright (C) 2026 Nick Dowsett <nick42d@gmail.com>.
-+//!
-+//! Inspired by TUXEDO Computers' drivers.
-+
-+use kernel::{
-+    device,
-+    dmi,
-+    prelude::*,
-+    wmi, //
-+};
-+
-+/// # Note
-+///
-+/// This GUID is non-unique (shared by Uniwill for example) and cannot be trusted
-+/// to uniquely identify a Clevo device.
-+const CLEVO_WMI_METHOD_GUID: &CStr = c"ABBC0F6D-8EA1-11D1-00A0-C90629100000";
-+/// DMI board name allowlist, restricted to tested boards since the WMI GUID is not
-+/// unique.
-+const SUPPORTED_BOARDS: &[&CStr] = &[c"NLx0AU"];
-+
-+module! {
-+    type: ClevoLaptopModule,
-+    name: "clevo-laptop",
-+    authors: ["Nick Dowsett <nick42d@gmail.com>"],
-+    description: "Clevo Laptop Driver (Keyboard Backlight)",
-+    license: "GPL",
+@@ -12,6 +12,11 @@
+ use kernel::{
+     device,
+     dmi,
++    led::{
++        self,
++        LedOps,
++        Normal, //
++    },
+     prelude::*,
+     time::{
+         delay::fsleep,
+@@ -32,6 +37,8 @@
+ const CLEVO_EC_CMD_GET_BIOS_FEATURES_1: u8 = 0x52;
+ const CLEVO_EC_CMD_GET_BIOS_FEATURES_2: u8 = 0x7A;
+ const CLEVO_BIOS_FEATURE_CODE_INVALID: u32 = 0xFFFF_FFFF;
++const CLEVO_EC_CMD_SET_KB_WHITE_LEDS: u8 = 0x27;
++const CLEVO_EC_CMD_GET_KB_WHITE_LEDS: u8 = 0x3D;
+ const CLEVO_BIOS_FEATURE_CODE_WHITE_ONLY_KB: u32 = 0x4000_0000;
+ const CLEVO_BIOS_FEATURE_CODE_3_ZONE_RGB_KB: u32 = 0x0040_0000;
+ const CLEVO_BIOS_FEATURE_CODE_WHITE_ONLY_KB_MAX_5: u32 = 0x4000;
+@@ -64,7 +71,7 @@ trait EcQuery {
+ #[pin_data]
+ struct ClevoLaptopModule {
+     #[pin]
+-    _wmi_driver: wmi::Registration<WmiDriver>,
++    _wmi_driver: wmi::Registration<WmiDriver<'static>>,
+ }
+ 
+ impl kernel::InPlaceModule for ClevoLaptopModule {
+@@ -84,12 +91,14 @@ fn init(module: &'static ThisModule) -> impl PinInit<Self, Error> {
+ 
+ /// RAII guard for Clevo WMI driver holding all subsystem devices e.g LED device.
+ #[pin_data]
+-struct WmiDriver {}
++struct WmiDriver<'a> {
++    _led: LedRegistration<'a>,
 +}
+ 
+ kernel::wmi_device_table!(WMI_TABLE, [wmi::DeviceId::new(CLEVO_WMI_METHOD_GUID)]);
+ 
+-impl wmi::Driver for WmiDriver {
+-    type Data<'bound> = WmiDriver;
++impl wmi::Driver for WmiDriver<'_> {
++    type Data<'bound> = WmiDriver<'bound>;
+     const ID_TABLE: wmi::IdTable = &WMI_TABLE;
+     fn probe<'bound>(
+         dev: &'bound wmi::Device<device::Core<'_>>,
+@@ -108,11 +117,58 @@ fn probe<'bound>(
+                 return Err(ENODEV);
+             }
+ 
+-            Ok(try_pin_init!(WmiDriver {}))
++            let initial_brightness = backend.query(GetWhiteBrightness::<5>).unwrap_or_else(|e| {
++                dev_warn!(
++                    dev,
++                    "Error {e:?} reading keyboard brightness on initialization.\n"
++                );
++                Brightness::OFF
++            });
 +
-+/// RAII guard for Clevo Laptop Module holding all subsystem drivers e.g WMI.
-+#[pin_data]
-+struct ClevoLaptopModule {
-+    #[pin]
-+    _wmi_driver: wmi::Registration<WmiDriver>,
-+}
++            let led_dev = KBox::pin_init(
++                led::DeviceBuilder::new()
++                    .name(c"white:kbd_backlight")
++                    .color(led::Color::White)
++                    .initial_brightness(initial_brightness.raw().into())
++                    .build(
++                        dev.as_ref(),
++                        try_pin_init!(FixedColorLedOperations { backend }),
++                    ),
++                GFP_KERNEL,
++            )?;
 +
-+impl kernel::InPlaceModule for ClevoLaptopModule {
-+    fn init(module: &'static ThisModule) -> impl PinInit<Self, Error> {
-+        pin_init::pin_init_scope(move || {
-+            // SAFETY: This is called inside module initialisation.
-+            let maybe_board_name = unsafe { dmi::get_system_info(dmi::SystemInfoField::BoardName) };
-+            if maybe_board_name.is_none_or(|board| !SUPPORTED_BOARDS.contains(&board)) {
-+                return Err(ENODEV);
-+            }
-+            Ok(try_pin_init!(Self {
-+                _wmi_driver <- wmi::Registration::new(c"clevo-laptop", module),
++            Ok(try_pin_init!(WmiDriver {
++                _led: LedRegistration::White5Step { _dev: led_dev },
 +            }))
-+        })
-+    }
+         })
+     }
+ }
+ 
++/// RAII guard for Clevo LED device holding the appropriate sysfs device for the backlight type.
++enum LedRegistration<'a> {
++    White5Step {
++        _dev: Pin<KBox<led::Device<'a, FixedColorLedOperations<'a, 5>>>>,
++    },
 +}
 +
-+/// RAII guard for Clevo WMI driver holding all subsystem devices e.g LED device.
++/// Represents how to perform LED operations for a Clevo single-color LED keyboard, generic over
++/// `MAX_BRIGHTNESS`.
 +#[pin_data]
-+struct WmiDriver {}
++struct FixedColorLedOperations<'a, const MAX_BRIGHTNESS: u8> {
++    backend: EcInterface<'a>,
++}
++#[vtable]
++impl<'a, const MAX_BRIGHTNESS: u8> LedOps for FixedColorLedOperations<'a, MAX_BRIGHTNESS> {
++    const BLOCKING: bool = true;
++    const MAX_BRIGHTNESS: u32 = MAX_BRIGHTNESS as u32;
++    type Mode = Normal;
 +
-+kernel::wmi_device_table!(WMI_TABLE, [wmi::DeviceId::new(CLEVO_WMI_METHOD_GUID)]);
-+
-+impl wmi::Driver for WmiDriver {
-+    type Data<'bound> = WmiDriver;
-+    const ID_TABLE: wmi::IdTable = &WMI_TABLE;
-+    fn probe<'bound>(
-+        _dev: &'bound wmi::Device<device::Core<'_>>,
-+    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-+        try_pin_init!(WmiDriver {})
++    fn brightness_set<'bound>(self: &led::Device<'bound, Self>, brightness: u32) -> Result<()> {
++        let clamped = Brightness::<MAX_BRIGHTNESS>::from_u32_clamped(brightness);
++        self.backend.query(SetWhiteBrightness(clamped))
 +    }
 +}
++
+ /// Interface to Clevo Embedded Controller.
+ enum EcInterface<'a> {
+     Wmi(&'a wmi::Device<device::Bound>),
+@@ -188,6 +244,31 @@ fn detect_backlight_type(&self) -> Result<Option<KbBacklightType>> {
+     }
+ }
+ 
++/// Keyboard backlight brightness level.
++#[derive(Default, Debug, PartialEq, Eq, PartialOrd, Ord, Copy, Clone)]
++struct Brightness<const MAX: u8>(u8);
++
++impl<const MAX: u8> Brightness<MAX> {
++    const OFF: Self = Self(0);
++    const fn new(val: u8) -> Result<Self> {
++        if val > MAX {
++            return Err(ERANGE);
++        }
++        Ok(Brightness(val))
++    }
++    const fn from_u32_clamped(val: u32) -> Self {
++        // CAST: This is a lossless cast.
++        if val > MAX as u32 {
++            return Brightness(MAX);
++        }
++        // CAST: We checked that val <= MAX, which is a u8, so this is also a lossless cast.
++        Brightness(val as u8)
++    }
++    const fn raw(self) -> u8 {
++        self.0
++    }
++}
++
+ /// Keyboard backlight type - e.g Fixed Color
+ #[derive(PartialEq)]
+ #[repr(u8)]
+@@ -225,6 +306,10 @@ fn as_bytes(&self) -> &[u8] {
+     }
+ }
+ 
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++struct SetWhiteBrightness<const MAX: u8>(Brightness<MAX>);
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++struct GetWhiteBrightness<const MAX: u8>;
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ struct GetSpecs;
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+@@ -232,6 +317,32 @@ fn as_bytes(&self) -> &[u8] {
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ struct GetBiosFeatures2;
+ 
++impl<const MAX: u8> EcQuery for SetWhiteBrightness<MAX> {
++    type Output = ();
++    fn cmd(&self) -> u8 {
++        CLEVO_EC_CMD_SET_KB_WHITE_LEDS
++    }
++    fn args(&self) -> EcMethodArgs {
++        EcMethodArgs::Scalar(self.0.raw().into())
++    }
++    fn deserialize_output(_output: &[u8]) -> Result<Self::Output> {
++        Ok(())
++    }
++}
++impl<const MAX: u8> EcQuery for GetWhiteBrightness<MAX> {
++    type Output = Brightness<MAX>;
++    fn cmd(&self) -> u8 {
++        CLEVO_EC_CMD_GET_KB_WHITE_LEDS
++    }
++    fn args(&self) -> EcMethodArgs {
++        EcMethodArgs::Scalar(0)
++    }
++    fn deserialize_output(output: &[u8]) -> Result<Self::Output> {
++        let (raw, _) = u32::read_from_prefix(output).map_err(|_| ENODATA)?;
++        let brightness_u8 = u8::try_from(raw).map_err(|_| EPROTO)?;
++        Brightness::new(brightness_u8)
++    }
++}
+ impl EcQuery for GetBiosFeatures1 {
+     type Output = BiosFeatures1;
+     fn cmd(&self) -> u8 {
 
 -- 
 2.56.1
