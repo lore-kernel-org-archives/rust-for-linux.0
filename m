@@ -1,102 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796817277;
-	b=Vkl0WfTzANTuGk2HXO9W4x5usChr6fmNcU36XNKMHwrjbaUUh5Zni0iC1fjZ25OayF0o
-	 oksnH5HV75Wi3E2RyKjkqUll6V9TtqErZzCPEOIu8EJ7RvYIWSJEFBu28ymjwzczfOlG4
-	 LjuW9yyRb2tQsfXqaM2RnNgdWcavOJRQpO7fCYKP5kBQu4UykktfrdHeO4LAw1+LIS0IS
-	 cw8qTKigAhwQaoUNVaa//Bcm988LNpcNjXCvD7/xPBisS1tYaGSHICs9dJHkrFq//kQQT
-	 CiKUftxzMCEwVlb/rMz5s3kWuM4ysgQsesxA42Pj8gZhMElJ+fGlvRPkxIdK5Si+KEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817277;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796818934;
+	b=BoYWlZRrBATwmKe2zqhnKx4rcamW7JxC/WD1VwuVbuc5tACe9ZJUnWFVVHXnpF2QGwt1
+	 MfdEluOnrxk2qnAd0RsppNKeoyEopM0dMGrfgmhSMEDrDZq6Lq/WZ3kya48TxqfRSuMtE
+	 CSOU1rkhmSxF8eFaAGEv9OREO7AxrOA6QMrDYWCwVymvfTjUijbsS7UA+Jddk2aAFOi81
+	 6/l5uevYO3aF64C38KDkmeyFZn0PiIKct27S3eFBocwFst2G9YC1QSiI/EFDmhpuYJkMa
+	 jXskgRR/3QkNKb2Wf/D4d2p4V8NeE1bIpl7cxcb/fIIUk21s7KWd45uC1gCBUQy+uwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818934;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TQerldg9zU3kRwBzYbqAM5Ogl2LWHFmHMU9Z752O86E=;
-	b=rWbuiMQAPnL/MzLIFIUnDj0AdQuhkOS5kZoeKOvZBVFB2WqLiqWlwGiUzvU+luUoIKpP
-	 ZVrFcE3c1gmS5Becf4L2FIQvhba9BRcsLIvmmYEIo07MTuUPYcqXCZqk0n/nO4deC3oo0
-	 X9gxH8+lE8iMsg/R0nA6tP5s79urHb2WRQGTSW/1sv91zJ6Hq1HsO+vpT6zqEH20T+oCw
-	 7mZpMymfwvy4evpqx3aHnL7sYaeSINFzSghapJ2nSCBLydkAJSijuJlfM4jjs2Ts7VG0k
-	 OxRE1Nm49VWlY90q2wYGZpsTFfDOShHhx0HmPr6wb9R5t8+hnt1Z5kbwz9Sdo5cQ3aA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xLbfLKmP4/kLqxYKA5SINb89SYRhbuNg4Q4QEoIOBk8=;
+	b=XuFk313nf9R0wCR817VAMq/xgKeJtgPlHEkX107OUcBbeU/BAfXk0pRnP4UT3ngYeZV9
+	 GDZSuGG6ldL6OqmEAKcwaid7hwa7t+0BX9zHEFfKj/W3z2jNkNNo9P61dy0XGBiB+LC/s
+	 pq3OhkQ5hp3oYE8YaV6wUTlYuZeRTkNr3nYMxC7gPz98GZ5W5KIR/ZB1AQQgU/By6sAlE
+	 dj9Omobe/xNR9EX1eEF0lzDuXcV/4g3EEKEpq4K5bkBuTbjwo+HQ5vfxy1CG3i5TBnQ0L
+	 6Y757oyICwY220/PmvmvXqkq7v8LRjwRClSUijENC3B0IngNtc1mzwUfFunE4rKCM6Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYv6tn+B;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eQK1pXWt;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C398B606A31D
-	for <rust-for-linux@vger.kernel.org>; Wed,  9 Dec 2026 11:54:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C398B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54E6606A31D
+	for <rust-for-linux@vger.kernel.org>; Wed,  9 Dec 2026 12:22:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D54E6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYv6tn+B
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3af959b569aso948121fa.1
-        for <rust-for-linux@vger.kernel.org>; Wed, 09 Dec 2026 03:54:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796817275; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nB6GdCn6Q6LhGZ+cFskLOKg7nG3HcaYWBWABLq759y+lDBi9ePr08Vguq1TJDbC9j4
-         MHBBYZd/0vi6yT/s89G0KuESiDPnvTkHtdfcVDtKLbHVmJo4JCD8RJVYEQ42p4RihTaG
-         nkKv/p1P/XrxNfhByxDHd3BzgA1pJJJsq/E061bTVmjgLvCRRA7xvlFEqSTeR1wIUl/3
-         3NOKLDbkJq0LaCCebhkNhW8BzrGwHJODWU4Cw60bJbJ7Uq1SkGJaUhSHxtVfg43qs7jy
-         HUJYjWk3148t2p/C3t8Xt6VQ/OkEBNYf8S9/BCgZ0ypRUbuO77U56iT+zMj0fl+nr7tR
-         8yPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=TQerldg9zU3kRwBzYbqAM5Ogl2LWHFmHMU9Z752O86E=;
-        fh=QmqgdFZHtIN85l249XLzDdXaFw+oqUzJMPNa8/AoT3Q=;
-        b=AT8YwDCmfVou58BvgEcwMxepkw3Jh3S6GXJva2Td7Qr+1upfRAXVkqfA0kPcIhjae0
-         hgXByJgfigm9VzQGW9bLZsDOhM0SPJcAO6PnpiW6DuyqWwUqCXQlv6Is9ZvllH3IHW4R
-         Gu+KVZ9r5tSscod9b8nW9Ifhv8smSjj1rmQjTo+FQonT0DMi4R2IiGOC56RGLjLd5ORL
-         yXTbB71J3fwvGbxcEeedfolzDfOeuAjOp4xKVhzkjFfpFnBfobnc81xulDlLNQfwMM5l
-         0PeUTgSOtPxjl1QfAMFyR4Ja11HG6LEuG088KD4wi4Hw8jF2a1H/pM/RTO5CJgQIgggz
-         QFkw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eQK1pXWt
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387609bc451so1702812eec.1
+        for <rust-for-linux@vger.kernel.org>; Wed, 09 Dec 2026 04:22:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796817275; x=1797422075; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TQerldg9zU3kRwBzYbqAM5Ogl2LWHFmHMU9Z752O86E=;
-        b=XYv6tn+BWz+GR7PYtlxcNK3dsQeQLx+3EHwMzyuV9jq4Mu0A4sNci7L2FGo8V6FGNK
-         l+o+esXhkGwYyrweA+fjoHuo6ZCD3nAaYgwDwAmL6TUce2Y8J5b7rMYde5g5jtfFm/tD
-         sooFWKXjQBK8iwARYC2MdJBKzSC0ocbbeHNZxZU4K8F6ePfvl4z6iZEmJhrOynIaUH0m
-         pxgN/QiPjR2IXYOF/bGQuWvxN/hDvJRjjH5V64fdM6mD2Ijd5KexBshsaDeopq0opGGp
-         NykzxW+vmj/1TnmAoeUA819Zs94g9XY78QdWGusRDA8GFpp74dBzGIl8zGBiiwMoyRtI
-         6lcg==
+        d=gmail.com; s=20260707; t=1796818933; x=1797423733; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xLbfLKmP4/kLqxYKA5SINb89SYRhbuNg4Q4QEoIOBk8=;
+        b=eQK1pXWtwFatQ/Kj6XHFp0VsdqCUSNgTCNNVVFmhDoGBWugSX309+wQTB7Wtp0UzBT
+         Ir6Znq/HOdjO+Bjicg0gwSVQ4qahxZYrK8F2bs+nHoSaMhdPMSjpoqPmO6j7MsmFGv/w
+         WzBEwiks+5bwSMzUXOw/yrTzw4+qtuSrRp/6cL4mkWpvxoYV0hm3MqTCW6AZPtu32phs
+         EJhP++K6+4ard7Y6xl4PX/qT45MsdqKG7EFLXtTh411f8bnv3PeS2foUuM/omuHmEukK
+         DCGXBwFiqcPrHdUftGdFYhb2ITm37oL+WYMIIRELkDQ2kyDXLN48AHch7hxITYuxkF9h
+         elRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796817275; x=1797422075;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TQerldg9zU3kRwBzYbqAM5Ogl2LWHFmHMU9Z752O86E=;
-        b=wpFh5U7bNdVANKxgnogY1I1MnLYIzYTbmYpfbwLIj/y1ZkSdEgzhnVVySwkzkdrZ1H
-         fWzUOb6AeLzmyyEv4aXUhxfYA7T0BtLtC+zC1tgzvgmVS7b8eqjhKtwzusGI/dD6OwW7
-         Q58P+ApPSIyGmTfMOlO4zXv5N7L/MwAuYCSlYl3ur2C5r+MPNQgel6S14okdzuAXRKEP
-         y1gWdPI+1EjFRzzLN51f2fxQ1TRUq8dFXvbMWHusO5H3POKH/mJ/hohBkeVd9kjiSDMw
-         MxYjr8v2GYdaZsfvG23Ui7hmwx8jUE3ci4ccVPdyXYkEzDvYyEi920RsWn4IZdlC4Nxy
-         XpEw==
-X-Forwarded-Encrypted: i=1; AL+hErGWmQDQrY0IZjvT96zxLNGYkWJ5gIgRpgMaPvmPweOyzfYhNks4+c1B8Zu6RagF89L6ViLgWyVKG2MJBUH02w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxhkXJBJ0fG74xymiqmywXod2HUA3wpPklwTnCHGLLGmCHetgC
-	BjN7YUhbud+2c/2AUCnlgBLGEYCSYK4NLIVlbCA6N0eHv+nIDKBopAIVg+7LwJO2QeceImxI7ki
-	jtZNHphQ0cKpP2zoFz86Ov1QQY0wQNFY=
-X-Gm-Gg: AZFdTZdmJ3AGN75bBdOdxmx6EyYD2xUrjjUeG/1oJupYY/EEmJN4dWdkZM43IA5YWeJ
-	Am2FsQAh1hvJD06g6MiCg65WaFpKazrU6MmQA7nb7j941Fh+nEFMI/V1J+Y/Q+L6cf1jfsNMpvJ
-	oaD197rT0jlqYlhcQcwTjHustUau2IcAbaIN5lJIMQOL5vesvMcqK8Ts0SUj4ixMf6uDI52oz3f
-	6WnhmUxNx+g2vLICJv6r9010sQHEsk30tWYsf8udh/oG1r0YhCQaREWSwu29oPA5WpF53fC8PAV
-	iie7Cr2KXph/OjjHCPWzUMdZtWyFoP434kRtnOl6mkpuzp93lGg+FCLUb3au5VdSrhY9E2sKsFm
-	fww56uc5soP9apf3ll8ADdx88CaqCWPNetC6XhAEx2imeDYDV9oC2fvDpubXHdtoHO2hdmb9QQ+
-	26q4DX56L6uWdUis/2GOaVYAwD7KmNS/4MBE6ikFVuHEIwbNBQwW4eQI7lhLWS92ccCwE3Igvvd
-	Zx+EEzvZwDXjUuzzv3+KeXgcDXFjC0PHDnywu94zcFWmUN+mn1o2euCkSkDnEAFsoWyvUjM
-X-Received: by 2002:a05:6512:39c9:b0:5c3:9015:772f with SMTP id
- 2adb3069b0e04-5c3b8487449mr406872e87.1.1796817274248; Wed, 09 Dec 2026
- 03:54:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796818933; x=1797423733;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xLbfLKmP4/kLqxYKA5SINb89SYRhbuNg4Q4QEoIOBk8=;
+        b=rGfmnGG1rj+oFt9G2M6JJhXbkHXjTCsENGHewyHZsaXrsdqVakD6qlGmhatjHQ7aAW
+         b9tVPRBwF9IBukVC0Po//2qooXy/PAxsg/wKGNppYf+lkwFLlIgF7DBV3gL6mw5Z1E81
+         lH2Xqa8eYrUPa/teYGrcSlTyrpgHKfXdLyXnfFM8aplrSeyM0UkxArCkcPdmrvPcOmnM
+         zr1MRyX6bmtuKc76XCABZClQIEfy7R24bLwWi53526kjvsWj7G3yQ8a2XK4h7oEyZkFT
+         QjWEnyDvlwl3G7+dSqjLYLTgpfkyCDxVou0DLFLRhT6xaFQrcuM10gnhPGMXgtGqQYTU
+         LBrg==
+X-Forwarded-Encrypted: i=1; AL+hErHXToLO9kldK5bkk0YN5ZX3r4kWvmC57gYvDleYMHVOaDkoXDihbtOs/SSL4y7Jog0+XSUxL4GSTpmeDUS50Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9o0KWDRyLmQKV6sOraCpXAIZ5D5cnis3anAsdUMnWcsPy7fb46
+	Kc2GwLTlW80tvyzOF077zWcuHLU1NG8bOtxLnk1UKtBaW0UVIc/n3Z5Z
+X-Gm-Gg: AZFdTZcYdAS431aD3tVvdOwQFhyigDc6Z+wLrBNTh2PuTvpVsUoteDdxCF0XMNS+kaV
+	1Q07+C1V1ctt2sx4Re2WrRdjkxuRtP7L4x1NqyUgKNiwy0OEOIni1h/sND6M4y8w5WrLQ2ks/k4
+	Ddq2FDr/9bflv1FfBiU+BBaIeIuT3OMXnHU8W265Gh9KUHCRNHVcMP8VkBtLl1MkFztjhLqCswW
+	TMWIwkTrvIyZER1oW5XuCQNYliWSDSui/CYG6h5BmO/EPLMql2Jzi6MYZEoUdT9aJntV+nwHHCJ
+	7L+Vbiza1AGwjll5D/g3GT5UHr1+10YmoB6e5pjo8t/oqo7bxo4GW5kkEPQhZJqms+34jMYCBfK
+	kmJDT6Let9sOSj/iYmuWejK4Fx2b1t1Qf5KxUiUHfiAfGEz2NTKOdSUAj3hCJXDZpCAhJ4BtL2k
+	V5FE0pt9qq5fGpn85IEZi//sAgJjXLZoWYLgnanhxOWwJkh0EBjS2wZa9PfCCaOH/XaUGkbhcnq
+	Szkd73hMQNBKD1YFCwstqm0MtbxJd/+70a6S5lksxRrEXzRhtWVqde1oXo5v+JuL2r48x8Qk2wD
+	iQRwI/vfykHhJsm0A+Jb/sgEzVH3xwsrEXvcoEQWJR8=
+X-Received: by 2002:a05:701b:450c:20b0:1b3:be0d:696c with SMTP id a92af1059eb24-1b5fe712c12mr1816206c88.1.1796818932856;
+        Wed, 09 Dec 2026 04:22:12 -0800 (PST)
+Received: from buffalo-ssd.taila54753.ts.net ([2a09:bac5:45ba:1e1e::300:5c])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6ab090sm7167104c88.13.2026.12.09.04.22.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 04:22:12 -0800 (PST)
+From: Akari Tsuyukusa <akkun11.open@gmail.com>
+To: Andreas Hindborg <a.hindborg@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org (open list:BLOCK LAYER DEVICE DRIVER API [RUST]),
+	rust-for-linux@vger.kernel.org (open list:BLOCK LAYER DEVICE DRIVER API [RUST]),
+	Akari Tsuyukusa <akkun11.open@gmail.com>
+Subject: [PATCH] rnull: Add license header to Makefile
+Date: Wed,  9 Dec 2026 21:21:50 +0900
+Message-ID: <20261209122150.62736-1-akkun11.open@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -106,53 +97,28 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208221032.3473486-1-tomo@flapping.org>
-In-Reply-To: <20261208221032.3473486-1-tomo@flapping.org>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Wed, 9 Dec 2026 12:54:21 +0100
-X-Gm-Features: Aa3M54p7_GFrDGbyju9JvOpZGbdeEKPezrYyVKMT3dPkswnD_VY4j0izyTqzg2s
-Message-ID: <CANiq72nwo02QVMeMHzivE+GqUbLrWrw0mUSY22qV4U_-4aUkRQ@mail.gmail.com>
-Subject: Re: [PATCH v4 0/2] rust: bug: support WARN_ON_ONCE()
-To: FUJITA Tomonori <tomo@flapping.org>
-Cc: aliceryhl@google.com, ojeda@kernel.org, a.hindborg@kernel.org, 
-	acourbot@nvidia.com, bjorn3_gh@protonmail.com, boqun@kernel.org, 
-	dakr@kernel.org, daniel.almeida@collabora.com, gary@garyguo.net, 
-	lossin@kernel.org, mbkchelofficialdev@gmail.com, tamird@kernel.org, 
-	tmgross@umich.edu, work@onurozkan.dev, rust-for-linux@vger.kernel.org, 
-	FUJITA Tomonori <fujita.tomonori@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 8, 2026 at 11:10=E2=80=AFPM FUJITA Tomonori <tomo@flapping.org>=
- wrote:
->
-> This series adds warn_on_once!, the Rust version of C WARN_ON_ONCE().
-> Alice asked for it for the TODO in VmaRef::zap_vma_range() [1].
->
-> Patch 1 makes warn_flags! take a once flag. Patch 2 adds warn_on_once!
-> and a KUnit test.
+Commit edd8650691c3 ("rnull: move driver to separate directory") split
+the rnull driver into its own directory, but the license header in the
+Makefile was forgotten, leaving an empty first line.
 
-Applied to `rust-next` -- thanks everyone!
+Add the GPL-2.0 license header inherited from drivers/block/Makefile.
 
-By the way, while testing it I noticed that in x86_64:
+Signed-off-by: Akari Tsuyukusa <akkun11.open@gmail.com>
+---
+ drivers/block/rnull/Makefile | 1 +
+ 1 file changed, 1 insertion(+)
 
-    for i in 0..3u32 {
-        let r =3D kernel::warn_on_once!(i < 10);
-        pr_info!("{i} {r}\n");
-    }
+diff --git a/drivers/block/rnull/Makefile b/drivers/block/rnull/Makefile
+index 11cfa5e615dc..cc2b2dc0d40a 100644
+--- a/drivers/block/rnull/Makefile
++++ b/drivers/block/rnull/Makefile
+@@ -1,3 +1,4 @@
++# SPDX-License-Identifier: GPL-2.0
+ 
+ obj-$(CONFIG_BLK_DEV_RUST_NULL) += rnull_mod.o
+ rnull_mod-y := rnull.o
+-- 
+2.56.1
 
-warns three times, since the loop gets unrolled. Perhaps we could
-improve that by generating a non-inline function? Something like:
-
-    ($file:expr, true) =3D> {{
-        #[cold]
-        #[inline(never)]
-        fn f() {
-            $crate::warn_flags!($file, true);
-        }
-
-        f();
-    }};
-
-Cheers,
-Miguel
