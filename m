@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833881;
-	b=wtCSpzwFgeCWkFhrz/GMm5TWaInNy0DczdCIOYNGzd0AjZu1ufsZIUYh47Dje3z0n9Zt
-	 Nrb/UI3YgqLe2XftGzh3ExTDZOZO0QPdk4A59zmKlD2vJGWyVTX9A0ntxxoN5hfjhyTGZ
-	 ZLYxzHSE4QP4kwZ338nisohL37smHUs6l2sX+rq7QN5/Q+9NBC/Avnt9C18Mp+iY5/XOW
-	 RXSKt2o2D3xSjdS+IVCGBVKOzSdb2O5SVIfKdQakFy5KqIXMHUgU07ERrqOCUIx7n3Rot
-	 AS9QivHXjY152h9fY2zylP/QtZk54LM5dJ6F/B6WOKT0KPGY1auftpoJJlRCgNBGCaA==
+	t=1796833879;
+	b=J4SAQC58Sz0Dm2Lm54UAIO+nB+Y5ukbnXPZ+LDs72OYAUe91brM0fvTWEI/sAzmvXl0F
+	 uVW72pR4K4mvF4CvqguhhBYvaP/Ri6ZB48DLn/9PBswMnFDr5S6I4ztm42rwlU247skUj
+	 d221I+up3OcRQJR5FKH69uh83fu606RPJtiTOEeiHUxVb8tqQRd92TKSrAFPAiD1YZ0Ua
+	 BufJUAIrODQcjvGXnGAMlV7WtUzPJXKGFh7LxRNPFwM0goBpDWR8IysH0bv4gyf4ohVDX
+	 O2PXCZZ10TPK0CTrjjuRSQ4OmJ5W8KbSfsA/UmGrwSop2YjdAoGg37hE/qMTw9y7cxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796833879;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=oISixz3wkJqnoPzZNah+gN0mQQhrO4Gh0uxonv65b5o=;
-	b=2tg5WkDFHKSZNMUWyoacRcFGD9Iom1a7nsO9nDEPY/PqN7O41muYqk80WthFJ1mphjaZ
-	 2zOXzmv3bdj1es6Ew9k6xh8JPRMOIyLrMTtX/+eTwM2N2pBCAcCmG+gFPxqHP5id8ncK1
-	 K2yw6BkTCrsav4d4APjlq3MfbDP+WG2VLg4zzKkZ36n7c9pDolRmUf13EvlpAMJsh318u
-	 AOf7C0qDCu8XDQh57RwhPNj1d8+YcJXCGwq8cPQzzjHxxoF9CBjwqaM+i7xY2yXkf0Bgb
-	 fhxTiLCNwS9RuS4Qupvd86ArQP9xPjY5igYbpB+p2xVXaG1SZtNMKYFgGf+elGx5ChQ==
+	bh=xh5ezMhpuWeiKvdGTsbtaZ+QJLUyG/Wg1rBWIPccN90=;
+	b=sWesaNnhv0A39d8mAgKkF1nNiI8iUPvz/MXGs5fmGYNdCWLXvE2/9fCuxKwSF0jjkc1s
+	 9uXJtLlihZWjoyusEp/Tmwq/sfV7gnr1QZ3lsAPQFEwso1LOeXfYF9oiGYdRgm5sqaE0J
+	 4jmGKBfn3ls47je7WxRQ83N4ZhmVZyErLiwOG743/HgVL4YBG+QGKqa/LLuAVkE8rSzU3
+	 sASDMxlQFn0KH53JYDn2AbZ5tIoo+12QZOZZe889Va1KPlX9YYOuZ7uWjMWlEQofkaHHF
+	 mTLucIHPS+3POr2Wlp7ANYVcMuGeIG0VyNVdcqT9p5h/MinNwg659n2ADeCcHFmD9yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTKMQY+J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcEC8qx6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B05606A33A
-	for <rust-for-linux@vger.kernel.org>; Wed,  9 Dec 2026 16:31:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B789606A330;
+	Wed,  9 Dec 2026 16:31:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTKMQY+J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1C11F00A1E;
-	Wed,  9 Dec 2026 16:31:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcEC8qx6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5206D1F00A1B;
+	Wed,  9 Dec 2026 16:31:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796833880;
-	bh=oISixz3wkJqnoPzZNah+gN0mQQhrO4Gh0uxonv65b5o=;
+	s=k20260515; t=1796833879;
+	bh=xh5ezMhpuWeiKvdGTsbtaZ+QJLUyG/Wg1rBWIPccN90=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YTKMQY+JI1nnYD9ZJJT6CcQQUm3WkFVRdoN5NGdZASwkJU5QZtLhBU+FAwQaD+mEs
-	 Hv/Rn/HJWsV2IJtf1SoV8SSGF1XyIJt4SsW5BtUNLPdFWVNcE3REljP0vsfj0iIYbI
-	 tPlCjggiQHy5nnBs1CRR/XPhM/6Y2oryB0aEq7eHj4eTlpxKP3T8/cnskSvlhr2ttF
-	 LrY7hBkQUhUj5OUGyP22T0qeAcarZF05BJDxSxykqErJ1sRKsc2m5KO67XItUIXjmR
-	 K5fPW/t7rZ+CPJVtIQiF94lAj4NOYUFjcXjuydBtvhr6+bYHmb1YaPRbt493A5CxkI
-	 BlrMVo9aKctZQ==
+	b=IcEC8qx6wRkstz1DZXERarlqKuHqbeRzRZ1Vv/74GlHPLPMp2NzAPuRtCKD5UMGxS
+	 YqtE/ZaxvowtLDLEeTWiN6oC5AlwVWzYmhTXoZPRqIPDElo5UBIIYpS8pI34jifOIG
+	 h9ijft3tEICJ56eCo73FllP9RP82a1BywdQahV6Tjosei5W9T+O7pCjLnt3yldlQdT
+	 e6k+eKupnX+XU5TsUD+Eo0Wgtb6xTmD7lUnHvSbSLk3kepoFkUcEp2vXarzSDzxvui
+	 f9i9Nw6K3AUllGJJgNKhQoxjEkZXjQzfeNnndXt8KuvDPwxkCWq48DlkQIe0HEfm8H
+	 bonXt6UerQ6PQ==
 Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 7DF66F4006C;
-	Wed,  9 Dec 2026 11:31:19 -0500 (EST)
+	by mailfauth.phl.internal (Postfix) with ESMTP id B51BCF4006C;
+	Wed,  9 Dec 2026 11:31:17 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Wed, 09 Dec 2026 11:31:19 -0500
-X-ME-Sender: <xms:V4IZa_1MprTAVPT_uwHnUrVdyO0P9Qs3Bvw_d-SBn-M3BD9THi41jw>
-    <xme:V4IZa1rlxwkwqv9_6HsEk3OZx1_wjIg5DUbeR-WJmjEI0geuMJ9X7kvV5SlH6GIr5
-    VyVJMVlPxNzzvKuMTNG2p49F6eze1rsN2dncxVLCsr69ig9qTAXfkXE>
-X-ME-Received: <xmr:V4IZa_iNzld6uZk6dsK0n6me8cvffvXhXv5qoD8hN-4gN3O3lPB--ztevVGuvxPXcCq14MZXEjFG-i6eDlSLOKNyUsKbA2nW>
+  by phl-compute-07.internal (MEProxy); Wed, 09 Dec 2026 11:31:17 -0500
+X-ME-Sender: <xms:VYIZayXj-RQ6TjvEu_uk12fUqe58VQQZBGmYAT5FBRKTJnxg8l0djw>
+    <xme:VYIZa_hyzSg7RnpsSmffGNqUX1xFTWxVDcTYhMDLiQ9Ka39HDlUkYJ4kuE8QD7HBg
+    GB0MkNRpH1f0Qc2gPDs9HLkIb1dyZhFy4ltrmynjUdBGfdTPzsb96nn>
+X-ME-Received: <xmr:VYIZa2vJEeD4USHDDSGy1EtNy3jp5eZmJSgnCpRADxcFDJeiFBAeL8QSSGZYSZR2qsF2rBSWxEjqgrhSrJzZ8Has00d3Fw78>
 X-ME-Proxy-Cause: dmFkZTGv+9p5TuBGwYgDs4QGHRQVNqwpqnS74UiUpoO9MdkF0mFfl1ODH47RSvIK9gh9+x
     +9BQw8BLvpscATBQvr6gT93tSEgekOtZpoAJ0xNBo7xoiMPj3t7spPakrVr3cufJDgXijK
     ZVmn2McjoBH84EKe44zKTEAESBd5+5A+3wVtQoN67ZGkOLn0PEBppN8T4abp8xNilHJ6lV
     iDcExcfFuUHWjwpIPsvk0OA1aMotWvFdMNgT4So0JT3SSnY3t7pdEou6BKEPOeXPbkx0bF
-    x9XkR0e40LL1k0BQ9rDm2Pq/sRwRD3S3jJ6Bkl7x7hgy8OucG6DU/f4K65O34ncR8b5Ji0
-    wWBMF1HGO/uwSQB/j3XPJIgUF5VUmiDtOb+Fd4Y2caSMY5HEFSXYetfhmPiH9qvmNop5IQ
-    4K/i5TTs+tIawOy08nu4I8AFk4Uv4fIxuXkSuj7lY7ZuytTxDIPkdErNaD+PbJ9Mzrxks/
-    GIDku5e+bB4QMhXPI4BjPFxPO/SQHYqfedaqHmRDA8wMJHt1EHu4E6/DdKOa77a2nEsjqU
-    Vlodfa+uJKGvR5vyHECMqJ0B20xCMjf4KgcB3q8H0hryjd+aa26N2UCpCFUh5yJe1t4TVo
-    gmmE13iGsO+nWImjBOlnm63QsCpa499CE1ptK6SFaLfT+W/Rc92iMZgDizvg
-X-ME-Proxy: <xmx:V4IZaxmi0ppbCg_HQ1h8oz1u8ICvz1de5X5lB7MRLu54HfvKh15eaA>
-    <xmx:V4IZa4oCr1pX_8BUSHq-xPMaNoRxsd0OlfeycpGh10Om5EkWJ2jK1Q>
-    <xmx:V4IZa9JOiru6ZTtMHJmH2FOgs8vEoEKEgaFTVqn1NwleemGh-zDTMg>
-    <xmx:V4IZa0BXSFgRmVgnIBU8vOgV3iEewvk928bQcV1yp5My6TBeVw_eYA>
-    <xmx:V4IZa_7xllWw9hLsyOyyqpn3JtgV_2phTYiBg9mhvnppS5nRdOjcRQK8>
+    x9XkR0e40LL1k0BQ9rDm2Pq/sRwRD3S3jJ6Bkl7x7hgy8OucG6DU/f4K65O34ncR8b5JS8
+    n6khNHpWfQdTzSXIIP8vVjW5WcWqponqabcRYizLjw/n3eidTIwQtirVP5HzBq85u+xw74
+    rYvmL5xRxIToqIZZvJOzGu8sVabiqiNdC9vo5u66yu2bD+rDh2M/9R16gXc9dF8Ol6PBGz
+    ApfvQj761aNUiW+4S6cBAqzw6e674rL8uoPQ9MCoTDmv4hqHnTeAE5ApuntW6HocpheGnQ
+    /9RuGB7nkKg7ix42QXhV9v5D5Xhq8bUgNos6ItezmXRE4omosPQAfeJcHdVKEQ4e/s07SA
+    lC6KmawFAcBW1u+/ty1bDGkIDT2u9LAg5GXk/Edw0NKERFrJZrynCaqFvg0w
+X-ME-Proxy: <xmx:VYIZa3yurogVxasql9KDTKlUhkXZgP2Hyt07DTjHZbgcrZEYwvsVpw>
+    <xmx:VYIZazZVaT9xI7rDnMqhK-lxsUbnFCxBZAiZwx0XYM3akMG8sCNfhg>
+    <xmx:VYIZa-WKdE24WrK8wg-bMe4WzV3mfG585ZMIRKBpYevP40wfnfs35A>
+    <xmx:VYIZa8F9ZhPVDsrAIFKkzLWcG2851aodzXiwAEZVAyrmo79OEW7HOA>
+    <xmx:VYIZawDKMMbVuy3WY_N_jwpqj4tV9S89TzhK7bRJgyDrlJhtVOF-G0dP>
 Feedback-ID: i8dbe485b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 11:31:18 -0500 (EST)
+ 9 Dec 2026 11:31:16 -0500 (EST)
 From: Boqun Feng <boqun@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>
 Cc: "Ingo Molnar" <mingo@kernel.org>,
@@ -83,11 +83,12 @@ Cc: "Ingo Molnar" <mingo@kernel.org>,
 	"Danilo Krummrich" <dakr@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
-	Priya Bala Govindasamy <pgovind2@uci.edu>,
-	Dylan Zueck <dzueck@uci.edu>
-Subject: [PATCH 3/3] rust: sync: Make `GlobalLockedBy::as_ref` unavailable if T is not Sync
-Date: Wed,  9 Dec 2026 08:30:59 -0800
-Message-ID: <20261209163059.79810-4-boqun@kernel.org>
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Leon Hwang <leon.hwang@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>
+Subject: [PATCH 2/3] selftests/bpf: Use the new NMI_BITS definition
+Date: Wed,  9 Dec 2026 08:30:58 -0800
+Message-ID: <20261209163059.79810-3-boqun@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261209163059.79810-1-boqun@kernel.org>
 References: <20261209163059.79810-1-boqun@kernel.org>
@@ -102,54 +103,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Priya Bala Govindasamy <pgovind2@uci.edu>
+The definition of NMI_BITS was out of sync after the introduction of
+HAS_SEPARATE_PREEMPT_RESCHED_BITS, hence adjust it.
 
-The `GlobalLockedBy::as_ref` method allows `&T` to be obtained from
-mutliple threads even if `T` is not Sync.
-
-This happens because `GlobalLockedBy<T, B>` is Sync if
-`LockedBy<T, B::item>` is Sync. `LockedBy<T, B>` is Sync if `T` is Send.
-Since there is no requirement that `T` also implements Sync, it is
-possible for multiple threads to simultaneously obtain references to a
-`GlobalLockedBy<T, B>` and then acquire `&T` through
-`GlobalLockedBy::as_ref`. This can lead to undefined behavior if `T` does
-not implement Sync.
-
-Note that a reference to `GlobalGuard<B>` is required as an argument to
-`GlobalLockedBy::as_ref`. Therefore, this issue requires that
-`GlobalGuard<B>` is `Sync` which happens if `B::item` is `Sync`
-(for example, ()).
-
-Fix this by adding a trait bound to `GlobalLockedBy::as_ref` requiring
-`T: Sync`.
-
-Fixes: 8eea62ff94f4 ("rust: sync: add global lock support")
-Reported-by: Dylan Zueck <dzueck@uci.edu>
-Assisted-by: LLM
-Signed-off-by: Priya Bala Govindasamy <pgovind2@uci.edu>
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Reported-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+Fixes: 3b0e2a22d408 ("preempt: Introduce HAS_SEPARATE_PREEMPT_RESCHED_BITS")
+Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Leon Hwang <leon.hwang@linux.dev>
+Cc: Alexei Starovoitov <ast@kernel.org>
+Acked-by: Leon Hwang <leon.hwang@linux.dev>
 Signed-off-by: Boqun Feng <boqun@kernel.org>
-Link: https://patch.msgid.link/b3cd79f567b83712155bec1a32a0e1fe174e9b1a.1791594262.git.pgovind2@uci.edu
+Link: https://patch.msgid.link/20261002102923.45846-1-boqun@kernel.org
 ---
- rust/kernel/sync/lock/global.rs | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ tools/testing/selftests/bpf/bpf_experimental.h | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/rust/kernel/sync/lock/global.rs b/rust/kernel/sync/lock/global.rs
-index ebb10521d8bd..76602d9719da 100644
---- a/rust/kernel/sync/lock/global.rs
-+++ b/rust/kernel/sync/lock/global.rs
-@@ -161,7 +161,10 @@ impl<T: ?Sized, B: GlobalLockBackend> GlobalLockedBy<T, B> {
-     /// Access the value immutably.
-     ///
-     /// The caller must prove shared access to the lock.
--    pub fn as_ref<'a>(&'a self, _guard: &'a GlobalGuard<B>) -> &'a T {
-+    pub fn as_ref<'a>(&'a self, _guard: &'a GlobalGuard<B>) -> &'a T
-+    where
-+        T: Sync,
-+    {
-         // SAFETY: The lock is globally unique, so there can only be one guard.
-         unsafe { &*self.value.get() }
-     }
+diff --git a/tools/testing/selftests/bpf/bpf_experimental.h b/tools/testing/selftests/bpf/bpf_experimental.h
+index 2893bf06ff25..f8303c6ba2f5 100644
+--- a/tools/testing/selftests/bpf/bpf_experimental.h
++++ b/tools/testing/selftests/bpf/bpf_experimental.h
+@@ -367,11 +367,16 @@ extern int bpf_cgroup_read_xattr(struct cgroup *cgroup, const char *name__str,
+ extern int bpf_sock_read_xattr(struct socket *sock, const char *name__str,
+ 			       struct bpf_dynptr *value_p) __weak __ksym;
+ 
++extern bool CONFIG_HAS_SEPARATE_PREEMPT_RESCHED_BITS __kconfig __weak;
++
++/* A trivial macro to make NMI_BITS exactly the same as in <linux/preempt.h> */
++#define IS_ENABLED(cfg)	((cfg) ? 1 : 0)
++
+ #define PREEMPT_BITS	8
+ #define SOFTIRQ_BITS	8
+ #define HARDIRQ_DISABLE_BITS	8
+ #define HARDIRQ_BITS	4
+-#define NMI_BITS	1
++#define NMI_BITS	(1 + 3*IS_ENABLED(CONFIG_HAS_SEPARATE_PREEMPT_RESCHED_BITS))
+ 
+ #define PREEMPT_SHIFT	0
+ #define SOFTIRQ_SHIFT	(PREEMPT_SHIFT + PREEMPT_BITS)
 -- 
 2.54.0 (Apple Git-157)
 
