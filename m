@@ -1,50 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796852275;
-	b=Ejx71wk4K9GCkcF1MpgLa1LfzZN80nC//QZFL6Ku6XCWqSgVPYyYgpVZMoXnIfsFqjOe
-	 aEvTGh6H1L5zYrv/yg5YCmp52jg2gsQfMlv5LWsq/g4Gz5TLCHpvbJDxZ3+kRMcy7viQk
-	 Cg8SUXhN8Nmc7T7j+wpecSkvNhEIvcGezff1t9K03JH7w7itNJd+oRKUpGd1qiQcx5pki
-	 iCf7o3kydYDjZ0pVpKZyMNENSoDUnM8JKUz43Vo7UWBx0WKyPIM/CPXzLy3OtgAnJ6Ntf
-	 s9HXT0tyKzmeE4nfvQ2BqMdmw8IOtO5pWI3AIyxNOFAJPgEoINbQ7543wHa2NjsF44Q==
+	t=1796856324;
+	b=x1rXIDNX69+UnRhVyKmG0S6Ecv16Usje8g0j5adcDRkeIzPgzirYvCOBB6tGwzHDNeUY
+	 4QU5FMQaeV2PXgGPe0ncV3jBabYvi+6W335jkSnS/vtWkCu78MUMMNgjf9OWRGgeJPe5z
+	 TD1bMS2WgOcUHjverYzW9XlPDGFXT9xSWnfH/sh5A0Ud//zi4NG6J+eih+GXafoX0PGVP
+	 ygV5QJMWam9jCAo4z8JL7c6ij+X7zUxLdQmwHx6KoIko+yGpcGxdT3ACgZ5fxM6Hp+GcN
+	 s/0FfQWC4F8YN4jFTXkmmes1yZPI21N+1SqTW9UtafLCzem97oFogCLYHfJvEm4o7WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796852275;
-	h=Received:DKIM-Signature:Received:Content-Type:Mime-Version:Subject:
-	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer;
-	bh=P51vS1u/m4VKokPB/QsOfKrLyeCzp0jBMtARP6U37es=;
-	b=sPbrsT4VdEzlyoU0hyJOaKyo2usi2f9PxnyiDT9qeG8NoFcEsHrCqCTIq4Js+EGqS+Bd
-	 1k0IbYWHrzn/RiBGDBC1V3bYgOT2715+sdNUhtLK/xhg/XoFs9pHGxxY2Wi6hqOt72F3z
-	 4SQ8NFIZI0Mrn5D5dEs/v7YcMFtw7dvXobrtafCL5EQzqz6JVG2OlJv8UkDa80qgG8z0c
-	 sF/ZzNRl9dgdnWOE/Sms35Z+868IUC/JdSCskCfhe/ocRdLgF9cBfZxnGOL7lboifKnDK
-	 C+VBKpAmCWyB/V8uxCKsNJbaFaA7XEIYH955TFJi+QFYJVWPj1bMOj6gu8gWS+cilWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796856324;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=oBOEDOOvdA5mGIfKm09chvaM6uutdUPJWfMDislpAGg=;
+	b=VT2XH5/uMAyLxDOSF3u3D2uDBpUr8Y6DIAZDEIrqAXi9Pk0gncHxUJYk6v1WgFNZNlsQ
+	 0Uz1kYEVZzCy8+Dbd/Ya3AbpYl5YFYkcMuuNUJs2fI12QzQ3lyQ+XNHnCnKvdkqM5Fdkq
+	 qciZK6z1HfBgTuJzcV61oP6SURPp9+1slkkX1RKqtLUofbR+5o0psqMR81+fZNa7t6fNO
+	 zxVm7FNJppCXyfv8qkffX13VH+9Ajsv928tMeHnVlkLNBVApqnWY2uI4eTA+efJkifnmD
+	 aKqSUYM4h0s9NiZd7PE6tl5Mlci1Z0xvBngmwp59xy9I0gBTRC3TM+VQ3vB4bO+3NnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tl+/nUld";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXU6GVia;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB2A606A31D;
-	Wed,  9 Dec 2026 21:37:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D28B606A31D;
+	Wed,  9 Dec 2026 22:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tl+/nUld
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACDA51F00A15;
-	Wed,  9 Dec 2026 21:37:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXU6GVia
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEAE31F0092B;
+	Wed,  9 Dec 2026 22:45:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796852274;
-	bh=P51vS1u/m4VKokPB/QsOfKrLyeCzp0jBMtARP6U37es=;
-	h=Subject:From:In-Reply-To:Date:Cc:References:To;
-	b=Tl+/nUldAm6EGhnQHI/oPCn/66AkzAEnXkjV+0uPAsNZHp/Vn8BeP1m7xLpPMQ3I2
-	 OmrkPQvmLnErb6Zo/+xE5+L7aycXKTGbNQA1nLlMPyC8iQSsaURW8HxgqZwc7Vf8ci
-	 236gEtwGU3DS3f5ZEpx53MejXCi5LruR7LaP6kfqaID1oh8yu2V7ogJ4tx5YI8SCWK
-	 HBdHpspGomwv5WZOt2jgCjjbOqWwfTpRODvL1F82He102lY+Ls0rRhjxP7D/2bwrVk
-	 7EGrM2Mk7hjV3D20x6ETbW7m1gn3ghaj+/yG+EHbPAr9zzxPzI+CCBMFiFn57bkSlZ
-	 9/1HgLfMVS+rQ==
-Received: from smtpclient.apple (localhost [127.0.0.1])
-	by Daniels-MacBook-Air-2.local (Postfix) with ESMTP id DAEBF69857B9;
-	Wed,  9 Dec 2026 18:37:52 -0300 (-03)
-Content-Type: text/plain;
-	charset=utf-8
+	s=k20260515; t=1796856324;
+	bh=oBOEDOOvdA5mGIfKm09chvaM6uutdUPJWfMDislpAGg=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=UXU6GVialQ9wWa/SGyjYYV9LlGUgWG/OWhZnPQBtWXhwOFVqxX8IGgjnZdg5nzKOT
+	 XETPeiZ3gSTPyfvSP2hi8gbebfMTEQMMZi6GIOTO2r1rGRYlo9xyqetV6dXTa6OR61
+	 AYpZXOXRReoK4qu9QIfFJUejaobN+cfupDClOeHwMncdf3m4lfQ2ccu59mYByUiA5Q
+	 deUxciCxVaeTOYWY7b1jTGm6W3CYcjvpgd1NHEtg7GR/mnPh98w9YrwEY8X3Nh6BD+
+	 6k5KKhqVoJww1+/yPnlbOZdHwiZIImUf1XwqlteMW5/r5vuqTHVLe8fgg85hzvK7rK
+	 rUraYukMo0WBA==
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -53,75 +48,158 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v7 5/5] rust: clk: add `ExclusiveClk`
-From: Daniel Almeida <daniel.almeida@kernel.org>
-In-Reply-To: <DNGITYM44AOC.13HRWP5CDE3ZP@mailbox.org>
-Date: Wed, 9 Dec 2026 18:37:42 -0300
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
- Viresh Kumar <viresh.kumar@linaro.org>,
- Danilo Krummrich <dakr@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>,
- David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Michal Wilczynski <m.wilczynski@samsung.com>,
- Drew Fustini <fustini@kernel.org>,
- Guo Ren <guoren@kernel.org>,
- Fu Wei <wefu@redhat.com>,
- =?utf-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>,
- =?utf-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg <a.hindborg@kernel.org>,
- Trevor Gross <tmgross@umich.edu>,
- Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>,
- linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org,
- linux-riscv@lists.infradead.org,
- linux-pwm@vger.kernel.org,
- linux-clk@vger.kernel.org,
- rust-for-linux@vger.kernel.org,
- Boris Brezillon <boris.brezillon@collabora.com>,
- =?utf-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <F2AFFAF9-6183-4A25-85D2-D0278241F016@kernel.org>
-References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
- <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
- <DNGITYM44AOC.13HRWP5CDE3ZP@mailbox.org>
-To: Maurice Hieronymus <mhi@mailbox.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 09 Dec 2026 23:45:21 +0100
+Message-Id: <DNGKEMA8YQWM.ETTABHZLP2JF@kernel.org>
+Subject: Re: [PATCH v8 2/3] rust: spi: add SPI driver abstractions
+Cc: <linux-spi@vger.kernel.org>, <rust-for-linux@vger.kernel.org>, "Mark
+ Brown" <broonie@kernel.org>, <ojeda@kernel.org>,
+ <linux-kernel@vger.kernel.org>
+To: "Shuai Liu" <847807867@qq.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <tencent_5FBF490F375F4C66A2C8DD421A8E8542FE05@qq.com>
+ <20261114010745.82389-1-847807867@qq.com>
+ <tencent_9EE5F19BC870FDC4DC279ADD67A4B358AC09@qq.com>
+In-Reply-To: <tencent_9EE5F19BC870FDC4DC279ADD67A4B358AC09@qq.com>
 
-Jerome,
+On Sat Nov 14, 2026 at 2:07 AM CET, Shuai Liu wrote:
+> +    extern "C" fn remove_callback(sdev: *mut bindings::spi_device) {
+> +        // SAFETY: `sdev` is a valid pointer to a `struct spi_device`.
+> +        let sdev =3D unsafe { &*sdev.cast::<SpiDevice<device::CoreIntern=
+al<'_>>>() };
+> +
+> +        // SAFETY: `remove_callback` is only ever called after a success=
+ful call to
+> +        // `probe_callback`, hence it's guaranteed that `SpiDevice::set_=
+drvdata()` has been called
+> +        // and stored a `Pin<KBox<T::Data<'_>>>`.
+> +        let data =3D unsafe { sdev.as_ref().drvdata_borrow::<T::Data<'_>=
+>() };
+> +
+> +        T::unbind(sdev, data);
 
-> On 9 Dec 2026, at 18:31, Maurice Hieronymus <mhi@mailbox.org> wrote:
->=20
-> On Wed Dec 9, 2026 at 7:58 PM CET, Daniel Almeida wrote:
->> Based on a patch by Maurice Hieronymus.
->=20
-> Sorry, your question on v6 got lost in my inbox. I'm happy with the
-> Co-developed-by, so feel free to restore it:
->=20
-> Co-developed-by: Maurice Hieronymus <mhi@mailbox.org>
-> Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
->=20
-> If it goes in as is, the "Based on a patch by" line is fine with me =
-too.
-> Thanks for carrying this forward.
->=20
-> Best,
-> Maurice
->=20
+Please drop the unbind() callback, also see [1]. With the you can also drop
+remove_callback() entirely.
 
-Can you add this on apply? This version came out today, a newer version
-would be spam imho.
+[1] https://lore.kernel.org/driver-core/20261112005455.1224352-1-dakr@kerne=
+l.org/
 
-Let me know.
+> +    }
+> +
+> +    extern "C" fn shutdown_callback(sdev: *mut bindings::spi_device) {
+> +        // SAFETY: `shutdown_callback` is only ever called for a valid `=
+sdev`
+> +        let sdev =3D unsafe { &*sdev.cast::<SpiDevice<device::CoreIntern=
+al<'_>>>() };
+> +
+> +        // SAFETY: `shutdown_callback` is only ever called after a succe=
+ssful call to
+> +        // `probe_callback`, hence it's guaranteed that `SpiDevice::set_=
+drvdata()` has been called
+> +        // and stored a `Pin<KBox<T::Data<'_>>>`.
+> +        let data =3D unsafe { sdev.as_ref().drvdata_borrow::<T::Data<'_>=
+>() };
+> +
+> +        T::shutdown(sdev, data);
+> +    }
+> +
+> +    /// Returns the driver's private data from the matching entry in the=
+ [`spi::IdTable`], if any.
 
-=E2=80=94 Daniel=
+I'd avoid using "driver's private data" as it usually means the driver's bu=
+s
+device private data.
+
+> +    ///
+> +    /// If this returns `None`, it means there is no match with an entry=
+ in the [`spi::IdTable`].
+> +    fn spi_id_info(dev: &SpiDevice) -> Option<&'static <Self as driver::=
+Adapter>::IdInfo> {
+
+If you want this in a separate function, it should take a &SpiDevice<Bound>=
+ even
+though it is private.
+
+> +/// The spi device representation.
+> +///
+> +/// This structure represents the Rust abstraction for a C `struct spi_d=
+evice`. The
+> +/// implementation abstracts the usage of an existing C `struct spi_devi=
+ce` that
+> +/// gets passed from the C side.
+> +///
+> +/// # Invariants
+> +///
+> +/// A [`SpiDevice`] instance represents a valid `struct spi_device` crea=
+ted by the C portion of
+> +/// the kernel.
+> +#[repr(transparent)]
+> +pub struct SpiDevice<Ctx: device::DeviceContext =3D device::Normal>(
+> +    Opaque<bindings::spi_device>,
+> +    PhantomData<Ctx>,
+> +);
+
+Since it already gains the Rust module prefix, users can refer to this as
+spi::Device, which is what all other buses do as well.
+
+> +impl<Ctx: device::DeviceContext> SpiDevice<Ctx> {
+> +    fn as_raw(&self) -> *mut bindings::spi_device {
+> +        self.0.get()
+> +    }
+> +}
+> +
+> +/// A single SPI transfer.
+> +///
+> +/// A transfer transmits, receives, or transmits and receives simultaneo=
+usly (full duplex).
+> +/// A sequence of transfers is submitted to the device as a single messa=
+ge with
+> +/// [`SpiDevice::transfer`].
+> +///
+> +/// The buffers don't need to be DMA-safe: the data is copied into DMA-s=
+afe bounce buffers
+> +/// internally, since Rust slices may be located anywhere (e.g. on the s=
+tack).
+> +pub struct Transfer<'buf> {
+> +    tx: Option<&'buf [u8]>,
+> +    rx: Option<&'buf mut [u8]>,
+> +}
+> +
+
+I'd suggest to split out the I/O primitives into a separate patch and leave=
+ the
+device, driver and bus abstractions as a separate patch.
+
+> +    /// Executes a sequence of [`Transfer`]s as a single SPI message.
+> +    ///
+> +    /// This is the primitive that all I/O methods are built on; it maps=
+ to the C `spi_sync()`
+> +    /// API. The transfers are executed in order with the chip select as=
+serted for the whole
+> +    /// message.
+> +    ///
+> +    /// # Examples
+> +    ///
+> +    /// ```ignore
+> +    /// use kernel::spi::{self, Transfer};
+> +    ///
+> +    /// fn read_register(dev: &spi::SpiDevice<kernel::device::Bound>, re=
+g: u8) -> Result<u8> {
+> +    ///     let cmd =3D [reg];
+> +    ///     let mut val =3D [0u8; 1];
+> +    ///     dev.transfer(&mut [Transfer::write(&cmd), Transfer::read(&mu=
+t val)])?;
+> +    ///     Ok(val[0])
+> +    /// }
+> +    /// ```
+
+I suggest to expose this as I/O backend [1], such that SPI can use the comm=
+on
+register!() definition infrastructure [2], projections and views. Primitive=
+ for
+bulk and full duplex transfers can remain separate.
+
+[1] https://rust.docs.kernel.org/kernel/io/trait.IoCapable.html
+[2] https://rust.docs.kernel.org/kernel/io/register/index.html
