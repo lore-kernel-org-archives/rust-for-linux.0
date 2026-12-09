@@ -1,69 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832641;
-	b=c2lf/C4vD1vy/jKTJMip0W/RLuxGu6IuVoYi91Cd5j0V2IlVN5XR1kD4zMCysWMQesLT
-	 empWtk1PUjVHTYW0VwY1jXH5r+BRb0A/yTxdMWO3TnSQwUmUFnbK0F+P6UXv5pkIW2RQn
-	 rVE0nYnzrdRdFKMWNxJLMIEE+arwJ/RnxMM5ub0mKVaOIkAOmioS3eYQjYWwFnvr5Er8v
-	 rY6pMDillAGWawDAoeKjMwnDCHr2zGbafJLYWggyZnjXu+Aq6oojJiR0VBdtozfyiMeHR
-	 Ql955zcgCcvxsJ0riD46H3YiM1ara/aGmTJ6asn1S2UoausQlLjZW8C2zokzhbhT+8A==
+	t=1796832982;
+	b=gXsmadWvd3hpZgCr3U4/2Anyu9sXTzoBKtgjE6nXQUpp3mNAfuul+LH/gsGYjffVQFoG
+	 fdhRXTzKFJvae6ZOWThT5TJmBkRUyWUuUdlZeSTjznBjsJSjKSM2CcCyP4VHdTDndKJ+w
+	 jnFd3QiKk4U/ci91dmHjlk2Ljf6PIf+PCc1BbUF+4m3TTwNUe1teZ/lZ2ldQUVfbAnUB1
+	 unnciORm/bqWki2yWmQge0QT0XlADjfwr9q1McgT0mrXKVPnYLU5gfHyahmqT+/4GUpH9
+	 Kyopd4bEfbylj6Xl1m7qB8HmHdu7+pcnde0G3VkBHUMylHlOAds6n6RuiaNUsSVGXjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832641;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z2z3Pfkv3I755cmjUCMic4FcIW3gSJX0QC0RsWFvW/0=;
-	b=D+s7+7i6jP5h5gjox56uHCT1V/gciLmi6UdIkl0cCi6BuC4TeejKSxKk9bPdTWzObn5F
-	 6VuYI+WeLLuhfhMm6MkQIcks67iGUfAFXQJ+BVU9po7MsTPnH0JbtxX0f7jz8TLQ/7/4x
-	 LRwePgK4OfRymgP6FaNJQ9rKIlGnNMKAuLE+7kFvxxTxmPsNk9WNkFzvD5fwrR1eihG8u
-	 eizeqv4Xlvcq7uyU2Dww5cW4MVERDLQSt3MoaNtm6lS40kyL/J5i43q9BrzNDRj4ngcwZ
-	 D7WrFdFZzD/ofIgnXym4y1prG2U5sUHrIO9rYEm58MEJBMINxf29xeHbYPkEJoeGBBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832982;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=C5tElYGkpQZbtPrrLkPRCUJCQH5DxjLpuQdOLYDwgkQ=;
+	b=Vt54GBex1o5HM8lroaAAMELUDA/3m3br+aNyC4wZ+DgBIn+yKGxBylNOODSWTuqhkr5Y
+	 ZE5F+4xfluXk1VPdD+Kaktt193CD8cBZbEBG8iIEm2OYz5YxPHtyBul9hlyOUS/2GZ8Hs
+	 rir/LmPqp1zkWvK+7AU299l/DR3jRj8+JFoBxzJNU+QFm5J6RcXxn+ntaQ8ZORHLvdadt
+	 eT87im7Jp5Eni2f/UYQfz+NxK6radbVC3Z9a8jQjBEq8S/wSX6ZXybTJT6u+FRHH/+JU0
+	 eGN+APeYhyvh479U2JLF1OBWNxoaeO72tNY1geXf2PdVkomkGBhmSVpxtvKaHgxgUnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOzIuWS5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCol5HHj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 585BF606A32D;
-	Wed,  9 Dec 2026 16:10:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF8D4606A31D;
+	Wed,  9 Dec 2026 16:16:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOzIuWS5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1383A1F0092B;
-	Wed,  9 Dec 2026 16:10:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCol5HHj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34F7B1F00A11;
+	Wed,  9 Dec 2026 16:16:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796832640;
-	bh=Z2z3Pfkv3I755cmjUCMic4FcIW3gSJX0QC0RsWFvW/0=;
-	h=From:To:Cc:Subject:Date;
-	b=WOzIuWS55eSYwXMwoYHuxK+dpdPJP6VaEXysmu9fS1QChoiVcGJDU4MD4b0TADD0u
-	 dI1QBK8MuwpKBC0nZ0t66QIl/ZW7BC29Joloj3wLs3z1yvP4LDxSf7gPg/yYr55PyC
-	 AVhzkP0uKO7Whzjv4LyWLqHb1gRLvjMtbS/DFPileA+6uShASgQuKLLEXsGoUtR9bK
-	 mC/5RZmSZ3rdVTcdKdvP1gHlLiXfDIs3haTWmAsoesD5Fa1sZd8aF/fesX7mYCbWWr
-	 5aH5U6f/CdyjNcZ0lp4AhOMAvQs2hvIIba1hHVsPoRZ9/M7JaoESKWphMxq62TxrEu
-	 F/rv7S9OkWOrg==
-From: Danilo Krummrich <dakr@kernel.org>
-To: dakr@kernel.org,
-	aliceryhl@google.com,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	daniel.almeida@collabora.com,
-	ojeda@kernel.org,
-	boqun@kernel.org,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	tmgross@umich.edu,
-	tamird@kernel.org,
-	acourbot@nvidia.com,
-	work@onurozkan.dev,
-	alvin.sun@linux.dev
-Cc: nova-gpu@lists.linux.dev,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Subject: [PATCH] rust: drm: expose pinned registration data
-Date: Wed,  9 Dec 2026 17:10:17 +0100
-Message-ID: <20261209161032.1613851-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	s=k20260515; t=1796832981;
+	bh=C5tElYGkpQZbtPrrLkPRCUJCQH5DxjLpuQdOLYDwgkQ=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=CCol5HHjSdCxbxZtgunGV8iVhSGdupH1DYaGWDYgYsppS4BJM6rF/U7x0DlogeVnF
+	 41zWfOZGwKjB4f5P49zoV+D2kMQDUtxw8l8GXjxJBx+e1mjppOhWdeROzWGoOWl0Z0
+	 IJQw5lAsJP8T4G2W1X6+nxvt3AGhDAtktRKddRcD4JwKs4DIV5tVEwRiKzDwGsx+Hi
+	 66GAnvdxi0apem10a809S1/TybdfVCsui9s1x2D48YP/mbNV1irtDcI9BE8UB0uCkL
+	 ybUFnoZ/ewzey/2ps9aSd8NPGX2BLTsrR9hJjPESLv7QyQEtCArX5mxlKkt/Kaho57
+	 B3bxfOJbL1ZaQ==
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -72,148 +48,140 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 09 Dec 2026 17:16:15 +0100
+Message-Id: <DNGC4PLQMI18.39JYY9M09JURO@kernel.org>
+Subject: Re: [PATCH v7 00/10] drm/tyr: add VM and BO ioctl support
+Cc: "Daniel Almeida" <daniel.almeida@collabora.com>, "Deborah Brouwer"
+ <deborah.brouwer@collabora.com>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
+ Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Tamir
+ Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Lyude Paul"
+ <lyude@redhat.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, "Johan Hovold" <johan@kernel.org>,
+ "Sami Tolvanen" <samitolvanen@google.com>, "Ke Sun" <sunke@kylinos.cn>,
+ <rust-for-linux@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <driver-core@lists.linux.dev>
+To: "Alvin Sun" <alvin.sun@linux.dev>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev>
+ <1103933C-C9A7-48C8-8890-449313716EB5@collabora.com>
+ <bdcd1d986e007a67.1796804438@smtp.migadu.com>
+In-Reply-To: <bdcd1d986e007a67.1796804438@smtp.migadu.com>
 
-DriverFile::open() receives an ordinary shared reference to registration
-data, so drivers cannot use pin-init's with_project_ref() to project
-self-referential fields together and preserve their lifetime
-relationships.
+On Wed Dec 9, 2026 at 9:20 AM CET, Alvin Sun wrote:
+> I rebased the series onto drm-rust-next and it no longer builds. The DRM =
+file
+> private data can't store a Vm anymore: Vm now has a second lifetime, the
+> MMU's resource lifetime ('iomem). It is an existential lifetime only
+> reachable through with_mmu(), so it can't be named in the pool's element
+> type.
+>
+> Danilo, you said the pool "can (and should) stay in the drm::File private
+> data". What did you have in mind?
 
-Registration structurally pins its data from initialization until the
-data is dropped. Expose this guarantee by passing Pin<&RegistrationData>
-through registration_data_with() and DriverFile::open().
+Yes, I think you are hitting a constraint in the DRM core code.
+DriverFile::open() should receive Pin<&RegistrationData>, such that one can=
+ use
+with_project_ref(); patch in [1].
 
-Signed-off-by: Danilo Krummrich <dakr@kernel.org>
----
- drivers/gpu/drm/nova/file.rs |  2 +-
- drivers/gpu/drm/tyr/file.rs  |  2 +-
- rust/kernel/drm/device.rs    | 18 +++++++++++++-----
- rust/kernel/drm/file.rs      |  2 +-
- rust/kernel/drm/gem/shmem.rs |  2 +-
- rust/kernel/drm/ioctl.rs     |  2 +-
- 6 files changed, 18 insertions(+), 10 deletions(-)
+With this your code becomes:
 
-diff --git a/drivers/gpu/drm/nova/file.rs b/drivers/gpu/drm/nova/file.rs
-index 8b800f821e2c..ec8c2b4f7559 100644
---- a/drivers/gpu/drm/nova/file.rs
-+++ b/drivers/gpu/drm/nova/file.rs
-@@ -104,7 +104,7 @@ impl drm::file::DriverFile<'_> for File {
- 
-     fn open(
-         _device: &NovaDevice<Registered>,
--        _reg_data: &DrmRegData<'_>,
-+        _reg_data: Pin<&DrmRegData<'_>>,
-     ) -> impl PinInit<Self, Error> {
-         Ok(Self)
-     }
-diff --git a/drivers/gpu/drm/tyr/file.rs b/drivers/gpu/drm/tyr/file.rs
-index 78c2147328e1..54a3fc836ee3 100644
---- a/drivers/gpu/drm/tyr/file.rs
-+++ b/drivers/gpu/drm/tyr/file.rs
-@@ -63,7 +63,7 @@ impl drm::file::DriverFile<'_> for TyrDrmFileData {
- 
-     fn open(
-         _device: &TyrDrmDevice<Registered>,
--        _reg_data: &TyrDrmRegistrationData<'_>,
-+        _reg_data: Pin<&TyrDrmRegistrationData<'_>>,
-     ) -> impl PinInit<Self, Error> {
-         Ok(Self {})
-     }
-diff --git a/rust/kernel/drm/device.rs b/rust/kernel/drm/device.rs
-index c460ba3706bf..f23b23292eef 100644
---- a/rust/kernel/drm/device.rs
-+++ b/rust/kernel/drm/device.rs
-@@ -450,7 +450,7 @@ pub struct RegistrationGuard<'a, T: drm::Driver> {
- }
- 
- impl<T: drm::Driver> Device<T, Registered> {
--    /// Returns a reference to the registration data with lifetime shortened from `'static`.
-+    /// Returns a pinned reference to the registration data with lifetime shortened from `'static`.
-     ///
-     /// # Safety
-     ///
-@@ -458,27 +458,35 @@ impl<T: drm::Driver> Device<T, Registered> {
-     /// it, as that would be unsound for types that are invariant over their lifetime parameter
-     /// (e.g. it must be passed through an HRTB-bounded closure).
-     #[inline]
--    unsafe fn registration_data_unchecked(&self) -> &T::RegistrationData<'_> {
-+    unsafe fn registration_data_unchecked(&self) -> Pin<&T::RegistrationData<'_>> {
-         // SAFETY:
-         // - `Registered` guarantees the parent bus device is bound, hence the pointer is valid.
-         // - The pointer cast from `Of<'static>` to `Of<'_>` is layout-compatible since lifetimes
-         //   are erased at runtime.
-         // - Caller guarantees the reference is only used behind an HRTB, making the lifetime
-         //   shortening sound regardless of variance.
--        unsafe { (*self.registration_data.get()).cast::<_>().as_ref() }
-+        let data = unsafe { (*self.registration_data.get()).cast::<_>().as_ref() };
-+
-+        // SAFETY: `Registration::data` is structurally pinned and remains in place until dropped.
-+        unsafe { Pin::new_unchecked(data) }
-     }
- 
--    /// Access the registration data through a closure, with the lifetime tied to the closure
-+    /// Access pinned registration data through a closure, with the lifetime tied to the closure
-     /// scope.
-     ///
-     /// The data is owned by [`Registration`](drm::Registration) and is guaranteed to remain valid
-     /// as long as the device is registered, since [`Registration`](drm::Registration)'s `drop`
-     /// calls `drm_dev_unplug()` which waits for all `drm_dev_enter()` critical sections to
-     /// complete.
-+    ///
-+    /// The data is structurally pinned, allowing `with_project_ref` to project self-referential
-+    /// fields together and preserve their lifetime relationships.
-+    ///
-+    /// Callers that only need a shared reference can use [`Pin::get_ref`].
-     #[inline]
-     pub fn registration_data_with<R, F>(&self, f: F) -> R
-     where
--        F: for<'a> FnOnce(&'a T::RegistrationData<'a>) -> R,
-+        F: for<'a> FnOnce(Pin<&'a T::RegistrationData<'a>>) -> R,
-     {
-         // SAFETY: `Registered` guarantees the device is registered and the parent bus device is
-         // bound. The closure's HRTB `for<'a>` prevents the caller from smuggling in references
-diff --git a/rust/kernel/drm/file.rs b/rust/kernel/drm/file.rs
-index c77b082a12b5..a780c96b3f4b 100644
---- a/rust/kernel/drm/file.rs
-+++ b/rust/kernel/drm/file.rs
-@@ -30,7 +30,7 @@ pub trait DriverFile<'a>: Sized + Send + Sync {
-     /// `reg_data` with lifetime `'a`.
-     fn open(
-         device: &drm::Device<Self::Driver, drm::Registered>,
--        reg_data: &'a <Self::Driver as drm::Driver>::RegistrationData<'a>,
-+        reg_data: Pin<&'a <Self::Driver as drm::Driver>::RegistrationData<'a>>,
-     ) -> impl PinInit<Self, Error>;
- }
- 
-diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
-index 2a07990ef366..a4b5c91366af 100644
---- a/rust/kernel/drm/gem/shmem.rs
-+++ b/rust/kernel/drm/gem/shmem.rs
-@@ -605,7 +605,7 @@ impl drm::file::DriverFile<'_> for KunitFile {
- 
-         fn open(
-             _device: &drm::Device<KunitDriver, drm::Registered>,
--            _reg_data: &(),
-+            _reg_data: Pin<&()>,
-         ) -> impl PinInit<Self, Error> {
-             Ok(Self)
-         }
-diff --git a/rust/kernel/drm/ioctl.rs b/rust/kernel/drm/ioctl.rs
-index 0ed7dfaac851..627608c68e1f 100644
---- a/rust/kernel/drm/ioctl.rs
-+++ b/rust/kernel/drm/ioctl.rs
-@@ -198,7 +198,7 @@ macro_rules! declare_drm_ioctls {
-                             let file = unsafe { $crate::drm::File::from_raw(raw_file) };
- 
-                             match guard.registration_data_with(|reg_data| {
--                                $func(&*guard, reg_data, data, file)
-+                                $func(&*guard, reg_data.get_ref(), data, file)
-                             }) {
-                                 Err(e) => e.to_errno(),
-                                 Ok(i) => i.try_into()
+	#[pin_data]
+	pub(crate) struct TyrDrmFileData<'a> {
+	    reg: &'a TyrDrmRegistrationData<'a>,
+	    mmu: &'a Mmu<'a>,
+	    #[pin]
+	    vm_pool: VmPool<'a>,
+	}
 
-base-commit: a4c8dd96fdb1fce27ca86bbf060b4f0706393be4
--- 
-2.56.1
+	impl<'a> drm::file::DriverFile<'a> for TyrDrmFileData<'a> {
+	    type Driver =3D TyrDrmDriver;
+=09
+	    fn open(
+	        _device: &TyrDrmDevice<Registered>,
+	        reg_data: Pin<&'a TyrDrmRegistrationData<'a>>,
+	    ) -> impl PinInit<Self, Error> {
+	        // Project the fields together to preserve the relationship betwee=
+n the MMU's resource
+	        // lifetime and the registration's lifetime.
+	        reg_data.with_project_ref(|registration| {
+	            try_pin_init!(Self {
+	                reg: reg_data.get_ref(),
+	                mmu: registration.mmu.get_ref(),
+	                vm_pool <- VmPool::new(registration.pdev.as_ref())?,
+	            })
+	        })
+	    }
+	}
 
+Alternatively, this can also be
+
+	#[pin_data]
+	pub(crate) struct TyrDrmFileData<'a> {
+	    reg: Pin<&'a TyrDrmRegistrationData<'a>>,
+	    #[pin]
+	    vm_pool: VmPool<'a>,
+	}
+=09
+	impl<'a> drm::file::DriverFile<'a> for TyrDrmFileData<'a> {
+	    type Driver =3D TyrDrmDriver;
+=09
+	    fn open(
+	        _device: &TyrDrmDevice<Registered>,
+	        reg_data: Pin<&'a TyrDrmRegistrationData<'a>>,
+	    ) -> impl PinInit<Self, Error> {
+	        try_pin_init!(Self {
+	            reg: reg_data,
+	            vm_pool <- VmPool::new(reg_data.pdev.as_ref())?,
+	        })
+	    }
+	}
+
+And then in vm_create() you can do the same thing.
+
+	let ret: Result<u32, Error> =3D file.inner_with(|pfile| {
+	    pfile.reg.with_project_ref(|registration| {
+	        let vm =3D Arc::pin_init(
+	            Vm::new_for_user(
+	                pfile.reg.pdev.as_ref(),
+	                ddev,
+	                registration.mmu.get_ref(),
+	                &pfile.reg.gpu_info,
+	                UserVaRequest::from_uapi(vmcreate.user_va_range),
+	                pfile.reg.coherent,
+	            )?,
+	            GFP_KERNEL,
+	        )?;
+	        let user_va_range =3D vm.layout.user.end;
+	        let id =3D pfile.vm_pool.add(vm).map_err(|e| {
+	            e.vm.kill();
+	            e.error
+	        })?;
+	        vmcreate.user_va_range =3D user_va_range;
+	        vmcreate.id =3D id;
+=09
+	        Ok(0)
+	    })
+	});
+
+As Daniel mentioned in his reply, I'm also working on helpers that interact=
+ with
+a generalized collection type for objects managed through ioctls; this shou=
+ld
+simplify things a bit too.
+
+You can find a (clanker assisted) rebase of your series in [2].
+
+Thanks,
+Danilo
+
+[1] https://lore.kernel.org/dri-devel/20261209161032.1613851-1-dakr@kernel.=
+org/
+[2] https://gitlab.freedesktop.org/dakr/linux/-/tree/tyr-for-alvin
