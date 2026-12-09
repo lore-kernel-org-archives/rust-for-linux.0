@@ -1,59 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811924;
-	b=y1Xk9/aV7mvXVDXRL+FcMtQvzOGwhCAJmkccD9rWQlLCgCKwW2qAZxhUcWyeZPRqZNPU
-	 tB9rPVOpcBB/rrLWgzAtFgRh+S361SgxgN9qKVqipQp1zFzHEpw7ZOf9m2LbQrkN+F6nx
-	 b53h+rWEPcyt8CtpIB7njTLvnwB3v5/IdJ1Y1Xi1J6Gs+gO/sfvr5fVxSd7v2OIR31qSg
-	 66FXEcKLVDtBDkNVLLVGKh3dXgKDmAO/QuMJyvnglsdvk+wukBcv7FIIVwxV+c31g8XFM
-	 o6wnfhcObSdsTXifwbDFWFuy4+BB9+2bIdZhRuWtUo+Z0gffjmm4y8xA8WlFy590d9Q==
+	t=1796815208;
+	b=bjViW+mHiwylVyOJ01osWhFh6EgatgpC0NfchwuyIW8bpx3EEpKfFSXSHrVUrosD77Ig
+	 7XfaC/Zv4y/USbpK/5UmQLkSF60XsL1bRqNlINm/ucbg67+pbH5e4qP0AjEekX7Te9LEk
+	 RI8K7TcUfPgLOcugO2nFReJneIHI2FA9hr+cgH9RK3kg500AhcKYrn0kPB+P91x0l+NLx
+	 H/NiHKFMjAERWKPRlG+zX/CfG5h+2emn74SxYK6F1x7OdpOK0KlunVV8XV7A4C5Pw/uVW
+	 iwx91CQm/YchCf/ovsG16VkaTyi6R5xzbfGRisGQEZt4fFnPmxNdjubdhMFwxlPe2Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811924;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Fxq+XChAFrmWAAOYIePPHlFGeQJVR2aIM4sbp/Kfp0s=;
-	b=NGjDYhW2NtgLjtdYckz9QHS14bY2wHzwNh4k5Mx1swUGrf00Hw+oY9UNCY0S+RCtqS4o
-	 bOmCPoT+S9w5AEbCsixCTV8+h4bTO7YonzR2GgntBjJCIhhaP5Rfy0rYzbhLNdnEhrHOR
-	 1uEHCiVRDvejAT/jxWrBzIUsgYsz33rWKl/hAbfUCoDQHPMGcsPYZog+rmbEf1kzP6aZQ
-	 PWJG5Q/Ot3zBMg/cDitYTiX301R9qsEkJ1uaK4kTNysR/uSgY+17CzCRoh1/P12kTlvsu
-	 9UWetN+hZp9WaoH9K3GJ/h0ruD3OBeZhHQBj+ru+uN4PsC9BX0wbhzNVeR7iXU/PBLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815208;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=h6uLUo72KdTSsxJZFJN1n3UA+FnXVx0XVbe+DXTOpBE=;
+	b=ncvZFFMXEGoHuKJOglJ6/vqVxiWDGNrjEHqUTZ78dk8WtucBu/1CUn8pCrMTBW1t8lUn
+	 EyTpMlFxAM6hyzcTTSuhnBRAuDNvleK5NuX75cDJIlT/zQG38Kfo0ObNxblc9ywxWBMQT
+	 z2U8bLjGjP6WJNKTt0kJESVHSZ09Bz8ljNlY7w4057nuMtbPntqBmoBR8WHqAOgbYdYE0
+	 qsZr8uDl0ucLs852YF3HO8qdTppwcJxd7/yftPIsSzUSS1tOQTgTbZew/gaVnZsXWBciM
+	 5KC9hGrCSY0WvMbgScSnEik27IPrJkHpK5l4fAiTT5+pfr/GFIKsEyG+oZOWbjuhFdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvqqRRyD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fz7wgspj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 438D6606A31D;
-	Wed,  9 Dec 2026 10:25:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC4C606A689
+	for <rust-for-linux@vger.kernel.org>; Wed,  9 Dec 2026 11:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvqqRRyD
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7E2981F00936;
-	Wed,  9 Dec 2026 10:25:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fz7wgspj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CF021F0092B;
+	Wed,  9 Dec 2026 11:20:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796811924;
-	bh=Fxq+XChAFrmWAAOYIePPHlFGeQJVR2aIM4sbp/Kfp0s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NvqqRRyDzsN4t0TX0tTxKJ4suMSVwgdWUIGub7GH9tGZwmMPov7p/aEGDLwhgSUst
-	 IU1kCJGpSaTOwgp8HGsLls3TDSZq3+43XGfvPIch01rhgvvvhfzhuSyXbHFREMtz+J
-	 vouYHZYmUAW6qpd+jXXZQDbOdutqUCoAAqhdnd/7v9elZDHqP23cDvV6dK2ClrmyjT
-	 1ipeCSA/pS2Ij7xDTmxAr20pggFuaDKlkaLdv+NcJKP5/3QChriDB5nswsDtA/T+o1
-	 o5R1dRhss55HBlZXBlIIkDzz0RXpLV0ofRIvvKCTm8VG2SFRtUesQPzFIP3UOlX1aa
-	 JRPVTvAuu4MNQ==
-Date: Wed, 9 Dec 2026 11:25:21 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Priya Bala Govindasamy <pgovind2@uci.edu>
-Cc: m.wilczynski@samsung.com, fustini@kernel.org, guoren@kernel.org, 
-	wefu@redhat.com, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
-	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, 
-	tmgross@umich.edu, dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, 
-	acourbot@nvidia.com, work@onurozkan.dev, elle@weathered-steel.dev, 
-	linux-riscv@lists.infradead.org, linux-pwm@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	ardalan@uci.edu, zhiyunq@cs.ucr.edu, dzueck@uci.edu
-Subject: Re: [PATCH 1/1] rust: pwm: track the owner module when registering
- `Chip`
-Message-ID: <axksG7KySasz9PFB@monoceros>
-References: <cover.1793150685.git.pgovind2@uci.edu>
- <f9cf8f0d897f22888134b2b17f1b0f86bcda311a.1793150685.git.pgovind2@uci.edu>
+	s=k20260515; t=1796815208;
+	bh=h6uLUo72KdTSsxJZFJN1n3UA+FnXVx0XVbe+DXTOpBE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Fz7wgspjX93di3URlruXmVzj77wH7UDbFp2kqQTi8BAe0upCX7ALKIDSU+C2Y5yI8
+	 SDTfUsXf675xKHu9XSgBA3FukVgYLm1Rtn7bagxWWlQNTqmKdbAyMWNsaW9Ibp3jnq
+	 wLrq5v2LE6S+KRGzAcbf6SIvRjO/ByYb2QINZ4TOBBKj3HvW+4p8Zvpbt5+xOXa8/k
+	 8Vtuol7nxwkAPAwIsroaeSo9i5Py+d+S7T7izrhmgsWWyMOtDnMwRHVsVW61e+3hgM
+	 dVRcZQLvFDZxmU0QyXTCfJqUDjzHm9sqN7FWhyIRzEWFsxThxGHyRIGksTgD1K0zIW
+	 waDkA7RVXUDww==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: tomo@flapping.org
+Cc: a.hindborg@kernel.org,
+	acourbot@nvidia.com,
+	aliceryhl@google.com,
+	bjorn3_gh@protonmail.com,
+	boqun@kernel.org,
+	dakr@kernel.org,
+	daniel.almeida@collabora.com,
+	fujita.tomonori@gmail.com,
+	gary@garyguo.net,
+	jpoimboe@kernel.org,
+	lossin@kernel.org,
+	ojeda@kernel.org,
+	rust-for-linux@vger.kernel.org,
+	tamird@kernel.org,
+	tmgross@umich.edu,
+	work@onurozkan.dev
+Subject: Re: [PATCH v5] rust: compiler_builtins: Fix silent trap in prohibited intrinsics
+Date: Wed,  9 Dec 2026 12:19:57 +0100
+Message-ID: <20261209111957.15731-1-ojeda@kernel.org>
+In-Reply-To: <20261104231007.1240323-1-tomo@flapping.org>
+References: <20261104231007.1240323-1-tomo@flapping.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -63,66 +71,82 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="uywe5a5omj2r56kg"
-Content-Disposition: inline
-In-Reply-To: <f9cf8f0d897f22888134b2b17f1b0f86bcda311a.1793150685.git.pgovind2@uci.edu>
+Content-Transfer-Encoding: 8bit
 
+On Thu, 05 Nov 2026 08:10:07 +0900 FUJITA Tomonori <tomo@flapping.org> wrote:
+>
+> Move the stubs to a new small crate, core_builtins, where panic!() works
+> as usual. Add the name of each stub to the panic message, so the stubs
+> are no longer merged:
 
---uywe5a5omj2r56kg
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 1/1] rust: pwm: track the owner module when registering
- `Chip`
-MIME-Version: 1.0
+Looks fine -- I will need to add a diff like this which adds the crate
+to `rustdoc` and `rust-anaylzer` (and the `<...>`s avoid a warning):
 
-Hello,
+    diff --git a/rust/Makefile b/rust/Makefile
+    index a2750a816767..a777e7a2a43d 100644
+    --- a/rust/Makefile
+    +++ b/rust/Makefile
+    @@ -194,7 +194,8 @@ quiet_cmd_rustdoc = RUSTDOC $(if $(rustdoc_host),H, ) $<
+     # command-like flags to solve the issue. Meanwhile, we use the non-custom case
+     # and then retouch the generated files.
+     rustdoc: rustdoc-core rustdoc-macros rustdoc-compiler_builtins \
+    -    rustdoc-kernel rustdoc-pin_init rustdoc-zerocopy rustdoc-zerocopy_derive
+    +    rustdoc-core_builtins rustdoc-kernel rustdoc-pin_init rustdoc-zerocopy \
+    +    rustdoc-zerocopy_derive
+        $(Q)grep -Ehro '<a href="srctree/([^"]+)"' $(rustdoc_output) | \
+                cut -d'"' -f2 | cut -d/ -f2- | while read f; do \
+                        if [ ! -e "$(srctree)/$$f" ]; then \
+    @@ -252,6 +253,10 @@ rustdoc-compiler_builtins: private is-kernel-object := y
+     rustdoc-compiler_builtins: $(src)/compiler_builtins.rs rustdoc-core FORCE
+        +$(call if_changed,rustdoc)
 
-On Wed, Oct 28, 2026 at 10:28:40PM +0000, Priya Bala Govindasamy wrote:
-> `UnregisteredChip::register` calls the C function `__pwmchip_add`
-> to register a PWM chip with the PWM core.
-> `__pwmchip_add` documents that its `owner` argument is supposed to
-> be `THIS_MODULE`, but `UnregisteredChip::register` passes
-> `core::ptr::null_mut()`. This is acceptable for built-in drivers.
->=20
-> However, for loadable drivers, registering the chip with a null owner
-> prevents the PWM core from taking a reference to the owner module when
-> a PWM is requested or its character device is opened.
-> This means that the owner module can be unloaded while references to the
-> chip remain. This can lead to use-after-free and
-> kernel panic.
->=20
-> Fix this by marking PwmOps as a `#[vtable]` trait so each implementation
-> exposes its actual OwnerModule, then pass that to `__pwmchip_add()`.
->=20
-> Fixes: d8046cd50879 ("rust: pwm: Add complete abstraction layer")
-> Reported-by: Dylan Zueck <dzueck@uci.edu>
-> Assisted-by: LLM
-> Signed-off-by: Priya Bala Govindasamy <pgovind2@uci.edu>
+    +rustdoc-core_builtins: private is-kernel-object := y
+    +rustdoc-core_builtins: $(src)/core_builtins.rs rustdoc-core FORCE
+    +   +$(call if_changed,rustdoc)
+    +
+     rustdoc-zerocopy: private rustc_target_envs := $(zerocopy-envs)
+     rustdoc-zerocopy: private is-kernel-object := y
+     rustdoc-zerocopy: private rustc_target_flags = $(zerocopy-flags) \
+    diff --git a/rust/core_builtins.rs b/rust/core_builtins.rs
+    index 4ca92e69a7f3..5eaabff87601 100644
+    --- a/rust/core_builtins.rs
+    +++ b/rust/core_builtins.rs
+    @@ -12,8 +12,8 @@
+     //! The stubs are here and not in `compiler_builtins`, because the compiler
+     //! would otherwise decide to convert calls to [`panic!`] into
+     //! `core::intrinsics::abort`, i.e. a trap that would print no message -- please
+    -//! see https://github.com/rust-lang/rust/pull/122580 and
+    -//! https://github.com/rust-lang/rust/issues/165399.
+    +//! see <https://github.com/rust-lang/rust/pull/122580> and
+    +//! <https://github.com/rust-lang/rust/issues/165399>.
+     //!
+     //! The stubs are weakened in `rust/Makefile`. Otherwise, when `objtool` checks
+     //! `vmlinux.o` (e.g. with `CONFIG_X86_KERNEL_IBT`), it finds that the stubs do
+    diff --git a/scripts/generate_rust_analyzer.py b/scripts/generate_rust_analyzer.py
+    index dc1219736f77..5ec486d8e700 100755
+    --- a/scripts/generate_rust_analyzer.py
+    +++ b/scripts/generate_rust_analyzer.py
+    @@ -227,6 +227,12 @@ def generate_crates(
+             [core],
+         )
 
-I dropped the Assisted-by tag, added the review tags by Michal and Gary
-and applied this patch to
+    +    append_crate(
+    +        "core_builtins",
+    +        srctree / "rust" / "core_builtins.rs",
+    +        [core, compiler_builtins],
+    +    )
+    +
+         proc_macro2 = append_crate(
+             "proc_macro2",
+             srctree / "rust" / "proc-macro2" / "lib.rs",
 
-https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git pwm/for-=
-next
+I would also add a note to the commit message saying that, since commit
+73bdf8773de4 ("kbuild: rust: disable function merging unconditionally"),
+the stubs are not merged anymore.
 
-Thanks
-Uwe
+Does that sound OK?
 
---uywe5a5omj2r56kg
-Content-Type: application/pgp-signature; name="signature.asc"
+Thanks!
 
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsZLI0ACgkQj4D7WH0S
-/k4nKgf/R58gckG8ealOamjFqLeuZYyQbMbKoee03qi9U+Tj8ZAxrFSluPlqQ8gG
-NC9HmQ3Xqs/iJLXsKd4l8RpBEHxdHmJmdPeyWsfbkSiwpeHvLHs/vlCbaRP4DGek
-FL0hmd/TfVVX4u4BLemXlAsniocpSonukl8b5tyAWHSkj/mYVzt8Q8vvGUQVyT+7
-QLOOkjHhQ9dRvYdJUwd5fzU16jcDGgmCBgg/xJtO2YfU2n089EFxNnuE6B3LHKHM
-NXoeyOjBN4Fq2NHlthrKKSLh2sYSr6azdVfXLWCQLwfnZtwJUDDimIEbKN+lKSuO
-+7HMXUSYj/NNGzqa05jraYUmLKXplQ==
-=+Bq/
------END PGP SIGNATURE-----
-
---uywe5a5omj2r56kg--
+Cheers,
+Miguel
