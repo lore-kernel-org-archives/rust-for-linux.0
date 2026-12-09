@@ -1,75 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824301;
-	b=b8JCDW64J0Td3e7yBjAQM1R777cVw8KfFg8gibEm3RBlEayMdz6aOEzjH6dcDUvqwonf
-	 +6D2lK+48GSTH6Q223aGnlCyN4dyvbwVcyYdwfcicPj2wZNhQsCtiNZgLumw1+Qdeg4OW
-	 g1bX/UkxSWhWWCyH7uCMSjr9IDXDP+HjcYRrBJILfz9n8LXHYlgAtOaKf2kPexyB5WDMa
-	 mQjHUU1drqpouX6657XEEIVIeEKCBfxcjlgnub/rmNPYfo1WahrLAtgcZvmIUvL4q1F22
-	 G1gBEJXWCDpH7llqvTIFnws1wRSedaGkJ929pNYMmf5ehhxi2xBCNnLs7B3Yoy2TY8A==
+	t=1796825302;
+	b=Dob98eG+DmMgsWDxZY2Gv6jWTLDghSkmTlS+curj0nSRs82uB94a0mfiDxuesqBw3e10
+	 orRGzhnkfPvmBroKTVnFcqS28cq4iBDS/wwTc5Ns6mtD58/4kaY3eN7s+/GoPjyQduUep
+	 6yiyFK9piecJ7a2VefKeNp2fXPZCucko0WA74au41vU4vVN3a4/4HMODAG0KVicnYrewO
+	 Dz2kwYPdKCJYUAqKkN3kFNzlTqUYrBS7gnZlGoKH+MqqXhzC7AL0F5gI5OzCwQUjyWScK
+	 uxI/VjZbTTjTkCcBmmvD0mTvYvKzvFL/SLgR47hsNDRep8u25LdUHakW2N+ux7vkC9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824301;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9MgCZNOnUU6poXOF16JmRDLUBOpJ7RtnC8PIAEGGoF4=;
-	b=hOKvmJq4j+Yr1Y7HdpNctu9hjb026HyNN1VYlTgaCfiE4NLzIg1aed8AvtUJ1Hdk2em5
-	 4TCU3o+MYH5NaDXEjp6gaI6OIzSolVO3PPICWEuEBZzYs/Q29+Y9bAreC3y/qZeFsgVLS
-	 +ipZx4jbSoG16urrU6MKJ7ZVL7r+DLgxi7Xz4iER1weDJa4/BhqrEDr/zQdRxXTvVBLRw
-	 NiQcb00iwrQpj3qWRxgQio4I9bIKHPJNjUhYGrrvOqdHwnedXwfbM+s8OqblF08jKWFS0
-	 lRzHbB60oBw8SNq++RTLKUZHPIDuBNA/Mep4l3ViOguwQxto5cMRJHaEaR0MmYWPQOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825302;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=UJhh5CwK6pmGQrw2aetfsU3M9PQ32fDsB3oJUqwBudk=;
+	b=nZUSifQwwC/hPI8Jk8Vge0WwjkRMLNMOf9bd2JI9DtJDlulblb92KGrbcBjUsGlBQB8z
+	 ebaHyOf4glOyVEUm+rFjx/Ecv64bUXx3uwj5O50IQH0Tyj1szad79iCObwE6rK9pnCsx9
+	 bpisZQcmcyRLJej9EuPTicNnxKw9dU9vY4vPNVcz+oa3UczzcXEjmWjOHuUNintvRhEDT
+	 1bycuA6hpRu95+i6a3BIFRVZFk3HydGOWMel62NUlzIdW4UW0zTcTCU93hTN1N+Mg74if
+	 90S6OKnCf8sG3vc5c6ERC3zHK5DlGK/JhbUuEuEY+SL+MBIDb3Qoo1/3XEr8Zh9I4vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHH7X1ft;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Nhx2gZQU;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F35606A335
-	for <rust-for-linux@vger.kernel.org>; Wed,  9 Dec 2026 13:51:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA248606A338
+	for <rust-for-linux@vger.kernel.org>; Wed,  9 Dec 2026 14:08:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA248606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHH7X1ft
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 881261F00936;
-	Wed,  9 Dec 2026 13:51:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796824300;
-	bh=9MgCZNOnUU6poXOF16JmRDLUBOpJ7RtnC8PIAEGGoF4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oHH7X1ftlMWdpmJXQs7B8494+q01eQc982WHMV51jb8LjeVdSwGOOJuXlgSyai6Xl
-	 9IrGZAGkLbyymGbrtv+Li22H2+phPD7uvHdWTHkavRA4kFQHcG2NVDPhbeyA7sfZJL
-	 ITk5HAj8rGqgLhtQCTYk936dmuCRfnBk/SaTpImR0ghO2Rz/KQLUSgxGGQqqXgwb5D
-	 SfXYhh8CNJjGEZyGW1MprMF2//OItuAznTZQ4mM3rGKB5+QNtckYMrtSO1mOi/EGUh
-	 qGmN/8vE+8L5FF6VXg5rcgcvTCohAbd8yor7Hx+LUBUkUR3XywHSBtxRYgE7JLXid4
-	 L1lp8ZuA5lurg==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 181F2198004A;
-	Wed,  9 Dec 2026 08:51:38 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-01.internal (MEProxy); Wed, 09 Dec 2026 08:51:38 -0500
-X-ME-Sender: <xms:6VwZa9769XTNlKJJGrp4qKZwGZXRQh1uZd9GQ5ROf5C9rrdZ7cEBPg>
-    <xme:6VwZa1RZ_Bvm4Vz4cF4ivt_MY5boFPdWbZIti2JSUbriAj2DfuTuoGDJ2v14qBch0
-    -aQXXILVS_3yjQ4gRz-_drMBVGtFZ3AmWGhbrYQ0ooLcomNquF91swE>
-X-ME-Received: <xmr:6VwZa6kg6oASmPkjUy6mB5Ftrdg9CmXmq_vbcMuM3sukQkKUp742R76DH2gsowKUBt6L-A>
-X-ME-Proxy-Cause: dmFkZTGsqs+h+6Q+8bsxXFNPv1tO3pxeHrSB8Czn+P5YHfYjhsX/bmkUVitH2N4O7E+yo5
-    RB1oShChiMPSc1bc9+zfCZPv/d1posvqQhtzSpl/jrKL+HetON8bi+hqoP8+PQEv0bKi0t
-    meA5h3wPtEnSXDoGrtj4Ed8QAK5iEiy6jhACGtcOsR6/SRmYZsDsB9OM0ZoVIFOAb9kCz4
-    ZgJBFz+ZCfZgkb6dgqcVlcaJUjJajQP7x/2AbB6OM4uabK1N4zoogHHj1jlgIeGDavtT+1
-    KkQ2F3B4eQDB8jORUD5MPP8pYShHDkQAYNcg//WzyHU7LXDx0K2u+CkEpQRqOsWFQO6dHI
-    97Ap9hoq4gZmDL3nUFs4stiIyYZwWTfP/rc6oTRMHvayozl5jqxKtpDjtH9/hbZGsJY29u
-    CnVFnQmcLoF2kMrcPzFOdybBurOhw3V3/u3GYDdHX4a7iryGCSVSCkD7/2s/U6cnqg9an/
-    a1pFpMmlZj9n5bN7d8qVRVASfrMwvxrLbkdkutNum3ATQA+cH1xBBSxricchJ4a+8o50JW
-    eftv4LgGOnstK8XDBv1AX6PHDYYUHRYGvY7jD7urT4ghQesmjEPf8MvW+CpElC1t2heNUJ
-    jqer7rk6dIDZSiyT1djuEG5kjSeYfQiTYcY3rFMCAI2qxj66NjQbIO2Xh2Yw
-X-ME-Proxy: <xmx:6lwZaxTiOgKu5pKKtgnnPZSlNbCa5McmyFbE2vRhgjzm34PBHqxmyA>
-    <xmx:6lwZa5s_yzCn87_9fIuzRxnNKC-S6FQaowitUPOutX0l1e2gMgIG_Q>
-    <xmx:6lwZay7KPaKZxA_oTBvldLLJb2ZeXBC7JLGXsZz3ZgLImfM7uaUiqQ>
-    <xmx:6lwZa8jZPz8Vt68r83oBUqKwKcYvoALWwEZ0KS9xOaphbmsSZripBw>
-    <xmx:6lwZa8k5y9ZulWhTmwQTVRnWjyrkW0xPJtSL5NxjSF21jxpq2XA2TXo5>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 08:51:35 -0500 (EST)
-Message-ID: <a26be5ed-61ef-41ee-aab4-b789b8ceacaf@kernel.org>
-Date: Wed, 9 Dec 2026 14:51:34 +0100
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Nhx2gZQU
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a3c08d6928so1358791c88.0
+        for <rust-for-linux@vger.kernel.org>; Wed, 09 Dec 2026 06:08:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796825301; x=1797430101; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UJhh5CwK6pmGQrw2aetfsU3M9PQ32fDsB3oJUqwBudk=;
+        b=Nhx2gZQUFcgGZfQ5sbYa/ZeVAYWyxNQkPQUu9CN2pruUkzdqwaF0JACzViEr9Jagpd
+         pEu1ficYzOzN668iOR0ydaLfrguQUQ6C/EtREf171IsMmSHtn1nRnwyKYNbD/MhpHR7Z
+         AzfLx78fNTeAeu/xjU19i6rk0zdQi0qgCwILcjiZ320YnViLiXbazZ5Kb4GyOnHx0iEX
+         65tmQzONAqcb5t/q1U7P7vqvhTyuXNw8Z94ILeTTlSBlyHW/Ho23E0KPYhNQtCOFW6s1
+         JM9L/jdwnNVqdnP/yFNVVHDWTzc5kTckqvSSnmi3t6EsmVf3cnW8TgXU/J7Oi+LFvY5d
+         ns1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796825301; x=1797430101;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UJhh5CwK6pmGQrw2aetfsU3M9PQ32fDsB3oJUqwBudk=;
+        b=JKctxoncDBKW8LyzNpq1F46UZxrGU00b+2P2rQPdtvlN1VGnzyiKiexLMNG1+hkNrX
+         nL8nk8OvRN2bQoSM1fb9afH2qLJCX3pffGbAnin+Se5mJ9o5NbTQeovZp4uA4q9V4HQx
+         DZwbVUMn1KSX6s7GTZ/aipu2UXNyes/uiZdXfTRHlYgWuDcqIbH7dJ0jc+t/WYSAhain
+         dkykTl9lccKCoyoGUBpWCjTHJE/9OCGZC1aQCVgxYHZEqEoeZqwRItaryZtRqFUdP5GZ
+         vazo666c5Q8hMeI4m5InD9Y9mJ/Dt9AbWr9yYXIO6rGsfSqwNES7opc2AERUBLxmP31B
+         V4QQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwszZGL4DZr4LR1rR0N/iwcxpBAYGAgCHehkrsH6WmPyNfwxrOn2+B5mTsMt3mxRoa0xrTHS2u4XCLWzb0hg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHrZfDwz/xt7gaCCggYNpp1FRGL577kA/YmxQBapVx1MiImN9HB
+	djBnIjV2yRXOYhWORJyyrnDlfyKF1m8lDw+UIhFbAzu9WAL8V4FhQsB5s9Ob994lPzc=
+X-Gm-Gg: AZFdTZekdD6RvlGc41X6l8zvMCSh+s+VJ8Uo/rTkZp/V3nCejH680tCXHIbh9QDpMxJ
+	e0mZaGdCUEn/XvpVkeiVo05C7FOxxhr8AZG0cjivnzL1R2lwWiXE4H3Lyaq3UwZez8f3u72q4w1
+	Odk26okbLS6xWf+8ZIyXxsW+zsEO9wqyLdz1hfmvNF7inUydiZLC/bVZnkMqvm4MXxRpoGJm1AJ
+	5dqtHdQrRE+/YgZVkXd2fa7fnXmlA/ZJazGfDI4m+vkqFER0I20XpZ7WvRKh6uFGX6+hJ1MbJoP
+	azDpefirYE4aoDGYf8eMZbHEbHO8uOs0MmVYwVOSxqrmsYLJJOHxoVqJsN6x/4PQrvmOgvfA44V
+	gA9TqZnpH7iQeS6qNGC69covtbhOW63zKWP7tnRmK6NG5VxS5l5CVQ9P410vM5mXkjM/If6jCwe
+	/0XuRYAblQZDj9oNYnqMFEgokRUUW61w2oId8cFrM3MbmtBvjBXkTtZWcVv6RcZciLiq7rlXvaD
+	lgHWdseKte1QN4dNLDj0AqYIaNAqqMIAfcAIp1p1ze1KqSeUExSRMeg490JgdZRB+T6v8R2zuL2
+	oHCn+Dv6g0wW6HUYDDe3uut2fkSMx02tORBuPtUgGjk4DPZozmN4U7v3IIBCdhtZmE2N80jJ4Xu
+	dzoonvo/uvkmEthbNbfObqFXQhBCS8w43YgDjSOHWJ+1S7m5V
+X-Received: by 2002:a05:693c:4144:10b0:387:2ecc:c5bc with SMTP id 5a478bee46e88-389bc6667c2mr2874950eec.41.1796825300663;
+        Wed, 09 Dec 2026 06:08:20 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befa229dsm10142834eec.17.2026.12.09.06.08.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:08:20 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Andreas Hindborg <a.hindborg@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Akari Tsuyukusa <akkun11.open@gmail.com>
+Cc: linux-block@vger.kernel.org, rust-for-linux@vger.kernel.org
+In-Reply-To: <20261209122150.62736-1-akkun11.open@gmail.com>
+References: <20261209122150.62736-1-akkun11.open@gmail.com>
+Subject: Re: [PATCH] rnull: Add license header to Makefile
+Message-Id: <179682529985.9295.18014185307804419852.b4-ty@b4>
+Date: Wed, 09 Dec 2026 07:08:19 -0700
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -79,43 +98,29 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] rust: const_eval: add `#[const_only]` attribute
-To: Gary Guo <gary@garyguo.net>
-Cc: Eliot Courtney <ecourtney@nvidia.com>, Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-References: <20261203-cv-v3-0-bf8bfa2593cf@garyguo.net>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261203-cv-v3-0-bf8bfa2593cf@garyguo.net>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On 12/3/26 7:24 PM, Gary Guo wrote:
-> We have a lot of helper const functions which are intended to be used
-> during const evaluation only and runtime calls should not be generated. Add
-> a macro to denote this explicitly.
-> 
-> This is similar to C++'s consteval keyword; however, I did not use
-> `consteval` as the name of the attribute as it fails to capture that
-> annotated functions *must only* be used in const evaluation. My preferred
-> name for this attribute is actually `#[const_eval_only]` but after sampling
-> people's opinion on the attribute, it was settled that `#[const_only]` is
-> the name that most people are okay with.
-> 
-> I refactored build_error.rs to const_eval_select.rs to make it generic
-> enough for any functions that we prefer different behaviour between const
-> eval and runtime. The rust/Makefile changes are generated by Gemini 4 Neon
-> and I have validated it.
-> 
-> Signed-off-by: Gary Guo <gary@garyguo.net>
-That's great!
 
-Acked-by: Danilo Krummrich <dakr@kernel.org>
+On Wed, 09 Dec 2026 21:21:50 +0900, Akari Tsuyukusa wrote:
+> Commit edd8650691c3 ("rnull: move driver to separate directory") split
+> the rnull driver into its own directory, but the license header in the
+> Makefile was forgotten, leaving an empty first line.
+> 
+> Add the GPL-2.0 license header inherited from drivers/block/Makefile.
+> 
+> 
+> [...]
+
+Applied, thanks!
+
+[1/1] rnull: Add license header to Makefile
+      commit: 4fdf834ac7d24d6f10d3622ab8fd4b1020fca2fa
+
+Best regards,
+-- 
+Jens Axboe
+
+
+
