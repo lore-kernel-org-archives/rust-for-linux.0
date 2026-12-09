@@ -1,65 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820811;
-	b=2Knx+vYKqvvon+FHfaxsQWJEgUxKLT/s5KuvfhN3D2ro4OaxNtKHZq5TZyEvVQuRYZJz
-	 6ObH7CyH3m0VCEkU2L4o2vskFJcrgqgCr6H1KI9mOQ/Crs/+yQL0gxtWN1HVVjx2r8p96
-	 JbtRUv/7S3Ps0G3p6elE6e1+irY79v1Lj+sKz714GWMoTiu3deo/zVnjh+KWUATSDUGsS
-	 7u/jZH9NXdAKc2ytDYCNW2IDxPmRauQHd5PXW5ZcZLJynbjjor7GRqmpOJrSTx4ompEaS
-	 PKK2LYLDf6OXMPk9IeiodEHj3E8B8HNnjqbfyROilq25CRX8GVx4kgKJIIPaeN5Csmg==
+	t=1796821100;
+	b=ZJmyYPdQu6rz8rOuL6LgIAZO+ktt4xMaOLvH9rfiXlmmpg2TeyKXVAlXaxxPtcC3Qgq2
+	 21REdcG0I3vCwnwVeHvUNeBRcdwKIljIed8W83MNsilB34Ihizo/iJrWIsvffn6ABIOaC
+	 qgOCUPTX2rEU7SDDkUnE8557hCB6JDPS8sIYLpslK3mFThw9WYa23Jp3c8RmnqaZxHsGx
+	 AX2ZKh1wmFUrM0O24w/mWzF1yRSBNf2s6amN1jPlR0Fps+6STYdyQGO9nOKtpWq3QbD/N
+	 0xIMBoxCSLJfiJyoZuD/1MocIW4TQ+QGCWGgNxMdYDGJhy/dOrAnYXccYLTjf7RZ6GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821100;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=4vcFHbdVLSBHvQWkNdGAAm/CyCjU5T61vOk3JiwLVrY=;
-	b=rUcK8BVLVX4HE227lDvkXUx689T1xe0I7XJonPBBY6fcUk3Z9UHuiJTCUnhc9xMcCCpV
-	 jQIIa9N+s64gEeYyL8ySCqUt9Eiv0RWVh45rpevO7gKh9V7NM+BIRhcnNLwPQW5Vv+3wZ
-	 V2nDq7tTNdWpHNclYZzHjiRCSlyZ3kmQbWSbTsMKDL6T/aAMTQYt/3N8HUHXTPiTHguNG
-	 3Tcd/cSleWv9iK8vDX1cqdhahXxfcmzNxcAPGtnnUW8xTYNnJ7Q040UOWVdeMCLBcy3IW
-	 55GIBgkeqhMchnvGk4h/By+G9chikywVa8aPoLdNucGELRMdc1M/fmvxcTH3jVM3rDQ==
+	bh=dc8sb/xOElCtT08S3MyVDgIkDwRReJQGGKhnO2wDfI8=;
+	b=BQRkPCN7ESlyA9c3alqAJBB7kIlARs3monq/hyF6xXbYpTbWme9GpwOwE5Vday6aMFoh
+	 1RhZoYy1mdBKE5/vLiDNhaAGtfUR61flOCOLO8d4A2bRDClNz0aEaVoG1UCJkUKL4brXV
+	 gub68LXd6D3r32EhEp0X1U+CprWFMHD3QazD3y6BdPuPRaU55c0HPJG39nJsaW+DJA0mh
+	 ydVsMP3/WBpVjNcZNXItuMkYYFUy1+WDZU18urr6caNrR/zrlUsYDZ6k9ARiUG0eixUjU
+	 Qbbs0ItfWBXleFfBOi4eM+j2AODI/q5WIKeqx8GokgF9C8/pj0PypE8WH8ZAw2cfX+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvZydhqW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kjw573Sq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF4E5606A68B;
-	Wed,  9 Dec 2026 12:53:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AEE606A31D;
+	Wed,  9 Dec 2026 12:58:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvZydhqW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45D051F0092B;
-	Wed,  9 Dec 2026 12:53:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kjw573Sq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E27A1F00936;
+	Wed,  9 Dec 2026 12:58:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796820811;
-	bh=4vcFHbdVLSBHvQWkNdGAAm/CyCjU5T61vOk3JiwLVrY=;
+	s=k20260515; t=1796821099;
+	bh=dc8sb/xOElCtT08S3MyVDgIkDwRReJQGGKhnO2wDfI8=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=UvZydhqWegEmGyDrdrfZVsjVUDDV/3y+ar/67Z7FNSkjzm/1Ws4mQF4KTZ2BBOpmt
-	 CLKVBHv2uJf6zb0pp05iV2nQuoMLyJuM2nJ+2ZJ5Ctp88Gil9nihKRwoNNhWaQkeU4
-	 61Q3foy6NSxiUAH85/Iy8okE7qGebYrC1KozVQM0iNfu87MXGuklY975wX9M0sSWRP
-	 UIfSGF1d+i8buhBlzxd7UjmxPR1gvC6f0NwIKOfuBQLGfnR1bXTACVV8OChfkcsMVz
-	 ztilJ6fzT2rAUp48dsmmOiwWArACw3GdhIRsmilowmgVYM/XKo5M6n07RQRyCiK4/3
-	 SJZPfF7egWOMA==
+	b=Kjw573SqKpdibNQbYMVzPj6Bl6gfdVIPuoBUZxVZNLwI0QBugFkH3iUvNJClCHN57
+	 6wIze547hghVBLVawz1AtkeEHdd0cSNPia96DPi5p8vV3UCibcH8GVY6me+cnFdiez
+	 KmcUlIqvT75ghvTBF4o+KWoAhLfJ4ncB0t2+ETiGnplRCb1lcY8i5PjA3KXjqPCpis
+	 0f9Bykgf4ObvnXSFsGkUw/f1tzQazMc48JfjRCeILKe3A5h2f2IIPVaZiTUzzCpGfH
+	 ph3lNnJmLIIARDCp9fta5XVOeP09mGpf570gbLbZh0WlvkyjZzxZjW6dhHNcFfCEKW
+	 GYaqn61wK2Jkg==
 From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Shengqiang Zeng <poilandgginchi@gmail.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo
- <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?= Roy Baron
- <bjorn3_gh@protonmail.com>, Benno
- Lossin <lossin@kernel.org>, Alice
- Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Danilo
- Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
- rust-for-linux@vger.kernel.org, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill
- Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- llvm@lists.linux.dev, Breno Leitao <leitao@debian.org>,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2] rust: configfs: set the module owner of attributes
-In-Reply-To: <20261208-emailbox-review-0007-v2-1-8ac544606229@gmail.com>
-References: <ktlgQTyMETHcLF2G77XpvOK1w4FZ3xNXEt2YfTItCS5UzC76ZzZAbpnmIN3Dxqrt3Ehz95RBpdc2b4BP9r6jgw==@protonmail.internalid>
- <20261208-emailbox-review-0007-v2-1-8ac544606229@gmail.com>
-Date: Wed, 09 Dec 2026 13:53:16 +0100
-Message-ID: <87zeue4nur.fsf@t14s.mail-host-address-is-not-set>
+To: Akari Tsuyukusa <akkun11.open@gmail.com>, Boqun Feng <boqun@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org, rust-for-linux@vger.kernel.org, Akari
+ Tsuyukusa <akkun11.open@gmail.com>
+Subject: Re: [PATCH] rnull: Add license header to Makefile
+In-Reply-To: <20261209122150.62736-1-akkun11.open@gmail.com>
+References: <QtOr9dFcJTLI6JmzWArD6d5oTm7Le8W06g2Et-U6wiVjHV8ZFB4kqxUrdE3Hsxm1DbHeMwi35JtgVZU2tWt3eQ==@protonmail.internalid>
+ <20261209122150.62736-1-akkun11.open@gmail.com>
+Date: Wed, 09 Dec 2026 13:58:10 +0100
+Message-ID: <87wlpi4nml.fsf@t14s.mail-host-address-is-not-set>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -71,34 +61,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-"Shengqiang Zeng" <poilandgginchi@gmail.com> writes:
+"Akari Tsuyukusa" <akkun11.open@gmail.com> writes:
 
-> Attribute::new() initializes ca_owner to NULL. configfs uses this
-> field to pin the module when an attribute file is opened and releases
-> the reference when the file is closed. Leaving the owner unset lets
-> the module unload while one of its attribute files is still open.
+> Commit edd8650691c3 ("rnull: move driver to separate directory") split
+> the rnull driver into its own directory, but the license header in the
+> Makefile was forgotten, leaving an empty first line.
 >
-> This also affects attributes on a subsystem's root group, where no
-> user-created child group holds a separate module reference. With the
-> Rust configfs sample on x86_64 QEMU, opening the root message attribute
-> leaves the module reference count at zero, and rmmod succeeds with the
-> file descriptor open. After this change the count rises to one,
-> rmmod fails while the file is open, and unloading succeeds after close.
+> Add the GPL-2.0 license header inherited from drivers/block/Makefile.
 >
-> Pass the module owner from configfs_attrs! to Attribute::new(), matching
-> CONFIGFS_ATTR(). Update the expanded macro example for the new argument.
->
-> Fixes: 446cafc295bf ("rust: configfs: introduce rust support for configfs")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+> Signed-off-by: Akari Tsuyukusa <akkun11.open@gmail.com>
 
-This looks good to me, I think we can still make it for
-v7.5-rc1. Applied:
+Looks good to me.
 
-[1/1] rust: configfs: set the module owner of attributes
-      commit: 27d799e9ff9adcb86c505c819202190f856abeb7
+Acked-by: Andreas Hindborg <a.hindborg@kernel.org>
+
+@Jens can you pick this up at some point?
 
 Best regards,
 Andreas Hindborg
-
 
