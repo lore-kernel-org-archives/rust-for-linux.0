@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833877;
-	b=kkD8kyzJ0kAe9qsfnZ8gZqX3ygFL5G0xEAjCblIsWU+VG0xaBoOpuqD7P+I2gMJtb1Jv
-	 rZK4qkDYBSAB2UxEobI39S5X9oeJPMzb7+YSnltIWopXnmvF4xeKAjpUdBQ7jxQufcNyf
-	 22aAVO+OL/QW2B/yTUb//2ArG9x10XUXpJAntXu+bDI9NLUHY+BGZWUGa1aqCYypsXnm9
-	 xng+j7uZvt+68W1dqDnh2CLmpKcI3KsLJHiVP64cq+trXGkE4uiDk18nIFRuEaljC9ZeT
-	 PQ7nnZVLbQG14OcncNkcfeEEUA/fw2kYR5x8ADeMp0YOCR/PAjfVDRpM13gcpWC7Buw==
+	t=1796833881;
+	b=wtCSpzwFgeCWkFhrz/GMm5TWaInNy0DczdCIOYNGzd0AjZu1ufsZIUYh47Dje3z0n9Zt
+	 Nrb/UI3YgqLe2XftGzh3ExTDZOZO0QPdk4A59zmKlD2vJGWyVTX9A0ntxxoN5hfjhyTGZ
+	 ZLYxzHSE4QP4kwZ338nisohL37smHUs6l2sX+rq7QN5/Q+9NBC/Avnt9C18Mp+iY5/XOW
+	 RXSKt2o2D3xSjdS+IVCGBVKOzSdb2O5SVIfKdQakFy5KqIXMHUgU07ERrqOCUIx7n3Rot
+	 AS9QivHXjY152h9fY2zylP/QtZk54LM5dJ6F/B6WOKT0KPGY1auftpoJJlRCgNBGCaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796833881;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=EoR672WBB5f3IfNXvkoTvE7Vrn8EfJbxDnLrQAFP5Kc=;
-	b=hO/b5acL03escbYweCw/Ky7O03qVUO+CNgvwdpHGbzpp68SOfeP5TwkzfIo6pKmHy6aS
-	 uHyCX/8G/0YYdJ5zFrUAM4oli+Z2yqsuLvFkQUk9W7/H9ZhIGXOOZD8Ybj0WEKRXU5Muv
-	 CDehug91HIp5DqfRvRi9r8GbuxK53b4ZGFRkYchN0foQWZxp6VG63LcJAEq1vWKkj6+Ek
-	 8uXg1lHK9peLroHsuYXxZlrhGcXMpHIjnBn0Ie2jsiUaj9MMSPrD1gWnoFf5D1yT8xUUH
-	 Mufyz5IbrHZsSgUzJgycPchEfiKTyGOco/7UBt7iPMZI7OXoAVjhKKpVsCV4mD7fSgw==
+	bh=oISixz3wkJqnoPzZNah+gN0mQQhrO4Gh0uxonv65b5o=;
+	b=2tg5WkDFHKSZNMUWyoacRcFGD9Iom1a7nsO9nDEPY/PqN7O41muYqk80WthFJ1mphjaZ
+	 2zOXzmv3bdj1es6Ew9k6xh8JPRMOIyLrMTtX/+eTwM2N2pBCAcCmG+gFPxqHP5id8ncK1
+	 K2yw6BkTCrsav4d4APjlq3MfbDP+WG2VLg4zzKkZ36n7c9pDolRmUf13EvlpAMJsh318u
+	 AOf7C0qDCu8XDQh57RwhPNj1d8+YcJXCGwq8cPQzzjHxxoF9CBjwqaM+i7xY2yXkf0Bgb
+	 fhxTiLCNwS9RuS4Qupvd86ArQP9xPjY5igYbpB+p2xVXaG1SZtNMKYFgGf+elGx5ChQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eavaMOh7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTKMQY+J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A58A606A330
-	for <rust-for-linux@vger.kernel.org>; Wed,  9 Dec 2026 16:31:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B05606A33A
+	for <rust-for-linux@vger.kernel.org>; Wed,  9 Dec 2026 16:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eavaMOh7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99D531F00A17;
-	Wed,  9 Dec 2026 16:31:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTKMQY+J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1C11F00A1E;
+	Wed,  9 Dec 2026 16:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796833877;
-	bh=EoR672WBB5f3IfNXvkoTvE7Vrn8EfJbxDnLrQAFP5Kc=;
+	s=k20260515; t=1796833880;
+	bh=oISixz3wkJqnoPzZNah+gN0mQQhrO4Gh0uxonv65b5o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eavaMOh7WPxDVSkQFCY8+Ts3paE7OqfduxM9dyDA6TAIrlrEVY32pZaaPH07rlhXL
-	 IZlAWWGRCvghs4+8qrepSlinG3qbIg9yCQA1hwp3ZeLnO68WN/xhg7bvZ7cKfkh8io
-	 DtTHsbcq5tzatXt1kEJW56CYGccDAPB98rT3z3m7fAWevRwDes2supstqEB+Lm+T6H
-	 7k63dAuUf0HPgt5Yr09fXTCEo6EnXXXBaltSbORskhf5agjZIyg8I4PPi+0KfQWZ10
-	 YH9d2iKescu3s+qnvOzlMui2Q0bE/jtLnMlXKAnQdHvcLgYUWp0HTHQ1C6nac4mkpa
-	 DBp65ide2wyXA==
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 08925F4006C;
-	Wed,  9 Dec 2026 11:31:16 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 11:31:16 -0500
-X-ME-Sender: <xms:VIIZa_-o7cf_miQwlwjuR1OHQOV-5PZAgpefFxXCZ8tUXfDSOHAllQ>
-    <xme:VIIZazkZxa1R8kCqI895mcA8RT9KVztNUO1kynOqNhN4seuu-wrRS8UHJF3TlSSHP
-    F7gAti14-CdnmF6WOoU3holtdC_6VXi_MGECUVy1aFfOcquqXmPrg>
-X-ME-Received: <xmr:VIIZa8ZS1HN9ioXfn2qfrqAj_7wLRK7NldQI_3-b-gBRZ3AKQb62fOqHJDrwz8lbqIDGRyaJKTYNkLT0xlhM42yVeztFzwzf>
+	b=YTKMQY+JI1nnYD9ZJJT6CcQQUm3WkFVRdoN5NGdZASwkJU5QZtLhBU+FAwQaD+mEs
+	 Hv/Rn/HJWsV2IJtf1SoV8SSGF1XyIJt4SsW5BtUNLPdFWVNcE3REljP0vsfj0iIYbI
+	 tPlCjggiQHy5nnBs1CRR/XPhM/6Y2oryB0aEq7eHj4eTlpxKP3T8/cnskSvlhr2ttF
+	 LrY7hBkQUhUj5OUGyP22T0qeAcarZF05BJDxSxykqErJ1sRKsc2m5KO67XItUIXjmR
+	 K5fPW/t7rZ+CPJVtIQiF94lAj4NOYUFjcXjuydBtvhr6+bYHmb1YaPRbt493A5CxkI
+	 BlrMVo9aKctZQ==
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 7DF66F4006C;
+	Wed,  9 Dec 2026 11:31:19 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-07.internal (MEProxy); Wed, 09 Dec 2026 11:31:19 -0500
+X-ME-Sender: <xms:V4IZa_1MprTAVPT_uwHnUrVdyO0P9Qs3Bvw_d-SBn-M3BD9THi41jw>
+    <xme:V4IZa1rlxwkwqv9_6HsEk3OZx1_wjIg5DUbeR-WJmjEI0geuMJ9X7kvV5SlH6GIr5
+    VyVJMVlPxNzzvKuMTNG2p49F6eze1rsN2dncxVLCsr69ig9qTAXfkXE>
+X-ME-Received: <xmr:V4IZa_iNzld6uZk6dsK0n6me8cvffvXhXv5qoD8hN-4gN3O3lPB--ztevVGuvxPXcCq14MZXEjFG-i6eDlSLOKNyUsKbA2nW>
 X-ME-Proxy-Cause: dmFkZTGv+9p5TuBGwYgDs4QGHRQVNqwpqnS74UiUpoO9MdkF0mFfl1ODH47RSvIK9gh9+x
     +9BQw8BLvpscATBQvr6gT93tSEgekOtZpoAJ0xNBo7xoiMPj3t7spPakrVr3cufJDgXijK
     ZVmn2McjoBH84EKe44zKTEAESBd5+5A+3wVtQoN67ZGkOLn0PEBppN8T4abp8xNilHJ6lV
     iDcExcfFuUHWjwpIPsvk0OA1aMotWvFdMNgT4So0JT3SSnY3t7pdEou6BKEPOeXPbkx0bF
-    x9XkR0e40LL1k0BQ9rDm2Pq/sRwRD3S3jJ6Bkl7x7hgy8OucG6DU/f4K65O34ncR8b5JE9
-    9iREUOo7oIOZyFnO66ITTlOW3yY1fMP1JieMUKf5rmF4dKzUZyc+D9iGcm+OzLlZtAFNF+
-    EIvo+MsagoypDMwnSBkI8vlWoT3AIzaYzK+VAeYOpjEa0QYbz9IJn1zH7fByC+CXVTxR/n
-    Q214XRK0HritRi5Jt9fEMuL2KTS6+NcZxg/FPkdXB8i6bI0tGzCrFXiPG35gbI/E3GT/Zu
-    JQFy52V7umWLJERu8tioF2FDunnvpGvpcSu0LeZTbvhPi/wGKHRrF33BpmM2GP2ccbGIAn
-    zVrisXX9rLtky2YyafP44R1nJMbZ5lHRepHQ1z7+NIxmb5zZJFKqFS0zM0bg
-X-ME-Proxy: <xmx:VIIZazOqniqjWYVnUMZH_h9hPVm1_XTtdFsvROjMmjCLjN9rSTJ84g>
-    <xmx:VIIZa8eHArNjvSWLXx6LyMKzz5FwKrc2g9F3b6rGP0XQ0aeTcWGn3A>
-    <xmx:VIIZa5G1gLFpKP_lWvIdfbGS7wX7wx5-XYQRbTFOnVfh8nf7q3ympQ>
-    <xmx:VIIZa3vg_ydLvLf90UCA0iD9wO5tBzcagTFIAdM5ooprFzhWecszng>
-    <xmx:VIIZazpUBFfuszvCo-k-AFmFoI9ux_RzMTyt5Z_vdBlbX4sbYTcdBr6B>
+    x9XkR0e40LL1k0BQ9rDm2Pq/sRwRD3S3jJ6Bkl7x7hgy8OucG6DU/f4K65O34ncR8b5Ji0
+    wWBMF1HGO/uwSQB/j3XPJIgUF5VUmiDtOb+Fd4Y2caSMY5HEFSXYetfhmPiH9qvmNop5IQ
+    4K/i5TTs+tIawOy08nu4I8AFk4Uv4fIxuXkSuj7lY7ZuytTxDIPkdErNaD+PbJ9Mzrxks/
+    GIDku5e+bB4QMhXPI4BjPFxPO/SQHYqfedaqHmRDA8wMJHt1EHu4E6/DdKOa77a2nEsjqU
+    Vlodfa+uJKGvR5vyHECMqJ0B20xCMjf4KgcB3q8H0hryjd+aa26N2UCpCFUh5yJe1t4TVo
+    gmmE13iGsO+nWImjBOlnm63QsCpa499CE1ptK6SFaLfT+W/Rc92iMZgDizvg
+X-ME-Proxy: <xmx:V4IZaxmi0ppbCg_HQ1h8oz1u8ICvz1de5X5lB7MRLu54HfvKh15eaA>
+    <xmx:V4IZa4oCr1pX_8BUSHq-xPMaNoRxsd0OlfeycpGh10Om5EkWJ2jK1Q>
+    <xmx:V4IZa9JOiru6ZTtMHJmH2FOgs8vEoEKEgaFTVqn1NwleemGh-zDTMg>
+    <xmx:V4IZa0BXSFgRmVgnIBU8vOgV3iEewvk928bQcV1yp5My6TBeVw_eYA>
+    <xmx:V4IZa_7xllWw9hLsyOyyqpn3JtgV_2phTYiBg9mhvnppS5nRdOjcRQK8>
 Feedback-ID: i8dbe485b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 11:31:15 -0500 (EST)
+ 9 Dec 2026 11:31:18 -0500 (EST)
 From: Boqun Feng <boqun@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>
 Cc: "Ingo Molnar" <mingo@kernel.org>,
@@ -83,11 +83,11 @@ Cc: "Ingo Molnar" <mingo@kernel.org>,
 	"Danilo Krummrich" <dakr@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Benno Lossin <lossin@kernel.org>
-Subject: [PATCH 1/3] rust: sync: Export lock::do_unlocked()
-Date: Wed,  9 Dec 2026 08:30:57 -0800
-Message-ID: <20261209163059.79810-2-boqun@kernel.org>
+	Priya Bala Govindasamy <pgovind2@uci.edu>,
+	Dylan Zueck <dzueck@uci.edu>
+Subject: [PATCH 3/3] rust: sync: Make `GlobalLockedBy::as_ref` unavailable if T is not Sync
+Date: Wed,  9 Dec 2026 08:30:59 -0800
+Message-ID: <20261209163059.79810-4-boqun@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261209163059.79810-1-boqun@kernel.org>
 References: <20261209163059.79810-1-boqun@kernel.org>
@@ -102,56 +102,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Andreas Hindborg <a.hindborg@kernel.org>
+From: Priya Bala Govindasamy <pgovind2@uci.edu>
 
-Export lock::do_unlocked() publicly. Add documentation for the method.
+The `GlobalLockedBy::as_ref` method allows `&T` to be obtained from
+mutliple threads even if `T` is not Sync.
 
-Reviewed-by: Benno Lossin <lossin@kernel.org>
+This happens because `GlobalLockedBy<T, B>` is Sync if
+`LockedBy<T, B::item>` is Sync. `LockedBy<T, B>` is Sync if `T` is Send.
+Since there is no requirement that `T` also implements Sync, it is
+possible for multiple threads to simultaneously obtain references to a
+`GlobalLockedBy<T, B>` and then acquire `&T` through
+`GlobalLockedBy::as_ref`. This can lead to undefined behavior if `T` does
+not implement Sync.
+
+Note that a reference to `GlobalGuard<B>` is required as an argument to
+`GlobalLockedBy::as_ref`. Therefore, this issue requires that
+`GlobalGuard<B>` is `Sync` which happens if `B::item` is `Sync`
+(for example, ()).
+
+Fix this by adding a trait bound to `GlobalLockedBy::as_ref` requiring
+`T: Sync`.
+
+Fixes: 8eea62ff94f4 ("rust: sync: add global lock support")
+Reported-by: Dylan Zueck <dzueck@uci.edu>
+Assisted-by: LLM
+Signed-off-by: Priya Bala Govindasamy <pgovind2@uci.edu>
 Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 Signed-off-by: Boqun Feng <boqun@kernel.org>
-Link: https://patch.msgid.link/20260929-export-do-unlocked-v3-1-f7000684178f@kernel.org
+Link: https://patch.msgid.link/b3cd79f567b83712155bec1a32a0e1fe174e9b1a.1791594262.git.pgovind2@uci.edu
 ---
- rust/kernel/sync/lock.rs | 26 +++++++++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+ rust/kernel/sync/lock/global.rs | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/rust/kernel/sync/lock.rs b/rust/kernel/sync/lock.rs
-index 10b6b5e9b024..edfff9e10199 100644
---- a/rust/kernel/sync/lock.rs
-+++ b/rust/kernel/sync/lock.rs
-@@ -238,7 +238,31 @@ pub fn lock_ref(&self) -> &'a Lock<T, B> {
-         self.lock
+diff --git a/rust/kernel/sync/lock/global.rs b/rust/kernel/sync/lock/global.rs
+index ebb10521d8bd..76602d9719da 100644
+--- a/rust/kernel/sync/lock/global.rs
++++ b/rust/kernel/sync/lock/global.rs
+@@ -161,7 +161,10 @@ impl<T: ?Sized, B: GlobalLockBackend> GlobalLockedBy<T, B> {
+     /// Access the value immutably.
+     ///
+     /// The caller must prove shared access to the lock.
+-    pub fn as_ref<'a>(&'a self, _guard: &'a GlobalGuard<B>) -> &'a T {
++    pub fn as_ref<'a>(&'a self, _guard: &'a GlobalGuard<B>) -> &'a T
++    where
++        T: Sync,
++    {
+         // SAFETY: The lock is globally unique, so there can only be one guard.
+         unsafe { &*self.value.get() }
      }
- 
--    pub(crate) fn do_unlocked<U>(&mut self, cb: impl FnOnce() -> U) -> U {
-+    /// Temporarily unlock the lock to execute the given closure.
-+    ///
-+    /// This method unlocks the lock before calling the closure `cb`, and re-locks it afterwards.
-+    /// This is useful when you need to perform operations that are not allowed while holding
-+    /// certain locks, such as allocating memory (which is prohibited while holding a spinlock).
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// use kernel::new_spinlock;
-+    /// use pin_init::stack_pin_init;
-+    ///
-+    /// stack_pin_init!{
-+    ///     let lock = new_spinlock!(())
-+    /// }
-+    ///
-+    /// let mut guard = lock.lock();
-+    /// let mut buffer = KVec::new();
-+    /// // Temporarily unlock to allocate memory, which should not be done while holding a spinlock.
-+    /// guard.do_unlocked(|| {
-+    ///     buffer.push(5u32, GFP_KERNEL)
-+    /// })?;
-+    /// # Ok::<(), Error>(())
-+    /// ```
-+    pub fn do_unlocked<U>(&mut self, cb: impl FnOnce() -> U) -> U {
-         // SAFETY: The caller owns the lock, so it is safe to unlock it.
-         unsafe { B::unlock(self.lock.state.get(), &self.state) };
- 
 -- 
 2.54.0 (Apple Git-157)
 
