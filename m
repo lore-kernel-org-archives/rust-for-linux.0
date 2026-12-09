@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833879;
-	b=J4SAQC58Sz0Dm2Lm54UAIO+nB+Y5ukbnXPZ+LDs72OYAUe91brM0fvTWEI/sAzmvXl0F
-	 uVW72pR4K4mvF4CvqguhhBYvaP/Ri6ZB48DLn/9PBswMnFDr5S6I4ztm42rwlU247skUj
-	 d221I+up3OcRQJR5FKH69uh83fu606RPJtiTOEeiHUxVb8tqQRd92TKSrAFPAiD1YZ0Ua
-	 BufJUAIrODQcjvGXnGAMlV7WtUzPJXKGFh7LxRNPFwM0goBpDWR8IysH0bv4gyf4ohVDX
-	 O2PXCZZ10TPK0CTrjjuRSQ4OmJ5W8KbSfsA/UmGrwSop2YjdAoGg37hE/qMTw9y7cxA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833879;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xh5ezMhpuWeiKvdGTsbtaZ+QJLUyG/Wg1rBWIPccN90=;
-	b=sWesaNnhv0A39d8mAgKkF1nNiI8iUPvz/MXGs5fmGYNdCWLXvE2/9fCuxKwSF0jjkc1s
-	 9uXJtLlihZWjoyusEp/Tmwq/sfV7gnr1QZ3lsAPQFEwso1LOeXfYF9oiGYdRgm5sqaE0J
-	 4jmGKBfn3ls47je7WxRQ83N4ZhmVZyErLiwOG743/HgVL4YBG+QGKqa/LLuAVkE8rSzU3
-	 sASDMxlQFn0KH53JYDn2AbZ5tIoo+12QZOZZe889Va1KPlX9YYOuZ7uWjMWlEQofkaHHF
-	 mTLucIHPS+3POr2Wlp7ANYVcMuGeIG0VyNVdcqT9p5h/MinNwg659n2ADeCcHFmD9yw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcEC8qx6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796835658;
+	b=GiV6U0VzAaEzTqn6uSETE9r9Uina8V4wUR3hK3eHB5ErXSwKrQye6QcKpe0BfVTB/2ez
+	 BzdWn3xnL+TmCIl5TNyNcVRWwE99Le63KT+tfrglzjDM0O3auNkLAaqbGFeR+CM4xQSlk
+	 Bi7hK6gvSUx9Iv+foLgfppzh1uOzIQ/NuY+98u8P/EKu8CyYugB8Ierm18cUic5QkC8Jj
+	 2usUbH1PBZT9s3eKbrkDi98yWrcc6DhuVRrMAtHsYKlTbbDHA+d/1izgnY50S5Lez0ZuT
+	 Dr6DOPWSYUhzXAvgBTlHTkbF68F9mgW2sZXE7y0recMwxln/Ew7K1bFxHX/K86aTENg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835658;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YnPqpOOXr38wS9ZhgnbUs+7B6fApGifidw1OIYetyX4=;
+	b=MV+onslvPkajPlhB5G9Q88yPqu///pHUER3UxuYBhe3O1VW7DIcItZsu/9XrkvtBzfZL
+	 ItxFhJTc7JWEMcPU2fb4ZHcTRD1hvw2y5i5cFTmL4rO+C4/N8Qmn8XMW55opHF4Jt2CbK
+	 9T8v9Ny7PDaR0Hbk0MeXEelZhJ0R8N0jgCUzRnZd/ebsZ5wmwzfmfXPt+Q7mxczrNmOpa
+	 eJn3BF6Fg+XFzu/6a9gR7ubMezdVim0P2ogDHyxSwRMZH5C5I7wQkRsTPfnadu9s1ZqBj
+	 vG/NTsRDla0OhfVKTsWNj+7QeyH/NjgGKn6FiiiDtQaZl/Sdef17N/RFOL2Y3R+T8hA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJeQuoyd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B789606A330;
-	Wed,  9 Dec 2026 16:31:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FEA2606A33F
+	for <rust-for-linux@vger.kernel.org>; Wed,  9 Dec 2026 17:00:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FEA2606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcEC8qx6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5206D1F00A1B;
-	Wed,  9 Dec 2026 16:31:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796833879;
-	bh=xh5ezMhpuWeiKvdGTsbtaZ+QJLUyG/Wg1rBWIPccN90=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IcEC8qx6wRkstz1DZXERarlqKuHqbeRzRZ1Vv/74GlHPLPMp2NzAPuRtCKD5UMGxS
-	 YqtE/ZaxvowtLDLEeTWiN6oC5AlwVWzYmhTXoZPRqIPDElo5UBIIYpS8pI34jifOIG
-	 h9ijft3tEICJ56eCo73FllP9RP82a1BywdQahV6Tjosei5W9T+O7pCjLnt3yldlQdT
-	 e6k+eKupnX+XU5TsUD+Eo0Wgtb6xTmD7lUnHvSbSLk3kepoFkUcEp2vXarzSDzxvui
-	 f9i9Nw6K3AUllGJJgNKhQoxjEkZXjQzfeNnndXt8KuvDPwxkCWq48DlkQIe0HEfm8H
-	 bonXt6UerQ6PQ==
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfauth.phl.internal (Postfix) with ESMTP id B51BCF4006C;
-	Wed,  9 Dec 2026 11:31:17 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Wed, 09 Dec 2026 11:31:17 -0500
-X-ME-Sender: <xms:VYIZayXj-RQ6TjvEu_uk12fUqe58VQQZBGmYAT5FBRKTJnxg8l0djw>
-    <xme:VYIZa_hyzSg7RnpsSmffGNqUX1xFTWxVDcTYhMDLiQ9Ka39HDlUkYJ4kuE8QD7HBg
-    GB0MkNRpH1f0Qc2gPDs9HLkIb1dyZhFy4ltrmynjUdBGfdTPzsb96nn>
-X-ME-Received: <xmr:VYIZa2vJEeD4USHDDSGy1EtNy3jp5eZmJSgnCpRADxcFDJeiFBAeL8QSSGZYSZR2qsF2rBSWxEjqgrhSrJzZ8Has00d3Fw78>
-X-ME-Proxy-Cause: dmFkZTGv+9p5TuBGwYgDs4QGHRQVNqwpqnS74UiUpoO9MdkF0mFfl1ODH47RSvIK9gh9+x
-    +9BQw8BLvpscATBQvr6gT93tSEgekOtZpoAJ0xNBo7xoiMPj3t7spPakrVr3cufJDgXijK
-    ZVmn2McjoBH84EKe44zKTEAESBd5+5A+3wVtQoN67ZGkOLn0PEBppN8T4abp8xNilHJ6lV
-    iDcExcfFuUHWjwpIPsvk0OA1aMotWvFdMNgT4So0JT3SSnY3t7pdEou6BKEPOeXPbkx0bF
-    x9XkR0e40LL1k0BQ9rDm2Pq/sRwRD3S3jJ6Bkl7x7hgy8OucG6DU/f4K65O34ncR8b5JS8
-    n6khNHpWfQdTzSXIIP8vVjW5WcWqponqabcRYizLjw/n3eidTIwQtirVP5HzBq85u+xw74
-    rYvmL5xRxIToqIZZvJOzGu8sVabiqiNdC9vo5u66yu2bD+rDh2M/9R16gXc9dF8Ol6PBGz
-    ApfvQj761aNUiW+4S6cBAqzw6e674rL8uoPQ9MCoTDmv4hqHnTeAE5ApuntW6HocpheGnQ
-    /9RuGB7nkKg7ix42QXhV9v5D5Xhq8bUgNos6ItezmXRE4omosPQAfeJcHdVKEQ4e/s07SA
-    lC6KmawFAcBW1u+/ty1bDGkIDT2u9LAg5GXk/Edw0NKERFrJZrynCaqFvg0w
-X-ME-Proxy: <xmx:VYIZa3yurogVxasql9KDTKlUhkXZgP2Hyt07DTjHZbgcrZEYwvsVpw>
-    <xmx:VYIZazZVaT9xI7rDnMqhK-lxsUbnFCxBZAiZwx0XYM3akMG8sCNfhg>
-    <xmx:VYIZa-WKdE24WrK8wg-bMe4WzV3mfG585ZMIRKBpYevP40wfnfs35A>
-    <xmx:VYIZa8F9ZhPVDsrAIFKkzLWcG2851aodzXiwAEZVAyrmo79OEW7HOA>
-    <xmx:VYIZawDKMMbVuy3WY_N_jwpqj4tV9S89TzhK7bRJgyDrlJhtVOF-G0dP>
-Feedback-ID: i8dbe485b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 11:31:16 -0500 (EST)
-From: Boqun Feng <boqun@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: "Ingo Molnar" <mingo@kernel.org>,
-	"Will Deacon" <will@kernel.org>,
-	"Boqun Feng" <boqun@kernel.org>,
-	"Waiman Long" <longman@redhat.com>,
-	"Gary Guo" <gary@garyguo.net>,
-	"Alice Ryhl" <aliceryhl@google.com>,
-	"Lyude Paul" <lyude@redhat.com>,
-	"Daniel Almeida" <daniel.almeida@collabora.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	"Miguel Ojeda" <ojeda@kernel.org>,
-	"Danilo Krummrich" <dakr@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Leon Hwang <leon.hwang@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>
-Subject: [PATCH 2/3] selftests/bpf: Use the new NMI_BITS definition
-Date: Wed,  9 Dec 2026 08:30:58 -0800
-Message-ID: <20261209163059.79810-3-boqun@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261209163059.79810-1-boqun@kernel.org>
-References: <20261209163059.79810-1-boqun@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJeQuoyd
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c335ff4666so64086e87.2
+        for <rust-for-linux@vger.kernel.org>; Wed, 09 Dec 2026 09:00:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796835656; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LD7BR0VRdvP2KPmPTft34IqENuvT/ICkXfGE1kPsXtufDM4eUkkCTFSMlKkhD+bo9l
+         XP05tkYqyMWN4z8/Z/sSLlGnDL+97ibPz/UBMQFr68SSDJHxifo4EJW2n7KMvAi5qi/+
+         rmuFm3i6fJtVYay+Rkfe47QIQjbl+/PT7UubaHWHZcbtZFG7qahfAnSEzkR183CIAMqK
+         hDrCHcbg4VKNa3biNnT8AnudaCT4vNe87Xdm3EVyEBIKWcuithfSOtn+1PKXkoacpcJs
+         bxPWetbz1Z54PrlBu0mzGP3sWVtgU1mdLHQnvUAjXe2HhwFq+BdE9u9RRGAF7gZxWRT6
+         /Dgw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YnPqpOOXr38wS9ZhgnbUs+7B6fApGifidw1OIYetyX4=;
+        fh=odaTVNNg/x6QVqrlMk8FFaWp2Ah1oNwR8llcr/Fk0Ss=;
+        b=CI8D86FzPAdkGsEljaAWqcnmJhEAjCqK98a3FoE6LsIVeHKHPOK1nEk/4CA5myGnVO
+         vs1PSjmf7RMTGxNEB4uvMPZvL1b9zmy6FAY29UWQrvzxlAbamrJKF2jEa7gLVWTiS8cD
+         NwI6h7nMxQyFD0oYOhmdqqrhlkQy7XzJK5HFSs0uJND+A5Zx1QbXBqCnLoB2fbbeJPoi
+         GDsgQzo8uJR7pkgKuRElEUVSRy2AfYGTqqPxgODAExaZW9duy0jmUjCQA34h0EeZFS88
+         1dh2EH5b/WC0Y4AlKwdQc/DaXyAaHtr+FQP6fodsPLC9AvBdNdgWgJrUJ2JPdhlV7oKn
+         cxTA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796835656; x=1797440456; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YnPqpOOXr38wS9ZhgnbUs+7B6fApGifidw1OIYetyX4=;
+        b=PJeQuoyd+psF9gPNjj5ypfVXBwv3Zo/0Fx7h7n82awkQBiVwfk2RkFHh/kP3dHJzig
+         jd8MmkB0QMJ6rl8nnrY4KP3aX7h9ZjCUXBctDleyEFwRfaSLdExk8pTONb5k8VGVQ13i
+         2oc9n+536tM3VskZOcv6CO2GoiSfUSni8v57MexMkYW3sR7kbd4rT+liax0NqGah4In9
+         8y+vkbyZHDUux9EE8W5nXGzq/LVUpqGNzDPIH6q7TqmoP0Dcw8hC5J6z5KlJU5PNURJf
+         NB1mEObg3EV6ONRwvP6ioj203ddb9OILKfzvwcOFN4vD5oaYWdfKPgMZeZYW3+ZbQMVE
+         fonw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796835656; x=1797440456;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YnPqpOOXr38wS9ZhgnbUs+7B6fApGifidw1OIYetyX4=;
+        b=tIbGVk9ag3wqGVjo9/d/1UtrM35fwewYuCGyQ4Ku2qvPcJ29SmbeOQFXx6X8XUTY30
+         JTfpP4sPQL4FFTBYnoQb1UkZnJMMGaR/fZOB/V2oNTVPosIWAR+MqlomFmavVXy/GY20
+         jfEO/JWkYUDyarsr5Upxk3qjIAIsd7AcPvsB+6k8N6g9SNYcK+K18+AY6YmmZjwB+kb1
+         hSir3h3a4G8TllGVcvNneG1Chln8JCPOGwof0dPTJuj7T53/WC/tAGBcvBF+7ic6X+e9
+         SF/huzC6TGurWElEk7JPtER0/GnRfoULrCEn6xQHEiAuLIOL1R9tVZvV81/JnbMmAGR9
+         +f4A==
+X-Forwarded-Encrypted: i=1; AL+hErFDJIOn+7/yiVHXWJJVLawLZFu7jTyYv+tNnzNsz89XKr5cniZlKYUDAKyUITVa67co3zdH5bGcMRDsHpbHDA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfSPbJuW+0f7xJSnbIBywulHNk2wYsMJUE3OrMpTDODZqoB9RI
+	7lWUtmdqmg0aXn24m8E6e8M23zjGHvpP/O2kQOGzYq/gQRZdFWwv2XzFA9J8WSeBVylvWQMvPhk
+	/J0PdoQCH2CspiCzJO2DcsdItCwyVKDo=
+X-Gm-Gg: AZFdTZdOKezXecDOmu0FCpbjmDDm2+N85E1pxQyCqZ0rlSDqX4gJyR9xKILg4x39+iT
+	pmrFPkoWQ1eEsH59XELhoXLWi3lqIIBvhOjocWINFEeCOh8HaOixR15WfBzl7jxwmSheqHm+gOb
+	P5tMQ9OmJ6GeC+aliPRzify4rBvc3WhwaucpEpum/qNIrl22LfoPFi7VaKBfAgW1L7tZ+C0rwZj
+	CxYaOgEj63J44qMJc+7JR71PkXMloaLEl82mSqYN7ZdcGW8YEc0ktshvmadMsA4A2K5dNHwWR7p
+	bDR5Q9clNcPtxttWx7WW0bVwJcz9y4VS9wYm5vMlt0u1EP7P93lCHDYrpdTSkPfDCyzgItIhSFt
+	gb56xTpGgzsHY6vZUGo4JXFdL1k8Yzge3wUgC3UJx/H+4hPBrKgEVwPiMP3kA4cHcpOcas8+mof
+	H6IUNNwNYKxyNDdPzs5n9njN+4jhidCvKH71iKXIRgfEGo8Of7aIqM5bAv5hkZMMHiEplADrKvq
+	06paf1kbyG3reW257GRPvwYVhitZ75SpASctvnALA0ZkOPUj76dO607u2ENoOhV2a50Gr8K
+X-Received: by 2002:a05:6512:12c3:b0:5c1:4e17:1ed6 with SMTP id
+ 2adb3069b0e04-5c3b85e9158mr667265e87.6.1796835656160; Wed, 09 Dec 2026
+ 09:00:56 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -101,45 +106,34 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261104231007.1240323-1-tomo@flapping.org> <20261209111957.15731-1-ojeda@kernel.org>
+ <DNG9OMCFOBKC.1FQKCM18H2WTF@garyguo.net>
+In-Reply-To: <DNG9OMCFOBKC.1FQKCM18H2WTF@garyguo.net>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Wed, 9 Dec 2026 18:00:41 +0100
+X-Gm-Features: Aa3M54plpb_CrOmI4v-J8dD3vAbdVLHem6FnBSUfqvTHr2sRKZu75b6_6688Uuo
+Message-ID: <CANiq72=2VXwTC0SvkLP+fifBS5BgBU3TrVguLfw9EeMWqLJcSA@mail.gmail.com>
+Subject: Re: [PATCH v5] rust: compiler_builtins: Fix silent trap in prohibited intrinsics
+To: Gary Guo <gary@garyguo.net>
+Cc: Miguel Ojeda <ojeda@kernel.org>, tomo@flapping.org, a.hindborg@kernel.org, 
+	acourbot@nvidia.com, aliceryhl@google.com, bjorn3_gh@protonmail.com, 
+	boqun@kernel.org, dakr@kernel.org, daniel.almeida@collabora.com, 
+	fujita.tomonori@gmail.com, jpoimboe@kernel.org, lossin@kernel.org, 
+	rust-for-linux@vger.kernel.org, tamird@kernel.org, tmgross@umich.edu, 
+	work@onurozkan.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The definition of NMI_BITS was out of sync after the introduction of
-HAS_SEPARATE_PREEMPT_RESCHED_BITS, hence adjust it.
+On Wed, Dec 9, 2026 at 3:21=E2=80=AFPM Gary Guo <gary@garyguo.net> wrote:
+>
+> Do we need to actually do this? I think we can leave this crate out from
+> documenation.
 
-Reported-by: Shrikanth Hegde <sshegde@linux.ibm.com>
-Fixes: 3b0e2a22d408 ("preempt: Introduce HAS_SEPARATE_PREEMPT_RESCHED_BITS")
-Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Leon Hwang <leon.hwang@linux.dev>
-Cc: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Leon Hwang <leon.hwang@linux.dev>
-Signed-off-by: Boqun Feng <boqun@kernel.org>
-Link: https://patch.msgid.link/20261002102923.45846-1-boqun@kernel.org
----
- tools/testing/selftests/bpf/bpf_experimental.h | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Hmm... It isn't strictly needed because most people may not care about
+it. On the other hand, I would expect every crate to be there, even if
+it may not export anything (and we get the checking for those docs).
 
-diff --git a/tools/testing/selftests/bpf/bpf_experimental.h b/tools/testing/selftests/bpf/bpf_experimental.h
-index 2893bf06ff25..f8303c6ba2f5 100644
---- a/tools/testing/selftests/bpf/bpf_experimental.h
-+++ b/tools/testing/selftests/bpf/bpf_experimental.h
-@@ -367,11 +367,16 @@ extern int bpf_cgroup_read_xattr(struct cgroup *cgroup, const char *name__str,
- extern int bpf_sock_read_xattr(struct socket *sock, const char *name__str,
- 			       struct bpf_dynptr *value_p) __weak __ksym;
- 
-+extern bool CONFIG_HAS_SEPARATE_PREEMPT_RESCHED_BITS __kconfig __weak;
-+
-+/* A trivial macro to make NMI_BITS exactly the same as in <linux/preempt.h> */
-+#define IS_ENABLED(cfg)	((cfg) ? 1 : 0)
-+
- #define PREEMPT_BITS	8
- #define SOFTIRQ_BITS	8
- #define HARDIRQ_DISABLE_BITS	8
- #define HARDIRQ_BITS	4
--#define NMI_BITS	1
-+#define NMI_BITS	(1 + 3*IS_ENABLED(CONFIG_HAS_SEPARATE_PREEMPT_RESCHED_BITS))
- 
- #define PREEMPT_SHIFT	0
- #define SOFTIRQ_SHIFT	(PREEMPT_SHIFT + PREEMPT_BITS)
--- 
-2.54.0 (Apple Git-157)
+But if we don't render this one, should we render `compiler_builtins`?
 
+Cheers,
+Miguel
