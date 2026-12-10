@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796908195;
-	b=3qxvUfuSRdHRb+poUbbgk1Pw30rVY0TR+zlpdFf8Ol4SV1iO4Xv8yMllEsvOhltRDxlZ
-	 cVtWce0WzNZoyMrmhx593LiVcCvYbP6qDPaWILvDSIIvQLdFWrckmYZ2EuMlRQIRdEunN
-	 A6ZutBvoaERYybiyh5jdgHh+3rrJRkZxk7u3kBxvDhew3rZV+dDo/oyt+3glbcfr/JSDY
-	 m++vk6LGW15tj8Lmc31zm8qC1XGz4XrAz51QOCVLFNW/9E/7R4hj+9aMFagsTG9vylr9P
-	 JcRT4sed11eJPRzWz3TlZUAMCeapdWjjmTTIwq8fuv6D8HUmfxUFUB4s7/m4S/nuq0A==
+	t=1796908429;
+	b=F3L2X1uYdgx77ifjMJkHysQjSDEiBDyloYgx4vCC+sF5YbxycyNH/+S5Gwcx/BN5guYh
+	 0VHUyCZnQ0wcAWDx5dpFLmP0Jc4BRkilpgjYBDqcx1JLplDzvxgV0plGwHXNBvAdbVMZR
+	 1+w1IXouO7n2DFaud0b7y/S5z3you6sUTGT6tkHjqAlVd1qUjcacQlgzadN/0/txxxYO+
+	 Q0PvZiFz80tOEOO+FjVCJUkxl5cCw5o3Yz9FksvPe2bG3rTHKfowiNFFrZOHcVsj9JEfA
+	 2vbbm2xhJPCn+qXX7s/eeMoy2dobTHFGQdC2SfiFqh2HOnxz+wR2nV1nrxp6/+iDkYw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908429;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=UmSA2DZKD+kX7bWqALiZW0OMr4ckQx8eiXRIg9U2SsM=;
-	b=L19szQb4YIzNK/ESfnpjTYsruQeBxpo0YdmAtGmN52hMYeHket8hvSflO6+1jr5B0J9g
-	 pS69VZUkgY80zTfmxGVbqC0hTj5naBhGmiLdSpVyFExu48SHWVxJi24lGmTbtEjCJI4Qd
-	 FspPBIPAy8sK06XrpmVoa7jp8ES1T+bsnkeIQK1+EJbBRNsmNsk43CYVGDWIAMbOQ4igi
-	 O9LETLMPzyZk3cfEPFDXY1vC5DPD6H6D21rqGu2f4P4EQ5x7gcoU74+3kFVwrRJbbpqvJ
-	 VnAa9efpMjdZA9YjMb9y9J2+v/pXV1XfNSzD9QSd6i/WN1dNfTGCF+R8GbN7erM7dYw==
+	bh=Mm0UZUg7FSid0uCe3p3ohLDoFJ16U0vO2SuZam64Bec=;
+	b=mp6xXOVg09GkzY1rcdD2WAY08DrlJyzP+z4lFw8U8o3gH4LCsanwRMDjI6uJEZLG3X7w
+	 mk6UDMHpBiw/rvNqiLyY0ZNxVGTYoEJvvfQmulYlsbfFsozT8fK5Cn7cGTfA1hyDdJbXm
+	 bk4Oi9IPLfxENQ0KvYEcLCSKpfnpL0yOFUEn0eIR6wh0eBd9RWIGRXHQksx/w4PnMweIz
+	 rA9FmOCqyONx1Zfaalvc2Ru1oToFVEUcZjTGhrQa26vPpwBRiikkflK0Lo9I6mppAbiER
+	 xtLfU0pCFd+RRq6s3NRqagyEfFAuIMpiJOk5Nv7KUUHJXAi/VRU0ksIcM2P6fwBxcNg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zmF2xWHO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OJ/tyVlZ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE9A606A31D
-	for <rust-for-linux@vger.kernel.org>; Thu, 10 Dec 2026 13:09:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFE9A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57F2606A33C
+	for <rust-for-linux@vger.kernel.org>; Thu, 10 Dec 2026 13:13:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A57F2606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zmF2xWHO
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38190551625so3271410eec.1
-        for <rust-for-linux@vger.kernel.org>; Thu, 10 Dec 2026 05:09:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796908194; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OJ/tyVlZ
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38747f42472so3353235eec.0
+        for <rust-for-linux@vger.kernel.org>; Thu, 10 Dec 2026 05:13:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796908428; cv=none;
         d=google.com; s=arc-20260327;
-        b=kpgclJGYQnsCz9xYYVRZF3v1e8FCGttdE/GrOFK3hNsSDcDLSNwPCy1c6F8Dxh1bW0
-         AqOmip+bNhX7E9A9HjT5dlAJCfxg+/X0CP+BLxj8kap8lwxpnB1EDxRWKip2MG70AP33
-         Xe7XMOaWeYt+wQEUJQpTEywQbOc0XB2iox3PJucQ840boI7JXGTkfFkrr/WBSEcjrVxZ
-         HVcstdbHJbLxuyAb3X7xX2ulnyGZkryQuOeL+tukJ1aLD+q7KoHOrO/g+AUb/bSoB6xL
-         eAZRH5EcnAWguBd43rjPTOo+IzlMEw5M67eiB9Xgq862zL4xfttxAFkIXzbuZQsukOBv
-         VciQ==
+        b=cWp7BVxp8VG28ZNbw8iZv7oZrdS2LZt7yxxs5nZ+9Lu/8qkNHWyyRE5ycLM9NWqIi+
+         /X2BnvQ/JrfypbFi2Z7ZJCeYZKOTXaLESoPCp8CqLFAQ3mgPa4rSO3PrUkCCp2husrtE
+         /T9wPaIJlnWpXBpVz1XO9zKyppR5d+AbwWkooagS5j1Z9qRDBV/2A1hua10PI7OgohxK
+         7GB7yrSbE+zmoJdTVQCnoEPH2xKYMqhLJ4vuaDw8n60YQ1MJ34vKnmWWqOf2c+5YXD9v
+         7OCFTjIa71fiXS2hCddhvkGO/LIXOYudeouPBBITEavEWbLpgz5PpST9xfOD5O4Jc/lv
+         oBRA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=UmSA2DZKD+kX7bWqALiZW0OMr4ckQx8eiXRIg9U2SsM=;
-        fh=OsQ50qGJnPSXGdJmdNOnC6qmaI9sjBh9Blm90meUqog=;
-        b=nctjmt4jd3QELZJa7gh3WOY8VAvJRaWvf3fVuYLE5kyvSUVgPCrPlgTd2WP9RxMLpg
-         WGMu+ZmBGqY/2YmqdHXmqIb0AYMqP+1vnQUTMfdot6yEbZjuGVyZUUIXRnt23x2Ttvbt
-         lOpl5zTz4VEWWXzVMonTD+ceIB8yzISdLkQ0pcxly5+nwxEhvS+iCJAh/V9mdS5Z/7Xw
-         yTViYSTq+g++STxyTV0izB2fxO3ZSKbntl891MFrtlzIQ+8u444T9EjcGu8pIU7j7FQi
-         FfRwSw2r3amC1i9YuhJncQoeZuRnSBo7BM3tDgiGsNPdKFS2URcdp4DcfY0fvdpHbnxb
-         O8bw==;
+        bh=Mm0UZUg7FSid0uCe3p3ohLDoFJ16U0vO2SuZam64Bec=;
+        fh=AgAfixVhb457PF0gfeXJ8xVwZW27xvkggIuLvP8gJpY=;
+        b=hFddbqRuiQEYpEVbtuELUjtEDeu19oj3RqOp1kt3nl6arTQUlR6gn0miuiYiOH4D3U
+         7DnmlQLrCP7v215YLQkYZxgW1AWJvGdhbKYOERsiNNFWH+g+q/xGhYFfgFHyk+PRpYuH
+         qV2vSc9Bi+L7zflFBKn4+hrlXYy5sjzSQ8BQGkZwy9ie+GKd6c528/3VfXQJgUufdRjg
+         u+odXnPHOR0zMvhiyEKSGg8MOEql8ivx4GS1gTELvsByVucBCTpmAQ19HjXq5jA0+HrH
+         r3tQPTySyKsKZqianFa8dGp5x5EDAQXv0MJ/TqpGxWVRIIpIZqag+CGQW2sxZE+RFOV5
+         v9dA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796908194; x=1797512994; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796908428; x=1797513228; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UmSA2DZKD+kX7bWqALiZW0OMr4ckQx8eiXRIg9U2SsM=;
-        b=zmF2xWHOENvn+qWigU7TtfdlXFs2WTN/E1mrOKubFVx1jRtErg9jRXmxcs+M0bGQ8q
-         SNyCgtbW4M1OhPLbzNaD2ip8jnwUryR0k6Kcd4UbZrcWCExorwfWtVv5Pwb2XGyBKVMF
-         pzj3ikWyw2JDFpjvnijtVQCs9BHc2nGi04hPQkHWIX8UMc/TW6kBZoyZq+5xcIW8nbSg
-         8DWgrFjSy1/gbCfhPzYIHDATxmZ7WFTKnALi0nPtt+vm4LEiO/Q7noJ0xOweLh4G7N9G
-         8/1oVijC61ESAuSjAIULFJ10me4vXLS/xEKCxEK6Xsygi8b9o9HybaUS7Gg8xrM9qmhw
-         rosw==
+        bh=Mm0UZUg7FSid0uCe3p3ohLDoFJ16U0vO2SuZam64Bec=;
+        b=OJ/tyVlZoEB5qs0OUfG1T6XAMPsv3w0i+s63+wsqjRoTWc4i9afiuh0MNjcrn2FrTw
+         WqFTTM1FPBW4WzGuxf2VGU3YUwfSEAEj4Znw57wyrBfYGVKPZCI+v6yLI9/4V2sUKllh
+         Q6lPLcEL6CdQARtWLMNfRb1/O61i5VE4HjpFoS8mSXcp6v6hOwba1Y4wKv07CMC/MwC6
+         3Ft4y6dFykxbLDj6wzQ0OD0m/WVO3A7hLq2DZoMcgVL1P7moh3F2VZ6ODXlzpzzjrcfD
+         MlKgtTxzikJrgYVtxB9RvQfSAzuOinX8PDYmZgGwIQAM8h9QJSAPOVdgAIez7vETisMA
+         vGbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796908194; x=1797512994;
+        d=1e100.net; s=20260707; t=1796908428; x=1797513228;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=UmSA2DZKD+kX7bWqALiZW0OMr4ckQx8eiXRIg9U2SsM=;
-        b=uw6DFq1cxfMVr8Vu6PBT4fTcoXhsry8nYF+wiX+GjHh5dMUe4lt72EvFShG5zjd6j/
-         Uxc96EJyaTcYa9Ci0Jf1QCwM6YatDMA1vqW3ZQ+C2k6TipmSrzXbOyqYeLntqOCdLZwk
-         mARELalBI1dXaGeOLNYJuN94rO47He0saF892JJ7Fh+4UxOgB7WRY5gGoKTjcjVRwJzf
-         6twbFP7q7ATIP2i/L8ruoWpac/Wp0R+o6G17Z64fefTTPEnlZYNLk/UpiIBHTPKMK/9Q
-         GBHCAbUFYuqvRDfSL6pRpAUpr2j8GMNvIfXtMVpuC60rFLGZoW/LZwV4NXo2L6Kej/hP
-         MELg==
-X-Forwarded-Encrypted: i=1; AL+hErGfbx1lnaznx+ODxbht3ozJOUHjNDvKcKrfliPtWxisJ6AAe3Lxw77YiTVFC6TYLKzvmtKzYt9SQhgWZ6+9Kw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVoEjV3Rpgh0wiy8tdZbH/Dy1Q3/TZW5ZZO9C9mmTwnS+iNYYQ
-	t4J0HAYpGrOcYjsqwT+icgUOMeCS+h1JzObo2iiF8CJYV/38szEWhSc7e/6Do6prGdtv+gu7LtW
-	s3nXQJrq7/5HVR5wo5Quk8pvYzCvltEQ=
-X-Gm-Gg: AZFdTZeFThqMatbaT5LbBNoc5Y+BpjQU9XS5xMxeolInPBM8c8s1LWuh6CblLSR7OR8
-	tcjYBUj/BdqFT/S0tmXVjo8AqMoRpPE8QLZsJA8cl2encIwrIFSgiX1s35voivO1E7c1NmZaPQy
-	EAGiI4EfhuJW9dnVZrIB4VTA3m5UXL/90e4+mfTPQ3hygs0ZKBTA4CGv600/tDsNcqAM57mQKRr
-	y8mBUNYP0HRql38GpGSoK6mitGwfvuIpif7U5Al+xra4nwzRp01oAB4aZ93BDPYccrN+KkVV5Z5
-	9PG1Ql08ITyfUvqeMZCdOgFe0PFq8H7WrEOi5PDLLrgT2IGFngydh18Lg5shBVcTuqqnn9dFQ2T
-	b7e5U2dhlr59eVOqch0ERGCJatXEGB4JrMgKOdyfPEJDvOk8pKbRCtWu89mfjTgNFSoAzrg==
-X-Received: by 2002:a05:7301:1929:b0:389:a95f:28ed with SMTP id
- 5a478bee46e88-389bc560537mr5576969eec.11.1796908193678; Thu, 10 Dec 2026
- 05:09:53 -0800 (PST)
+        bh=Mm0UZUg7FSid0uCe3p3ohLDoFJ16U0vO2SuZam64Bec=;
+        b=TjS5U2VIgDzGJW3EH4SgVACBqm3UZtRJHRZ+Ry913R5dv63arZ5xyngi6m2mEL+nCU
+         T9A19BxIP9KPez6WDhChHqW7jSdaiHXqPMj81sFFJNlEEuYJE97tXsOnM9NdhGcgv1SM
+         Q8ME+BeKvY6MYsir4qL+GFbghv0TibnUwGZ9o2yTrmTrg7BTquxOZJMteWYgXfM15A2i
+         GBqyKm4v1AawRS7D4v+u6sR+ppKi8HXErlNeGz7wAQv80SY6WCLtydEYxtL8S4FEz+Dw
+         JSrcWqalVFiA3ndBbNtBfHixCmEHTGe2VxZr9zGEOIZnMXaaXoojEcV+qNw/1mH+PsW+
+         KfGg==
+X-Forwarded-Encrypted: i=1; AL+hErFfa2mJYTDT8gestci9gD3FoBxrrdI9QOCIEmqUYmvCRQlyHDFyA1zZz9lWuSKIN+gUJROI7Am3msjhb6cL0A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXttDdWFpc7Cg8bXIORi/UxFP2YIclgmMqJQiHRPtXlxbwoljn
+	LLAlR7YkH7/Jj913hBqEHaNBIVWDYRks+/Ad19PBjJmEWgwJB2mwmC19lDZwBNSBdJ37nQf+fsu
+	U+pTJLaqNWlXAMk3wddD3b4X1osIl3Jo=
+X-Gm-Gg: AZFdTZd7Jc1lDLPQmqZG2CGFWm3Evv7zo+avrJJwLrh3usOcj79a/Uy0G/2Qb0WJKEH
+	Rv6RffPyY+CWmCStYRpTxeFKNaKrmzUSJBui1+/4dB7CZyeKyWco0CuI0RWfi4RFtr4qfR4/5FT
+	MOmy+1mcnrGunoaf9fmvgx/rSWVLZsv5e2TCfpl0ms19PBNcGtaydL2csp+O3amdlKfZHNF9Ncl
+	5mPT7jImTC9ZOdadOHvQb/2P+G6HXb2ZgI9oDNoJAlGpMI+aJIKMcTKg7GWW+IjM+VjJyAHt4LV
+	phEQtzD2X+BkAn8HwF+CcfP9RbonDp/DFpRtuNhf2eUfPFIdrfxCjGr82Ll3Xh21O8XjzfyMag/
+	CB0Kvd1KcmNf6INZQqc8RNzSj3LlYGwLnRFTwsQxxVSa5OpRDrJAfNeAzKv8i6ropprELGQ==
+X-Received: by 2002:a05:7300:1c1a:b0:387:474a:c46c with SMTP id
+ 5a478bee46e88-389bc32a70emr5731011eec.12.1796908427723; Thu, 10 Dec 2026
+ 05:13:47 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -104,25 +104,32 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261104-panthor-fault-info-v2-v2-0-673b31f3840c@igalia.com>
- <20261104-panthor-fault-info-v2-v2-2-673b31f3840c@igalia.com> <20261119094846.5cc0f99a@fedora1.home>
-In-Reply-To: <20261119094846.5cc0f99a@fedora1.home>
+ <20261104-panthor-fault-info-v2-v2-2-673b31f3840c@igalia.com> <ntuhvyil3asuqou24m7ocj4riji5inrcn3jy47j4vohkrtpecj@e3vd2npna7cm>
+In-Reply-To: <ntuhvyil3asuqou24m7ocj4riji5inrcn3jy47j4vohkrtpecj@e3vd2npna7cm>
 From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Date: Thu, 10 Dec 2026 14:09:40 +0100
-X-Gm-Features: Aa3M54r-cyrjFgKZcu7MVaavXavAGQe-hSoRv7J7kwlpyo5qQP_GRj82Hg6v9lw
-Message-ID: <CAH9NwWeEACOzj8De8P3+MtT9W46QqG7aWtiBo-1S5nLftkbWTA@mail.gmail.com>
+Date: Thu, 10 Dec 2026 14:13:35 +0100
+X-Gm-Features: Aa3M54rLdp4Kyzxv9a_IPcA7AQuH93whhS_d7h1ss1gvlC0ziR8TTBmOUR2ufOg
+Message-ID: <CAH9NwWeofFiy+=kQsbyPrDudEXecDYP401Xdx7UN2PycANjCng@mail.gmail.com>
 Subject: Re: [PATCH v2 2/3] drm/panthor: Report the CS fatal errors through GROUP_GET_STATE
-To: Boris Brezillon <boris.brezillon@collabora.com>
-Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+To: Lukas Zapolskas <lukas.zapolskas@arm.com>
+Cc: Boris Brezillon <boris.brezillon@collabora.com>, Steven Price <steven.price@arm.com>, 
+	Liviu Dudau <liviu.dudau@arm.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
 	Daniel Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, 
-	Lukas Zapolskas <lukas.zapolskas@arm.com>, Paul Toadere <paul.toadere@arm.com>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, Christian Gmeiner <cgmeiner@igalia.com>
+	Paul Toadere <paul.toadere@arm.com>, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	Christian Gmeiner <cgmeiner@igalia.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Boris,
+Hi Lukas,
 
+Thanks for the review.
+
+>
+> On Wed, Nov 04, 2026 at 08:52:40AM +0100, Christian Gmeiner wrote:
+> > From: Christian Gmeiner <cgmeiner@igalia.com>
+> >
 > > Keep the raw CS_FATAL and CS_FATAL_INFO in the queue that hit them and
 > > return them through GROUP_GET_STATE in an array indexed by queue.
 > > Userspace decodes the values. No memory is allocated in the fatal path.
@@ -142,6 +149,37 @@ Hi Boris,
 > > A queue can be flagged in fatal_queues without a CS_FATAL, for example
 > > when the group was killed by a VM fault. Its entry then has a zero
 > > exception. The VM fault itself is available through VM_GET_STATE.
+>
+> From the caller's perspective, how do they discover that there is a VM
+> fault and call VM_GET_STATE? Would they have to go through all of the
+> fatal fault structs and check none of them have been populated with
+> fault information?
+>
+
+With v2, yes. Userspace has to call VM_GET_STATE for every lost group
+and check for a non-zero status. That works, but it is a guess.
+
+> I wonder if it would make sense to add a new flag (something like
+> DRM_PANTHOR_GROUP_VM_FAULT) to indicate that the group was killed by
+> a VM fault instead, since for that case, DRM_PANTHOR_GROUP_STATE_FATAL_FAULT
+> doesn't sound fully correct.
+>
+
+I like that. For v3 I plan to add DRM_PANTHOR_GROUP_STATE_VM_FAULT.
+The scheduler sets it in tick_ctx_init(), where it flags all queues of
+a group because the VM has an unhandled fault and no CS_FATAL was
+reported. Userspace then knows that the details are in VM_GET_STATE.
+
+DRM_PANTHOR_GROUP_STATE_FATAL_FAULT and fatal_queues would stay set in
+that case, as they are today. Mesa's Gallium driver only treats a
+group as lost if FATAL_FAULT or TIMEDOUT is set. With only the new
+flag it would report no reset after a VM fault. So the new flag is
+set in addition, not instead. Is that fine for you?
+
+This also touches on a comment from Boris. He asked for a non-zero
+exception for every bit in fatal_queues. With the flag, the VM fault
+case would be the one exception to that.
+
 > >
 > > Old userspace that passes the shorter struct still works, the DRM core
 > > zero-fills the missing tail. A zero count skips the array.
@@ -192,16 +230,6 @@ Hi Boris,
 > > +             if (ret)
 > > +                     return ret;
 > > +     }
->
-> Is it time for a PANTHOR_UOBJ_SET_ARRAY() helper? I know there would be
-> just one user for now, but I'd rather not encourage people to hand-code
-> this, and I know that some new VM_BIND use cases will require us to
-> return data to the user through drm_panthor_vm_bind_op, which is passed
-> as an indirect array too.
->
-
-Yes - v3 will add PANTHOR_UOBJ_SET_ARRAY().
-
 > > +
 > > +     return 0;
 > >  }
@@ -238,34 +266,6 @@ Yes - v3 will add PANTHOR_UOBJ_SET_ARRAY().
 > >                        group->task_info.pid, group->task_info.comm);
 > >
 > >               atomic_or(BIT(cs_id), &group->fatal_queues);
->
-> We also update fatal_queues in the tiler OOM path if we get passed
-> inconsistent properties. Dunno if we should set execption=OUT_OF_MEMORY
-> in that case. fatal_queues is also forced "all-set" if the FW becomes
-> unresponsive in the tick update path, which could qualify as
-> FIRMWARE_INTERNAL_ERROR. My point being that, for any bit set in
-> fatal_queues, we should probably have a valid queue->fatal.exception
-> value set, even if it's not necessarily the HW telling us what went
-> wrong, so the UMD doesn't have to guess.
->
-
-Agreed. Besides the real CS_FATAL, two paths set bits:
-
-- group_process_tiler_oom(), when growing the heap fails with
-  something other than -ENOMEM. I would report
-  DRM_PANTHOR_EXCEPTION_OOM there, as you suggest.
-
-- tick_ctx_init(), which flags all queues. This is not the FW hang
-  case. It runs when the VM has an unhandled fault and no CS_FATAL
-  was reported.
-
-For the second one I would not make up an exception. Lukas proposed a
-group state flag, so I plan to add DRM_PANTHOR_GROUP_STATE_VM_FAULT
-and leave the exception at zero. Userspace then reads the details
-from VM_GET_STATE.
-
-Would that work for you?
-
 > > +
 > > +             if (queue) {
 > > +                     queue->fatal = (struct drm_panthor_queue_fatal){
@@ -308,16 +308,6 @@ Would that work for you?
 > > +             for (u32 i = 0; i < *fatal_count; i++)
 > > +                     fatals[i] = group->queues[i]->fatal;
 > > +     }
->
-> I guess the fatal_queues state propagation should be done under that
-> lock, otherwise we might end up with inconsistent
-> fatals[]/fatal_queues values. That, or we re-order things so that
-> fatals[] gets updated before the atomic_or() in
-> cs_slot_process_fatal_event_locked().
->
-
-Will be done in v3.
-
 > >       mutex_unlock(&sched->lock);
 > >
 > >       group_put(group);
@@ -362,14 +352,6 @@ Will be done in v3.
 > > +      * Zero if no CS_FATAL was reported on this queue. A queue can be
 > > +      * flagged in drm_panthor_group_get_state::fatal_queues without a
 > > +      * CS_FATAL, for instance when the group was killed by a VM fault.
->
-> As I was saying above, I was hoping we could make it so any bit set in
-> fatal_queues gets a non-zero exception here, even if it's "fake". This
-> way, userspace doesn't have to guess what happened when a fatal event
-> is reported with no exception (is it tiler OOM handling failing? is it
-> a FW hang? and there's probably more of these situations to come with
-> newer gens).
->
 > > +      * A later CS_FATAL overwrites the previous one.
 > > +      */
 > > +     __u32 exception;
@@ -395,17 +377,17 @@ Will be done in v3.
 > > +      * Entry N describes the queue at index N of the group creation array.
 > > +      * The driver fills at most as many entries as the group has queues and
 > > +      * leaves the rest untouched. A zero count skips the array.
->
-> Should we specify that these entries only need to be considered if the
-> associated bit is set in the fatal_queues field?
->
+> > +      */
+> > +     struct drm_panthor_obj_array queue_fatals;
+> >  };
+> >
+> >  /**
+> >
+> > --
+> > 2.56.0
+> >
 
-That is a good idea, and will be done in v3.
 
-> Other than these minor things, it looks good overall.
->
-
-Thanks for your review.
 
 -- 
 greets
