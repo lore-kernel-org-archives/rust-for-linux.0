@@ -1,71 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944858;
-	b=CyoRrUttzItuAWWsy7UP+i8BFFvj81V0c88G7p8nqqU680MNzAtZ7g+KXAu9GdPj6gsG
-	 K+fdMzzOVdzGajxvPY1N3Bf10RT4aH1oIXxnCPhkv3mUmO/Ri/g8rNY8LdRgatzVcHiOH
-	 gUktYnXnKSU5box5o+OqzJp4k7DUAM1nS8E+ptfmutEHyaa0d95sBIx89rGJDhFHbt2/y
-	 B9AZ7wX2WYu4D29uctql3QvVlGM22uZJvx3LDIGQccTTDU1HFxhlvL57xyQZZRrOrJJrv
-	 qOYdxbrN418axnTo/GNd4Gq9Aj64alhtiPMNjgBJKVTa3iN1UbrB3wkmvhbLHQdYC6w==
+	t=1796946303;
+	b=whYox2Vct9Eb3pnKrcZQ4URwtyQ4y0qW8Sz7chqg5TmoqVSriAQ9kBJFdp6rOKhVa9Az
+	 tmFAeSlSExzi7oh1XKtNtcgfavyFnOPgCnHN0Dob/VE3KCZPrWL2N4LJJ9CFAKEw3qM0K
+	 qGIJLHQTPriwdSxJposNPDkyqT3E87zgGACaX6IwOHvs60xA8t5aEJk3kikH2MVbOxvKw
+	 z2rpeu0DyHtRIaa0WI+oEbSW19XekIZIgPf3rMfwTaLd1QbXWMM9biM0bCjIoevoSmXW0
+	 CxmRG3TZbNcIv3szlobVOEsST4EAbPaBRPTl3lSEbUQOJhjmCyPZfZfPmQxnp/eRPYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944858;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=YI6yelpSr8/xWiH6ab/0BV2xzWUfCghKy7/Wm0N4vw4=;
-	b=17owemeVTMm3gWZ131UuDlaEW79PI6nJ6MOGd7mYA/a4Ta9ZGqFkdXchf75ytC0gEQve
-	 W/vdmK/yh2NsnRG1gQzh2pP9XC+VOtef9ChTnK5TY5/xaVi8Oe2mKLrcShlN67SRr4Pcl
-	 IuzlY55Xog0q5qiu8dA8cHQm52QvIK3MdFo+IqlBZ/JUgveJJJbgiTYGSQfMOfAgWVE0Q
-	 7+F8qz0C7Tr8+FLqM++vrZj2hTHyYM4mI5XaAeycDCgJNqyMfILdTWH4rWEdj8lanml8L
-	 yeVKsx+Ftxdmr9LrAGRMBTG+e7568FdK0idIf+I5rZ4oxjCq5arfPxWgiBfvs9SPX3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946303;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
+	 In-Reply-To;
+	bh=nRWTd2INAKZ5ZLTve5+ylXcCaThaaVMnkNlT8p0cyLE=;
+	b=jp95rQOx/OViR9CwTYdkKzXoNEp7nqhBimm0O/L8zP3A5LhglFn8EKfu3ASkjut5iwH7
+	 qK09o5zbyp6wzmgU7o9vKVWdIqngJy3byQG8gBT5eSfx92Rt0tt+sc1UIyZiD/PU9f/LL
+	 KOwKRZh2ZW3+l2tovXbcKX3dVzorqofvrne371sSL3O59BlyIz3JpZ3mBrFWHixyudGUI
+	 76ifXDGvNNQdAr5CjiBECeeYEZabqioyjmiXexB+X5IfpNu0JQiGawmPcl9/Nt5MKoNMr
+	 O9Wv0e7XQIEUjHCGCguA8ZZuVHH1YX5kPdgyGpqyRmolNbg7Ba6yXX72uJC1dzPoDXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3qxVGzq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N95gm+5c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E86606A31A;
-	Thu, 10 Dec 2026 23:20:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15847606A31A;
+	Thu, 10 Dec 2026 23:45:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3qxVGzq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C1771F0092B;
-	Thu, 10 Dec 2026 23:20:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N95gm+5c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD8531F0092B;
+	Thu, 10 Dec 2026 23:44:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944857;
-	bh=YI6yelpSr8/xWiH6ab/0BV2xzWUfCghKy7/Wm0N4vw4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O3qxVGzqXkTGEFf2CZNm9qXHRDudze54dqNTRFTEvvUoJ2ZKlmoE29NA9K5IXnlPe
-	 e6oIUJvLfUNz933XoCG6op4Zk4ba6rcNXWPat2ol+0Ke6+SuinF/mYrepusH7368tC
-	 euMm7MtJebEMBNP0soIoSI9mmcheNFfx+mv8YyjMKJsr0BkvawAAiWcJYtnBNYWHB2
-	 aRG3CbJ0Pk4AZn4WZuYW+PylmlgR5tcsArmT8UxO9pmyN6WwUxO1GXfdVzCd9h03MX
-	 EvXWUdSpnPqmX56HPW2kZXJONMq/cu7GSY0h+HHPX89ObG4NedhgwVOIHnFHZ/oz/L
-	 RQVR+e29vysIQ==
-Date: Thu, 10 Dec 2026 16:20:50 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Janne Grunau <j@jannau.net>
-Cc: Nick Desaulniers <ndesaulniers@google.com>, Kees Cook <kees@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>, linux-kernel@vger.kernel.org,
-	linux-hardening@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH] compiler_types: Disable __counted_by_ptr for bindgen
-Message-ID: <20261210232050.GA1837318@ax162>
-References: <20261209-bindgen__counted_by_ptr_fix-v1-1-28c9b78d6773@jannau.net>
- <CAKwvOdkdfKomtSU-m_fbtAx=Cx2CsUJ1OTXoeyxffAKB0k9jyA@mail.gmail.com>
- <20261209205805.GA795583@ax162>
- <20261210102848.GD998229@robin.jannau.net>
+	s=k20260515; t=1796946302;
+	bh=nRWTd2INAKZ5ZLTve5+ylXcCaThaaVMnkNlT8p0cyLE=;
+	h=Date:Cc:To:From:Subject:References:In-Reply-To;
+	b=N95gm+5c7er1HmCjbYVcJLFmVrxDV2FOroUPWkU23bnuoqxSMwPsTtJpTM+B32juY
+	 M2fb+MN11Gq5r19I0jlY8QMe0dpy94ZZXh0WhgHBb+3bKB+55UB2TFSE0NctP60j0S
+	 W0jLJ+VVaWB6tLg9yp2cy7uZn52YmNEKerCLTj21Mb7PMpczkWvtcD1Hxoo8/ik1ft
+	 EZZco2kNTlEPWrz1+TCf4k/nQU6EDs1SrMa8UhHEt214uk/uDMINFGbrE95wbvcsHe
+	 bEqgLrHW241RunoYHjGo3G1eF6flgsf2hjJy90guUsi9I9KbpKPn9Fg3kdIWAN0Hw9
+	 eizMtvnQbFrzA==
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -74,76 +48,86 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261210102848.GD998229@robin.jannau.net>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 00:44:53 +0100
+Message-Id: <DNHGAQY4DNC5.3160IK87MIZDJ@kernel.org>
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+ <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
+To: "Simon Song" <xinmengs@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v6 7/7] rust: vfio: pci: add Operations::bar_len()
+References: <20261210154611.2648364-1-xinmengs@nvidia.com>
+ <20261210154611.2648364-8-xinmengs@nvidia.com>
+In-Reply-To: <20261210154611.2648364-8-xinmengs@nvidia.com>
 
-On Thu, Dec 10, 2026 at 11:28:48AM +0100, Janne Grunau wrote:
-> On Wed, Dec 09, 2026 at 01:58:05PM -0700, Nathan Chancellor wrote:
-> > On Wed, Dec 09, 2026 at 09:54:58AM -0800, Nick Desaulniers wrote:
-> > > On Wed, Dec 9, 2026 at 6:37 AM Janne Grunau <j@jannau.net> wrote:
-> > > >
-> > > > rust-bindgen fails with "use of undeclared identifier" if the counter
-> > > > field is declared after the field annotated with "__counted_by_ptr". This
-> > > > became apparent after commit a1b818879100 ("iio: add __counted_by_ptr
-> > > > attribute to channels in struct iio_dev") added
-> > > > __counted_by_ptr(num_channels). The num_channels declaration follows
-> > > > channels and results in following error:
-> > > > ```
-> > > > include/linux/iio/iio.h:663:56: error: use of undeclared identifier 'num_channels'
-> > > > Unable to generate bindings: clang diagnosed error: include/linux/iio/iio.h:663:56:
-> > > >     error: use of undeclared identifier 'num_channels'
-> > > > ```
-> > > >
-> > > > This is not the only occurrence of __counted_by_ptr annotations followed
-> > > > by the counter field declaration in include/linux/. Work around this by
-> > > > expanding __counted_by_ptr only when __BINDGEN__ is not defined. Bindgen
-> > > > does not seem to make use the attribute.
-> > > >
-> > > > Reported as bindgen issue in [1].
-> > 
-> > Yeah, it seems like bindgen would need to implement the equivalent of
-> > '-fexperimental-late-parse-attributes' to make this work?
-> 
-> Passing '-fexperimental-late-parse-attributes' in bindgen's CFLAGS fixes
-> the error already. 
-> 
-> This has the potential problem that CONFIG_CC_HAS_COUNTED_BY_PTR is
-> based on the gcc/clang version but bindgen could use libclang < 22.1
-> which doesn't support this.
-> 
-> For clang it's an non-issue as rust_is_available.sh ensures the version
-> matches. For gcc we could add a check which requires bindgen using
-> libclang 22.1 or later with gcc 16 and later but I'm not sure if that is
-> too limiting.
+On Thu Dec 10, 2026 at 4:46 PM CET, Simon Song wrote:
+> +    #[optional]
+> +    fn bar_len<'res>(
+> +        _reg_data: &Self::RegistrationData<'res>,
+> +        _open_data: Pin<&Self::OpenData<'_, 'res>>,
+> +        _bar: u32,
 
-That doesn't seem too limiting, as GCC < 16 won't have __counted_by_ptr
-defined, which is the only case where this problem could be hit.
+IIUC, this is already guaranteed to be < PCI_STD_NUM_BARS, so it would be n=
+ice
+to capture this invariant with a new type, maybe pci::StandardBarIndex in
+pci/io.rs with a re-export from pci.rs.  It can have both an unsafe constru=
+ctor
+and a fallible safe constructor that checks the range.
 
-> Alternative would be to get bindgen's libclang version into Kconfig and
-> make the CC_HAS_COUNTED_BY_PTR check for gcc + rust builds take it into
-> account.
+> +/// Returns the size of BAR `bar` as userspace sees it: the size from [`=
+Operations::bar_len`],
+> +/// capped at the size of the PCI resource, or else the size of the reso=
+urce.
+> +///
+> +/// # Safety
+> +///
+> +/// `vdev` must belong to a registered `Device<T>` whose open data exist=
+s and is not destroyed
+> +/// before return, and `bar` must be the index of a standard BAR.
+> +unsafe fn presented_bar_len<T: Operations>(
+> +    vdev: *mut bindings::vfio_pci_core_device,
+> +    bar: c_int,
+> +) -> bindings::resource_size_t {
 
-Yeah, maybe it should be renamed to TOOLCHAIN_HAS_COUNTED_BY_PTR and
-include a !RUST || <compatible libclang expression>?
+I think the function can be safe, consider this signature.
 
-> In any case rust/Makefile needs to add
-> '-fexperimental-late-parse-attributes' to bindgen's CFLAGS when using
-> gcc-16.
-> 
-> I'll see what I come up with for v2.
-> 
-> I closed the bindgen issue as this is a kernel build system issue.
+	impl<T: Operations> Device<T, DataQuery> {
+	    fn presented_bar_len(&self, bar: pci::StandardBarIndex) -> ResourceSiz=
+e {}
+	}
 
-That said, I don't see this v1 as that much of a workaround since I
-don't believe this affects ABI? Obviously we don't want to be sprinkling
-!__BINDGEN__ everywhere, so a more robust long term solution is welcomed
-but if that proves unfruitful (or we want something simple for
-backporting), we could go with this in the meantime. Up to the RFL folks
-though.
+> +    // SAFETY: `vdev` is a live `vfio_pci_core_device`, whose `pdev` is =
+the device bound to
+> +    // this driver, and `bar` is one of its standard BARs.
+> +    let physical =3D unsafe { bindings::pci_resource_len((*vdev).pdev, b=
+ar) };
 
--- 
-Cheers,
-Nathan
+If we add
+
+	impl<T: Operations, Ctx: DeviceContext> Device<T, Ctx> {
+	    fn pci_device(&self) -> &pci::Device {}
+	}
+
+this just becomes
+
+	vdev.pci_device().resource_len()
+
+Thanks,
+Danilo
