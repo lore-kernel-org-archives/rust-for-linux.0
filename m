@@ -1,56 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796935264;
-	b=1ZGIUMyJXMzEwxmDxseA2aJO3zPPXNb56gqb1M61UMuyrI5+QbmjgaoJOIMdixmXTe/R
-	 wFanj2nPb+VJxfFkkuoRbAVeczt/mX/EaHrzXTrujoPyvwkmlPeRp1mrjCdWwIf35ULqR
-	 F/KdHTLpHuhDqI+VmzVLtY/FjxvPM6efH9ZiMf5zibjaWiCZUyN/vYYtOCvHyRM4IY6ji
-	 i7xmf1kvjR5X0vusAce4XLrKsphlPT44IjJq4hW/xv+yp/aMkdxEUiDCCI/8XlAs3WUCr
-	 DOxd5eGB4t/hpVGMpNP6wQSZC56BkZafJRY3M/+ytUFhITPYvye2ZtQYwRU9Fo5IJsQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935264;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LAsfte6LI1+WeJIvpd86oG3NdscywzOD5YfhfhULcmI=;
-	b=Kvryr/0InTPisTGYENIOmt11dNII2Ndwf+1+yC0saI392B4g2bN6MUtrqGum58b/OAT8
-	 mvwWdxDXyC3+mleUyJfoinG8aCKm5xvK2guFwrq4jHEhA6FVZ7wGDhjLYS4Pycmk2ZQSv
-	 aXsjETsa8+YtyDfMFdFyLuudZtAjZKBdpZY0NZC0DZUXeQH7UZVPMTrH3YhFg5PAJb9tx
-	 405stvuH2jyG3tR7SaFzqQBMSrJ9vNAjVMmTrYh0ndP45yKnD4pE4MthqUGJ/9Q00kG+d
-	 /l1TeGaBMYa1CnoQnxbRYwMQw12MIHsEai0RBnKrUs6V49NpjQ4nu0/UXl/cR/T286Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=fqPNBjdc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796935611;
+	b=VCYGA6Cs6puorL4SZx0Ipoo9AgiRVgyIrj9OLVTrW2qz2ae5aRHIXC/pwLIElLGpmTeB
+	 ARLur7fQ3cFeN216i9C6cLNvhOlTmyd1Mwq9MjCGIB1mgjx45FzhqbA3GHCa8fHLUU123
+	 k55dlESXrPQPekFSdBwwxBqYHieBWI96Mh/ps6XJlhcW6RestEBGe23+MfrEXM7zU2OIN
+	 GtVETWsrGmHA/7560oPbaJLKXJnV4AFUI5Gz9ahtbsyf5ZXgsxYJl4oAxdkE3Nud+Rgu7
+	 /ByLAZgqhQB498/R1TksvUeHGlQ2QwtEbI2GdBOlempq7Y4SCr8w2jPQ+G1Pa/jzKLA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935611;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TU8Dxjx41zMIwtskCgz1cJcS+0F+3TPCLdtvT2+jqfY=;
+	b=z3Jyz5LP7RxRlIyd3VZ1I3TLeUAiko1oq0CI73z8mrbTLDm62c0y3wBvL6PY2V1Fyv+d
+	 Ha49GFxUP5mf1hldnYfUssxaFupaEyoE7v9f+9cqbnhM4PKiASZ261U7TJHFLlXcgqE7o
+	 GfazCzg03JAmBseY3tUpxaQVHd4RILCef3OfG38PQ+LuB2+EPnKFOVHo4jZtdOZDmBMO0
+	 viLDbQIAWQoutn8Pli9uxE8NVQuFWLSk9YSws0xgmUQ8UtWcmOrQPsUB8jluDCpxUdScg
+	 2DLsIn7Gof8X+MbCipFAcnrqtv2PKt1Ki36aemFto+rNqr3oDvROzSoVMKq29e62rAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ol/0bTYP";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D1E606A32F;
-	Thu, 10 Dec 2026 20:41:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13D1E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D9584606A334;
+	Thu, 10 Dec 2026 20:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=fqPNBjdc
-ARC-Seal: i=1; a=rsa-sha256; t=1796935240; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Tuc07dXmXID/9nT4RIKiz8kNUEHNZ7eLREPekLY6vnC9eP7wrYFpPrmFDdpnwDx1SKb/V5ktyosfNkVkYMJey3zdA5lCyWTHZKBP7fdlS1wmCgWHjddYsDvjRlP83dKEtb2hzYNPpGTKeXnIJHpSxcFqTCHQaDlPQQ1mMBxl+Rc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796935240; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=LAsfte6LI1+WeJIvpd86oG3NdscywzOD5YfhfhULcmI=; 
-	b=lmKLhGnXQ1Fb9V2jDfOrSpCd9uoBGxghIWnIukbRmUh+1SRwJqHUHTOXH6T5xkQQBiFVUFI5YhjqcZ3QGGL+R3NYYwPfy8qZtK6CLy9ZBJs/skRR3uyJ1nSn9mTC9l7o5vjNQ1byUV9xbeP/v8EaduoLzfPKRJYFjYjgoEFjRcY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
-	dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=fqPNBjdc00XSW4KiHSWCn/aKhQki3PEeI0CbSOkNs9tff6QxXiX3IxYvOhVed0yEyHP9tEBiqCcSSZ6eBw5/MzqdullBG4++hSbcGqs2VgYw+WzcDl5xMUWgoah+bpfQmC5waF88ycZREn2AO1tCga2V7qjG+N7noDubf2vvo80=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=LAsfte6LI1+WeJIvpd86oG3NdscywzOD5YfhfhULcmI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796935238199265.03625195870814;
-	Thu, 10 Dec 2026 12:40:38 -0800 (PST)
-From: Deborah Brouwer <deborah.brouwer@collabora.com>
-Subject: [PATCH v3 0/2] drm/tyr: unmap regions out-of-sync with gpuvm
-Date: Thu, 10 Dec 2026 13:40:33 -0700
-Message-Id: <20261210-b4-mark_failed-v3-0-a5dbafa06de5@collabora.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol/0bTYP
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 38E2E1F00A07;
+	Thu, 10 Dec 2026 20:46:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796935611;
+	bh=TU8Dxjx41zMIwtskCgz1cJcS+0F+3TPCLdtvT2+jqfY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ol/0bTYP9+r0ilXcl/zpVmcgt/4GUpOnETqTIOGsCv7NFr4hiOPnRh+7BX0C6lgPQ
+	 Vwqzl8ysZ6blqIJIczuL1q1CpwJ9mayk0dxZ/RBiVXS2LW0C1WBn6HDeT/c2ftlMoa
+	 s0esd+u9/Kwf9ZZwRwxLsTmEKVBUR6XTZGtykAu2+q020mvNCNvRgFaZiWkb+WlltQ
+	 DkCCXDrC3IipksmtJOJi6x2kALrIcljM+uS4RaJFHv7+zCvXXo9S3DlvLuandty3NV
+	 fYKaYnw7u6U1zeQLWwWE6Z5IEtxbfSTCr5dgvK8j+Unj82gf9xowXyzAA4SP8w2vS7
+	 0kNTM3R8MHSgw==
+Date: Thu, 10 Dec 2026 22:46:48 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda <ojeda@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>
+Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <axsPuMCr1taQ_5Ga@kernel.org>
+References: <20261207163555.1045690-1-jarkko@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -60,65 +80,36 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNSwrCMBSF4a2UjI00r5Y6ch8icvPSYNtoUoNSu
- nfTOlAUh/+B+90RRROciWhTjCiY5KLzfQ62KpA6QX802OnciJa0IrTkWHLcQTgfLLjWaGwlsQw
- kkU0tUT66BGPdfQF3+1cHc71ld3iPJxcHHx7L00Tm9a+fCC4xa0BoBZUWDd8q37YgfYC18h2au
- UQ/ifqHoJmwtuKaayBCsG9imqYnzEGtiQgBAAA=
-X-Change-ID: 20261204-b4-mark_failed-fb1f3ab1b97b
-To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Deborah Brouwer <deborah.brouwer@collabora.com>, sunke@kylinos.cn, 
- Daniel Almeida <daniel.almeida@kernel.org>, 
- Sami Tolvanen <samitolvanen@google.com>, Alvin Sun <alvin.sun@linux.dev>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1315;
- i=deborah.brouwer@collabora.com; h=from:subject:message-id;
- bh=iBOIC/EB8ptN1kvgcZxq5gyBoD3t+a7nlaT0YD6UdH8=;
- b=owGbwMvMwCVWuULzOU9c7WvG02pJDNnSfK6PDDOaZ7M9TTz1yu18o/c+pj/qSzk3SYq7FVrW7
- 3qpciWxo5SFQYyLQVZMkeWsvVGPeNV7I935/5th5rAygQxh4OIUgIl82cjI0J0/dVlIc9Xeaz59
- B7J+SfBlh+v8+3bYonzXC8/0aZI8zgz/C1q2eNXbrLjiwhA1TaI1PrXq7XKentLZ2mran3UyDY+
- yAgA=
-X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
- fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207163555.1045690-1-jarkko@kernel.org>
 
-This series prepares for the introduction of the vm_bind ioctl [1]
-by keeping track of regions that may be out of sync with
-gpuvm and allowing these regions to be unmapped.
+On Mon, Dec 07, 2026 at 06:35:40PM +0200, Jarkko Sakkinen wrote:
+> OVERVIEW
+> ========
+> 
+> Seal data in userspace and load it into the kernel as a trusted key. The
+> TPMKey blob carries the policy alongside the sealed object [1]. This lets
+> the kernel open its own TPM session and unseal the data when the policy
+> is satisfied. The plaintext stays in the trusted key.
+> 
+> By large all the implementation is derived using [2] as the reference
+> implementation, and cross-checking with [1] in order make sure that
+> all match.
+> 
+> This not an RFC patch set because it completes an incomplete feature
+> i.e., there is no existential question on merging it.
 
-[1] [PATCH v7 00/10] drm/tyr: add VM and BO ioctl support
-https://lore.kernel.org/rust-for-linux/20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev/
+There was numerous great remarks from James and Eric; and they will
+require a lot of unpurging. I have only one to add.
 
-Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
----
-Changes in v3:
-- rebase on drm-rust-next
-- change lifetime name on GpuVmData from 'drm to 'a
-- remove unused context parameter from mark_failed()
-- picked up tags
-- Link to v2: https://lore.kernel.org/r/20261207-b4-mark_failed-v2-0-ff64d4da1553@collabora.com
+I think that if kernel ends up having an agreed way to load policy
+blobs, it would make sense at that point to do a small spec update,
+and errata entry that remarks this change.
 
-Changes in v2:
-- Rebased on drm-rust-next
-- Drop dependencies that are now in drm-rust-next
-- Link to v1: https://lore.kernel.org/r/20261204-b4-mark_failed-v1-0-39a5dca6d594@collabora.com
+I get that the spec and e.g. the software that James in maintaining
+is "out-of-sync" ATM because it is not kernel locked-in yet, making
+it not a spec bug per se but instead ambiguous decision that is yet
+to be made.
 
----
-Deborah Brouwer (2):
-      drm/tyr: get preallocated gpuva before mapping starts
-      drm/tyr: unmap regions out-of-sync with gpuvm
-
- drivers/gpu/drm/tyr/vm.rs | 136 ++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 124 insertions(+), 12 deletions(-)
----
-base-commit: 34a06dc40a08a7e85cb1a4cb4325f197a43bc035
-change-id: 20261204-b4-mark_failed-fb1f3ab1b97b
-
-Best regards,
--- 
-Deborah Brouwer <deborah.brouwer@collabora.com>
-
+Br, Jarkko
