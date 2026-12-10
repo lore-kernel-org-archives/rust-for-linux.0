@@ -1,112 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930638;
-	b=hAl/Q9rsbBx9Jzfy7gmgdA0ctdkk0AJb2Tzn04JfjtFB4/j5mN+n6/nBDjEmJWj+/ZEv
-	 XgxaKU4+Dkyl7Z+XjzbRoTYWNSjkc4b3KLM/1i9yPDUDjaFiqAbUg8LNynGyvycSVA7Iy
-	 I/hYG+uN+10JaeYoBBIoGsVD8kw1FifWcwV8Hz0DdRdOByzm4KH1ZxdFPWdz6muMhF4Oy
-	 EWUKTBH6gw/oBKNQtPMxHw73tNY/mbmFn3DGVYEY/+jg1MapLxItuJn60Pe3pUhSjOWDj
-	 /LWuSdj7ts8N6FKuJa0XE7xcppb1rB+mTYAZaFmgbMgCkaGv2/dL2GUoFmcG008vtXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930638;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=1xUNr3YA5kkxq8wBqH/E5+c3fNzLktFTeyGQdmPyvmg=;
-	b=qR/fojI1QD5Xpf/1W1m6liPRXOJm1EkEsUWpf/pXqJN0m2ZuNT4nWY71vw3bmFlEstru
-	 yYUbD2YZupXglk2jV7W49vefrz960sw7RnN4oSi3yLj3wZwNqn8kO2DBYiAD1wSxRJMW6
-	 5jvAR+V/fy01zocBroDY97Q9Rn1YILJr+hPMCiYlJzkq55QSFuqG+hy3zwLvrAckij07z
-	 4ULBZ+dP7aEwcyXdZcuZq1EIdHg92OPTOqiG6xSXHAnWSa2smFBToI4FT07xNE/bpAoiF
-	 DcG03bmAV0vcW+TyfZAIOiOu+jviL1YwrAKl8cWcTKRVfYUq6cYFEKxh3csQ0nUFl6A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HlxDcbfO;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796934049;
+	b=tHBUKaUti8WZOQEt5chDB5zShnAbsm+j+IC4Xbm+6nbkjsV+TIKHFssOAa+/WzV4qoFa
+	 maYQjo4ohhpOBp9mK3CGq2FkvKwKAHGC2q82ekzcoYTPjW4ZMlEtPvpmzXyC3RHzgnAZb
+	 L7qIoA4LX2liEE+nL35adTVBC5+C9DSnPz4pUlp4+YMHWQJklpKyJ17h3vN+9HJkkOMrj
+	 gUAMJZoyS/k9Qls7iMT+JL3i6I8I2kJhW2dS72cf1m84OZZpcx9ea0QZX+C4J6LsHSs2a
+	 QNQSld3RFQW5DQqYLpzdZmD9u4gC3JxliiZL6Q4FMR6C18kGILofO3/Vpz7MAUTeCpA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934049;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8LDwzcoTQqDsUgGrQ1yu6R3YLjHZ7pBJtih5oWY4xJE=;
+	b=kQ4RTlM6e2vY7okklJzVbJWBdCk686RxS2xqgOJIHg+CvuQpDQ9vj4VryIiTQFhEnj33
+	 jjS7Gw9AASxzG9NCLpe5iSNqw8lEmsDzJbOAZYatf044Zm7Au4el+cYAdeeMb6rU9VrNf
+	 ilwt7nfK+nzmhlAtV0yfIGVClIeqD3d7OWOngV0J9V5B7yPpwnVNXX4VltWhFu4FurBRe
+	 8VjgbWOZaa2LQFiz0p50OW7Yi8Jebn8u0qMTviZnU5vqiJj2AmQ7WGuHtROVFS8xR/KX8
+	 7e5mMfyrH7BG+DGVimq9HmgxHy08YwrKEwkgwsdzkOATBH6DXacOS9Stx4kqCVFv7Vg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAfgux0L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E79606A31A;
+	Thu, 10 Dec 2026 20:20:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAfgux0L
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796934049;
+	b=oHpZi68VYlGONMUnQKPZKOn9aQT60gelZdn/L+2YMOjsBNTn+vZ5A8n/7wz/9NYtmz3Q
+	 uldqRp1h8ri9IMUUr4Nd98uOJ+X6Xh9apwohVwAXhvRG8AQadtxUJokGvopy2vY9cIQDg
+	 /T1RRorCAlPRVrK3VhEV36Us5mlX1QYK84sdnC/jgUwjuzkaJ7ekW0NmpLIJmROTqTkml
+	 dfbH4h7azu6R8mwcOBWk1XKF9b24gfL67+DGeitfjKEfeikFR89vMO1ubQM09QPBI1bkp
+	 xxEGxYUrdloAupONZZJ+0JsJHUDrK/7PHjX/axSbjHOVyGdTwGiOHqAoU/wh6vKb3Qw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796934049;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8LDwzcoTQqDsUgGrQ1yu6R3YLjHZ7pBJtih5oWY4xJE=;
+	b=nsgvV2YCFB0pMgD2wTlbt4R6bqukzaHNDUxzEEIshiwPinvCAqlTTYy1Dey5Bh0ckMws
+	 zMLGgYQIjPQLSC7MdePdum2NE3gEH0BagK4ckU2ugEtvKiO4QkFeT+sENH9XwSo0bB0rS
+	 qbxS6Xmya+EG2bvscNWRUuokxW1BchYGpVhsZnBbo3V+BIquWhXtzUkRKMMO0E+/bqTDr
+	 mj4ARO3wyOrt+PREp2YGIksbBgsnvT6JbjuVFXNmqDMXYXqr/a+RuK9SDmh+i5s9TQ2j+
+	 oXh+3TIbcc8h+VnvchelUEpwPE0eqYAzqKL3e07sNUjquIynflpuzenHeNGLZGRK4RA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50537606A327
-	for <rust-for-linux@vger.kernel.org>; Thu, 10 Dec 2026 19:23:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50537606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HlxDcbfO
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f146d5607aso8095ad.0
-        for <rust-for-linux@vger.kernel.org>; Thu, 10 Dec 2026 11:23:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796930637; x=1797535437; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1xUNr3YA5kkxq8wBqH/E5+c3fNzLktFTeyGQdmPyvmg=;
-        b=HlxDcbfOQIl03ETK8/AR3CulJTuYdNAhSvZqoiI6f7X+BD8lOy19ybfk2jlDg7Hn+p
-         ksPpv6jaOVDJjmxVbTrORU14caLLnpxnJ50kxlThBOPtG/ENilEp/hHUgnTV8d9QZNyy
-         yRXn/Zvx5pz1N2sr68zokA0hkhGF7raop2JRkd5v8b2+qrsg8AF834kUh0y6vmD2Tfke
-         cXU+Lmuzcqw8fFImigs8SQL9sh/Tnc6eHqWC+2Xb9Ym5SFbh+5lOgvuoQ6LpOcC5VGUZ
-         UcwUF3al9KpagiJ0y+CZ9eJ8RBlm9cVZwIiA7BJe250TDyMVN1baYs5AUi/qYF1VKT6E
-         g/7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930637; x=1797535437;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1xUNr3YA5kkxq8wBqH/E5+c3fNzLktFTeyGQdmPyvmg=;
-        b=Zl6/23NsObOoAr36tH8F1IU9eUCsstjfgq9LgQHyeVo8daH49b3m2eJlBm/INIfHXl
-         vpGvUidBMvElGSl/phxC/gZmcyARAbbO3qPGPhpmZ/s3ykdMuUuebFVf0oXJJAk1ULa+
-         vdez+2a+w9y4dnTwUq0KmMao+l0U4aizbLxfkEzEalx5pXA2ibgeOpzTl2/GFV0CnIPZ
-         PXwJVHpzZ6BGB0vvsIc/aN/cGrmznthNU2ImW40yz3pM1v5KUhR46erZtaBmv9jIlLvU
-         qKInPXT98da8Lv+eK35Aq4gvwUdOmCprKz0zJ22kponOtucRtDAEvk89hjXd7htrPYaz
-         hH/A==
-X-Forwarded-Encrypted: i=1; AL+hErH+jlDNTBR7gQ6p/kRKflRjlg57C2kYXeFCCeX8Ug1Tlp8yZfMIoYyZdkTrW6yrThTvuwge4xnqY1ugdYIUeA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7lymnEc09X4/rkndqI6BvRsBqzZFGnKXMF/b7Ht4Dx1YQM8Cy
-	YlFBURq0bBi740STW7ZiuWkYsuX8X2AN1Yd91F3tgRs6GVsdCjFqA429rvaMtMHRBA==
-X-Gm-Gg: AZFdTZevaxkGM6fkCTDqbK368JLiRcj8rV2QnsRlm0o2+cYPoR2gkmXVM9pmW2Tj61W
-	/YBleyCtAVc5kPbF1OhxQPfJr5S4vbKljeIzPIO/2LpNjlZRIHpshmNEuAbnbQAqQdpd47BHZ7l
-	OiJ9S+nX/SoCrbegY9EZT7tbIRGo7Bj8hyra0OTcWDxkdm/e63EVVXf5CGMTwpyrydHM3zF2z7+
-	xurTaDzTxtbmKqmNH9WSfe6EEsI6+y2d0ELP6iOMQtRJ0Ad6r4w0gDMeNuJiS3pYQfp8Z5M3mVC
-	AFXqM1FRU2hUsJJ5l9PCtnvez/LtdWCw4Jha8Ye8VCuywqxnnnd3LTQ1gDo/AAF5Kkur3b2PS2B
-	VTIP5U7DbN1/lQV4HyGCLAEzANwDsxxGvBS+/4YNUXitnQ6fWLnFB0rfoir6y0uyN/MdYoX0ZR8
-	5e0rtJol0gl89XwGFrKoubWpn8zTeLRTkKnI8LdhNczwbKja06IuRESnSxYeBKeg2RxyEDebxb5
-	iFS4xLZljwcNGNz7fmwrMIbgSkxr9vwG0ktnBZqE255qlbUl79n7Enc3B8k4u2ZJWu+rEuZ8ILQ
-	+HZByOWx6CQNH66s6V5tAVH1ihkZkYtfiIdFHsF8dH1tyiQIQSE/l9gtXzm8hnS31SlCQnSLnsi
-	zOYhXrgOyKVSp7r1kVb46e/zHSpA/SBlG4ueCxIEyjJ2RJa/TbOlUyZfAQaiSBHLLzt4JpPbP3n
-	cOHk86U7lj0BQWwNvl9X7A520yzdcRCTBRV6kxtIdjpYkEG5GCOtKtbMsH9G5r1qjpnWJNybImA
-	fv13Y3yDyLGnpCUkQ==
-X-Received: by 2002:a17:903:2410:b0:2f1:b8a0:2238 with SMTP id d9443c01a7336-2f45bd0e838mr3426095ad.36.1796930636905;
-        Thu, 10 Dec 2026 11:23:56 -0800 (PST)
-Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b9382a6bsm338291a91.2.2026.12.10.11.23.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:23:56 -0800 (PST)
-Date: Thu, 10 Dec 2026 19:23:51 +0000
-From: Carlos Llamas <cmllamas@google.com>
-To: Nicholas Giunta <grahalt@google.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	Miguel Ojeda <ojeda@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Lyude Paul <lyude@redhat.com>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-api@vger.kernel.org
-Subject: Re: [PATCH 0/4] rust_binder: add support for idle thread timeout
-Message-ID: <axr8R-G6JCn_eRkg@google.com>
-References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id AC1D81F00936;
+	Thu, 10 Dec 2026 20:20:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796934049;
+	bh=8LDwzcoTQqDsUgGrQ1yu6R3YLjHZ7pBJtih5oWY4xJE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=nAfgux0LfGrM5Ar/whb2ps4n5DEVjxTmY068wBJNquMwt+B77pg19qGRU+CazZ3lD
+	 39+Wo88EeiYwgKYEZwjv4PJcvdZ/9IFgDpAk3a+r7C5XRNaQX9NKVDvWoAO2tKL5Ty
+	 Se6/uL1jdcp5KLKTGy132ncviF0CM+qlZcqmofK9P0Q0rZEcGZjgkeQp3W8yutKzcL
+	 eY/KyY50sSmPCiBVmCS1Ew7W5G/lks9Lxb5sCGHCxg+3tyiFU87Q1qdrFiZpbdE9WR
+	 O7MOkdDyFvSveIaxJ6La3zgqfyQqJF9kV3tA+QsIR0GKbWrlfZWmoMO/2wOxGD57+y
+	 qJ78RGrUXjwMg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3DAD852294;
+	Thu, 10 Dec 2026 20:20:48 +0000 (UTC)
+From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 21:20:45 +0100
+Subject: [PATCH] rust_binder: Remove two allocation lock acquisitions per
+ delivery
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -116,59 +83,233 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-research-binder-delivery-allocation-v1-1-7e61f3dcdd88@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAJwJG2sC/zWOyw6CQAxFf4V0bSMzEBb+inExjyI1OJh2JBjCv
+ zv4WJ7m9ty7gpIwKZyqFYRmVp5SAXOoIAwuXQk5FgZb285YU6OQkpMwoOcUSTDSyDPJC904TsH
+ l8o+tjdQ0xri266GYHkI9L5+W8+XL+vQ3CnlX7wnvlNCLS2HYTz/3v+tYpgjeWQMmWjJs2xt2/
+ 8L5uAAAAA==
+X-Change-ID: 20261210-research-binder-delivery-allocation-42de3311a46f
+To: Alice Ryhl <aliceryhl@google.com>, Carlos Llamas <cmllamas@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: =?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>, 
+ Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796934047; l=8217;
+ i=peder.bergan@gmail.com; s=kernel-contributions;
+ h=from:subject:message-id;
+ bh=eyU2NAwOAk6k9zrBRHTZ4dL2mONSFAfFc7RbAR37jHA=;
+ b=PD8m81dE8hgnvvbu7U7GTyRU83rhom39XXfQom/5kJ+713fnEE3HRZvk1cuPOdZHrhRKBTeqR
+ IGv+AL5q5sfB96WRETbNa1fgm8cgT+hZd14XJtd2ZnaNMVoU4kpEanw
+X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
+ pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
+X-Endpoint-Received: by B4 Relay for
+ peder.bergan@gmail.com/kernel-contributions with auth_id=1395
+X-Original-From: Peder Bergan <peder.bergan@gmail.com>
+Reply-To: peder.bergan@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 12:32:45AM +0000, Nicholas Giunta wrote:
-> This series adds opt-in per-process idle thread timeout support to the
-> Rust Binder driver using the existing BINDER_SET_IDLE_TIMEOUT ioctl and
-> BR_FINISHED return command, along with kselftest coverage in
-> binderfs_test.
-> 
-> Today, extra binder looper threads spawned via BR_SPAWN_LOOPER remain
-> blocked waiting for work indefinitely even after bursts of IPC traffic
-> subside, preventing userspace from terminating idle threads and
-> reclaiming their resources. With Android's libbinder default of 15 max
-> threads, this can leave up to 15 extra threads per process parked in the
-> binder driver.
-> 
-> With this series, a process can opt into idle thread spin-down by
-> configuring a millisecond timeout via BINDER_SET_IDLE_TIMEOUT (defaulting
-> to disabled, Delta::ZERO). Only registered looper threads spawned via
-> BR_SPAWN_LOOPER are eligible to time out; main threads registered with
-> BC_ENTER_LOOPER and polling threads remain exempt. To keep at least one
-> ready thread warm for incoming work, a thread whose timeout expires while
-> it is the sole entry in ready_threads defers its timeout until either a
-> peer joins ready_threads (waking it via notify_if_deferred_timeout() so
-> it exits with BR_FINISHED, unless timeout was disabled at runtime) or
-> incoming work arrives (waking it via push_work_inner() to deliver the
-> transaction instead). On timeout returns, BR_SPAWN_LOOPER is suppressed,
-> and Process::remove_thread() decrements started_thread_count on
-> BINDER_THREAD_EXIT so threads can be respawned when demand returns.
-> 
-> Series overview:
->   1. rust: sync: condvar: add wait_interruptible_freezable_timeout()
->      Adds a freezable interruptible condvar wait with timeout so Rust
->      Binder threads can time out while still allowing process freeze.
->   2. rust_binder: add support for thread timeout
->      Implements BINDER_SET_IDLE_TIMEOUT, BR_FINISHED spin-down,
->      sole-ready-thread timeout deferral, started_thread_count accounting
->      on BC_REGISTER_LOOPER / BINDER_THREAD_EXIT, and UAPI docs in
->      include/uapi/linux/android/binder.h.
->   3. selftests/binderfs: extract shared namespace and mount helpers
->      Factors out duplicated userns, binderfs mount/unmount, and
->      binder-control device allocation helpers across existing tests.
->   4. selftests/binderfs: add idle timeout tests
->      Adds FIXTURE(binderfs_idle) tests covering default-disabled
->      behavior, ioctl validation and runtime reset, spin-down/respawn
->      cycles, BC_ENTER_LOOPER immunity, and sole-ready-thread retention
->      (with automatic SKIP on kernels without idle timeout support).
+From: Peder Bergan <peder.bergan@gmail.com>
 
-BTW, I'm not sure if this has been discussed but do we need an
-/dev/binderfs/features/idle_timeout entry for userspace to determine if
-the feature is present on the kernel? Or simply failing
-BINDER_SET_IDLE_TIMEOUT ioctl would be enough?
+Transaction::do_work() takes the allocation out of the transaction to
+translate file descriptors, then puts it back under the lock. After
+writing the transaction metadata to userspace, it takes the allocation
+out again to commit the descriptors and hand the buffer to the receiver.
 
---
-Carlos Llamas
+Keep the allocation local across the userspace write. Put it back only
+if the write fails, so the transaction still owns the buffer when it
+reports the failure. This reduces the allocation lock acquisitions from
+three to one for each successfully delivered request or reply.
+
+Use the allocation's buffer address directly and remove the duplicate
+data_address field from Transaction.
+
+Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+---
+OpenAI Codex assisted with coding and testing.
+---
+ drivers/android/binder/transaction.rs | 102 ++++++++++++++++------------------
+ 1 file changed, 47 insertions(+), 55 deletions(-)
+
+diff --git a/drivers/android/binder/transaction.rs b/drivers/android/binder/transaction.rs
+index ba26e2b246ee7c..f95b2a9c94263c 100644
+--- a/drivers/android/binder/transaction.rs
++++ b/drivers/android/binder/transaction.rs
+@@ -344,7 +344,6 @@ pub(crate) struct Transaction {
+     pub(crate) flags: TransactionFlags,
+     data_size: usize,
+     offsets_size: usize,
+-    data_address: usize,
+     sender_euid: Kuid,
+     txn_security_ctx_off: Option<usize>,
+     start_time: Instant<Monotonic>,
+@@ -384,7 +383,6 @@ pub(crate) fn new(
+         }
+         let target_node = node_ref.node.clone();
+         alloc.set_info_target_node(node_ref);
+-        let data_address = alloc.ptr;
+ 
+         Ok(DTRWrap::arc_pin_init(pin_init!(Transaction {
+             debug_id: info.debug_id,
+@@ -397,7 +395,6 @@ pub(crate) fn new(
+             flags: info.flags,
+             data_size: info.data_size,
+             offsets_size: info.offsets_size,
+-            data_address,
+             allocation <- kernel::new_spinlock!(Some(alloc.success()), "Transaction::new"),
+             is_outstanding: Atomic::new(false),
+             txn_security_ctx_off,
+@@ -427,7 +424,6 @@ pub(crate) fn new_reply(
+             flags: info.flags,
+             data_size: info.data_size,
+             offsets_size: info.offsets_size,
+-            data_address: alloc.ptr,
+             allocation <- kernel::new_spinlock!(Some(alloc.success()), "Transaction::new"),
+             is_outstanding: Atomic::new(false),
+             txn_security_ctx_off: None,
+@@ -626,53 +622,13 @@ pub(crate) fn can_replace(&self, old: &Transaction) -> bool {
+         self.code == old.code && self.flags == old.flags && target_node_match
+     }
+ 
+-    fn prepare_file_list(&self) -> Result<TranslatedFds> {
++    fn take_allocation(&self) -> Result<(Allocation, TranslatedFds)> {
+         let mut alloc = self.allocation.lock().take().ok_or(ESRCH)?;
+-
+-        match alloc.translate_fds() {
+-            Ok(translated) => {
+-                *self.allocation.lock() = Some(alloc);
+-                Ok(translated)
+-            }
+-            Err(err) => {
+-                // Free the allocation eagerly.
+-                drop(alloc);
+-                Err(err)
+-            }
+-        }
++        let files = alloc.translate_fds()?;
++        Ok((alloc, files))
+     }
+-}
+-
+-impl DeliverToRead for Transaction {
+-    fn do_work(
+-        self: DArc<Self>,
+-        thread: &Thread,
+-        writer: &mut BinderReturnWriter<'_>,
+-    ) -> Result<bool> {
+-        let send_failed_reply = ScopeGuard::new(|| {
+-            if self.target_node.is_some() && !self.flags.is_oneway() {
+-                let reply = Err(BR_FAILED_REPLY);
+-                self.from.deliver_reply(reply, &self, None);
+-            }
+-            self.drop_outstanding_txn();
+-        });
+-
+-        let files = if let Ok(list) = self.prepare_file_list() {
+-            list
+-        } else {
+-            // On failure to process the list, we send a reply back to the sender and ignore the
+-            // transaction on the recipient.
+-            binder_debug!(
+-                FailedTransaction,
+-                "transaction {} to {} failed, fd fixups failed, size {}-{}",
+-                self.debug_id,
+-                self.to.task.pid(),
+-                self.data_size,
+-                self.offsets_size
+-            );
+-            return Ok(true);
+-        };
+ 
++    fn write_to_user(&self, writer: &mut BinderReturnWriter<'_>, data_address: usize) -> Result {
+         let mut tr_sec = BinderTransactionDataSecctx::default();
+         let tr = tr_sec.tr_data();
+         if let Some(target_node) = &self.target_node {
+@@ -683,11 +639,11 @@ fn do_work(
+         tr.code = self.code;
+         tr.flags = u32::from(self.flags);
+         tr.data_size = self.data_size as uapi::binder_size_t;
+-        tr.data.ptr.buffer = self.data_address as uapi::binder_uintptr_t;
++        tr.data.ptr.buffer = data_address as uapi::binder_uintptr_t;
+         tr.offsets_size = self.offsets_size as uapi::binder_size_t;
+         if tr.offsets_size > 0 {
+             tr.data.ptr.offsets =
+-                (self.data_address + ptr_align(self.data_size).unwrap()) as uapi::binder_uintptr_t;
++                (data_address + ptr_align(self.data_size).unwrap()) as uapi::binder_uintptr_t;
+         }
+         tr.sender_euid = self.sender_euid.into_uid_in_current_ns();
+         tr.sender_pid = 0;
+@@ -706,13 +662,49 @@ fn do_work(
+         // Write the transaction code and data to the user buffer.
+         writer.write_code(code)?;
+         if let Some(off) = self.txn_security_ctx_off {
+-            tr_sec.secctx = (self.data_address + off) as u64;
+-            writer.write_payload(&tr_sec)?;
++            tr_sec.secctx = (data_address + off) as u64;
++            writer.write_payload(&tr_sec)
+         } else {
+-            writer.write_payload(&*tr)?;
++            writer.write_payload(&*tr)
+         }
++    }
++}
+ 
+-        let mut alloc = self.allocation.lock().take().ok_or(ESRCH)?;
++impl DeliverToRead for Transaction {
++    fn do_work(
++        self: DArc<Self>,
++        thread: &Thread,
++        writer: &mut BinderReturnWriter<'_>,
++    ) -> Result<bool> {
++        let send_failed_reply = ScopeGuard::new(|| {
++            if self.target_node.is_some() && !self.flags.is_oneway() {
++                let reply = Err(BR_FAILED_REPLY);
++                self.from.deliver_reply(reply, &self, None);
++            }
++            self.drop_outstanding_txn();
++        });
++
++        let (mut alloc, files) = if let Ok(prepared) = self.take_allocation() {
++            prepared
++        } else {
++            // On failure to process the list, we send a reply back to the sender and ignore the
++            // transaction on the recipient.
++            binder_debug!(
++                FailedTransaction,
++                "transaction {} to {} failed, fd fixups failed, size {}-{}",
++                self.debug_id,
++                self.to.task.pid(),
++                self.data_size,
++                self.offsets_size
++            );
++            return Ok(true);
++        };
++
++        if let Err(err) = self.write_to_user(writer, alloc.ptr) {
++            // A failed userspace write leaves the transaction responsible for the allocation.
++            *self.allocation.lock() = Some(alloc);
++            return Err(err);
++        }
+ 
+         // Dismiss the completion of transaction with a failure. No failure paths are allowed from
+         // here on out.
+@@ -731,7 +723,7 @@ fn do_work(
+ 
+         // When this is not a reply and not a oneway transaction, update `current_transaction`. If
+         // it's a reply, `current_transaction` has already been updated appropriately.
+-        if self.target_node.is_some() && tr_sec.transaction_data.flags & TF_ONE_WAY == 0 {
++        if self.target_node.is_some() && !self.flags.is_oneway() {
+             thread.set_current_transaction(self);
+         }
+ 
+
+---
+base-commit: d8a224506c16f8b1f3ccb01c8608d94a7fb65da1
+change-id: 20261210-research-binder-delivery-allocation-42de3311a46f
+
+Best regards,
+--  
+Peder Bergan <peder.bergan@gmail.com>
+
+
