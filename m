@@ -1,63 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796936387;
-	b=YiKhEitEsrOQYon2W0JOKoxgDcc/0nvtPgUFIdzuIVdozst78g5KXTrpyD7yzOOIF51V
-	 yfRo1vbBcJkL6OeVRIxjGYoqa+hzfK/Zj2jpD0IFGPWjjOdEt2/kaRTSs95hamFOXUDwN
-	 9Fvu84c/S3S/xVv7qq2avS6xXtMGG4dgisWtPst+78+z2zK0yjW5ictBNn+S2YXdDzyq+
-	 dyPJHO40SC672JtjffAkvN7ziW9VHCb/E487laLe+1rrwl+Pj45C6tttRgiwfSZiUZJPD
-	 aBPy25kMOJ9A5p0oWCI8bDQw1khyGG3nO2VRzG5GSgw8QKy9vxOORZCOhfQxGcpX9qg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936387;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp;
-	bh=aeGxkNdNdOaym+s/8Td0a6xlEYVV6/59fuzCnTq0L3I=;
-	b=NQtkXcWohN/fE35UrghOvja6d/ALnbpD+UNm47OjcgOYdz0Cr7s+Re+0Oywc+JRtN98J
-	 gbDuUNjD4OtPF6jFqTuHeFnxhxQh0sQPocuyjXePTnn+oC3/za3fI1l8biIA9CuW6qqGB
-	 1yWZ4BNu4ENcSihLrPkbcqw24VkQ7JL95aim+XxfCKBVNskZrHCaP0UteKdU2s9rFTH48
-	 pVNkHpIydlMIsq06MSbsn+FY1DGeKIw4vf54v7A4u4xVCyRbjxo6/g7OwcDSVm83cgJej
-	 Kdl89dS1dahyPoGaEyhkkfFTbDfjkEimqPGiWQ5jjJekykuuCna+niayYsB4kw4N17g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=NyKidrgv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796937214;
+	b=5Y1gpelbUpoEp9Fo4pcC3+MW2f9d+KvsB3m/GRtWnfp9ivh0Q/nwa855MnN2lIxQfnUS
+	 Hu16MCPsLvlWZUfT6OZaVOA3sjRDKWdiPUVndG+0dwgsw0J8aEBHW2TW+bUiXDhTztaGQ
+	 FEjev2U3+2298CjHOSN7dRSrB0KPgJ/Pk+qD3GRNrzAiwuheAMFLi1M27k/4jB3s7/hMr
+	 zjv0x8pcTPkFhj1OkYPBwM5jZGSs0WvYK0P9HwrpLQJ0aAXaKoXhU/ZOXxzLlt8jIqfMf
+	 SvKTYNwdnsvDX5e5v7w5FIpaC/tFpZbq0dfzs+3mYDj/iwsiUqYmfjASf2T9rH9S5iw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937214;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=U7hUubkb+Isq4apwtH2pghpCqcOVkwW8O7fcgS995gY=;
+	b=bvzqCg2St7CrggwWJLjgn3dRgJZ+C6OKzeWDRw9pCTV/7HXXneEZvI3ZrTOjqBTMFgGy
+	 41sta/G+V5jwMDmaN3yTWJAkblZIZC6cWFK2MLVSmZF1cnmteFxFw7UnCuDCPmuzfLRDE
+	 fIZXBzJqwfnSb4RJ6c7clYro5RzPbSnQQAj6Eh0N7WO0q+TF2ilxSHz6GgpMgZX5LVDxZ
+	 79N+aXhW1TBUrpEIwF2gettRdw2GJXTCOsjtXEDWdHAoHk6cfwEWqtG7mrRHox/D8+agG
+	 YEpVZGirSUNXbcJk2m315gYPk7qEgyoiqAvgmOcppPtmNPjHC9FCcZjfWZ9WkO6yWsw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lMAHYhp/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71BDF606A325;
-	Thu, 10 Dec 2026 20:59:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71BDF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 20C3A606A31A;
+	Thu, 10 Dec 2026 21:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=NyKidrgv
-ARC-Seal: i=1; a=rsa-sha256; t=1796936372; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=W1Z9Qit0yYaLZ3Y6UxBbJmY+7x1mJVl/ajcuvqwhw919V6ZzV7W0PmKHfAU6oYNrPZSXG+3nMz6UjkHdiAlmotEW6Bmc/sVCmc+9Jg9BE2KRFbZ4Fpo4YSBpLkQzJLTsAAZJmiLHqOFu72UUpJ3RjzHXPPrNuIeJKmzscBrerfs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796936372; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=aeGxkNdNdOaym+s/8Td0a6xlEYVV6/59fuzCnTq0L3I=; 
-	b=KOH7UPJIhG0A+OP1un/U8TJAhlA3AKmqPLK5VldQyxruwzke0sFoAJonhIk0FUWXpWkOZcXxFrNGqXlS5zjPDlLqVMwSP3+91syTn5lX3gIhuWWGCF/XHQX8KnhxeMVzaF7Q4UGoXv3ee4aVWpEzbtB+BXlTcH2uYjsxyw2S3oI=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
-	dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=NyKidrgvoHOjC+1zQyLLbnCmdZVD2DpVnXZljsVmyWgDTVjAtnb4VW8eTJ0k+QnV5Cn3svz+CFgGSkga7Y5DPAcHNlD8hlu5tLGx9MDdF9vM9VEaLuW0U/u9q4+Xp4Ex1nZdVCPOSNfMqi6HufCGx+ExbueNJ687zNEVOcZkQ0w=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=aeGxkNdNdOaym+s/8Td0a6xlEYVV6/59fuzCnTq0L3I=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796936370879864.0695013342183;
-	Thu, 10 Dec 2026 12:59:30 -0800 (PST)
-Date: Thu, 10 Dec 2026 13:59:30 -0700
-From: Deborah Brouwer <deborah.brouwer@collabora.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>
-Cc: dakr@kernel.org, simona@ffwll.ch, airlied@gmail.com,
-	aliceryhl@google.com, Sami Tolvanen <samitolvanen@google.com>,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH RESEND 0/3] drm/tyr: KUnit tests and fixes for the
- firmware parser
-Message-ID: <axsSsu5cYBXzBY9w@um790>
-References: <20261127-tyr-fw-parser-v1-0-8aab2a711f9b@collabora.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMAHYhp/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 68BDA1F0092B;
+	Thu, 10 Dec 2026 21:13:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796937214;
+	bh=U7hUubkb+Isq4apwtH2pghpCqcOVkwW8O7fcgS995gY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lMAHYhp/0szzjSKJizRXjEFVdlCxa/JOQivVofWZ2ZokCalgic7qtUPLiizlRtwdR
+	 P+BOF+38h/ilo8n5GzSgyXVujfEjRfBtiO5DmIXl0sNam1Cm+5kpjCYTCu+CU+V4ks
+	 YphBzCnu2l8ZGaw/4IGi2EyuX5a/99lh31zKX5z8Vddk9mm/ae9Wf8fzvsaNOrAYeJ
+	 FeJy9cFu7KjWA03ES2bsPZsPuAUc2fZwTrIzNT+DTrQR498G2g6K7SOodu8mv2zYYL
+	 LU4wzhuTRFUqbBq44xIvHJWFBn7R4wkLUjnnX+pPbJZrvjmZTgAHAV7n/sQC5AnqJW
+	 Z1S2BqW8fXdBQ==
+Date: Thu, 10 Dec 2026 23:13:30 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda <ojeda@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>
+Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <axsV-kT6Ggosm0H8@kernel.org>
+References: <20261207163555.1045690-1-jarkko@kernel.org>
+ <axsPuMCr1taQ_5Ga@kernel.org>
+ <axsSDzQ4B-dpXqIm@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -69,55 +84,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-tyr-fw-parser-v1-0-8aab2a711f9b@collabora.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.932.31
+In-Reply-To: <axsSDzQ4B-dpXqIm@kernel.org>
 
-On Fri, Nov 27, 2026 at 03:01:36PM -0300, Daniel Almeida wrote:
-> Tyr's firmware parser has no tests at all. Assuming well-formed files in
-> linux-firmware, it means that the error paths in the parser are not
-> tested. This is a bad combination for code that directly consumes
-> userspace data.
+On Thu, Dec 10, 2026 at 10:56:51PM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 10, 2026 at 10:46:52PM +0200, Jarkko Sakkinen wrote:
+> > On Mon, Dec 07, 2026 at 06:35:40PM +0200, Jarkko Sakkinen wrote:
+> > > OVERVIEW
+> > > ========
+> > > 
+> > > Seal data in userspace and load it into the kernel as a trusted key. The
+> > > TPMKey blob carries the policy alongside the sealed object [1]. This lets
+> > > the kernel open its own TPM session and unseal the data when the policy
+> > > is satisfied. The plaintext stays in the trusted key.
+> > > 
+> > > By large all the implementation is derived using [2] as the reference
+> > > implementation, and cross-checking with [1] in order make sure that
+> > > all match.
+> > > 
+> > > This not an RFC patch set because it completes an incomplete feature
+> > > i.e., there is no existential question on merging it.
+> > 
+> > There was numerous great remarks from James and Eric; and they will
+> > require a lot of unpurging. I have only one to add.
+> > 
+> > I think that if kernel ends up having an agreed way to load policy
+> > blobs, it would make sense at that point to do a small spec update,
+> > and errata entry that remarks this change.
+> > 
+> > I get that the spec and e.g. the software that James in maintaining
+> > is "out-of-sync" ATM because it is not kernel locked-in yet, making
+> > it not a spec bug per se but instead ambiguous decision that is yet
+> > to be made.
 > 
-> Patch 1 adds a KUnit suite for it. The suite builds a well-formed image
-> from named fields and checks that malformed images are rejected. This
-> suite obviously can't cover every corner case, but at least it can be
-> progressively expanded.
+> And also it looks to me that it makes sense to make the coverage of the
+> spec reasonably wide in the implementation because that will as a
+> side-effect help move James' spec forward; as it becomes more anchored.
 > 
-> The parser also accepted two kinds of malformed images, so the gap is
-> closed by patches 2 and 3. Patch 2 rejects sections whose VA ranges
-> overlap, and patch 3 rejects section data that is larger than its VA
-> range. Each adds the test that fails without it. Sami Tolvanen had
-> already fixed both of these issues downstream.
+> I did not check if it is still just a draft, or is it already moving
+> forward in the process, but this makes at least making it official
+> standard more feasible.
 > 
-> This is based on drm-rust-next. Tested with KUnit on arm64 under QEMU,
-> and with IGT on an RK3588 board.
+> And fast-forward from that, even if it turns out in production use
+> that "TPMKey 1.0" has some problems, having an anchored spec gives
+> opportunity to do "TPMKey 1.1", or a breaking "TPMKey 2.0", if
+> ever wanted.
 > 
-> ---
-> Daniel Almeida (3):
->       drm/tyr: add KUnit tests for the firmware parser
->       drm/tyr: reject firmware sections that overlap
->       drm/tyr: reject firmware sections with oversized data
-> 
->  drivers/gpu/drm/tyr/fw/parser.rs | 379 +++++++++++++++++++++++++++++++++++++++
->  1 file changed, 379 insertions(+)
-> ---
-> base-commit: abfb640b2374e26de8ff81d488c39d8254db538e
-> change-id: 20261125-tyr-fw-parser-073e351dc7b6
-> 
-> Best regards,
-> --
-> Daniel Almeida <daniel.almeida@collabora.com>
-> -- 
-> Daniel Almeida <daniel.almeida@collabora.com>
+> I think this "no official spec" is the actual spec regression; i.e.
+> not the nitpicking part.
 
-I reviewed and tested all of these on my rock5b with drm-rust-next.
-All 21 firmware parser kunit tests pass and tyr is initializing
-correctly.
+An alternative possible way to present policy in a blob could be
+perhaps taken from executables. It's very unconsidered and untested
+approach but if only for the sake of reflection, I'm interested
+what you think.
 
-For the whole series:
+A hypothetical executable derived option (ELF, PE/COFF, ...):
 
-Reviewed-by: Deborah Brouwer deborah.brouwer@collabora.com
-Tested-by: Deborah Brouwer deborah.brouwer@collabora.com
+- Have a singular blob with the full policy command sequence
+  with relocation entries where needed.
+- Have a few different relocation types.
+- Have a relocation table offsetting to the blob.
 
-> 
+A loader would read the blob and prepare the command for
+trasnmit with a relocation pass.
+
+Br, Jarkko
