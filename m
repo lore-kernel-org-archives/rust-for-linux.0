@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.132
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796905219;
-	b=ySTEJwnndD5cqENo8redbmtdnEeloZ6vpNTUEeppiy7puqJqqr3fn4L5J7Q5kUZJpdxd
-	 Sx8X4v4sUhfV1avjhyLwKkxrkWfCRLYxF87fi+gxPUCjjbUB3JBSqV0pRvNIlv5l2754d
-	 XbiqF7zUgUvUGXPgp7K+MikCLugJYbvy9pS0NKp8UvQ/JC7fgPpAvrWEUmoAJSotRRcQk
-	 UPZKCd8FvU9qJ5K8TOaDTyrFFlrSGYZueQzokTFO3TcoevmZ4D2X98BFZ5dvLwZxLGj3R
-	 Eh2jycgQkY6Eos3MFncNeATKqaZt3VY4R+ocAXxmVuEWy+E2xDDpyQN6Sg3JKXNBHuw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905219;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sFXlNTrA4k+gVf737dMi1XrYz4Yxi1aU+4WZO1djB2I=;
-	b=wFV7SlnIWvLUvVsV5s6FWW/eC6qbRdXBwj7dXop7wh7Yp5Mg73WTz5xD4irnG/FC0EZM
-	 j0teSiNjf/lcgJvPIJsG9YtoMpDbi2a//I9CW2+WL8Yty3oX7mGPwHS5IoIs8ijLmRe01
-	 KkuIae55VNl68/eAn3hbqXcEHoOd7xbB6c0T3PVjiHR8vh0c1l8+XsrVNkAv+2zh9fsmc
-	 JlffnGq7eonv1E70ZaToovbhjFI9/XGFmlGRtbEoXLj3jAeHOXs25SUZbsKVKM3s8mXIx
-	 hWMlO6yNGViMLF7d60UIyJeJ1GRUSgZWNmO4v25CGcUE2+Kx0PMF9Aj787nF6fSNRBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=QcgpnprE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.132
-Received: from CWXP265CU009.outbound.protection.outlook.com (mail-ukwestazon11021132.outbound.protection.outlook.com [52.101.100.132])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796905340;
+	b=sQ5GocbUyQtYcoYkme5vQcX1uMwaWFW4D6tCWt802Em2KfE1vXA+nz6B7plyRhW8Q17a
+	 Oh9Y1x/gsEIv4fUflEyY2dc87QzXPyT+B4m3IqPA7DoLq6bC31SlIDDjVkeikCCAT1C7v
+	 CjUvHdSfmW5yLYZKA/UuRWhIlGIV9n3hJM4dh5VE5rBflrh5F2CIb1XquAqjVNPz5XI0W
+	 NLu3KZx/5W/FxY5WwHMROO3Y9hKq3SiWP6TcHBiZbX23ilMCra3punO7nN6PFr4fTZu1y
+	 TLenjpJU8dsG8zxmVyYxLnt5ocn1ayPvhi315tl3G8wSikGF1MJ6NkgYe2t/4SJzfjQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905340;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=/DSoaqEXBxy9YSMsmUPm39fVXz9JlCW/DBarVbbE3yQ=;
+	b=B6V5vscWNBse4rQ4UILM+KcTlVvTxFEcxVO7ItgCDwJvRxYYGcosWWwJnMn+1rjtw/ad
+	 ZkM87XLG5z9yy3LShCKAGJrGAVeXWQboCzO5qJjDfpfZ90hiy8s5Ib5JW0BONH8RQK5eZ
+	 idkgwHRAXFYqcBjCwPVQ1+tBNIbEk9qKIiZ5I0kbMv6OXxcsNFfNLC62euKYEryuSfLh6
+	 SGl81KBGyLnFWV+5LKTNGRQEhO7HL2PKTPaDy7InogQHWzDfEk+x8sx0kDpSSXGNDxMHA
+	 blRbMNoZLRxYPTIYdnMNE9XSX/VuUPgd6eSXo9j1eNa6mYnWmBVb4Q3DGIM5aIh3RXA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjI7UFZI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11EBA606A325
-	for <rust-for-linux@vger.kernel.org>; Thu, 10 Dec 2026 12:20:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11EBA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DEE606A31A;
+	Thu, 10 Dec 2026 12:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=QcgpnprE
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HlIey79GoJK6u/K/2mBZmnltZgJRCTVJWoo2AglKF9hNwivlL8wHsTpsQINpbL9DQsRPSdBArlT76huZNx8wB66ekQ75Hfc+OJ0GUwLYdkkFSvHIfHbrS0TZB+CzfGKhlUokbNFDOrI8aVlnxpoiEyHb4lWN/UktDmlahRm8bZuxRMepiVNWyf27yaJLeqaeIlwb8jxBGJ52Br5HZV+L6rmbjw47iBeDd+0D/5JqxdGFPzKIFRGX9Xa52+SIampXk+TJG0tRwATjREBmx7D9M6U1Fi9eQ1aQMQwtbDmz/gu4XZCTLuaXuqxTLEOP4eC6YmxBV9rALnROtojXsCMJQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sFXlNTrA4k+gVf737dMi1XrYz4Yxi1aU+4WZO1djB2I=;
- b=PVVxRvxvTy5SCNNpGt3NCLcvqK1VrCyPkKg8JBebCHXCzS5FK0UPrhjacbT/NPa/PO0JkeZwNVIhhAoRQitKhKkxS3NFK5VafRb3OPcLheqgIgwpZTjo4Vif5Mm1vIO3GV9dILavgFJXXF4jTHQMNAu9Wj1+BJ+/t1cX+TWDrhwbQK7bZBRaqh6TRZCv1YBtwkHjAm7vMt75rEYVHTrjuHzqhU73O1vMVinGImoN09h2fzynVKOrQi93kD//ampJRVtAm7etyg49Rz3u/kbFPueANpH5l+7Ifolob8Kl6ssNPDXEzMccgfzKYtTSStHy8mdnzvszeWBx5WVpvrHk3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sFXlNTrA4k+gVf737dMi1XrYz4Yxi1aU+4WZO1djB2I=;
- b=QcgpnprEm0SJR+raEuHDlI4l7FJ02zl+QV7V5GjS6vyy+4WybCg0hm+1Xp/gr3Ey/xbDnselnJjlDgZ7fdEiKs1T+u0K05ijlSiZAuGOSofC9qpJovGEOYWGWIngf1lZYje5ZIqzvikw0q/vn7V6lJj4S5Emm+4OVmcB99eDTXY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO2P265MB5806.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:271::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
- 2026 12:20:11 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
- 12:20:11 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 12:20:10 +0000
-Message-Id: <DNH1QHQ00UKC.1O0I3H55CY059@garyguo.net>
-Subject: Re: [PATCH v1] rust: core_builtins: Implement __aeabi_uldivmod()
- for arm
-From: "Gary Guo" <gary@garyguo.net>
-To: "FUJITA Tomonori" <tomo@flapping.org>, <ojeda@kernel.org>
-Cc: <a.hindborg@kernel.org>, <acourbot@nvidia.com>, <aliceryhl@google.com>,
- <ardb@kernel.org>, <arnd@arndb.de>, <bjorn3_gh@protonmail.com>,
- <boqun@kernel.org>, <chrisi.schrefl@gmail.com>, <dakr@kernel.org>,
- <daniel.almeida@collabora.com>, <gary@garyguo.net>, <guptarud@gmail.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux@armlinux.org.uk>,
- <lossin@kernel.org>, <tamird@kernel.org>, <tmgross@umich.edu>,
- <work@onurozkan.dev>, <rust-for-linux@vger.kernel.org>, "FUJITA Tomonori"
- <fujita.tomonori@gmail.com>
-X-Mailer: aerc 0.22.0
-References: <20261210115726.68522-1-tomo@flapping.org>
-In-Reply-To: <20261210115726.68522-1-tomo@flapping.org>
-X-ClientProxiedBy: LO4P123CA0539.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:319::10) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjI7UFZI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A62F61F00936;
+	Thu, 10 Dec 2026 12:22:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796905340;
+	bh=/DSoaqEXBxy9YSMsmUPm39fVXz9JlCW/DBarVbbE3yQ=;
+	h=From:Date:Subject:To:Cc;
+	b=BjI7UFZIopRiwOCqAcfF2e+qxNlbl08xoqCManSaDEiIw0hESHK9wjDOW3XllKqfG
+	 3tMtXyDAVb4ZDmt5ajgF5RQRJR4zOD5na4nJW6i86sS3eANkmcifWjSX14oGgl4eSJ
+	 K7ZDFZn2O4n/1/YOLFAPhBZPEG71Ybg7cjudPELamT/gXTaGvDdYsHgbToy3R/aq37
+	 v4vIs5Y3+Q4oHfse/CzdCn7qYDU7n/tYknffWh50y+BWVZ0HA/CwqEcgu0h4Lnjjyc
+	 zI0pKXvGeHntIlz+7/tJQEcWz/w3f6sQB3Avs02A7pob9umZC7ThGgya8NpTK1XLZS
+	 jgdxnOLEjN9PQ==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Date: Thu, 10 Dec 2026 13:19:00 +0100
+Subject: [PATCH v2] block: change arg type of blk_mq_update_nr_hw_queues()
+ to unsigned
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -103,227 +53,155 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO2P265MB5806:EE_
-X-MS-Office365-Filtering-Correlation-Id: 75075c62-8f84-4c80-576c-08df56b7efd2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|23010399003|10070799003|1800799024|376014|366016|261102123227099003|261102130727099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261028144727099003|261026140227099003|261026121527099003|261021135927099003|56012099006|10067099003|22082099003|18002099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	Md8eg3xRum8fq/kDx90nrFQU5ECtmQQcS6H9tutQUXwtRr0zerjGgFE+QBWiTqor0H3AqF0Jd3IooPigrkqEqAMsllJV0QiJjfcrEOpHjXaF8NWcqvN0GDqfT5mjoVfdLJLs8q+C6W6LTWGlpMacKUDevV3klCuBh6cX2vLKhAdI/gb6/k2rQk+BH/HF9++2yWuib3AdXLgTh5YpchjphUVqkJvimNy0+ayZPY5QOgTqE7gFQiTgR7GqIIiVdKQ3bY8SjVINwtCiEAMalPjxqQmZojNyE9ahphTo/ILX7ao73j5nt/QtGxUpR0XU89In7dCkkA9DqA0iC2H5GJtB8NjBQUPHpM4J6oAJ18p1elZ82LI7n8fUEgNUmZh6D9z0iKVsoDUJON7SZ2wDJvDCig2g+f/YVfmOXx2EWmKwlorKYXKbihIcSPX7eSzipCJNWDSVHAccRnWVS5ApYoEN3GmIE9KTBeqi5GkI/je8QZdSXq1WN9wT1ggFaE74UHnBsZCALqSo3QSHWoqsbhafS4sAEqWcRwvrJRgqO0DacfG1eIs5D9LnOtKwWLCj9nAJC/xyg0QwPWEfk4MaoxfNXxrL1TPTx5VWjoPdPdXeK8ucWInFr2rG4jn/r9LtuZ235uIZP/0f74UoeJn159PEEjYUma4RPlAKbw0ZrWFkc+4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(10070799003)(1800799024)(376014)(366016)(261102123227099003)(261102130727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021135927099003)(56012099006)(10067099003)(22082099003)(18002099003)(261009223027099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RTRJdDd6SlBRaVZzRzRFWGF5Q241YmUxZkc0NnlXbFVVQ1A1OU1YVUNOeTFI?=
- =?utf-8?B?dC9iOXJkc3pCeUZtbXlBUFlkS1owTFdqdzFYOXl0K0JqbUNSRnJsdUs1bEtO?=
- =?utf-8?B?WGNOeXA3SHlyeHExR0orZHQvdVZGb2JaaitoTERoTEs3RXA1aFlxN1pWUkVq?=
- =?utf-8?B?bWVIdHh4UkZ3UG8wS3FuVUNxY2xFUG03MzNuQ1l0VHd4bWdWNit6cWZzS1FH?=
- =?utf-8?B?T1VsbW9CSllTVGU2WnNSTG5Pb0kzbGszYjJtcVljOEpkU0tMWlp2Q29EZ2Zt?=
- =?utf-8?B?Y1ROY0d0NStFTFc1dVduL2sxcXIraEljdkYyNUFNTXdLdHBxZ2RJcWIwOExK?=
- =?utf-8?B?dG8yQ01hZVBiNCt0bU1zbm95RlFNbkdIU0x2TzZwK1VITkl0bFlFWSt4eWNN?=
- =?utf-8?B?Smw1WUUzMXNoN3pUY0o3dXVsazBzL28wcE5veFdvUFdTYWNLM25CcmVZeCtO?=
- =?utf-8?B?L1VJNDFEeUZNY2Q2aEt3WGdRQ2VaU3BDSkpoZ3NhZUNERnQ2NE1EbVBha0xw?=
- =?utf-8?B?clZNYVVuWVB1YWNabDZkdllUUUt1aDZ2c0I1ejhjdDZUZXg3VkhRTVZYSWhU?=
- =?utf-8?B?SWl1MlhVU1lRbGNncGRZc2xrbUZtM1h4QmFpOEQzcDBGb3NuQVFhandkVS95?=
- =?utf-8?B?Zm55Q0hpN1drNDZrTVVUc0VCNzRxbDhFNjFSVEdNcllMZWE3UVhJY3I1UGJ0?=
- =?utf-8?B?eHlzZnM0SytqQUJXVHZQUWtwdG1SN0VMTVdyYmFwRGZ1YWYwZjJacHlBZ3lt?=
- =?utf-8?B?ZlZLaENXOVhjaGRVWmJOUzNoM05yd21qWGN4dWNkT2lnZWFGTlVkVnlNdVlx?=
- =?utf-8?B?Q3Rza3F6OFVLTExobTNuS1ROeHh2ZG9WTHJIeGJMdm9STE0rdnM2VWZjdGR5?=
- =?utf-8?B?dEpyMUFCZG5tS1d4dHdvc0dWNnhwMVZndkJWZHlmRmNJd1FZa2NyWXVxUVFa?=
- =?utf-8?B?c3p5L3h3NXdMenNEZmxMcjF6NWlIcFZodHBEVFFKVUN1bVJkdW1rbldpZEha?=
- =?utf-8?B?bFR6by9GY1h3MCtLblBOY1NiL1Z1OUdNNnk2cWY1aEZKejRaK3lJUnFiR3J4?=
- =?utf-8?B?N1JrTVd1ck9MODAzeTZ3aWFIa0dnYlk4TEtucEFTQm03QkhzWmNoSzgvRURr?=
- =?utf-8?B?TllTY09kcnRZNUdPTTBNeXBnaDlvVzBBblpVekxZblF2VWNTMUQ4YjhtQllq?=
- =?utf-8?B?YVV5d0xGUmtTY000NWMvRzhIYUl3RUttckllTGhpNGRxSVlVT1RPTFFGMHlW?=
- =?utf-8?B?b21qK204YTAzQm5vR3loalIyKzNDbG40U1RsVjdNR0hITmxpcTNkM0JuU1dz?=
- =?utf-8?B?ZE1Eb1UrMkhERkFvV2dnbEdNSnFJa1ZwSWFpY2RrcjFseFVTT21rRktNM3I2?=
- =?utf-8?B?RzU0Q3gvQmczM0RNRFJKWm5FVnVCTXFGcE5jdkdlQjMxZHpqeGxuaW9LN3Vq?=
- =?utf-8?B?Mm1jK1JWdEMwYmV2VHlwOG0zWmE3YWkyUjFxNTdnZm40N2hqS2tTR3JuVVRQ?=
- =?utf-8?B?SGtGTlpqcmFpdWhVb3VXR0RGSnhVeEtvOEtWVVNIMHEvN2NZbGo4V2ZpMmZr?=
- =?utf-8?B?WGozL3dPY0tzaURxYUlCWCtmQUpKRyt4cWdQVTd2NWNaMDRwTkpSWUpoaGpw?=
- =?utf-8?B?TjNkMWl6REw3azE3c0pIWGJreWVuNmR2RHRJZXNIcy91NHJrenhaclFabmFr?=
- =?utf-8?B?Y282QUZXNWpJRmhqRkpDT0phUmtycWtBdk5JZnMra2laMURWcVMvb2hvYmNR?=
- =?utf-8?B?bTlFbVBMVnMzckszRG5lWG85alg3ME5Td1lSYzUyT3Q2R2JqNEJXU3lPamp0?=
- =?utf-8?B?SUtxdmdtS0dwc2g3cTd4T0daRjBtQjRxZVA5YnBiUEQwaUdxOXZTZmd0dXp5?=
- =?utf-8?B?NzZCZE9WR3dSVmdyZk1BSkpHQTBXUHV4U0tVS05UNHVPYm0zWEtDZUVybXRX?=
- =?utf-8?B?ajNiMHpWcDg3c0hBMHNMS04vWVVQbGgxbXN6KzNPOVBnaTI4Nm4vYU9vWmk0?=
- =?utf-8?B?K0lVS01JQVRGTmZOOEdoT09ZVDlWaUVpYy9OQmVqWXRHQUZPMVBEQlVwWGl1?=
- =?utf-8?B?RFhDZThUdmNVYWN1ZjZJWENtYkFTNXlzcjMxSmJwYlArSkIrVVZuaStTNlE2?=
- =?utf-8?B?bVc5STNLR1pKQjZMZlo4ekc0OTVYSldJWVhiUkl1aWpPTmhYc2gzdHNhaW5a?=
- =?utf-8?B?N2FCK3ZsbTljQ2lvdllDeXhXaFhBV2lrS2wyUVE0amxxRytDcDRtcC9YQ3U5?=
- =?utf-8?B?aDJ3SjhaUnJIUmJZS3RzS3oxWUZHSHczOHZMWUdZVUVKbVFNNzdoL3ZNQWcy?=
- =?utf-8?B?M2t2RllyTVZwVmhNN0Z4MXdCZ1JUYmErb1NJU2lUZmphVVhFaFVlUT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 75075c62-8f84-4c80-576c-08df56b7efd2
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 12:20:11.4001
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PXfQZYn7wv1u62pzA3zvgn6OS0+csB/YFKhboVRNk2qx4/Gy2jP1eTy1cdtT0gCnwYmcx6OYurlUlLxe1YpNVQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO2P265MB5806
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-update-hw-nodes-arg-v2-1-e07646834b0c@kernel.org>
+X-B4-Tracking: v=1; b=H4sIALSYGmsC/32NwQ6CMBBEf4Xs2TVLIQQ8+R+EQykrVE1LtoAaw
+ r9b8G7m9JKZeSsEFssBLskKwosN1rsI6pSAGbTrGW0XGRSpggoqcR47PTEOL3S+44BaeqxyYsO
+ GspI0xOUofLPv47Vufhzm9s5m2q/2xmDD5OVzaJd07/03LCnGVLrVeU5tpvj6YHH8PHvpodm27
+ QsxQSTUyQAAAA==
+X-Change-ID: 20260608-update-hw-nodes-arg-940ecec0380a
+To: Jens Axboe <axboe@kernel.dk>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: Bart Van Assche <bvanassche@acm.org>, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+ Andreas Hindborg <a.hindborg@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4430; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=U8bNO/mHMWaNgm71M9sMes0yO+y301g6UTfgOsv3Gko=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrGpi7YQFWcKk5C1gV8a6z2pEnQdaIrps914Tjc
+ FLKiSb03V2JAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxqYuwAKCRD6UCkIqsW9
+ 0A/bD/0d0qPAIQhEnW5oTpV/qBVZSFzRR+AC61l0+oiwDj2C0oBCLfzfkhU6RjCXbqKOv1urjWU
+ 1yjC8jlg0biV9aXyRC917Xn3PjSI46wchxjoa3p53TYHwTZIXjoz4RViT3cyJgdOHGPAZzhs5Qh
+ SLTAI6EKp4GA8QDz8pvk1URk2J5YZ74pcC/u0G1uQXrCplmoipImDeYpceItvJN1IxEP6ojLHz5
+ qRQNrvIEHmaickH9gVyDZlHd+CQLbl2x73RKOEBjnM2iQpNdiyHjDiyQLyKcYfHN4syCZxzfx2Y
+ VQFmLiEXF9AL0OXX+svnPX7pHgyBHP1Uxrv8CzX9GxibYMH+ULrLqNe+6AWChWbqFTYeQy6a/yp
+ snoJjOTBPdcJ2zN1b4tyQQWFiSqmdD6tYWDmMDZFCu76pQsBuoMecC+LRPljQmC6kIImv9XA90g
+ ThcB8tabD33XHXj+1Lo226SMXdO23FMQ7Yn/Vv0pYh9zygb39jTVmgy/cUjqAKvo4KnQalumIbQ
+ tA4pDqdNkPgO4IRFmkpp8HUFlpjx0lWUudkxZxQfVtPZE4YokMo6mL1bs+RhM6ibq6LkbCjYrUz
+ FalZVhrDof9bjWpBtu6Y5UZP6WF5oQYyjL1bXxQteBmpjjlp5urPdV1y3ujKUaan0OkVeDjoP3P
+ nm8FOamFVdglvig==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-On Thu Dec 10, 2026 at 11:57 AM GMT, FUJITA Tomonori wrote:
-> From: FUJITA Tomonori <fujita.tomonori@gmail.com>
->
-> On 32-bit ARM, core calls __aeabi_uldivmod() for u64 division, for
-> example to format integers. The kernel does not provide it, so the
-> calls from core are redirected to __rust__aeabi_uldivmod(), a stub that
-> panics. As a result, printing a u64 value of 1000 or more, such as
-> pr_info!("{}", 1000u64), crashes the kernel:
->
->   rust_kernel: panicked at rust/core_builtins.rs:92:1:
->   __aeabi_uldivmod called: `u64` division/modulo should not be used
->   ------------[ cut here ]------------
->   kernel BUG at rust/helpers/bug.c:7!
->   Internal error: Oops - BUG: 0 [#1] SMP ARM
->
-> Implement __rust__aeabi_uldivmod() with div64_u64_rem(). Only calls
-> from core are redirected, so u64 division in kernel code still fails to
-> link, as in C. The ARM run-time ABI returns the quotient in {r0, r1}
-> and the remainder in {r2, r3}. A normal Rust function cannot return
-> values this way, so the function is written in assembly.
->
-> Add a KUnit test that formats u64 values on ARM.
->
-> PPC32 has the same problem with __udivdi3() when the kernel is built
-> with CONFIG_CC_OPTIMIZE_FOR_SIZE. It is not fixed here.
->
-> Fixes: ccb8ce526807 ("ARM: 9441/1: rust: Enable Rust support for ARMv7")
-> Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+The parameter nr_hw_queues of blk_mq_update_nr_hw_queues() is a signed
+integer, while the field nr_hw_queues of struct blk_mq_tag_set that it
+updates is unsigned. A negative number of hardware queues has no
+meaning.
 
-Nice, I wanted something similar for ages, but got time to actually do this=
-.
-Thanks for working on it!
+Change the type of the parameter to unsigned int to match the field.
+Cascade the change to the static functions
+__blk_mq_update_nr_hw_queues() and blk_mq_prealloc_tag_set_tags().
 
-> ---
->  rust/core_builtins.rs | 39 ++++++++++++++++++++++++++++++++++++---
->  rust/kernel/fmt.rs    | 11 +++++++++++
->  2 files changed, 47 insertions(+), 3 deletions(-)
->
-> diff --git a/rust/core_builtins.rs b/rust/core_builtins.rs
-> index 5eaabff87601..5b3748a513da 100644
-> --- a/rust/core_builtins.rs
-> +++ b/rust/core_builtins.rs
-> @@ -9,6 +9,10 @@
->  //! runtime for simplicity to catch mistakes, instead of performing surg=
-ery
->  //! on `core.o`.
->  //!
-> +//! Some builtins need to be implemented instead of panicking. For insta=
-nce,
-> +//! on ARM, `core` uses `u64` division to format integers, so
-> +//! `__aeabi_uldivmod` is implemented here.
-> +//!
->  //! The stubs are here and not in `compiler_builtins`, because the compi=
-ler
->  //! would otherwise decide to convert calls to [`panic!`] into
->  //! `core::intrinsics::abort`, i.e. a trap that would print no message -=
-- please
-> @@ -88,10 +92,39 @@ extern "C" fn $ident() {
->      __aeabi_dcmpun,
->  });
-> =20
-> +// `core` uses `u64` division, for example to format integers, and the k=
-ernel
-> +// does not provide `__aeabi_uldivmod`. Only calls from `core` are redir=
-ected
-> +// here (see `redirect-intrinsics` in `rust/Makefile`), so other code th=
-at uses
-> +// `u64` division still fails to link.
-> +//
-> +// `__aeabi_uldivmod` returns the quotient in r0:r1 and the remainder in=
- r2:r3.
-> +// A normal `extern "C"` function cannot return a value this way, so it =
-is
-> +// written in assembly. It calls `div64_u64_rem()`.
->  #[cfg(target_arch =3D "arm")]
-> -define_panicking_intrinsics!("`u64` division/modulo should not be used",=
+This is a cleanup. It does not change behavior for any practical use
+case. The result is the same for all values up to INT_MAX, and a
+hardware queue count above that is not realistic.
+
+This change is motivated by upcoming changes additions to the Rust block
+layer API. Rust has no implicit conversion between integer types, so a Rust
+wrapper for this function that handles the queue count as u32, the type of
+the field, needs a cast or a range check when the parameter is signed. With
+an unsigned parameter, the value is passed as is.
+
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+---
+Changes in v2:
+- Retitle the patch, it is a cleanup and not a fix (Jens).
+- Reword the commit message and drop the claim that the signed type is
+  wrong (Bart, Jens).
+- State that behavior does not change for practical use cases (Bart).
+- Describe the Rust motivation in the commit message (Jens).
+- Use unsigned int and %u in the fallback path of
+  __blk_mq_update_nr_hw_queues() as well.
+- Rebase on v7.4-rc2.
+- Link to v1: https://msgid.link/20260608-update-hw-nodes-arg-v1-1-19aba440b32e@kernel.org
+---
+ block/blk-mq.c         | 17 +++++++++--------
+ include/linux/blk-mq.h |  2 +-
+ 2 files changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index 5ae22d556540..65835caa2922 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -4857,10 +4857,10 @@ static void blk_mq_update_queue_map(struct blk_mq_tag_set *set)
+ 
+ static struct blk_mq_tags **blk_mq_prealloc_tag_set_tags(
+ 				struct blk_mq_tag_set *set,
+-				int new_nr_hw_queues)
++				unsigned int new_nr_hw_queues)
  {
-> -    __aeabi_uldivmod,
-> -});
-> +core::arch::global_asm!(
-> +    ".pushsection .text",
-> +    ".globl __rust__aeabi_uldivmod",
-> +    ".type __rust__aeabi_uldivmod,%function",
-> +    "__rust__aeabi_uldivmod:",
-> +    ".fnstart",
-> +    ".save {{r4, lr}}",
-> +    "push {{r4, lr}}",
-> +    ".pad #16",
-> +    // div64_u64_rem() takes the pointer to the remainder as the third
-> +    // argument. r0-r3 hold the two u64 arguments, so it is passed on th=
-e
-> +    // stack at [sp]. The remainder is stored at [sp, #8].
-> +    "sub sp, sp, #16",
-> +    "add r4, sp, #8",
-> +    "str r4, [sp]",
-> +    "bl div64_u64_rem",
-> +    "ldr r2, [sp, #8]",
-> +    "ldr r3, [sp, #12]",
-> +    "add sp, sp, #16",
-> +    "pop {{r4, pc}}",
-> +    ".fnend",
-> +    ".size __rust__aeabi_uldivmod, . - __rust__aeabi_uldivmod",
-> +    ".popsection",
-> +);
-
-Let's use naked_asm instead of open-coding naked function definitions.
-
-    // TODO: Switch to `extern "custom"` after MSRV is bumped above 1.89.0.
-    #[naked]
-    #[export_name =3D "__rust__aeabi_uldivmod"]
-    pub unsafe extern "C" fn __aeabi_uldivmod() {
-        core::arch::naked_asm!(
-           =20
-        );
-    }
-
-The inline assembly itself looks good to me. `bl div64_u64_rem` could in th=
-eory
-be `bl {div_fn}` with `, div_fn =3D sym bindings::div64_u64_rem`, although =
-it
-probably doesn't matter because that function is in a different codegen uni=
-t so
-LLVM doesn't need to be able to see the dependency, but it is good to have
-anyway.
-
-Best,
-Gary
-
-
-> =20
->  #[cfg(target_arch =3D "powerpc")]
->  define_panicking_intrinsics!("`u64` division/modulo should not be used",=
+ 	struct blk_mq_tags **new_tags;
+-	int i;
++	unsigned int i;
+ 
+ 	if (set->nr_hw_queues >= new_nr_hw_queues)
+ 		return NULL;
+@@ -5171,12 +5171,12 @@ static int blk_mq_elv_switch_none(struct request_queue *q,
+ }
+ 
+ static void __blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
+-							int nr_hw_queues)
++					 unsigned int nr_hw_queues)
  {
-> diff --git a/rust/kernel/fmt.rs b/rust/kernel/fmt.rs
-> index 29582b053ab1..a63c5689975c 100644
-> --- a/rust/kernel/fmt.rs
-> +++ b/rust/kernel/fmt.rs
-> @@ -295,4 +295,15 @@ fn test_ptr_formatting() -> core::result::Result<(),=
- crate::error::Error> {
-> =20
->          Ok(())
->      }
-> +
-> +    // On 32-bit ARM, `core` formats `u64` with `__aeabi_uldivmod()`, wh=
-ich is
-> +    // implemented in `rust/core_builtins.rs`.
-> +    #[cfg(CONFIG_ARM)]
-> +    #[test]
-> +    fn test_u64_formatting() -> core::result::Result<(), crate::error::E=
-rror> {
-> +        let cstr =3D CString::try_from_fmt(fmt!("{}", u64::MAX))?;
-> +        assert_eq!(cstr.to_str()?, "18446744073709551615");
-> +
-> +        Ok(())
-> +    }
->  }
->
-> base-commit: 9950642ea42be282b78454b9462c58f554983f88
+ 	struct request_queue *q;
+-	int prev_nr_hw_queues = set->nr_hw_queues;
++	unsigned int prev_nr_hw_queues = set->nr_hw_queues;
+ 	unsigned int memflags;
+-	int i;
++	unsigned int i;
+ 	struct xarray elv_tbl;
+ 	struct blk_mq_tags **new_tags;
+ 	bool queues_frozen = false;
+@@ -5232,9 +5232,9 @@ static void __blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
+ 		__blk_mq_realloc_hw_ctxs(set, q);
+ 
+ 		if (q->nr_hw_queues != set->nr_hw_queues) {
+-			int i = prev_nr_hw_queues;
++			unsigned int i = prev_nr_hw_queues;
+ 
+-			pr_warn("Increasing nr_hw_queues to %d fails, fallback to %d\n",
++			pr_warn("Increasing nr_hw_queues to %u fails, fallback to %u\n",
+ 					nr_hw_queues, prev_nr_hw_queues);
+ 			for (; i < set->nr_hw_queues; i++)
+ 				__blk_mq_free_map_and_rqs(set, i);
+@@ -5274,7 +5274,8 @@ static void __blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
+ 		__blk_mq_free_map_and_rqs(set, i);
+ }
+ 
+-void blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set, int nr_hw_queues)
++void blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
++				unsigned int nr_hw_queues)
+ {
+ 	down_write(&set->update_nr_hwq_lock);
+ 	mutex_lock(&set->tag_list_lock);
+diff --git a/include/linux/blk-mq.h b/include/linux/blk-mq.h
+index 1a2f8d48adc4..57b113e9da43 100644
+--- a/include/linux/blk-mq.h
++++ b/include/linux/blk-mq.h
+@@ -977,7 +977,7 @@ unsigned int blk_mq_num_online_queues(unsigned int max_queues);
+ void blk_mq_map_queues(struct blk_mq_queue_map *qmap);
+ void blk_mq_map_hw_queues(struct blk_mq_queue_map *qmap,
+ 			  struct device *dev, unsigned int offset);
+-void blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set, int nr_hw_queues);
++void blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set, unsigned int nr_hw_queues);
+ 
+ void blk_mq_quiesce_queue_nowait(struct request_queue *q);
+ 
+
+---
+base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+change-id: 20260608-update-hw-nodes-arg-940ecec0380a
+
+Best regards,
+--  
+Andreas Hindborg <a.hindborg@kernel.org>
 
 
