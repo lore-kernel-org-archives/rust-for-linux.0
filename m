@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937214;
-	b=5Y1gpelbUpoEp9Fo4pcC3+MW2f9d+KvsB3m/GRtWnfp9ivh0Q/nwa855MnN2lIxQfnUS
-	 Hu16MCPsLvlWZUfT6OZaVOA3sjRDKWdiPUVndG+0dwgsw0J8aEBHW2TW+bUiXDhTztaGQ
-	 FEjev2U3+2298CjHOSN7dRSrB0KPgJ/Pk+qD3GRNrzAiwuheAMFLi1M27k/4jB3s7/hMr
-	 zjv0x8pcTPkFhj1OkYPBwM5jZGSs0WvYK0P9HwrpLQJ0aAXaKoXhU/ZOXxzLlt8jIqfMf
-	 SvKTYNwdnsvDX5e5v7w5FIpaC/tFpZbq0dfzs+3mYDj/iwsiUqYmfjASf2T9rH9S5iw==
+	t=1796938108;
+	b=i8TaG06oCmi55vSwipV4IGdfbhrVhMnBG/5DR9Ape0cKdd8tWjjOXzuf0tJMwMQU4k1k
+	 OCSGk8kLP0tV4tuM4AhwJjlAyIAwuVqrao0C94KH5ADyEcESimIIfsD45sqVmdb6Mdi2z
+	 /Ag+9zXnAU/uE0lPYRohXohaTDKuPiKxr2HY6Dgy6wBeRvvYPl8yk2S7U29N4gJmG53rQ
+	 lm85j6YdO7hMp9AGjijfY2fTflluO1xUEtjAN32+n0iTqTfJAPTuxTFJxohZb+8MC+bLr
+	 wsJkooi2ymSTKBw86VFCA+vsIXMMmr2ivU8BfpVz7i5rnJoGMvNJCMqeXbHpQapogvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937214;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=U7hUubkb+Isq4apwtH2pghpCqcOVkwW8O7fcgS995gY=;
-	b=bvzqCg2St7CrggwWJLjgn3dRgJZ+C6OKzeWDRw9pCTV/7HXXneEZvI3ZrTOjqBTMFgGy
-	 41sta/G+V5jwMDmaN3yTWJAkblZIZC6cWFK2MLVSmZF1cnmteFxFw7UnCuDCPmuzfLRDE
-	 fIZXBzJqwfnSb4RJ6c7clYro5RzPbSnQQAj6Eh0N7WO0q+TF2ilxSHz6GgpMgZX5LVDxZ
-	 79N+aXhW1TBUrpEIwF2gettRdw2GJXTCOsjtXEDWdHAoHk6cfwEWqtG7mrRHox/D8+agG
-	 YEpVZGirSUNXbcJk2m315gYPk7qEgyoiqAvgmOcppPtmNPjHC9FCcZjfWZ9WkO6yWsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938108;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=vGLmma7Elsg85AQ4rcV7P/EtqaCxYWlsHkn9fDixFds=;
+	b=EQa2eph86Jkk51qGmNu0zvUK0nU/Edh7IZ3V7nZxAbZxVTlzYLSpU8YaOLYq6aGZQ2pb
+	 crqGPSO23oA/t/m0v5eZDx8zzMomTEc3zmgpt6uO0Afd91C3d/8y9mpm33GJJmOgDduJk
+	 gGzexCYUDB+zOiPlmuZVCJs6WEri3CiMsCAz/DrMJ5FDZy8WgkUXS219KbizH/vn3PFsQ
+	 0j+0SFL7jBAmVnZ2A0HfGdPbhbJQvzLroAZZTqbeqHKCmv/CAklotFMBAKkz5SH3cN/se
+	 flzSHEidi+onaOq9pBP6we0yaLo/Wu4A4z6omZk8RIR+llsNdKM8A1PH63m6Sc9t2Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lMAHYhp/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ib+UWR3i;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 20C3A606A31A;
-	Thu, 10 Dec 2026 21:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E065E606A32E
+	for <rust-for-linux@vger.kernel.org>; Thu, 10 Dec 2026 21:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E065E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMAHYhp/
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 68BDA1F0092B;
-	Thu, 10 Dec 2026 21:13:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796937214;
-	bh=U7hUubkb+Isq4apwtH2pghpCqcOVkwW8O7fcgS995gY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lMAHYhp/0szzjSKJizRXjEFVdlCxa/JOQivVofWZ2ZokCalgic7qtUPLiizlRtwdR
-	 P+BOF+38h/ilo8n5GzSgyXVujfEjRfBtiO5DmIXl0sNam1Cm+5kpjCYTCu+CU+V4ks
-	 YphBzCnu2l8ZGaw/4IGi2EyuX5a/99lh31zKX5z8Vddk9mm/ae9Wf8fzvsaNOrAYeJ
-	 FeJy9cFu7KjWA03ES2bsPZsPuAUc2fZwTrIzNT+DTrQR498G2g6K7SOodu8mv2zYYL
-	 LU4wzhuTRFUqbBq44xIvHJWFBn7R4wkLUjnnX+pPbJZrvjmZTgAHAV7n/sQC5AnqJW
-	 Z1S2BqW8fXdBQ==
-Date: Thu, 10 Dec 2026 23:13:30 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Benno Lossin <lossin@kernel.org>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda <ojeda@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>
-Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <axsV-kT6Ggosm0H8@kernel.org>
-References: <20261207163555.1045690-1-jarkko@kernel.org>
- <axsPuMCr1taQ_5Ga@kernel.org>
- <axsSDzQ4B-dpXqIm@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ib+UWR3i
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f146d5607aso17665ad.0
+        for <rust-for-linux@vger.kernel.org>; Thu, 10 Dec 2026 13:28:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796938107; x=1797542907; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vGLmma7Elsg85AQ4rcV7P/EtqaCxYWlsHkn9fDixFds=;
+        b=Ib+UWR3iMH6xEUsR+yd/uviCT228dRPLwpambBub63X5Ac1o/U9C/6iAEhXwv+ske2
+         yy8zFlTterGOlw8xb7Ou0XQRnI6mMGFWIvoBMrMgjEsgQzsZkZDLPk00ZsKNKK5aZycs
+         ZI04RtWVQkT/S/oXr2ZIHadhkdk+pYfepaniBMGl8f9NMNJ/5zQswXrVhiXSUOV9ZT8U
+         YRNZk2oV2lfZKu4qLOGnqzdNEeRGqLTTcJA6qODaGR2xmJnsP1F04IVJ5uXrE4CVBW/S
+         JYtZdecVO40P2eiYFsXOz8LzPMWY76y197acaE768UNP3lWTvXWSArWowqGrqIM0rhia
+         LRdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796938107; x=1797542907;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vGLmma7Elsg85AQ4rcV7P/EtqaCxYWlsHkn9fDixFds=;
+        b=20o7FAU/bzCejv/1NUOYxwgJPqSe5JwQ8+4UTxbb2cBsdVdm/kcMmPnmACM6qa2UZc
+         ju3uRjARulWt4yOFWB0TwIH97aP79so73dIahVNTCsepsHvVeXUlpkn999PY84kXRlrZ
+         Auo6NGnSC+ifA7Znh7z+Fbr0eicT1fklOH5g1ox1lYdMb1763qeTuTCrSE2k50lQwXSW
+         /HqcKdGpMX/NzScTyl+Vqnv/edH7Z3wzcIM5wGpG9vNV1On0lJcDxU0rNqMFXyRtfs+f
+         ajHW+lO04PNES0fQRYQ2MIrVT8uhTOWnsP7q9zpdBUcClbciBr10urnv4FJ3NVZW/G7N
+         Y47w==
+X-Forwarded-Encrypted: i=1; AL+hErH9uMT7q1NW0dOSHj2x8gdOTszZyEXyg5v7/ed5HIwKbdbb51PyHIZvVBLtZeTgqyxd9x5eHKtwCc/WwE94yQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqOyrNxVlU93f9ahw+yZ4HXjamtNIRRTFywzEjjGm8aty7tD1i
+	NO+IIyoX14R8uPy//1TTzOtTDMCU5QohwrlikmKt99AT+LJPyu/1QfMeNXzxxguDdQ==
+X-Gm-Gg: AZFdTZdDYpMhOP9Q2kYrlD+iqDeimrkWVq/JHPq7CkAdU2rKRSHQVhPk8uIIRvOPe9P
+	PalVxXg2WSE2lUL+001n6dQmYofl4ifTpZP157+IYo/ULlHf7XOnGLCiZw9fDpkT1nBwqhJ+1lC
+	T1aH2j7bjU6VSneDHJddcJ+3c8r5ZaJNuNM8SBm5BrL1UWPGlejaIeQtZ6UGGN0SHTnxDOuhegS
+	7yyvMwutCNMePgOj9lg4JJ6Vj1g1l8qf+TWkpQkex1Ze9uqnkA+3n7rXuO7y8R3Zhs9MzFxGHSR
+	kyaHHq/jbpGOHJnVsq7AvQQOp84OZcju6qyj2AEgYAUMI13AscD0T/kH2u7CtypbPGS5Tr4OZUu
+	tiWIybX1BcLF6Ivzfaa2GqBDFSvuP2GtOayJ+pVUXjrRMakx5SzvB0umS3TiPlgskjMxiAVO6gf
+	I1CBF2w03zm40quOYmzdWM1qWab7HOouBQ9SI02gOcafa1gyR2QBl7XW3Qz2NZcm2lgSbRe7w4x
+	O8Gg8nBjojESvOCi+XePyySKffgfguO7vojXJGRWS8m1EGKX6otT9dwnwJecgFAvMWzN5ru0W7n
+	wz2IjhXg5VEmgTrLXbbnBrHvzpeNq1YaQjClrTOth+9rWUFOl0nDwxPAgG+d8F3fNxfvL18awNK
+	c2NopXgl90ZC4/5yvjq/68K5DAHsgTugBFef88unOkP2ct/8PPaWqKPjj3b1EsBlbuvHUVglM3a
+	79HmvH/B0bsBFDgBlOMd+M0uoQyWFD7RxeSKCaOujNsItckI+PfHVvy1e/GjjD/0cmI3KFt2uv3
+	BIhRvwA6jWiB/p7mAIKwuzJDH4kaougH+kpWk0=
+X-Received: by 2002:a17:903:8c8:b0:2ef:d8bd:38fa with SMTP id d9443c01a7336-2f47e23163fmr236685ad.16.1796938106914;
+        Thu, 10 Dec 2026 13:28:26 -0800 (PST)
+Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b9556d44sm618629a91.11.2026.12.10.13.28.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 13:28:26 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:28:22 +0000
+From: Carlos Llamas <cmllamas@google.com>
+To: peder.bergan@gmail.com
+Cc: Alice Ryhl <aliceryhl@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] rust_binder: Reuse the free-index node in the range
+ allocator
+Message-ID: <axsZdg09sA1OSW30@google.com>
+References: <20261129-perf-binder-range-allocator-v2-1-dfb801051c61@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -84,67 +106,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axsSDzQ4B-dpXqIm@kernel.org>
+In-Reply-To: <20261129-perf-binder-range-allocator-v2-1-dfb801051c61@gmail.com>
 
-On Thu, Dec 10, 2026 at 10:56:51PM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 10, 2026 at 10:46:52PM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Dec 07, 2026 at 06:35:40PM +0200, Jarkko Sakkinen wrote:
-> > > OVERVIEW
-> > > ========
-> > > 
-> > > Seal data in userspace and load it into the kernel as a trusted key. The
-> > > TPMKey blob carries the policy alongside the sealed object [1]. This lets
-> > > the kernel open its own TPM session and unseal the data when the policy
-> > > is satisfied. The plaintext stays in the trusted key.
-> > > 
-> > > By large all the implementation is derived using [2] as the reference
-> > > implementation, and cross-checking with [1] in order make sure that
-> > > all match.
-> > > 
-> > > This not an RFC patch set because it completes an incomplete feature
-> > > i.e., there is no existential question on merging it.
-> > 
-> > There was numerous great remarks from James and Eric; and they will
-> > require a lot of unpurging. I have only one to add.
-> > 
-> > I think that if kernel ends up having an agreed way to load policy
-> > blobs, it would make sense at that point to do a small spec update,
-> > and errata entry that remarks this change.
-> > 
-> > I get that the spec and e.g. the software that James in maintaining
-> > is "out-of-sync" ATM because it is not kernel locked-in yet, making
-> > it not a spec bug per se but instead ambiguous decision that is yet
-> > to be made.
+On Sun, Nov 29, 2026 at 07:49:07PM +0100, Peder Bergan via B4 Relay wrote:
+> From: Peder Bergan <peder.bergan@gmail.com>
 > 
-> And also it looks to me that it makes sense to make the coverage of the
-> spec reasonably wide in the implementation because that will as a
-> side-effect help move James' spec forward; as it becomes more anchored.
+> A tree reservation prepares a spare free-index node so releasing the
+> buffer can reinsert the free range without allocating under the
+> process spinlock. When the allocator selects a range, it removes and
+> frees that range's existing free-index node.
 > 
-> I did not check if it is still just a draft, or is it already moving
-> forward in the process, but this makes at least making it official
-> standard more feasible.
+> Keep a mutable cursor at the selected free-index node and remove the
+> node through that cursor after finding the corresponding descriptor.
+> This avoids searching the free tree again to remove the same node.
 > 
-> And fast-forward from that, even if it turns out in production use
-> that "TPMKey 1.0" has some problems, having an anchored spec gives
-> opportunity to do "TPMKey 1.1", or a breaking "TPMKey 2.0", if
-> ever wanted.
+> Convert the detached node into an RBTreeNodeReservation and store it
+> with the buffer. The release path can initialize the key after
+> coalescing the range. This reduces preparation from three fresh node
+> allocations to two and avoids one free under the process spinlock
+> per successful tree reservation, for both exact fits and splits.
 > 
-> I think this "no official spec" is the actual spec regression; i.e.
-> not the nitpicking part.
+> Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+> ---
+> Changes in v2:
+> - Run rustfmt on drivers/android/binder/range_alloc/tree.rs.
+> - Remove the selected free-index node through the mutable cursor (Alice).
+> 
+> v1: https://lore.kernel.org/rust-for-linux/20261126-perf-binder-range-allocator-v1-1-7d924585d735@gmail.com/
+> 
+> OpenAI Codex assisted with coding and testing.
+> ---
 
-An alternative possible way to present policy in a blob could be
-perhaps taken from executables. It's very unconsidered and untested
-approach but if only for the sake of reflection, I'm interested
-what you think.
+LGTM, thanks.
 
-A hypothetical executable derived option (ELF, PE/COFF, ...):
-
-- Have a singular blob with the full policy command sequence
-  with relocation entries where needed.
-- Have a few different relocation types.
-- Have a relocation table offsetting to the blob.
-
-A loader would read the blob and prepare the command for
-trasnmit with a relocation pass.
-
-Br, Jarkko
+Acked-by: Carlos Llamas <cmllamas@google.com>
