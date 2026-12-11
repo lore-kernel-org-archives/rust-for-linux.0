@@ -1,98 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001097;
-	b=1tDF9dN8ki0QZrIDhXFPlWiTfzLqMUgDdrcR1NLtdg9k6jIhJVGJdgClqqFkWIq+p/a6
-	 ma6dZVei0pdsLM8plOMsR25hFUyNRTpWBKhvNd2TtJ0WxiAjjZhw/8zhMDmTtLSfBdQo9
-	 27hYZLKVl/rl1sOQ9eYts6QSa4DwjETjOKb5ykRrKN1KHyQurt6zyjXYK0tFOCr4yQ6oa
-	 Sd2kNuD3ikbZjibVJH0jX/W/0dcov+GYzqZpWF8DInGRK/jAX8UKMtyyHCuUbSfQ8AErt
-	 IJVSzrpxnpAaWz8nzS49CG1g2CgEdLU9+s776BF1004i9mJk1D8ZzwmtKh52goR9wcQ==
+	t=1797002111;
+	b=u1Ip92FXVSJOJAxcJApF2vacTcyhwYI99DwjWkp/ek6N/jqADKzf0wbmrcnsKSWmuY24
+	 Zxqmpl39lrYfoN6G/Gti3PdXlFZfPbO/4ZdEMuwVrSYqq+VEEJgnw8VUTkzn34876wtuU
+	 EHh2Q5R2TvNHIJmP2hqd5r4mWb9xGgnfHOiLoTRr9VMGRRcziwdc80/Lb6upVsxJYLhxM
+	 wl195G8MRwxzYdv/gJwC20vQd90hpgM3swyGFCwl2zRMD36oHFxKRUGa0yjJd9XKeLZt7
+	 GVu29J1HD6LZqvnjVRy9HMJ7lQZfzEGoctZQyr/Lyv2faCph5M1pYV9mBCMoB8bhc0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002111;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=7/iWzIZKsGsvgNqLB2MXOumMSycJ0jmftyqe/cVMfXY=;
-	b=qfx/r997nhbuHN7JHTF3kin/g4SfPXej4kn+Kzsav0GDjWZkcC3wcXZMH6GZCCv05e6r
-	 IPacWd3qfstOJ4EI9mkNUq6R6DK+P3Y+HjKZ5iG07KZSc8PhPmJJ5Q+i0Lbm8tLFWrTAX
-	 0naAlPyZ0qtKbLN7VyOPA72OeDERHbt0NBjHyCBwUweWgNxE48ITKdDbS0lqravKYFH+I
-	 uIiewacavIA/QnhNEYf/lY28COSAVmJD0M1SqZlc9KNLE32tVPEzpKwN8gnA418egMNjA
-	 PKB7a2b8p1y+/tXnjVrbRq93H+RAIL8V341yCcN4bcftUuRy5YMBZSjVLcxwOBMZH6w==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5lfLIur7dfT226ckubOwqMfoqo8N5A6Ab2MCz9eGe2w=;
+	b=TRuBE8ouTqzF1Rlx3xym7/lpvh9lynDJ+ZOdybUr0GdlnP09MseHuA8fRpIWtqNHd/wf
+	 qhppgbc9vMW9fh5hDjhO1TvkZKmZzZcCrdJ4U3hLgYM0Mj8GHAENRI8wvOxICnEqD8mq8
+	 1rAM2EqUf/qO5F3pG5zV143BwMwb/F1cU6EXvIGE3tlr3SE7P44zat3usL53+Ci7cnX3r
+	 pbjLjxm7w76JEoA+XTR4ws9IDxKgv9+P6LP4pdhUad9ghE0S175t+eX/HeARR/ihtUeEZ
+	 xWa9+uY8FAUlzmBfScqrip3UkYZvkSIR9KLkTIkUREAfpZXDB69K/XRtLXhNOvR8S2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ufH4+iJy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x1T5SivI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0679606A681;
-	Fri, 11 Dec 2026 14:58:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64A7606A327;
+	Fri, 11 Dec 2026 15:15:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ufH4+iJy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E0B81F0156C;
-	Fri, 11 Dec 2026 14:58:15 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x1T5SivI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 925281F01562;
+	Fri, 11 Dec 2026 15:15:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797001096;
-	bh=7/iWzIZKsGsvgNqLB2MXOumMSycJ0jmftyqe/cVMfXY=;
+	s=korg; t=1797002111;
+	bh=5lfLIur7dfT226ckubOwqMfoqo8N5A6Ab2MCz9eGe2w=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ufH4+iJyITivGwSBJfMTQxjc/Ci03xHYdrRFj5oWL7v4G4sxnV6YVhDVwHbSKzNM1
-	 CIIhRh2i4vhsjS2Ke00Vbe+89E3gYC8VJcFfWC1XMB6Tobr7rg26sbCe4oBlm0aI82
-	 YWhIneUS87n58J20G6xk1M2qvpcIYlR+EDLRjMD0=
-Date: Fri, 11 Dec 2026 15:58:13 +0100
+	b=x1T5SivIITF+3wviomKIeayLKkBtxMWig+bX/4tGsxmOZVq/UpruvuaIpTZNIyNRk
+	 XvAD8O1iLm6fu0i3uSunNdqdxNmt9lInRsgiSMaI8IAA5eftRWhdfPxC4vqstGutX3
+	 9NglD3xuMEhNLjAMtZdf4f9uI0yljr6lL//iLX1Q=
+Date: Fri, 11 Dec 2026 16:15:08 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
+To: Poil Zero <poilandgginchi@gmail.com>
+Cc: Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Carlos Llamas <cmllamas@google.com>,
+	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
 	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
 	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
 	Daniel Almeida <daniel.almeida@collabora.com>,
 	Tamir Duberstein <tamird@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
 	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Lyude Paul <lyude@redhat.com>,
-	Christian Brauner <brauner@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Dave Ertman <david.m.ertman@intel.com>,
-	Leon Romanovsky <leon@kernel.org>, Paul Moore <paul@paul-moore.com>,
-	Serge Hallyn <sergeh@kernel.org>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Michal Wilczynski <m.wilczynski@samsung.com>,
-	Ira Weiny <iweiny@kernel.org>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Dave Jiang <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	driver-core@lists.linux.dev, linux-block@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-	linux-serial@vger.kernel.org, Oliver Mangold <oliver.mangold@pm.me>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
-Subject: Re: [PATCH v23 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
-Message-ID: <2026121106-outpour-ominous-af22@gregkh>
-References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
- <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Matt Gilbride <mattgilbride@google.com>,
+	Wedson Almeida Filho <wedsonaf@gmail.com>,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	llvm@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
+Message-ID: <2026121102-deserve-employer-210f@gregkh>
+References: <20261211-binder-review-13-v1-1-46874d536171@gmail.com>
+ <2026121152-glamour-hunger-82ae@gregkh>
+ <CAGdLfDcP8H4T=RYLyHWfJHCyLccAPrT5G2=0Tp8iKduvkE=PEw@mail.gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -102,43 +76,53 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
-
-On Wed, Dec 09, 2026 at 04:30:00PM +0100, Andreas Hindborg wrote:
-> From: Oliver Mangold <oliver.mangold@pm.me>
-> 
-> There are types whose objects may be reference counted in some cases and
-> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
-> be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
-> 
-> Therefore, split `AlwaysRefCounted` into `RefCounted` (which `ARef<T>`
-> would require) and a marker trait to indicate that the `&T` -> `ARef<T>`
-> conversion is sound for the type. A type that implements `Ownable` may
-> only implement the marker trait if it allows an `ARef<T>` to exist
-> together with an `Owned<T>`.
-> 
-> - Rename `AlwaysRefCounted` to `RefCounted`.
-> - Add a new unsafe trait `AlwaysRefCounted`.
-> - Implement the new trait `AlwaysRefCounted` for the newly renamed
->   `RefCounted` implementations. This leaves functionality of existing
->   implementers of `AlwaysRefCounted` intact.
-> 
-> Suggested-by: Alice Ryhl <aliceryhl@google.com>
-> Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
-> [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
->   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, updated
->   safety comments. ]
-> Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
-> Acked-by: Danilo Krummrich <dakr@kernel.org>
-> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-> Acked-by: Uwe Kleine-König <ukleinek@kernel.org> # for pwm.rs
-> Acked-by: Christian Brauner <brauner@kernel.org> # fs, pid_namespace
-> Acked-by: Markus Probst <markus.probst@posteo.de> # serdev
-> Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
-> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+In-Reply-To: <CAGdLfDcP8H4T=RYLyHWfJHCyLccAPrT5G2=0Tp8iKduvkE=PEw@mail.gmail.com>
 
 
-Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+A: http://en.wikipedia.org/wiki/Top_post
+Q: Were do I find info about this thing called top-posting?
+A: Because it messes up the order in which people normally read text.
+Q: Why is top-posting such a bad thing?
+A: Top-posting.
+Q: What is the most annoying thing in e-mail?
+
+A: No.
+Q: Should I include quotations after my reply?
+
+
+http://daringfireball.net/2007/07/on_top
+
+On Fri, Dec 11, 2026 at 10:44:56PM +0800, Poil Zero wrote:
+> Hi Greg,
+> 
+> Thank you for your feedback. We are sorry for the confusing submission
+> and the extra work it has caused you and the other reviewers.
+> 
+> We're a university research team studying Linux kernel drivers written
+> in Rust. Our research builds on the work that has gone into Rust for
+> Linux, especially the reusable kernel abstractions that make it
+> practical to write drivers in Rust.
+> 
+> Rust Binder has been particularly valuable to us. It shows how Rust's
+> memory-safety guarantees can benefit a driver that handles much of
+> Android's interprocess communication while preserving the existing
+> userspace interface. Thank you for helping bring the driver into
+> mainline and for taking the time to give us feedback.
+> 
+> We have limited experience contributing kernel patches, and our patch
+> management and submission were poorly organized. We will read the
+> submission guidelines and b4 documentation, organize the patches into a
+> single series, and resubmit as you requested.
+
+
+Please take the time to read our documentation and get some experience
+submitting "simple" patches before attempting to do real stuff with lots
+of different commits.  Otherwise you will just make everyone grumpy and
+have them ignore your future contributions, much like you would do if
+you were in our situation.
+
+thanks,
+
+greg "drowning in llm-generated patches" k-h
