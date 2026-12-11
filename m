@@ -1,49 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990973;
-	b=LwkxFOM1hnBQ3BNMmgd4wC60MwssfiFtLyukxeeD8HIse+QGlQQCC3xAKbTHd2/Ol5SR
-	 wkmCmlHdq3iyyF1l4gsezU+Kqgh56up+O4M7avsrqeXt+qk1FzC0fSPin+6HY/I8ZLbv9
-	 cEbUlaE53OuloaPza+tXlWalRVWoY0lhDMpuv6B5xUyzykr4FlM3FitMn3q74KUJ2kPPl
-	 rV4ZpV4NBbNaFL/erJBrOtd53XTNO51+nRqGJkPeovmrtHAdAIE26SK9NbSbbsQuLXxnO
-	 tbybuk/Z8S9T8Ibes1ctPSUXy77x+bGSXV9aVYl7cdSFcabBVjSsqKBBUkGPAoR0kxQ==
+	t=1796990985;
+	b=AJ888qZC/9sdGi5FiRiTjkuUhrr0xh4v0Ffctyq4zMtYO7pyDOz5hX+cX4Xwczi2hvxd
+	 LAxmkA652K4560e4N9nGR+NoH7rQDBoEdhQqUUaXpvxa2dZlp6kzWwAeZOhNK1LlSriua
+	 BGvf6Ii3PIQamHuhw28puuxMaQyp/qCxY2lIQnTssF8TIBwWVX99mqAPaLcnrGEUKHih1
+	 DxO6EHFiQSOCLjRsdJWG5AOojOUEeGUgmgapiKWffgnVtZO5otsZ8G3BujIOyj9vWmqoI
+	 +PlQMBI8FnBaknOFoZlm7eZD8DZ348nRp0vZwu54MwfQmzFR8c9HiDnnfiSgoikZ7aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990973;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Jb3eQwHREWuKyAlsk8dV6SEGsQqf/IHaADwMAhUlklM=;
-	b=wRRMQsBXv6So07NydYSu6DFwXTSf8puVKyuPvrmwCR+yh5nbq+FaANcUgFzR6YtSxns2
-	 pl9gXLWVOe8+XEkX0Mh5lq9ihXucMNNm02PhZT1tgK3zVscmeVn7HcirruDIvpPsIfiDC
-	 uQbNRY2t18tfveT+eFSI+QyqxjntUJIKzkmUTJTtrxOZGQvhMD5RPY2meBP14Pnu5a/YH
-	 OuLUHO+dy8MAe8AE2zxOGdCYEu1aC3pzsRMHMm5WgCGy2rNHUWEgLT9OcRmcsBS2NW0dQ
-	 lBnP214Lhm0yijxQYr8bFqyTtp0ULA3wV36GLQKTSeCLU/GGOlrMQPVAb56l+bi8jgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990985;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=DQaQBsj02Q8jIa7lqHt7gk3Cdj47xfpm8hhk3+NAmnI=;
+	b=AClWvhZMjrpK/l0Vwot/gh8nnP7YWRrZOwToXoMoLlL23QQ/WzKi+Wc5BmXvdVW0Smzd
+	 RHqOd4PV1IPZU9xd4/LTooJqAV9DyN95+GGnO9vxbS2j/sOgeugZ0XG5URpgQhe67fSib
+	 57jRt/wgOhmHpeqcwVJ7OL6NQo3NGZvNHhOKOYgWzTgkZ8i+hux6fhKi8A+OuEswnFGmt
+	 JSDTFeU6TrUAl8IYau5cBoolXElgi/78gbtiN+Vm6A7yq2y1GIHtKJret1llVdnKe6wi6
+	 AEBBEUCF07nBvwFJozrQNPT1DYfyowR861jRYgn2ZP8Fq5WMRI5g0V9CrmfhFtdyimg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b11wO0C9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cFHqijjc;
+	arc=none smtp.remote-ip=74.125.227.136
+Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2DD5606A327;
-	Fri, 11 Dec 2026 12:09:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C5A606A31A
+	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 12:09:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C5A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b11wO0C9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 279721F00A04;
-	Fri, 11 Dec 2026 12:09:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796990972;
-	bh=Jb3eQwHREWuKyAlsk8dV6SEGsQqf/IHaADwMAhUlklM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=b11wO0C9Oonj5dwpiwJTEiDlW0JORZT7K3AmBzIXBcRnPwHdqjQSklBUEBuvtMF9P
-	 1LnDD/fVsIMMe4Mh02zMdinPstjeMLCxF/NzE7BxNv2clNN85GqMC4Ki/+68FELkBh
-	 pyhePVb+OlCKSFHfD4BlWDC5uP5/UNBHt6O2FKcPyYgoA7v4A4//i5jqJjR3e2MSHT
-	 qSFeixkih+prnySOrjNiLcd4f6uflz7E1b+SKXDsVfhaU3vc8TSSp071T60dh5Rb74
-	 YP/ZW/SNSLFzefGO92NzQq51gavrpH1hwG7EWcO+gApUaH6Jika5k8TkwwyAw8aLj6
-	 Lb6jxTEi9SZqQ==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Fri, 11 Dec 2026 13:09:11 +0100
-Subject: [PATCH v5 2/2] rust: impl_flags: add bitwise operations with the
- underlying type
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cFHqijjc
+Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f47db694b9so2479415ad.0
+        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 04:09:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796990984; x=1797595784; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DQaQBsj02Q8jIa7lqHt7gk3Cdj47xfpm8hhk3+NAmnI=;
+        b=cFHqijjcqss0bmjtjMmrXtTLQZ9tcvh6y8lqCTibExigos0oGdqK6heYOMriEfaljr
+         GyenBxeX5U6na9c0A43qNBfFO6w6hCzni+tsOrkflrhBpIJ44lie5+zl8eNannLNpv/s
+         xMdUYIOICwfDErQ9YKimQnRupGRjdWmMSqDGLPxzJ3vkOSmDiYMQu6yk5sWhjlJYupMg
+         2nbAENt32c6GsSkzlI6JI3IQ+lUmXtIk1G+KHAuKNVhcyinqXa3p1Atu8Wdwp186Kdw4
+         5qhhqkv3uomxPYqP/UwKlZvYnwIxIGiASvDiM4iCXT0WA0MU0Mkvu7gZVVt89/xq9byB
+         EAow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796990984; x=1797595784;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DQaQBsj02Q8jIa7lqHt7gk3Cdj47xfpm8hhk3+NAmnI=;
+        b=FRf06zMQnQsz4hNSNyb31i4VlvR1sX9fQrdhf20M4k+BOed8o4wdSRc0+EOez3I5by
+         hiSHohEMZ46LMHuFJtIDKX2f4OrgekrUdOmIV50pOYFiHffb0ka46Ky8b0w8RjyzH6Uo
+         ACVZctU9JIxeihUFnFAmNEOe5EWLjza+sVUvmqkmhOhBlx7q5ytK0TpAzS1+aSr5D1K5
+         lTi/2Sxzz1L0Obz4pH8ZhegH8vqxB7nLjImzzsOAcaSoGPBkQJCgZcCZiGXV3SqcGWn3
+         MWEiXjDnBsuwEkQ/koAnsUOCYYEeNSu5DRCHhgGi9Hof6rs3Mu3GmUmP+fqGPAxKeHZ9
+         KDzg==
+X-Forwarded-Encrypted: i=1; AL+hErF8LD3nqpTwfrT92s4e+U785YNfkr6krxQVYeU0pXY4K3R/a0N78XYOG3N6IiSoXjVpSOc50nE8Kp81XYgGdg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCIsibTgQyQHJBCZKGgfEzWcZSHU5agd31ywaQVXokRcMhWubx
+	95fD12vEjxnyRtVMmKdn6vC3NEcLhcJWtvQPViCUaZPwUanIu+1mw+rO
+X-Gm-Gg: AZFdTZcTX3CC+YL2sxURrfjZAdat/sUWuBrsSTXHlAXBcTHVm0QacaZ6s8MPnWSnCDA
+	d3O8qk5VvcBVQ42gLyamxxpsgfkyLyea0GkKpDq4FoM5VGFJLzCgcXILgP7+MFyJShEydcjOtyO
+	10xmx2K/oVgY4uueynOU+6vbkTNScvewGgbZmCWVYwRff5lm8jP0s5fRaTvfQoFn9oyMp8fG8XP
+	duzoK98Rxi1tauza4XfA/a/D0xO61JiFxoLNoLOH9S+9MwtDb7iU/uE8ePBMAdVnliVkeESa+Mm
+	pzrHj2li2cM78uBArXqUCg1+DRCjJeduY7e81xePFsRSYdxZQJrDvvNJxn8BoNY2hwl6x8U/xuk
+	aQO7cM5QQmq+hLDOp1/xaFez06AzL2YBprbWb7kqbFvyj96UcrxcG7Xf9ThFCRUwZqFAJRs1Afn
+	cPY8lj37gs2l+0i9r4KOcDvvvrVBA4UM7KNHgHb6i1s6V1sZ3/hfeePdfcCeTt2bjiztaR5qT1u
+	iwkgeA1vnE5+2m0DgzpNoj0FeBJbe8qnBYoGINRcsdTO8kC/XSVOrgSpCJiON0g9jR3v5Tv5AI4
+	dEKtTOkypzFi029lfxwqQ+goLDR5a8KVgtdROLu1I2f3YTKqKwVcYsNYTpOm0lvhrZ9lrrckfr1
+	vFsmB73c=
+X-Received: by 2002:a17:902:ec81:b0:2dd:c053:82f1 with SMTP id d9443c01a7336-2f47ba07f0cmr24262965ad.40.1796990983996;
+        Fri, 11 Dec 2026 04:09:43 -0800 (PST)
+Received: from nixos ([2409:8a28:ae4:7f20:beff:ed7c:4321:bbcf])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d8d61bfsm16821955ad.11.2026.12.11.04.09.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 04:09:43 -0800 (PST)
+From: Zixin Wang <w1355457260@gmail.com>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: Gary Guo <gary@garyguo.net>,
+	Boqun Feng <boqun@kernel.org>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH v3] rust: error: add KUnit tests for errno conversions
+Date: Fri, 11 Dec 2026 12:08:59 +0000
+Message-ID: <20261211120904.2987698-1-w1355457260@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <CANiq72mrfAhkde=Sw_1jZLyZFcCpKXecDCoLN_4TGLNRK7-8Kw@mail.gmail.com>
+References: <20261125130930.288234-1-w1355457260@gmail.com> <CANiq72mrfAhkde=Sw_1jZLyZFcCpKXecDCoLN_4TGLNRK7-8Kw@mail.gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -53,156 +109,11 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-impl-flags-additions-v5-2-a03683a98cd1@kernel.org>
-References: <20261211-impl-flags-additions-v5-0-a03683a98cd1@kernel.org>
-In-Reply-To: <20261211-impl-flags-additions-v5-0-a03683a98cd1@kernel.org>
-To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, Andreas Hindborg <a.hindborg@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4151; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=Ik8hHX6WGO95rjzQBpAXVftKUhW140Z1IIdXPF7t/yg=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrG+fp2UeNROfhmqYzMw1ojP7hFG+50MqMhDlP3
- WlibsHLUmSJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxvn6QAKCRD6UCkIqsW9
- 0NQbEACvEePBHOlprGGxpSVjHB8hseXn7E5NZdF6l56V6WzNVoYvWEi+4nxc0RH/LhuxJ/chE0I
- DuHf66mnwQTou0hxGSjqp8Dhz3dJJvwkWY1TKsl3W3xR7vvTe3yIB+sYomN1pJ78cUrbDhl6mU6
- RSUX9d9I8v0Kf75Gd5L70aQHLG8+cHOIOlCoadDbwEw4Ngm2OYVgk4HBoj8ZOY0+mGqCXeuPMA+
- 86hIPcZthsWWT0IqBnhKJaPZPj8Nop/+WtYL3R57/5lXE0Mh6REUyXoTlS2gIW4zhSOukxiJ8JG
- bGjd3ygCkg+aIVXHqRGfUKbLoARabre2lkc1g9sjTVzd3p554fV9ewJLEXxJzFT9EHHCcQpuGf8
- twExVFMNmRJKi6DH3+J6GiO4HjtQDwpK8WEJtBmAPtuG5+BsiDi3ezJ27nsF7du38Nqt08dKT1p
- ZLfWzUQ0Q+NWRD+m6aZCRd1NK1eld9DRlk0hZwCdZvcJckt+9Mu2LI6Rl8eTRiciz9446wmih7j
- q2sittqTkJp1AStArxEtJXdf9ZcQOpJ6yQgfvpyQQoRPZ/q9QcYnWFxj+neEtpnQB3vUJQ8leQu
- /qxesVMwmKYj65G2dFODp8xyDjYrK8ERfK5wBeOnf4SlwmXtTG1qVECGkoTDGCqPkuFYNg9qwV5
- Kpybb/wt+5QzqSw==
-X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
- fpr=3108C10F46872E248D1FB221376EB100563EF7A7
+Content-Transfer-Encoding: 8bit
 
-Add bitwise OR operations between the flag value enum and the underlying
-type, so a flag value can be combined directly into an integer field of a C
-struct.
+Hi Miguel,
 
-Rust abstractions that configure a C struct assign to a raw integer field,
-often conditionally and from more than one place. The upcoming
-`block::mq::gen_disk` conversion declares a `Feature` enum with
-`impl_flags!` and folds individual flags into `queue_limits::features`.
-With only the `From` implementation from the previous patch, that reads:
+Thanks for the guidance.
 
-    let mut lim: bindings::queue_limits = pin_init::zeroed();
-
-    if self.rotational {
-        lim.features = Feature::Rotational.into();
-    }
-
-    #[cfg(CONFIG_BLK_DEV_ZONED)]
-    if self.zoned {
-        lim.features |= u32::from(Feature::Zoned);
-    }
-
-    if self.write_cache {
-        lim.features |= u32::from(Feature::WriteCache);
-    }
-
-With this patch:
-
-    let mut lim: bindings::queue_limits = pin_init::zeroed();
-
-    if self.rotational {
-        lim.features = Feature::Rotational.into();
-    }
-
-    #[cfg(CONFIG_BLK_DEV_ZONED)]
-    if self.zoned {
-        lim.features |= Feature::Zoned;
-    }
-
-    if self.write_cache {
-        lim.features |= Feature::WriteCache;
-    }
-
-Note the asymmetry of the first assignment to the rest. The plain
-assignment can be written `Feature::Rotational.into()`, but the compound
-assignments cannot use `.into()`: `u32` implements both `BitOrAssign<u32>`
-and `BitOrAssign<&u32>`, so the target type of `.into()` is ambiguous and
-inference fails with E0283. Without these implementations, every compound
-assignment has to name the underlying type explicitly.
-
-An `as` cast is one way around that, but we try to avoid casts, and unlike
-`u32::from` it would keep compiling silently if the field type were
-widened.
-
-The other option is a container temporary: accumulate into a `Features`
-value using the operators the macro already generates, then assign
-`features.bits()` to the field at the end. This requires a new temporary
-per flag field we want to assign and clutters the code.
-
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
----
- rust/kernel/impl_flags.rs | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
-
-diff --git a/rust/kernel/impl_flags.rs b/rust/kernel/impl_flags.rs
-index e66abc21833f..3cc97711bf07 100644
---- a/rust/kernel/impl_flags.rs
-+++ b/rust/kernel/impl_flags.rs
-@@ -41,6 +41,8 @@ fn from(_: UnknownFlags) -> Self {
- ///   ([`::core::ops::BitOr`], [`::core::ops::BitAnd`], etc.).
- /// - Conversions between the types and the underlying integer type
- ///   ([`From`] for the enum, [`TryFrom`] for the struct).
-+/// - The bitwise OR operators (`|` and `|=`) between the underlying integer
-+///   type and the enum.
- /// - Utility methods such as `.contains()` to check flags.
- ///
- /// # Examples
-@@ -119,6 +121,13 @@ fn from(_: UnknownFlags) -> Self {
- ///     Ok(Permissions::try_from(raw)?)
- /// }
- /// assert_eq!(parse(1 << 7), Err(EINVAL));
-+///
-+/// // Combine flag values directly into a raw integer, such as a field of a C
-+/// // struct, with the bitwise OR (`|` and `|=`) operators.
-+/// let mut raw_flags: u32 = Permission::Read.into();
-+/// raw_flags |= Permission::Write;
-+/// assert_eq!(raw_flags, (Permission::Read | Permission::Write).bits());
-+/// assert_eq!(raw_flags | Permission::Execute, 0b111);
- /// ```
- #[macro_export]
- macro_rules! impl_flags {
-@@ -311,6 +320,22 @@ fn not(self) -> Self::Output {
-             }
-         }
- 
-+        impl ::core::ops::BitOr<$flag> for $ty {
-+            type Output = Self;
-+
-+            #[inline]
-+            fn bitor(self, rhs: $flag) -> Self::Output {
-+                self | <$flag as ::core::convert::Into<Self>>::into(rhs)
-+            }
-+        }
-+
-+        impl ::core::ops::BitOrAssign<$flag> for $ty {
-+            #[inline]
-+            fn bitor_assign(&mut self, rhs: $flag) {
-+                *self = *self | rhs;
-+            }
-+        }
-+
-         impl $flags {
-             /// Returns an empty instance where no flags are set.
-             #[inline]
-
--- 
-2.54.0
-
-
+Thanks,
+Zixin
