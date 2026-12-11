@@ -1,73 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996525;
-	b=PZ46KYg8dsFfYLuXxICmL+Kbv6xEs4U/Zd3smpo3/QffYNX8b4+PRgUg8pjxRl595z9I
-	 8hL3GDZ5BP0JoMI8VmgzatEBqoxRhbdMxrPmlNKvmfUPxw9gGQr0zQOqC47vaRsPq5hSQ
-	 ro8M5dC3oV4o492QuPR1k2e3pBByWcVRfPzEyG42KOJCoHjh9awaWat7N63Dep7KRtgLq
-	 e6cLXDqzZ5PRImit/VCZOqa1n6u+2VpnlzqD7GoR6AlMvVPlHrnIysg+0f8jUvEU1M1YJ
-	 oKGfvhVsJ2iOogbZyKqJNJACfGcO5XnPUKScH9t1l5IasW2i+hx7boNdIQZI7qIhrMg==
+	t=1796998706;
+	b=I4ph8LRXuk681AXTyTYmnRQcfSr2EL311cOZwmuk+PVM1rl04t9/BGt96xOMhHQaFybb
+	 R5kxpdklYrqLHAloxD8FcuDGVdhqXQfTHrDB0pUrOBc+xXiUmY6DqRKvXno2cMKg9vwAL
+	 bYXTVtpJbC2XRE5F59G3cv5OQZJJzG0O8nymh91Zk6D+2BggQuzSyw9OtRS7s+lp070J5
+	 nw1i6E5cxRURE3Qh0sc7oIGKJGrxVEjEZKGE9BNe9yJZLZpGE5gIdY13iAuW4FczPoOrz
+	 0eBofDHdjfNgwQmOeBF80xsm+uhyFSfbZSHxG7Gav99XTnSNewKoq02RAIMtsUjCG+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996525;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=jsDaxFihb+suqzoLQd/TkIYgRQG1gZ7oKS+BNjMqQsE=;
-	b=l1sF9Ynb8aTt8aiMNZIKs6685BMg3F+kseJKCGa0wSHJp97zTh6MIfoJ7t5fOdRl9+gB
-	 2DkxmeFQ+bLwhJiaYv9NqijCtMFg9glQBl6Lr1x5O0JR5fHFTKB7X1Voc57E7Yb1h2pR3
-	 Of38eLa408t/76/Irov57bPnahi2XS46BmkpI2uCU3cWlyivLJfiJJRd+/NifmkLI55Yl
-	 qlc0Jwd/OiOHubIPQf/siCOSWyn34ddvjbKVYhhbNsxNw5X7fHkBeFFehAojUyNiunfIN
-	 HTp7Kha/pd/LGUPE4+VrktjwDTDKQ+IxTY0C9oaLq3TyYJTlbThtgzf8iummEknMoBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998706;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=L8J+7vwY3xiReFLLDAHJS/WV7C7pWYLO8MdjwkEn+rc=;
+	b=thI7iTMEht403n5LxEu9mGvYLHAhk62KrisaB8YXLAjBNvCJIpviG/p8REbNx4mNbsPy
+	 6Gp7ke1g4ncC2rFcw3STnef5Uxz6lltviXx7gk64YQGSgC9Qg3SsIphTkNb6fvbzho8DT
+	 E9Amt05QNaXFeP8No+KXi8curVP1w+2C1xwt/iRawU6rSOANXIy8iibeV8v36DMlbfHhA
+	 yyfQkgbWHWr7/VV6jUrBqO+4PZVfJ8fdbBZeO8NmCFt4RTj24KLl/QU5lxUR6fsKlFMZQ
+	 HVNPsej4eL4sOI3AlnHsd/+YYdXUbTRVIqb1T1wQqCb1UgdkXHePatcVPVUpg8uul3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5ZuXYh3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="c//7fPsQ";
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F74606A336;
-	Fri, 11 Dec 2026 13:42:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC6A606A325;
+	Fri, 11 Dec 2026 14:18:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECC6A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5ZuXYh3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80ECF1F0092B;
-	Fri, 11 Dec 2026 13:42:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796996525;
-	bh=jsDaxFihb+suqzoLQd/TkIYgRQG1gZ7oKS+BNjMqQsE=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=C5ZuXYh3PsnTumLEhqZfMZwfY3hc1I9REp6uJv+cexyQJLElXd3QL6+irq0m6Nndu
-	 VmB9S3E0g5trQDuBu+4f/wVK/NaKvYmFrXIh0CXS4k9C5d4M8qp+g9dJfIIQHe4xSf
-	 FzUSGo2el1089aBMjfdT2wBVRjKKa6ZXjLBbI499vl3m9KZmUdkCYJIsmRMYLi3Bgd
-	 oHjHpthBcSX/fO42TtluPdFkFWEt/+HQGIlpltzU36ZuCB7xW/I0npdhgjdUwDHuAn
-	 wSudwLULH+5/4LeG9wKhDyQ/nFN0YuuZ33QynaFhtdNF34HfoZTdwKfxktGDxwct3V
-	 pt5uQwlrOjxqg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id CB193198003A;
-	Fri, 11 Dec 2026 08:42:02 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 08:42:02 -0500
-X-ME-Sender: <xms:p_0ba6RXSAV3ocrGPG7F36vNt0lVR7YEDVAzVMP0Us_6vzqSw_s1hA>
-    <xme:p_0ba6l8SR102FdYjk0pTxyDjUOy1UYF-6RYZ47SvONYq1J4G8TrOYybF3E1yGD_q
-    rldZS6vcSesYhUNaCDw9DjsYTg7Qi5Is-uo1Q3m520SD7X96vvUkHui>
-X-ME-Proxy-Cause: dmFkZTE9wePEdGuHu+AOKAoI8h+1lEwmKfjq4fHYc8h6FWATEFYAHv0jfOtQOZ4DwSYf3D
-    0DjLUm33vdf84+hUZ4pkqHjDb6WNqWh0Q6QMJq4NBbkIaYVFMS1PrkekSs1tUjkS56qlOZ
-    asqA/x/Ea83o6gGfMm4qyPrG6hIU6aqgif1azmb+So4rSis+F1wGhWtCHT6CdX5ZsgZg6q
-    eilcXojiC+aP0YZ/JZgtM5wqSbjBBFD8glAlIzc0+rQdAV5xFbIM3RCKjowwFr0zpBl2jY
-    KoxM4paSwQG7VikbgEmXoatl5QMdD7qfut9hbayD1OoDXiYURVjPM4rSMVifqqRF5lnWlw
-    7GxF+ycK+/lvVDspjDdgvjqLzMMhzW81bTvKH7y9zquZDTGh15MwdapW2CtQ480JV+aE9/
-    Q7dV1fOYve9WHS1awuSowH/L0CSvVtDBHBlwAnDhR6Z58E1PsW2UAQpieH94hEu1OmJMws
-    a7+MbQdmHKn7eY3hwqO1cHYfvedqyYA3N53OCQxgoZHpmZNqJ+YdhozI1wFSgbcYJo6JuR
-    MRD7zAPLdxmk5ItdouQMG+zMuOQBBhfCP5ksO/pHedkBcZTt1f7Ltu5lDVkHSkqM8kamfM
-    qhobYt/fJwgqW/GAidJzcRsyPLRxj20AETfwJGUyQhCtAmEhmAWtyiWLVQ0Q
-X-ME-Proxy: <xmx:qv0ba0Y4VPSLlmsLO3qFvcxiENVkiddYYLlyhH0m3qxUo8YySmAn8A>
-    <xmx:qv0ba-XeHdseoixjFIFheql_3hhjK07OxpeJ-p28c5-7onOWrIDJ9w>
-    <xmx:qv0ba7AYwGZ2X4Y9J_m1kMWLJ6FCa7yFXrrbLmjz-w7SWf-xKhjixQ>
-    <xmx:qv0bayITHBn0ogbHYQOejuFI3SKvRbZD1kMSICK9amxMLMriwV2Cag>
-    <xmx:qv0baxuBDmA-NtNThdYw1h0RxC5iJE6F4vM2IGaOvJsV2yko9yJGQmf2>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id E2155F80093; Fri, 11 Dec 2026 08:41:59 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=c//7fPsQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796998704;
+	bh=PzUilypL1F1Y1YJ3GxrueKQ0xDAPzXhuAPLJ7dd8BRA=;
+	h=From:Subject:Date:To:Cc:From;
+	b=c//7fPsQiAQL5HXa+d7eNG7VRLgH6LEdpzoc2bEvcJjs+2WflYoRtj5o6UzcEMQBA
+	 OnZZ2hPgJ0CrPf9tXo/OKgxt35tMX/Jr62Iasvu8o3l/uSlahUzipQa2RukYrI3+Qf
+	 VVcWGMliS/jTiRlsJ9F1tgjK/aDFUL1dLN/3pIThY9vYuayY5qvP3nO/fmOSmv2yPn
+	 0xOZ4sb71ZO70SpWYm+vPenALkkeQXrbMaoV2f+2p70SZiVM7dDMtQTEmf3pp7LUPD
+	 2b01xFR2jXjjx94kjvEWA5atWks3EG0JNMZcY1SJxdXiQ1NyCrEA7C61ItBatJL1WN
+	 rpWXS3/AoDoaw==
+Received: from laura.lan (unknown [100.64.0.215])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: laura.nao)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5D76217E03A6;
+	Fri, 11 Dec 2026 15:18:23 +0100 (CET)
+From: Laura Nao <laura.nao@collabora.com>
+Subject: [PATCH v8 0/3] drm/tyr: add Job IRQ handling
+Date: Fri, 11 Dec 2026 15:18:11 +0100
+Message-Id: <20261211-tyr-irq-v2-v8-0-ceb70490314b@collabora.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -77,67 +63,149 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 14:41:39 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Miguel Ojeda" <miguel.ojeda.sandonis@gmail.com>
-Cc: rust-for-linux@vger.kernel.org, linux-efi@vger.kernel.org,
- "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- "Benno Lossin" <lossin@kernel.org>,
- "Andreas Hindborg" <a.hindborg@kernel.org>,
- "Alice Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>,
- "Danilo Krummrich" <dakr@kernel.org>,
- "Daniel Almeida" <daniel.almeida@collabora.com>,
- "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>,
- =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Message-Id: <f5bb9a4e-2579-485c-a216-cb622d130253@app.fastmail.com>
-In-Reply-To: 
- <CANiq72knULRii8=wmw-479P2n9N2Eqgmkw43buecFeGPJ8S_jg@mail.gmail.com>
-References: <20261123171042.62348-2-ardb@kernel.org>
- <CANiq72knULRii8=wmw-479P2n9N2Eqgmkw43buecFeGPJ8S_jg@mail.gmail.com>
-Subject: Re: [PATCH] rust: Omit visibility pragma when calling bindgen
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIACQGHGsC/3XPwWrDMAwG4FcpPs9DVqLY3mnvMXpwFGU1dHXnF
+ NNS8u5zC2PtSMCX3/D9kq5qkhxlUm+bq8pS4hTToQb3slG8C4dP0XGoWSFgBxadPl2yjvlbF9T
+ QN0yA2EvTqAqOWcZ4vpd9bGvexemU8uXeXfD2+1vjH2vqM5rREoxszED+ndN+H/qUwyunL3WrK
+ s0jf9qiNJV79j0TA3qmJd7+cQf0xNvKnQmtBdMZw7DEaX06VU5+HPwgwROGJd6t806DNsQe+iC
+ Dbxdvt+vcVt6KsSjkBB3/5/M8/wDaoWfy4wEAAA==
+X-Change-ID: 20260728-tyr-irq-v2-0b3c5022be33
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ rust-for-linux@vger.kernel.org, kernel@collabora.com, 
+ Laura Nao <laura.nao@collabora.com>, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>
+X-Mailer: b4 0.14.3
 
+Changes in v8:
+- Minor cleanups from v7 review, fixed formatting
+- Moved IrqState inside SpinLockIrq
+- Updated TyrIrq::request/TyrIrqRegistration::request to take separate
+  irq_name: &'a CStr and name: &'static CStr params
+- Updated TyrIrq::request/TyrIrqRegistration::request to return pin
+  initializers
+- Updated JobIrqEvents::new to return impl PinInit<Self> instead of an
+  Arc. Updated JobIrq to borrow events instead of owning an Arc.
+- Dropped job_irq_init for a TyrIrqRegistration<'a, JobIrq>
+  constructor
+- Link to v7: https://lore.kernel.org/r/20260728-tyr-irq-v2-v7-0-4e172e58e28c@collabora.com
 
-On Fri, 11 Dec 2026, at 14:12, Miguel Ojeda wrote:
-> On Mon, Nov 23, 2026 at 6:11=E2=80=AFPM Ard Biesheuvel <ardb@kernel.or=
-g> wrote:
->>
->> bindgen is used to create Rust FFI definitions from Linux kernel
->> headers, so that Rust code can call into C code.
->>
->> bindgen is a generic tool that is typically used on C library headers=
- in
->> user space, where hidden ELF symbols are never part of the public
->> library API, and therefore ignored.
->>
->> The situation in the kernel is different: hidden visibility is used w=
-hen
->> using PIC codegen, to force the compiler to omit GOT slots for
->> references to symbols with global linkage (and to allow the "i" inline
->> asm constraint to be used with global objects).
->>
->> So withhold the #pragma when __BINDGEN__ is defined, so that bindgen
->> does not disregard the kernel's hidden symbols.
->>
->> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
->
-> Ard: I guess you meant for this to go through `rust-next` given the
-> title, so I will pick it, but if you were planning to send it via e.g.
-> efi or tip or akpm, please let me know, thanks!
->
-> (Cc'ing the team in case someone more wants to take a look.)
->
+Changes in v7:
+- Rebased on top of drm-rust-next
+- Added spinlock to serialize mask register writes with state 
+  transitions, matching panthor's behavior.
+- Added IrqState to track an interrupt state and coordinate
+  primary/threaded handlers and teardown.
+- Replaced JobIrqMaskGuard with new TyrIrqRegistration struct, which 
+  wraps a ThreadedRegistration. Its drop implementation ensures 
+  interrupts are masked and status is updated before free_irq() is 
+  called, preventing racing with threaded handlers running concurrently 
+  on another CPU and a possible IRQ storm.
+- Updated job_irq_init to resolve the IRQ registration into a 
+  Pin<KBox<TyrIrqRegistration<...>>>, so it's fully initialized before 
+  returning.
+- Rebased on top of "drm/tyr: GPU reset infrastructure"[3]. Updated
+  code to leverage HwGate for IO operations.
+- Added "drm/tyr: add HwGate::try_access_atomic()"
+- Link to v6: https://lore.kernel.org/r/20260728-tyr-irq-v2-v6-0-15c90baed949@collabora.com
 
-Hi,
+Changes in v6:
+- Split changes into two separate commits: the first one creates a new 
+  file with TyrIrq/TyrIrqTrait and their related impls, the second 
+  commit imports and uses TyrIrq/TyrIrqTrait from crate::irq instead of
+  crate::driver
+- Removed irq() accessor, unmasking the interrupts in TyrIrq::request() 
+  by accessing the private irq field directly instead
+- Add JobIrqMaskGuard to mask the Job IRQ before free_irq() runs, fixing 
+  incorrect drop order in the IRQ teardown path 
+- Combined fw_ready/job_irq_wait into a separate JobIrqEvents type
+- Store firmware-ready state only once and always wake waiters 
+  unconditionally
+- Clear the status once the handler has been successfully registered
+- Use mask() in reenable_mask() to reduce code duplication
+- Reworded commit messages to reflect the changes
+- Link to v5: https://lore.kernel.org/r/20260728-tyr-irq-v2-v5-1-59fd9dea952a@collabora.com
 
-Yes, please pick it up. This is not currently an issue, but it results
-in very confusing errors when you do hit it, so best to have it in.
+Changes in v5:
+- Implement PinnedDrop on TyrIrq to clear the interrupt mask on teardown 
+- Link to v4: https://lore.kernel.org/r/20260805-tyr-irq-v2-v4-1-81a4701611c0@collabora.com
 
---=20
-Ard.
+Changes in v4:
+- Replaced c_str! with C-String in irq.rs
+- Moved clear_status() before handle() in handle_threaded(), to avoid 
+  losing events if hw re-asserts the bit while handle() is running.
+- Only unmask interrupt sources in job_irq_init() when the handler is 
+  correctly registered.
+- Link to v3: https://lore.kernel.org/r/20260728-tyr-irq-v2-v3-1-9c9bc5c029c5@collabora.com
 
+Changes in v3:
+- Propagated request_threaded_irq_by_name safety requirement up the
+  call chain, made TyrIrq::request() and job_irq_init() unsafe
+- Dropped CSG bits masking, added TODO comment to note this will be
+  handled at a later stage. Reworded commit message to reflect the
+  change.
+- Added documentation for TyrIrqTrait, TyrIrq, JobIrq and job_irq_init()
+- Link to v2: https://lore.kernel.org/r/20260729-tyr-irq-v2-v2-1-c2750fc11d59@collabora.com
 
+Changes in v2:
+- Dropped Wait custom type in favor of WaitQueue
+- Renamed JobIrq lifetime to generic 'a
+
+This series follows up to [1], which adds support for firmware loading
+and MCU booting to the Tyr driver. The changes included here were
+originally introduced in its v4[2], then dropped to reduce the scope of
+the series, and have been adjusted to work with the HRT (Higher-Ranked
+Lifetime Types) driver architecture recently introduced.
+
+The series adds a threaded IRQ wrapper for the firmware Job interrupts,
+used to signal events from the global CSF (GLB) and Command Stream Group
+(CSG) interfaces.
+
+These changes will be later used to wait for global CSF interface
+readiness after firmware boot, as part of the CSF firmware interfaces
+support that will be submitted as a separate series.
+
+This series is based on drm-rust-next and depends on:
+- [PATCH v9 0/2] drm/tyr: GPU reset infrastructure[3] and its
+  dependencies
+
+Note: A branch with all the changes is available here: 
+https://gitlab.freedesktop.org/laura.nao/linux/-/commits/b4/tyr-irq-v8
+
+[1] https://lore.kernel.org/all/20260728-fw-boot-b4-v10-0-9187aefa3f2f@collabora.com/ 
+[2] https://lore.kernel.org/rust-for-linux/20260424-b4-fw-boot-v4-v4-15-a5d91050789d@collabora.com/
+[3] https://lore.kernel.org/all/20261122-tyr-reset-impl-v9-0-ed42d8f513ec@onurozkan.dev/ 
+
+Signed-off-by: Laura Nao <laura.nao@collabora.com>
+---
+Daniel Almeida (1):
+      drm/tyr: add HwGate::try_access_atomic()
+
+Laura Nao (2):
+      drm/tyr: add TyrIrq threaded IRQ wrapper
+      drm/tyr: add Job IRQ handling
+
+ drivers/gpu/drm/tyr/fw.rs            |   1 +
+ drivers/gpu/drm/tyr/fw/irq.rs        | 146 +++++++++++++++++++++
+ drivers/gpu/drm/tyr/irq.rs           | 239 +++++++++++++++++++++++++++++++++++
+ drivers/gpu/drm/tyr/reset/hw_gate.rs |  54 +++++++-
+ drivers/gpu/drm/tyr/tyr.rs           |   1 +
+ 5 files changed, 439 insertions(+), 2 deletions(-)
+---
+base-commit: 746918a0c6c0c1738e74d5e198ee06c848e2ddd2
+change-id: 20260728-tyr-irq-v2-0b3c5022be33
+
+Best regards,
+-- 
+Laura Nao <laura.nao@collabora.com>
 
