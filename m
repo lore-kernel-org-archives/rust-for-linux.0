@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995653;
-	b=Xs7B0QWVsM5A9Dd8unOidhTplDHoGZ67LIF4USdQhtK5xoxghiYkl4iToT1ZeYkfzbvO
-	 e62CenubQA4hInC6B402L8G+Lx79+R+WyeUmm0TOYTdEFU1Ay6Ej8I6fZyIcrwn59132d
-	 yzn02aAW0lUr0XBU77HGu4CDR9tAKzmkbvAdrU3uOj/pmBFC+x25cPZRXMavjKEbcXZpu
-	 YlpHymfZ2wMljDAJED5SoJ7CztJAZlYV9/IqeVZ8W3MgDjCngcou0EOQS8enNwWsXSvN/
-	 0hGmGw/YTJiqUfsH6Lw2uXUpIlMxJokNUdj2DJwMxEJTXsQb10zSE7IH+z8H5wSwByQ==
+	t=1796995655;
+	b=x8EzwNhYvKtaoD73Ox0WpUMOnk+gFoMmz23bliRpliKCm6tjB2A9d1Dg3qV3xCGywl8H
+	 uDndnOonn1jNmfyYNot2KqvT467WQZjkVzOyLI29NIyWSvWu312YP5Fi4FuZlDQxv7N14
+	 rcM39IfdYlEf1ULPeqZgWGTC9ns2i95kwya2xkO60QoHyy87+YlLFy8tXe+XkUrleGsLm
+	 EkUUj35E7bU6x/T9LGxqhnKYcUbjb5hwOB8HP0nVhaxLSElzDL9IENwDnkUAHNwy/JsDm
+	 dNxV8bRlfqg7Era4gPb2eXSBM0dgCQx+ysN+fxlqTfuGFbN2JdifoN825xG1WA21Orw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995655;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=f8YZS1jMAjy2K1i/jkDTrYTOhtFG+d7d7p5DfyuV3rQ=;
-	b=iO8ktiXRQnMjai1wKtRhmAjL7W1/qhUYfFnUKuSCN/kwnTP+mwjlCLSqbSFw1SPQUM5W
-	 F1y7rqM6r8LtROztqDFdlqx38nRHfpUAw5lOpoJHRmhMIhSBaUts8q8A9A+vVBEf+hqW9
-	 bF0Oksxr/syv2aEGHBH4PrUrDw9mxJTTsMYbWdRj9J7a0tEegC4WqYO4AC5s/9SniiBse
-	 YE/eX6PJ3ojUcMmXxPDu8pztBV8AKbXwbslp9FHc6X3c9hhdfDje7DNmvMB7PISy6Iiw1
-	 oY/J85dtSGADW8UBfvczcvMAcGPwA6LuQwnz1T8XMOf+XARx5juTsHQdr5KoCim3ITA==
+	bh=V/81b4AYCHoj6Wc6w8e/ovZPwmOJNpwa0GRFBNG6VEg=;
+	b=QWtHi9WPA7FglMrQq2Ib3sLmtFy2WTPM4ArpLUI1t8AcwVDcBIJCebCEKYoLPKFXyoj3
+	 wzvMQr8wiAnEgPJ374nxq9+yW5IEyef4urhMwHlEy4XOqGAEHY7SZZEY/3UTEaHe9b7uS
+	 PwILb5V7a3YvMIuUSiXMfXA/TxggMboaeTTr+FkkpCfh8wF5QVzWv8MQ2L7sd4vq/NIIf
+	 jP2eX3dX5HB21Q2d2U7Hth2F0RmZSIfAAe2VEYkQcmfSsh3UN1eoiQte5BlrFxmlRu7MP
+	 rVMhRfCUaq1B/2D7Xl6m5v46DhQ+SSaBUJvoSHycQBHvQrwNvK0rqOdT+5swEsY1M8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Az02rFAp;
-	arc=none smtp.remote-ip=209.85.128.72
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YnETEnfr;
+	arc=none smtp.remote-ip=209.85.218.69
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EADC2606A32F
-	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 13:27:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EADC2606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0712606A695
+	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 13:27:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0712606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Az02rFAp
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bba5f21b85so4682785e9.1
-        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 05:27:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YnETEnfr
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c55d3b13b11so80303966b.0
+        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 05:27:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796995650; x=1797600450; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=f8YZS1jMAjy2K1i/jkDTrYTOhtFG+d7d7p5DfyuV3rQ=;
-        b=Az02rFApFhUwJZ4NZEpbjj1AIlkij5qkDAOB78kM2I4ST+AS4eyiYgopiJoWZjyuRN
-         J/b7Rg8F0f4pc+5VFVJD4adXYRp25VopTWGZxIBhfBxGWxwreqfGWtPTBI/S9PszQONg
-         sq8GTllyWGFZjM4chDS1tzW4r6LXiouqd84x5CLE9viy0/PkQEQ1dHzB92ZxcgGda5sr
-         u7e+M4iiyuD5g4M2LtCmLV/AgEF/5zC7j/MqwLck8abFJW9XYensgR25RtJNXNyz6OpH
-         TrOFKustTI0/w8vCVpxkPRkaDpZpa3Z/7XFOWZekmI+qDs9Y5VlAUi9Zsnve/cXB4TAl
-         W/Ww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796995650; x=1797600450;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796995652; x=1797600452; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=f8YZS1jMAjy2K1i/jkDTrYTOhtFG+d7d7p5DfyuV3rQ=;
-        b=vrZsF0c6iJfrCzZYGMrQ9hVm8RI+g1ky4OrjT6kq4E7xzSYq2k2pA543q5EYCWyHlD
-         N8imyxnQxX1obwYUOyn4czstojrytJYIiZUnlrNNKrDGFpnetoag6bJgS7fakuUxUvSM
-         LtTHzahRPaB5wIpnDwAO3Yez3u68YjytNjJJbayO5hxQJn/dt2tXVSeHkgXBmeoOLn7Q
-         ku6Wie3TZpiWBIV6DMSsTRAdtSrJ2874jZANpdV4AX9LYkl9sdak5JEQMaKUNVKK920Z
-         R6FVMSY+Dm3EL8Tz7MAEKNejD5aNLrTd2gvHNw1KLPETxVFFPn1TuVW2vxSBPn7jxCcG
-         e6LQ==
-X-Forwarded-Encrypted: i=1; AL+hErHjWK5DPmKwiJ2wwymVijk02JXl8mEkKn/bPPqwJshQsJsFAppco77+aphm8kTYATuy9lLQ5JxqVgAZa3JOJw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z999s7AG9dAWTpyw23qulY8Th+c2BPfk5dmdTBYtdn3c4z/seSD
-	4TGEdWE2macekmLXIIl92XtuiK8NJZDRxp9sUvbdwYlaYVy+nUm1iw4sc+epfYw6kWeVwnDRrPu
-	aYMfPLJNdfxlAAuPs5A==
-X-Received: from wmpo38.prod.google.com ([2002:a05:600c:33a6:b0:4a3:9bdc:d7e4])
+        bh=V/81b4AYCHoj6Wc6w8e/ovZPwmOJNpwa0GRFBNG6VEg=;
+        b=YnETEnfrEXhkbpRH6K2Y70H8R4Js+JaXf5xzw6FEiirECS7P9wPdZvVCCe+R/8eT3t
+         +WidZN386f6H1BP6qs9s54DFvj3ctUskwgS55UhPCbRSD/wMsA5B6yE6HQJJORgyOhVQ
+         pYVOuhMsnZMfh9F0BsSADE18hdx0WRKX23V1auj+rpVlFeycc3t4SYuc0YHhPeMwnvhq
+         m7wOHMM77KxQ5KarNR9xO3JWAGz5IE9u+mXjneR/OQczSHSJiOOusffLvNLVua7yk6Wd
+         aOKVmkcjcL1L6DzUc/3tUB4s6x+mgmnJbYqYjpW77fKvVAIRjYMl1U43+uuFrQ9LiHHN
+         vDXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796995652; x=1797600452;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V/81b4AYCHoj6Wc6w8e/ovZPwmOJNpwa0GRFBNG6VEg=;
+        b=ZXB+L6nC5V8rsMLWK9W64vhj8kwLpZz+UEexJMd7k506cJpVHVt7oUNVxJOO4XHRsd
+         JGCpeVg9TaC2YGolMt//wYxe2SVqWNRT3ZEMIkjbPKXdLXdn/TJudEvOiOUXDR16ThJI
+         ZgrC+/gT7jG+DK7sb5lz/+j0ZyEqIg9r2BLihVQKz+xLdj8fp+VcIi5az/Q3EM9rln7b
+         fbIpBCyzL5SSZNuVBw1ViS0yvVv8g4/nn4jOjhn66E9lnhvePktKZKtUjr1yhY113k8a
+         a8872yCJfQUL/9sRgbsvmK4V9nsGAtN3LVG8NKfZmpUlUBJM6ISjNuq6U8ClcSHdm/R8
+         fXTA==
+X-Forwarded-Encrypted: i=1; AL+hErEtziLE/8b6knenG200E1hKYuetTU93xCQbLHRlipbvr3gtUZmcNllFyIPK/ptPR1TsLctHRTNaOikxA1fuug==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVbSzJdJjItpgQKbdNMQqPEt4D0M4Ap1pCa3YX1pSDfUc1w9as
+	cVDDMD5j9Xa7CHB1guOi443q1VKRIp31mNWPfXyXUQhLGkcdssTgZqOSkm3dNu0gducw8f1v0j7
+	N5lXl2aS9X3L9xm7Kdg==
+X-Received: from ejcr6.prod.google.com ([2002:a17:906:2806:b0:c55:8d50:b23d])
  (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:3b08:b0:4bc:1aec:987d with SMTP id 5b1f17b1804b1-4bc2c946dacmr30133385e9.14.1796995649935;
- Fri, 11 Dec 2026 05:27:29 -0800 (PST)
-Date: Fri, 11 Dec 2026 13:27:18 +0000
+ 2002:a17:907:7281:b0:c52:5d38:c205 with SMTP id a640c23a62f3a-c55d11ff86dmr208447866b.35.1796995652076;
+ Fri, 11 Dec 2026 05:27:32 -0800 (PST)
+Date: Fri, 11 Dec 2026 13:27:19 +0000
+In-Reply-To: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -77,28 +79,24 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIADf6G2sC/2WOy07DMBBFf6XyGkdjx8+u+h+IRXAmiZU2hnGSF
- lX5d5wKgYDl1dU5OneWkSJmdjzcGeEac0xTGfrpwMLQTD3y2JbNJEgjQEhOS575NdH4vuCC3Gg
- XWuhe0VpgBXoj7OLtIXx+KbujdOHzQNh8a8CBFUZLLavaKe+s5oK3zUinEWnCc5Wo31VDzHOij
- 0faWu/CrwoJfyvWmgPHxgar2nIbd+pT6s9YhXRhe8aqfngh/D9eFd6CDcZ5r7yCX/y2bZ960bk rKAEAAA==
-X-Change-Id: 20261012-rust-workqueue-658cd0fbe770
+References: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
 X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5452; i=aliceryhl@google.com;
- h=from:subject:message-id; bh=WKYUGdLjLhZ+Tc3cpjp0pZYpKJHJYvozfOiYr2NMlBA=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrG/o7MnxqoGpCQnGE3Y+vecHB1Ze3iCd5khm6Z
- Me3TH014peJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxv6OwAKCRAEWL7uWMY5
- RksWD/422kyzOM6/TWubIfuG6YwREQ2WL1JB+64Zt2t5HkXmNe0BIfIr6EAa/6H6yqCvj0UvOxn
- VAu3k9wRu/2YxJrhRGSJm22meMpUWyGcUWSNiOuyPX8nNAsm9G03U0WeIpxCWqS3wQ3KUoAvs0o
- Q3WzitGK9kysQ7x28azPuVsQhdYQ1If5tHZhmvNINz6gQM81WIMaXvDSuqKp5LduGSnqjWRnzI3
- w8egbOY8rCc+B3xpbBqEm+kj7G4KFi8zU6ooA/aYwfGloQw07hDD/HE2ATENEAcAW3poRJENiSt
- /gc/V/QS6na5m4erP/QywzmFx/rNvRKBV2J3VPz9Yutf0lf3BsSF7NdoZd0en6SM1ETYF9rZtQ1
- MyO6YgEKhdVkdrFMey5sJgXFvkMf3I7mXWdCV/VyfD4Qwze5XjULuVLKoOsMhLVChE5iehfIbi1
- BXLKMtaewA+4MKIKfkff803zU4Zg+U5jsYMe/7dJkKMJS568sqcgEI6g8Zj3Qi2RhSwKf9Ezae9
- 4jkZsr17cewyEB2uVIPlbsBWm9i2D1ZzWmcZA8BrONIAteA8GPoKGtTKoTbkM3tkwhK/qtXQjTU
- +UQvvfw7bhfZNf+p/Bhw+pdVcbbfbsP26jZw+fxgAHs33lLQ0c08igtTnXgRuyXx2v3b8p/m8BD mT/Em/v6fSRAtZQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3445; i=aliceryhl@google.com;
+ h=from:subject:message-id; bh=2ViV5fEwYdkmm9k8nMitSAL1rIl02wzJzndAVhvNkiM=;
+ b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrG/pAWBmnY9htmJNC7yT601Qobo3FDSMKNa/kR
+ Ep8BJnayLKJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxv6QAAKCRAEWL7uWMY5
+ RnTzD/9wtlaf/z+2Uzofv3TMfhUvI1dbTi0MT7HtVv1jplhQAv4eP//27B4zdAt+wfYY3U01Ura
+ 6Vg3EI7lMaC/eIPjHx8H3GpvvG7fsNKKJvBsWvcze78gA+aignIWrFxXHReaKR/ZUJx6lYhnJTb
+ nzbKUzOEK/ghz0gV43iapojde5DgQ54HAx41LIB27ozRPiYXOtKVfliCtILTpjP7rQlhu+kVq90
+ x9jF0DQTHLUZ6o4uIKTKd9PFbyzcnaWUBFljqceDhZxHnJyy94Y4XeokejiHit1rc7i5KWD7tK5
+ 5E+0bgTBFFrO1hxjejTOh/ikZpQB+ULAiPH4RBeiDXF1XoKJRbvUHbwCPVONsDRRWLkIqXa/Rbu
+ AqsZDofMFSfsZCgkbPuCEHpbAFyRirDLx3SFUGOfBWqcP1FpbZRhk8T3a0plYxE4ouR/dPXnFnQ
+ Kn0YF0yhKz4rn0zGMo7Qj99ApoWcF+hbKftgrVL557EvKTBSXsx+31aQYmK8MsnAHYCnO2aceds
+ 0BGRDU7Hn0aRmlAbGR8y7FX6HN/lOUnF8ZGs/8aSKju6mK2me5gi1Se/z6fDbyAPihyRckHtpnm
+ /DWjAzIhO8IyY5ctfLjrh0aEvYnK70tDZZnQbMBf1S+fnIbCvisfC72Ytf5VVz7qDoAD3OpLqyt fkiOR8HDvdKaf2Q==
 X-Mailer: b4 0.14.3
-Message-ID: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
-Subject: [PATCH v5 0/5] workqueue: OwnedQueue and ScopedWork
+Message-ID: <20261211-rust-workqueue-v5-1-c9f03cb01d5b@google.com>
+Subject: [PATCH v5 1/5] rust: workqueue: support stack-allocated work items
 From: Alice Ryhl <aliceryhl@google.com>
 To: Tejun Heo <tj@kernel.org>, Lai Jiangshan <jiangshanlai@gmail.com>, 
 	Danilo Krummrich <dakr@kernel.org>
@@ -109,115 +107,96 @@ Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <ga
 	Alexandre Courbot <acourbot@nvidia.com>, "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, 
 	John Hubbard <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
-	Alice Ryhl <aliceryhl@google.com>, stable@vger.kernel.org
+	Alice Ryhl <aliceryhl@google.com>
 Content-Type: text/plain; charset="utf-8"
 
-This series extends the Rust workqueue bindings with the ability to create
-custom workqueues (OwnedQueue), and introduces ScopedWork, a work item
-type that cancels synchronously on drop, allowing drivers to use
-workqueues with lifetime-bound data.
+Pass `object_is_on_stack(work)` to `__init_work()` in
+`rust_helper_init_work_with_key()` instead of taking an explicit
+`onstack` parameter, and call `destroy_work_on_stack()` when `Work` is
+dropped. This ensures `CONFIG_DEBUG_OBJECTS_WORK` properly tracks and
+cleans up stack-allocated work items without requiring separate
+constructors.
 
-This is a continuation of Danilo's v2 [4], which picked up my earlier
-series [1] and Onur's ScopedQueue work [2].
-
-Patch 1/6 of v2, "rust: workqueue: replace deprecated system_wq with
-system_{percpu,dfl}_wq", is a fix that was sent separately [3] and
-landed upstream in v7.4-rc1. The ordered workqueue cancellation fix
-series [5] also landed upstream in v7.4-rc6.
-
-[1] https://lore.kernel.org/all/20260312-create-workqueue-v4-0-ea39c351c38f@google.com
-[2] https://lore.kernel.org/all/20260617144645.253444-1-work@onurozkan.dev
-[3] https://lore.kernel.org/all/20261014-rust-workqueue-system-fix-v2-1-c018b8f870f9@google.com
-[4] https://lore.kernel.org/all/20260807165252.3849875-1-dakr@kernel.org
-[5] https://lore.kernel.org/r/20261118-ordered-wq-cancel-v1-0-916e01f9affe@google.com
-
+Fixes: 7324b88975c5 ("rust: workqueue: add helper for defining work_struct fields")
+Reviewed-by: Gary Guo <gary@garyguo.net>
 Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 ---
-Changes in v5:
-  - Rebase on v7.4-rc6 (which includes the ordered workqueue cancellation
-    fix [5])
-  - Patch 1: Guard __init_work(work, object_is_on_stack(work)) with
-    IS_ENABLED(CONFIG_DEBUG_OBJECTS_WORK) and guard destroy_work_on_stack()
-    calls with #[cfg(CONFIG_DEBUG_OBJECTS_WORK)], dropping
-    rust_helper_destroy_work_on_stack()
-  - Patch 4: Annotate rust_helper_alloc_workqueue() with __printf(1, 0) to
-    fix -Wmissing-format-attribute warning reported by kernel test robot
-  - Patch 5: Replace the 'wq lifetime on ScopedWork<'wq, T> with a raw
-    *const Queue pointer and take &Queue in ScopedWork::enqueue(), checking
-    pointer equality with warn_on!() (removing ScopedWork::queue() and the
-    drop-order requirement between ScopedWork and OwnedQueue)
-  - Pick up Reviewed-by tags from Gary Guo on patches 1, 3, and 4
-  - Link to v4: https://lore.kernel.org/r/20261119-rust-workqueue-v4-0-707c68994940@google.com
+ rust/helpers/workqueue.c |  5 +++--
+ rust/kernel/workqueue.rs | 17 ++++++++++++++---
+ 2 files changed, 17 insertions(+), 5 deletions(-)
 
-Changes in v4:
-  - Rebase on v7.4-rc3
-  - ScopedWork: bind ScopedWork<'wq, T> to &'wq Queue at construction and
-    replace Queue::enqueue_scoped() with ScopedWork::enqueue() so a work
-    item cannot be migrated across workqueues
-  - Add patch to pass object_is_on_stack() in init_work_with_key() and
-    call destroy_work_on_stack() when Work is dropped
-  - ScopedWork: call destroy_work_on_stack() on drop for
-    CONFIG_DEBUG_OBJECTS_WORK support
-  - ScopedWork: initialize data before work_struct in ScopedWork::new() so
-    init_work_with_key() is not called if the data initializer fails
-  - ScopedWork: add INVARIANT comments in ScopedWork::new()
-  - ScopedWork: require Sync on ScopedWorkItem
-  - Add Queue::as_raw()
-  - Pick up Reviewed-by tag from Philipp
-  - Link to v3: https://lore.kernel.org/r/20261020-rust-workqueue-v3-0-ea7c74d02068@google.com
+diff --git a/rust/helpers/workqueue.c b/rust/helpers/workqueue.c
+index ce1c3a5b2150..c8ac65a2aa06 100644
+--- a/rust/helpers/workqueue.c
++++ b/rust/helpers/workqueue.c
+@@ -1,14 +1,15 @@
+ // SPDX-License-Identifier: GPL-2.0
+ 
++#include <linux/sched/task_stack.h>
+ #include <linux/workqueue.h>
+ 
+ __rust_helper void rust_helper_init_work_with_key(struct work_struct *work,
+ 						  work_func_t func,
+-						  bool onstack,
+ 						  const char *name,
+ 						  struct lock_class_key *key)
+ {
+-	__init_work(work, onstack);
++	if (IS_ENABLED(CONFIG_DEBUG_OBJECTS_WORK))
++		__init_work(work, object_is_on_stack(work));
+ 	work->data = (atomic_long_t)WORK_DATA_INIT();
+ 	lockdep_init_map(&work->lockdep_map, name, key, 0);
+ 	INIT_LIST_HEAD(&work->entry);
+diff --git a/rust/kernel/workqueue.rs b/rust/kernel/workqueue.rs
+index a872f9fffb90..f7072dbbdf81 100644
+--- a/rust/kernel/workqueue.rs
++++ b/rust/kernel/workqueue.rs
+@@ -481,7 +481,7 @@ pub trait WorkItem<const ID: u64 = 0> {
+ /// This is a helper type used to associate a `work_struct` with the [`WorkItem`] that uses it.
+ ///
+ /// [`run`]: WorkItemPointer::run
+-#[pin_data]
++#[pin_data(PinnedDrop)]
+ #[repr(transparent)]
+ pub struct Work<T: ?Sized, const ID: u64 = 0> {
+     #[pin]
+@@ -513,7 +513,6 @@ pub fn new(name: &'static CStr, key: Pin<&'static LockClassKey>) -> impl PinInit
+                     bindings::init_work_with_key(
+                         slot,
+                         Some(T::Pointer::run),
+-                        false,
+                         name.as_char_ptr(),
+                         key.as_ptr(),
+                     )
+@@ -539,6 +538,19 @@ pub unsafe fn raw_get(ptr: *const Self) -> *mut bindings::work_struct {
+     }
+ }
+ 
++#[pinned_drop]
++impl<T: ?Sized, const ID: u64> PinnedDrop for Work<T, ID> {
++    #[inline]
++    fn drop(self: Pin<&mut Self>) {
++        #[cfg(CONFIG_DEBUG_OBJECTS_WORK)]
++        // SAFETY: `self.work.get()` points to a valid `work_struct` initialized in `Work::new`,
++        // and the work item is not currently queued because `Self` is being dropped.
++        unsafe {
++            bindings::destroy_work_on_stack(self.work.get())
++        }
++    }
++}
++
+ /// Declares that a type contains a [`Work<T, ID>`].
+ ///
+ /// The intended way of using this trait is via the [`impl_has_work!`] macro. You can use the macro
+@@ -686,7 +698,6 @@ pub fn new(
+                     bindings::init_work_with_key(
+                         core::ptr::addr_of_mut!((*slot).work),
+                         Some(T::Pointer::run),
+-                        false,
+                         work_name.as_char_ptr(),
+                         work_key.as_ptr(),
+                     )
 
-Changes in v3:
-  - Rebase on v7.3-rc7
-  - Split out the system_wq patch and send it separately as a fix [3];
-    this series no longer depends on it
-  - Drop ScopedQueue: with the ScopedWork changes below it is no longer
-    needed to enqueue non-'static work items, and it has no other user
-  - ScopedWork: make ScopedWork::new() unsafe instead of
-    Queue::enqueue_scoped(), which is now a safe method accepting
-    &ScopedWork<T> on any queue
-  - ScopedWork: drop the WorkItem/WorkItemPointer/HasWork impls and the
-    public ScopedWorkRef type; embed the work_struct directly with a
-    dedicated callback, and keep the Opaque-wrapped payload private
-  - ScopedWork: drop T on drop (Opaque does not run destructors)
-  - ScopedWork: propagate the initializer's error type from new()
-  - Builder: new_power_efficient() uses WQ_PERCPU | WQ_POWER_EFFICIENT;
-    remove the now pointless percpu() modifier
-  - Pick up Reviewed-by tags from Daniel
-  - Link to v2: https://lore.kernel.org/all/20260807165252.3849875-1-dakr@kernel.org
-
-Changes in v2:
-  - Merge scoped_work.rs and scoped_queue.rs into scoped.rs
-  - Introduce ScopedWorkRef<T> and wrap it in Opaque inside ScopedWork to avoid
-    &mut aliasing in drop
-  - Pass &ScopedWorkRef<Self> to ScopedWorkItem::run to enable self-re-enqueue
-  - Add Deref<Target = Queue> for ScopedQueue; remove duplicate enqueue_scoped()
-  - Add Send + Sync for OwnedQueue
-  - Fix stale workqueue::system() references in docs
-  - Drop Work::cancel_work_sync()
-  - Make sysfs() available on ordered workqueues
-  - Add #[inline] annotations throughout
-
----
-Alice Ryhl (4):
-      rust: workqueue: support stack-allocated work items
-      rust: workqueue: restrict delayed work to global wqs
-      rust: workqueue: create workqueue subdirectory
-      rust: workqueue: add creation of workqueues
-
-Danilo Krummrich (1):
-      rust: workqueue: add ScopedWork for non-'static work items
-
- MAINTAINERS                                    |   1 +
- rust/helpers/workqueue.c                       |  12 +-
- rust/kernel/workqueue/builder.rs               | 370 +++++++++++++++++++++
- rust/kernel/{workqueue.rs => workqueue/mod.rs} |  90 +++++-
- rust/kernel/workqueue/scoped.rs                | 429 +++++++++++++++++++++++++
- 5 files changed, 893 insertions(+), 9 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261012-rust-workqueue-658cd0fbe770
-
-Best regards,
 -- 
-Alice Ryhl <aliceryhl@google.com>
+2.56.1.987.g2ec0ab4260-goog
 
