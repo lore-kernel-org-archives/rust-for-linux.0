@@ -1,79 +1,152 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797004070;
-	b=IYCk6/1l9R0ix/jqc9LhdNPR1YcnzTmf3MQ6N+FMGTmnaaMT65TkGlMzyKXhA2vF7qNX
-	 8z8Xmnczx/pCcc9BxfY+TWC/WfFUjRYpvCAEAycWqWqtYn34bG8JLsKr8FWYA/25CD0B3
-	 ngKUtq7ofD0rZusmfUWyKIcyHUYVobiPT+wnnW1GyX3iOwu5ja20m8b96IizSncCa6lRy
-	 WGpudjabBH0yaPiiD0w49+zyyG+yW6tNe5M3v1aWDULUP7YRrPlvqalVLfLmjP/7Z6v1H
-	 Qd4J2v7U7+MSNXIhMCXvegBRkWVdj4BHvXFkc8pPvhZ5jZvtXsA67dGMrM9y/zhbFuQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004070;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Yyw10pI/nHNwSk24hiCrN8fQgj9t0kexxkj37zrVwGs=;
-	b=BZR5V0DFsrIlJEBj5fPkPA0PsEQihYQ2DxEAOilbSUZFj5sX6O8g6W1w2M4W6whAwSsn
-	 r5FpwRCSm5vbnqnXcx5GxRTyANpdAGsnKRDGOSVD8U3HUi/G3Z83sXJ1T6fq++TpQ7Uj3
-	 /uZZZh3pjBQ5aKUlf0WuHbu8kyXZoVRWmof3ZZCH2TU2k8xyCQonO1c9sEhR7BVh+myQg
-	 WsSv8SMkkYn8uFUMSMTPLvbpWQUKZ9MXUxuqCXA7YeuYb+bSrGkBT1pUsCiFsy5JVzMRc
-	 Q05x8vOl/X091x2Zj3OMzJgXpwSb6zuq6dAuipJDGmXXpJskRp1tu3gJZXnoBgEx9tA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l30OsVBA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=40.107.130.70
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797005324;
+	b=GVszLnlAzequ1D5BvagJalxTY5b4dizjsG3rvxkWQxhN0JH1bkH48kxvkdkIHswdsLnb
+	 y+i7OgVpeYWuO8SxREbDyoBHsPcNQzsgvgsgvp/HlyRs0mC7+RI+GMJzSqAA9m72AQxOA
+	 I+fHetL7/4sYa+xwXSTUsC41U2eERVaBVSaZxp6lJzlGfumtyx3D+BaBTxwe2Q8vBvY4c
+	 ZjEgjniyxF4I4HCRkkvLlbQve10ZyA2+Eny3/FJGDpIA908bqqA0NFj4a3dzW6tsWbnr0
+	 m6oi+mwz24jt+RgyoFYnneARTbjnSQKCWP16ty2BJHUbGkmD7NhFSyl6AQYXW2YKgCg==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005324;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 DKIM-Signature:Authentication-Results-Original:Received:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 x-checkrecipientrouted:NoDisclaimer:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=JNnl3xTqtlACxrexfJY9ZePb0o1ejO7jUwZIg8wjmOA=;
+	b=fHAULjGdCPHAF5JZmnGCn6iEBgkb8wRZ8hRRgnqz/QwQDZYn4DzsRhzmqcfwqDFSsYOr
+	 N8p7pKvJ4++rh7WXL80DAMf2WguKTWUNQgNafxd9IPZGHT46GM5HfNFyuJUBL+D6NVGHP
+	 KWCG6wI7QlBGhln3a3BnmhqF8aNbb/lWA1jrbdfTRo87Wbj3t9hyeMdHM7XL0eVCwYy8T
+	 UqWLdjWVp9qZCl4Hk8ZIGmgUW8+LQzgUphLrsw0ImXjgLsXJwJbcR7+CDUg6Cv213Pud/
+	 lHOZkiZP8ch8ZW6cCBOgOF1ALtoU17gEgKuU8uxOG0y+CqmX1BNULZY34sbIfdeiDkw==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b="cHUh//kW";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b="cHUh//kW";
+	arc=pass header.oldest-pass=2 smtp.remote-ip=40.107.130.70
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011070.outbound.protection.outlook.com [40.107.130.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 242B0606A31A;
-	Fri, 11 Dec 2026 15:47:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A00D606A325;
+	Fri, 11 Dec 2026 16:08:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A00D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l30OsVBA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797004070;
-	b=PTemmhaj0z4AxNikx5LLyhGc+vKQ9YfvNlKCDPR2W/PXx5iEfuTXpbzzngVexBknEF4c
-	 shi8KmEu988Qa08AR49GtoTzkosHoKrEqt75vw3nhEnDA2sVHHsAklILqZZlC4mMEtPBs
-	 k74V4Lm4P0cz1hx2Zrxk8/a6aEoGs7NUQqXr0Kv0v46Ha2MzDVI5bnETWejM1lMg7uDVJ
-	 TSRQyknYhXcdx0MZhIjFXGAr0C1QqidwuTkqHe2lWa90ghHiLpsklQUeopUuncynCmm5p
-	 KohrtfbIpfnKePZ8Y06AO73laV1B9c0HBU8MRbgmHwWsfQIKRrwY+Vkx8LDt+nSAx9g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797004070;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Yyw10pI/nHNwSk24hiCrN8fQgj9t0kexxkj37zrVwGs=;
-	b=uqSRGZTcSRIJxt5LE1CHuUlqW6kKnbNiLLuLnPdE92lUdmY/IeWPNhkBRp7iT/Oi0lro
-	 A32d0M9OSVzq7xj6u2damx2AzkM1lsdm8UF1qB69Yng4ROkNyozz46VYL/gHsqv+oGm8v
-	 xxhlPHTTybtS8GVfII3pRw7RqkwJ1zRjnbCxZKiMEhWRmXQpovh5EFtjUaAqTujTUBAfO
-	 H4gBv5mzhGuA1WBigjXYA/U1vPDOdiUMn7V54QUkobZv06S2F+SXHQE68ER9NTVBdlwqz
-	 IqrkhSlQt2i9ejk0MeTfVElCTk6JMnNsL0zfsbiw6/wF691OXXQCUS7aSeJkC3cZ1WQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4E2EF1F01562;
-	Fri, 11 Dec 2026 15:47:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797004069;
-	bh=Yyw10pI/nHNwSk24hiCrN8fQgj9t0kexxkj37zrVwGs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=l30OsVBAbQi3cdSuVCoOm/kfW0rpsFjPw0VJpyY4aA8LL01OcHfS637dvr9heQuC6
-	 Iu+l7QJBhYmGBVrs+0IU5PZHJj1fOxfaGqA9kEkhHX8mH3Hjw6BSBArY2h+BL4Vf9C
-	 1iQV0TPjky5Qc81SWTIpWarl/9l9gOo661iRsly2SL+sn29LQUelJeNmdsIJRmG9Mk
-	 vvAWYk1/Nrwh4mijIuHbAe8WcEKQFkRejMZIwhkxIcM3WgmfBR81cbHCRwHwaN72um
-	 cLFTILBZdjMaJKKA+kgfHsnGxujjO7ssmjn/pOfvHyIUbrDUG83boXd0Ks29sov3Gf
-	 DGzmz/kzk1z5g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 98CBA4D85F;
-	Fri, 11 Dec 2026 15:47:48 +0000 (UTC)
-From: =?utf-8?q?Jessica_H=C3=B6ck_via_B4_Relay?= <devnull+thedirtypanda001.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 16:44:45 +0100
-Subject: [PATCH] rust: sync: aref: document SAFETY comments in
- ARef::into_raw doctest
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=cHUh//kW;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=cHUh//kW
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=vgLqFosAn3zyMv5bxUDhvy9JJVwoN20B4ZbnDMH9eMQF5ozFDhGagez72detdHz67ZDT/PGxTIEOkP657Pq1mKnV5sc5MnN0FIXcfM9yQS4uWUUGS6Pa1ny5xvnnwtlZXhVUiAueR6B2Fe+rpowIDrPtNah13X5f4t/7gh9wS11JMvUnuuUst8fC2HNx0eC1GNv2CcEYQvO8Shngpv4b7NgF18cL8NQ6JWCH8+Xmfk65xVEnofXmACt00eo73fItmpCzlrN7AHPmvpkBXhPcK6lMa5+rPtH8oHuaHiPs4N+VhCDIIA23SjoPhXoVOvcYBOa7YukSY+d3h5BR4xd/Vw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JNnl3xTqtlACxrexfJY9ZePb0o1ejO7jUwZIg8wjmOA=;
+ b=B1tuUfsnmQo7mr4ctcAT38FE2+yNE1b3AV8dtHMmEzyHcC43on6uWfJZBiJoEwnMv4sy+rae2jxKiLCrP2n29budC1XXEQb6lgTzje1uXxpeG5Txzhf9/DMe3yCbQeGAZOQ0vwUWu0v2lyt+k80A634mDROsy+azEQDEuYCwjMFZFsyQ65u6UIxdcu7SPi6yhgJwTSoEujf/SvPbPD+28vG1sTGMsspAtngY/oMQN3rlbdNkdZAX4F1loo9b1jEFYZi6N2hFziQV6RdbPqIuig4Q2Z/dCrisUuGp+fjPRU+PPP10QQtolWIKrDHV8jPO+xzGjoh/KjA6tuRMUH1IHw==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=arm.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
+ dkim=pass (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JNnl3xTqtlACxrexfJY9ZePb0o1ejO7jUwZIg8wjmOA=;
+ b=cHUh//kWvP+WT2uRN6TUVkxe33blGeDi7Gs4Wt8KV3TGSVcHZfzQ7A15ErFIVxYdDqeEqBlrngsIOvllh3khdP4v81W55mEnRJGtOG6Q0+vylgbQLAB8p3fRYzZgMqDO/31wQg+eFdNDWDrUQJk1CiQqzY+BqPM9O8itibFGpPM=
+Received: from DB9PR01CA0014.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:1d8::19) by DU0PR08MB8424.eurprd08.prod.outlook.com
+ (2603:10a6:10:404::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 16:08:34 +0000
+Received: from DB1PEPF000509FC.eurprd03.prod.outlook.com
+ (2603:10a6:10:1d8:cafe::77) by DB9PR01CA0014.outlook.office365.com
+ (2603:10a6:10:1d8::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 11 Dec 2026 16:08:33 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ DB1PEPF000509FC.mail.protection.outlook.com (10.167.242.38) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 11 Dec 2026 16:08:33 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Y/hVBLFXEVYKPZpHUAAAwZOxQW9w1c9gYKIk0Vxz/EJAxxulx8wKvxxLDaeZ5AcAuK6Kt9thl/jPNQdOLwYfZFRmbPv/AHNrIaYVcdVfMc8AK1TFgCKA5DSwU/7OTY5DZvNhFRMQWrSV3V18cYIVETCjpGzDGEGvkvHcIteBGd8ujOr207xeMarWlPsqG7l6IZ8AnXIb44B+gQOjba7ZjBMPgBYQCh8WuGO8BVmx5SSmyZe9euAVZlBwZ8D0qC5TvEY3AhigR8zR7UX2cyyhqbdChNAb2mopX0aTeGxouS1QALB3d2ZglKaGbNFMB42a6+tnQcE2hFZRv+ZJDnE70w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JNnl3xTqtlACxrexfJY9ZePb0o1ejO7jUwZIg8wjmOA=;
+ b=KGOGl/E+K3CGL0AyRNtACPG4oubtQJ1D+9bIGGEOP5hfYLaT7FgV+wzozKVhbpNgXLeQHST+A+FzbQ1x5T/j/0JJF7qWlzLLc6vnpZi0NLTq0/wJpFfwRc3t2ix5Ygqxyk8peWN+3+RUo6Ekzfn2/uUG7k8qrmNzUsoBDCtsb7NX1E/lzriSNU9msg0gaNYl7JISi9jyBpuBD+Z9VI3aIgAiELzu/rX8vomccfwgD4V5f6IyxPXf3VSWafxr6vwrV0oTfakgWiG8jiqTw/IZWlVge6XL95W/+S+SUudZd3HVEidcaAeAXpWOsu9zQ4CVjkx4kZGKLzmfHhs2xMZpCA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JNnl3xTqtlACxrexfJY9ZePb0o1ejO7jUwZIg8wjmOA=;
+ b=cHUh//kWvP+WT2uRN6TUVkxe33blGeDi7Gs4Wt8KV3TGSVcHZfzQ7A15ErFIVxYdDqeEqBlrngsIOvllh3khdP4v81W55mEnRJGtOG6Q0+vylgbQLAB8p3fRYzZgMqDO/31wQg+eFdNDWDrUQJk1CiQqzY+BqPM9O8itibFGpPM=
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+Received: from MMZPR08MB669593.eurprd08.prod.outlook.com (2603:10a6:190:53::6)
+ by AS8PR08MB6629.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 16:07:47 +0000
+Received: from MMZPR08MB669593.eurprd08.prod.outlook.com
+ ([fe80::f3ef:efa8:e69:8b28]) by MMZPR08MB669593.eurprd08.prod.outlook.com
+ ([fe80::f3ef:efa8:e69:8b28%7]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 16:07:47 +0000
+From: Karunika Choo <karunika.choo@arm.com>
+To: dri-devel@lists.freedesktop.org
+Cc: nd@arm.com,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Steven Price <steven.price@arm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	linux-kernel@vger.kernel.org,
+	Akash Goel <akash.goel@arm.com>,
+	Lukas Zapolskas <lukas.zapolskas@arm.com>,
+	Chris Diamand <chris.diamand@arm.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	rust-for-linux@vger.kernel.org
+Subject: [PATCH v1 13/13] drm/panthor: Report max partition core counts to access windows
+Date: Fri, 11 Dec 2026 16:06:35 +0000
+Message-ID: <20261211160642.652431-14-karunika.choo@arm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211160642.652431-1-karunika.choo@arm.com>
+References: <20261211160642.652431-1-karunika.choo@arm.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: PR1P264CA0110.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:102:2cf::16) To MMZPR08MB669593.eurprd08.prod.outlook.com
+ (2603:10a6:190:53::6)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -83,81 +156,309 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-my-rust-work-v1-1-7e4f5a6a0f6e@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAGwaHGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0ND3dxK3aLS4hLd8vyibF0zi0Rjs5Rkc6NUE1MloJaCotS0zAqwcdG
- xEH5xaVJWanIJyAyl2loAyS6M4HAAAAA=
-X-Change-ID: 20261211-my-rust-work-68a36dc72e45
-To: Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- Alice Ryhl <aliceryhl@google.com>, Lyude Paul <lyude@redhat.com>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Miguel Ojeda <ojeda@kernel.org>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
- =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797004067; l=1710;
- i=thedirtypanda001@gmail.com; h=from:subject:message-id;
- bh=HJ40bGsuh+0Vs7XZbVJVEmFweZOVI8Rd4ATsA3SlX9Y=;
- b=dAoJp4xy8KJ6xIpEEcoc9xvC8t2a7IfvkcCroUa9BPi1gfIu1vLrosObLE1opOQrioW4rmdge
- 9uBqaTcdBF8BwN34w15bopwVV7VlNZzhS48XHsVfFjoWtr0BVJJET01
-X-Developer-Key: i=thedirtypanda001@gmail.com; a=ed25519;
- pk=r3RWSQDcZ1ZPSZzOZaryoWMxxfJPBDViV6zfaRNeO6Q=
-X-Endpoint-Received: by B4 Relay for thedirtypanda001@gmail.com/default
- with auth_id=1840
-X-Original-From: =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
-Reply-To: thedirtypanda001@gmail.com
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic:
+	MMZPR08MB669593:EE_|AS8PR08MB6629:EE_|DB1PEPF000509FC:EE_|DU0PR08MB8424:EE_
+client-request-id: 0da61e1b-b60d-4dbd-9448-e0e0ac4738ec
+request-id: dec30738-3820-46f9-3355-08df57a0e5db
+X-MS-Office365-Filtering-Correlation-Id: d476c37d-8018-4841-fcea-08df57a1015d
+X-LD-Processed: f34e5979-57d9-4aaa-ad4d-b122a662184d,ExtAddr,ExtAddr
+x-checkrecipientrouted: true
+NoDisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|376014|1800799024|7416014|366016|23010399003|11063799006|6133799003|18002099003|22082099003|3023799007|10067099003|261021123027099003|56012099006|261028144727099003|261021121427099003|261026121527099003|261102123227099003|261026140227099003|261022105027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info-Original:
+ tNhLvwgBJWsYkpTnZIt9i6xl+qCxDFiJWqx2lo1RUH0TALpL7c72RJ4chfc3bAtvaFGeYBBZoFjkVouHFlQBtUfGWGn0Sf9FHxGhPqm3kvqCH0x9GKrQwUL3wwqVdx+MLpD+Insrw1IQEvdHRnPi3wAZy8OlFq61YN4fjaTzPDiTbJj5jEvSPN0ocnq7fpkWG8kiMvGT+bOY8IC4H0DjMBhCDcy2tBcdphqauC1ylHyzxQCJT8dbwvJihQWJMyxyKChZknwTzCWKsDsEmczprLqvuIN7qkrQDtQD6qXb81/0+jzgB+xTa3c11zw09UtzThSBI5YU/31fZEVxUFICBOtNbbzT4tbmEtyDYOqIUkwgtkxlH5P4d58XvojAKGo59NcWIRFwoEiWL7ET4XZ5n+wWFAEiiIpJ38MOoYGKo7e8k7WylHBsIzi9bACc3jVkTIdLp4pQfHGkYHakJWHMGUBzVQp3MMq4K57sEKnbimbLwcPeWRggEBftoqE63wHehpVusXBCVrX08EGWaR7/IB9Ut6IV7KoVQUbbZS5DwCU9y80dUUv1/2n5tSP3Ahc+0pHFXTlCo85Dw7WyVlP77wsSqKsYgo/IFCarnNMisKsqr2tF0zpvxN2yxVNbALcPCLDEXFMjsU4sWoT/LBc8BOzNY8XdlLjgc4eVI0HY8kA=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(366016)(23010399003)(11063799006)(6133799003)(18002099003)(22082099003)(3023799007)(10067099003)(261021123027099003)(56012099006)(261028144727099003)(261021121427099003)(261026121527099003)(261102123227099003)(261026140227099003)(261022105027099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-Exchange-RoutingPolicyChecked:
+ SanmAv5wwhgvKJBuOaFcd5osHCH/7GyU/Mh8kvlLtWS5S3dDyEv/7s2sqkoDYIUoqbWk//vZGywxOU03JozIxT9IgL1yBcoKdvcy57FIdGfP9WJGpXR7qe10zbxIhtmLMgJgfsgZdlAm6jWKKtlsg8iAAQ7qP/z+UDLXm+C+/17EDci7s5d16EBxG5Wbfjqb4wLQp2fF2UAvMrOFcbnB7xGmQ3iwEzA2r7UBoRxBVnipV5PqjbvblfyoHH+F1D5p7beTEQKU8eblGCzbAawgBeSGU2jaY6P8XAmsgcvYJOluix89rS4NUFjbHTV9tt1fk4DkopszIytb/vthMnOi9A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR08MB6629
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ DB1PEPF000509FC.eurprd03.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	dec30738-3820-46f9-3355-08df57a0e5db
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|7416014|35042699022|1800799024|376014|14060799003|82310400026|22082099003|261022105027099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|10067099003|261026140227099003|261028144727099003|261026121527099003|56012099006|18002099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	M6F5Z8U9Ob9CxlSWStE6+RLtC1omkH91BagJ6kCKTTKlt16gV1lgq4VUFo5QaxFakYQP9LnwguykPJXNp4rD/cA3snD/vgccY9a4MPxed93+x3fXMPlyGvfEog7QeleOQo7rJK8e5MYAz6HqrDNvvFfvacVTHPxzZFUJARHcdImXsE3cXoDzMmIQ/w/+gDfWkJ3TciuMXRuhhPcZW89JiOcL4u1Qm2Vi0hQbRDQ6x0F+pjtcqAdWRdGErKf1rsaB0OSi1CDUOgT8VL1gLv4T3Cd7uFrLUmVB43cBZxtJ1VScz15ry/GLldYWAclmtpcVuP7fD8m1uzbx9IbnFD7e4LhdXLHMqiPzIrwstMKYToOwBOSqOdCEpwsJtPU5/qRCX2tx5Qt4OUqps2MYcw/wk8BtXdoADiRhDHz9M+m2dV7OegnhhB3VIJqGi+FDuwuwnHPal2AWGGkvB0L1Av/0D96uO4Zy33GnValbC7vfZMJbvbH2nmKOLrEOlZ+WtrUqDLxSGcvyzOWxWcRONY5DRe4r/LtM64q7MPdrzMt3iHLkXR8zfL0ucntnvmq5WIBwJHkEmXPNA7jwpmQr51KeHAb1G4vsC+MdEWtmWxhRtt06U/YTNJky2h+PUZHW54IfnpCLUqQppRMV6nVtElarTvEvIgpsAmGFdya2y/jiZU9Hjly6pi0LMFH4Aqev9lD2F9RrHwZ0iykgZmguhVVOVQ==
+X-Forefront-Antispam-Report:
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(7416014)(35042699022)(1800799024)(376014)(14060799003)(82310400026)(22082099003)(261022105027099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(10067099003)(261026140227099003)(261028144727099003)(261026121527099003)(56012099006)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	X4uO/9T4ummslzxo3l/ShHOLdxOr58EOngjfc1j2zVFtr5w5YUs7mB+sOYnzcGYCp3QIghfID3veS1M1XLE01tK/P55/N0ekun/24PtJyjdS1F9jjCbz21XzbFpk9Cglxj6kQEPuoKP11OWYvgyr6iO5O5cSNKpw6/rvbspCdWsVGZ6l1OUsskOXIA1CFyWfSUvkIKVZxvvuPEXb0jsbT5ImPCyy/3kuGvs9sdCwIVYE6Pa7kvurNch+UW0nq+t86KA4txEU96AQnGq+N4sgdz6cd3oEjXSwFJoU23gVYm4vrV+vwY3PFCOjth2OUoDoDhMx3sBgcWwvPuLNay6TR93X7XavjmHwDPxvtio3PKxfPv8lPWTe4czJuruFUvF2nlVb/RPoJjQ99hLDF1r5JInbIxiJfWJsNePqkw9YugIHwgEu6OsW76WYA29Vtcoh
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 16:08:33.3104
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d476c37d-8018-4841-fcea-08df57a1015d
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DB1PEPF000509FC.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR08MB8424
 
-From: Jessica Höck <thedirtypanda001@gmail.com>
+Partitioned GPUs need to advertise the maximum shader and NX core counts
+available to a VM, based on the contiguous slice ranges assigned to the
+resource group.
 
-Replace the placeholder `// SAFETY: TODO.` comments in the
-`ARef::into_raw` doctest with explicit safety justifications explaining
-the zero-sized type and lifetime invariants of `Empty`.
+Extend the arbiter messaging protocol to v3 with max shader and NX count
+fields in the init message. Compute the counts from the resource group's
+assigned slice mask and per-slice core counts, encode them on the
+arbiter side, and decode them on the access-window side into the GPU
+info exposed to userspace.
 
-Signed-off-by: Jessica Höck <thedirtypanda001@gmail.com>
+Signed-off-by: Karunika Choo <karunika.choo@arm.com>
 ---
- rust/kernel/sync/aref.rs | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../arbitration/panthor_arbitration_sysfs.c   |  6 ++-
+ .../arbitration/panthor_resource_group.c      | 50 +++++++++++++++++++
+ drivers/gpu/drm/panthor/panthor_am_discover.h |  1 +
+ drivers/gpu/drm/panthor/panthor_am_msg.h      | 11 +++-
+ drivers/gpu/drm/panthor/panthor_aw.c          |  5 ++
+ drivers/gpu/drm/panthor/panthor_drv.c         |  3 +-
+ drivers/gpu/drm/panthor/panthor_hw.h          |  7 +++
+ include/uapi/drm/panthor_drm.h                | 12 +++++
+ 8 files changed, 91 insertions(+), 4 deletions(-)
 
-diff --git a/rust/kernel/sync/aref.rs b/rust/kernel/sync/aref.rs
-index 9983ee085..7637fe721 100644
---- a/rust/kernel/sync/aref.rs
-+++ b/rust/kernel/sync/aref.rs
-@@ -129,7 +129,8 @@ pub unsafe fn from_raw(ptr: NonNull<T>) -> Self {
-     ///
-     /// struct Empty {}
-     ///
--    /// # // SAFETY: TODO.
-+    /// # // SAFETY: `Empty` is a zero-sized type with no destructor, and in this example the
-+    /// # // instance outlives all `ARef<Empty>` references to it.
-     /// unsafe impl AlwaysRefCounted for Empty {
-     ///     fn inc_ref(&self) {}
-     ///     unsafe fn dec_ref(_obj: NonNull<Self>) {}
-@@ -137,7 +138,9 @@ pub unsafe fn from_raw(ptr: NonNull<T>) -> Self {
-     ///
-     /// let mut data = Empty {};
-     /// let ptr = NonNull::<Empty>::new(&mut data).unwrap();
--    /// # // SAFETY: TODO.
-+    /// # // SAFETY: `ptr` points to a valid `Empty` instance (whose refcount operations are
-+    /// # // no-ops), and `data` is not accessed directly until ownership is reclaimed via
-+    /// # // `into_raw`.
-     /// let data_ref: ARef<Empty> = unsafe { ARef::from_raw(ptr) };
-     /// let raw_ptr: NonNull<Empty> = ARef::into_raw(data_ref);
-     ///
-
----
-base-commit: 47af928073f8a29c20925e6a78beabc5b654724e
-change-id: 20261211-my-rust-work-68a36dc72e45
-
-Best regards,
---  
-Jessica Höck <thedirtypanda001@gmail.com>
-
+diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sysfs.c b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sysfs.c
+index f03ed8ae2d89..8a36b7133e2e 100644
+--- a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sysfs.c
++++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sysfs.c
+@@ -53,7 +53,8 @@ static ssize_t shader_count_show(struct kobject *kobj,
+ 	if (ret)
+ 		return ret;
+ 
+-	count = AM_SLICE_CORES_GET(mask, slice->id);
++	count = min_t(u8, AM_SLICE_CORES_GET(mask, slice->id),
++		      AM_SLICE_MAX_CORES_PER_SLICE);
+ 
+ 	return sysfs_emit(buf, "%u\n", count);
+ }
+@@ -72,7 +73,8 @@ static ssize_t nx_count_show(struct kobject *kobj, struct kobj_attribute *attr,
+ 	if (ret)
+ 		return ret;
+ 
+-	count = AM_SLICE_CORES_GET(mask, slice->id);
++	count = min_t(u8, AM_SLICE_CORES_GET(mask, slice->id),
++		      AM_SLICE_MAX_CORES_PER_SLICE);
+ 
+ 	return sysfs_emit(buf, "%u\n", count);
+ }
+diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
+index 08223fb8b6cc..25fa5589880e 100644
+--- a/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
++++ b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
+@@ -37,6 +37,9 @@ struct rg_resource_info {
+ 	u32 am_slice_mask;
+ 	u32 am_partition_mask;
+ 	u32 am_aw_mask;
++
++	u8 max_sc_count;
++	u8 max_nx_count;
+ };
+ 
+ struct rg_aw_data {
+@@ -132,6 +135,14 @@ static void rg_send_init_msg(struct panthor_resource_group *rg, u8 aw_id,
+ {
+ 	u64 message = ARB_VM_INIT_MAKE(ack, version);
+ 
++	if (panthor_am_has_partitioning(&rg->am_info) &&
++	    version >= ARB_VM_PROTOCOL_V3) {
++		struct rg_resource_info *res = &rg->resource_info;
++
++		message |= AM_MSG_INIT_ENCODE_MAX(res->max_sc_count,
++						  res->max_nx_count);
++	}
++
+ 	rg_send_msg(rg, aw_id, message);
+ }
+ 
+@@ -307,14 +318,53 @@ void panthor_resource_group_term(struct panthor_arbitration *adev)
+ 	}
+ }
+ 
++static u8 rg_get_max_contiguous_count(struct panthor_resource_group *rg,
++				    u32 slice_mask, u64 slice_counts)
++{
++	u32 max_core_count = 0;
++	u32 current_core_count = 0;
++	u32 slice_idx;
++
++	for (slice_idx = 0; slice_idx < AM_ARB_MAX_SLICE_COUNT; slice_idx++) {
++		u32 ncores;
++
++		if (!(slice_mask & BIT(slice_idx))) {
++			max_core_count = max(max_core_count, current_core_count);
++			current_core_count = 0;
++
++			continue;
++		}
++
++		ncores = AM_SLICE_CORES_GET(slice_counts, slice_idx);
++		if (ncores > AM_SLICE_MAX_CORES_PER_SLICE) {
++			dev_warn(rg->dev,
++				 "%s: slice[%u] core count (%u) exceeds maximum, clamping to %u\n",
++				 rg->name, slice_idx, ncores, AM_SLICE_MAX_CORES_PER_SLICE);
++			ncores = AM_SLICE_MAX_CORES_PER_SLICE;
++		}
++
++		current_core_count += ncores;
++	}
++
++	return (u8)max(max_core_count, current_core_count);
++}
++
+ static void resource_group_resource_info_init(struct panthor_resource_group *rg)
+ {
+ 	struct rg_resource_info *res = &rg->resource_info;
+ 
+ 	if (panthor_am_has_partitioning(&rg->am_info)) {
++		u64 sc_count_mask = gpu_read64(rg->iomem, AM_SLICE_CORES);
++		u64 nx_count_mask = nx_per_slice;
++
+ 		res->am_slice_mask = gpu_read(rg->iomem, AM_SLICE_MASK);
+ 		res->am_partition_mask = gpu_read(rg->iomem, AM_PARTITION_MASK);
+ 		res->am_aw_mask = gpu_read(rg->iomem, AM_AW_MASK);
++
++		res->max_sc_count = rg_get_max_contiguous_count(
++			rg, res->am_slice_mask, sc_count_mask);
++		res->max_nx_count = rg_get_max_contiguous_count(
++			rg, res->am_slice_mask, nx_count_mask);
+ 	} else {
+ 		u8 aw_count = panthor_am_aw_count(&rg->am_info);
+ 
+diff --git a/drivers/gpu/drm/panthor/panthor_am_discover.h b/drivers/gpu/drm/panthor/panthor_am_discover.h
+index e60a6db5ae73..653e6a98a60c 100644
+--- a/drivers/gpu/drm/panthor/panthor_am_discover.h
++++ b/drivers/gpu/drm/panthor/panthor_am_discover.h
+@@ -20,6 +20,7 @@
+ #define   CORE_MASK_STRIDE_GET(x)		FIELD_GET(GENMASK(7, 0), x)
+ #define AM_SLICE_CORES				0x18
+ #define   AM_SLICE_CORES_GET(x, n)		(((u64)(x) >> ((n) * 8)) & 0xFF)
++#define   AM_SLICE_MAX_CORES_PER_SLICE		0x4
+ 
+ #define AM_MAX_RG_COUNT				4
+ #define AM_MAX_SLICE_COUNT			8
+diff --git a/drivers/gpu/drm/panthor/panthor_am_msg.h b/drivers/gpu/drm/panthor/panthor_am_msg.h
+index bc828e254517..de1642b427d8 100644
+--- a/drivers/gpu/drm/panthor/panthor_am_msg.h
++++ b/drivers/gpu/drm/panthor/panthor_am_msg.h
+@@ -15,9 +15,10 @@
+ /* Protocol versioning */
+ #define ARB_VM_PROTOCOL_V1			0x1
+ #define ARB_VM_PROTOCOL_V2			0x2
++#define ARB_VM_PROTOCOL_V3			0x3
+ 
+ #define AM_MSG_MIN_SUPPORTED_VERSION		ARB_VM_PROTOCOL_V2
+-#define AM_MSG_CURRENT_VERSION			ARB_VM_PROTOCOL_V2
++#define AM_MSG_CURRENT_VERSION			ARB_VM_PROTOCOL_V3
+ 
+ #define AM_INCOMING_MESSAGE0			0x0
+ #define AM_INCOMING_MESSAGE1			0x4
+@@ -37,6 +38,11 @@
+ #define AM_MSG_ACK_MASK				BIT(8)
+ #define AM_MSG_VERSION_MASK			GENMASK(15, 9)
+ 
++#define AM_MSG_MAX_SC_COUNT_MASK		GENMASK_U64(47, 32)
++#define AM_MSG_MAX_NX_COUNT_MASK		GENMASK_U64(63, 48)
++#define AM_MSG_MAX_SC_COUNT_GET(x)		FIELD_GET(AM_MSG_MAX_SC_COUNT_MASK, x)
++#define AM_MSG_MAX_NX_COUNT_GET(x)		FIELD_GET(AM_MSG_MAX_NX_COUNT_MASK, x)
++
+ #define AM_MSG_ID_GET(x)			FIELD_GET(AM_MSG_ID_MASK, x)
+ #define AM_MSG_ACK_GET(x)			FIELD_GET(AM_MSG_ACK_MASK, x)
+ #define AM_MSG_VERSION_GET(x)			FIELD_GET(AM_MSG_VERSION_MASK, x)
+@@ -47,6 +53,9 @@
+ #define ARB_VM_INIT_MAKE(_ack, _version)	AM_MSG_INIT_MAKE(ARB_VM_INIT, _ack, _version)
+ #define VM_ARB_INIT_MAKE(_ack, _version)	AM_MSG_INIT_MAKE(VM_ARB_INIT, _ack, _version)
+ 
++#define AM_MSG_INIT_ENCODE_MAX(_sc, _nx) \
++	(FIELD_PREP(AM_MSG_MAX_SC_COUNT_MASK, _sc) | FIELD_PREP(AM_MSG_MAX_NX_COUNT_MASK, _nx))
++
+ #define AM_MSG_DEFAULT_FIFO_SIZE		4
+ 
+ struct panthor_am_msg {
+diff --git a/drivers/gpu/drm/panthor/panthor_aw.c b/drivers/gpu/drm/panthor/panthor_aw.c
+index 7227be300647..93d8e96043b4 100644
+--- a/drivers/gpu/drm/panthor/panthor_aw.c
++++ b/drivers/gpu/drm/panthor/panthor_aw.c
+@@ -227,6 +227,11 @@ static void panthor_aw_handshake_handle(struct panthor_aw *aw, u64 message)
+ 			 "Msg protocol version less than minimum supported (%u < %u)",
+ 			 version, AM_MSG_MIN_SUPPORTED_VERSION);
+ 
++	if (!ret && panthor_hw_has_partitioning(ptdev) && version == ARB_VM_PROTOCOL_V3) {
++		ptdev->gpu_info.max_shader_count = AM_MSG_MAX_SC_COUNT_GET(message);
++		ptdev->gpu_info.max_nx_count = AM_MSG_MAX_NX_COUNT_GET(message);
++	}
++
+ 	if (!acked) {
+ 		u64 reply = VM_ARB_INIT_MAKE(1, reply_version);
+ 
+diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+index a26f2d087324..3e289f1c8625 100644
+--- a/drivers/gpu/drm/panthor/panthor_drv.c
++++ b/drivers/gpu/drm/panthor/panthor_drv.c
+@@ -1791,6 +1791,7 @@ static void panthor_debugfs_init(struct drm_minor *minor)
+  *       - adds DRM_PANTHOR_VM_BIND_OP_MAP_SPARSE flag
+  * - 1.10 - adds thread_num_active_granularity, gpu_rev_wide, l2_features_wide,
+  *          and gpu_id_wide to drm_panthor_gpu_info
++ * - 1.11 - adds max_shader_count and max_nx_count to drm_panthor_gpu_info
+  */
+ static const struct drm_driver panthor_drm_driver = {
+ 	.driver_features = DRIVER_RENDER | DRIVER_GEM | DRIVER_SYNCOBJ |
+@@ -1804,7 +1805,7 @@ static const struct drm_driver panthor_drm_driver = {
+ 	.name = "panthor",
+ 	.desc = "Panthor DRM driver",
+ 	.major = 1,
+-	.minor = 10,
++	.minor = 11,
+ 
+ 	.gem_prime_import_sg_table = panthor_gem_prime_import_sg_table,
+ 	.gem_prime_import = panthor_gem_prime_import,
+diff --git a/drivers/gpu/drm/panthor/panthor_hw.h b/drivers/gpu/drm/panthor/panthor_hw.h
+index 8a966cacb0e1..5412b143dbf4 100644
+--- a/drivers/gpu/drm/panthor/panthor_hw.h
++++ b/drivers/gpu/drm/panthor/panthor_hw.h
+@@ -112,6 +112,13 @@ static inline bool panthor_hw_has_gpu_discover(struct panthor_device *ptdev)
+ 	return ptdev->gpu_id.arch_major >= 15;
+ }
+ 
++static inline bool panthor_hw_has_partitioning(struct panthor_device *ptdev)
++{
++	struct panthor_gpu_id *gpu_id = &ptdev->gpu_id;
++
++	return (gpu_id->arch_major == 15 && gpu_id->arch_minor == 14);
++}
++
+ static inline u64 panthor_hw_get_l2_features(struct panthor_device *ptdev)
+ {
+ 	if (panthor_hw_has_gpu_discover(ptdev))
+diff --git a/include/uapi/drm/panthor_drm.h b/include/uapi/drm/panthor_drm.h
+index da9f8f82413c..6a1a6c60127f 100644
+--- a/include/uapi/drm/panthor_drm.h
++++ b/include/uapi/drm/panthor_drm.h
+@@ -395,6 +395,18 @@ struct drm_panthor_gpu_info {
+ 
+ 	/** @l2_features_wide: 64-bit L2_FEATURES for v15 onwards */
+ 	__u64 l2_features_wide;
++
++	/**
++	 * @max_shader_count: Maximum number of shader cores available to a
++	 * partition in this resource group. Zero means no maximum was reported.
++	 */
++	__u32 max_shader_count;
++
++	/**
++	 * @max_nx_count: Maximum number of NX cores available to a partition
++	 * in this resource group. Zero means no NX count is available.
++	 */
++	__u32 max_nx_count;
+ };
+ 
+ /**
+-- 
+2.43.0
 
