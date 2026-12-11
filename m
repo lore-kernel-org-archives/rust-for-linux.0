@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998707;
-	b=d9j9orYLWbuQntCyxg7wm34ose+5n4kjsP85TuWsNAETE/HtxjD/ASWcI2vdTn2Jz5v3
-	 81UnWOXvxCH1YGbL0I4iixbceeLhWuOiZ+0FNlyubIIcujQqsuA5A4E4PayREjkGwTk0o
-	 Gbw6nux+ttr68wAXzv8N24lwGXwzWNNeZEehKt0rMSjySyZLR3ECazQDCZwf9i/1p/Un+
-	 YYczD3D+6vaCtsCb7EgXS3PZKhh/FMgifSDspWvTnSeKVM6LJwORx1AlvCpbGZGKQc5i1
-	 AnK05k1AmU+Zf6Imbi/6QQpldRfwOlKftPG34rs6UVvlYizO247I+pcTQM9PjFU7Bgg==
+	t=1796998708;
+	b=sbhFgaW9te2Ue0vbyPouhO2Seh+MsBGFpExrSHYF8rn1TH2fPRrGoPSVg12z9htHxSb3
+	 0ajfGBbpdvpVJXl3xjJJx7rY9X4QQoF0AnhWYPyW3TnTtZ8P4JODLlBbXrqGTZoXr/s2b
+	 0v4knRGojJ7gugpu9I1Q2jF/UZLHM2hhfc+hmtLMYHZSEsfO+UeXcq7+Je6mxCEPn6wPN
+	 9ijhuCWp5sif6CNjTzjluflH5aH4Obr7EEgQ097ZR3iB8v7jqrVssz6/4RsvJETKbxeGn
+	 cfONNOhDGHAmJ/4GrMH4Pc4/VkmlH38yFnd9DOzuSWPAK+Oe2bGtv8MPfQZJjiqvOfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998708;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=X0SuG1TsFTLlwrhhTPboUJB6b5Vc8bZpyUn1ZgUmcI4=;
-	b=V/0g3CXJckkERsKmRTugKT54ncOFCYwl7MOqW28n1IUWzMOn+E7RfQpEX58f0LTfCaQr
-	 2RNNY21D1SiFRIwwNaUiwt+tUmkhQH7IdTI6lpY/eEALF6Mqy3MMia7DQNL6zsApCAO2a
-	 YK+lx9Rtqmexg1DVu00gTer8EgfJXH/dIt0ecA5JoLsHJbkQCZn7TRssYG50Ilpyk89aP
-	 eK785YxVROpACXcN8ST1B8uir+8SmI5wV3LQyd+AcJr8rz43uM3byKBdi+y1DW5FgS7cx
-	 5BCVqq67mucKgqFYFxdmSTEYinLX4YG2T8UczAUTWTvT34Q+qOWVIuUOqEPsQ3+oZvQ==
+	bh=w+Jcl9xUjhP37gpF8ZIVcg4DdlNrIGJQVwivZ/0N31k=;
+	b=wQdyYScytjuXIaYWVlTv4G9tg7Ix05TpLWyoJSG9vE1eiIAR8Qq71WrwTGSQ+N557sRO
+	 XKSP2U4ut6bjavqnil8cobQw7wD5VoypIee9/bhWm0jP56NQQqxiKY6LCuWe6iXTK2ZvP
+	 HkI3kOZgRCaiNdWX2/xRFGSACT+2+xEeQ64qqSsH46V8cjtS6Mt9jkiq95FOuj8T3E2Yi
+	 0kXJ15dWDhKGWa+qpKmg8bOBSVVOuN4+RrRepXjZomc70Ulhyq6sdBQNZ3zVnkSdtfCPf
+	 AGQdmv1jS+JJAIXttnDL/OZeKlx/SB5ct88c9kffSxt/VfNxkvCMacScGFJmZNqt5YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qmuj1EPh;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WhJ3KP83;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F7C0606A327;
-	Fri, 11 Dec 2026 14:18:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F7C0606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8053A606A681;
+	Fri, 11 Dec 2026 14:18:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8053A606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qmuj1EPh
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WhJ3KP83
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796998704;
-	bh=vz/LBzYyfkZSZRZ2mLFEjLgr6CGe5zvuY6TuBSJNKOA=;
+	s=mail; t=1796998705;
+	bh=wo4PYO6VFxmwVXE9o37ZIzdLMiBsX38FKzYDcRNMbAg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=qmuj1EPhQVCVP44YEK2qaWn/eW8Bkw910PJfZP9kvjLTWlV10ZDQN4k06viJJjGtt
-	 /ChODsFogXOdctSRUIZl/eKy6LGrOwmykurr4RPAIlDFGB5BBOL00diGwyX+dYbmr1
-	 dPwqgxjSsYqmMQllZ1VikxCgg8DLjpw2U37sO1HcNljfdBCvsLr6ikcZWhwlzVPjM+
-	 dSyC4R16mR5n4YKOQu7D1+1IoVY5muPdfv+alJdhYNmqJfi4GZXzya30XRm2dZk9xk
-	 quXsTb3oDWDkLZryguTzE909o2q1JWMvKfr0pUDPTQbe5e8LCfiqLOih16PCVmBhQT
-	 lR5SV+X4yWv1g==
+	b=WhJ3KP836UzxQtq5niPpXDoHoO3VjnBaLGI1ak1zlp9rPoB6f7hhrPD04eGHiu6vu
+	 ZX35PWdmEpO2O6UqHG1KdvG/73LR9PEhQeBecZsWm7w6vx0NOQzOTiuMOd2gGWU0hW
+	 i6eiUOKPFwkFhXpfVXrD1QTY8Q9pFcz0qk3MvAQTPkskN0r4TjVVQ47RVdwT6P/aFy
+	 +sc2wSNCJoTULXnOjsEsMwFYr89bXu5VMTnGffcIgqbYPRA8uL2Jpcfs5W4q3iauFs
+	 91GD9PMeo/aXynXKtoCBheBuPadZ7DK9KYLcqarUdRllrcRzwm3uuCB5fLDtAagMVl
+	 QPX46ZV9p5ArQ==
 Received: from laura.lan (unknown [100.64.0.215])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: laura.nao)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3CACD17E0DEB;
-	Fri, 11 Dec 2026 15:18:24 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 2451317E0E71;
+	Fri, 11 Dec 2026 15:18:25 +0100 (CET)
 From: Laura Nao <laura.nao@collabora.com>
-Date: Fri, 11 Dec 2026 15:18:12 +0100
-Subject: [PATCH v8 1/3] drm/tyr: add HwGate::try_access_atomic()
+Date: Fri, 11 Dec 2026 15:18:13 +0100
+Subject: [PATCH v8 2/3] drm/tyr: add TyrIrq threaded IRQ wrapper
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -64,7 +64,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-tyr-irq-v2-v8-1-ceb70490314b@collabora.com>
+Message-Id: <20261211-tyr-irq-v2-v8-2-ceb70490314b@collabora.com>
 References: <20261211-tyr-irq-v2-v8-0-ceb70490314b@collabora.com>
 In-Reply-To: <20261211-tyr-irq-v2-v8-0-ceb70490314b@collabora.com>
 To: Daniel Almeida <daniel.almeida@collabora.com>, 
@@ -79,136 +79,295 @@ To: Daniel Almeida <daniel.almeida@collabora.com>,
  =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
 Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  rust-for-linux@vger.kernel.org, kernel@collabora.com, 
- Laura Nao <laura.nao@collabora.com>
+ Laura Nao <laura.nao@collabora.com>, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>
 X-Mailer: b4 0.14.3
 
-From: Daniel Almeida <daniel.almeida@collabora.com>
+Introduce a generic TyrIrq threaded IRQ wrapper along with the
+TyrIrqTrait trait describing the operations required to handle a
+Tyr interrupt source.
 
-HwGate::access() takes gate_lock, which is a mutex, so it cannot be
-called from atomic context. IRQ handlers need to access the GPU
-registers, and those are only reachable through the gate.
-
-Add HwGate::try_access_atomic(). It enters SRCU without taking gate_lock
-and returns None if the reset worker has closed the gate. close() now
-sets a closed flag before waiting for SRCU readers, and HwClosedGuard
-clears it when dropped. SRCU guarantees that a reader either sees the
-flag set or is waited for.
-
-An IRQ handler that gets None cannot acknowledge its interrupt, so its
-interrupt has to stay masked while the gate is closed. Document this on
-close(). No caller needs to do this yet: the only reset runs at probe,
-before any IRQ handler is registered.
-
-There are no users yet. The Job IRQ handler will be the first one.
-
+Co-developed-by: Daniel Almeida <daniel.almeida@collabora.com>
 Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
-Reviewed-by: Onur Ozkan <work@onurozkan.dev>
+Co-developed-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+Signed-off-by: Laura Nao <laura.nao@collabora.com>
 ---
- drivers/gpu/drm/tyr/reset/hw_gate.rs | 55 ++++++++++++++++++++++++++++++++++--
- 1 file changed, 53 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/tyr/irq.rs           | 240 +++++++++++++++++++++++++++++++++++
+ drivers/gpu/drm/tyr/reset/hw_gate.rs |   1 -
+ drivers/gpu/drm/tyr/tyr.rs           |   1 +
+ 3 files changed, 241 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/tyr/reset/hw_gate.rs b/drivers/gpu/drm/tyr/reset/hw_gate.rs
-index 201f8c953078..40b38f07c472 100644
---- a/drivers/gpu/drm/tyr/reset/hw_gate.rs
-+++ b/drivers/gpu/drm/tyr/reset/hw_gate.rs
-@@ -6,10 +6,18 @@
- //! access with reset. Readers hold the mutex while entering SRCU, then release
- //! it before accessing hardware. The reset worker holds the mutex while waiting
- //! for admitted readers and resetting hardware.
-+//!
-+//! Readers that cannot sleep use [`HwGate::try_access_atomic`] instead. It
-+//! enters SRCU without taking the mutex and fails if the reset worker has set
-+//! `closed`, which it does before waiting for readers.
- 
- use kernel::{
-     prelude::*,
-     sync::{
-+        atomic::{
-+            Atomic,
-+            Relaxed, //
-+        },
-         new_mutex,
-         srcu,
-         Mutex,
-@@ -32,6 +40,9 @@ pub(crate) struct HwGate<'hw> {
-     /// Drains readers that entered before the reset worker acquired `gate_lock`.
-     #[pin]
-     srcu: Srcu,
-+    /// Set while the reset worker owns the hardware. Checked by readers that
-+    /// cannot take `gate_lock`.
-+    closed: Atomic<bool>,
- }
- 
- impl<'hw> HwGate<'hw> {
-@@ -41,6 +52,7 @@ pub(crate) fn new(iomem: IoMem<'hw>) -> impl PinInit<Self, Error> {
-             iomem,
-             gate_lock <- new_mutex!(()),
-             srcu <- kernel::new_srcu!(),
-+            closed: Atomic::new(false),
-         })
-     }
- 
-@@ -60,15 +72,45 @@ pub(crate) fn access(&self) -> HwAccessGuard<'_, 'hw> {
-         }
-     }
- 
-+    /// Enters a reset-sensitive hardware-access section without sleeping.
+diff --git a/drivers/gpu/drm/tyr/irq.rs b/drivers/gpu/drm/tyr/irq.rs
+new file mode 100644
+index 000000000000..28fbdafd31f1
+--- /dev/null
++++ b/drivers/gpu/drm/tyr/irq.rs
+@@ -0,0 +1,240 @@
++// SPDX-License-Identifier: GPL-2.0 or MIT
++
++//! Threaded IRQ wrapper shared by all Tyr interrupt sources.
++#![allow(dead_code)]
++use core::marker::PhantomPinned;
++
++use kernel::{
++    device::Bound,
++    irq::{
++        Flags,
++        IrqReturn,
++        ThreadedHandler,
++        ThreadedIrqReturn,
++        ThreadedRegistration, //
++    },
++    platform,
++    prelude::*,
++    sync::{
++        Arc,
++        SpinLockIrq, //
++    }, //
++};
++
++use crate::{
++    driver::IoMem,
++    reset::HwGate, //
++};
++
++/// Trait describing the operations required to service a Tyr interrupt source.
++pub(crate) trait TyrIrqTrait: Sync {
++    /// Returns the masked interrupt status.
++    fn read_status(&self, io: &IoMem<'_>) -> u32;
++
++    /// Clears all bits in the mask register, disabling the interrupt sources.
++    fn clear_mask(&self, io: &IoMem<'_>);
++
++    /// Sets the mask register to re-enable the interrupt sources.
++    fn reenable_mask(&self, io: &IoMem<'_>);
++
++    /// Returns the raw interrupt status, regardless of the current mask.
++    fn read_raw_status(&self, io: &IoMem<'_>) -> u32;
++
++    /// Clears the given bits in the interrupt status register.
++    fn clear_status(&self, io: &IoMem<'_>, status: u32);
++
++    /// Returns the bitmask of interrupt sources handled by this instance.
++    fn mask(&self) -> u32;
++
++    /// Handles the given pending, unmasked interrupt bits.
++    fn handle(&self, status: u32);
++}
++
++/// State shared between a [`TyrIrq`] and its [`TyrIrqRegistration`], used to
++/// coordinate the primary handler, the threaded handler, and teardown.
++#[derive(Clone, Copy, PartialEq, Eq)]
++#[repr(i32)]
++enum IrqState {
++    /// Active and ready to process new events.
++    Active = 0,
++    /// A primary handler has claimed a pending event and the threaded handler is running, or
++    /// about to run, to service it.
++    Processing,
++    // Being deregistered: the mask has been, or is being, cleared, and no
++    // handler may re-enable it.
++    Unregistering,
++}
++
++/// A threaded IRQ wrapper shared by all Tyr interrupt sources.
++#[pin_data]
++pub(crate) struct TyrIrq<'a, T: TyrIrqTrait> {
++    /// The interrupt source.
++    irq: T,
++    /// Shared gate that coordinates hardware access with GPU reset.
++    hw: Arc<HwGate<'a>>,
++    /// Current state.
++    #[pin]
++    lock: SpinLockIrq<IrqState>,
++    #[pin]
++    _pin: PhantomPinned,
++}
++
++impl<'a, T: TyrIrqTrait> TyrIrq<'a, T> {
++    /// Requests a threaded IRQ registration for `irq`, using `irq_name` to look up
++    /// the interrupt and `name` to register it under.
++    /// Returns the shared [`IrqState`] alongside the registration.
 +    ///
-+    /// Returns `None` while the reset worker owns the hardware, in which case
-+    /// the caller must skip its hardware access.
-+    #[expect(dead_code)]
-+    pub(crate) fn try_access_atomic(&self) -> Option<HwAccessGuard<'_, 'hw>> {
-+        let srcu = self.srcu.read_lock();
++    /// # Safety
++    ///
++    /// Callers must not `mem::forget()` the resulting registration or otherwise prevent its
++    /// [`Drop`] implementation from running.
++    unsafe fn request(
++        pdev: &'a platform::Device<Bound>,
++        irq_name: &'a CStr,
++        name: &'static CStr,
++        irq: T,
++        hw: Arc<HwGate<'a>>,
++    ) -> impl PinInit<ThreadedRegistration<'a, Self>, Error> + 'a
++    where
++        T: 'a,
++    {
++        let handler = try_pin_init!(Self {
++            irq,
++            hw,
++            lock <- kernel::new_spinlock_irq!(IrqState::Active),
++            _pin: PhantomPinned,
++        });
 +
-+        // `close()` sets `closed` before waiting for readers, so SRCU guarantees
-+        // that this reader either sees it set or is waited for.
-+        if self.closed.load(Relaxed) {
-+            return None;
-+        }
++        // SAFETY: The caller guarantees the resulting registration will not be leaked.
++        let registration =
++            unsafe { pdev.request_threaded_irq_by_name(Flags::SHARED, irq_name, name, handler) };
 +
-+        Some(HwAccessGuard {
-+            gate: self,
-+            _srcu: srcu,
++        // Clear the status and unmask once the handler has been
++        // successfully registered.
++        registration.pin_chain(|reg| {
++            let handler = reg.handler();
++            let hw_guard = handler.hw.access();
++            let io = hw_guard.iomem();
++            let irq = &handler.irq;
++            irq.clear_status(io, irq.mask());
++            irq.reenable_mask(io);
++            Ok(())
 +        })
 +    }
++}
 +
-     /// Stops new readers and drains admitted readers for the reset worker.
-     ///
-     /// Callers must serialize write-side access. The reset controller's state
-     /// machine provides that serialization.
-+    ///
-+    /// An IRQ handler that uses [`HwGate::try_access_atomic`] cannot acknowledge
-+    /// its interrupt while the gate is closed. Callers must mask such an
-+    /// interrupt before closing the gate and keep it masked until the gate
-+    /// reopens.
-     pub(super) fn close(&self) -> HwClosedGuard<'_, 'hw> {
-         let gate_lock = self.gate_lock.lock();
- 
--        // Holding `gate_lock` prevents new readers from entering SRCU. Readers
--        // admitted before us are enrolled, so wait for their read-side work.
-+        // Stop `try_access_atomic()` readers. This must happen before waiting
-+        // for readers below.
-+        self.closed.store(true, Relaxed);
++impl<T: TyrIrqTrait> ThreadedHandler for TyrIrq<'_, T> {
++    fn handle(&self) -> ThreadedIrqReturn {
++        let mut guard = self.lock.lock();
 +
-+        // Holding `gate_lock` prevents new readers from entering SRCU through
-+        // `access()`. Readers admitted before us are enrolled, so wait for their
-+        // read-side work.
-         self.srcu.synchronize();
- 
-         HwClosedGuard {
-@@ -104,3 +146,12 @@ pub(super) fn iomem(&self) -> &IoMem<'hw> {
-         &self.gate.iomem
-     }
- }
++        // Only proceed if still `Active`. If `Unregistering`, the IRQ is being
++        // torn down and must not be handled.
++        if *guard != IrqState::Active {
++            return ThreadedIrqReturn::None;
++        }
++        *guard = IrqState::Processing;
 +
-+impl Drop for HwClosedGuard<'_, '_> {
-+    fn drop(&mut self) {
-+        // Reopen for `try_access_atomic()`. A reader that races with this and
-+        // still sees `closed` set returns `None`, as it would have before the
-+        // store.
-+        self.gate.closed.store(false, Relaxed);
++        let Some(hw_guard) = self.hw.try_access_atomic() else {
++            *guard = IrqState::Active;
++            return ThreadedIrqReturn::None;
++        };
++        let io = hw_guard.iomem();
++
++        let masked_status = self.irq.read_status(io);
++
++        if masked_status == 0 {
++            // Go back to `Active`, unless the IRQ is being torn down.
++            *guard = IrqState::Active;
++            return ThreadedIrqReturn::None;
++        }
++
++        self.irq.clear_mask(io);
++        ThreadedIrqReturn::WakeThread
++    }
++
++    fn handle_threaded(&self) -> IrqReturn {
++        let mut ret = IrqReturn::None;
++
++        let hw_guard = loop {
++            let hw_guard = self.hw.access();
++            let io = hw_guard.iomem();
++            let raw_status = self.irq.read_raw_status(io) & self.irq.mask();
++            if raw_status == 0 {
++                break hw_guard;
++            }
++            self.irq.clear_status(io, raw_status);
++            drop(hw_guard);
++            self.irq.handle(raw_status);
++            ret = IrqReturn::Handled;
++        };
++
++        // Only re-enable the mask if still `Processing`. If `Unregistering`, the
++        // IRQ is being torn down and must stay masked.
++        let mut guard = self.lock.lock();
++        if *guard == IrqState::Processing {
++            *guard = IrqState::Active;
++            self.irq.reenable_mask(hw_guard.iomem());
++        }
++        ret
 +    }
 +}
++
++/// A [`ThreadedRegistration`] for a Tyr interrupt source and its state.
++///
++/// Unlike a bare [`ThreadedRegistration`], dropping this type is always
++/// safe to do while the device remains on a shared IRQ line: its `Drop`
++/// implementation masks the interrupt source, and notifies teardown via the
++/// shared [`IrqState`], before the inner [`ThreadedRegistration`] is
++/// dropped and deregisters the handler.
++///
++/// This type's `Drop` implementation performs I/O on the device, so it must
++/// be dropped before the device's clocks and regulators are turned off.
++/// Dropping it afterwards would attempt I/O on a powered-down circuit and
++/// freeze the system.
++#[pin_data(PinnedDrop)]
++pub(crate) struct TyrIrqRegistration<'a, T: TyrIrqTrait> {
++    #[pin]
++    registration: ThreadedRegistration<'a, TyrIrq<'a, T>>,
++}
++
++#[pinned_drop]
++impl<T: TyrIrqTrait> PinnedDrop for TyrIrqRegistration<'_, T> {
++    fn drop(self: Pin<&mut Self>) {
++        // Flag teardown and mask the interrupt source, before
++        // `self.registration`'s own `PinnedDrop` runs next and calls `free_irq()`.
++        // This prevents the hardware from asserting the interrupt again once it is
++        // deregistered. `free_irq()` itself waits for any handler already in
++        // flight to complete, and having already flagged `Unregistering`, such a
++        // handler will not re-enable the mask (see `TyrIrq::handle_threaded`).
++        let handler = self.registration.handler();
++        let hw_guard = handler.hw.access();
++        *handler.lock.lock() = IrqState::Unregistering;
++        handler.irq.clear_mask(hw_guard.iomem());
++    }
++}
++
++impl<'a, T: TyrIrqTrait> TyrIrqRegistration<'a, T> {
++    /// Returns an initializer that requests a threaded IRQ registration for `irq`, using
++    /// `irq_name` to look up the interrupt and `name` to register it under.
++    /// # Safety
++    ///
++    /// Callers must not `mem::forget()` the resulting registration or otherwise prevent its
++    /// [`Drop`] implementation from running.
++    pub(crate) unsafe fn request(
++        pdev: &'a platform::Device<Bound>,
++        irq_name: &'a CStr,
++        name: &'static CStr,
++        irq: T,
++        hw: Arc<HwGate<'a>>,
++    ) -> impl PinInit<Self, Error> + 'a
++    where
++        T: 'a,
++    {
++        // SAFETY: The caller guarantees the resulting registration will not be leaked.
++        let registration = unsafe { TyrIrq::request(pdev, irq_name, name, irq, hw) };
++
++        try_pin_init!(Self {
++            registration <- registration,
++        })
++    }
++}
+diff --git a/drivers/gpu/drm/tyr/reset/hw_gate.rs b/drivers/gpu/drm/tyr/reset/hw_gate.rs
+index 40b38f07c472..2157b4b8ba78 100644
+--- a/drivers/gpu/drm/tyr/reset/hw_gate.rs
++++ b/drivers/gpu/drm/tyr/reset/hw_gate.rs
+@@ -76,7 +76,6 @@ pub(crate) fn access(&self) -> HwAccessGuard<'_, 'hw> {
+     ///
+     /// Returns `None` while the reset worker owns the hardware, in which case
+     /// the caller must skip its hardware access.
+-    #[expect(dead_code)]
+     pub(crate) fn try_access_atomic(&self) -> Option<HwAccessGuard<'_, 'hw>> {
+         let srcu = self.srcu.read_lock();
+ 
+diff --git a/drivers/gpu/drm/tyr/tyr.rs b/drivers/gpu/drm/tyr/tyr.rs
+index 9d995650be81..b112cc8a5573 100644
+--- a/drivers/gpu/drm/tyr/tyr.rs
++++ b/drivers/gpu/drm/tyr/tyr.rs
+@@ -12,6 +12,7 @@
+ mod fw;
+ mod gem;
+ mod gpu;
++mod irq;
+ mod mmu;
+ mod regs;
+ mod reset;
 
 -- 
 2.39.5
