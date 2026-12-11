@@ -1,71 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996446;
-	b=xqTlOTavVLWUUhZc1YoLaUQwjCtNRBkzPFEMyNuztP23YlYWKghr8oMJFDa76Pt0RtHY
-	 ZfSiCMAqfFVDjUDbL1XfoPJw50I4bdDW9zpb9WKc4jhvx2tL6QRsvuEvl1NRTBGo/G6dR
-	 VMiL+HUBxihMpZyv42fqMMBIFLQpOtrPj/q/kDBYm4LkSrpjzIj7sEMTdbWKQisl7Pnd6
-	 djBP04Z+TEa6mGGsgav5Aay7FEm8sL8RjUcN2xQU1mIVAeLqf7PeTFi8qN4rQklQj4rmg
-	 lYJR/q9M1Ad13MEzJEcANHWUcsQGQi9OkGgwe6U7b6Tp2+odDK+jkupqyh60eR1HnHA==
+	t=1796996525;
+	b=PZ46KYg8dsFfYLuXxICmL+Kbv6xEs4U/Zd3smpo3/QffYNX8b4+PRgUg8pjxRl595z9I
+	 8hL3GDZ5BP0JoMI8VmgzatEBqoxRhbdMxrPmlNKvmfUPxw9gGQr0zQOqC47vaRsPq5hSQ
+	 ro8M5dC3oV4o492QuPR1k2e3pBByWcVRfPzEyG42KOJCoHjh9awaWat7N63Dep7KRtgLq
+	 e6cLXDqzZ5PRImit/VCZOqa1n6u+2VpnlzqD7GoR6AlMvVPlHrnIysg+0f8jUvEU1M1YJ
+	 oKGfvhVsJ2iOogbZyKqJNJACfGcO5XnPUKScH9t1l5IasW2i+hx7boNdIQZI7qIhrMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996446;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=0GyVyay1aWjJOizCRDtgIVtl+BKYh6hu/jtkJVXDIFg=;
-	b=E+kKakrx3zXvvN8sKsV01QxPx8ae6BWcGlISyy8ruUiPxft98IQ7ItaZmGFfvv9vv5+7
-	 UXqebYERgPBi5OaLQsHjb/nBklnd9NPLBhaTJIlIkbrJLuuohUvRvIh1Lg+gthmaHiash
-	 ZB59Pdsy/d8WqjDuDGmj4vaTsc6ysaW8ontdjmf/4Po/NoKH99qZPwTB3G3pC1kN/Bq6q
-	 MfaZkzQtSmyzcD/BaK3xdbXfMlQCVer34JDWX0rQ6YTIWMqExY55YPOv+P4hICR5R1Pm4
-	 lKi7CkyU+jN1Sv7Bw0kt6urZQQvDZVfkfSHRFxA8LJP2tQe4BXh/AM+Aplv0JKLMCNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996525;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=jsDaxFihb+suqzoLQd/TkIYgRQG1gZ7oKS+BNjMqQsE=;
+	b=l1sF9Ynb8aTt8aiMNZIKs6685BMg3F+kseJKCGa0wSHJp97zTh6MIfoJ7t5fOdRl9+gB
+	 2DkxmeFQ+bLwhJiaYv9NqijCtMFg9glQBl6Lr1x5O0JR5fHFTKB7X1Voc57E7Yb1h2pR3
+	 Of38eLa408t/76/Irov57bPnahi2XS46BmkpI2uCU3cWlyivLJfiJJRd+/NifmkLI55Yl
+	 qlc0Jwd/OiOHubIPQf/siCOSWyn34ddvjbKVYhhbNsxNw5X7fHkBeFFehAojUyNiunfIN
+	 HTp7Kha/pd/LGUPE4+VrktjwDTDKQ+IxTY0C9oaLq3TyYJTlbThtgzf8iummEknMoBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WBf63IuH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5ZuXYh3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BED6606A339;
-	Fri, 11 Dec 2026 13:40:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F74606A336;
+	Fri, 11 Dec 2026 13:42:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WBf63IuH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 320A71F00A11;
-	Fri, 11 Dec 2026 13:40:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796996445;
-	bh=0GyVyay1aWjJOizCRDtgIVtl+BKYh6hu/jtkJVXDIFg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WBf63IuHAMJH/VnHbp63AvkqPAOa5B1k0BrCAg/X3WWlEXeAxVXDlApFMEojG8vXO
-	 /AWirHYgVI6Iby4mxmLrxuuGS0LHZsYWQtFVBU+N+BI23j60xx+WxDYuvaGEXtTo87
-	 9e8Jzh7cmr+OQChK/ObZlagvXv8aNRi6iz3hfTos=
-Date: Fri, 11 Dec 2026 14:40:43 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Shengqiang Zeng <poilandgginchi@gmail.com>
-Cc: Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Carlos Llamas <cmllamas@google.com>,
-	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Matt Gilbride <mattgilbride@google.com>,
-	Wedson Almeida Filho <wedsonaf@gmail.com>,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
-Message-ID: <2026121152-glamour-hunger-82ae@gregkh>
-References: <20261211-binder-review-13-v1-1-46874d536171@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5ZuXYh3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80ECF1F0092B;
+	Fri, 11 Dec 2026 13:42:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796996525;
+	bh=jsDaxFihb+suqzoLQd/TkIYgRQG1gZ7oKS+BNjMqQsE=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=C5ZuXYh3PsnTumLEhqZfMZwfY3hc1I9REp6uJv+cexyQJLElXd3QL6+irq0m6Nndu
+	 VmB9S3E0g5trQDuBu+4f/wVK/NaKvYmFrXIh0CXS4k9C5d4M8qp+g9dJfIIQHe4xSf
+	 FzUSGo2el1089aBMjfdT2wBVRjKKa6ZXjLBbI499vl3m9KZmUdkCYJIsmRMYLi3Bgd
+	 oHjHpthBcSX/fO42TtluPdFkFWEt/+HQGIlpltzU36ZuCB7xW/I0npdhgjdUwDHuAn
+	 wSudwLULH+5/4LeG9wKhDyQ/nFN0YuuZ33QynaFhtdNF34HfoZTdwKfxktGDxwct3V
+	 pt5uQwlrOjxqg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id CB193198003A;
+	Fri, 11 Dec 2026 08:42:02 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 08:42:02 -0500
+X-ME-Sender: <xms:p_0ba6RXSAV3ocrGPG7F36vNt0lVR7YEDVAzVMP0Us_6vzqSw_s1hA>
+    <xme:p_0ba6l8SR102FdYjk0pTxyDjUOy1UYF-6RYZ47SvONYq1J4G8TrOYybF3E1yGD_q
+    rldZS6vcSesYhUNaCDw9DjsYTg7Qi5Is-uo1Q3m520SD7X96vvUkHui>
+X-ME-Proxy-Cause: dmFkZTE9wePEdGuHu+AOKAoI8h+1lEwmKfjq4fHYc8h6FWATEFYAHv0jfOtQOZ4DwSYf3D
+    0DjLUm33vdf84+hUZ4pkqHjDb6WNqWh0Q6QMJq4NBbkIaYVFMS1PrkekSs1tUjkS56qlOZ
+    asqA/x/Ea83o6gGfMm4qyPrG6hIU6aqgif1azmb+So4rSis+F1wGhWtCHT6CdX5ZsgZg6q
+    eilcXojiC+aP0YZ/JZgtM5wqSbjBBFD8glAlIzc0+rQdAV5xFbIM3RCKjowwFr0zpBl2jY
+    KoxM4paSwQG7VikbgEmXoatl5QMdD7qfut9hbayD1OoDXiYURVjPM4rSMVifqqRF5lnWlw
+    7GxF+ycK+/lvVDspjDdgvjqLzMMhzW81bTvKH7y9zquZDTGh15MwdapW2CtQ480JV+aE9/
+    Q7dV1fOYve9WHS1awuSowH/L0CSvVtDBHBlwAnDhR6Z58E1PsW2UAQpieH94hEu1OmJMws
+    a7+MbQdmHKn7eY3hwqO1cHYfvedqyYA3N53OCQxgoZHpmZNqJ+YdhozI1wFSgbcYJo6JuR
+    MRD7zAPLdxmk5ItdouQMG+zMuOQBBhfCP5ksO/pHedkBcZTt1f7Ltu5lDVkHSkqM8kamfM
+    qhobYt/fJwgqW/GAidJzcRsyPLRxj20AETfwJGUyQhCtAmEhmAWtyiWLVQ0Q
+X-ME-Proxy: <xmx:qv0ba0Y4VPSLlmsLO3qFvcxiENVkiddYYLlyhH0m3qxUo8YySmAn8A>
+    <xmx:qv0ba-XeHdseoixjFIFheql_3hhjK07OxpeJ-p28c5-7onOWrIDJ9w>
+    <xmx:qv0ba7AYwGZ2X4Y9J_m1kMWLJ6FCa7yFXrrbLmjz-w7SWf-xKhjixQ>
+    <xmx:qv0bayITHBn0ogbHYQOejuFI3SKvRbZD1kMSICK9amxMLMriwV2Cag>
+    <xmx:qv0baxuBDmA-NtNThdYw1h0RxC5iJE6F4vM2IGaOvJsV2yko9yJGQmf2>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id E2155F80093; Fri, 11 Dec 2026 08:41:59 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -75,58 +77,67 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Fri, 11 Dec 2026 14:41:39 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Miguel Ojeda" <miguel.ojeda.sandonis@gmail.com>
+Cc: rust-for-linux@vger.kernel.org, linux-efi@vger.kernel.org,
+ "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ "Benno Lossin" <lossin@kernel.org>,
+ "Andreas Hindborg" <a.hindborg@kernel.org>,
+ "Alice Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>,
+ "Danilo Krummrich" <dakr@kernel.org>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>,
+ "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Message-Id: <f5bb9a4e-2579-485c-a216-cb622d130253@app.fastmail.com>
+In-Reply-To: 
+ <CANiq72knULRii8=wmw-479P2n9N2Eqgmkw43buecFeGPJ8S_jg@mail.gmail.com>
+References: <20261123171042.62348-2-ardb@kernel.org>
+ <CANiq72knULRii8=wmw-479P2n9N2Eqgmkw43buecFeGPJ8S_jg@mail.gmail.com>
+Subject: Re: [PATCH] rust: Omit visibility pragma when calling bindgen
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261211-binder-review-13-v1-1-46874d536171@gmail.com>
-
-On Fri, Dec 11, 2026 at 09:05:20PM +0800, Shengqiang Zeng wrote:
-> Rust Binder registers its filesystem as "binder", but sets s_magic to
-> RUST_BINDERFS_SUPER_MAGIC (0x6c6f6f71). The UAPI magic for binderfs is
-> BINDERFS_SUPER_MAGIC (0x6c6f6f70), which the C implementation used.
-> Consequently, statfs() and fstatfs() return an unexpected f_type for a
-> Rust binderfs mount, so userspace checking BINDERFS_SUPER_MAGIC cannot
-> recognize it.
-> 
-> Use BINDERFS_SUPER_MAGIC for s_magic and remove the private definition.
-> The source already includes linux/magic.h.
-> 
-> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
-> ---
-> Local patch ID: 0013
-
-What is that?
-
-Come on, this isn't how you do this, you know better.
-
-Look at how your patches showed up here:
+Content-Transfer-Encoding: quoted-printable
 
 
- Dec 11 Shengqiang Zeng (1.8K) [PATCH] rust_binder: report BR_FAILED_REPLY when reply fd fixups fail
- Dec 11 Shengqiang Zeng (3.3K) [PATCH] rust_binder: report EPROTO for transaction-stack protocol errors
- Dec 11 Shengqiang Zeng (4.4K) [PATCH] rust_binder: report oneway spam once per low-space episode
- Dec 11 Shengqiang Zeng (2.1K) [PATCH] rust_binder: record extended error for failures without errno
- Dec 11 Shengqiang Zeng (2.0K) [PATCH] rust_binder: do not send a freeze-state notification for a dead node
- Dec 11 Shengqiang Zeng (5.2K) [PATCH] rust_binder: check freeze notification state before allocating
- Dec 11 Shengqiang Zeng (1.6K) [PATCH] rust_binder: return EINVAL for overflowing transaction sizes
- Dec 11 Shengqiang Zeng (2.1K) [PATCH] rust_binder: report death notification allocation failure via BR_ERROR
- Dec 11 Shengqiang Zeng (2.5K) [PATCH] rust_binder: return EINVAL for failed ioctl argument copies
- Dec 11 Shengqiang Zeng (0.9K) [PATCH 0/2] rust_binder: use stable thread-group membership checks
- Dec 11 Shengqiang Zeng (2.0K) ├─>[PATCH 2/2] rust_binder: use same_thread_group() for process membership checks
- Dec 11 Shengqiang Zeng (2.1K) └─>[PATCH 1/2] rust_binder: use same_thread_group() in mmap authorization
- Dec 11 Shengqiang Zeng (2.4K) [PATCH] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
+On Fri, 11 Dec 2026, at 14:12, Miguel Ojeda wrote:
+> On Mon, Nov 23, 2026 at 6:11=E2=80=AFPM Ard Biesheuvel <ardb@kernel.or=
+g> wrote:
+>>
+>> bindgen is used to create Rust FFI definitions from Linux kernel
+>> headers, so that Rust code can call into C code.
+>>
+>> bindgen is a generic tool that is typically used on C library headers=
+ in
+>> user space, where hidden ELF symbols are never part of the public
+>> library API, and therefore ignored.
+>>
+>> The situation in the kernel is different: hidden visibility is used w=
+hen
+>> using PIC codegen, to force the compiler to omit GOT slots for
+>> references to symbols with global linkage (and to allow the "i" inline
+>> asm constraint to be used with global objects).
+>>
+>> So withhold the #pragma when __BINDGEN__ is defined, so that bindgen
+>> does not disregard the kernel's hidden symbols.
+>>
+>> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+>
+> Ard: I guess you meant for this to go through `rust-next` given the
+> title, so I will pick it, but if you were planning to send it via e.g.
+> efi or tip or akpm, please let me know, thanks!
+>
+> (Cc'ing the team in case someone more wants to take a look.)
+>
 
-What order is that supposed to be applied in?  Do we guess?  Where is
-the overall explaination for what you are doing here?  Why are you doing
-it?  Where is the "root" commit you are based this on?
+Hi,
 
-Please start over, make this all a single patch series, and use a tool
-like 'b4' to correctly manage the whole series and then resend.
+Yes, please pick it up. This is not currently an issue, but it results
+in very confusing errors when you do hit it, so best to have it in.
 
-I'm deleting them all from my inbox now, sorry.
+--=20
+Ard.
 
-thanks,
 
-greg k-h
+
