@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010538;
-	b=Kn7arTb0C2bSgBtzotoSLyt5N20mJAaUPKUTKLLPKvs1LOj+fOZbWdGGvBsnWnhiwOFo
-	 Haj830nAMeSkriGLZ/aYARrVz5ckgUudwdXAT91VYwBPPTXxOhFCihNYA4aN2GSiZA9wv
-	 novvMAMyFvlgtJvjK/ELCtjUz3ca6iSLbcyyru4+DWRcyLz5XbZipXqZik/YFrJ9sgpCp
-	 u6v2E1zvKrUY53axZPT3grDODOF0yJ9Cup0gp9QX7HA4jG49BCAa8tNyO4IgDD5O0Ce0s
-	 mD/B41VdhzjXD8ZCxOzjsQxBuSpeJ4Xj0zVzSPaWDjjd34MANgAHZGZaD67aVfBbo+A==
+	t=1797010541;
+	b=MYSg7Jj2ouz9jAGEmYeJbBFHaiit13IdR1GKIE7ckqegznQlqzouXUVKFoLwaP+ZvXRS
+	 otAM2L7nGWboRFvh2kFWzFIRlfwCuxMBN89L7ieyahz7106/p4udA8fYla9zIMEzglVle
+	 hAzlCY9WBdwACfCXm3+vqRUF/xlQuqGxD1jpo9YHRRJqFGxttnmwXmfLiqN+sk30Knp6g
+	 XIeIRMM1Y3aAP7noS/JIGARjou2WGMhFZmpK8cabRZQeNkFPaka8WtZEAHcNtbYLUu9Mu
+	 0/NxyXT3prm+X1nM+jMAhAsDtiH62EpOFjF6Kna/r0R01a8hyC5qUqSZLKyEpV8z10A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010541;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lNxR916I3o3wetTy6yHVYlucnViEsVYLgYzB1R/jUTc=;
-	b=Nn0Db8RV8M54YoXRt+5DuvUAdJHrWXj1oW0LNTQqYAcuZJhsB4FQDWwBtb9n/OyWTns+
-	 A0OJw7P4UZakL7D3PugRBaiu35McIaSjQKjT0Y53kn7MOpz0nuBPfxjipP6UUbLSAu67R
-	 2pVJzkxk9cO/j28uDNxh20Gdnv5ck8F05gIm0wv2gFtIYz5iLSTYQ41lEUNpAIyly8IQq
-	 HIvGQgYUmXkHsRn6A11/EBY7IVVJSHfGshLs0g4PnEvOWZDNFuOWE2CwPG3tqvO/UytpN
-	 DutytwGAzza87BRv33gh7hwbHDRVs9J47RFM/wx/E/7m/Nx37S2Cryo7YIRgN9Ecf+A==
+	bh=1UDjcF0WL22wLjrlPbuP5ok6fI3TiiE6lec2LzYn7dI=;
+	b=Mw1OdW/Zii62XI1rQbPvRxyOL8fX36eoVUAoiLfpnZYJxxtcpF6r2gsVzEP47sNDaC0q
+	 QsS163NB/pM7q0iwy2VQHDgx6P5gn1tLb9a+hP93m0QhCgnQRDjAyMbWTqEPp6HKyJiuR
+	 SekJ6hHeN/TIk0H9Sjv1Pl7rapRyitiwJ3Ohb/tNhaSu7qg0FApwialuH8F7a8AAZc224
+	 WWUEH4ZbH6rzgOkzc6DgLNdjBaqqw4xZhp3RLK3ATA+iSGnqb+a49UCaza2aX0o81gVMp
+	 pgEb0IQVyGIay/y9iy2IR+ybxDw+ECP69FQ0T+jesu35cFtoxiW6z39UyNxPdbLRZEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qIO3C7zM;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BXdSQfN4;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4BF50606A33E;
-	Fri, 11 Dec 2026 17:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BF50606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5EF72606A327;
+	Fri, 11 Dec 2026 17:35:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EF72606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qIO3C7zM
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BXdSQfN4
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F4092175D;
-	Fri, 11 Dec 2026 09:35:34 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1755C1764;
+	Fri, 11 Dec 2026 09:35:37 -0800 (PST)
 Received: from e142607 (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id E78BD3F7B4;
-	Fri, 11 Dec 2026 09:35:35 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 02FA93F7B4;
+	Fri, 11 Dec 2026 09:35:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797010537; bh=lWKEzvv52ZF2oSBCbdo/r2Kbyu3LzaVBBpmYY3rgYrE=;
+	t=1797010539; bh=MRZWD74U8rjzZnfE+d74uQTgqQRBtYtJQc7/eQdtag4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=qIO3C7zMN2VqF7jTlZqU0gUtKDsH41xlfR92xJ9fmEqzjAHck6Kpf15kAABBr0+/M
-	 QW7OoUAHYiopGrKR9mFrAvKF4q983cX9udwWUcajO0oVXCJ9Ztup1hVJZLOMYxBKEZ
-	 NjxuDTiMo3XDTRA3KPSZcsMluFOBtASh0HTKZbLw=
+	b=BXdSQfN4MkePnlUqEbq9ciqfIeSR1evuG5YR/O4CNWrKQU6RoLTpRmV/7meuQN6Qa
+	 MS1T46oI90sYrkAabQ9hfCtatOlonHPQ9ww7JEGWxy4e52F8sPH/Zk1QTUUqq5RZQW
+	 g0NUDz7/V+QDhM2YFsmdlmx9hBtUIfjE8t27R8zY=
 From: Liviu Dudau <liviu.dudau@arm.com>
 To: Boris Brezillon <boris.brezillon@collabora.com>
 Cc: Steven Price <steven.price@arm.com>,
@@ -56,9 +56,9 @@ Cc: Steven Price <steven.price@arm.com>,
 	dri-devel@lists.freedesktop.org,
 	rust-for-linux@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 3/5] drm/panthor: Allow internal BOs to skip VA registration
-Date: Fri, 11 Dec 2026 17:35:06 +0000
-Message-ID: <20261211173508.259296-4-liviu.dudau@arm.com>
+Subject: [RFC PATCH 4/5] drm/panthor: Add support for dynamic firmware sections.
+Date: Fri, 11 Dec 2026 17:35:07 +0000
+Message-ID: <20261211173508.259296-5-liviu.dudau@arm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211173508.259296-1-liviu.dudau@arm.com>
 References: <20261211173508.259296-1-liviu.dudau@arm.com>
@@ -73,174 +73,473 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Future firmware introduces dynamic sections of memory. Their VA
-space is given in the headers, but the allocation of the backing
-panthor_kernel_bos is done on demand. Add support in
-panthor_kernel_bo_create() to skip the VA allocation.
+Future Mali GPU firmware introduces the concept of dynamic sections:
+memory shared with the kernel driver that gets backed on demand,
+rather than being pre-allocated at firmware load time. Add support
+for firmware sections being covered by sparse backing objects and
+pre-allocate only the VA range in the FW space.
 
 Signed-off-by: Liviu Dudau <liviu.dudau@arm.com>
 ---
- drivers/gpu/drm/panthor/panthor_fw.c    |  6 +++---
- drivers/gpu/drm/panthor/panthor_gem.c   | 14 ++++++++++----
- drivers/gpu/drm/panthor/panthor_gem.h   |  6 +++---
- drivers/gpu/drm/panthor/panthor_heap.c  |  4 ++--
- drivers/gpu/drm/panthor/panthor_sched.c |  6 +++---
- 5 files changed, 21 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/panthor/panthor_fw.c | 278 +++++++++++++++++++++------
+ 1 file changed, 221 insertions(+), 57 deletions(-)
 
 diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
-index 2f3601ae2bca1..c1c93737f88ca 100644
+index c1c93737f88ca..1528488f7a669 100644
 --- a/drivers/gpu/drm/panthor/panthor_fw.c
 +++ b/drivers/gpu/drm/panthor/panthor_fw.c
-@@ -517,7 +517,7 @@ panthor_fw_alloc_queue_iface_mem(struct panthor_device *ptdev,
- 				       DRM_PANTHOR_BO_NO_MMAP,
- 				       DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC |
- 				       DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED,
--				       PANTHOR_VM_KERNEL_AUTO_VA,
-+				       false, PANTHOR_VM_KERNEL_AUTO_VA,
- 				       "Queue FW interface");
- 	if (IS_ERR(mem))
- 		return mem;
-@@ -550,7 +550,7 @@ panthor_fw_alloc_suspend_buf_mem(struct panthor_device *ptdev, size_t size)
- 	return panthor_kernel_bo_create(ptdev, panthor_fw_vm(ptdev), size,
- 					DRM_PANTHOR_BO_NO_MMAP,
- 					DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC,
--					PANTHOR_VM_KERNEL_AUTO_VA,
-+					false, PANTHOR_VM_KERNEL_AUTO_VA,
- 					"FW suspend buffer");
- }
+@@ -105,6 +105,8 @@ enum panthor_fw_binary_entry_type {
+ #define CSF_FW_BINARY_IFACE_ENTRY_CACHE_MODE_CACHED_COHERENT		(3 << 3)
+ #define CSF_FW_BINARY_IFACE_ENTRY_CACHE_MODE_MASK			GENMASK(4, 3)
+ #define CSF_FW_BINARY_IFACE_ENTRY_PROT					BIT(5)
++#define CSF_FW_BINARY_IFACE_ENTRY_DYNAMIC				BIT(28)
++#define CSF_FW_BINARY_IFACE_ENTRY_FULLY_BACKED				BIT(29)
+ #define CSF_FW_BINARY_IFACE_ENTRY_SHARED				BIT(30)
+ #define CSF_FW_BINARY_IFACE_ENTRY_ZERO					BIT(31)
  
-@@ -680,7 +680,7 @@ static int panthor_fw_load_section_entry(struct panthor_device *ptdev,
- 		section->mem = panthor_kernel_bo_create(ptdev, panthor_fw_vm(ptdev),
- 							section_size,
- 							DRM_PANTHOR_BO_NO_MMAP,
--							vm_map_flags, va, "FW section");
-+							vm_map_flags, false, va, "FW section");
- 		if (IS_ERR(section->mem))
- 			return PTR_ERR(section->mem);
+@@ -114,6 +116,8 @@ enum panthor_fw_binary_entry_type {
+ 	 CSF_FW_BINARY_IFACE_ENTRY_EX |					\
+ 	 CSF_FW_BINARY_IFACE_ENTRY_CACHE_MODE_MASK |			\
+ 	 CSF_FW_BINARY_IFACE_ENTRY_PROT |				\
++	 CSF_FW_BINARY_IFACE_ENTRY_DYNAMIC |				\
++	 CSF_FW_BINARY_IFACE_ENTRY_FULLY_BACKED |			\
+ 	 CSF_FW_BINARY_IFACE_ENTRY_SHARED  |				\
+ 	 CSF_FW_BINARY_IFACE_ENTRY_ZERO)
  
-diff --git a/drivers/gpu/drm/panthor/panthor_gem.c b/drivers/gpu/drm/panthor/panthor_gem.c
-index 22b57ab6f9291..e0eee7164cb58 100644
---- a/drivers/gpu/drm/panthor/panthor_gem.c
-+++ b/drivers/gpu/drm/panthor/panthor_gem.c
-@@ -1278,6 +1278,7 @@ void panthor_kernel_bo_destroy(struct panthor_kernel_bo *bo)
-  * @bo_flags: Combination of drm_panthor_bo_flags flags.
-  * @vm_map_flags: Combination of drm_panthor_vm_bind_op_flags (only those
-  * that are related to map operations).
-+ * @skip_va_alloc: If true, skip the allocation of VA.
-  * @gpu_va: GPU address assigned when mapping to the VM.
-  * If gpu_va == PANTHOR_VM_KERNEL_AUTO_VA, the virtual address will be
-  * automatically allocated.
-@@ -1288,7 +1289,7 @@ void panthor_kernel_bo_destroy(struct panthor_kernel_bo *bo)
- struct panthor_kernel_bo *
- panthor_kernel_bo_create(struct panthor_device *ptdev, struct panthor_vm *vm,
- 			 size_t size, u32 bo_flags, u32 vm_map_flags,
--			 u64 gpu_va, const char *name)
-+			 bool skip_va_alloc, u64 gpu_va, const char *name)
- {
- 	struct panthor_kernel_bo *kbo;
- 	struct panthor_gem_object *bo;
-@@ -1328,9 +1329,14 @@ panthor_kernel_bo_create(struct panthor_device *ptdev, struct panthor_vm *vm,
- 	 * Make sure we never map more than we need.
- 	 */
- 	size = ALIGN(size, panthor_vm_page_size(vm));
--	ret = panthor_vm_alloc_va(vm, gpu_va, size, &kbo->va_node);
--	if (ret)
--		goto err_unpin;
-+	if (!skip_va_alloc) {
-+		ret = panthor_vm_alloc_va(vm, gpu_va, size, &kbo->va_node);
-+		if (ret)
-+			goto err_unpin;
-+	} else {
-+		kbo->va_node.start = gpu_va;
-+		kbo->va_node.size = size;
-+	}
+@@ -166,6 +170,22 @@ struct panthor_fw_binary_iter {
+ 	size_t offset;
+ };
  
- 	ret = panthor_vm_map_bo_range(vm, bo, 0, size, kbo->va_node.start, vm_map_flags);
- 	if (ret)
-diff --git a/drivers/gpu/drm/panthor/panthor_gem.h b/drivers/gpu/drm/panthor/panthor_gem.h
-index 5ae37d0d3646f..b6347a7a2d346 100644
---- a/drivers/gpu/drm/panthor/panthor_gem.h
-+++ b/drivers/gpu/drm/panthor/panthor_gem.h
-@@ -240,7 +240,7 @@ struct panthor_kernel_bo {
- 	struct drm_mm_node va_node;
++/**
++ * struct panthor_fw_section_mem - FW section memory mappings
++ */
++struct panthor_fw_section_mem {
++	/**
++	 * @node: Used to keep track of dynamic allocations of
++	 * firmware memory sections.
++	 */
++	struct list_head node;
++
++	/**
++	 * @kbo: The kernel buffer object backing the section.
++	 */
++	struct panthor_kernel_bo *kbo;
++};
++
+ /**
+  * struct panthor_fw_section - FW section
+  */
+@@ -176,8 +196,16 @@ struct panthor_fw_section {
+ 	/** @flags: Section flags, as encoded in the FW binary. */
+ 	u32 flags;
+ 
+-	/** @mem: Section memory. */
+-	struct panthor_kernel_bo *mem;
++	/** @vm_map_flags: VM mapping flags used for this section */
++	u32 vm_map_flags;
++
++	/** @mem_mappings: Section's memory mappings. */
++	struct list_head mem_mappings;
++
++	/**
++	 * @va_range: VA space allocated for this section.
++	 */
++	struct drm_mm_node va_range;
  
  	/**
--	 * @kmap: Kernel CPU mapping of @gem.
-+	 * @kmap: Kernel CPU mapping of @obj.
- 	 */
- 	void *kmap;
- };
-@@ -287,7 +287,7 @@ panthor_kernel_bo_gpuva(struct panthor_kernel_bo *bo)
- static inline size_t
- panthor_kernel_bo_size(struct panthor_kernel_bo *bo)
- {
--	return bo->obj->size;
-+	return bo->va_node.size;
+ 	 * @name: Name of the section, as specified in the binary.
+@@ -281,6 +309,32 @@ struct panthor_vm *panthor_fw_vm(struct panthor_device *ptdev)
+ 	return ptdev->fw->vm;
  }
  
- static inline int
-@@ -321,7 +321,7 @@ panthor_kernel_bo_vunmap(struct panthor_kernel_bo *bo)
- struct panthor_kernel_bo *
- panthor_kernel_bo_create(struct panthor_device *ptdev, struct panthor_vm *vm,
- 			 size_t size, u32 bo_flags, u32 vm_map_flags,
--			 u64 gpu_va, const char *name);
-+			 bool skip_va_alloc, u64 gpu_va, const char *name);
++static void *get_first_shared_section_addr(struct panthor_device *ptdev)
++{
++	struct panthor_fw_section_mem *mem;
++
++	mem = list_first_entry_or_null(&ptdev->fw->shared_section->mem_mappings,
++				       struct panthor_fw_section_mem, node);
++
++	if (mem && mem->kbo)
++		return mem->kbo->kmap;
++
++	return NULL;
++}
++
++static u64 get_first_shared_section_size(struct panthor_device *ptdev)
++{
++	struct panthor_fw_section_mem *mem;
++
++	mem = list_first_entry_or_null(&ptdev->fw->shared_section->mem_mappings,
++				       struct panthor_fw_section_mem, node);
++
++	if (mem && mem->kbo)
++		return panthor_kernel_bo_size(mem->kbo);
++
++	return 0;
++}
++
+ /**
+  * panthor_fw_get_glb_iface() - Get the global interface
+  * @ptdev: Device.
+@@ -466,25 +520,32 @@ static int panthor_fw_binary_sub_iter_init(struct panthor_device *ptdev,
+ static void panthor_fw_init_section_mem(struct panthor_device *ptdev,
+ 					struct panthor_fw_section *section)
+ {
+-	bool was_mapped = !!section->mem->kmap;
++	struct panthor_fw_section_mem *mem;
+ 	int ret;
  
- void panthor_kernel_bo_destroy(struct panthor_kernel_bo *bo);
+ 	if (!section->data.size &&
+ 	    !(section->flags & CSF_FW_BINARY_IFACE_ENTRY_ZERO))
+ 		return;
  
-diff --git a/drivers/gpu/drm/panthor/panthor_heap.c b/drivers/gpu/drm/panthor/panthor_heap.c
-index b22b0a9076560..7e98f5b0edbf3 100644
---- a/drivers/gpu/drm/panthor/panthor_heap.c
-+++ b/drivers/gpu/drm/panthor/panthor_heap.c
-@@ -154,7 +154,7 @@ static int panthor_alloc_heap_chunk(struct panthor_heap_pool *pool,
- 	chunk->bo = panthor_kernel_bo_create(pool->ptdev, pool->vm, heap->chunk_size,
- 					     DRM_PANTHOR_BO_NO_MMAP,
- 					     DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC,
--					     PANTHOR_VM_KERNEL_AUTO_VA,
-+					     false, PANTHOR_VM_KERNEL_AUTO_VA,
- 					     "Tiler heap chunk");
- 	if (IS_ERR(chunk->bo)) {
- 		ret = PTR_ERR(chunk->bo);
-@@ -565,7 +565,7 @@ panthor_heap_pool_create(struct panthor_device *ptdev, struct panthor_vm *vm)
- 	pool->gpu_contexts = panthor_kernel_bo_create(ptdev, vm, bosize,
- 						      DRM_PANTHOR_BO_NO_MMAP,
- 						      DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC,
--						      PANTHOR_VM_KERNEL_AUTO_VA,
-+						      false, PANTHOR_VM_KERNEL_AUTO_VA,
- 						      "Heap pool");
- 	if (IS_ERR(pool->gpu_contexts)) {
- 		ret = PTR_ERR(pool->gpu_contexts);
-diff --git a/drivers/gpu/drm/panthor/panthor_sched.c b/drivers/gpu/drm/panthor/panthor_sched.c
-index 545e7ad920f44..aa32820f97819 100644
---- a/drivers/gpu/drm/panthor/panthor_sched.c
-+++ b/drivers/gpu/drm/panthor/panthor_sched.c
-@@ -3527,7 +3527,7 @@ group_create_queue(struct panthor_group *group,
- 						  DRM_PANTHOR_BO_NO_MMAP,
- 						  DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC |
- 						  DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED,
--						  PANTHOR_VM_KERNEL_AUTO_VA,
-+						  false, PANTHOR_VM_KERNEL_AUTO_VA,
- 						  "CS ring buffer");
- 	if (IS_ERR(queue->ringbuf)) {
- 		ret = PTR_ERR(queue->ringbuf);
-@@ -3558,7 +3558,7 @@ group_create_queue(struct panthor_group *group,
- 					 DRM_PANTHOR_BO_NO_MMAP,
- 					 DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC |
- 					 DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED,
--					 PANTHOR_VM_KERNEL_AUTO_VA,
-+					 false, PANTHOR_VM_KERNEL_AUTO_VA,
- 					 "Group job stats");
+-	ret = panthor_kernel_bo_vmap(section->mem);
+-	if (drm_WARN_ON(&ptdev->base, ret))
++	if (section->flags & CSF_FW_BINARY_IFACE_ENTRY_DYNAMIC)
+ 		return;
  
- 	if (IS_ERR(queue->profiling.slots)) {
-@@ -3711,7 +3711,7 @@ int panthor_group_create(struct panthor_file *pfile,
- 						   DRM_PANTHOR_BO_NO_MMAP,
- 						   DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC |
- 						   DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED,
--						   PANTHOR_VM_KERNEL_AUTO_VA,
-+						   false, PANTHOR_VM_KERNEL_AUTO_VA,
- 						   "Group sync objects");
- 	if (IS_ERR(group->syncobjs)) {
- 		ret = PTR_ERR(group->syncobjs);
+-	memcpy(section->mem->kmap, section->data.buf, section->data.size);
+-	if (section->flags & CSF_FW_BINARY_IFACE_ENTRY_ZERO) {
+-		memset(section->mem->kmap + section->data.size, 0,
+-		       panthor_kernel_bo_size(section->mem) - section->data.size);
+-	}
++	list_for_each_entry(mem, &section->mem_mappings, node) {
++		bool was_mapped = !!mem->kbo->kmap;
++
++		ret = panthor_kernel_bo_vmap(mem->kbo);
++		if (drm_WARN_ON(&ptdev->base, ret))
++			return;
+ 
+-	if (!was_mapped)
+-		panthor_kernel_bo_vunmap(section->mem);
++		memcpy(mem->kbo->kmap, section->data.buf, section->data.size);
++		if (section->flags & CSF_FW_BINARY_IFACE_ENTRY_ZERO) {
++			memset(mem->kbo->kmap + section->data.size, 0,
++			       panthor_kernel_bo_size(mem->kbo) - section->data.size);
++		}
++
++		if (!was_mapped)
++			panthor_kernel_bo_vunmap(mem->kbo);
++	}
+ }
+ 
+ /**
+@@ -630,7 +691,8 @@ static int panthor_fw_load_section_entry(struct panthor_device *ptdev,
+ 	if (!section)
+ 		return -ENOMEM;
+ 
+-	list_add_tail(&section->node, &ptdev->fw->sections);
++	INIT_LIST_HEAD(&section->mem_mappings);
++
+ 	section->flags = hdr.flags;
+ 	section->data.size = data_size;
+ 
+@@ -658,14 +720,15 @@ static int panthor_fw_load_section_entry(struct panthor_device *ptdev,
+ 	if (section_size) {
+ 		u32 cache_mode = hdr.flags & CSF_FW_BINARY_IFACE_ENTRY_CACHE_MODE_MASK;
+ 		struct panthor_gem_object *bo;
+-		u32 vm_map_flags = 0;
++		struct panthor_vm *vm = panthor_fw_vm(ptdev);
+ 		u64 va = hdr.va.start;
++		struct panthor_fw_section_mem *mem;
+ 
+ 		if (!(hdr.flags & CSF_FW_BINARY_IFACE_ENTRY_WR))
+-			vm_map_flags |= DRM_PANTHOR_VM_BIND_OP_MAP_READONLY;
++			section->vm_map_flags |= DRM_PANTHOR_VM_BIND_OP_MAP_READONLY;
+ 
+ 		if (!(hdr.flags & CSF_FW_BINARY_IFACE_ENTRY_EX))
+-			vm_map_flags |= DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC;
++			section->vm_map_flags |= DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC;
+ 
+ 		/* TODO: CSF_FW_BINARY_IFACE_ENTRY_CACHE_MODE_*_COHERENT are mapped to
+ 		 * non-cacheable for now. We might want to introduce a new
+@@ -675,33 +738,60 @@ static int panthor_fw_load_section_entry(struct panthor_device *ptdev,
+ 		 * of IO-coherent systems.
+ 		 */
+ 		if (cache_mode != CSF_FW_BINARY_IFACE_ENTRY_CACHE_MODE_CACHED)
+-			vm_map_flags |= DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED;
++			section->vm_map_flags |= DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED;
+ 
+-		section->mem = panthor_kernel_bo_create(ptdev, panthor_fw_vm(ptdev),
+-							section_size,
+-							DRM_PANTHOR_BO_NO_MMAP,
+-							vm_map_flags, false, va, "FW section");
+-		if (IS_ERR(section->mem))
+-			return PTR_ERR(section->mem);
++		if (!(hdr.flags & CSF_FW_BINARY_IFACE_ENTRY_DYNAMIC)) {
++			/* only one object covering the whole section_size */
++			mem = kzalloc_obj(*mem);
+ 
+-		if (drm_WARN_ON(&ptdev->base, section->mem->va_node.start != hdr.va.start))
+-			return -EINVAL;
++			if (!mem)
++				return -ENOMEM;
++
++			mem->kbo = panthor_kernel_bo_create(ptdev, vm, section_size,
++							    DRM_PANTHOR_BO_NO_MMAP,
++							    section->vm_map_flags,
++							    false, va, "FW section");
++
++			if (IS_ERR(mem->kbo))
++				return PTR_ERR(mem->kbo);
+ 
+-		if (section->flags & CSF_FW_BINARY_IFACE_ENTRY_SHARED) {
+-			ret = panthor_kernel_bo_vmap(section->mem);
+-			if (ret)
++			if (drm_WARN_ON(&ptdev->base, mem->kbo->va_node.start != hdr.va.start))
++				return -EINVAL;
++
++			list_add_tail(&mem->node, &section->mem_mappings);
++
++			if (section->flags & CSF_FW_BINARY_IFACE_ENTRY_SHARED) {
++				ret = panthor_kernel_bo_vmap(mem->kbo);
++				if (ret)
++					return ret;
++			}
++
++			section->va_range.start = panthor_kernel_bo_gpuva(mem->kbo);
++			section->va_range.size = panthor_kernel_bo_size(mem->kbo);
++		} else {
++			/* For dynamic sections, allocate the VA, but not the backing object(s) */
++			size_t size = ALIGN(section_size, vm_pgsz);
++
++			ret = panthor_vm_alloc_va(vm, va, size, &section->va_range);
++			if (ret)  {
++				drm_err(&ptdev->base, "panthor_vm_alloc_va returned %d\n", ret);
+ 				return ret;
++			}
++
+ 		}
+ 
+ 		panthor_fw_init_section_mem(ptdev, section);
++		list_add_tail(&section->node, &ptdev->fw->sections);
+ 
+-		bo = to_panthor_bo(section->mem->obj);
++		list_for_each_entry(mem, &section->mem_mappings, node) {
++			bo = to_panthor_bo(mem->kbo->obj);
+ 
+-		/* An sgt should have been requested when the kernel BO was GPU-mapped. */
+-		if (drm_WARN_ON_ONCE(&ptdev->base, !bo->dmap.sgt))
+-			return -EINVAL;
++			/* An sgt should have been requested when the kernel BO was GPU-mapped. */
++			if (drm_WARN_ON_ONCE(&ptdev->base, !bo->dmap.sgt))
++				return -EINVAL;
+ 
+-		dma_sync_sgtable_for_device(ptdev->base.dev, bo->dmap.sgt, DMA_TO_DEVICE);
++			dma_sync_sgtable_for_device(ptdev->base.dev, bo->dmap.sgt, DMA_TO_DEVICE);
++		}
+ 	}
+ 
+ 	if (hdr.va.start == CSF_MCU_SHARED_REGION_START)
+@@ -754,6 +844,7 @@ static void
+ panthor_reload_fw_sections(struct panthor_device *ptdev, bool full_reload)
+ {
+ 	struct panthor_fw_section *section;
++	struct panthor_fw_section_mem *mem;
+ 
+ 	list_for_each_entry(section, &ptdev->fw->sections, node) {
+ 		struct sg_table *sgt;
+@@ -761,12 +852,17 @@ panthor_reload_fw_sections(struct panthor_device *ptdev, bool full_reload)
+ 		if (!full_reload && !(section->flags & CSF_FW_BINARY_IFACE_ENTRY_WR))
+ 			continue;
+ 
++		if (section->flags & CSF_FW_BINARY_IFACE_ENTRY_DYNAMIC)
++			continue;
++
+ 		panthor_fw_init_section_mem(ptdev, section);
+ 
+-		/* An sgt should have been requested when the kernel BO was GPU-mapped. */
+-		sgt = to_panthor_bo(section->mem->obj)->dmap.sgt;
+-		if (!drm_WARN_ON_ONCE(&ptdev->base, !sgt))
+-			dma_sync_sgtable_for_device(ptdev->base.dev, sgt, DMA_TO_DEVICE);
++		list_for_each_entry(mem, &section->mem_mappings, node) {
++			/* An sgt should have been requested when the kernel BO was GPU-mapped. */
++			sgt = to_panthor_bo(mem->kbo->obj)->dmap.sgt;
++			if (!drm_WARN_ON_ONCE(&ptdev->base, !sgt))
++				dma_sync_sgtable_for_device(ptdev->base.dev, sgt, DMA_TO_DEVICE);
++		}
+ 	}
+ }
+ 
+@@ -886,24 +982,82 @@ static int panthor_fw_load(struct panthor_device *ptdev)
+  * iface_fw_to_cpu_addr() - Turn an MCU address into a CPU address
+  * @ptdev: Device.
+  * @mcu_va: MCU address.
+- * @size: Size of the object pointed to by @mcu_va.
++ * @size: Size of the object pointed at by @mcu_va.
++ *
++ * Return a CPU address for an MCU address in a SHARED or DYNAMIC section.
++ * If the MCU address is in a dynamic section of the firmware, allocate memory for the
++ * section and map it into the firmware's VMA.
+  *
+- * Return: NULL if the object is not part of the shared section, non-NULL otherwise.
++ * Return: NULL if the object is not part of a shared section, non-NULL otherwise.
+  */
+ static void *iface_fw_to_cpu_addr(struct panthor_device *ptdev, u32 mcu_va, size_t size)
+ {
+-	u64 shared_mem_start = panthor_kernel_bo_gpuva(ptdev->fw->shared_section->mem);
+-	size_t shared_mem_size = panthor_kernel_bo_size(ptdev->fw->shared_section->mem);
+-	u64 offset;
++	struct panthor_fw_section *section = NULL;
++	void *addr = NULL;
+ 
+-	if (mcu_va < shared_mem_start)
+-		return NULL;
++	list_for_each_entry(section, &ptdev->fw->sections, node) {
++		u64 shared_mem_start = section->va_range.start;
++		size_t shared_mem_size = section->va_range.size;
++		struct panthor_fw_section_mem *mem = NULL;
++		u64 offset;
+ 
+-	offset = mcu_va - shared_mem_start;
+-	if (offset > shared_mem_size || size > shared_mem_size - offset)
+-		return NULL;
++		if (mcu_va < shared_mem_start)
++			continue;
++
++		offset = mcu_va - shared_mem_start;
++		if (offset > shared_mem_size || size > shared_mem_size - offset)
++			continue;
++
++		list_for_each_entry(mem, &section->mem_mappings, node) {
++			shared_mem_start = panthor_kernel_bo_gpuva(mem->kbo);
++			shared_mem_size = panthor_kernel_bo_size(mem->kbo);
+ 
+-	return ptdev->fw->shared_section->mem->kmap + offset;
++			if (mcu_va < shared_mem_start)
++				continue;
++
++			offset = mcu_va - shared_mem_start;
++			if (offset > shared_mem_size || size > shared_mem_size - offset)
++				continue;
++
++			addr = mem->kbo->kmap;
++			if (addr)
++				break;
++		}
++
++		if (!addr && (section->flags & CSF_FW_BINARY_IFACE_ENTRY_DYNAMIC)) {
++			/* allocate a new memory chunk for the dynamic sections */
++			size_t align_size = ALIGN(size, panthor_vm_page_size(panthor_fw_vm(ptdev)));
++
++			mem = kzalloc_obj(*mem);
++			if (!mem)
++				return NULL;
++
++			mem->kbo = panthor_kernel_bo_create(ptdev, panthor_fw_vm(ptdev),
++							    align_size, DRM_PANTHOR_BO_NO_MMAP,
++							    section->vm_map_flags, true,
++							    mcu_va, "Dynamic FW section");
++
++			if (IS_ERR(mem->kbo)) {
++				kfree(mem);
++				return NULL;
++			}
++
++			list_add_tail(&mem->node, &section->mem_mappings);
++			if (panthor_kernel_bo_vmap(mem->kbo))
++				return NULL;
++
++			if (section->flags & CSF_FW_BINARY_IFACE_ENTRY_ZERO)
++				memset(mem->kbo->kmap, 0, size);
++
++			addr = mem->kbo->kmap;
++			offset = 0;
++		}
++
++		if (addr)
++			return addr + offset;
++	}
++
++	return addr;
+ }
+ 
+ static int panthor_init_cs_iface(struct panthor_device *ptdev,
+@@ -912,7 +1066,7 @@ static int panthor_init_cs_iface(struct panthor_device *ptdev,
+ 	struct panthor_fw_global_iface *glb_iface = panthor_fw_get_glb_iface(ptdev);
+ 	struct panthor_fw_csg_iface *csg_iface = panthor_fw_get_csg_iface(ptdev, csg_idx);
+ 	struct panthor_fw_cs_iface *cs_iface;
+-	u64 shared_section_sz = panthor_kernel_bo_size(ptdev->fw->shared_section->mem);
++	u64 shared_section_sz = get_first_shared_section_size(ptdev);
+ 	u64 iface_offset = CSF_GROUP_CONTROL_OFFSET +
+ 			   ((u64)csg_idx * glb_iface->control->group_stride) +
+ 			   CSF_STREAM_CONTROL_OFFSET +
+@@ -929,7 +1083,7 @@ static int panthor_init_cs_iface(struct panthor_device *ptdev,
+ 		return -ENOMEM;
+ 
+ 	spin_lock_init(&cs_iface->lock);
+-	cs_iface->control = ptdev->fw->shared_section->mem->kmap + iface_offset;
++	cs_iface->control = get_first_shared_section_addr(ptdev) + iface_offset;
+ 	cs_iface->input = iface_fw_to_cpu_addr(ptdev, cs_iface->control->input_va,
+ 					       sizeof(*cs_iface->input));
+ 	cs_iface->output = iface_fw_to_cpu_addr(ptdev, cs_iface->control->output_va,
+@@ -983,7 +1137,7 @@ static int panthor_init_csg_iface(struct panthor_device *ptdev,
+ {
+ 	struct panthor_fw_global_iface *glb_iface = panthor_fw_get_glb_iface(ptdev);
+ 	struct panthor_fw_csg_iface *csg_iface;
+-	u64 shared_section_sz = panthor_kernel_bo_size(ptdev->fw->shared_section->mem);
++	u64 shared_section_sz = get_first_shared_section_size(ptdev);
+ 	u64 iface_offset = CSF_GROUP_CONTROL_OFFSET +
+ 			   ((u64)csg_idx * glb_iface->control->group_stride);
+ 	unsigned int i;
+@@ -998,7 +1152,7 @@ static int panthor_init_csg_iface(struct panthor_device *ptdev,
+ 		return -ENOMEM;
+ 
+ 	spin_lock_init(&csg_iface->lock);
+-	csg_iface->control = ptdev->fw->shared_section->mem->kmap + iface_offset;
++	csg_iface->control = get_first_shared_section_addr(ptdev) + iface_offset;
+ 	csg_iface->input = iface_fw_to_cpu_addr(ptdev, csg_iface->control->input_va,
+ 						sizeof(*csg_iface->input));
+ 	csg_iface->output = iface_fw_to_cpu_addr(ptdev, csg_iface->control->output_va,
+@@ -1051,17 +1205,17 @@ static u32 panthor_get_instr_features(struct panthor_device *ptdev)
+ static int panthor_fw_init_ifaces(struct panthor_device *ptdev)
+ {
+ 	struct panthor_fw_global_iface *glb_iface = &ptdev->fw->iface.global;
+-	u64 shared_section_sz = panthor_kernel_bo_size(ptdev->fw->shared_section->mem);
++	u64 shared_section_sz = get_first_shared_section_size(ptdev);
+ 	unsigned int i;
+ 
+-	if (!ptdev->fw->shared_section->mem->kmap)
++	if (!get_first_shared_section_addr(ptdev))
+ 		return -EINVAL;
+ 
+ 	if (sizeof(*glb_iface->control) > shared_section_sz)
+ 		return -EINVAL;
+ 
+ 	spin_lock_init(&glb_iface->lock);
+-	glb_iface->control = ptdev->fw->shared_section->mem->kmap;
++	glb_iface->control = get_first_shared_section_addr(ptdev);
+ 
+ 	if (!glb_iface->control->version) {
+ 		drm_err(&ptdev->base, "Firmware version is 0. Firmware may have failed to boot");
+@@ -1352,6 +1506,7 @@ int panthor_fw_post_reset(struct panthor_device *ptdev)
+ void panthor_fw_unplug(struct panthor_device *ptdev)
+ {
+ 	struct panthor_fw_section *section;
++	struct panthor_fw_section_mem *mem;
+ 
+ 	disable_delayed_work_sync(&ptdev->fw->watchdog.ping_work);
+ 
+@@ -1361,8 +1516,17 @@ void panthor_fw_unplug(struct panthor_device *ptdev)
+ 		panthor_fw_stop(ptdev);
+ 	}
+ 
+-	list_for_each_entry(section, &ptdev->fw->sections, node)
+-		panthor_kernel_bo_destroy(section->mem);
++	list_for_each_entry(section, &ptdev->fw->sections, node) {
++		struct panthor_fw_section_mem *tmp;
++
++		list_for_each_entry_safe(mem, tmp, &section->mem_mappings, node) {
++			list_del(&mem->node);
++			panthor_kernel_bo_destroy(mem->kbo);
++			kfree(mem);
++		}
++		if (section->flags & CSF_FW_BINARY_IFACE_ENTRY_DYNAMIC)
++			panthor_vm_free_va(panthor_fw_vm(ptdev), &section->va_range);
++	}
+ 
+ 	/* We intentionally don't call panthor_vm_idle() and let
+ 	 * panthor_mmu_unplug() release the AS we acquired with
 -- 
 2.56.1
 
