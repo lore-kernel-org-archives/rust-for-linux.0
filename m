@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015499;
-	b=t94/u5XUp3WMx+bQvo8lIdH3c3tmvtuwsSU59Rkd9RJ3AmWgKA1Ejj6j/kWS95pNC6Kh
-	 u/TxBF9wrVnUXaHNW3HSc1untlyr+2miFfV90BhPVsLZ9Slp98IP1EKD0i7HgbZVnn/CZ
-	 KHOvroVXNtGMWPd+Clz3jozA/UpJQC+zi3odt6Q/QMpFkPmFO5ooFcWNPllG3yZBNY/Zt
-	 3001MUXGpbhgboWewIYPvgi7QckhsoEz3Gj2gOikB53l2e9+00QO6BGNmspRee4bOBF1+
-	 zdEkHeayDkZe870t449aJQrxNEKBqYzHhOoBMv7zKfUSB9AkTVSvppazNCbdvQz7wBw==
+	t=1797015505;
+	b=o5XzuFRZViWdhd+gRKc2H03PTibEdQtAUn7+9ub7IttiT3CHn6DER5y0ToLyE0RC2iDd
+	 snvZYIJrqbRvlbgtpVU7Rc5DtgYHxB1IpWZZfJsubyunH6NR5MVACxhw01J4rdvt9zpoN
+	 Iyb9SnOfEBT+2xSJ3grWaoV8X63fHLmIQksv4hScs960xHCvVMWgFs9BsbEauqY0P17Gb
+	 qsDeppIexuuqgQ3alERBIAlaiJjocLmdVobi+tKliSQncfer1SKu8/R8n6CKzS/I9Cxv2
+	 Byeqkm5K009d2gwH2dOdCavnYKBR+Bswn6wB7PEKG/n/Ytqkl5du1jIJmCsEtLUkOrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015505;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=jpLnSCYSXJRlKze33zYytwXEbkRwtk+tiImhxgOMk4o=;
-	b=jX3YsrajysRz+RdYbTzOvowkfLi5SATESE7KD1MVzbfrST7Xbx+cOOFoP8+b0ymhjEKK
-	 qey3mhBFZeIAA8Xe0pktaVZu+Mb15IVqWTZw8+qoQbX/iba4WVy7eNlczQwWD0RiPIwi2
-	 Y19Tys+jn7rruPVD/CBdLdSrP5j+Vc8ynFEotP+SFbxrqBOiDsqDkFgkq4w+gPbElodRG
-	 ueNSkC2RNAFBD2ga2K9SwaEM67uUwmXAKRUU78+4C4/mUMKHvYJGzcH0pTH2U8T2TavDc
-	 lltFRS0odH1OruewwdyIu46cO16pE+yYXtXTU8KNf0kUjhsYQWy7r01aq2Rq7Z8lV9w==
+	bh=ajySj247bFbuAtNOY3UbqBh2LeKutlMA3jlArMra4XY=;
+	b=BA3m5kjpDomI6Xx3lAPI+2ODFsnyDDIk6hyYmyqarfaPiT+U6Mszf3qz7j3fUHzk5GHu
+	 VxDCkqj3kv3En9VkeT8w++VbDGespsd/1g393LIokcwGNBf9KG9k4WzUIaKQOdCu8eIiO
+	 2tZHmBLrkifX00jlz/6PP+2LEKbYYlMnR3LKaxjrX570LkHPWQr9a8cbFInpnMQ21jFXn
+	 2OgC+YfhD0wZLUnYQsaLJB1g58rRx6NbYkxFOYHM/GfZrM7hEuWrjBJyaHI8TbQy/GlTd
+	 zx5A+Kd1/R6zOQGCWSfHgUpMG51fXfakKR/8tYlmuMi0BxXegurLRYBFXozmnxVjYfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcQWDo44;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqxY2j+O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5506606A31A;
-	Fri, 11 Dec 2026 18:58:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC25606A32D;
+	Fri, 11 Dec 2026 18:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcQWDo44
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CA8E1F01562;
-	Fri, 11 Dec 2026 18:58:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqxY2j+O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19A9C1F01562;
+	Fri, 11 Dec 2026 18:58:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015499;
-	bh=jpLnSCYSXJRlKze33zYytwXEbkRwtk+tiImhxgOMk4o=;
+	s=k20260515; t=1797015504;
+	bh=ajySj247bFbuAtNOY3UbqBh2LeKutlMA3jlArMra4XY=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=IcQWDo444OMCgibPAo6b4IYxa21ibj6r7xd27Vdt55TQ7S2qn1bK64EmPqgH36Vzh
-	 9uCZQnqB/IFChQQmLo+A7F0HTKymfyMSuExUOoA1kS+ivf2DmH5oRXboOwvjEKJMuZ
-	 qLAB5hgDklUyIoVTEb+PLx2ocCEkCRiShX3C3cZJp0PRTJcLUzHtvQ2HEytnkye67c
-	 Xaf153h9eQ1FIC6wrWpZuFzpIY5ka7f2FZI0/bEqoP+Gm4tZJ8SEaiNchLiGPeKzGE
-	 FR38ZCy3EOu92Mw3X3FJJS1HAC1BTd9Gslb9/VukB1OEQMjb0/eachjGrr8dh1bZyn
-	 qKStDcXNNLzUw==
+	b=WqxY2j+OLe3wyxYQ+dBqQB7bTp/p+xy1cMXGA0/PH4btmylx8zs3NNfeNE8G57Mvm
+	 1Njagv+qZhQASRfqPg8Xp/hlDI+OzU29eSW/TMZ9c4he2J62OH9Fu0l2JGlEq/Dc2t
+	 /b1ZLxxMm4KfK0oCrDJZrqExNjKEtpY8d5tXnVlcDJoZTmhV2ULZSD9UFYCqily0hV
+	 lXt5JYv/XuFOpuMGVFM+vgIBK2sn2yS/ABwNWG6nXDZQanoXa3wEV+BjUjzgbNvapj
+	 2+BTgzRicqHQbqefNiL5n2LMjKi+DxewYL/rmyWedoPvkDU7cxX2lLrJ1SMl/jSuLE
+	 JREaoHpp+E1iA==
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v8 2/3] drm/tyr: add TyrIrq threaded IRQ wrapper
+Subject: Re: [PATCH v8 3/3] drm/tyr: add Job IRQ handling
 From: Daniel Almeida <daniel.almeida@kernel.org>
 To: Laura Nao <laura.nao@collabora.com>
 Cc: Daniel Almeida <daniel.almeida@collabora.com>, 
@@ -67,41 +67,22 @@ Cc: Daniel Almeida <daniel.almeida@collabora.com>,
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  rust-for-linux@vger.kernel.org, kernel@collabora.com, 
  Deborah Brouwer <deborah.brouwer@collabora.com>
-In-Reply-To: <20261211-tyr-irq-v2-v8-2-ceb70490314b@collabora.com>
+In-Reply-To: <20261211-tyr-irq-v2-v8-3-ceb70490314b@collabora.com>
 References: <20261211-tyr-irq-v2-v8-0-ceb70490314b@collabora.com>
- <20261211-tyr-irq-v2-v8-2-ceb70490314b@collabora.com>
+ <20261211-tyr-irq-v2-v8-3-ceb70490314b@collabora.com>
 Date: Fri, 11 Dec 2026 15:58:04 -0300
-Message-Id: <179701548426.529733.18019921942214685111.b4-review@b4>
+Message-Id: <179701548427.529733.12135194642601591221.b4-review@b4>
 X-Mailer: b4 0.15.2
 
-On Fri, 11 Dec 2026 15:18:13 +0100, Laura Nao <laura.nao@collabora.com> wrote:
-> diff --git a/drivers/gpu/drm/tyr/irq.rs b/drivers/gpu/drm/tyr/irq.rs
-> new file mode 100644
-> index 0000000000000..28fbdafd31f1a
-> --- /dev/null
-> +++ b/drivers/gpu/drm/tyr/irq.rs
-> @@ -0,0 +1,240 @@
-> [ ... skip 205 lines ... ]
-> +        // deregistered. `free_irq()` itself waits for any handler already in
-> +        // flight to complete, and having already flagged `Unregistering`, such a
-> +        // handler will not re-enable the mask (see `TyrIrq::handle_threaded`).
-> +        let handler = self.registration.handler();
-> +        let hw_guard = handler.hw.access();
-> +        *handler.lock.lock() = IrqState::Unregistering;
+On Fri, 11 Dec 2026 15:18:14 +0100, Laura Nao <laura.nao@collabora.com> wrote:
+> [...]
+> Co-developed-by: Daniel Almeida <daniel.almeida@collabora.com>
+> Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
+> Co-developed-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+> Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+> Signed-off-by: Laura Nao <laura.nao@collabora.com>
 
-This lock needs to still be taken when the statement below runs:
-
-> +        handler.irq.clear_mask(hw_guard.iomem());
-
-But since there is no let binding, it is immediately unlocked instead.
-
-Could you please reintroduce it? i.e.:
-
-let mut state = handler.lock.lock();
-*state = IrqState::Unregistering;
-handler.irq.clear_mask(hw_guard.iomem());
-
-With that fixed,
+With the change to 2/3,
 
 Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
 
