@@ -1,45 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946303;
-	b=whYox2Vct9Eb3pnKrcZQ4URwtyQ4y0qW8Sz7chqg5TmoqVSriAQ9kBJFdp6rOKhVa9Az
-	 tmFAeSlSExzi7oh1XKtNtcgfavyFnOPgCnHN0Dob/VE3KCZPrWL2N4LJJ9CFAKEw3qM0K
-	 qGIJLHQTPriwdSxJposNPDkyqT3E87zgGACaX6IwOHvs60xA8t5aEJk3kikH2MVbOxvKw
-	 z2rpeu0DyHtRIaa0WI+oEbSW19XekIZIgPf3rMfwTaLd1QbXWMM9biM0bCjIoevoSmXW0
-	 CxmRG3TZbNcIv3szlobVOEsST4EAbPaBRPTl3lSEbUQOJhjmCyPZfZfPmQxnp/eRPYA==
+	t=1796950361;
+	b=1EKsLXwReWHJkQaDJumh+xrFJFiRlc+tUsvAN0XkV9wJSeOa2Oi0WFj1tFNy/AyAI0Ea
+	 vRagdklmKFJW46qhRtbpaJUixlSO2BOBRiZL7rz8vYYu06BgP2f1MJEBeOBGOv9B15ep1
+	 1ngsifYIL9gXweA6Wc5+J6Ir7LnW/LWsvJXvCTP+lCdMg/unyrvtW6O3V/UkFUcrPhTx9
+	 l7PWpxkXXoEewq4t/U7QRiVhDutZ+ZcNiqqB80URUGEjWYguQGhMmdDzE04s5Nnh/P4rT
+	 kIPXDbYt1oSrVO+dncJBoEbm2TvirDySMMNaU2KAaXXnAxe0/qq4fsS5t5JGHKK8RJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946303;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
-	 In-Reply-To;
-	bh=nRWTd2INAKZ5ZLTve5+ylXcCaThaaVMnkNlT8p0cyLE=;
-	b=jp95rQOx/OViR9CwTYdkKzXoNEp7nqhBimm0O/L8zP3A5LhglFn8EKfu3ASkjut5iwH7
-	 qK09o5zbyp6wzmgU7o9vKVWdIqngJy3byQG8gBT5eSfx92Rt0tt+sc1UIyZiD/PU9f/LL
-	 KOwKRZh2ZW3+l2tovXbcKX3dVzorqofvrne371sSL3O59BlyIz3JpZ3mBrFWHixyudGUI
-	 76ifXDGvNNQdAr5CjiBECeeYEZabqioyjmiXexB+X5IfpNu0JQiGawmPcl9/Nt5MKoNMr
-	 O9Wv0e7XQIEUjHCGCguA8ZZuVHH1YX5kPdgyGpqyRmolNbg7Ba6yXX72uJC1dzPoDXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796950361;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID;
+	bh=5AyAAZ8k536tTEgraYQHjA7rsyY+GNqPdHRuVUJ/tLs=;
+	b=hSDsxXy0qJX4ysLRv547pp2dgeiRirFj+pRSj+vQNkjMuXGs7axJlxxBYfjAp3/1MLZ4
+	 odHus+2iRSUK02gEARix3jMBA0VlHvoLMfcT27oULAMussnSX4xaMnalA6qYFOuqLd7MP
+	 LeDBtRkAmsnfMV/MY3kCI2t2fYiZRfTbms6dAwTNWP8Wc2qOf+QuAl556k5cNtdQEN6rF
+	 qF/oUjXYTAsvGgrMXtqTToo3R8NuZuhptnN86D7Ul7dNRi6LPpOXf++dj1hLSWXGSp4OH
+	 QoQl6X405vnXVU3A+CwgqABaGVwCJpS5wvS4kAsyHqG7gxTblIUR91rz1vPjcXYh8Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N95gm+5c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=soHlMpR2;
+	arc=none smtp.remote-ip=95.215.58.164
+Received: from mta1.migadu.com (out-164.mta1.migadu.com [95.215.58.164])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15847606A31A;
-	Thu, 10 Dec 2026 23:45:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BD6606A325
+	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 00:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35BD6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N95gm+5c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD8531F0092B;
-	Thu, 10 Dec 2026 23:44:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796946302;
-	bh=nRWTd2INAKZ5ZLTve5+ylXcCaThaaVMnkNlT8p0cyLE=;
-	h=Date:Cc:To:From:Subject:References:In-Reply-To;
-	b=N95gm+5c7er1HmCjbYVcJLFmVrxDV2FOroUPWkU23bnuoqxSMwPsTtJpTM+B32juY
-	 M2fb+MN11Gq5r19I0jlY8QMe0dpy94ZZXh0WhgHBb+3bKB+55UB2TFSE0NctP60j0S
-	 W0jLJ+VVaWB6tLg9yp2cy7uZn52YmNEKerCLTj21Mb7PMpczkWvtcD1Hxoo8/ik1ft
-	 EZZco2kNTlEPWrz1+TCf4k/nQU6EDs1SrMa8UhHEt214uk/uDMINFGbrE95wbvcsHe
-	 bEqgLrHW241RunoYHjGo3G1eF6flgsf2hjJy90guUsi9I9KbpKPn9Fg3kdIWAN0Hw9
-	 eizMtvnQbFrzA==
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=soHlMpR2
+X-Envelope-To: rust-for-linux@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PuFGpOrxdl/xKo0BP9Fp2r5Am6T3NMsbycKsv98HOQ4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796950357; v=1; x=1797555157;
+ b=soHlMpR2jPCMdUza1RLbJ2yivwahCH1U3kiQq8LZSRGdumaZVI78Dzg1B+u8ONA48Xz9uWkm
+ Jkc7z6X4VDARa2X1J05e432iAv5PH3UHY8HJKCwWly03Op9tS+/0XahzSPQNipC2kiiH2upn+FR
+ Yk9Rq3N93vFgattBhtESHk54=
+X-Envelope-To: rust-for-linux@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4e0e216b8aa219e4;
+	Fri, 11 Dec 2026 00:52:37 +0000
+X-Mizu-Trace-ID: 4e0e216b8aa219e4
+X-Migadu-Flow: FLOW_OUT
+From: Alvin Sun <alvin.sun@linux.dev>
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Daniel Almeida <daniel.almeida@collabora.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, Björn Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Onur Özkan <work@onurozkan.dev>, Alvin Sun <alvin.sun@linux.dev>
+Cc: nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH] rust: drm: expose pinned registration data
+In-Reply-To: <20261209161032.1613851-1-dakr@kernel.org>
+References: <20261209161032.1613851-1-dakr@kernel.org>
+Date: Fri, 11 Dec 2026 00:52:37 +0000
+Message-ID: <63ead6cf8cf536b2.1796950357@smtp.migadu.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -48,86 +62,24 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 00:44:53 +0100
-Message-Id: <DNHGAQY4DNC5.3160IK87MIZDJ@kernel.org>
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-To: "Simon Song" <xinmengs@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 7/7] rust: vfio: pci: add Operations::bar_len()
-References: <20261210154611.2648364-1-xinmengs@nvidia.com>
- <20261210154611.2648364-8-xinmengs@nvidia.com>
-In-Reply-To: <20261210154611.2648364-8-xinmengs@nvidia.com>
 
-On Thu Dec 10, 2026 at 4:46 PM CET, Simon Song wrote:
-> +    #[optional]
-> +    fn bar_len<'res>(
-> +        _reg_data: &Self::RegistrationData<'res>,
-> +        _open_data: Pin<&Self::OpenData<'_, 'res>>,
-> +        _bar: u32,
+On Wed,  9 Dec 2026 17:10:17 +0100 Danilo Krummrich <dakr@kernel.org> wrote:
+> DriverFile::open() receives an ordinary shared reference to registration
+> data, so drivers cannot use pin-init's with_project_ref() to project
+> self-referential fields together and preserve their lifetime
+> relationships.
+>
+> Registration structurally pins its data from initialization until the
+> data is dropped. Expose this guarantee by passing Pin<&RegistrationData>
+> through registration_data_with() and DriverFile::open().
+>
+> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 
-IIUC, this is already guaranteed to be < PCI_STD_NUM_BARS, so it would be n=
-ice
-to capture this invariant with a new type, maybe pci::StandardBarIndex in
-pci/io.rs with a re-export from pci.rs.  It can have both an unsafe constru=
-ctor
-and a fallible safe constructor that checks the range.
+I rebased my Tyr VM/BO ioctl series onto the latest drm-rust-next on top
+of this patch. Tyr boots and passes the Panthor GEM and VM IGT tests on
+my RK3588S board.
 
-> +/// Returns the size of BAR `bar` as userspace sees it: the size from [`=
-Operations::bar_len`],
-> +/// capped at the size of the PCI resource, or else the size of the reso=
-urce.
-> +///
-> +/// # Safety
-> +///
-> +/// `vdev` must belong to a registered `Device<T>` whose open data exist=
-s and is not destroyed
-> +/// before return, and `bar` must be the index of a standard BAR.
-> +unsafe fn presented_bar_len<T: Operations>(
-> +    vdev: *mut bindings::vfio_pci_core_device,
-> +    bar: c_int,
-> +) -> bindings::resource_size_t {
+Tested-by: Alvin Sun <alvin.sun@linux.dev>
 
-I think the function can be safe, consider this signature.
-
-	impl<T: Operations> Device<T, DataQuery> {
-	    fn presented_bar_len(&self, bar: pci::StandardBarIndex) -> ResourceSiz=
-e {}
-	}
-
-> +    // SAFETY: `vdev` is a live `vfio_pci_core_device`, whose `pdev` is =
-the device bound to
-> +    // this driver, and `bar` is one of its standard BARs.
-> +    let physical =3D unsafe { bindings::pci_resource_len((*vdev).pdev, b=
-ar) };
-
-If we add
-
-	impl<T: Operations, Ctx: DeviceContext> Device<T, Ctx> {
-	    fn pci_device(&self) -> &pci::Device {}
-	}
-
-this just becomes
-
-	vdev.pci_device().resource_len()
-
-Thanks,
-Danilo
+Best regards,
+Alvin
