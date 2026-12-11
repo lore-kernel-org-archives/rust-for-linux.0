@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994364;
-	b=KHp5BeGoOEvMSWgashBAl7E3OUMPWlKjnC54S4g18qo/d+eTtPYJJx7BVMludiM9dWNR
-	 Fqd++C9eqthqG0xDjadfLW94u9v+laLTuAOwVcwFlhWU+SzK5+NwAw0hrqsB8OecmtOSm
-	 ylOYmdiugQDiBtN+DMRA7AJqaqBydKMmArqFkR39knuakAHl2lIhzhlg3hbmnJTfCXgEs
-	 cfnpgOviqyTAIbHh9QOw13WnSM64lBYtkXPsdCwsenn1Kzl98KVhmRPIiy/FgFeE5reG3
-	 AFHUO00G/TDPacxxegWVPMwgBOjKSus20IGAMGvTn/ycjR1DWQLfDZrnQkl08CcpsXg==
+	t=1796994376;
+	b=gQ3MpTp2NAPG7x2sNQ0BxjhLk4wEiLj0PfOnL3AD/pDJ+UgYscFVcB4SIEjUFtmgqEfE
+	 xl0joxHFBPmDqTn2LqClJOBqqIcmSShL54IfHuOzC2tSUAyxVvqOUYWFy59Hzwr+gNeZt
+	 3rKq6jTHqGox6zlLdSDiK6c36yVQ6dKKYuKKjvHZl6Jd//XuUgpBq3r4mpSEbRXw10QgV
+	 Sx+VQ8VgoVPmyukGvLp74WzVg5/1T5MGzXkKapwq8/uKV5wB1FUs20/t7vIaji+gwNR2o
+	 2pvVTTF7/9TvQxZKZpa4wUZCJY4B+X0r2d6gPSTs6y+YHrLnsfoRhnRrw14e6A/jGwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994376;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
-	bh=txXo6v+mYUljHcay1xm+ajb2yoDEIUPyEk8bur4DdHs=;
-	b=hX143u109NbpqtZ/XGIzbpfgdJRXLbQ0AIsXrXsE48eA/ArMExp/DqQsi9EtI9GdPYTM
-	 wh+4qwhGRVAEl8S8z3x0wqAjhjJe9beqPs+mYHPzFJAX2LVFmOAqC4KsEKS/aKy07V90k
-	 SbvlyMJOzlcqE7wiqYvNbYeBdUVpGDIyxjvkrLDMMXJv4wS4niIspNYiI5Q4XRtqWnfQj
-	 VN9IEA5At0uo4QqPS5z4lkYyrPIvXsytCN0pXohHJu7lR7vs9BO9XRdXPGKd5sXeSAJXX
-	 xatHWjXhcy0F8FJtQMceQfQ6ynHypiNQQfbXVKvEUTcYsgijZCPqdXWGBW4WIdah71w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
+	bh=h9FDNrT6U9n/xX8eohIgB7XbAweDX/GD538qV5Azc6g=;
+	b=GSrpFTTWCCoUxhRsDnVIIq6ofPDPn5aErvWrFASkUJCs6ndypH+T77ws5g/3DoVy9K0e
+	 cx4zOuJjcw85smu+EgGjPn5vvUL/Vun+lS6mZT1a4yolI9wCqJJj64KcML5Yg88vX7BEo
+	 /V5lsKcGKiZ1zX0kudvqg7A1z+dZ1zYu9kM5tKtd+kuGRBHNwlGolpjAgvHzByThcfKP9
+	 FZA7H8Z0c5HcYhWD+saEF3/qnveWP4xSpE41r4Yv58IWasSIieoBvhtSBqF0NZc8aw/Xl
+	 WTlkieFdx5x25g2qWMmmjuXtmd9vlZt+yHVPwZ1hFJ9SbIIjNTUF/O2pVqkzKCm5fwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jeg305pu;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IFASb2h3;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D175B606A31A
-	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 13:06:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D175B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BC8606A31D
+	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 13:06:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25BC8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jeg305pu
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1525052a1so302623a12.2
-        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 05:06:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IFASb2h3
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so446165b3a.1
+        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 05:06:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796994363; x=1797599163; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=txXo6v+mYUljHcay1xm+ajb2yoDEIUPyEk8bur4DdHs=;
-        b=jeg305puB6p3pR4/L3eSgOH8t3C0r/CafVHKt3FXBC/iT6JzeHZhQud4rYMTo8KswF
-         Qk3oDVh2Xdt0UJMwtb9xreJp+h72FV9Xq+hJyyiamo/OWuIFxoK/vvKuL+dnCGLssANM
-         CYGMltWNjliMRVTkV+/JhZDyUU6QvM0ZHeFvp+9FU7iqkVpBUPs2lZH0gAuFHPuFYmWN
-         uioKIcs/+DCvYtmrRxQ0MSlmJcQjRfRq8+TzlNOwDcG6nh2Yfun2LKT8P1qXkVg1VP32
-         cPIilVVhimbeWczssOHY0LKWyW+BaPfSPYFeMi4RWA2uKRZpxUem585pfWNzsrssaea7
-         supg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796994363; x=1797599163;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796994375; x=1797599175; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=txXo6v+mYUljHcay1xm+ajb2yoDEIUPyEk8bur4DdHs=;
-        b=YtEop0CqFzrJISpxidebo+R/a/AtqkcSzLaC2jJFxVGw4xkRVBe9GdnbNjnGdKPxNy
-         J8oBxZOUY+SRGzz3P4YSkqOyVH1A2UVsd/j041eJujcsQN26gdNQa5WJzNqMPlJzUvcr
-         LMbEszHJkA5lVyp4hhKAdVPzvWO2NNiiJd/gqAcY+nG9s+eCO9U930yXMfGoaMgKRcFJ
-         TNepyBt8SZ9FINaqJndSlLIleIPQM3CKE6fb7CkgbZQsMoptHb/uN7B1B1VfTp4MRdDu
-         3lcc5Ges2r2queGRMshUvvozacPn/nFQ6rfCcOrM5lq46ae3WyFW6u+JRlL5xGkwBet4
-         R+2Q==
-X-Forwarded-Encrypted: i=1; AL+hErHh6hhDDWTVdHmbo7w+sIGs0H1aB8MY3mkDWqOCH0yKVk6k1bEpshjw9DFQgIMK4QF4M17oDBtDQGYmEL0ysg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/KwtGJ/RVL5n91D2vYO+laKzPncG4+g/viupQr+QMrNU5IuVMw
-	HVkYf7O55QlmjP8BU/Op0tsZoJne3ybo/eheMFFkgHwRpCfVQfxQrYY+
-X-Gm-Gg: AZFdTZeWoyRccy28C+p/fBLc52MseIrkKVrgrmjLf2DtZQvaxiiC/Y/A8xAdgkqNyhq
-	1wusG7U/t6J/JudsbvQqeuCH46OFsRdfWzsp3VgUw8o+kAS4D6oLEXOidUbLgIJNXkG9GnFlKPw
-	mdw208mX0dK/7ldEvZaX+A9pvOyin9e07kpj95jhY1l5MwNexB46somSurU40sR/ZE33JFC2lrs
-	PJfr7YKNNA9TI9+J1wWxIqENAyu5IApAbTFcZ17Uqi0Wvdov4fZN5D2/AodXfPQYvLILX8vu0IE
-	d2dyphGv2ilJBPI6UFVUUkp/crppiULS1AaLx1MaXKSOD31MPJrUbFq4thBDjGtDu2RK06G/QWn
-	CbWWE10T6wxuOGyhC0BTrHNeNoneyX0Ue7tlOngRFzLqzZpVIYu08nxEd9d2aEfpAWC4hLMFyMP
-	2E/VGgRlQ23nxv7Wz2kf4R77O8Al5tml4do+vE4pikCRClF3FbymQEZpOMpfEgsebKeLU9LVqjA
-	D0++INeGNCpApxt85fVWB4zHMMRJnUiJbB8nmJ55p2K1ScfY9W/fQgX0DFsxY3ypFIiA55olhqp
-	eZlxkdC601s4EkeUJ068aXpOjmc7v0msZGlbyLKmOU4tWj/O6jL1LUpe6vWB5rfuUT7SHZt119B
-	Xr4UczQeR40JLSdwQN6eiaQLrXTg2JATRGwgr81WMzTACjzmV
-X-Received: by 2002:a05:6a21:e082:b0:3de:7add:653f with SMTP id adf61e73a8af0-41f31c81992mr2591863637.44.1796994363179;
-        Fri, 11 Dec 2026 05:06:03 -0800 (PST)
+        bh=h9FDNrT6U9n/xX8eohIgB7XbAweDX/GD538qV5Azc6g=;
+        b=IFASb2h3nr5ER2nkpVcVnFoE6aanAfjVYYupQjRXOsuRUiWDcpcUgDZ4ljkm4sANZ6
+         Auo8rbJtndV5sZfwvV2ofOREl2bR+Vuy7/cWVyt1vITI+R3wdU0WAIvDFF09CU6mfytW
+         dusC7JVKqRmi257vtuOZoRxUrLcWAQlMsw68FIdP+qk9LJt0WyG9tOhJ7/czK2frF+Dg
+         3p6i0idx6D61BG2srWC0JjAFw44su6ZiXEemxT2kjmJPgEKdN2coCnZ7GtThLYDzfK+m
+         E/Nw7Xf/oxgSyMPeHpba32w9q5N2ATiY6TR71AZaiZRW9C2fYRrtjTFX76WkCR9BtMXg
+         Rjuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796994375; x=1797599175;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=h9FDNrT6U9n/xX8eohIgB7XbAweDX/GD538qV5Azc6g=;
+        b=R4c7QkW8sV0pN2yIxqTyQJRt9xavnBOB+YxBBuaK7iE6xYm4jNScARknqxm3xWxR/g
+         7tgxA/4+41gvt4VmZ9Pkixi5wXUB9Ii0Ha+QvHis2KqRjifQqUFNIdVz4Ov9rAbVkhha
+         1OX2ZK1gTRdybrmFb72x3wq0ZpYw8TrejQh2GEcvrnRPoeMCVG4g6SbtVUlu+dC9Pgdd
+         D8aAWx+V68NoVNBoF6Vv4tNnnA+3Xx2OBsrjjV1n6s8n+44sUN2ui3rMAHk5AiwbYPtm
+         7fYy4jITLagD34CtM6/IAWB8P7Ebi9UzAydXF3vXvuhwxR+7JrkKIw5EhSOKDPJ/I8Q7
+         wM4A==
+X-Forwarded-Encrypted: i=1; AL+hErFNrgysH65z9OG3GO+D9SEJHramiiR5RBTmnBFK84mcMdUBiOEoPALVLaHT8Y6g4zSBdDqOCCfstG8aA7iI3A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcw3rG8zMiVIpSIzPDIpnIkqQU46y/V14zhW3Rl+T1QnWw8iTd
+	x2lperXRrSQUc3JhDn0BRfHMtyOxvU/CLf/Gm+iQajX3HEKgp3S46ENupPJpTA==
+X-Gm-Gg: AZFdTZe1xLCTvlJBYZ8LJm0iwXj62xnCVdhLAPt1ZYeXkW6k7WVJ1CP4t0/pdHM6GgX
+	LFqWxHAGvAy5PgfFRAQEes+Z2RuKclB1ArPhuXldiXqvvH8MkmCluY1yiGZa+CYd08Q/ABWHsLo
+	UvU5lo6+fDLJCpmmzamu3pYpDP6TtT3RYqB5b2zoKJtFxjAo5YCrPNGuzBKunA8aaRFRaVk5B2T
+	dRxMy8HKrQEFQXvVfE3ZbOthO9YxMO/9VyXdCuYMzxGk/RXniyOptWHnL1XcPiZpfyfz3NfIijK
+	vtdGfZ1sAtZx/cadaPrjGMaCb/M4v4VneqEsfX6Hu4jahxqWUy1kEuIOwtfoJmtL21Ms0Rd4qfH
+	1QNV+ifpKHcStjKmOaDHfrRNGFcylO0n8qmLGmHkiwjWgFFEEnEGARlY7FAYokXTtHflJZWCNCe
+	LP4oMKSOIBhnyd272OcR75hmuIg0VQXNwpInJakdvwy30t64WgYJFmrXhU0wH5lGWtsBYv78Gj5
+	KqvWltG/amQGM2HHqpZ/v+FqpyP6HXG48lvfvoy7QD46ouHO1Fj9wu8hFWYCgdPRmQjJotnyaCj
+	CgB/e2JSUjUQwUh9URLOZAqmZ/h1JrRVLLhlgFbvUOkabctyuuGkukIjHj8YRZ6um2TarUWTY5Q
+	5Df1FGf+CLPoYeFUrTOqhgZkb2A==
+X-Received: by 2002:a17:90b:5628:b0:3b3:fe22:273d with SMTP id 98e67ed59e1d1-3b8ba6e272dmr2376988a91.41.1796994375411;
+        Fri, 11 Dec 2026 05:06:15 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([2409:8950:6e9:f29:6816:b067:bd45:40c4])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195cab41esm1603251a12.27.2026.12.11.05.05.54
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf5542b7sm3712074a91.17.2026.12.11.05.06.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:06:02 -0800 (PST)
+        Fri, 11 Dec 2026 05:06:14 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
@@ -99,19 +98,21 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	Tamir Duberstein <tamird@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
 	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Paul Moore <paul@paul-moore.com>,
 	Wedson Almeida Filho <wedsonaf@gmail.com>,
 	Matt Gilbride <mattgilbride@google.com>,
-	Paul Moore <paul@paul-moore.com>,
+	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
-	Oleg Nesterov <oleg@redhat.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] rust_binder: use same_thread_group() for process membership checks
-Date: Fri, 11 Dec 2026 21:05:33 +0800
-Message-ID: <20261211-binder-review-14-15-v1-2-668df0091827@gmail.com>
+	llvm@lists.linux.dev
+Subject: [PATCH] rust_binder: return EINVAL for failed ioctl argument copies
+Date: Fri, 11 Dec 2026 21:06:03 +0800
+Message-ID: <20261211-binder-review-16-v1-1-109e10664c99@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211-binder-review-14-15-v1-0-668df0091827@gmail.com>
-References: <20261211-binder-review-14-15-v1-0-668df0091827@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -122,54 +123,69 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261211-binder-review-16-9eb67bc915d6
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-The task saved by a Binder process can cease to be its group leader
-after a non-leader thread executes a new program. Pointer comparisons
-with the current group leader then reject Binder operations from the
-same thread group and skip BINDER_TYPE_FDA descriptor cleanup.
+The C Binder ioctl handlers return EINVAL when the BINDER_VERSION copy
+to userspace fails, or when the BINDER_SET_MAX_THREADS and
+BINDER_SET_CONTEXT_MGR_EXT argument copies fail. Rust Binder propagates
+EFAULT from the user access helpers for these cases.
 
-Use Task::same_thread_group() for get_current_thread() and the
-close-on-free check, matching the mmap authorization check. A different
-thread group still fails both checks.
+Map copy errors to EINVAL at those three call sites to preserve the
+existing ioctl behaviour. Validation errors from set_max_threads() and
+set_as_manager() continue to propagate directly.
 
 Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
 
 Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
-Local patch ID: 0015
- drivers/android/binder/allocation.rs | 2 +-
- drivers/android/binder/process.rs    | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Local patch ID: 0016
+Reviewed the affected error paths and the corresponding C Binder behaviour.
+Build-tested on Linux 7.4-rc5, x86_64, with LLVM and CLIPPY=1, including
+rust/kernel.o and drivers/android/binder/. Runtime Binder IPC and fault
+injection on a running kernel have not been tested.
+---
+ drivers/android/binder/process.rs | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/android/binder/allocation.rs b/drivers/android/binder/allocation.rs
-index 927bf47d5d20..b1d2bbbc8659 100644
---- a/drivers/android/binder/allocation.rs
-+++ b/drivers/android/binder/allocation.rs
-@@ -267,7 +267,7 @@ fn drop(&mut self) {
-                 }
-             }
- 
--            if self.process.task == kernel::current!().group_leader() {
-+            if self.process.task.same_thread_group(kernel::current!()) {
-                 for &fd in &info.file_list.close_on_free {
-                     let closer = match DeferredFdCloser::new(GFP_KERNEL) {
-                         Ok(closer) => closer,
 diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
-index 36d328865954..40860032baeb 100644
+index 1f4cb43f1de6..13bf93c8da57 100644
 --- a/drivers/android/binder/process.rs
 +++ b/drivers/android/binder/process.rs
-@@ -708,7 +708,7 @@ pub(crate) fn get_work_or_register<'a>(
-     fn get_current_thread(self: ArcBorrow<'_, Self>) -> Result<Arc<Thread>> {
-         let id = {
-             let current = kernel::current!();
--            if self.task != current.group_leader() {
-+            if !self.task.same_thread_group(current) {
-                 pr_err_ratelimited!("get_current_thread was called from the wrong process.\n");
-                 return Err(EINVAL);
+@@ -1185,7 +1185,9 @@ fn create_mapping(&self, vma: &mm::virt::VmaNew) -> Result {
+     }
+ 
+     fn version(&self, data: UserSlice) -> Result {
+-        data.writer().write(&BinderVersion::current())
++        data.writer()
++            .write(&BinderVersion::current())
++            .map_err(|_| EINVAL)
+     }
+ 
+     pub(crate) fn register_thread(&self) -> bool {
+@@ -1671,11 +1673,13 @@ fn ioctl_write_only(
+ 
+         let thread = this.get_current_thread()?;
+         match cmd {
+-            uapi::BINDER_SET_MAX_THREADS => this.set_max_threads(reader.read()?),
++            uapi::BINDER_SET_MAX_THREADS => {
++                this.set_max_threads(reader.read().map_err(|_| EINVAL)?)
++            }
+             uapi::BINDER_THREAD_EXIT => this.remove_thread(thread),
+             uapi::BINDER_SET_CONTEXT_MGR => this.set_as_manager(None, &thread)?,
+             uapi::BINDER_SET_CONTEXT_MGR_EXT => {
+-                this.set_as_manager(Some(reader.read()?), &thread)?
++                this.set_as_manager(Some(reader.read().map_err(|_| EINVAL)?), &thread)?
              }
+             uapi::BINDER_ENABLE_ONEWAY_SPAM_DETECTION => {
+                 this.set_oneway_spam_detection_enabled(reader.read()?)
 
--- 
-2.43.0
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261211-binder-review-16-9eb67bc915d6
+
+Best regards,
+--  
+Shengqiang Zeng <poilandgginchi@gmail.com>
 
