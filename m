@@ -1,80 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989541;
-	b=GGzJw24ghnJA1CXvZC/lZdhOo2EmIB6bAzz9STWhRsrzLk9k11AFuAdMckiOeUPlIzkj
-	 aRjDfClF04pFDknAZjBy7vLbvXwmnNuhYsSicRZtku1tRWrYPrrMbP4cVow5omYTPTKnd
-	 H7meUSF1GZD3ieQ1NifAyHzy7ltQZXPC6xmnwiCT/Fdp9DFk8tzMmIs7UK2bVrXnRc3/7
-	 ff3tZ3+/dMkPJTkZOmz39B5t3y7Oq2rG+X+C0GbFQ7D6feWTqSAJ9lM1YF6QeZXmDY6+e
-	 iE4UZt1tvGKNHspTJH5ie+iGFoWBMtwZbr5CprgXmC/AMUN0NJiJwlJhKPIqVohEjeA==
+	t=1796990474;
+	b=ZQvZdEHkYa9EIQ90oPbavxVK5gWDb8HS/BHJBRFmSUARHjTD1kP3s/H10hZn33tmHTJk
+	 6h2WIebwXZCjHQnbtU1oYSPNx0K49LhKTnc+1kZ7te4nai+5W1WgyUEtZCy6jwCqcmCeG
+	 lDMT4y4KNquP9+Zjijf0tQWjwOUvYeS5Scpq0HwY9EsqQgbdycRUHJcZ1VGA5E+40BjUq
+	 jDmW4h8k72MdjF7WlJDdDh0mYWLoT4337io9kX9GwDlsgHyRKV/Y8jv3eg9NrxjGFwf9g
+	 O5rLmwQu1dCQGGfQzm1oGcmqt+m/ciuaR00djnCLj9m1Xu1uDKCihiaRIdM5dpyy+sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989541;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990474;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4P/XyjismsoYAq/qdva8i/u1OUt31wFalq5zkOfack0=;
-	b=QCCVoS9WGe03JRALUuRxTb/oA6HwrqDwERcpjDA5ocjweEWZcbvoAcSP4IShfAU0v+I1
-	 ZYWxJHEzWUO8NyGixYRwSTGgCGlok2ezJnBv7ZsW6K+/1DWZei9BMw6oVSrFk+fQ1RCkY
-	 bWUVIvVa3CjxB2ogxNVe+f5w83MrXYGFOz+XR13GU7EaDqE2Rj8smAvXv4spoxf8wrnnu
-	 a9da/qgXULOZSHB3wtTJYBEU65+FAZCZjk3Lr8v7Q3vRpyWYeOFW/TiFzOcN/IpH7kmt7
-	 HsLGdRFyp1KgAbJ8kxheaNYmmek1OoMzIkv3ZUNIW+wpshDw08/noKWKKmrFzX0LZ/g==
+	bh=jj/Xy4+Ax5d0lHuYBiw9759P3nekaP26sz9bRBlix7E=;
+	b=fOFH19h8pE4JetlABw0i8/12udd5CHjtlDOWNm7+l6hl9MhN+8kJ2Qn/9ht1GtzAwT77
+	 d2fp58i+nNs/2NkiEq0dtJII952nc1Xdrmllj9aJ3sJhMv7Yz8J5VMAzRPTSi1eHe0N6m
+	 qrNHvhwFq6LlyG+5BvTF8bsvPoePIv/nArzZdFcUI26WgChzCL8PId6FdmWB6cv6nkEYd
+	 4GTndTBFE8vlir5QqtRyAcp8Ef/7EkhsmL/rhnLlFuztYWGMx7BywWsfNaLicm0hsxl1l
+	 0SpEeWGUwHF81SL03ROx5x3g+r2nkFjG6R+wJ2l9oO1KcfxZ+LdPah1UpTYm9NYkvdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=OMZ9lPa1;
-	arc=none smtp.remote-ip=43.163.128.48
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=flapping.org;
+	spf=pass smtp.mailfrom=flapping.org;
+	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=1GGAPiHz;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="g8+E/vXz";
+	arc=none smtp.remote-ip=202.12.124.145
+Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7ED606A327;
-	Fri, 11 Dec 2026 11:45:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE7ED606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D1B606A31D
+	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 12:01:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97D1B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=OMZ9lPa1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796989532; bh=4P/XyjismsoYAq/qdva8i/u1OUt31wFalq5zkOfack0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OMZ9lPa1qGHUeOXofkaMxslw5szlE5hFYweqGYeZiUC5ontDbB72HDTlMhJTOrStq
-	 F3PYO37x+RY1mgq7IHhrZ/VE273ybmZlLVRVd3ailylxL4Fq1Hbm7yrDXEYhE8I5Rh
-	 ysj87ghFBZqo+oZxqQVIYQzqp/D7Vofkln0KuFAg=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id B5B17E0B; Fri, 11 Dec 2026 19:45:27 +0800
-X-QQ-mid: xmsmtpt1796989530t59yg8dfi
-Message-ID: <tencent_8DB190C88334F5E3CE88D94DF8B8634A030A@qq.com>
-X-QQ-XMAILINFO: M2SvzgchpLqfFgPUkwoWOEMWVG1klnE3fjn8xm23z9RlY6VktZKnmgagT+BtMq
-	 POGwiv2TpoW9GIcPqKJv8OWNjNvA4jhoDYWy4yrFa6BTJbjOsULgP925XkvGnd2QOreuY9iGVU4u
-	 EzgXtZiNNm4ZbN4RIDT73rb7b3Q6eNBTN6ZItwKACvrHqnV87DDwjw3Lg3fgFpgqwZfuojUm+rsu
-	 lCwI1GWE2sZJAZ2acwYpp34XecU45LoQglRDlGa4NkwZNDk0IBUeMf/Kaz3ogUqHvQJ+Lv6HA1qm
-	 NRQsmjtUvCj442SM6FCj+stlj3onifKza6VJUh7P1vQlr07YGe2KtBfTYlWwquY/7Cc6o+1UqipP
-	 LHMoY9VaslZGF9/XXHWP/1xcOfJD1DJZC8jLEwWHepO0x8QyUOS47Q1PYRU0YBeXV2wv4PkimvTL
-	 R67dI2sbyrMdDdh9abWqBDGxxjI3vBN6ifjlqO/AtK74aa47Ixst4Usz8OkwFiLcnpRLObijWqEo
-	 f59MctrlJE8qqgBq9q8njhQB94IGQMYkYOqdCifHI4Lz7cumSiyKjeKzCZGbGKK5FEH1CHpDlVQi
-	 BcfSwsH8/SK9HcXcjhgln750f123rhndRAX4oB1z3xrB0C5O5LGjf1tpumnwOxNMOE1aCXz97scJ
-	 gBW+bmQ8XJ7fqr/uLzmraXmQBY3vCfPWbrQ9QIeBKuYXJvu3uvqIG6X6p94CCaTSqUG0iKQC0UJd
-	 J8xwPitybRdAyZPyN3Iks83P4nW8Wx4tLg73NSS9SzVUH+iMC7Qg3qzeYQzwLj5+lpy6vDWe2hHg
-	 70//haIpHR+AkKNKh2zf4OXWcHUL2HiI9v8fFzvhNWcPj4DDoXa/JFZsXen7igMoD3eTjilD5cXA
-	 b19nToExoix3pEU06ciytLR5B66mwEPabd4Lwuem2RRD3yaVwFf99qJ0Gt9OJBDb6cb+2KT1azpb
-	 Pd7IvDcObcSSKqsshh3aENf5uu+aguvGtVmKb0VNis0J5eNr+WqtVlB/s9xryK1hBG98W9KZRjtY
-	 JfQqzotxP0TmlxIzJ4/ydSEEQN9vFprwuj4386Wd9jv/rT0PNB5gc+CMatJS5/u6EMu5Y6VizsKH
-	 RnZ8fAl2Tl7iTJUkspWLmRTR4C2w==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Shuai Liu <847807867@qq.com>
-To: linux-spi@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Cc: broonie@kernel.org,
-	ojeda@kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=1GGAPiHz;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=g8+E/vXz
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id D94C61D00340
+	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 07:01:12 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 07:01:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm3; t=1796990469; x=1797076869; bh=jj/Xy4+Ax5d0lHuYBiw97
+	59P3nekaP26sz9bRBlix7E=; b=1GGAPiHzKwwkGZBcReURSJaOtz2kpaLYvy5rD
+	g4pRDZsYmkCtYoRhV+Qsyo2uAlgsqRy2CRihSjVnH7Cqpeu8eYOs4TWQT2MYQ25a
+	s+tyq+Q4UJJXesE6FnY3JhLr9lmXewIHynbeutgXgkMu4N0hgf+/LKBskn5IK7Hh
+	+e/w42YasQNHQeHerBbHbp26G9ZMB3oqVI6GtQxBtAcRharTN59qKjAy0KOmwoOm
+	bUMDH+MVuOZjQL8yF0/xhWsqIhRAKZZz9scnCxV4lICAH8bCoOODlHT2Dk3M7WUu
+	9ojieb7Q7utEowd2p+ZoCgPc5p5pa1zIZKrl4VI1aslBVFPXA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796990469; x=1797076869; bh=jj/Xy4+Ax5d0lHuYBiw9759P3nekaP26sz9
+	bRBlix7E=; b=g8+E/vXz4Esn8Y2H2MBEBjSgELqFjmuuzw3QkaQcp9rmVw6Zhhq
+	y+RKzCCH/0Ji49S5UyMxc861B7mWQwKsr0pIaSdECcVqyr78N58d6YLg4iwMje0y
+	hhOmX8tvWX8PnNuM+tAfeRfhgObdRYKkenUjmRtwdetSTqVqopTeMCFNTa5bEZut
+	lU/v68bGokn9+6YOzS7SOE1nTeZ+bl5sY3gzc6FicFj83Idi8i6cp6z8C66fPsNh
+	tNyIvBgCriSpSN97nePikIbX8c2xTJK/yNr3HRwbfXaf58EW3q85QqIyw+jORymh
+	RHw0KM+z966twOot9US8Njgbh7MSJmCOVMA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flapping.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796990469; d=flapping.org;
+	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
+	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:rbdNGUBCLXrKK2Hcl5do8zTRSKy9T14ZzK9GiT7ZINSE4VX
+	iC6zJFXtjdLXI5Irttj0/tdtpLi7P7mrZWqaTR1DfAtFe48XbsACLLXgUqB4vjTP
+	1OhnoAyTulks4GKvpADw2I7Vatkf6NaGMs8B+/DrqhQjqA8UsdlEiDWbRkizHS0i
+	II6/AirWy3vMK/2wbRaO3gkjWIR3iBqohoAWRDbMNOr7eGOlmf9E2F4G8XbjL2zc
+	fnyH3V8uNHZiwpr3Q7MyQNi1bGvyAONJjmINkItl7w6O52/JF3encsjaBrhtQxyb
+	1mhEaQmZFZegxRkJR/9yPzg/l/l8n4hb/c9q9yw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:mVDEinSHaRJWKFi/pJYEOleNjd8x9fTLzb8GezMwr80=:X9Ml7aSImpkf8q/vPhT33oVwXN5cRXIlIgL2PGs67xo=;
+X-ME-Sender: <xms:BOYbayAH4D8chlEvGsXwzLJGSHzoZaG9qm3ZfSNY2WUqtqDU8UM8-w>
+    <xme:BOYba4r36yKcS0DG5FTG8yQJjA96RLRVd1dNXbkqVpSaUaH02Cl7a1jf6Mbn0jpm0
+    u7JtqMzKfQwsIfYU2ZXpf3-LSvm8Uz0qRUYpOA0oPmGOjhf9KkDGgki>
+X-ME-Received: <xmr:BOYbaxauYOaz46YaD0lBQ13Fao9giMeYUCpKZ04FddgdwdrMWDISexpWTxq0GH_qbw-5KUmDQYhhcL3SMoo>
+X-ME-Proxy-Cause: dmFkZTGtIwIFczSB5X7ZRpZxcyfoOXNlfawl7D31PuN7yO7Fcu+Dnjj3bbXdM5+h8uIpHx
+    +ddjCPPCvrFpG+JiYiCHTCQh1XXzeAbUOyGboZUzyTvubWrSJvBvIfeP1TvntNgPlpABw2
+    dQfu7UfVTeVsjfAScf2sjTplOmghiNQZ20r02Zl1iqYvixx5mWCJY3F8eviBhcVclCkhHK
+    bD5FF2CT/NuxPjAugn4xAsQ0V0GZ20GLqEI8UUsI1kB1+nMjRHaNiraMVfhWmMyKwBa8pl
+    LiGUmnKO4kgyuwNCVx2rAZ6MywQpE8pbsja+zkL4pmosZ5gXeiLhwRMwCjAgHQ0zgSIPUi
+    Y3xMr4ChOcgs683RUTloaqLTkvyW5DhOi+//yKcEVCHScX2oJQ8cSwwP85X9IFMueha4St
+    fQBjjKIg9hGE3yEJukqq+i3H020xi+WaRVFGgst6qPG5gFeUdvv7sgSIyARr1qqzyq1KRc
+    TjkJbQg66yXTDaFE7xU661zf5ftRZb+W701Ff3P3HIATe1jHdpU6TfLE58dhD7DTu/vC4e
+    rtcYg8oELNsgNQK8MUzeqWRoYH/7YEyy7rpo2E89woCfUdxNIUk9SAa6moIl6fvADWDPAL
+    xHdm6tgJIfm6VhsMzyiObCDoQxdhMUpn/JG4ffX4PLTN1PZnIa58M64i9SBA
+X-ME-Proxy: <xmx:BOYba6F-NhdD8KA-cQITWw-0T5IFCpMDQVFoL6WN7WRT2NTTh2oOIg>
+    <xmx:BOYba3ZBYy9qbebeLofngw6p2s_SiFkTyHR9NjS0sjZWUZa9pLhNng>
+    <xmx:BOYba_fYSWAlmeSSaiCy2Ocx-GfK5yNqBlbcbr10O97KVs_jIMgfaA>
+    <xmx:BOYbazCof5KyhpiGla2UbcJ4xwWv-ZxCCUTxejRMfBS5PDdRr2PmGg>
+    <xmx:BeYba_O0Brkjosa9RVw_mXu-UBZu5YOtxaFhX-OYW8J6xcNcN6BOe3fA>
+Feedback-ID: i51fe4b43:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 11 Dec 2026 07:01:01 -0500 (EST)
+From: FUJITA Tomonori <tomo@flapping.org>
+To: ojeda@kernel.org
+Cc: a.hindborg@kernel.org,
+	acourbot@nvidia.com,
+	aliceryhl@google.com,
+	ardb@kernel.org,
+	arnd@arndb.de,
+	bjorn3_gh@protonmail.com,
+	boqun@kernel.org,
+	chrisi.schrefl@gmail.com,
 	dakr@kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v9 4/4] samples: rust: add SPI driver sample
-Date: Fri, 11 Dec 2026 19:45:26 +0800
-X-OQ-MSGID: <20261211114526.3767810-4-847807867@qq.com>
+	daniel.almeida@collabora.com,
+	gary@garyguo.net,
+	guptarud@gmail.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux@armlinux.org.uk,
+	lossin@kernel.org,
+	tamird@kernel.org,
+	tmgross@umich.edu,
+	work@onurozkan.dev,
+	rust-for-linux@vger.kernel.org,
+	nathan@kernel.org,
+	nsc@kernel.org,
+	julianbraha@gmail.com,
+	linux-kbuild@vger.kernel.org,
+	FUJITA Tomonori <fujita.tomonori@gmail.com>
+Subject: [PATCH v2] rust: core_builtins: Implement __aeabi_uldivmod() for arm
+Date: Fri, 11 Dec 2026 21:00:06 +0900
+Message-ID: <20261211120006.199386-1-tomo@flapping.org>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211114526.3767810-1-847807867@qq.com>
-References: <tencent_2480D8EDC49EBB843429CBBD3C58D309AE06@qq.com>
- <20261211114526.3767810-1-847807867@qq.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -84,131 +143,250 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Add a sample driver for the Rust SPI abstractions to demonstrate their
-usage.
+From: FUJITA Tomonori <fujita.tomonori@gmail.com>
 
-The driver logs the device configuration on probe, and messages on
-shutdown and teardown (the latter via `Drop`, which the SPI core invokes
-when the driver is unbound).
+On 32-bit ARM, core calls __aeabi_uldivmod() for u64 division, for
+example to format integers. The kernel does not provide it, so the
+calls from core are redirected to __rust__aeabi_uldivmod(), a stub
+that panics. As a result, printing a u64 value of 1000 or more, such
+as pr_info!("{}", 1000u64), crashes the kernel:
 
-Signed-off-by: Shuai Liu <847807867@qq.com>
+  rust_kernel: panicked at rust/core_builtins.rs:92:1:
+  __aeabi_uldivmod called: `u64` division/modulo should not be used
+  ------------[ cut here ]------------
+  kernel BUG at rust/helpers/bug.c:7!
+  Internal error: Oops - BUG: 0 [#1] SMP ARM
+
+Implement __rust__aeabi_uldivmod() with div64_u64_rem(). Only calls
+from core are redirected, so u64 division in kernel code still fails
+to link, as in C. The ARM run-time ABI returns the quotient in {r0, r1}
+and the remainder in {r2, r3}. A normal Rust function cannot return
+values this way, so the function is a naked function written in
+assembly.
+
+Naked functions were stabilized in Rust 1.88, and the attribute changed
+from #[naked] to #[unsafe(naked)] at that time. The minimum Rust
+version is 1.85, so add CONFIG_RUSTC_HAS_UNSAFE_NAKED to select the
+attribute.
+
+Add two KUnit tests on ARM. One formats a u64 value. The other calls
+__rust__aeabi_uldivmod() directly and checks the quotient, the
+remainder and that r4 is restored. The assembly has no branches, so two
+cases are enough. In the two cases, the high and the low halves of each
+register pair are all non-zero at least once.
+
+Any 32-bit architecture has the same problem. Besides ARM, the only
+32-bit architecture that supports Rust is PPC32, where core calls
+__udivdi3(). It is not fixed here.
+
+Fixes: ccb8ce526807 ("ARM: 9441/1: rust: Enable Rust support for ARMv7")
+Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
 ---
- samples/rust/Kconfig            | 11 ++++++
- samples/rust/Makefile           |  1 +
- samples/rust/rust_driver_spi.rs | 68 +++++++++++++++++++++++++++++++++
- 3 files changed, 80 insertions(+)
- create mode 100644 samples/rust/rust_driver_spi.rs
+v2:
+- Use a naked function instead of global_asm!, and use sym for
+  div64_u64_rem() (Gary)
+- Add a test that calls __rust__aeabi_uldivmod() directly (Miguel)
+- Say in the commit message that any 32-bit architecture has the
+  problem (Arnd)
+v1: https://lore.kernel.org/rust-for-linux/20261210115726.68522-1-tomo@flapping.org/
 
-diff --git a/samples/rust/Kconfig b/samples/rust/Kconfig
-index 31d62533ef25..f99bf52654a1 100644
---- a/samples/rust/Kconfig
-+++ b/samples/rust/Kconfig
-@@ -84,6 +84,17 @@ config SAMPLE_RUST_DEBUGFS_SCOPED
+ rust/core_builtins.rs     | 64 +++++++++++++++++++++++++++++++--
+ rust/kernel/fmt.rs        | 75 +++++++++++++++++++++++++++++++++++++++
+ scripts/Kconfig.toolchain |  3 ++
+ 3 files changed, 139 insertions(+), 3 deletions(-)
+
+diff --git a/rust/core_builtins.rs b/rust/core_builtins.rs
+index 5eaabff87601..2867228e6436 100644
+--- a/rust/core_builtins.rs
++++ b/rust/core_builtins.rs
+@@ -9,6 +9,10 @@
+ //! runtime for simplicity to catch mistakes, instead of performing surgery
+ //! on `core.o`.
+ //!
++//! Some builtins need to be implemented instead of panicking. For instance,
++//! on ARM, `core` uses `u64` division to format integers, so
++//! `__aeabi_uldivmod` is implemented here.
++//!
+ //! The stubs are here and not in `compiler_builtins`, because the compiler
+ //! would otherwise decide to convert calls to [`panic!`] into
+ //! `core::intrinsics::abort`, i.e. a trap that would print no message -- please
+@@ -21,6 +25,9 @@
+ //! not do this check for weak functions.
  
- 	  If unsure, say N.
+ #![no_std]
++//
++// Stable since Rust 1.88.0.
++#![feature(naked_functions)]
  
-+config SAMPLE_RUST_DRIVER_SPI
-+	tristate "SPI Driver"
-+	depends on SPI=y
-+	help
-+	  This option builds the Rust SPI driver sample.
+ macro_rules! define_panicking_intrinsics(
+     ($reason: tt, { $($ident: ident, )* }) => {
+@@ -88,10 +95,61 @@ extern "C" fn $ident() {
+     __aeabi_dcmpun,
+ });
+ 
++// `core` uses `u64` division, for example to format integers, and the kernel
++// does not provide `__aeabi_uldivmod`. Only calls from `core` are redirected
++// here (see `redirect-intrinsics` in `rust/Makefile`), so other code that uses
++// `u64` division still fails to link.
++//
++// `__aeabi_uldivmod` returns the quotient in r0:r1 and the remainder in r2:r3.
++// A normal `extern "C"` function cannot return a value this way, so it is a
++// naked function written in assembly. It calls `div64_u64_rem()`.
++//
++// The `extern "C"` signature does not describe the real arguments and return
++// values. It is there because a naked function cannot use the Rust ABI. This
++// function is not meant to be called from Rust.
++//
++// TODO: Use `extern "custom"` once the minimum Rust version supports it.
+ #[cfg(target_arch = "arm")]
+-define_panicking_intrinsics!("`u64` division/modulo should not be used", {
+-    __aeabi_uldivmod,
+-});
++#[cfg_attr(CONFIG_RUSTC_HAS_UNSAFE_NAKED, unsafe(naked))]
++#[cfg_attr(not(CONFIG_RUSTC_HAS_UNSAFE_NAKED), naked)]
++#[export_name = "__rust__aeabi_uldivmod"]
++// `naked_asm!` needs an `unsafe` block before Rust 1.88.
++#[allow(unused_unsafe)]
++extern "C" fn __aeabi_uldivmod() {
++    extern "C" {
++        fn div64_u64_rem(dividend: u64, divisor: u64, remainder: *mut u64) -> u64;
++    }
 +
-+	  To compile this as a module, choose M here:
-+	  the module will be called rust_driver_spi.
-+
-+	  If unsure, say N.
-+
- config SAMPLE_RUST_DRIVER_I2C
- 	tristate "I2C Driver"
- 	depends on I2C=y
-diff --git a/samples/rust/Makefile b/samples/rust/Makefile
-index b986b681cde5..efe04638a990 100644
---- a/samples/rust/Makefile
-+++ b/samples/rust/Makefile
-@@ -8,6 +8,7 @@ obj-$(CONFIG_SAMPLE_RUST_DEBUGFS)		+= rust_debugfs.o
- obj-$(CONFIG_SAMPLE_RUST_DEBUGFS_SCOPED)	+= rust_debugfs_scoped.o
- obj-$(CONFIG_SAMPLE_RUST_DMA)			+= rust_dma.o
- obj-$(CONFIG_SAMPLE_RUST_DRIVER_I2C)		+= rust_driver_i2c.o
-+obj-$(CONFIG_SAMPLE_RUST_DRIVER_SPI)		+= rust_driver_spi.o
- obj-$(CONFIG_SAMPLE_RUST_I2C_CLIENT)		+= rust_i2c_client.o
- obj-$(CONFIG_SAMPLE_RUST_DRIVER_PCI)		+= rust_driver_pci.o
- obj-$(CONFIG_SAMPLE_RUST_DRIVER_PLATFORM)	+= rust_driver_platform.o
-diff --git a/samples/rust/rust_driver_spi.rs b/samples/rust/rust_driver_spi.rs
-new file mode 100644
-index 000000000000..0aecda8293e0
---- /dev/null
-+++ b/samples/rust/rust_driver_spi.rs
-@@ -0,0 +1,68 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+//! Rust SPI driver sample.
-+
-+use kernel::{
-+    device::Core,
-+    of,
-+    prelude::*,
-+    spi, //
-+};
-+
-+struct SampleDriver;
-+
-+impl Drop for SampleDriver {
-+    fn drop(&mut self) {
-+        pr_info!("Unbind Rust SPI driver sample (dropped).\n");
++    // SAFETY:
++    // - The assembly follows the calling convention of `__aeabi_uldivmod`:
++    //   the arguments are in r0-r3, and the quotient and the remainder are
++    //   returned in r0:r1 and r2:r3.
++    // - It only clobbers caller-saved registers. It saves and restores r4 and
++    //   lr, and keeps sp 8-byte aligned.
++    // - `div64_u64_rem()` gets a pointer to a valid stack slot for the
++    //   remainder.
++    unsafe {
++        core::arch::naked_asm!(
++            ".fnstart",
++            ".save {{r4, lr}}",
++            "push {{r4, lr}}",
++            ".pad #16",
++            // div64_u64_rem() takes the pointer to the remainder as the third
++            // argument. r0-r3 hold the two u64 arguments, so it is passed on the
++            // stack at [sp]. The remainder is stored at [sp, #8].
++            "sub sp, sp, #16",
++            "add r4, sp, #8",
++            "str r4, [sp]",
++            "bl {div64_u64_rem}",
++            "ldr r2, [sp, #8]",
++            "ldr r3, [sp, #12]",
++            "add sp, sp, #16",
++            "pop {{r4, pc}}",
++            ".fnend",
++            div64_u64_rem = sym div64_u64_rem,
++        )
 +    }
 +}
+ 
+ #[cfg(target_arch = "powerpc")]
+ define_panicking_intrinsics!("`u64` division/modulo should not be used", {
+diff --git a/rust/kernel/fmt.rs b/rust/kernel/fmt.rs
+index 29582b053ab1..abbbc74d729d 100644
+--- a/rust/kernel/fmt.rs
++++ b/rust/kernel/fmt.rs
+@@ -295,4 +295,79 @@ fn test_ptr_formatting() -> core::result::Result<(), crate::error::Error> {
+ 
+         Ok(())
+     }
 +
-+kernel::spi_device_table! {
-+    SPI_TABLE,
-+    <SampleDriver as spi::Driver>::IdInfo,
-+    [(spi::DeviceId::new(c"rust_driver_spi"), 0)]
-+}
++    // On 32-bit ARM, `core` formats `u64` with `__aeabi_uldivmod()`, which is
++    // implemented in `rust/core_builtins.rs`.
++    //
++    // TODO: Use `not(CONFIG_64BIT)` once PPC32 is fixed.
++    #[cfg(CONFIG_ARM)]
++    #[test]
++    fn test_u64_formatting() -> core::result::Result<(), crate::error::Error> {
++        let cstr = CString::try_from_fmt(fmt!("{}", u64::MAX))?;
++        assert_eq!(cstr.to_str()?, "18446744073709551615");
 +
-+kernel::of_device_table! {
-+    OF_TABLE,
-+    <SampleDriver as spi::Driver>::IdInfo,
-+    [(of::DeviceId::new(c"test,rust_driver_spi"), 0)]
-+}
++        Ok(())
++    }
 +
-+impl spi::Driver for SampleDriver {
-+    type IdInfo = u32;
-+    type Data<'bound> = Self;
-+
-+    const SPI_ID_TABLE: Option<spi::IdTable<Self::IdInfo>> = Some(&SPI_TABLE);
-+    const OF_ID_TABLE: Option<of::IdTable<Self::IdInfo>> = Some(&OF_TABLE);
-+
-+    fn probe<'bound>(
-+        sdev: &'bound spi::Device<Core<'_>>,
-+        info: Option<&'bound Self::IdInfo>,
-+    ) -> impl PinInit<Self, Error> + 'bound {
-+        let dev = sdev.as_ref();
-+
-+        dev_info!(dev, "Probe Rust SPI driver sample.\n");
-+        dev_info!(dev, "max_speed_hz: {}.\n", sdev.max_speed_hz());
-+        dev_info!(dev, "bits_per_word: {}.\n", sdev.bits_per_word());
-+        dev_info!(dev, "mode: {:#x}.\n", sdev.mode());
-+
-+        if let Some(info) = info {
-+            dev_info!(dev, "Probed with info: '{}'.\n", info);
++    // Calls `__rust__aeabi_uldivmod()` directly to check that the assembly uses
++    // the right registers. The assembly has no branches. In the two cases, the
++    // high and the low halves of the dividend, the divisor, the quotient and
++    // the remainder are all non-zero at least once. The test also checks that
++    // r4, which the assembly uses, is restored.
++    #[cfg(CONFIG_ARM)]
++    #[test]
++    fn test_aeabi_uldivmod() {
++        extern "C" {
++            // Not the real signature. It is only called from the assembly
++            // below.
++            fn __rust__aeabi_uldivmod();
 +        }
 +
-+        Ok(Self)
-+    }
++        const R4: u32 = 0x1357_9bdf;
 +
-+    fn shutdown<'bound>(sdev: &'bound spi::Device<Core<'_>>, _this: Pin<&Self>) {
-+        dev_info!(sdev.as_ref(), "Shutdown Rust SPI driver sample.\n");
-+    }
-+}
++        // (dividend, divisor, quotient, remainder)
++        const CASES: [(u64, u64, u64, u64); 2] = [
++            // The divisor is less than 2^32, so the high half of the quotient
++            // is non-zero.
++            (
++                0xfedc_ba98_7654_3210,
++                0x0000_0000_1234_5678,
++                0x0000_000e_0000_0077,
++                0x0000_0000_0000_0048,
++            ),
++            // The divisor is 2^32 or more, so the high half of the remainder
++            // is non-zero.
++            (
++                0xfedc_ba98_7654_3210,
++                0x0000_00ab_cdef_0123,
++                0x0000_0000_017b_c2f9,
++                0x0000_0097_5b2e_9105,
++            ),
++        ];
 +
-+kernel::module_spi_driver! {
-+    type: SampleDriver,
-+    name: "rust_driver_spi",
-+    authors: ["Shuai Liu"],
-+    description: "Rust SPI driver",
-+    license: "GPL v2",
-+}
++        for (dividend, divisor, quotient, remainder) in CASES {
++            let (q_lo, q_hi, r_lo, r_hi, r4): (u32, u32, u32, u32, u32);
++
++            // SAFETY: `__rust__aeabi_uldivmod()` takes the dividend in r0:r1
++            // and the divisor in r2:r3, and returns the quotient in r0:r1 and
++            // the remainder in r2:r3. `clobber_abi("C")` covers the other
++            // registers that the call can change.
++            unsafe {
++                core::arch::asm!(
++                    "bl {f}",
++                    f = sym __rust__aeabi_uldivmod,
++                    inout("r0") dividend as u32 => q_lo,
++                    inout("r1") (dividend >> 32) as u32 => q_hi,
++                    inout("r2") divisor as u32 => r_lo,
++                    inout("r3") (divisor >> 32) as u32 => r_hi,
++                    inout("r4") R4 => r4,
++                    clobber_abi("C"),
++                );
++            }
++
++            assert_eq!((u64::from(q_hi) << 32) | u64::from(q_lo), quotient);
++            assert_eq!((u64::from(r_hi) << 32) | u64::from(r_lo), remainder);
++            assert_eq!(r4, R4);
++        }
++    }
+ }
+diff --git a/scripts/Kconfig.toolchain b/scripts/Kconfig.toolchain
+index c25767b34e06..311344609413 100644
+--- a/scripts/Kconfig.toolchain
++++ b/scripts/Kconfig.toolchain
+@@ -281,6 +281,9 @@ config RUSTC_HAS_SPAN_FILE
+ config RUSTC_HAS_UNNECESSARY_TRANSMUTES
+ 	def_bool RUSTC_VERSION >= 108800
+ 
++config RUSTC_HAS_UNSAFE_NAKED
++	def_bool RUSTC_VERSION >= 108800
++
+ config RUSTC_HAS_FILE_WITH_NUL
+ 	def_bool RUSTC_VERSION >= 108900
+ 
+
+base-commit: 47af928073f8a29c20925e6a78beabc5b654724e
 -- 
 2.43.0
 
