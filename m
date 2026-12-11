@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994414;
-	b=LXhTKqLdPW9ivfJAOSHXgiVbt+NP6e+V5h4/sLkw782wM5hnuXAznZEPr/QT6h4+skZ2
-	 BjZ0R0GE9tsXvrtJknjkQbTk8EL1f5h4qdlwO7eFH+yle89cqa5Rw1jd1K8ViRqSCUh+I
-	 woiR2X/bWzqI89Nlcc5yqd/beRDDMoCfMHW/rKdwdCgY3j7PEn/Fdt3etPK0+CPejeWM+
-	 zxtVkdyvY6wAKqhKGLAU890SzRz2ohOMiUZnqpPxkStoWUX304HhextHFBvCIlXCgHoGP
-	 lN3Snmazh2iYq1WG5DswHDQEKd0l5p+p8/BHdI9AeTO9CNqOpES9qnk81dPdVqfHJ5A==
+	t=1796994426;
+	b=BQtuOWKYlbbT+1dQWJruqKLYG4KGsop1hNXSSFiTZUG3jsCyfvjbDAGy2Nw6oFpG+NDy
+	 Zgs4ztMuQlpn6RKOg+hXw0/SpJirWskPNvLD+WNTL0zuTU9mLaJWZe8+CaPsrCadGt1hw
+	 aTg7yB8viEzzBUoGhZn4Li0lyQyYUudAYcyZSYtvmtDrrUNHebv3C5HY7lky8QQNHDlT0
+	 Ub2O+1AGi9LmLL3W2G7ppsJF/McYwlRtQA7YpljnczMSbDPrumjJJ5nj1GV67xGTgfZ3N
+	 jdMJ8lBE5Pfbjrnv7/OLB/VoK/0F8tAhsS4fuh2iaTrr9NiVAwLsLqaQPz3o17Tdmeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994426;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
-	bh=yhpwJgr3lWbycYSvk8lHxzsJM725ktdmW4DSkjiqPVY=;
-	b=pJTJhsHl/ZV9UNAmdV+wMUQatEHasjNVoL4pkEx5wctpQsiMgYg2Bly5MFE89BFEm0Fc
-	 DdgD0Ahs1DwiGa6pz0KHoigMHti0ZzIJH/UYXFSg8xKZHl5D5j9Qw3knexpJWuMNNja3k
-	 6VGrmbbefd0+fRn3qv24nol+/MmsPGreUab4VqXLePun6enLuprpOPeO4nY4tFKUlqkJ5
-	 dXbOmvsLG5GLZW1FZugdx/dDS1QHPW/SwtWpc3Cqy+CzXmvmTLRFsZJEXdrvICYlMbFb1
-	 1nyhUxgR/MmMn4A6m0hSrdiWt4xchqF4fnLEp/hzuMGxvkxKHLnS5ojqe/JiRcEPnOQ==
+	bh=PaaT5a95K81QRWQQkNX2C7RhGDglYKivNKJDj3P8QpI=;
+	b=3seU0XnWDuwNSOhn2sIb0EFuMXkfrjI96hddwjKg5vJu92uhZolOBTMIRcGSkbUkXB1J
+	 oARWXbzmJr0Txh6rcK2c2VvMTv5YlHKeCrOvRUhGznejRmU+MkpDeOnwrJAjTYN77HJkf
+	 FEEf5/GFBnqt8Uox++VWRl1LphcXoKa24CaWI/3RnkejMqAySjwlLuVaD7Cqns5Z+DsDg
+	 VSPV+3f29kMlOAHr6U2LjUOA7/WYZF2iKji1F4oZRO3WnblFLekVFgoahuuqQk1IQXDRC
+	 5NhIECl82ahj3LGAuQrvTfVf3nZNUeyn+4sMo9FPGXQlSNh03eQKaXx+TmVa6WxRFHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F52Ncc+B;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="D8OkrBR/";
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2881606A325
-	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 13:06:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2881606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D11606A329
+	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 13:07:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44D11606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F52Ncc+B
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b402824d07so588358a91.1
-        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 05:06:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D8OkrBR/
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so487365a12.1
+        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 05:07:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796994413; x=1797599213; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796994425; x=1797599225; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yhpwJgr3lWbycYSvk8lHxzsJM725ktdmW4DSkjiqPVY=;
-        b=F52Ncc+BYiWN+KLoEj5jz54n65MvZWBy17L+IJTpEYa7co8VuQdTShV8Q3FnEWMXhB
-         D83RXPWYYFJjQrVqjvTpmXcF72/A6L4a8scPgRnrWygSnuXvu0V1h1LaYGLP2frW2UFP
-         mtjL8u7ZuW/mZiw/YHDaeo8vWUAWw+cQ+ZabuCcscX4yvwbzMct8vEo7aQmU7BJDoaqg
-         +l/yhey0/Pl8rdnlLxe818vnzuGfax37gHgxI/x51cCecjA6SiYNK2TzNTPhovhCCqji
-         gWJGxpp9Wb5pMCJxW8bRwsLOtDGoolyzSCU4ut9Niy95E3TjvgzLirVPD24yytEPtU2b
-         u27A==
+        bh=PaaT5a95K81QRWQQkNX2C7RhGDglYKivNKJDj3P8QpI=;
+        b=D8OkrBR/oLr75Z/Pehj28c9A9DScrM8EMnjKHCozSbj4knXQeod6sKrRjVFpUdJ1ba
+         fWgpjwM6CRpt1z0wHS3So1QDFyoG3DG7GxaCJYGgjhvHyLo0jXVzQqokSb5opJV+5wMp
+         WguU1sc7UUJ5bOzKzjlZO3KF9WG64/j4EG+vVXW3srH+CX5QFbv4O7QWamr4T+CegdMl
+         0lqOKZKOPA+fw/ltDTkVP675QooGVCDuXicFwJ9Gx4pahR+BkfBwsUcpu8C4Oloz6JQv
+         Buh4g+9a1ubg7mXrnVGVrQzgJK/yiSmU3ZF3A0g4Qw1Zvf/mnIg/U+02nGQDX7eNKGbE
+         MJAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796994413; x=1797599213;
+        d=1e100.net; s=20260707; t=1796994425; x=1797599225;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=yhpwJgr3lWbycYSvk8lHxzsJM725ktdmW4DSkjiqPVY=;
-        b=H4EE8j2l8JboMiInSe/BpmhQB2PZ9j+yqfZsr7KXZBSbajCOqxH/c22LOtwTWEBsnI
-         /bRBy99yDfRkS6qNjHJMJE9129UWnJ+QwawJuC4KmV0AOIhuRHEqYEMHQVe47ZoeYRO4
-         sz9EpExxbyema9fheR8CI4MDEHGcJzWDo9/5VLUCjADnoewBVmu188ix+cyNMqaBhxKt
-         OkWmlV/+G15M71e6DvgTirpy288Ns9jHr5lHX8JuF+QjSOoWwcovgpFZ9goh7I7QmxG6
-         A/L0rZ6gQWuOiGOKYmJdXgyAqD+AAmupnR9EYkZYASh1nm2QmBTVkYG2IOI8oMv0PnTv
-         ZEaA==
-X-Forwarded-Encrypted: i=1; AL+hErHbx/zgjhe/jE7djVRvuWAv7It9HJio5xNnmjG5sqFRGaZTafxIUw3buesM8q2skW9YdvUX/2ms+0taim8dcQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhquWYvEhDhpKWDRblmBOqa5k5kY/newQTkoRSYTBpuwV3I0Zu
-	VR21ywz4ybW9Gu/Bqy/SVR6w532VsRzrPyMTV+AnO+24yX6cI8SobPoG
-X-Gm-Gg: AZFdTZf8pQ2qUDi/9d/cQ3o2M1MdHm0UCiq/jO0utMXpWqDunJa74OBdmxvkuLWurwm
-	AiPs4k0jt9AkBP2qBcdOSCgwt9LA0/a3RsfRIQT3Lb26Z7X6OjlOkF0QawbGAOS/1MK4SdQg0Iy
-	9QCrNPEW6ebNhDDcXgXpgY2S3ojBdr1q1+k0+FdMJx/gVc4BZYKe0HTHkMIDd4vo1ha1sCtpA3X
-	lw7fSWDdp+OTsPfDijJV/5/wo/TjUI7rR+kaoRdfh5F11uFrBoWW2CaIbX7TzlrTGBI5+IFXeWe
-	mS8VhZvxQKbOC8UMJFfE5i5TLYqWn9G81McbnWoshS1XUaMBOxQLnurIdcNRV0rXfRkGkR+Q0+m
-	acGIb/Dz3Jt1y72bHpEbl4WUV5s8dU2aHgKe6bK5VZHDWX+JF/qRKw2DaeSAEmJlij+b1R0gUi2
-	mYqwMqI128MPES1x7pmeDqiDj2c5p2riGjgqOvKfIgmv+kYx0QsSpw2ZetsFeu/Qoa6YU4tbyNU
-	q32PTtfkmel70B13KrC/snlnCgDXbwagJByrBdmirCBpd0d7o1HyuR7ZH6EbHbLCJyrNeerbIuQ
-	M9HBlAeY136ZklE8HUbqfz+AlLp3ZnEZ3w2Dhn6D1kTLXmOCNi14flZh4DKopj7gYgLCmr5VqiP
-	0g0Sv3pSVbbZQxqWUshjKL3Q46w==
-X-Received: by 2002:a17:90b:3d88:b0:3b0:ab34:afc8 with SMTP id 98e67ed59e1d1-3b8ba6c4daemr2178719a91.20.1796994412944;
-        Fri, 11 Dec 2026 05:06:52 -0800 (PST)
+        bh=PaaT5a95K81QRWQQkNX2C7RhGDglYKivNKJDj3P8QpI=;
+        b=XPkmoXWqtNX42e+pRD4JUBt5C8TTAbIiZAIiPvD7hxavatLe/gpU+TEhO93ODzFMch
+         fR079Zee4q9MwtfJ2mYe6+3mx1+GzyV+jcFzLQRqVn47ui2ghslAQWFwAQgxYy/QzcS6
+         dq6L6hg092FTI/zCNqsKXeT8Uu6wu3oZgnJ+azPXsdwHj8OJpFb5o82hmMI6CNBOVw4g
+         Akzm4Fc3cUwYPw2lHRjqtCM/HUDFoOFbVyR7dlahFepbaL7smTNx2QabMRt108thSZ7e
+         w1mwOrmAXLsxHnwGyJ5RjCWlQaAhLfX/+3PqqtZCawUj9CvB+nwuMunDGS89YlLMHI/L
+         zdcQ==
+X-Forwarded-Encrypted: i=1; AL+hErHcWZldDRZwA7WcV5KcTBxKeYwXro1M87CCvoWF2e8o5MiE7MKLGFDEnSrqsYShmaQXhaAIGHHCSVGJe/9Xbg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPvgNDHADCUdeHcR+ujajDUETJQqPSgYSYIrkOuAWcr+d9QTtH
+	vqMa+qzVCuKxKWSU8Q6DKOpM/ZLcyul4pzZx5XXWK6WjFGEGe7Rf3KK8
+X-Gm-Gg: AZFdTZfh54YPwD9y8QBujU8hArm0YvBmzXRmhncRxVaVo/jcl+XqtP6k9s3LVvbvnOL
+	fviY1uZZKGO9M5HWxwE28+2MO+XQtNfwVlECU9p/Jl8shNfUdSenkmuOlco/bk6VaKiPjm3hY9Q
+	AsHTiuoMI8iIFv3Vtmsnr0ilc/YTtVVtjtVYzzXmjqmyfNuxWoVuHfM15cyAG6751sR6qE07UvN
+	gfV02rJ9bUf/UXOQb8UDICQ4pX8fGSykewwATJ1oDH5jHkbqmFeeI8KbfP58a43FH1efsgFgaqf
+	CHCAqpbYlDm1MqBKe6GBAsl0r9PxOXeO3dKtcsu0zcYmShiETqOStxEEFrlmqazjnfntQOWMgBn
+	Bt3dHRXo5hYQN57dz0u7sIZpUxFhUSEmmQxZC7alDFczmxXbYKaK9K4ZjFe1lbj2EIyt44dObif
+	HB+urpXXiImQZHgGzWJs/og9FyKfB/KNVmMqpD5q8ea1PlU+X62IuHY63OIFYlo+O/E9T1yMptu
+	MpFsGGHQ/0fZfy/8bKbnLvs7f5/edPz7csvAo/s6udUnHBGKSyvGdK74z4pLTlLxrQ96W4ywfBT
+	5E0fxZoHmdEUkB8ZBhbGaQ2HdCdvBOJ+B26m5Y+GHwtMw3ZVDbNVYkpZ3JcsEIl8IoyYgGm3dog
+	oDI6SZ97/X+PgPZiH6puHHCrIFhKBRGZdE2kcoRC6DHZ7z0Q=
+X-Received: by 2002:a17:90b:4acc:b0:3a6:f1d2:57f3 with SMTP id 98e67ed59e1d1-3b8ba8b3b9dmr2207265a91.58.1796994425536;
+        Fri, 11 Dec 2026 05:07:05 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([2409:8950:6e9:f29:6816:b067:bd45:40c4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f1f781d5sm1754668b3a.28.2026.12.11.05.06.43
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f206dd2fsm1774546b3a.31.2026.12.11.05.06.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:06:52 -0800 (PST)
+        Fri, 11 Dec 2026 05:07:05 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
@@ -102,16 +102,16 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	Nick Desaulniers <ndesaulniers@google.com>,
 	Bill Wendling <morbo@google.com>,
 	Justin Stitt <justinstitt@google.com>,
-	Wedson Almeida Filho <wedsonaf@gmail.com>,
 	Paul Moore <paul@paul-moore.com>,
+	Wedson Almeida Filho <wedsonaf@gmail.com>,
+	stable@vger.kernel.org,
 	Matt Gilbride <mattgilbride@google.com>,
 	linux-kernel@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH] rust_binder: check freeze notification state before allocating
-Date: Fri, 11 Dec 2026 21:06:41 +0800
-Message-ID: <20261211-binder-review-19-v1-1-1e03b9c00428@gmail.com>
+	llvm@lists.linux.dev
+Subject: [PATCH] rust_binder: do not send a freeze-state notification for a dead node
+Date: Fri, 11 Dec 2026 21:06:53 +0800
+Message-ID: <20261211-binder-review-20-v1-1-d39397be938b@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
@@ -123,134 +123,57 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261211-binder-review-19-02ed55621aa5
+X-Change-ID: 20261211-binder-review-20-6f6f77c25a76
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-freeze_notif_done() allocates a FreezeMessage before checking its
-cookie or whether the acknowledgment needs another notification.
-Under memory pressure this can return ENOMEM for an invalid cookie,
-or fail an acknowledgment that only needs to clear is_pending.
+A freeze listener can be registered after the node's owning process has
+died. Rust Binder queues the initial FreezeMessage and reports the dead
+process as unfrozen, while C Binder accepts the registration and skips
+the initial state notification.
 
-Check the listener first and allocate only when a clear or updated
-freeze notification is needed. Drop node_refs before allocating and
-retry the checks after reacquiring it, since another thread may have
-changed or removed the listener. Keep listener state unchanged if the
-allocation fails.
+Check the target owner's is_dead flag when delivering a state
+notification. Use the same owner lock as the freeze-state read so that
+a message queued before the owner died also observes the current state.
+Clear notifications and duplicate-listener accounting continue through
+their existing paths.
 
 Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+Link: https://lore.kernel.org/r/20240926233632.821189-7-cmllamas@google.com/
 
 Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
-Local patch ID: 0019
+Local patch ID: 0020
 Reviewed the affected error paths and the corresponding C Binder behaviour.
 Build-tested on Linux 7.4-rc5, x86_64, with LLVM and CLIPPY=1, including
 rust/kernel.o and drivers/android/binder/. Runtime Binder IPC and fault
 injection on a running kernel have not been tested.
-
-Cc: stable@vger.kernel.org
-
-Seven source-derived host checks cover validation without allocation,
-allocation failure and listener changes while the lock is dropped.
 ---
- drivers/android/binder/freeze.rs | 72 ++++++++++++++++++++++++----------------
- 1 file changed, 43 insertions(+), 29 deletions(-)
+ drivers/android/binder/freeze.rs | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/android/binder/freeze.rs b/drivers/android/binder/freeze.rs
-index 69e058e6d818..228fc0f8cde5 100644
+index 69e058e6d818..4a866eedf382 100644
 --- a/drivers/android/binder/freeze.rs
 +++ b/drivers/android/binder/freeze.rs
-@@ -269,43 +269,57 @@ pub(crate) fn request_freeze_notif(self: &Arc<Self>, reader: &mut UserSliceReade
- 
-     pub(crate) fn freeze_notif_done(self: &Arc<Self>, reader: &mut UserSliceReader) -> Result {
-         let cookie = FreezeCookie(reader.read()?);
--        let alloc = FreezeMessage::new(GFP_KERNEL)?;
--        let mut node_refs_guard = self.node_refs.lock();
--        let node_refs = &mut *node_refs_guard;
--        let Some(freeze) = node_refs.freeze_listeners.get_mut(&cookie) else {
--            binder_debug!(
--                UserError,
--                "BC_FREEZE_NOTIFICATION_DONE {:016x} not found",
--                cookie.0
--            );
--            return Err(EINVAL);
--        };
--        let mut clear_msg = None;
--        if freeze.num_pending_duplicates > 0 {
--            clear_msg = Some(FreezeMessage::init(alloc, cookie, self.task.pid()));
--            freeze.num_pending_duplicates -= 1;
--            freeze.num_cleared_duplicates += 1;
--        } else {
--            if !freeze.is_pending {
-+        let mut alloc = None;
-+        loop {
-+            let mut node_refs = self.node_refs.lock();
-+            let Some(freeze) = node_refs.freeze_listeners.get_mut(&cookie) else {
-                 binder_debug!(
-                     UserError,
--                    "BC_FREEZE_NOTIFICATION_DONE {:016x} not pending",
-+                    "BC_FREEZE_NOTIFICATION_DONE {:016x} not found",
-                     cookie.0
-                 );
-                 return Err(EINVAL);
-+            };
-+
-+            let needs_message = if freeze.num_pending_duplicates > 0 {
-+                true
-+            } else {
-+                if !freeze.is_pending {
-+                    binder_debug!(
-+                        UserError,
-+                        "BC_FREEZE_NOTIFICATION_DONE {:016x} not pending",
-+                        cookie.0
-+                    );
-+                    return Err(EINVAL);
-+                }
-+                let is_frozen = freeze.node.owner.inner.lock().is_frozen.is_fully_frozen();
-+                freeze.is_clearing || freeze.last_is_frozen != Some(is_frozen)
-+            };
-+
-+            let msg = if needs_message {
-+                let Some(alloc) = alloc.take() else {
-+                    // Allocate outside the lock, then recheck the listener before changing it.
-+                    drop(node_refs);
-+                    alloc = Some(FreezeMessage::new(GFP_KERNEL)?);
-+                    continue;
-+                };
-+                Some(FreezeMessage::init(alloc, cookie, self.task.pid()))
-+            } else {
-+                None
-+            };
-+
-+            if freeze.num_pending_duplicates > 0 {
-+                freeze.num_pending_duplicates -= 1;
-+                freeze.num_cleared_duplicates += 1;
-+            } else {
-+                freeze.is_pending = false;
-             }
+@@ -120,7 +120,12 @@ fn do_work(
+             writer.write_payload(&self.cookie.0)?;
+             Ok(true)
+         } else {
 -            let is_frozen = freeze.node.owner.inner.lock().is_frozen.is_fully_frozen();
--            if freeze.is_clearing || freeze.last_is_frozen != Some(is_frozen) {
--                // Immediately send another FreezeMessage.
--                clear_msg = Some(FreezeMessage::init(alloc, cookie, self.task.pid()));
-+            drop(node_refs);
-+            if let Some(msg) = msg {
-+                let _ = self.push_work(msg);
++            let owner_inner = freeze.node.owner.inner.lock();
++            if owner_inner.is_dead {
++                return Ok(true);
++            }
++            let is_frozen = owner_inner.is_frozen.is_fully_frozen();
++            drop(owner_inner);
+             if freeze.last_is_frozen == Some(is_frozen) {
+                 return Ok(true);
              }
--            freeze.is_pending = false;
-+            return Ok(());
-         }
--        drop(node_refs_guard);
--        if let Some(clear_msg) = clear_msg {
--            let _ = self.push_work(clear_msg);
--        }
--        Ok(())
-     }
- 
-     pub(crate) fn clear_freeze_notif(self: &Arc<Self>, reader: &mut UserSliceReader) -> Result {
 
 ---
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261211-binder-review-19-02ed55621aa5
+change-id: 20261211-binder-review-20-6f6f77c25a76
 
 Best regards,
 --  
