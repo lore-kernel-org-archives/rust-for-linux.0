@@ -1,58 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998708;
-	b=IfaiztrvppsxOZMApeRvXztsYQfik2mTXoTByvWLcTjKl5Go674jzZ/2MeXOKpgE20Li
-	 4YkMtQBqwhj+bQCZ7Tq3jVpAGmPEHHyD5qJhxkG/5xrhY0PCkoRFkpoKFiszgxi/LE4Op
-	 9WtzurigMaHbNwNJApV9+W6B/tM/FcSYyi2O2FuoL2YiqxayfNiVO56FXH63XYPeVWVEA
-	 tr7uAa9UuV2pfj0p+TzRufVI2uuQENiBmgTw977vuXpiijoCKTW5qIviYTxr7x5jrS9R8
-	 sljZIFCuI7ZZcLO91SETpxCmmhW5A5RfpYaSTPX5V/g5M22844PRh70U9E6bi0DGIQQ==
+	t=1796999769;
+	b=UI0fyRIHNOEKLGQ84WcZiRP7/kn+52Hoo2B74Bh8KneyamDp6J20l/p3uOc5Tb+pahZ4
+	 aICcSa8FcVTzxSXoIsJKemdufgg689u3ezKanrmMCf3k441LKQa1C9SU9KgT8RrhYwyc+
+	 G2UlF7XEfahj55ZNeoodnzpqtE2eBNuQ2gohOw2FF9Qs4EQVU8HDFaSufYGxkpk+Nck2K
+	 d0zYDdIKI9RALaBDkf30N00e9gkfxuo99O9X3i9ACZES54oxzi6I5jI0rvySLN8xR49HX
+	 JlJ/PVHOE350G6xOSM0UFthnOLZs39oAwyhiByh8CzwhENuQ64z24J8MNV38Ea7ZihQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998708;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=7QhNkdx2SlXgguN1Hdhak4EWdxZejeIQA9YeJ016m3Y=;
-	b=NgZg7mlvs6U5AIk2xjHevxnUf0c/pakTN3h0rgROv6VmFTW0IAtfWdJEMX+kVRiTTWJJ
-	 a110l0pi2/fxeT4ZpSS2AKW9l/hL8/iLTiA4C7vjL36wMcA13ZVjS9SOpwwviDkCBlPd6
-	 jtDjSWK20BDr6ziUC8qJCILwc0RP1oDSCoS5gkK7RVtib6/WVW+iHqTzSWyhkcQ6hCoQh
-	 9X/yttaomYJJeyAGkRVgh18TvfT6+zVVkrTukZEJY9PADyiVezw1+mDfdCMQH45y7yAE4
-	 IzEhMQBvRQNThtshTgQKFlFv33g8lU1D9pEPMo/IujsN0NLs17R9vjxxlcQq34tbUeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999769;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=I8iukGDNRk8kOqZ4UoTfnfjIK+A+riwKKDruuXX1Jso=;
+	b=BaDKKiDvNZ+vZji1jiA4TcmV4RF6VN/Ak4a+g6oiwZGywdYFJd+0xHsedTeJsv0Y2OMV
+	 1EhghSstiiO9R1qjQkNXejzf+mhhnCMDlmAAb4Di7i+gg5/i5A+UQudrW8OHaRSv57Akt
+	 SLCFYquCfcCquZwjkToGF8l5yE5fQnguGdTRAHVKFAJ7VzF9Kw/qeNKH43K7bF56xebaj
+	 jFXzjwt/d+COYmw4TnQt6hrpRsXouATORkBwUPjob0qnLYfMZZ1MdhqyY6LFiz8OXOHJb
+	 yx4tZIhO770B6PMYIKrqPNOm3kSxIWN+y3LBDYNtU57EzRB7yd2Kf4QiwsUw6FLulxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=az5f4BTp;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Celg1tPq;
+	arc=none smtp.remote-ip=209.85.208.70
+Received: from mail-ed1-f70.google.com (mail-ed1-f70.google.com [209.85.208.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA5D606A31A;
-	Fri, 11 Dec 2026 14:18:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FA5D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA08606A32F
+	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 14:36:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA08606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=az5f4BTp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796998706;
-	bh=W1F3sxX5kzZ6Kk9dhu2n8Nugy07IPqK9SBVI1Id2LlY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=az5f4BTp00tT1L3JOQ6225+Oc+f+I77LfOFE39SCm1OgRCXvx/f/NJiP5zIk1FZM3
-	 Q0pNxwtYCHPNuEjc+80ROe99xEeNuhBR70v/qcQhy6g0HOrZs5NEBsqNSJYFpw7xAl
-	 sSzFJOacSlny1st0UxEXj7J82a7wzSlMJ6zkLrhsXifjFw77fSSV5h9MA/si8yha8d
-	 50n9n6e4rWfYYIAm8uZPiYe0k00/IDKwWpYfks6sKMx1e5nEwyDLUp6z3Q9UVmQ1lS
-	 Ox6MZaCzKwspt6ftp7TKRAwoHz6PSIM9lUtt+8JVs6YNhh7tDXVGEJsnleeciSzHgj
-	 98qbBmU4pR17Q==
-Received: from laura.lan (unknown [100.64.0.215])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: laura.nao)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 10FAB17E0EA9;
-	Fri, 11 Dec 2026 15:18:26 +0100 (CET)
-From: Laura Nao <laura.nao@collabora.com>
-Date: Fri, 11 Dec 2026 15:18:14 +0100
-Subject: [PATCH v8 3/3] drm/tyr: add Job IRQ handling
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Celg1tPq
+Received: by mail-ed1-f70.google.com with SMTP id 4fb4d7f45d1cf-6ba91bdc511so1192301a12.3
+        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 06:36:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796999767; x=1797604567; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=I8iukGDNRk8kOqZ4UoTfnfjIK+A+riwKKDruuXX1Jso=;
+        b=Celg1tPqWorTtW9fYkOBahjeP6gB3w1MSd0RQ9muSEdm1otGOGp3npzhYhrUYCweN/
+         vwhdNU05HCPKT0SGTrS0ESKE7GT8EWy/42wUrBubgpwjJeo9jTxsg6BYNtbeYatVjlcq
+         gI06t8xEk2vB7dL5rkt44szc14CLhhMge+5mH3cym21WR+w+XtxC4bN+KbWQoPpVhXZ4
+         omaCDi8qEyn/1tX1u3y37Jgeu8HnsgSvMuuLj/iv6j5D0gU0UsrMe2hCz3i2MN41OHdO
+         q+UGqPMo2Zy4lyPnhbwyybaaHU4WviHr1OZ9Rn3o4zfiBGxZKuw0gjMgwXgi0BdVPcWa
+         Vtrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796999767; x=1797604567;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=I8iukGDNRk8kOqZ4UoTfnfjIK+A+riwKKDruuXX1Jso=;
+        b=IoF5QnAjAu2W0f85dh2+KN3iDoLaIOitpN11kMvOxpv3diW/H3olp1V6lqRELip+2t
+         tL6A2v6GpQ4KZZ+KIowtxrcoyAoVlxRbXNwE0M2pFfi9tc5X34noeqnQMKWqs0acEWID
+         n2G8rdtXQhd+f3iweaSpXJeR9fz65GJzH3A2gybrC+7mtVSzdrud0Bte6Jrj8MjtOdS8
+         bRwNpbtfovwvCoFhyWGyIT0nInF8HcrpfGBWNUJlJEw9LldDiXR+7JGykJzFmDQi+CUY
+         JKydoxqdk5T6+xTC0bxmGfJWdIyqWAicpUP7YKZxXrLQVMaMEZtZ6b6AG20wXsyWr9v2
+         YtNA==
+X-Forwarded-Encrypted: i=1; AL+hErH9ihJVV0Nag4UkXDgFWvDmH+nS4q9xujbdoIqEavcQmVLHK/9TmsuTJBcbWp52AFSX0WHdCbNwUarMpkCJxw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgAJFrpSPNz7sRnVu4kfuGxFOamURprRoArhFVwfv10QHHSh5Q
+	lkWnOal1AlyaLzm1gHzruvaI1u8E2Mb8HS1uQmI4IupxkHW53wVjVjC5Wx2CZvFRXQXp2HcTTSX
+	8M6+GMmsYKnhVS9d2Pg==
+X-Received: from edcob24.prod.google.com ([2002:a05:6402:ca18:b0:6ba:8583:4c36])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6402:4283:b0:6bc:ab23:9489 with SMTP id 4fb4d7f45d1cf-6c16af74d59mr1845557a12.15.1796999766943;
+ Fri, 11 Dec 2026 06:36:06 -0800 (PST)
+Date: Fri, 11 Dec 2026 14:35:58 +0000
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -61,226 +78,262 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-tyr-irq-v2-v8-3-ceb70490314b@collabora.com>
-References: <20261211-tyr-irq-v2-v8-0-ceb70490314b@collabora.com>
-In-Reply-To: <20261211-tyr-irq-v2-v8-0-ceb70490314b@collabora.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>, 
- Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- rust-for-linux@vger.kernel.org, kernel@collabora.com, 
- Laura Nao <laura.nao@collabora.com>, 
- Deborah Brouwer <deborah.brouwer@collabora.com>
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAE0KHGsC/13MSw7CIBSF4a00d+w1PIRYR92H6aDClZLY0oCSm
+ oa9i3Xm8D/J+TZIFD0luDQbRMo++TDXEIcGzDjMjtDb2iCY0OzENbrllSe0cUJayWCrB80VvzG
+ rJNTTEunu1x289rVHn54hvnc/8+/6oxRT/1TmyLBVZ8m0JSs1dS4E96CjCRP0pZQPPyBK5K0AA AA=
+X-Change-Id: 20260416-gpuvm-drm-exec-96a6151b0d53
+X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7543; i=aliceryhl@google.com;
+ h=from:subject:message-id; bh=JXGxiWPlGiD7gNjYZV6Fqp6Baexo/RtoHP1q0sz6ajo=;
+ b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrHApRgLWe8bWIAhRJ9OiO7LPaNQ19OupQRWKxK
+ zwkSfa/wGeJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxwKUQAKCRAEWL7uWMY5
+ RglhD/9g6IHUFUZ/0c4NV3Eto3vGbbP6sImWmGE6hoH+Y+2C4x3QQtv9WVqf9aDd6YGxgnkmepR
+ Hf09NtS01uRyT7FzrvHzhGk7IdHds3i5nPPwg+wIEMKR3Vcje9XW/4zmse1yCEhNFWkXr4MCzrR
+ FFZstGIFPMEonEaO9so2zPOJsear/SZeMLSzHrtMfeGOrU/CdxHhKAdTlTDs1sXgMckMFYmQYh2
+ szRal5R2vqN3wReYsQ7XuGmogagrDZis22ZAw61m4YlIBgZy7rDOCdF1eGGeCrGp3vA+FxQN4/m
+ Td4HUxUjphuv7ue/PWcbrLiKLg1xqqSgQH4RWbjSY93+jWYLrcoycP6bFoyu0kfMXrKJLDEl3pE
+ O8IxQ2r8aU14PkRjHZM1S6ruxK2DLM8d5Vst2sHMTQ/72SaY7llLMBbrxUovo+iymPs2ZuBPP9o
+ wdKtQUgCwI/EYqeVOdJlhrIVCyLXYjFV6efyVQux1In3KpYHyHJzYqwMH9wgK41kab2HMBc7mK5
+ /fXrHxnK7xNl9JZkZS5YaW3lO/fYT0EvkGwS+hviKL7261x5gO0yMMosO9zVhVmD2lVWCE7aTmH
+ LZ9DVzJuJB68HIpFYp4m9VRVrX6M8tutdFAXOmMTz1cxLy/SW+K5jhyYMUP2l9uRaLzjvy9ddIr RBhMlJ48Y2Bh0rw==
 X-Mailer: b4 0.14.3
+Message-ID: <20261211-gpuvm-drm-exec-v2-1-c260f6b90a42@google.com>
+Subject: [PATCH v2] drm/gpuvm: rust: add drm_gpuvm_exec support
+From: Alice Ryhl <aliceryhl@google.com>
+To: Danilo Krummrich <dakr@kernel.org>, Matthew Brost <matthew.brost@intel.com>, 
+	"=?utf-8?q?Thomas_Hellstr=C3=B6m?=" <thomas.hellstrom@linux.intel.com>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, 
+	Boris Brezillon <boris.brezillon@collabora.com>, Gary Guo <gary@garyguo.net>, 
+	"=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, Philipp Stanner <pstanner@redhat.com>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
+	"=?utf-8?q?Christian_K=C3=B6nig?=" <christian.koenig@amd.com>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, 
+	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, linux-kernel@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	Alice Ryhl <aliceryhl@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-The Job IRQ reports requests from the CSF firmware, including global
-interface requests and CSG attention bits. Only the GLB bit is currently
-handled, as it will be used to check firmware readiness. CSG bits
-handling will be added at a later stage. The Job IRQ handler masks the
-interrupt in the primary IRQ handler, processes pending raw status in
-the threaded handler, clears the handled bits, and reenables the mask
-before returning.
-Add JobIrqEvents to hold the wait queue and the ready flag used to
-signal firmware readiness when the GLB bit is set.
+This adds support for simple usage of drm_gpuvm_exec() for locking all
+of the dma reservations and adding fences to them. For more complex
+usage that does not involve locking all reservations, it is expected
+that the ww-mutex abstractions will be used instead.
 
-Co-developed-by: Daniel Almeida <daniel.almeida@collabora.com>
-Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
-Co-developed-by: Deborah Brouwer <deborah.brouwer@collabora.com>
-Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
-Signed-off-by: Laura Nao <laura.nao@collabora.com>
+Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 ---
- drivers/gpu/drm/tyr/fw.rs     |   1 +
- drivers/gpu/drm/tyr/fw/irq.rs | 146 ++++++++++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/tyr/irq.rs    |   1 -
- 3 files changed, 147 insertions(+), 1 deletion(-)
+Changes in v2:
+- Rebase onto drm-rust-next.
+- Drop the stub dma_fence patch now that rust/kernel/dma_buf/dma_fence.rs i=
+s merged; expose `Fence::as_raw()` as `pub`.
+- Format `dma_buf` imports vertically (Onur =C3=96zkan).
+- Derive `Copy, Clone, Debug, PartialEq, Eq` on `DmaResvUsage` and add `#[i=
+nline]` to `PinnedDrop::drop` on `GpuVmExec`.
+- Link to v1: https://lore.kernel.org/r/20260505-gpuvm-drm-exec-v1-0-958306=
+ded36e@google.com
+---
+ rust/bindings/bindings_helper.h  |  2 ++
+ rust/helpers/drm_gpuvm.c         |  6 ++++
+ rust/kernel/dma_buf/dma_fence.rs |  4 ++-
+ rust/kernel/dma_buf/mod.rs       | 18 ++++++++++
+ rust/kernel/drm/gpuvm/mod.rs     | 75 ++++++++++++++++++++++++++++++++++++=
+++++
+ 5 files changed, 104 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/tyr/fw.rs b/drivers/gpu/drm/tyr/fw.rs
-index f2e0404addf2..ecf2ea171bc9 100644
---- a/drivers/gpu/drm/tyr/fw.rs
-+++ b/drivers/gpu/drm/tyr/fw.rs
-@@ -69,6 +69,7 @@
-     vm::Vm, //
- };
- 
-+pub(crate) mod irq;
- mod parser;
- 
- pub(super) const CSF_MCU_SHARED_REGION_START: u32 = 0x04000000;
-diff --git a/drivers/gpu/drm/tyr/fw/irq.rs b/drivers/gpu/drm/tyr/fw/irq.rs
-new file mode 100644
-index 000000000000..6c7687968260
---- /dev/null
-+++ b/drivers/gpu/drm/tyr/fw/irq.rs
-@@ -0,0 +1,146 @@
-+// SPDX-License-Identifier: GPL-2.0 or MIT
+diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helpe=
+r.h
+index 3791af0aadc7..fe2a2dd12a4a 100644
+--- a/rust/bindings/bindings_helper.h
++++ b/rust/bindings/bindings_helper.h
+@@ -157,6 +157,8 @@ const vm_flags_t RUST_CONST_HELPER_VM_MIXEDMAP =3D VM_M=
+IXEDMAP;
+ const vm_flags_t RUST_CONST_HELPER_VM_HUGEPAGE =3D VM_HUGEPAGE;
+ const vm_flags_t RUST_CONST_HELPER_VM_NOHUGEPAGE =3D VM_NOHUGEPAGE;
+=20
++const u32 RUST_CONST_HELPER_DRM_EXEC_INTERRUPTIBLE_WAIT =3D DRM_EXEC_INTER=
+RUPTIBLE_WAIT;
 +
-+//! IRQ handling for the Job IRQ.
-+//!
-+//! The Job IRQ signals events from the MCU, including global interface acknowledgements.
-+#![expect(dead_code)]
-+
-+use kernel::{
-+    device::Bound, //
-+    io::Io,
-+    new_waitqueue,
-+    platform,
-+    prelude::*,
-+    sync::{
-+        atomic::{
-+            ordering,
-+            Atomic, //
-+        },
-+        Arc,
-+        WaitQueue, //
-+    },
-+    time::{
-+        Delta,
-+        Msecs, //
-+    },
-+};
-+
-+use crate::{
-+    driver::IoMem,
-+    irq::{
-+        TyrIrqRegistration,
-+        TyrIrqTrait, //
-+    },
-+    regs::job_control::{
-+        JOB_IRQ_CLEAR,
-+        JOB_IRQ_MASK,
-+        JOB_IRQ_RAWSTAT,
-+        JOB_IRQ_STATUS, //
-+    },
-+    reset::HwGate, //
-+};
-+
-+/// The firmware events published by the Job IRQ handler, and the queue used to announce them.
-+#[pin_data]
-+pub(crate) struct JobIrqEvents {
-+    #[pin]
-+    wait: WaitQueue,
-+    /// Set once the firmware has signalled that the global interface is ready.
-+    ready: Atomic<bool>,
+ #if IS_ENABLED(CONFIG_GPU_BUDDY)
+ const unsigned long RUST_CONST_HELPER_GPU_BUDDY_RANGE_ALLOCATION =3D GPU_B=
+UDDY_RANGE_ALLOCATION;
+ const unsigned long RUST_CONST_HELPER_GPU_BUDDY_TOPDOWN_ALLOCATION =3D GPU=
+_BUDDY_TOPDOWN_ALLOCATION;
+diff --git a/rust/helpers/drm_gpuvm.c b/rust/helpers/drm_gpuvm.c
+index 4130b6325213..30fb1777fbf2 100644
+--- a/rust/helpers/drm_gpuvm.c
++++ b/rust/helpers/drm_gpuvm.c
+@@ -23,4 +23,10 @@ bool rust_helper_drm_gpuvm_is_extobj(struct drm_gpuvm *g=
+puvm,
+ 	return drm_gpuvm_is_extobj(gpuvm, obj);
+ }
+=20
++__rust_helper
++void rust_helper_drm_gpuvm_exec_unlock(struct drm_gpuvm_exec *vm_exec)
++{
++	drm_gpuvm_exec_unlock(vm_exec);
 +}
 +
-+impl JobIrqEvents {
-+    /// Returns an initializer for a new, empty set of Job IRQ events.
-+    pub(crate) fn new() -> impl PinInit<Self> {
-+        pin_init!(JobIrqEvents {
-+            wait <- new_waitqueue!(),
-+            ready: Atomic::new(false),
+ #endif // CONFIG_RUST_DRM_GPUVM
+diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fen=
+ce.rs
+index a1d851656562..ed2a3e8fbabd 100644
+--- a/rust/kernel/dma_buf/dma_fence.rs
++++ b/rust/kernel/dma_buf/dma_fence.rs
+@@ -554,7 +554,9 @@ pub fn seqno(&self) -> u64 {
+         unsafe { (*self.as_raw()).seqno }
+     }
+=20
+-    fn as_raw(&self) -> *mut bindings::dma_fence {
++    /// Returns the raw [`bindings::dma_fence`] pointer.
++    #[inline]
++    pub fn as_raw(&self) -> *mut bindings::dma_fence {
+         self.inner.get()
+     }
+=20
+diff --git a/rust/kernel/dma_buf/mod.rs b/rust/kernel/dma_buf/mod.rs
+index 4764a828642e..c263da5fe23c 100644
+--- a/rust/kernel/dma_buf/mod.rs
++++ b/rust/kernel/dma_buf/mod.rs
+@@ -12,3 +12,21 @@
+     FenceContext,
+     FenceContextOps, //
+ };
++
++/// How the fences from a `dma_resv` obj are used.
++///
++/// Please see [the C-side documentation][dma_resv_usage] for more details=
+.
++///
++/// [dma_resv_usage]: https://docs.kernel.org/driver-api/dma-buf.html#c.dm=
+a_resv_usage
++#[repr(u32)]
++#[derive(Copy, Clone, Debug, PartialEq, Eq)]
++pub enum DmaResvUsage {
++    /// For in kernel memory management only (e.g. copying, clearing memor=
+y).
++    Kernel =3D bindings::dma_resv_usage_DMA_RESV_USAGE_KERNEL,
++    /// Implicit write synchronization for userspace submissions.
++    Write =3D bindings::dma_resv_usage_DMA_RESV_USAGE_WRITE,
++    /// Implicit read synchronization for userspace submissions.
++    Read =3D bindings::dma_resv_usage_DMA_RESV_USAGE_READ,
++    /// No implicit sync (e.g. preemption fences, page table updates, TLB =
+flushes).
++    Bookkeep =3D bindings::dma_resv_usage_DMA_RESV_USAGE_BOOKKEEP,
++}
+diff --git a/rust/kernel/drm/gpuvm/mod.rs b/rust/kernel/drm/gpuvm/mod.rs
+index 23e73da865fb..dc6b25d508ca 100644
+--- a/rust/kernel/drm/gpuvm/mod.rs
++++ b/rust/kernel/drm/gpuvm/mod.rs
+@@ -16,6 +16,10 @@
+         Flags as AllocFlags, //
+     },
+     bindings,
++    dma_buf::{
++        DmaResvUsage,
++        Fence, //
++    },
+     drm,
+     drm::gem::IntoGEMObject,
+     error::to_result,
+@@ -218,6 +222,30 @@ pub fn obtain(
+         Ok(GpuVmBoAlloc::new(self, obj, data)?.obtain())
+     }
+=20
++    /// Prepare this GPUVM.
++    ///
++    /// The parameter indicates how many fences to preallocate space for.
++    #[inline]
++    pub fn prepare(&self, num_fences: u32) -> impl PinInit<GpuVmExec<'_, T=
+>, Error> {
++        try_pin_init!(GpuVmExec {
++            exec <- Opaque::try_ffi_init(|exec: *mut bindings::drm_gpuvm_e=
+xec| {
++                // SAFETY: exec is valid but unused memory, so we can writ=
+e.
++                unsafe {
++                    ptr::write_bytes(exec, 0u8, 1usize);
++                    ptr::write(&raw mut (*exec).vm, self.as_raw());
++                    ptr::write(&raw mut (*exec).flags, bindings::DRM_EXEC_=
+INTERRUPTIBLE_WAIT);
++                    ptr::write(&raw mut (*exec).num_fences, num_fences);
++                }
++
++                // SAFETY: If successful, this `struct drm_gpuvm_exec` rem=
+ains valid until this is
++                // unlocked because it's pinned and unlocks it in drop. Th=
+e contained pointer to
++                // `self` remains valid because `GpuVmExec` borrows from `=
+self`.
++                to_result(unsafe { bindings::drm_gpuvm_exec_lock(exec) })
++            }),
++            _gpuvm: PhantomData,
 +        })
 +    }
 +
-+    /// Clears the firmware-ready state.
-+    #[expect(dead_code)]
-+    pub(crate) fn clear_ready(&self) {
-+        self.ready.store(false, ordering::Relaxed);
-+    }
+     /// Clean up buffer objects that are no longer used.
+     #[inline]
+     pub fn deferred_cleanup(&self) {
+@@ -332,3 +360,50 @@ fn deref(&self) -> &GpuVm<T> {
+         &self.0
+     }
+ }
 +
-+    /// Waits until the firmware signals readiness via the GLB IRQ bit, or the timeout expires.
-+    pub(crate) fn wait_ready(&self, timeout_ms: Msecs) -> Result {
-+        self.wait.wait_event_timeout(
-+            || self.ready.load(ordering::Acquire),
-+            Delta::from_millis(timeout_ms.into()).to_jiffies_timeout(),
-+        )?;
++/// The exec token for preparing the objects.
++///
++/// # Invariants
++///
++/// Owns a GPUVM exec context.
++#[pin_data(PinnedDrop)]
++pub struct GpuVmExec<'vm, T: DriverGpuVm> {
++    #[pin]
++    exec: Opaque<bindings::drm_gpuvm_exec>,
++    _gpuvm: PhantomData<&'vm mut GpuVm<T>>,
++}
 +
-+        Ok(())
-+    }
-+
-+    /// Updates state and wakes up waiters
-+    fn signal(&self, status: u32) {
-+        // TODO: handle other Job IRQ events (e.g. CSG attention bits) here once
-+        // support for them is added.
-+
-+        // The GLB bit only signals firmware readiness once, at power up
-+        if JOB_IRQ_RAWSTAT::from_raw(status).glb() && !self.ready.load(ordering::Relaxed) {
-+            self.ready.store(true, ordering::Release);
++impl<'vm, T: DriverGpuVm> GpuVmExec<'vm, T> {
++    /// Add a fence.
++    ///
++    /// The caller must ensure that the preallocated space for fences is s=
+ufficient.
++    #[inline]
++    pub fn resv_add_fence(
++        &self,
++        fence: &Fence,
++        private_usage: DmaResvUsage,
++        extobj_usage: DmaResvUsage,
++    ) {
++        // SAFETY: This method takes a refcount on the fence, so it's only=
+ required to be valid for
++        // the duration of this method. If there is not enough space for t=
+he pre-allocated fence,
++        // then this leads to a BUG_ON() but does not trigger UB.
++        unsafe {
++            bindings::drm_gpuvm_resv_add_fence(
++                (*self.exec.get()).vm,
++                &raw mut (*self.exec.get()).exec,
++                fence.as_raw(),
++                private_usage as u32,
++                extobj_usage as u32,
++            )
 +        }
-+
-+        self.wait.wake_up_all();
 +    }
 +}
 +
-+// The Job IRQ, signalling requests or notification from the MCU.
-+pub(crate) struct JobIrq<'a> {
-+    /// Firmware events signalled by this IRQ.
-+    events: &'a JobIrqEvents,
-+}
-+
-+impl<'a> TyrIrqRegistration<'a, JobIrq<'a>> {
-+    /// Returns an initializer that requests a threaded IRQ registration for the Job IRQ.
-+    ///
-+    /// # Safety
-+    ///
-+    /// Callers must not `mem::forget()` the resulting registration or otherwise prevent its
-+    /// [`Drop`] implementation from running.
-+    pub(crate) unsafe fn new(
-+        pdev: &'a platform::Device<Bound>,
-+        hw: Arc<HwGate<'a>>,
-+        events: &'a JobIrqEvents,
-+    ) -> impl PinInit<Self, Error> + 'a {
-+        let job_irq = JobIrq { events };
-+        // Ensure interrupt sources are disabled until the handler is registered.
-+        job_irq.clear_mask(hw.access().iomem());
-+
-+        // SAFETY: The caller guarantees the resulting registration will not be leaked.
-+        unsafe { Self::request(pdev, c"job", c"tyr-job", job_irq, hw) }
++#[pinned_drop]
++impl<'vm, T: DriverGpuVm> PinnedDrop for GpuVmExec<'vm, T> {
++    #[inline]
++    fn drop(self: Pin<&mut Self>) {
++        // SAFETY: We hold the lock, so it's safe to unlock.
++        unsafe { bindings::drm_gpuvm_exec_unlock(self.exec.get()) };
 +    }
 +}
-+
-+impl TyrIrqTrait for JobIrq<'_> {
-+    fn read_status(&self, io: &IoMem<'_>) -> u32 {
-+        io.read(JOB_IRQ_STATUS).into_raw()
-+    }
-+
-+    fn clear_mask(&self, io: &IoMem<'_>) {
-+        io.write_reg(JOB_IRQ_MASK::zeroed());
-+    }
-+
-+    fn reenable_mask(&self, io: &IoMem<'_>) {
-+        io.write_reg(JOB_IRQ_MASK::from_raw(self.mask()));
-+    }
-+
-+    fn read_raw_status(&self, io: &IoMem<'_>) -> u32 {
-+        io.read(JOB_IRQ_RAWSTAT).into_raw()
-+    }
-+
-+    fn clear_status(&self, io: &IoMem<'_>, status: u32) {
-+        io.write_reg(JOB_IRQ_CLEAR::from_raw(status));
-+    }
-+
-+    fn mask(&self) -> u32 {
-+        JOB_IRQ_MASK::zeroed().with_glb(true).into_raw()
-+    }
-+
-+    fn handle(&self, status: u32) {
-+        self.events.signal(status);
-+    }
-+}
-diff --git a/drivers/gpu/drm/tyr/irq.rs b/drivers/gpu/drm/tyr/irq.rs
-index 28fbdafd31f1..329aedc879d2 100644
---- a/drivers/gpu/drm/tyr/irq.rs
-+++ b/drivers/gpu/drm/tyr/irq.rs
-@@ -1,7 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0 or MIT
- 
- //! Threaded IRQ wrapper shared by all Tyr interrupt sources.
--#![allow(dead_code)]
- use core::marker::PhantomPinned;
- 
- use kernel::{
 
--- 
-2.39.5
+---
+base-commit: b398a942e2c825c9e2e0053278ba9a98c8bb4779
+change-id: 20260416-gpuvm-drm-exec-96a6151b0d53
+
+Best regards,
+--=20
+Alice Ryhl <aliceryhl@google.com>
 
