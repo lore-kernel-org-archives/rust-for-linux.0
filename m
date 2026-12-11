@@ -1,99 +1,153 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797012202;
-	b=mxXfFKnJ1bn5ERv6IBBxJFuk+QlgU3xAqDcY5QmGev/+E9NaP7ktFo6F6WPdx8sRgbND
-	 Jh7GWZUk9Wgk9pp37Z8xkSrR26jZ+AAzoiXumElWLRDsIUIcwTfU9PI7PneKNIn0dbywC
-	 R7vrIrVOvL96QmMnT9n770haaEnC6Vap8rZmCmpGWWYwMbqjh1i8PxRC/4uJhRhS3geij
-	 usYnkPzow+AD4tnNQXzJTd1XbLikB7HPQFCPEtso4hg9rDJd0MmbBOaovjDGkByLoiPxK
-	 UEjg1r8kL3YxWtTi5WwAMCBWPe+KmCRQ1SBYvA24rWwlGGiRiokKMhO1zgz6pTcI1oA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012202;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Z+r+9jInnZm94yuVUcSgaK0Kweczyf4BBLQPvdQgQCo=;
-	b=VzfVDw7RvR3lnI5JYIkPpNjc346obfQ51w9AG2GwDonv0rUISOTucvWhF8Sw7A1FSVHI
-	 QaSzKy2oM/fnFbnUDPmNwW51f0w1KQ9WpzylXm3whtd6Y4j3LlHlY8fzeRBfHuztxY2o+
-	 TD7kpwonmgj1KBmVDIKLvZJUxk1OXUuDsS7WFkTRcWKQYA7m+91BBBjTdUt+ZAR3yqeuT
-	 5WBdJW1Rv72OkXb65K0AJNYl1kYpwqXKHTAXt8SEbcOLGrqYdh0L2rify4ihkksTtlyI+
-	 SMOiegYsPkH6Njl7YARwqBiFBm2wNkv2UYHgKyyDhUoHRKMqTIq88c2ATbJimQIKJHA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2CNZSRX;
-	arc=fail smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.66.39
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797013513;
+	b=Igy/kydBMc5GRe8lSNHjNlaQ0FqMwv3K052NtbTja/EGYwz9zMcgiJIhhXymD5ZJJ8Uv
+	 Kbqj4UY5ztVhppV9oVJDpsbajVxe84DugvKTVFREU8T5OrXNJPEvxRmmabqT7TY4QpgGf
+	 biiCU4O2NwM34NnNVggSpIqlcH8WekB+hE5WlTDQ1yK6ttA8sfI5mtdhb8rGgyjtkytD8
+	 50Ha8KaZbt3NXE0obIk4MgGDr5w5utPGexuJnYfvaJMSrCqBJDofpiAlMuvXqecH9Em23
+	 WFw2wY9fYiOC3Uah/D/QJhq7x3QSD5v/Uw/jx2JdDLGooRMaShaTPLPbhO9S4+ynLjw==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013513;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 DKIM-Signature:Authentication-Results-Original:Received:Received:From:
+	 Subject:Date:Message-Id:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:
+	 MIME-Version:X-MS-TrafficTypeDiagnostic:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 x-checkrecipientrouted:NoDisclaimer:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DoyqitlDs6ILFFyMVXdvd+x54yojTs+O/SgDpUN004E=;
+	b=DfMDyqx6esvGy41L/oYqRTtJRshj/Sq3oU/ZZ7auYqQoOSmtC29ceD5sACKLKhvFZvL8
+	 shYfbpf0fdJK0XiJIoKYepcik3zGWi6DnK1T+xtjrm3m6YD/LCAeRqZdLIIxLKTrRwnr9
+	 O2bOJq4qs+FyIWHirVx4zsV5aaHVI7r/Bqm8U7jCgQXhF6zUH/UAGGC0mVCZ9xzuIZ3d4
+	 XiEiHeqY6GTwf9n+uq8fqFyq60ZG7jQ4O1ujrWDlGRD986z2HnjWWZdpNnDXfkcbeRD2u
+	 Nv2c0DBM4DIMdhSrw3Z7c457FuBrLEBmOunYtseQKWqYpkLDTkRq4hB9GCA57T1iU+A==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=GxKjmDqG;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=GxKjmDqG;
+	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.66.39
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012039.outbound.protection.outlook.com [52.101.66.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189A6606A31A
-	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 18:03:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 189A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63357606A31A;
+	Fri, 11 Dec 2026 18:25:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63357606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2CNZSRX
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so6135745e9.1
-        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 10:03:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797012200; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Im+Af32TYld7ALSughdX/wYq/9jOI0GfloeT8BpmNhRfalkKhunu7aT4Hfje2rQEw/
-         o0754kI6yktM4uR0NWmojjhOx5U3Pl+NbvFc/bikVCXJKO9yRhZdSvGqw17P9fzEd0SG
-         jWX6tIymWBLIOV8AGGHZdcVcIUO1JegVUQMh0tKMW2GRy+O2/fsLZygwPerDflPb7rcs
-         mkTLvxHo+rj/ojHVzkrcg0cYsSA0DAD2yj134dNNLIyHc59LVOSJA/fgCV6kJxWcoucE
-         FfHZyfKcYQMxpoHxKrovTOtv+z+uACpjMUIugEIcJ1/VXwlem5xTwOSKTbpnaFqaBIis
-         e8sw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Z+r+9jInnZm94yuVUcSgaK0Kweczyf4BBLQPvdQgQCo=;
-        fh=NL+ch+jEUjCfFKNKJR7LmguCzqwFKJc3rQ/vS3wqsmA=;
-        b=RklmmLBMi9Ci9ZJwYEL2kStrqC8Xgkm3ylREwW5pXqzl4CYkbApYxy+I7weVKJril5
-         yKEzLbkmpdMJzzrn4cmV+md+DPTF5cVqjEok/VvWPTbzsRkl/9x39z0CuoC2kCZ83UgQ
-         ZTn+tX2TZvcYKeMOy8hBkl6JLxsr7oj41LwB8+fhVQTiG2D2xHAV2qrmBgT2gVv8i6Wh
-         9mg2ZHxE9+dONxW1ZDSs7NsvBc5X5zGdsCe2m+8kIFzAgIFpemG+X22xkoG3cEOaIIce
-         3E0xgaLklmcJAtU8Tg+E0qBeVKY885g5mZ2KSWzWVJhh94fcr3D76s2/zLwD3+1uAeFC
-         99vQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797012200; x=1797617000; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z+r+9jInnZm94yuVUcSgaK0Kweczyf4BBLQPvdQgQCo=;
-        b=g2CNZSRX1Ca/0i4qxYG/+EoapfFTt/gchSY/lT3l3rmY0uzgPl+9ruo8mk9Q8takKS
-         E5RM7ziJtrebBxSIq69bPo45hqOBZGI1tRc469nzo5Qrc9zqwNO3ARXJZqu3Wjp3desx
-         WDxTxooFP3ARJ+5BjN8GeVtdkZ8Bo5TAy9dd4UT3pocTNzmi4Gl1ZANdyIe9u5dcPzna
-         XK8Cm8RMIsU2rkuRgt4T2nAD1JIEebyDOTl2AQQ6GDQK4Qn6IFLSTfYhsgZfB4pmI5D3
-         wyB5QrFbq+wjfqK6tqs/QnOgFxnqMOqWhXwxy6q+e7AGzpmUmbzY/4t1ptjvSkQ/EziL
-         mawg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797012200; x=1797617000;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Z+r+9jInnZm94yuVUcSgaK0Kweczyf4BBLQPvdQgQCo=;
-        b=F+4zkkk/B7Bb3kNlLrHvR7hfpcfD84A3a/81CFnoDljbT6pSKlMNolVr3nnJV/C6xI
-         c8uK/TCYFy6tppgvaqf5nOCQCYPPkzR/KovECcY1W7K0BdYN84aAR0tT8fVxcyLX97v7
-         56ArjwXM839er/pGwyPPqs/q+0sic/AXh+n5lerh967heGHwOstokTZ9HKXfSazoQPNP
-         j4u9FhZDaBQ77HoodW9QHjoXZIjRDTmMfo+W0/tIYweKw/1UdFsnPR+J8g3njgam/Q22
-         QdOVxXRPklZVuYv+TQd/ppREL/sCsmMQhNUZ098UozGlvZ52MZyyDt6L2FUdwzmIeDUH
-         evWg==
-X-Forwarded-Encrypted: i=1; AL+hErFGnJK3fAJlOExkygSw7diEnyxjuFgf3Hku0B9+qSvhcAZGCuaEX+TBGjL3bSxChdq2ANkHFy4xbcXNYdwLzA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/3ifLTOPjlxv3Ky3UuIvLkENRh9yuJnnt7jD3fIhDK/+byPFBu
-	BHQcP2d9T0v8IdHVMQuDRKa6T8Tn3uegaEbkQeAUx7kG7oNDTFQZZHbPcHELVjOqYxL1PzWG38o
-	Ys2xW8XEK/EuI6ODnuOqdatyyFWaAnrw=
-X-Gm-Gg: AZFdTZe33k2nSpLf+xdbaVGofaRrPOLuTHjJSN5TCnpH2kvCjOIUwzKdAzqo3mqhINh
-	49UwWIOSxHIuZGHzlX7HCeRwVeqDzScrrWOi4nyUMJ01yODEYtYiYxUI79O0Kd6TA0OA+ILKM+T
-	vRRTef/JsOO1G47M3cUWajQdct/Zd2n4yVooAimZ5VT9GcTRS5TfQVryIFq8eb+wyXgM5gOsna0
-	qI7TwUcEckKRRIxer2IOLoXuh9tH/o2AOiptXvD9JeKPMBR3qTvMSyRI4EFMa3iJF21rtVj9lNc
-	dGvn2nRy0S/RbdTd1mJaJcuEyuQSC+z3SSlKbLLiZbM9FIaAs2wIE8NDKUAbrwsMtIn8/tcpwiC
-	crZuEux57oS9wdMEz+Nr9+O4AxVRQeEMhgYqKZq2XpuGSzjjMKjRaXnDuKXaNTddNjjUo0+E=
-X-Received: by 2002:a05:600c:614:b0:4bb:60b3:7ea9 with SMTP id
- 5b1f17b1804b1-4bc31841591mr3984765e9.0.1797012200194; Fri, 11 Dec 2026
- 10:03:20 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=GxKjmDqG;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=GxKjmDqG
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=S9k1XGSbSvqAJG/b1tlZgSBeaI3UP9xhkL9mc+k9dPjIv3ftshWRyb10ZELifRd0oNIX9A+O8/gfHtWz5Nkf6USgZjubamU1K/9xshYdfA7Clpq99vsNa55rwUlhlDjvm/5uDtxa9hLAcIC5DHl9q9Xbybw7IlH1Ab+/ZOu21lvA9IsE2nO/doPHl+JPIayf/aLARd9CRkV+AGdG79gkrLoKL4Q/k5yEUeYpAhWc1MDMz5QzdT8nf0/jULlaqvgFo5FbblN7LMEJ2cngYij5IzkuDKFwRWnRjNh2IJ2ombiReLCXAHy5EWYzrYCA1aatRJB6R+jOYj/dtIDsdm3W4A==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DoyqitlDs6ILFFyMVXdvd+x54yojTs+O/SgDpUN004E=;
+ b=O6ryU+Ztj4txL9rWYDM+5y98Y3UrmxbCcSoQnCcnP83cLsqYtXz/xQSUGx6d1I2qbaqXEqd2UaYeLHOMZco3Ql/N6Ip6+9Tw2Yt0xguG3CgT2CfB/G8/bCcOyx596nJm/vG9eGByyHzIOzs/3OrExeoO0wmQ00Q3ccqFbDTDo1mmq7nbZg2KrXXjfhYkm/i/gdjh0m8LmeMFrNsciIVcmsNJ7OomJMa2huqE0OCdpFp5nWBYZ9O3lkN4wfG6ns2izTAOtvQFK+XyFgoLfx6Tu0Nof3QvsxK9idB+xkv7NeMmZmbI1VAaTXUJ/QZzkPrIQF2guzOmVpt1F2qo91uDVA==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=gmail.com smtp.mailfrom=arm.com; dmarc=pass
+ (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
+ (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DoyqitlDs6ILFFyMVXdvd+x54yojTs+O/SgDpUN004E=;
+ b=GxKjmDqGgZF+165whcXgQ82z/LV0yMlL7PyoclDhdvRspzw9DcvbQrLjzpZau2CF0XmYL88EMWc6dAb/JIwMSyegzySspubsO6066wybhZ4QGTdhtbV30Uf9hkRqm7NgCgC2f9WNsb7BdzJGvuXG5ipOaZqxR+OLsHVfcjC+SJo=
+Received: from VIUP296CA0141.AUTP296.PROD.OUTLOOK.COM (2603:10a6:800:34c::19)
+ by AM0PR08MB11702.eurprd08.prod.outlook.com (2603:10a6:20b:740::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 18:25:06 +0000
+Received: from ZR1PEPF0000E6B6.eurprd07.prod.outlook.com
+ (2603:10a6:800:34c:cafe::93) by VIUP296CA0141.outlook.office365.com
+ (2603:10a6:800:34c::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 11 Dec 2026 18:25:06 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ ZR1PEPF0000E6B6.mail.protection.outlook.com (10.167.241.69) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 11 Dec 2026 18:25:05 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=s6a54PqYF7xFwwvLVlqkx3vAzS4XDcYPsuHLssW8xWQkF3tWwg4sm7pXSB9h/HdnUeXNcRRG6nQ4hdhadUBWffClESXAeS7MDNw3L1QCdDoqAvxG7iMFfoa2GwqdSOGkoaiGcZn/wpWdbxIDKtUA0MkQ9weqXroWq9o26hI6AyqLkCDtbRwjS/Zi+gKUxTYh5ie9YOki76rurZUmqSz9gDH99VRcWLyhd4LfzElLvDFyiYFWTBuQOCzIZN3Bku6p9zs2/osStT6tYqzy6T1mjW7d3ngr/R8tTyI6ErUq53Qzu67Ne1rpNIWuYprVHCBw1ZbOjl28+c4S3HpxZ4R1Ng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DoyqitlDs6ILFFyMVXdvd+x54yojTs+O/SgDpUN004E=;
+ b=BbxpGEjwhM9Nn9A8srN6UCxbg9U+ISXJK+f7KUsRAXbW4N7YPoiHQxIRAlTEX8BOkas/JXDDFcIhlzXNPissFH75r613rbz0XrBdiZ/EVsI8JrAMahpmKMs4X/jbDOnnXV8LTbGsiYj47zPf3bUJ6ofHVU5IqE52FcT6M4aCAM3BgQxxPA123Z7xhaKUzuSAUDEoXi/mO8j+/3OWqqgi0Tc+4P5H6sPAFy+QIptJt2l9Mg74ttFH/zeWkB1mD7p19ttdrdiM7gml8LEQF7iVi4hoHX3ZucbLAYBo/uIj80aYojRn/bu0xekxAIaubFoaHd0CusNIX547J9QyGNe64w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DoyqitlDs6ILFFyMVXdvd+x54yojTs+O/SgDpUN004E=;
+ b=GxKjmDqGgZF+165whcXgQ82z/LV0yMlL7PyoclDhdvRspzw9DcvbQrLjzpZau2CF0XmYL88EMWc6dAb/JIwMSyegzySspubsO6066wybhZ4QGTdhtbV30Uf9hkRqm7NgCgC2f9WNsb7BdzJGvuXG5ipOaZqxR+OLsHVfcjC+SJo=
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+Received: from AM9PR08MB6052.eurprd08.prod.outlook.com (2603:10a6:20b:2d5::15)
+ by DB4PR08MB8008.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 18:24:30 +0000
+Received: from AM9PR08MB6052.eurprd08.prod.outlook.com
+ ([fe80::5ba6:c70c:1cd:48cd]) by AM9PR08MB6052.eurprd08.prod.outlook.com
+ ([fe80::5ba6:c70c:1cd:48cd%7]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
+ 18:24:30 +0000
+From: Lukas Zapolskas <lukas.zapolskas@arm.com>
+Subject: [PATCH v9 0/3] drm/panthor: Performance counter implementation
+ with single manual client support
+Date: Fri, 11 Dec 2026 18:23:57 +0000
+Message-Id: <20261211-panthor-performance-counters-v9-0-7d063d245dc3@arm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAL0/HGsC/4XNSw6CMBSF4a2Qjq1pL5SHI/dhHJRykZrQklsgG
+ sLepThgpsOTnHz/wgKSxcAuycIIZxusd9uoTgkznXYP5LbZNgMBuVBQ8UG7sfPEB6TWU6+dQW7
+ 85EakwFWVNaghKwzUbCMGwta+dv52/+4w1U80YzTjo7Nh9PTe+3MRf3tKCil/p+aCCy7BpJBVS
+ uTQXjX1Z+N7FkNzeVAS8j9UuVE5Fk0t0KRpqw5qXdcPLXCCIiMBAAA=
+X-Change-ID: 20260529-panthor-performance-counters-594dea247c2b
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Chris Diamand <chris.diamand@arm.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ nd@arm.com, rust-for-linux@vger.kernel.org, 
+ Mihail Atanassov <mihail.atanassov@arm.com>, 
+ =?utf-8?q?Adri=C3=A1n_Larumbe?= <adrian.larumbe@collabora.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: LO4P265CA0092.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:2bc::13) To AM9PR08MB6052.eurprd08.prod.outlook.com
+ (2603:10a6:20b:2d5::15)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -103,39 +157,234 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-binder-review-13-v1-1-46874d536171@gmail.com>
- <2026121152-glamour-hunger-82ae@gregkh> <CAGdLfDcP8H4T=RYLyHWfJHCyLccAPrT5G2=0Tp8iKduvkE=PEw@mail.gmail.com>
- <2026121102-deserve-employer-210f@gregkh>
-In-Reply-To: <2026121102-deserve-employer-210f@gregkh>
-From: Poil Zero <poilandgginchi@gmail.com>
-Date: Sat, 12 Dec 2026 02:03:08 +0800
-X-Gm-Features: Aa3M54oabI74gExVFkwI6KsVVAXFiyv_k-d1uoNH0-FkccIiNDyL2nBVHSLSNiA
-Message-ID: <CAGdLfDc72F3YbxM+MNtncfw6zO8JNaHKX42Q7z=b_r3hpUcijw@mail.gmail.com>
-Subject: Re: [PATCH] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: =?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
-	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
-	Carlos Llamas <cmllamas@google.com>, Alice Ryhl <aliceryhl@google.com>, 
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	Matt Gilbride <mattgilbride@google.com>, Wedson Almeida Filho <wedsonaf@gmail.com>, 
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	llvm@lists.linux.dev, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-MS-TrafficTypeDiagnostic:
+	AM9PR08MB6052:EE_|DB4PR08MB8008:EE_|ZR1PEPF0000E6B6:EE_|AM0PR08MB11702:EE_
+client-request-id: 0347af84-5a53-4079-847a-8999c0515745
+request-id: c255e1ed-b2d7-4460-2f9c-08df57b3ff1e
+X-MS-Office365-Filtering-Correlation-Id: 93f3e312-c0e9-472b-ba6b-08df57b41471
+X-LD-Processed: f34e5979-57d9-4aaa-ad4d-b122a662184d,ExtAddr,ExtAddr
+x-checkrecipientrouted: true
+NoDisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|23010399003|376014|366016|1800799024|7416014|11063799006|18002099003|56012099006|6133799003|3023799007|13003099007|921020|261021121427099003|261022075727099003|261021123027099003|260925021911599003|260925021311599003|260925022911599003|10067099003|261028144727099003|261026121527099003|261009223027099003|261026140227099003|261102123227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info-Original:
+ QIx0fTjIQlckocj8GljKj1dfEXtWTGVvEBYA95gmDcvM15jIqgeOxhDqdFf2EK7CYPLKm0MT3X3JTAY8DC7utCveyR0bEbgdQYJjsVPDA9YrEjM/0/LBBZIw+5a9QQfb2hj7rfjjVRvLa4705oGTU64tnb86PloJ3ERmBZoSXG1woz3jDo5EKQn/dM6Cm4wZ9OH7CbLWD8jbjdoXI9BnF6fOU8KDOgxzSYTnRIaJLH2de6vIK3wVd5M6ZShbhLY4WoxMI9aI5yCBisYMtgbJbkw+ol94SS3rXuxIi5Gd712OT5c2I0YA9Nsf2A71f0WwFoWk1blllYbkRa7gRmzkL837EExaMTVCAEEaJyVJ5RlbLq3ilAFYhTKzA9UAxHhZ3oHe0AkVIOQ/iOrnXotOBnXqQY8WGDTnRUqy1ZT2ZlMf/U0Gn0NqM7sA9aPzIHAv565U6SnOyt3HPezbhag72ya2TbFTVo59qQ1vPzgiblF//W1sffdmAO3bBl6heTljVg5gNLZ1XFDD0jw8LlyVLEzxceEtZ4mnQqSWcj5qziv6D44T/w4DPLSR0AfebpKesaov48pL90ZtQjjnLtK+/cjJWk4B0xees/o6K43n40j6Dk2TW8cDdTG7l2vQX+5rGDjagYuw3pqk9uUv5CNOAySmuBDQJ0Vj/7/aN00ipqo=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(7416014)(11063799006)(18002099003)(56012099006)(6133799003)(3023799007)(13003099007)(921020)(261021121427099003)(261022075727099003)(261021123027099003)(260925021911599003)(260925021311599003)(260925022911599003)(10067099003)(261028144727099003)(261026121527099003)(261009223027099003)(261026140227099003)(261102123227099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-Exchange-RoutingPolicyChecked:
+ MY1Y/OgOPQk7UhWdHDApeTcWFZ4c6PG91LSOifVabp2ic26Tu6rH0zbcRrhSUZmglB8zcKqF3t2YQF63dJ1zaezrgBAAH8rIDy5QhyMnZswjVvk+5RUodL8NIAWY4F9zueAOx8Mrv7dnQrnTTQMjrHYjYX5doZjDmDNLzo69OCHATk88spOKOISIzc4arFNDL/ijHDvaBJPaDQZjHotuiPIldLdntmWKYwr3qtilIDHx68hIrmyEWMKrGEaQqzzBh9WHkSsSSsP5j0lbnc9nof2O3S/cHerZLRusqmq/SuR3nkj3nyImBqQBrPzVRX9vyEEnQcfui9jrZFMgnHrYVA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB4PR08MB8008
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ ZR1PEPF0000E6B6.eurprd07.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	c255e1ed-b2d7-4460-2f9c-08df57b3ff1e
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|35042699022|376014|7416014|14060799003|82310400026|18002099003|921020|10067099003|260925021911599003|260925022911599003|260925021311599003|261022105027099003|261021123027099003|261022075727099003|261009223027099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|261026140227099003|6133799003|11063799006|56012099006|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	0hxoOfmFrld3RnvhmkSYozxaIXpQu659fN2pjGHZtKpLizrQCpTMzQY77xi8pP7QH0DE+EJ06EaS+9s3rfRxRv+dXz30IHBXuhOBHEhXlb76AI5G63O2dkigDjoLPrUv5CWQavvPP0yUl1BoR8TOGsdv9VCsrYmYjCl41noxjdf7NQbc0OsJj/7Ikv1WqqaqYxdbwCL+q1CPWHLGN6TtLkUxYnAkcAFHJciaGEHKOSZwo7FJ+l7c+q/dK7pGG9uhgmGo3z2rMWLLnxxASqMCTiVaRbrJuw2PIrJwXxhcpwGwL+bPtkgTsl4lCkuMK2rOcQC/bJOtK6cdxMqebrjPK9PWBpC+zHhiPZHLb3rjF9WJ1bHeEfeyIJrHZqc8Douh3XwH8GQSYwrWAGSq7KCuWua8uwljm7ibQO1ugu9JPk4p+uyB4EGrH01xHIVZmzhKInSsdK5vNvLPUp8gsDpEru/V3XP3uglQ4j2iY0W/IwFfVON2FbZr4Wwtf7vH81PBDkpBHHgLEJz7VKRV2eLNAIvQ8PcIbYKwvGR3yCd7OEna7TahacUZwZoXl3NKUYwHFcu5y21jKzrB2R+jIG60ATkN+3RjBin/eB3qSCnL3L+usq83VzhzCZFE6phzUepYrr3njdbziXEZ3xuFezR+YoGJLGUfU/z/fi3Z7fB/za2NEor/Uear3DsFgb/Gjm71
+X-Forefront-Antispam-Report:
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(35042699022)(376014)(7416014)(14060799003)(82310400026)(18002099003)(921020)(10067099003)(260925021911599003)(260925022911599003)(260925021311599003)(261022105027099003)(261021123027099003)(261022075727099003)(261009223027099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(261026140227099003)(6133799003)(11063799006)(56012099006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	3cSd7txPWeSfNRGjzAVrvqPn7KPZ3InZ415BG0iDGh79WnkPlUHXybMFHnAtSuk+vJOa69x/FukqGyJXxcEn+ReUoPwylTktYdZMDG6VXZ8nt0dfMxdeBHjTpAVadjTx9e32/P3fXL3XeYEK18aeN793uzKBBfNVFsk6JFJeLSvewbpaEtmG6fiWLp8mwZNOH3tAPl8qh7s3yFa6a+CdpTC5FJU+Vg7ScpNpKsajt5X1AeT37x4108NKWxn8CbuvaH7AZqGXkeLyYjLLIkcnHx141sckhyQTEocuRs7ZwEJveHhQtaj/O6wKbf8LEEknGH830vIJrcDqPx3zB9MAuRdInkr+rkEf7iK/pFXMYWRzT7iPQfK3xpT1k6TNEk2BxJDWNA7OkQEOB6VpFTBCOnxUpy1scfJbyabBYLsNPJKA6MHihIUpPEI+GpeOH3yd
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 18:25:05.6990
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 93f3e312-c0e9-472b-ba6b-08df57b41471
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	ZR1PEPF0000E6B6.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR08MB11702
 
-> Please take the time to read our documentation and get some experience
-> submitting "simple" patches before attempting to do real stuff with lots
-> of different commits.
+Hello,
 
-Understood. I'll first organize and submit the smaller changes from
-this batch and get more familiar with the submission process before
-working on the more complex parts.
+This patch set implements initial support for performance counter
+sampling in Panthor, as a follow-up for Adrián Larumbe's patch
+set [1]. In response to follow-up comments on v6, uAPI features that
+were not being populated in the original series are now dropped, leaving
+only the features necessary for the initial implementation.
 
-thanks,
-ShengQiang "StupidQ" Zeng
+The Mali performance counters are controlled via a global firmware
+interface to point to a buffer that contains samples of either 64 or 128
+32-bit counters per block instance. Each of the block types has its own
+32-bit enable mask, allowing for finer-grained control of which counters
+are emitted. The size of the sample is dictated by the sum of the
+FIRMWARE_SIZE and the HARDWARE_SIZE fields, but neither the FW nor the
+HW provide sufficient information about what block types are present at
+what offsets. This information is architectural, and may change between
+different major versions, as well as different firmware revisions.
+
+To work around the instability of the counter block layout, the kernel
+maintains its own offset table per GPU, and provides that via
+additional block headers inserted into the data. This enables old
+userspace clients to interpret a buffer copied over directly from hardware,
+and lets users like libGPUCounters[2] embedded in an executable retain some
+level of support for counter sampling without being updated.
+
+The following performance counter implementation supports a single
+userspace explicitly requesting samples via ioctl, and managing the
+consumed samples via a ring buffer and a set of control indices. The
+user client passes in the resources to create a session, at which point
+they can explicitly enable or disable sampling via the
+PERF_SESSION_START/PERF_SESSION_STOP ioctls.
+
+Samples are requested via an explicit PERF_SESSION_SAMPLE ioctl. When
+the request round trips back to the KMD, an eventfd is signaled for the
+user indicating that the sample is complete and can be found in the
+shared user/kernel ring buffer.
+
+Existing performance counter workflows, such as those in game
+engines, and user-space power models/governor implementations
+require the ability to simultaneously obtain counter data on the same
+driver. Though this is not enabled out of the box, handling for multiple
+sessions sampling at different cadences is added via the sample
+accumulation handling.
+
+Mesa MR: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/35024
+
+Changes in v9:
+- Iomem buffers are now not permitted for either the ring buffer or the
+  control indices
+- The control BO now requires DRM_PANTHOR_BO_WB_MMAP
+- The session handle is now returned via a field in the ioctl struct
+- Simplify __free(session_put) calls
+- Remove a redundant STOPPING check
+- Use the named max value for FW ring buffer slots
+- Use the FW ack/req bits to check for on-going samples instead of using
+  a kernel-side flag.
+- Fix 32-bit builds by using the appropriate format strings, dropping
+  modulo operations in favor of mask checks, and using atomic64 operations
+  for the shared ring indices.
+- Use the raw CSHW timestamp for every output block (in case of blocks
+  that do not emit timestamps)
+- Clear counters outside the session's requested enable mask.
+- Drain samples when disabling firmware sampling, pause firmware event
+  handling for reset and suspend, and requeue the worker after restart.
+- Release pool references in one pass and then proceed based on whether
+  perf is still available or not.
+- Use panthor_device_resume_and_get() for session creation.
+- Link to v8: https://patch.msgid.link/20261126-panthor-performance-counters-v8-0-6e7db0ec33f5@arm.com
+
+Changes in v8:
+- Consolidated the series into three patches.
+- Converted bitmaps to use DECLARE_BITMAP directly.
+- Documented session_try_start and session_try_stop return values.
+- Added overflow checks for the user_sample_size.
+- Reworked session destruction order.
+- Reset session state on start.
+- Added graceful failure for perf registration.
+- Documented interface use and memory barriers
+- Fixed ring buffer size wording in the uAPI docs, and relax user buffer
+  size requirements
+- Link to v7: https://patch.msgid.link/20261011-panthor-performance-counters-v7-0-12c32495062f@arm.com
+
+Changes in v7:
+- Move the perf commands into their own ioctls
+- Moved session tracking to the pfile
+- Fixed padding on uAPI structs
+- Removed the sampler abstraction
+- Moved new registers to a separate commit
+- Drop the offset argument for session creation
+- Drop the count of enabled clients, using the session_list directly
+- Removed the r-b's due to significant changes in the patches
+- Added check for CAP_PERFMON on session setup
+- Fixed architectural handling of prfcnt_en
+- Link to v6: https://lore.kernel.org/dri-devel/20251215171453.2506348-1-lukas.zapolskas@arm.com/
+
+Changes in v6:
+- xa_erase -> xa_delete to fix up dangling session issues
+- Move setting user data into request callback to avoid setting it on error
+- Embed the enable mask into the sampler
+- Added helper for sample_enable and sampler_disable to eliminate duplicate checks
+- Drop PM reference on session enable failure
+- Drop the panthor_perf_em_zero function
+- Added R-b's for the first several patches
+- Added reading of the PRFCNT_FEATURES register on supporting architectures
+- link to v5: https://lore.kernel.org/dri-devel/cover.1753449448.git.lukas.zapolskas@arm.com/
+
+Changes in v5:
+- Started re-using perf info size fields instead of
+  recomputing the size where needed
+- Removed panthor_file pointer to the drm_file
+- Fixed ordering of subsystem unplug on init failure
+- Using the kernel struct size to allocate memory for user-passed
+  uAPI struct.
+- Inlined panthor_perf_sampler_{suspend,resume} into
+  panthor_perf_{suspend,resume}
+- Inlined
+- Updated all callers of CIRC_SPACE_TO_END to use CIRC_SPACE
+  for correct ring buffer wraparound.
+- Free the session and sampler enable maps on termination
+- Drop the return values from panthor_perf_{suspend,resume}
+- Update userdata and end timestamp on accumulation
+- Removed the ptdev checks on suspend and resume paths
+- Link to v4: https://lore.kernel.org/dri-devel/cover.1747148172.git.lukas.zapolskas@arm.com/
+
+Changes in v4:
+- Added sample size to the uAPI.
+- Clarified the bit-to-counter mapping for enable masks.
+- Fixed IRQ handling: the PERFCNT_THRESHOLD and PERFCNT_OVERFLOW
+  interrupts can be handled by checking the difference between the
+  REQ and ACK bits, whereas PERFCNT_SAMPLE needs external data to
+  validate.
+- FW ring buffer indices are now only wrapped when reading the buffer
+  and are otherwise left in their pre-wrapped form.
+- Accumulation index is now bumped after the first copy.
+- All insert and extract index reads now use the proper, full-width
+  type.
+- L2 slices are now computed via a macro to extract the relevant
+  bits from the MEM_FEATURES register. This macro was moved from
+  the uAPI due to changes in the register making it unstable.
+- Consistently take the sampler lock to check if a sample has been
+  requested.
+- Link to v3: https://lore.kernel.org/dri-devel/cover.1743517880.git.lukas.zapolskas@arm.com/
+
+Changes in v3:
+- Fixed offset issues into FW ring buffer
+- Fixed sparse shader core handling
+- Added pre- and post- reset handlers
+- Added module param to control size of FW ring buffer
+- Clarified naming on sampler functions
+- Added error logging for PERF_SETUP
+- Link to v2: https://lore.kernel.org/dri-devel/20241211165024.490748-1-lukas.zapolskas@arm.com/
+
+RFC v2:
+- Link to v1: https://lore.kernel.org/lkml/20240305165820.585245-1-adrian.larumbe@collabora.com/T/#m67d1f89614fe35dc0560e8304d6731eb1a6942b6
+
+[1]: https://lore.kernel.org/lkml/20240305165820.585245-1-adrian.larumbe@collabora.com/T/#m67d1f89614fe35dc0560e8304d6731eb1a6942b6
+[2]: https://github.com/ARM-software/libGPUCounters
+
+---
+Lukas Zapolskas (3):
+      drm/panthor: Add perf setup and session management
+      drm/panthor: Implement performance counter firmware sampling
+      drm/panthor: Expose performance counter queries and ioctls
+
+ drivers/gpu/drm/panthor/Makefile           |    1 +
+ drivers/gpu/drm/panthor/panthor_device.c   |   15 +-
+ drivers/gpu/drm/panthor/panthor_device.h   |   12 +-
+ drivers/gpu/drm/panthor/panthor_drv.c      |  128 +-
+ drivers/gpu/drm/panthor/panthor_fw.c       |    7 +
+ drivers/gpu/drm/panthor/panthor_fw.h       |    7 +
+ drivers/gpu/drm/panthor/panthor_gpu.c      |    5 +
+ drivers/gpu/drm/panthor/panthor_gpu.h      |    2 +
+ drivers/gpu/drm/panthor/panthor_gpu_regs.h |    4 +
+ drivers/gpu/drm/panthor/panthor_perf.c     | 2064 ++++++++++++++++++++++++++++
+ drivers/gpu/drm/panthor/panthor_perf.h     |   38 +
+ include/uapi/drm/panthor_drm.h             |  482 +++++++
+ 12 files changed, 2761 insertions(+), 4 deletions(-)
+---
+base-commit: 97429bac371273886238bfcf63d78e7405cacb46
+change-id: 20260529-panthor-performance-counters-594dea247c2b
+
+Best regards,
+--  
+Lukas Zapolskas <lukas.zapolskas@arm.com>
+
