@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796993069;
-	b=cGMIjS7ayZ+JQliDysTf+8Nar/muWYkrZ7Nwg1/xop4RbIoGIWSEiXv5udlj3yX/mSMy
-	 0XnmjGNiGs2O7RDHkmcGFdhCrQAoCPt+EwdPfxFzSp+WD3eo3VhUeHTAd+BiyLWMHRg37
-	 p5D5MJeMKAkPIURx46ZBziqWsO0+J2ENQ51QybsFeEalq28V4uWA1MyZYK6GlcoDQLM3s
-	 oDYSVNM3xg5sPibhZK/A9ABMfVmYqDHZcaMQA9R+ptRjiO7IhctKiRMI2sd0thI8rBQSY
-	 9AjJkB5T/6t5hCTBVkokrgkzt2DOhs9nOaYrlBOjzrGZCsNbiLshyVfWq3SXiBHyniA==
+	t=1796993139;
+	b=bjxD0QOlAC+9Wg56xzWY/GoUTd9lQYGxR18APPR904OIrdZpSXyeggLePzCk0kgvyCR2
+	 Y2ubpgYnyt8WXJ0gzqgVtLwv27irMAFZ1Is0AyTNpY7YZl+cFqPwR1Od0rZ3LzCMEU4DL
+	 jW5/u6iYKRSEQGBFRuCIsRkR6C4ES+NhXv0c/d7+k3bldCfjzeOALuGjJbK8cQOuMabhX
+	 5yBtYFAEWl8O1aqgFgCRlzNd8gWw3j8ygTmXvLIrivS2I+KFuMhmYjAfoSd5z3dLPciDg
+	 lOv7t6nPnToNODHxFy2do1ky2Rh423P3wo+RT6d7AYtof0LDQ8WNLsVZOOdRML1izOw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993139;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PWmNb0yCZG/KHoj5iXpTZI29oK5MmvE89WkJ4wYyoN0=;
-	b=GyriBkD1eY0BEvgdSZYo/rXSdK5efzyaxaKuOuFlKZEvkf2fZ0lAeuOxOrqrnP0msXTV
-	 7EvvmMeMM5YLcI2k1TXXZ0/Bbt45gUZPPhoJyLL53PVmUDzPQVVq79efiPqQ7BLSBNxf+
-	 yEZqfsy5iwebsz5V4ZUibrnUU6E8sKKd3RnF2BPhIIVbrQg9Zwglglh3pFnjTN4HeSfkv
-	 5albejR55kkGAJilM4bt2gYu/ijkJavMMYdhDGOBmNwCoDnyXy47H12d37+MJXxqHETAB
-	 eEXpdfU1H65lfGWStyG5mt9ML9VnbWjCXsiBBCtPaZJcjUxKO26nj9qZi0e20geKypw==
+	bh=WWHpIwXlOZFzTOybCWJybRm57BhnTPMmM6ouPww24rw=;
+	b=fIPtZPdjXUKCznsxK4bl3fatkiJegqjGKZ0/TVmClLh4EBS3rjugSFYYIJwD8bngOzG/
+	 IPcQj3LTSQQpkO5xOa2vC18MwhssuXk7SWxfOrsklYlluC6KYY2YCnl+zq5pvnJc/Ki/H
+	 rZsDrVBKD2j1sDJMeTAGSPmi4D4EpYTwQ9Uv0VsBHG81ps+Zig3AbTdDqSm678d/QL69H
+	 H1pFqzCyoGUdjjgUSunqP5BX0dd7PJtEK58OwseqQNbbc2veYbuy7z/NekZNMJ3Biu0Tv
+	 1kDXAyU3Kk9F4kk+X0oO3rc090529lDeuVrx1eObs4BXO2xfShhgPDXOd40mOUmfvlA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m4cMtfMx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ETVGG8ju;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D18E606A687
-	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 12:44:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D18E606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03279606A32E
+	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 12:45:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03279606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m4cMtfMx
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c50f9f5082so4634e87.0
-        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 04:44:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796993067; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ETVGG8ju
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b02bf2d335so964041fa.0
+        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 04:45:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796993137; cv=none;
         d=google.com; s=arc-20260327;
-        b=idThUAShs4ULkYNjvixxRQG4uhujj/+JibKH8r6MVAqm1fGJYr8jnmTWxDUQJ3qHbV
-         ny8dyn5GWuryOXL5ajD8QOqY8y+rYpa9jSOniljNnTMk5j/3VBXGLwI7KqZC6dqk+cTL
-         FqufCyRP3cJjZbn/bwU/QTHZ03N5DOcB6AS4t9XLHDnpG2qIocWHOfuXRlGyYdr+D9nH
-         aMBXrri4xIkSZrBEWk3rg4H48lT154ydZVsLFJh3b91m6zeWmEuTJ33c53zTpi86GSSw
-         9VEj75T+4ITIMZiV+rGylosU7JgfeJQ/BINJpiPbkRf+5FJi2eg2q0Ks1ocFmVCIY6bT
-         6ppg==
+        b=Wodxcr5ercpj7y0gJH01QKp9lARQAOJdFuZFk2QhVVfi+xnIQ1EqeB8ttTEeW8Fr/l
+         5a9nCt47i54wGkkNaUYYa4dFQ5CkvYzKCE4fBNLzWbjd5CVE6EfSXJSyVS488zRDSY3x
+         5+IXLW4wYQ2PXsYl8obggYzrDHkuo3GliIs7Iq9H5O9/CpMSWjQqyooLGGP8NDsCX2iG
+         FQWckgo3FZIGDY4aemt+pdSBCvF5m+77VtXUSXy/ndRqfBcnIUvf8oFkZBClm5uwXPIi
+         CjTzm6oH+RCZuR9ziJ17wGLViAljgPsmREdPGsQA+fE9xMEmYo6JZqobsUnwtE2a0R0+
+         PsJQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=PWmNb0yCZG/KHoj5iXpTZI29oK5MmvE89WkJ4wYyoN0=;
-        fh=ghkNAzagLlRnsNp42+YMjcLQAV7lL6RQBAec+zpFLDQ=;
-        b=V3Ey7TeCgKluALX7B0qZ3TPE+7qCPFzhCUE/KWB85tuQh1Gu4XGseZ8z9QbkKZSZmT
-         8j5DARP7LN1eWvgrDNCi+TW7m2giUdqpRr48jnjBszwXFYtfFLHG527GEfXuQdQaOlV3
-         RZsNd7QkzNvpEFvdA1tZD2v57BvFi2j0qgoxhiNqmbGJFodDr3TWUPwlyjLoz5+g6Nrn
-         Wow45KcVURyutBd5j4TAWJgW/ZqJpgGYvi38N5D9Svu8Qd56rpVhi4t617mcF7Jf5osd
-         lnzE9IE1YK6k53exMi6+fG1OQ/EN4vwuIEIFovJ+VC81m7Pwj77VLWwEpNxVKkofsN6E
-         EB6g==;
+        bh=WWHpIwXlOZFzTOybCWJybRm57BhnTPMmM6ouPww24rw=;
+        fh=d4LjPwYhNWQdIjcqJEzjrsPhLLi59y+Hy7T4e7n6abY=;
+        b=T9NLPsN4i65yV9cZLUMTL3Uf+C8lWt3Zh2ArCWHi3P9Z3FN4Lp638DS1TcKuBx0PsJ
+         vEDk5Ry/iCUEHtnMSkBW0h8PKczo6BatUMtsT6zUvDw/H3M3g5ndwgKr/IgbdQzDw123
+         BkjrMZOnOw8CMGWRqTSJeMhrx5F1aBjp0b+J9/ACP2Hxq538zinlSNDJJhFfpXf79IZ6
+         SniYBt/yHYq+fQg7jcCiqGE9zEmEVXXoQu2zzKzt16XW6mrIP9D9xABSq0LZsyHSBPz2
+         eJGLdBJvBcO8vl7s0zENqxAaSzzwmRcgvqoPNcr1hCQoR2hCONhwRenlRK+JsHhVnVMX
+         pkpQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796993067; x=1797597867; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796993137; x=1797597937; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=PWmNb0yCZG/KHoj5iXpTZI29oK5MmvE89WkJ4wYyoN0=;
-        b=m4cMtfMx6sHpU6bqFx6g7IC2pMYM4it2TxVtwZglFLMW8DUr1U6WhtiCBXFxEisuDg
-         BJMDw+c9DZntWt10AqfVnifbNIgxvS07zEzOunlaSyeA4CamNgI5tCZ8GHffFb1oVg5u
-         c9ZTyxNytbqBZed8gPptKEJAY4hTLOaF7MBrxjpB7IfokOb7f8v6VhRX2Rkz8BVihJm7
-         Q/TUijylXkTqNCZT2+QC/JaPcRGND5cmMBl6+F6IJjH7f7EO4+9bljVpORAXBzG5NnuH
-         UzKbATWKnJM9ctdQog5i0yR877NSrxRCBMekyWb0YlpftVWkFWcTozQQe0Fvxrk2mHRW
-         l8ew==
+        bh=WWHpIwXlOZFzTOybCWJybRm57BhnTPMmM6ouPww24rw=;
+        b=ETVGG8juzQzTF3+5cBV9zNueTQDt7/Xmg1BRCr6WFygVa59tiRyF/N6q1qUGPyLvtO
+         BV437jnb0ExE/Xbu0MKml0nd/VK6t/46YIc5k3Fo1San2Sb4fAASXV/lRI/frLZBRMoh
+         inrYmckI8RkZsomF2ogwMHGdQfPGXdW7ymmUACVBgFobvZOIwrDAYSvjLmC6I7iadorH
+         qMP32LM2yKAS4l92jKwcu8xE0FsjTfQT7X8pH7cZOlewU4KknlfdO7nJyC7PSX4grCDX
+         1IN7RneFx1UGPdZF0m10QdCnfjPER3bo/B6JFuyJZT7dhcmAHFADvrhHrzD9Xxn0RzTl
+         oXZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796993067; x=1797597867;
+        d=1e100.net; s=20260707; t=1796993137; x=1797597937;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PWmNb0yCZG/KHoj5iXpTZI29oK5MmvE89WkJ4wYyoN0=;
-        b=f47XtzjzYcvmgS9BB/AUXkysgoM9WT6Oa5p4kOZja5Af5xbqP3BHtKOdHb2vXDH1UT
-         OTFgzqjcDV0un/p+9qmHBTZ+7KM/+blnzbUsJxQWgc9nIvs0vZW7iN26FVP+LQVhKbSh
-         6Y70XRAiLfsxtIo0MTMoIlIk9/Ixvqdyf/nNNPqjWV0Z9ZMjPSwprVbrefEYdbxjSYI3
-         cSgALLwwl809HOpvPazLJa/eXsvuPTbIqoD33MMl2I8qD418pJU4XhO1wZlDMHi95Uzy
-         XZRHAkyGcwbGO5E/024aUdOiStf/70HOwbXG+SpNgzkSlG9Jg6sIfqW0bGFBGoJ5RMpX
-         8Ifw==
-X-Forwarded-Encrypted: i=1; AL+hErHb6djugv9/ZhqZRzJ97x6P7dzqu0ciQjEcoJ4TvFlz2zmwT1zEH0zLc/Pir44F3YNSsrEoiSG3tLYZb/6obQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6qKF6pys0rENyykqrxkh31KgJmW7JzDrcmaRiFQF9/yMcCK50
-	Sa11HD6LuXVLUEy52whqQcl8i9B43YVz/g6i+L9ctrxLMw+P2KyQNLxa1VqzD9ifNp57ejeImSX
-	P4w6/VAgRQisVb3gm8WeWKuaH8tu+k6o=
-X-Gm-Gg: AZFdTZerqP4/88qqwJMOqFSEMNvs/msT2GeTp+sAt8LK717Pcu/nZPOqz7liLN/Z+N9
-	IKpskdc7kgZo+2vBwxlaW43YXmxFpLZ5RBqSxvH7lVeG9LWHNhLrU847Rk5ZFHFE94vVTdFB408
-	HuMCGZMn8/Y0xhKI5cH0Qq8BodY9BGHRZQUKQDxXpVYxqsvUm6zzAyKJ/Bi96iFv4M7puuu+9tm
-	B7fL0Hj9j0U/y4o0L8FdaMmbEKnAJY4RNcqv/DPOcyGRMxj88C2/PsCxXtLcgSDjRA/ij1N8+6w
-	TfOogyZRjwhDxK42SkLdrD4YB40CVpj+ETOH05E7np7LtoMtuWMX9R2bJZOsI4+gh9RUO5ZpeIm
-	etPGefP559faf73xxrnLfKef7YfHwG72eWpxTwXlQ1KOttaAigHgUDTscovnwaAxqYFnrMeqelp
-	U5CbrgVfTG1KAdwkTvRkJ6D16tlPrYPlCzFq81CBiEQRhTlM/W3wtwju5hrzUA47L1dMWDX+zRV
-	MiL9z9DnKrruNesQRnhsQlW/IdOfTGYdXV15vUrpUjY5mKsNJuhfuf3K9IUWQKIdY80rBij
-X-Received: by 2002:ac2:4e09:0:b0:5c1:4e17:1ed6 with SMTP id
- 2adb3069b0e04-5c505556cc5mr763338e87.6.1796993066409; Fri, 11 Dec 2026
- 04:44:26 -0800 (PST)
+        bh=WWHpIwXlOZFzTOybCWJybRm57BhnTPMmM6ouPww24rw=;
+        b=O+/pAyEYf6ayCkK64ANpn9a3B7Q5f/DExDGI6sVhjkVRfsMPYQuenooe2qvs+/F5e3
+         b/e5PawSGEdFbKbUhybLjnXOUWRts4hHtZXF0119Te0WsTiFim5tKNWGh71GTiaUXFoM
+         FYs9nCDsoAqOBXupfnYw5p2Q8TQyfgGswvs1IVzt2gDWqHDfNRCQCSflDdourWr2MBXf
+         dy/CDNiA1FEst7JYQHIAY4qIP/3YZ0odII0vjTrIRUY3XYhMMc08mE6laKxDDQ2vUQNT
+         sQ6HFI14DXXK67kCZ0djPtTZ9yR2dPUuLnSLB0FADwsVAJuYsTItTR4R02/VkZ8TX8k7
+         LRPQ==
+X-Forwarded-Encrypted: i=1; AL+hErGQR4d1c8J3PoY/oSrvQpwLTBIetWAlKwvaFZ2CjbcayyWY9OQt8kBz7RVkuI4WS42z2Zxoviaif2uqvl3SSg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5sPgY94Zf+5y9TeD4nIKXucb7j89f/VUkKY/W1acl5+G1eoqy
+	fF69KOCQ2u0AUyKJAE17NY/KtWxQDynyUFbcuMs7aGjfAc3utdsTrVgdQaRiQ9rMsc4DITYjQzU
+	fn6XkdqzKbulHIVMe8RQa0Ogg6npEc80=
+X-Gm-Gg: AZFdTZca8C54ZYwQfUBLECYs6zOSFp+ROE/elhKoc/4+5Wx90K8MJwy7qnfRGFucYhx
+	oeMWu8AffumJF5CB6T2+H6muqFKkpg5AbSoc9cszKS0TZT2uDDTsNeNSN7xIYuK2NkyqlPtt/dC
+	pFNtRYKpSab5LhLLc3WwTHEWcYXCq0t1ahlfSCkkBXa17O52fX2EMdqeTtRniAyrXDYOacrVkJg
+	KPAowL6Eh5TfD7dgvfu/a+f+t4DiQX8a1y5+sCpQHjjNSew2RAE9nN2Ygw3xRpIF38U48T/iWjG
+	s+I2IcEJQmO3whO/tRx1j+6DcxnhafNyRfY7DYN7MKoj2ubkRK5E5H7Fe0lAf7gJt88HtvSR3Ne
+	TTChaGdRy1tgf6xtPhK7aGGkM5idN9GET2vwBNBQMzYXkkBcziQFIWjcxYBJV08vM+87s2Jet37
+	6yJJ3jETsTLvU1KenbpHFHgOvfF3xKsM7xtAMrQ7z7KBM3lvIgtfsV/HWaK3Q8fx7KahC6O+yaJ
+	0/2we1nkcV7Dzob9LeAsMedXOZ0Z7H35RefBvMqSr9ejsq0/vf/EHHEK7sjhHFqULMKNHtg
+X-Received: by 2002:a05:6512:3052:b0:5bf:e6a1:3115 with SMTP id
+ 2adb3069b0e04-5c5054d4d15mr724940e87.2.1796993136741; Fri, 11 Dec 2026
+ 04:45:36 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -106,41 +106,39 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261025114304.16730-1-sagartaunk@proton.me>
-In-Reply-To: <20261025114304.16730-1-sagartaunk@proton.me>
+References: <20261019105744.2943249-1-linkmauve@linkmauve.fr>
+In-Reply-To: <20261019105744.2943249-1-linkmauve@linkmauve.fr>
 From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Fri, 11 Dec 2026 13:44:15 +0100
-X-Gm-Features: Aa3M54pCwYsHcBJF8STmkYZ5n0AT_r4KdRmYRu2wQaaVOgBqMJU9RAeCCBQ91wE
-Message-ID: <CANiq72=oPe_S+Z1Lab+fqkzXn2J6LnzNu5UteSg3mOEXJ9uYNA@mail.gmail.com>
-Subject: Re: [PATCH v3] rust: workqueue: fix SAFETY comment incorrectly
- referencing `Arc`
-To: Sagar Taunk <sagartaunk@proton.me>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+Date: Fri, 11 Dec 2026 13:45:24 +0100
+X-Gm-Features: Aa3M54rilAH5tlHS5lmmwkLxK4gx14PeEkigcoiR33FLQ1FlA4NwjV51t0auljo
+Message-ID: <CANiq72mZSUniwq_pxkG2VSPaLnuCEwikiATqvyw3+3T_s+OJ6g@mail.gmail.com>
+Subject: Re: [PATCH] rust: num: Add inline annotation to Bounded methods
+To: Link Mauve <linkmauve@linkmauve.fr>
+Cc: Alexandre Courbot <acourbot@nvidia.com>, Yury Norov <yury.norov@gmail.com>, 
+	rust-for-linux@vger.kernel.org, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
 	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
 	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
 	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
 	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Martin Rodriguez Reboredo <yakoyoku@gmail.com>, Tejun Heo <tj@kernel.org>, rust-for-linux@vger.kernel.org, 
+	Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Oct 25, 2026 at 12:43=E2=80=AFPM Sagar Taunk <sagartaunk@proton.me>=
- wrote:
+On Mon, Oct 19, 2026 at 12:57=E2=80=AFPM Link Mauve <linkmauve@linkmauve.fr=
+> wrote:
 >
-> The `WorkItemPointer` implementation for `Pin<KBox<T>>` incorrectly
-> references `Arc::into_raw` when `KBox::into_raw` has been used.
+> It was previously generating a ton of very short functions, such as
+> <<kernel::num::bounded::Bounded<u32, 32>>::shr::<17, 15>> or
+> <<kernel::num::bounded::Bounded<u16, 16>>::new::<16384>> on use.
 >
-> Fixes: 47f0dbe8fdc2 ("rust: workqueue: implement `WorkItemPointer` for po=
-inter types")
-> Reported-by: Onur =C3=96zkan <work@onurozkan.dev>
-> Closes: https://github.com/Rust-for-Linux/linux/issues/1233
-> Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-> Reviewed-by: Onur =C3=96zkan <work@onurozkan.dev>
-> Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
-> Signed-off-by: Sagar Taunk <sagartaunk@proton.me>
+> These are obviously better inlined, although I wasn=E2=80=99t completely =
+sure
+> between #[inline] and #[inline(always)], but the former worked fine in
+> my setup so I went for it, we can always adjust it later.
+>
+> Signed-off-by: Link Mauve <linkmauve@linkmauve.fr>
 
 Applied to `rust-next` -- thanks everyone!
 
