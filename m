@@ -1,75 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999769;
-	b=UI0fyRIHNOEKLGQ84WcZiRP7/kn+52Hoo2B74Bh8KneyamDp6J20l/p3uOc5Tb+pahZ4
-	 aICcSa8FcVTzxSXoIsJKemdufgg689u3ezKanrmMCf3k441LKQa1C9SU9KgT8RrhYwyc+
-	 G2UlF7XEfahj55ZNeoodnzpqtE2eBNuQ2gohOw2FF9Qs4EQVU8HDFaSufYGxkpk+Nck2K
-	 d0zYDdIKI9RALaBDkf30N00e9gkfxuo99O9X3i9ACZES54oxzi6I5jI0rvySLN8xR49HX
-	 JlJ/PVHOE350G6xOSM0UFthnOLZs39oAwyhiByh8CzwhENuQ64z24J8MNV38Ea7ZihQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999769;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797000310;
+	b=rrHd2+j52ZVuZeAoN7GYQX4xOghXEK2w/x8qBd5uT09VHApuOoTfHgpwnRENXPhakfGI
+	 lpYNwMqXCdRIz2IzslFymsE+DmTHCmvwlCa5hbU8lvAATjh09X0URw8km1I2GtAN1RN4Z
+	 EiFqyIYy+Z92AtFxDFtYvSqvFKJZPSBpNrcn/UBYPpQ0x6VCISfUaGbvDW74rxtYn4o0z
+	 TC5XPJB1H5DK1yDw6g3Ard40n1UhPbuTq2Gs2BLf60iCsn8Yi8w4Wjhevt7zYiz0pgS+j
+	 bWZLSPrqXcwiwTVY/LgYHSsa8iw36xjocrucxAmYjfBJ9Z9lpk6kH+pGfc+bqkzgUeA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000310;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=I8iukGDNRk8kOqZ4UoTfnfjIK+A+riwKKDruuXX1Jso=;
-	b=BaDKKiDvNZ+vZji1jiA4TcmV4RF6VN/Ak4a+g6oiwZGywdYFJd+0xHsedTeJsv0Y2OMV
-	 1EhghSstiiO9R1qjQkNXejzf+mhhnCMDlmAAb4Di7i+gg5/i5A+UQudrW8OHaRSv57Akt
-	 SLCFYquCfcCquZwjkToGF8l5yE5fQnguGdTRAHVKFAJ7VzF9Kw/qeNKH43K7bF56xebaj
-	 jFXzjwt/d+COYmw4TnQt6hrpRsXouATORkBwUPjob0qnLYfMZZ1MdhqyY6LFiz8OXOHJb
-	 yx4tZIhO770B6PMYIKrqPNOm3kSxIWN+y3LBDYNtU57EzRB7yd2Kf4QiwsUw6FLulxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Celg1tPq;
-	arc=none smtp.remote-ip=209.85.208.70
-Received: from mail-ed1-f70.google.com (mail-ed1-f70.google.com [209.85.208.70])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Os1AdrtDWJan0tZ+d6IhVyg9DKh2UORzMQsDkoP9b/w=;
+	b=DxUKLU9Gs7K3Wc4HqOtgjlBJFMir60uXLvsugTYwvtxW127mpZiyWqy6RPHYuHXB7jSM
+	 H9yrkLUGJfuNV9ct30yA6c5DlbtFiriT0o6+nhxy+qkv/XxSrb897YCTuzQk5x7JlbEMF
+	 3mklerJ26SS7CjK2/C5RBlbfL5h2whXerLXqqmNO/8Ij25+I9SaWbUOi+o0LOaSzadE8u
+	 9N9xtg9okck5y2dnuQFmJKh+fyN4ot9A/5NIrmppN++MnhKvWFRimk5GDhwZoHSJ6XIGg
+	 82/zF9OuLhcvXOL/0FL3Kl2XIMX72rqT+ZwY3SafHBeA+ZLrGtbF28Ch+xDSnqzjp+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vUqtWNHL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA08606A32F
-	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 14:36:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA08606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F12606A32E
+	for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 14:45:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01F12606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Celg1tPq
-Received: by mail-ed1-f70.google.com with SMTP id 4fb4d7f45d1cf-6ba91bdc511so1192301a12.3
-        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 06:36:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vUqtWNHL
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so8887705e9.3
+        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 06:45:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797000308; cv=none;
+        d=google.com; s=arc-20260327;
+        b=J5edFCin6bMNBDbQt9BW8DQ542cw3Y7n47U/0OuySy7gVANq+aglOiokSDz0RZ4/Bd
+         TLcdjcTiUy7etGoN0+d/q3wMYK29K3ItmlsUcWy5C789/jxcU/ahJYx8oXvjErZZ1EmC
+         xcM8S3twyDy/yIECDZ26EttG8hEHxiITf44fqRKNF2sRLOZTFbtQpZmGFfVoJvuN+Enw
+         26+829LYUuAGvX26Zg22aQ3NGoZoPiVGofTnPJ4QbTzmpBFbKbet6k+/iucKfiE/Ryke
+         9q1ZumncIWXsadX83WR+SM9NBJTCP8Zi/Okp7ykP/cZRNHPVQi/CbBMpVoaA+9tXuCOF
+         Qd8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Os1AdrtDWJan0tZ+d6IhVyg9DKh2UORzMQsDkoP9b/w=;
+        fh=c4rOSSCDNSU9knNCtZahL5FtNb+6nG0MLh3Xpvmvn2I=;
+        b=PDbGEUXj1Ai+W3iEY8QrRY8zoqfkf65uu5qSL60VdY4QFDPQBK49r4ZBVeDqeiX5ug
+         RG1qOjdQnSODjUpRLNpwNOMRhKiJ7FIvLR1uu2oeAxZR4Gc20Vip2P6mM0OMV6bl81pX
+         c0JYp9jo9o9wLcs0E8Z3QNXqHYdj9lPHVAKrTbjLh6f1EnAFZeAQdsMoLwdGt2lbDE2P
+         co+A7Uxka6TR7SACb4EFHgZQipfPPZHMKG2t6Rx3D5Xr+MgWwYDKxrFJsAThUOZJO/ce
+         eWUylQ1Q/pUbAr8tliXluWsd9t2N9Q+ID2CY7JyS0DP3VL7Hh4jvj9RDVVMocKqNtJft
+         fi6g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796999767; x=1797604567; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=I8iukGDNRk8kOqZ4UoTfnfjIK+A+riwKKDruuXX1Jso=;
-        b=Celg1tPqWorTtW9fYkOBahjeP6gB3w1MSd0RQ9muSEdm1otGOGp3npzhYhrUYCweN/
-         vwhdNU05HCPKT0SGTrS0ESKE7GT8EWy/42wUrBubgpwjJeo9jTxsg6BYNtbeYatVjlcq
-         gI06t8xEk2vB7dL5rkt44szc14CLhhMge+5mH3cym21WR+w+XtxC4bN+KbWQoPpVhXZ4
-         omaCDi8qEyn/1tX1u3y37Jgeu8HnsgSvMuuLj/iv6j5D0gU0UsrMe2hCz3i2MN41OHdO
-         q+UGqPMo2Zy4lyPnhbwyybaaHU4WviHr1OZ9Rn3o4zfiBGxZKuw0gjMgwXgi0BdVPcWa
-         Vtrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796999767; x=1797604567;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797000308; x=1797605108; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=I8iukGDNRk8kOqZ4UoTfnfjIK+A+riwKKDruuXX1Jso=;
-        b=IoF5QnAjAu2W0f85dh2+KN3iDoLaIOitpN11kMvOxpv3diW/H3olp1V6lqRELip+2t
-         tL6A2v6GpQ4KZZ+KIowtxrcoyAoVlxRbXNwE0M2pFfi9tc5X34noeqnQMKWqs0acEWID
-         n2G8rdtXQhd+f3iweaSpXJeR9fz65GJzH3A2gybrC+7mtVSzdrud0Bte6Jrj8MjtOdS8
-         bRwNpbtfovwvCoFhyWGyIT0nInF8HcrpfGBWNUJlJEw9LldDiXR+7JGykJzFmDQi+CUY
-         JKydoxqdk5T6+xTC0bxmGfJWdIyqWAicpUP7YKZxXrLQVMaMEZtZ6b6AG20wXsyWr9v2
-         YtNA==
-X-Forwarded-Encrypted: i=1; AL+hErH9ihJVV0Nag4UkXDgFWvDmH+nS4q9xujbdoIqEavcQmVLHK/9TmsuTJBcbWp52AFSX0WHdCbNwUarMpkCJxw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgAJFrpSPNz7sRnVu4kfuGxFOamURprRoArhFVwfv10QHHSh5Q
-	lkWnOal1AlyaLzm1gHzruvaI1u8E2Mb8HS1uQmI4IupxkHW53wVjVjC5Wx2CZvFRXQXp2HcTTSX
-	8M6+GMmsYKnhVS9d2Pg==
-X-Received: from edcob24.prod.google.com ([2002:a05:6402:ca18:b0:6ba:8583:4c36])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6402:4283:b0:6bc:ab23:9489 with SMTP id 4fb4d7f45d1cf-6c16af74d59mr1845557a12.15.1796999766943;
- Fri, 11 Dec 2026 06:36:06 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:35:58 +0000
+        bh=Os1AdrtDWJan0tZ+d6IhVyg9DKh2UORzMQsDkoP9b/w=;
+        b=vUqtWNHLFUmt1nQP5hyW/E7Mzn9PklnwTW6eddCiYkr9TE549HQmca70M1dkiiJw86
+         JyIgwktshXKToNxcL3CNsxZ8fgs1eqCJktC48+tObYRhc2bg4EfyRvNcNckjnjRmrvcD
+         lOFN4AzVT9e8Ec/yaxnPyratvLn83J/E3Wo+rxT1DyedIbWomfrd3WEHqCBvbIfLFsfV
+         neQZxGjww5zWQY/kSj6GoprPggWLbd2IgJTQ0d6LTPYsXw7vySxT1KeJ4gEk1VRt8ohs
+         a9PVD5PT68XicHQ/1pGVbmLd0JXq1fN82Bz/OGC6SQnXT4XvQCKLYmD7FmgvdTvm7S44
+         stJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797000308; x=1797605108;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Os1AdrtDWJan0tZ+d6IhVyg9DKh2UORzMQsDkoP9b/w=;
+        b=bvW4lx8WlsGSONQlrBvjT2boP6F2h9LLYivM7/au6ysQ0elHFQ04k/4XbZ2EVeX+au
+         FrCW+VH0gKjKDw1D/fZV/TGl8F5+GshnTeCcCp7+gnZf//UyFRLE57NXiHRQQEpRNLWa
+         G3AMdSsIrwmnBlGqYnlgdV8L74I1n3Oi8ERsV2n7MxRIeGJa0iOPnxNAJp8onZo+OB50
+         LWTMC99fv7JAKuBA/GoxIO8pHHFIMREsppQZebR8UeR9KQQK1+2jjB2I5F03XNwwmAIO
+         mNveG5j/vcucET52kA8ysYkMKZohSUj+tTVzYqw6I8MBITxko/A+RyH70XxIu4OP/taC
+         HvlA==
+X-Forwarded-Encrypted: i=1; AL+hErHx14mIBB5maNtrcEeoUW96G0ZNRpMkdguVXyJ9OK58wsBrhdMXFBKUSWcX5v3pBsLjHP9mtH6+jymxrC4eJQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9inaTBTebHkFovcWIxI5HA349p5fLkuWKys8njBm1E7UPXBAB2
+	N+sE31jSe2MxrW20OIZXG/tzh56zo/o8RLIrdEytRz7vyH4+200l+oDmA6o2rf21n9Lu6e9sBln
+	1OIF41ENsSCuUOZ1yWGdJ/fpcXG6dn7c=
+X-Gm-Gg: AZFdTZfEv4bVAU8asEY/Gz5sG8WIGU5pcP4DWoMnhSOMSY5IGuKWoKsxcKCDxbIrm1V
+	PTkT8j2itWKbAHNZE+VycYwiamw7ahjQn4P7ml3e1UUvPWhqRCVbkvtvAvWKFhpNJcgi/s7DTKX
+	AD3xcooYchA5Vd+4RddY1Fn0FgIXGuho0iUuphsPeBEypPv1Hx86KCgcj47YdIxullCfvoUdCoa
+	aDbT7aTnf80EDsdvs9v/4ZrvFLUqeR6S9hUThzDmGfuI/RJyJoS6dG9Mi21RNr95569kEopLAu2
+	IMM623TzRgE9t2fgThMyAn7Ih4rlh5DsAIZ87ef9jeiUxzBoYjmiFWrbu+1ZWkzNx4U+3LOWuWH
+	cI6ShZZbEOTCzNpgcN+O1VGqUipqX4MUxnMNIciwp5POlkA4CV42Ttc32IOU9pyr0TLce2b9XjA
+	==
+X-Received: by 2002:a05:600c:8117:b0:4bb:e751:e04d with SMTP id
+ 5b1f17b1804b1-4bc27a20138mr54464405e9.13.1797000308078; Fri, 11 Dec 2026
+ 06:45:08 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -78,262 +104,122 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAE0KHGsC/13MSw7CIBSF4a00d+w1PIRYR92H6aDClZLY0oCSm
- oa9i3Xm8D/J+TZIFD0luDQbRMo++TDXEIcGzDjMjtDb2iCY0OzENbrllSe0cUJayWCrB80VvzG
- rJNTTEunu1x289rVHn54hvnc/8+/6oxRT/1TmyLBVZ8m0JSs1dS4E96CjCRP0pZQPPyBK5K0AA AA=
-X-Change-Id: 20260416-gpuvm-drm-exec-96a6151b0d53
-X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7543; i=aliceryhl@google.com;
- h=from:subject:message-id; bh=JXGxiWPlGiD7gNjYZV6Fqp6Baexo/RtoHP1q0sz6ajo=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrHApRgLWe8bWIAhRJ9OiO7LPaNQ19OupQRWKxK
- zwkSfa/wGeJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxwKUQAKCRAEWL7uWMY5
- RglhD/9g6IHUFUZ/0c4NV3Eto3vGbbP6sImWmGE6hoH+Y+2C4x3QQtv9WVqf9aDd6YGxgnkmepR
- Hf09NtS01uRyT7FzrvHzhGk7IdHds3i5nPPwg+wIEMKR3Vcje9XW/4zmse1yCEhNFWkXr4MCzrR
- FFZstGIFPMEonEaO9so2zPOJsear/SZeMLSzHrtMfeGOrU/CdxHhKAdTlTDs1sXgMckMFYmQYh2
- szRal5R2vqN3wReYsQ7XuGmogagrDZis22ZAw61m4YlIBgZy7rDOCdF1eGGeCrGp3vA+FxQN4/m
- Td4HUxUjphuv7ue/PWcbrLiKLg1xqqSgQH4RWbjSY93+jWYLrcoycP6bFoyu0kfMXrKJLDEl3pE
- O8IxQ2r8aU14PkRjHZM1S6ruxK2DLM8d5Vst2sHMTQ/72SaY7llLMBbrxUovo+iymPs2ZuBPP9o
- wdKtQUgCwI/EYqeVOdJlhrIVCyLXYjFV6efyVQux1In3KpYHyHJzYqwMH9wgK41kab2HMBc7mK5
- /fXrHxnK7xNl9JZkZS5YaW3lO/fYT0EvkGwS+hviKL7261x5gO0yMMosO9zVhVmD2lVWCE7aTmH
- LZ9DVzJuJB68HIpFYp4m9VRVrX6M8tutdFAXOmMTz1cxLy/SW+K5jhyYMUP2l9uRaLzjvy9ddIr RBhMlJ48Y2Bh0rw==
-X-Mailer: b4 0.14.3
-Message-ID: <20261211-gpuvm-drm-exec-v2-1-c260f6b90a42@google.com>
-Subject: [PATCH v2] drm/gpuvm: rust: add drm_gpuvm_exec support
-From: Alice Ryhl <aliceryhl@google.com>
-To: Danilo Krummrich <dakr@kernel.org>, Matthew Brost <matthew.brost@intel.com>, 
-	"=?utf-8?q?Thomas_Hellstr=C3=B6m?=" <thomas.hellstrom@linux.intel.com>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, 
-	Boris Brezillon <boris.brezillon@collabora.com>, Gary Guo <gary@garyguo.net>, 
-	"=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, Philipp Stanner <pstanner@redhat.com>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
-	"=?utf-8?q?Christian_K=C3=B6nig?=" <christian.koenig@amd.com>, Miguel Ojeda <ojeda@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, 
-	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, linux-kernel@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	Alice Ryhl <aliceryhl@google.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+References: <20261211-binder-review-13-v1-1-46874d536171@gmail.com> <2026121152-glamour-hunger-82ae@gregkh>
+In-Reply-To: <2026121152-glamour-hunger-82ae@gregkh>
+From: Poil Zero <poilandgginchi@gmail.com>
+Date: Fri, 11 Dec 2026 22:44:56 +0800
+X-Gm-Features: Aa3M54qayM6tmYNIvRg8wBOxEvdvYOTyg9zGVSllMdZvfLmfmYeCVm3Zz53WjHI
+Message-ID: <CAGdLfDcP8H4T=RYLyHWfJHCyLccAPrT5G2=0Tp8iKduvkE=PEw@mail.gmail.com>
+Subject: Re: [PATCH] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: =?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
+	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
+	Carlos Llamas <cmllamas@google.com>, Alice Ryhl <aliceryhl@google.com>, 
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Matt Gilbride <mattgilbride@google.com>, Wedson Almeida Filho <wedsonaf@gmail.com>, 
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	llvm@lists.linux.dev, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-This adds support for simple usage of drm_gpuvm_exec() for locking all
-of the dma reservations and adding fences to them. For more complex
-usage that does not involve locking all reservations, it is expected
-that the ww-mutex abstractions will be used instead.
+Hi Greg,
 
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
----
-Changes in v2:
-- Rebase onto drm-rust-next.
-- Drop the stub dma_fence patch now that rust/kernel/dma_buf/dma_fence.rs i=
-s merged; expose `Fence::as_raw()` as `pub`.
-- Format `dma_buf` imports vertically (Onur =C3=96zkan).
-- Derive `Copy, Clone, Debug, PartialEq, Eq` on `DmaResvUsage` and add `#[i=
-nline]` to `PinnedDrop::drop` on `GpuVmExec`.
-- Link to v1: https://lore.kernel.org/r/20260505-gpuvm-drm-exec-v1-0-958306=
-ded36e@google.com
----
- rust/bindings/bindings_helper.h  |  2 ++
- rust/helpers/drm_gpuvm.c         |  6 ++++
- rust/kernel/dma_buf/dma_fence.rs |  4 ++-
- rust/kernel/dma_buf/mod.rs       | 18 ++++++++++
- rust/kernel/drm/gpuvm/mod.rs     | 75 ++++++++++++++++++++++++++++++++++++=
-++++
- 5 files changed, 104 insertions(+), 1 deletion(-)
+Thank you for your feedback. We are sorry for the confusing submission
+and the extra work it has caused you and the other reviewers.
 
-diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helpe=
-r.h
-index 3791af0aadc7..fe2a2dd12a4a 100644
---- a/rust/bindings/bindings_helper.h
-+++ b/rust/bindings/bindings_helper.h
-@@ -157,6 +157,8 @@ const vm_flags_t RUST_CONST_HELPER_VM_MIXEDMAP =3D VM_M=
-IXEDMAP;
- const vm_flags_t RUST_CONST_HELPER_VM_HUGEPAGE =3D VM_HUGEPAGE;
- const vm_flags_t RUST_CONST_HELPER_VM_NOHUGEPAGE =3D VM_NOHUGEPAGE;
-=20
-+const u32 RUST_CONST_HELPER_DRM_EXEC_INTERRUPTIBLE_WAIT =3D DRM_EXEC_INTER=
-RUPTIBLE_WAIT;
-+
- #if IS_ENABLED(CONFIG_GPU_BUDDY)
- const unsigned long RUST_CONST_HELPER_GPU_BUDDY_RANGE_ALLOCATION =3D GPU_B=
-UDDY_RANGE_ALLOCATION;
- const unsigned long RUST_CONST_HELPER_GPU_BUDDY_TOPDOWN_ALLOCATION =3D GPU=
-_BUDDY_TOPDOWN_ALLOCATION;
-diff --git a/rust/helpers/drm_gpuvm.c b/rust/helpers/drm_gpuvm.c
-index 4130b6325213..30fb1777fbf2 100644
---- a/rust/helpers/drm_gpuvm.c
-+++ b/rust/helpers/drm_gpuvm.c
-@@ -23,4 +23,10 @@ bool rust_helper_drm_gpuvm_is_extobj(struct drm_gpuvm *g=
-puvm,
- 	return drm_gpuvm_is_extobj(gpuvm, obj);
- }
-=20
-+__rust_helper
-+void rust_helper_drm_gpuvm_exec_unlock(struct drm_gpuvm_exec *vm_exec)
-+{
-+	drm_gpuvm_exec_unlock(vm_exec);
-+}
-+
- #endif // CONFIG_RUST_DRM_GPUVM
-diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fen=
-ce.rs
-index a1d851656562..ed2a3e8fbabd 100644
---- a/rust/kernel/dma_buf/dma_fence.rs
-+++ b/rust/kernel/dma_buf/dma_fence.rs
-@@ -554,7 +554,9 @@ pub fn seqno(&self) -> u64 {
-         unsafe { (*self.as_raw()).seqno }
-     }
-=20
--    fn as_raw(&self) -> *mut bindings::dma_fence {
-+    /// Returns the raw [`bindings::dma_fence`] pointer.
-+    #[inline]
-+    pub fn as_raw(&self) -> *mut bindings::dma_fence {
-         self.inner.get()
-     }
-=20
-diff --git a/rust/kernel/dma_buf/mod.rs b/rust/kernel/dma_buf/mod.rs
-index 4764a828642e..c263da5fe23c 100644
---- a/rust/kernel/dma_buf/mod.rs
-+++ b/rust/kernel/dma_buf/mod.rs
-@@ -12,3 +12,21 @@
-     FenceContext,
-     FenceContextOps, //
- };
-+
-+/// How the fences from a `dma_resv` obj are used.
-+///
-+/// Please see [the C-side documentation][dma_resv_usage] for more details=
-.
-+///
-+/// [dma_resv_usage]: https://docs.kernel.org/driver-api/dma-buf.html#c.dm=
-a_resv_usage
-+#[repr(u32)]
-+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
-+pub enum DmaResvUsage {
-+    /// For in kernel memory management only (e.g. copying, clearing memor=
-y).
-+    Kernel =3D bindings::dma_resv_usage_DMA_RESV_USAGE_KERNEL,
-+    /// Implicit write synchronization for userspace submissions.
-+    Write =3D bindings::dma_resv_usage_DMA_RESV_USAGE_WRITE,
-+    /// Implicit read synchronization for userspace submissions.
-+    Read =3D bindings::dma_resv_usage_DMA_RESV_USAGE_READ,
-+    /// No implicit sync (e.g. preemption fences, page table updates, TLB =
-flushes).
-+    Bookkeep =3D bindings::dma_resv_usage_DMA_RESV_USAGE_BOOKKEEP,
-+}
-diff --git a/rust/kernel/drm/gpuvm/mod.rs b/rust/kernel/drm/gpuvm/mod.rs
-index 23e73da865fb..dc6b25d508ca 100644
---- a/rust/kernel/drm/gpuvm/mod.rs
-+++ b/rust/kernel/drm/gpuvm/mod.rs
-@@ -16,6 +16,10 @@
-         Flags as AllocFlags, //
-     },
-     bindings,
-+    dma_buf::{
-+        DmaResvUsage,
-+        Fence, //
-+    },
-     drm,
-     drm::gem::IntoGEMObject,
-     error::to_result,
-@@ -218,6 +222,30 @@ pub fn obtain(
-         Ok(GpuVmBoAlloc::new(self, obj, data)?.obtain())
-     }
-=20
-+    /// Prepare this GPUVM.
-+    ///
-+    /// The parameter indicates how many fences to preallocate space for.
-+    #[inline]
-+    pub fn prepare(&self, num_fences: u32) -> impl PinInit<GpuVmExec<'_, T=
->, Error> {
-+        try_pin_init!(GpuVmExec {
-+            exec <- Opaque::try_ffi_init(|exec: *mut bindings::drm_gpuvm_e=
-xec| {
-+                // SAFETY: exec is valid but unused memory, so we can writ=
-e.
-+                unsafe {
-+                    ptr::write_bytes(exec, 0u8, 1usize);
-+                    ptr::write(&raw mut (*exec).vm, self.as_raw());
-+                    ptr::write(&raw mut (*exec).flags, bindings::DRM_EXEC_=
-INTERRUPTIBLE_WAIT);
-+                    ptr::write(&raw mut (*exec).num_fences, num_fences);
-+                }
-+
-+                // SAFETY: If successful, this `struct drm_gpuvm_exec` rem=
-ains valid until this is
-+                // unlocked because it's pinned and unlocks it in drop. Th=
-e contained pointer to
-+                // `self` remains valid because `GpuVmExec` borrows from `=
-self`.
-+                to_result(unsafe { bindings::drm_gpuvm_exec_lock(exec) })
-+            }),
-+            _gpuvm: PhantomData,
-+        })
-+    }
-+
-     /// Clean up buffer objects that are no longer used.
-     #[inline]
-     pub fn deferred_cleanup(&self) {
-@@ -332,3 +360,50 @@ fn deref(&self) -> &GpuVm<T> {
-         &self.0
-     }
- }
-+
-+/// The exec token for preparing the objects.
-+///
-+/// # Invariants
-+///
-+/// Owns a GPUVM exec context.
-+#[pin_data(PinnedDrop)]
-+pub struct GpuVmExec<'vm, T: DriverGpuVm> {
-+    #[pin]
-+    exec: Opaque<bindings::drm_gpuvm_exec>,
-+    _gpuvm: PhantomData<&'vm mut GpuVm<T>>,
-+}
-+
-+impl<'vm, T: DriverGpuVm> GpuVmExec<'vm, T> {
-+    /// Add a fence.
-+    ///
-+    /// The caller must ensure that the preallocated space for fences is s=
-ufficient.
-+    #[inline]
-+    pub fn resv_add_fence(
-+        &self,
-+        fence: &Fence,
-+        private_usage: DmaResvUsage,
-+        extobj_usage: DmaResvUsage,
-+    ) {
-+        // SAFETY: This method takes a refcount on the fence, so it's only=
- required to be valid for
-+        // the duration of this method. If there is not enough space for t=
-he pre-allocated fence,
-+        // then this leads to a BUG_ON() but does not trigger UB.
-+        unsafe {
-+            bindings::drm_gpuvm_resv_add_fence(
-+                (*self.exec.get()).vm,
-+                &raw mut (*self.exec.get()).exec,
-+                fence.as_raw(),
-+                private_usage as u32,
-+                extobj_usage as u32,
-+            )
-+        }
-+    }
-+}
-+
-+#[pinned_drop]
-+impl<'vm, T: DriverGpuVm> PinnedDrop for GpuVmExec<'vm, T> {
-+    #[inline]
-+    fn drop(self: Pin<&mut Self>) {
-+        // SAFETY: We hold the lock, so it's safe to unlock.
-+        unsafe { bindings::drm_gpuvm_exec_unlock(self.exec.get()) };
-+    }
-+}
+We're a university research team studying Linux kernel drivers written
+in Rust. Our research builds on the work that has gone into Rust for
+Linux, especially the reusable kernel abstractions that make it
+practical to write drivers in Rust.
 
----
-base-commit: b398a942e2c825c9e2e0053278ba9a98c8bb4779
-change-id: 20260416-gpuvm-drm-exec-96a6151b0d53
+Rust Binder has been particularly valuable to us. It shows how Rust's
+memory-safety guarantees can benefit a driver that handles much of
+Android's interprocess communication while preserving the existing
+userspace interface. Thank you for helping bring the driver into
+mainline and for taking the time to give us feedback.
+
+We have limited experience contributing kernel patches, and our patch
+management and submission were poorly organized. We will read the
+submission guidelines and b4 documentation, organize the patches into a
+single series, and resubmit as you requested.
+
+Again, we apologize for the confusion. Thank you for your patience and
+guidance.
 
 Best regards,
---=20
-Alice Ryhl <aliceryhl@google.com>
+Shengqiang Zeng
 
+Greg Kroah-Hartman <gregkh@linuxfoundation.org> =E4=BA=8E2026=E5=B9=B412=E6=
+=9C=8811=E6=97=A5=E5=91=A8=E4=BA=94 21:40=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On Fri, Dec 11, 2026 at 09:05:20PM +0800, Shengqiang Zeng wrote:
+> > Rust Binder registers its filesystem as "binder", but sets s_magic to
+> > RUST_BINDERFS_SUPER_MAGIC (0x6c6f6f71). The UAPI magic for binderfs is
+> > BINDERFS_SUPER_MAGIC (0x6c6f6f70), which the C implementation used.
+> > Consequently, statfs() and fstatfs() return an unexpected f_type for a
+> > Rust binderfs mount, so userspace checking BINDERFS_SUPER_MAGIC cannot
+> > recognize it.
+> >
+> > Use BINDERFS_SUPER_MAGIC for s_magic and remove the private definition.
+> > The source already includes linux/magic.h.
+> >
+> > Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+> > ---
+> > Local patch ID: 0013
+>
+> What is that?
+>
+> Come on, this isn't how you do this, you know better.
+>
+> Look at how your patches showed up here:
+>
+>
+>  Dec 11 Shengqiang Zeng (1.8K) [PATCH] rust_binder: report BR_FAILED_REPL=
+Y when reply fd fixups fail
+>  Dec 11 Shengqiang Zeng (3.3K) [PATCH] rust_binder: report EPROTO for tra=
+nsaction-stack protocol errors
+>  Dec 11 Shengqiang Zeng (4.4K) [PATCH] rust_binder: report oneway spam on=
+ce per low-space episode
+>  Dec 11 Shengqiang Zeng (2.1K) [PATCH] rust_binder: record extended error=
+ for failures without errno
+>  Dec 11 Shengqiang Zeng (2.0K) [PATCH] rust_binder: do not send a freeze-=
+state notification for a dead node
+>  Dec 11 Shengqiang Zeng (5.2K) [PATCH] rust_binder: check freeze notifica=
+tion state before allocating
+>  Dec 11 Shengqiang Zeng (1.6K) [PATCH] rust_binder: return EINVAL for ove=
+rflowing transaction sizes
+>  Dec 11 Shengqiang Zeng (2.1K) [PATCH] rust_binder: report death notifica=
+tion allocation failure via BR_ERROR
+>  Dec 11 Shengqiang Zeng (2.5K) [PATCH] rust_binder: return EINVAL for fai=
+led ioctl argument copies
+>  Dec 11 Shengqiang Zeng (0.9K) [PATCH 0/2] rust_binder: use stable thread=
+-group membership checks
+>  Dec 11 Shengqiang Zeng (2.0K) =E2=94=9C=E2=94=80>[PATCH 2/2] rust_binder=
+: use same_thread_group() for process membership checks
+>  Dec 11 Shengqiang Zeng (2.1K) =E2=94=94=E2=94=80>[PATCH 1/2] rust_binder=
+: use same_thread_group() in mmap authorization
+>  Dec 11 Shengqiang Zeng (2.4K) [PATCH] rust_binderfs: use the UAPI BINDER=
+FS_SUPER_MAGIC
+>
+> What order is that supposed to be applied in?  Do we guess?  Where is
+> the overall explaination for what you are doing here?  Why are you doing
+> it?  Where is the "root" commit you are based this on?
+>
+> Please start over, make this all a single patch series, and use a tool
+> like 'b4' to correctly manage the whole series and then resend.
+>
+> I'm deleting them all from my inbox now, sorry.
+>
+> thanks,
+>
+> greg k-h
