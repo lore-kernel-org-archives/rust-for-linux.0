@@ -1,86 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797025582;
-	b=GzoZQ36yEsNOPKdR8eGU5BgyHFm4XvuKwQRqy2Dt5wGDmv003o9G5ELpbKSv6uHjVbrM
-	 cGROuJKPM7zXv3Wp9S+tulsNynUSKt7IMDnHg3wictVdBEK/KtOFJ2+TRcMxSjrrpLb6j
-	 +oow/rCPjRyf7DUiFrF8rNEdh3Hc0Ug2pDWK3DeNNAJIgxouzwutNBfuS6BzW7VMuB9+S
-	 6dKWkCdqn6dlcYiCJ0NKw7lkk45lHvRow1CVAkw1OHCC3fdBTtC8YAMEs8uYDTrPxUCMS
-	 +d7O7LiTjJ8WPVyZ6CjQoG3OpY+AdZ6XLQnHvq0ClTIdnrIcHejMMCn6k1TEpIxB1bA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025582;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=RK0LHtEJ5wOnZ1IfB8C3IqXuV9B5qpxCeQvfcOLcLNQ=;
-	b=kumPVIToqUvq02oZLUS96Ul/IcFl8XHwys1HHLZAFAZzGCnmcR3Himh/ZqZa2UtwXZv6
-	 YEwRHTEAU1abvsJvlkQw8/MhTtEJkfYUV0gZjgfznbQj4l4EGuHY50JOcLdgRV8MQ2MoD
-	 xQJ/4j5tFFD5YS6lybTVCcNGo6YNb5ZFfms2GcETN5iBSrIZPn8p9dgjwoS4hOGpERVUv
-	 0fYqIEv6FsLeCFf1qtGJ3QRWpCTsnU0D1Toz6ZK4csfGDl/cd37Ntdkk/EBjSAMbFu6ne
-	 auYfeEJA2MAQIFVnibJqDx2LanmprdCTc5c38NW5WVwr6kFLryhsdP1AnbjTKWdKERg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fs/i+qUx";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797049069;
+	b=CCPchXhH6LuWmiNcacrV5TJ+6Nl53f5+53fGXmnenXdBxomMV39P0DLKyuxbjVfWAjrl
+	 nDLyktkMbjqVLaBRRh5kSxGlOj8QQdeSBJpzxljmBft6Tqk84rO0gRMhY4ENrQHYwDKsM
+	 TQ4cmh+/FbDwCKo9Jr5U0/eMa9AY/xu+LgFLy2md0kxJ6pHFOWQVZbAgb07/tCKyIIi1N
+	 CVzwvrlo/qgX/XLboQVoEQGktuwupCc48Oz+Vr3VkSsSWoqWQfM/+z5AR5pCWmWdHHN8Q
+	 RXvcoN/P3+9LakOvySp8inwTAVM5dg79KcahZ4UhD2ZeNxay2jmSXTcx6LITxaG4MYA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797049069;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jiKu1cVxwe8wYykVYVwN1rmNzKLIy02Ve2EdN1+OhVY=;
+	b=nYQxfEuWPx8KMRyR7LibBfCSvyQqz1dnhGhLc8qQQgtBDWJYJCWh7E6n2dkH+80th2Rv
+	 ba7A6snc9j1mkjdqdG0t3CX1bF0TIrBIFI4HUQGQh8UOMtvZJ3w/ZA7o4FjOc+QDaGboS
+	 31MSFiiNXSTGAaXKAv11LyHFfYDI8hXnevEg49fgn3Xy9jFFNFxc++d6o3LbZNq9YQ1wf
+	 S4h2OSNSXqGNjmjdLSLpL2VAnyfCTIZFORlnpghXKGTWhyV9hGY7aXJQxYX8gNoKTPswc
+	 Qarh1BSTvl4TdMUfnTCEdWh6+qhr5TEnJCLoTOCvD2MZnG/3LcyXlBMFYNDzjFdUwZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=UOtpmyDO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.49
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 02A46606A31A;
-	Fri, 11 Dec 2026 21:46:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17ABF606A325
+	for <rust-for-linux@vger.kernel.org>; Sat, 12 Dec 2026 04:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17ABF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fs/i+qUx
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4528E1F01563;
-	Fri, 11 Dec 2026 21:46:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797025581;
-	bh=RK0LHtEJ5wOnZ1IfB8C3IqXuV9B5qpxCeQvfcOLcLNQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fs/i+qUxqDNfp4gfbVdul2ScYWgGXSgPzAOtDhMUGZWxL7vcuc66H5olxBpFunaQ4
-	 ACQyr1oH9D8xAJltv+ho38icEOU2SrmT+3rdGpTHCCuuIr/SzQu/alPKHPjwUIVXJb
-	 0oh9LE0j4CEXhoFiNIbNcyeJH2i/OLxuZz2QNiowMCFqVTgAL3wz3EOp7CiiJdAa5u
-	 nwJ1t6boDOcdLhoCe/T6v0YYP+J8ndWndo40dTji0ISSmsc7njbzdfQP69CrY5qLrn
-	 jHbiOJikUTej/XNb41qUNY1w3IeDNcG9cEzW82v8uexbM8bbE8zpJULVrEX9dZJRfX
-	 6B0AiOcUgC6Ew==
-Date: Fri, 11 Dec 2026 23:42:52 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: James Bottomley <James.Bottomley@hansenpartnership.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Eric Biggers <ebiggers@kernel.org>,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Benno Lossin <lossin@kernel.org>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
-	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
-	Miguel Ojeda <ojeda@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>
-Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <axxuXNwx3hGX8I5k@kernel.org>
-References: <20261209055715.GG2380@sol>
- <5d171ebce4e7ea33ec0d4a2719d7b6c3f16232be.camel@HansenPartnership.com>
- <405e1c4a8c944664fdad8e75d0a5d19798d5227d.camel@HansenPartnership.com>
- <20261211192856.GG2497031@ziepe.ca>
- <29512c95d383d2faba71aad42010f703bcc17478.camel@HansenPartnership.com>
- <20261211203132.GK2497031@ziepe.ca>
- <f961f1e016d066b89279f8d736cd34c949f1e617.camel@HansenPartnership.com>
- <20261211203945.GL2497031@ziepe.ca>
- <axxgSiUbsQjiZsg5@kernel.org>
- <ae4d313f0c820ab0d283aa909a28f66285cdc7d9.camel@HansenPartnership.com>
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=UOtpmyDO
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-4a75fe043b6so27217fac.0
+        for <rust-for-linux@vger.kernel.org>; Fri, 11 Dec 2026 20:17:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797049067; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Z5bmpRTDY+cVLMTjdQc5TZA37Ztk4lpQG8CcSmrbES2gEAq7co/Uz9vQqW97/jSE85
+         HaIfjxOLVPmXWIDnkp4nIv4hWAAlwApsNTLMQzFg/qXTqM5Ed+iYnwkQ9jZ38Rpne3TR
+         loa93hX0QQ0lV5o/lVhX5nHhBE7xXwz12BPoG/ADXVE40TnS6Lo5b7MbcsVrjusd4sGN
+         evzvcLIksuyhHQkyd+apGpBC582C6eo668GcmYIxGFC9XSvTwLkkFzODgyrc+qCoYgr9
+         HNoryLYcSlg4qTSC3djFI7KMtugANkbZVWFmF5aBPlMK6pU1Cx20rotAi9LjhdleXcRn
+         5QiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jiKu1cVxwe8wYykVYVwN1rmNzKLIy02Ve2EdN1+OhVY=;
+        fh=cN+XtBnyfcszeK5dl0DOqLpHeZeF7xXX6DEJZ5YC9kA=;
+        b=NNgxKFKdzYBfLpxEGyBBRX75dUg3Rc3JdhSFPIVW0eW5h055k6A0+5c6OgTV8Cmy5w
+         WiGGbb+gmtVz/GIQZOLfb6/LSVtJrRiSTf3JH48P49l8uF0nw6J13E231NgM+mI9Wpyr
+         S+r6tLqfLLmiDQGSQWEFjk4MqDYH1TycKd9XbUUmMBGaxpoVd8liytn8XNtugMqGfm0i
+         0P6LS/8EyO42fdD1TCjIbKczSTPfgUkh5g3/tJKC7+4j2Ffy8ciOHBAa0WXxSciXGDyY
+         vRXBkgFQg1mWd00XKdhWYu+qnqxo3hhIQk3MBt35aBGMY9yS6NB9NmU7QjwMDa4Egoun
+         YL4A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=purestorage.com; s=google2022; t=1797049067; x=1797653867; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jiKu1cVxwe8wYykVYVwN1rmNzKLIy02Ve2EdN1+OhVY=;
+        b=UOtpmyDOlvJTbQT14pnKMwTOHHx7Y0e19bEHh7sZef6BG5vQnfPQvmMCuQNs3GLu6n
+         7lA4d5ajpSUA2V/oLJj/Tau1oGmp9iBLhdYBndsy6utV0H5eQFDvaieFXAjeIralRPlQ
+         lA7aPO8l9rFozrXbXZ/6+VzjU3f9px+Cn/i0CUf7fzEJGYUH3NoI5sDXEGnkrI2534e8
+         qlRUmBuSzIrEDEJcsGWcvrYZvDaf4f7VwvKplxDJsmR3c8UZVbO0KbYXGN7BJDLay/1m
+         j/cVNWAffUiU0cnJ90hZbCg077uBxAmXtlT6ydIg2nVdFPF2QXF92/D/kOrb7fVQv9su
+         +Zuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797049067; x=1797653867;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jiKu1cVxwe8wYykVYVwN1rmNzKLIy02Ve2EdN1+OhVY=;
+        b=anjDOdYkATVuCbnwVPG2Vj/q9sKAkq17SZyH7Rc4CPexyF7p1BcG1fYh3Y+t5a69py
+         3GPn6HASHhpdNMi4n5aTIn7iKnTzT4hytdQHwUCi48/Mib4eM4IKTYk6i42H5h9mjx6A
+         rRqYp0O5VP7MnmWaMAWYj9Ce5HmSEeIBDyhRfDd9RcuM1FPUFlWEmvNwBsepR1mSenqN
+         ZC5OT1Qo+4ycoeI+eT6jIRlQ5L1RNPcLjrrEnpSH81mubh8ZaD4kUFpl7ybBnkpE6eRL
+         qCtOhU5itspUa06k+Kd5BmGdN1mlf+CfDi96XW18vloEAb28kBwxqHmDwNsxjLfifuwV
+         nTCg==
+X-Forwarded-Encrypted: i=1; AL+hErFJUUQcQF42D1lJbY8ecB93mdHq1LZF+E4xxPbGYnXdJz3069EOTTG3sKRwSqTskwAnNFvKkaVvGl2vVsUe2Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9/0qBbiP9bvTedHwTdoXuV9t13eUqW0aJlUsBrsJjiwlhfP6z
+	dq09XSPsK9ZPS9a7WekwN47Sjn/F7kiG4FtFTE4AKT+U0ias8HzYsdYoLZ+eYp+8ftmG+zqJLN9
+	TWAOXulJqOz7wqgfIFJqWi9JpX10ODRWL9tzXSYy2IQ==
+X-Gm-Gg: AZFdTZehO/iKTP1/Op63oMxhOdXrRwxLunq7jSQUkYxnyHDSu4nv60lWinGe49CDpFt
+	E2OHVSF9Heqg9lT1wgJE7Gm5zJhs7etaIX3wBgugkOt0fRqq8/C1KNtM3bR2yZCrvX9QBHaBU+F
+	q2DU1qKr002p6kHtnb2h6pV+h8qOSMMeSXgOcHSt4fdUjw8tCeTT3o7FXA6GMplIjOMYthIwpDj
+	2UT+PLlx6YIuMf+CHA5GXaBA/B4X0DUL/FDb72oRice/QlRd0TndeA3K/1Mh3OiW3LyrIvilYnj
+	4sR7RZgRL8u82rS2i6ywI2HBPXK+qL9qoUPLRpcVP6xZgMUga3rnmcEuk9fBuTo3rybuiNCNpqo
+	pmZKeEL+AzQZE/f4Xq84yWCnYxd9bKFAIB9mZ8A==
+X-Received: by 2002:a05:687c:43c1:20b0:441:21b4:c9ee with SMTP id
+ 586e51a60fabf-4fda3caf41fmr1403658fac.1.1797049066918; Fri, 11 Dec 2026
+ 20:17:46 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -90,66 +104,164 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ae4d313f0c820ab0d283aa909a28f66285cdc7d9.camel@HansenPartnership.com>
+References: <20261210-update-hw-nodes-arg-v2-1-e07646834b0c@kernel.org>
+In-Reply-To: <20261210-update-hw-nodes-arg-v2-1-e07646834b0c@kernel.org>
+From: Caleb Sander Mateos <csander@purestorage.com>
+Date: Fri, 11 Dec 2026 20:17:36 -0800
+X-Gm-Features: Aa3M54p2Z8M2XA_Hdrb4PsEoMn1q1h9RvnAdEc3swHKh9l8rh7QNjVsykrbVvLI
+Message-ID: <CADUfDZo5kdDQUQj84LVF02+v+W0Otpwhbx3emOUD6b1yAxw96g@mail.gmail.com>
+Subject: Re: [PATCH v2] block: change arg type of blk_mq_update_nr_hw_queues()
+ to unsigned
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Jens Axboe <axboe@kernel.dk>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Bart Van Assche <bvanassche@acm.org>, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 04:16:51PM -0500, James Bottomley wrote:
-> On Fri, 2026-12-11 at 22:42 +0200, Jarkko Sakkinen wrote:
-> > On Fri, Dec 11, 2026 at 04:39:45PM -0400, Jason Gunthorpe wrote:
-> > > On Fri, Dec 11, 2026 at 03:37:25PM -0500, James Bottomley wrote:
-> > > 
-> > > > > > > There a couple places coming that need to use the TCG
-> > > > > > > defined hash numbers for hashing, it would be nice if there
-> > > > > > > was some way to not have it tied to tpm2??
-> > > > > > 
-> > > > > > Well the TCG defined hash numbers are the ones the TPM2 uses
-> > > > > > ... or did you just want a more generic function prefix?  I
-> > > > > > mean it's doable, but the algorithms all have a TPM2_ prefix
-> > > > > > as well ...
-> > > > > 
-> > > > > I'm less fussed about the name, it would be nice if it wasn't
-> > > > > in tpm.ko..
-> > > > 
-> > > > It's not, if you look.  The actual hashes are entirely static
-> > > > inlines in the header file tpm_hash.h because it's used by both
-> > > > the tpm code and the trusted keys code.
-> > > 
-> > > Oh, okay, that works for me. Maybe call it tcg hashes since they
-> > > define the number space this is using and we can just ignore the
-> > > poor name of the enum for now?
-> > 
-> > Just throw a proposal for the new enum name, and header that you
-> > think it ought to be located.
-> 
-> Part of the problem is the TCG is schizophrenic over this as well.
-> Their algorithm registry:
-> 
-> https://www.trustedcomputinggroup.org/resources/documents/tcg-algorithm-registry
-> 
-> does indeed have the values with a TCG_ instead of TPM_ prefix. 
-> However, their TPM library definitions
-> 
-> https://www.trustedcomputinggroup.org/resources/documents/tpm-library-specification
-> 
-> In Part 2 Tables 8 and 9 has a subset of the values with a TPM_ prefix
-> 
-> My general though is that because we implement the library spec for the
-> TPM, we should use the library style (TPM_ prefix) and for all things
-> that have a TPM_ prefix we should handle them with tpm2_ prefixed
-> functions.  We currently have no TCG_ prefixed defines in the kernel at
-> all, but if we actually picked any up we could revisit this at that
-> point.
+On Thu, Dec 10, 2026 at 4:22=E2=80=AFAM Andreas Hindborg <a.hindborg@kernel=
+.org> wrote:
+>
+> The parameter nr_hw_queues of blk_mq_update_nr_hw_queues() is a signed
+> integer, while the field nr_hw_queues of struct blk_mq_tag_set that it
+> updates is unsigned. A negative number of hardware queues has no
+> meaning.
+>
+> Change the type of the parameter to unsigned int to match the field.
+> Cascade the change to the static functions
+> __blk_mq_update_nr_hw_queues() and blk_mq_prealloc_tag_set_tags().
+>
+> This is a cleanup. It does not change behavior for any practical use
+> case. The result is the same for all values up to INT_MAX, and a
+> hardware queue count above that is not realistic.
+>
+> This change is motivated by upcoming changes additions to the Rust block
+> layer API. Rust has no implicit conversion between integer types, so a Ru=
+st
+> wrapper for this function that handles the queue count as u32, the type o=
+f
+> the field, needs a cast or a range check when the parameter is signed. Wi=
+th
+> an unsigned parameter, the value is passed as is.
+>
+> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+> ---
+> Changes in v2:
+> - Retitle the patch, it is a cleanup and not a fix (Jens).
+> - Reword the commit message and drop the claim that the signed type is
+>   wrong (Bart, Jens).
+> - State that behavior does not change for practical use cases (Bart).
+> - Describe the Rust motivation in the commit message (Jens).
+> - Use unsigned int and %u in the fallback path of
+>   __blk_mq_update_nr_hw_queues() as well.
+> - Rebase on v7.4-rc2.
+> - Link to v1: https://msgid.link/20260608-update-hw-nodes-arg-v1-1-19aba4=
+40b32e@kernel.org
+> ---
+>  block/blk-mq.c         | 17 +++++++++--------
+>  include/linux/blk-mq.h |  2 +-
+>  2 files changed, 10 insertions(+), 9 deletions(-)
+>
+> diff --git a/block/blk-mq.c b/block/blk-mq.c
+> index 5ae22d556540..65835caa2922 100644
+> --- a/block/blk-mq.c
+> +++ b/block/blk-mq.c
+> @@ -4857,10 +4857,10 @@ static void blk_mq_update_queue_map(struct blk_mq=
+_tag_set *set)
+>
+>  static struct blk_mq_tags **blk_mq_prealloc_tag_set_tags(
+>                                 struct blk_mq_tag_set *set,
+> -                               int new_nr_hw_queues)
+> +                               unsigned int new_nr_hw_queues)
+>  {
+>         struct blk_mq_tags **new_tags;
+> -       int i;
+> +       unsigned int i;
 
-Do we have *as of now* in the mainline anything using TCG algorithm
-constants that isn't TPM?
+Pre-existing, but looks like the while (--i >=3D set->nr_hw_queues) in
+the out_unwind path could underflow and loop forever if
+set->nr_hw_queues =3D=3D 0? while (i > set->nr_hw_queues) { --i; /* ... */
+} would seem safer.
 
-I mean in principle s/TPM2/TCG/ is out of scope. I'm not against
-that rename but if there is urge to do that, such change would
-best to be as part of attestation driver patch set, and debated
-there.
+Regardless,
+Reviewed-by: Caleb Sander Mateos <csander@purestorage.com>
 
-TPMKey policy won't set any roadblocks on doing that later on.
-
-Br, Jarkko
+>
+>         if (set->nr_hw_queues >=3D new_nr_hw_queues)
+>                 return NULL;
+> @@ -5171,12 +5171,12 @@ static int blk_mq_elv_switch_none(struct request_=
+queue *q,
+>  }
+>
+>  static void __blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
+> -                                                       int nr_hw_queues)
+> +                                        unsigned int nr_hw_queues)
+>  {
+>         struct request_queue *q;
+> -       int prev_nr_hw_queues =3D set->nr_hw_queues;
+> +       unsigned int prev_nr_hw_queues =3D set->nr_hw_queues;
+>         unsigned int memflags;
+> -       int i;
+> +       unsigned int i;
+>         struct xarray elv_tbl;
+>         struct blk_mq_tags **new_tags;
+>         bool queues_frozen =3D false;
+> @@ -5232,9 +5232,9 @@ static void __blk_mq_update_nr_hw_queues(struct blk=
+_mq_tag_set *set,
+>                 __blk_mq_realloc_hw_ctxs(set, q);
+>
+>                 if (q->nr_hw_queues !=3D set->nr_hw_queues) {
+> -                       int i =3D prev_nr_hw_queues;
+> +                       unsigned int i =3D prev_nr_hw_queues;
+>
+> -                       pr_warn("Increasing nr_hw_queues to %d fails, fal=
+lback to %d\n",
+> +                       pr_warn("Increasing nr_hw_queues to %u fails, fal=
+lback to %u\n",
+>                                         nr_hw_queues, prev_nr_hw_queues);
+>                         for (; i < set->nr_hw_queues; i++)
+>                                 __blk_mq_free_map_and_rqs(set, i);
+> @@ -5274,7 +5274,8 @@ static void __blk_mq_update_nr_hw_queues(struct blk=
+_mq_tag_set *set,
+>                 __blk_mq_free_map_and_rqs(set, i);
+>  }
+>
+> -void blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set, int nr_hw_qu=
+eues)
+> +void blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
+> +                               unsigned int nr_hw_queues)
+>  {
+>         down_write(&set->update_nr_hwq_lock);
+>         mutex_lock(&set->tag_list_lock);
+> diff --git a/include/linux/blk-mq.h b/include/linux/blk-mq.h
+> index 1a2f8d48adc4..57b113e9da43 100644
+> --- a/include/linux/blk-mq.h
+> +++ b/include/linux/blk-mq.h
+> @@ -977,7 +977,7 @@ unsigned int blk_mq_num_online_queues(unsigned int ma=
+x_queues);
+>  void blk_mq_map_queues(struct blk_mq_queue_map *qmap);
+>  void blk_mq_map_hw_queues(struct blk_mq_queue_map *qmap,
+>                           struct device *dev, unsigned int offset);
+> -void blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set, int nr_hw_qu=
+eues);
+> +void blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set, unsigned int=
+ nr_hw_queues);
+>
+>  void blk_mq_quiesce_queue_nowait(struct request_queue *q);
+>
+>
+> ---
+> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+> change-id: 20260608-update-hw-nodes-arg-940ecec0380a
+>
+> Best regards,
+> --
+> Andreas Hindborg <a.hindborg@kernel.org>
+>
+>
+>
