@@ -1,75 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087813;
-	b=wJmTBeBFYTanrN5wdLAe7GymrpwFvu+mfBOyXtlDfyc34UuLuqKRYaEKdPSkPHTmmi/T
-	 GcbewQo27Tp8yTboT/Um9yDuzsrA290JHspKMf/ULXAZOnXmBclouh+lHyerNZEm2yYOG
-	 R4Wtu3cajBAwn38X1SQSy5+Yg7uC8ZmHaKZMkbGB92lB9aUD0lWtxiSvQJvswxuJf6IEM
-	 SRXuoPp6efy0tuLiH+Dh/Vm4NcQMp6XbYo2C/JvRZx0diCddifThe+JAEW5P7+bHhyBSX
-	 mVhFT3WZuHhPUleYACfFw16q8AIu6jWsuGs0k8ZBYj/BpM1O9Z2IkNn/sg1e5OAXvag==
+	t=1797106861;
+	b=mmzxRH/U0gj5U60ef6jFWQXPL1FkyvNXos0E12QHBqO5UjXquLPlrWoP3fklcX6VCypw
+	 Fye+ZHL+aTUes7KwPybB5W7Lh+69m6axiHcR/ew0LdzkFcCsQCq0h0zPTM7Ohw56KpA5S
+	 O7RZW3XMI2y3e8VHoBLYPdHiHiGX7OzhuPfDWjc+bdNLEBmki9I4dUYOSIFyAk4uPhztf
+	 9qbry9JOQu35rTDI6JRKbPRFc12n8Cw3N1fzn3QNdLUD8dm0JtpZ8cB4H5z2HA+qYS9GY
+	 u/YjS49NdGRc/6AQnWeBC53BsdauBKf0ztBNEGx0dM6niQaeEmujFO44cTNhVTxmo1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087813;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=jFx/koM9Ze5IBYJrBuzAc3sg2R060XJn50m5/c80do0=;
-	b=Ysla9aloln89LY0cM/PE+FwiGMCCUPvDnXKh0R8iV4q1wJovIQQ4fvOgN+BOhYE7O8v+
-	 P6v3o+qEb2pZNGWRnzcs7OPegv4P8UD6b3pjzIQ5ds5t19fVeCqjuAEKQSEv9cD8z1CXk
-	 VWIxerC4EA9GxoOU0EEWE86M3PA7q7hbNhyJaykutBMXoupUmkQPmbxUikgg64Ht4VJkj
-	 dyrn0D8POV4flso/CXM7h8NA0KrA2Y6Xgc7KNSHeIm01i9k+swX/8SLuyqgA9DDTzDrVA
-	 3FYTPTsajrv1AfJ3SjDfGe32f7/L7GPYx8MBNDJ6VIVDxUe5LaeF1RtBfxod3/gbXmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797106861;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=4gcI2TQZPOgJ5N9wFSa48h5+9ggxGJDqvT8XXZ2fo88=;
+	b=piMVE7tNnTey/D/c+Lx3sD+OUiIF+QBU6cWp87u2iXCGSwBm3SBMGad/FJlpFikIhlmH
+	 v1RvSsqMv+sJmg3MtzOEUf65DjccZprOjs2Tl0Ftm4OQwWOnkg1rh976oIJY9xKsfSz+N
+	 fmwHGLdrI/i849V9tjM/1b7fQApEwYTi+pv7ZWi86xSTVlU+sV1o/ojv8NbYcFnT4b4Et
+	 Rs2FQUiu6kb+Tbg8MPnkGxRs67CkXbhE17AFTKSD2Qj5OqwJGEzgtflpCR8XQK49PVgqR
+	 cKE0hk6tOqC520BgbtFf8Y6BaWFLbcOmWeF2OGYCjRXA2M10jwNy1NVSj8iBqcxp2ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaUzx4Ii;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8olPgoE;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD35606A327
-	for <rust-for-linux@vger.kernel.org>; Sat, 12 Dec 2026 15:03:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E106E606A31D;
+	Sat, 12 Dec 2026 20:20:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E106E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaUzx4Ii
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B68051F01562;
-	Sat, 12 Dec 2026 15:03:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797087813;
-	bh=jFx/koM9Ze5IBYJrBuzAc3sg2R060XJn50m5/c80do0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=YaUzx4IiSONpNwJen/bzdUaCXcOqcg2qR+RqKUUOc1buzeLVOUjRA0zHDp8q6lbMw
-	 QcM1B/kU7aRpjlV+DaZ+KBD4JFYJTbccTM08zOERWFmqKaR5OjaMTNShmxIResFfIr
-	 rRr4JBDz5Lq+Fbp+yXBNkUZvFpBG4xv4eDvzY1uWzLD8oBjkXNFgJa9/li1zJa1Y4e
-	 6i4S+C7rxrR+SN4z+iM4lBBfp/mWpxMbS/sSeRk4lH4OFBbahaPubskyixyHU7ekiQ
-	 aZOuHIV87raydLpnGnGXI3cgw7U5ClWKcmvbDH5nA8ipwArsnFX2aHV4jnTEEMbj7A
-	 YsLKzttLK3vmA==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 37AAF198003A;
-	Sat, 12 Dec 2026 10:03:30 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-01.internal (MEProxy); Sat, 12 Dec 2026 10:03:30 -0500
-X-ME-Sender: <xms:QWIda3lLlUrBxwodjP6jQjRLA8E3ijuf-Xqbj3fwKjKY-MO1H_YLtQ>
-    <xme:QWIdawY4nxgNrTXZnCS9mIvgBltOmJ1gpW_Ojxy7j7JwhB5taMqCYTcf-r2Z3iuEd
-    hlRniSMazWOe4cE-3fspgczYBmN1D1fi3HhyNjT-qbLAmb4tg8TXSHD>
-X-ME-Received: <xmr:QWIda3PG-XVeF-ig1gX4n488kFb1WfKpT7NyQvzfJJzDoIYfBuAdhLTximUfa-tXTrSC>
-X-ME-Proxy-Cause: dmFkZTGi307j0hxaaLOBAQNP60MdPCE8T8WIO3YmJuDgfEWMtNbABF1F480h+Lm2jJKVu3
-    HuMu8jKHfPdHAAWxXvSt406kOfxxWiULgLDBXSDhVyZANo4wuWKBFKmzk2KZbRSeOXZUUu
-    dR9hoSNDlLq+gwI6wWL96acEYTkOZfvxdC8XDh7OLQTBh7NFlr2DrHCUHB5/UqrBGj8xV+
-    /snorZZ66yZhSBC8vBar2xRRwLPHxrgIDQKtgXRh+Qk8A9gnrMvkMwgTw3KBaHVwSnDM55
-    1lBm3d201LTbEQlH9NJIxf5jC6bVQMyKvxPjLwWBXoAR7h42bvMjFdaPPSTryoop0GDrS6
-    lrjdChfG/gjE1nVquMSojXtdD3n8OpFhqJOqcUb/zdTlWvWYI1qtTe45/U+QSMLt13yO8u
-    Qu+Eu3tbZInHPckANBt3ZL1wyBGvuUj+zvtjpItrys88820EkO6ss+AfnkJX3SMtJ1mTLO
-    DLS+DoXZdGPG5NgycenXoeK8L6i+SRTYy9ZVlgLFZ5Nd7YyFimSos8TId4bwfNNVvqcJMf
-    vWiOWeTZd+2l8G+lh3CioLOktFvtPu8Rj6FP5xCf2cWd611cR5PbaMuIs7WB60w+bkKWTm
-    NMgxpxhBHH5OaLMkipjomLpzv6zPzYuiGR/KVo4oOCflOuOKnGgol5xHuOAQ
-X-ME-Proxy: <xmx:QmIdawcPLy9hJ6apDEkTUqurLemuvnso4eYqmT1asBDhw3T8JU4JnA>
-    <xmx:QmIda9HL-cAXGPE5DFF30ZmvCzcbI0oYEYY2nrbpXQ_qBsJWIJA4rw>
-    <xmx:QmIda7vZi4u3Vo277ic8NppMGcEvInTIbBLwtCYolKRG_LPSxRssvA>
-    <xmx:QmIda3r0jMKR28GK4LmdTjiA1Gy5heClCiBYZ4BLuMWgSITMYOHQpQ>
-    <xmx:QmIdaykyWuJCOy4fn7BjnjQC-hG2EYIg5K8hpOnWDAoKsWapIIl7BSYo>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 12 Dec 2026 10:03:26 -0500 (EST)
-Message-ID: <7b006d3b-29eb-4bf3-8bd5-f86fae07a79f@kernel.org>
-Date: Sat, 12 Dec 2026 16:03:26 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8olPgoE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797106860; x=1828642860;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=4gcI2TQZPOgJ5N9wFSa48h5+9ggxGJDqvT8XXZ2fo88=;
+  b=Q8olPgoEZr75CqxfdVNXhUQSMGtlp6Z+xxIZ7zvQMeQqG2mwV0Oqjd5N
+   dm1GP786YFdaBCMC2Jw3LATGCZU2ZNrCj1nY98vPy46pkasj1RyWeW3GS
+   i8RBHq+jr4k5XUdLnRsmpINS5ZFA9CMn7IzetGiaVOweLWZvPInQCpRo4
+   zK7QWUMAB2NtVWaG9nofnA1EWHMiC6AxVjQphoButLvWp1DW+zRyQhRV1
+   CiL+c5ooy4ODKlJZoZqFzqHFEG38oSZAdxBZJpbHyofNpKQgfqjE7Kr62
+   jWGJKlJiNA+orrLzX9CUuKmBYLFhpW5SjWh5D8cgzWK32DWm+g+fxd8De
+   g==;
+X-CSE-ConnectionGUID: nPRxZSYfQK+ZK4ttYz3Obg==
+X-CSE-MsgGUID: Qn6xRiCHQ6qQzsaLPBhbdg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6008531"
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="6008531"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 12:20:59 -0800
+X-CSE-ConnectionGUID: iej2Mf6IQoyGWZGw5TEcFg==
+X-CSE-MsgGUID: JshYE17IRYeszyQHiLgOkg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="16086318"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa003.jf.intel.com with ESMTP; 12 Dec 2026 12:20:54 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xcTaN-00000000DbF-0aBi;
+	Sat, 12 Dec 2026 20:20:51 +0000
+Date: Sun, 13 Dec 2026 04:20:25 +0800
+From: kernel test robot <lkp@intel.com>
+To: Alice Ryhl <aliceryhl@google.com>, Tejun Heo <tj@kernel.org>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	Alice Ryhl <aliceryhl@google.com>
+Subject: Re: [PATCH v5 4/5] rust: workqueue: add creation of workqueues
+Message-ID: <20261213041004.P0uwNVqi-lkp@intel.com>
+References: <20261211-rust-workqueue-v5-4-c9f03cb01d5b@google.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -79,43 +97,56 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 1/2] drm/tyr: add GPU reset infrastructure
-To: =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
- dri-devel@lists.freedesktop.org, aliceryhl@google.com,
- daniel.almeida@collabora.com, airlied@gmail.com, simona@ffwll.ch,
- ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
- bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
- tmgross@umich.edu, boris.brezillon@collabora.com
-References: <cover.1797054767.git.work@onurozkan.dev>
- <10208302f3dc352f4132bcf040d1c0d7c637412d.1797054767.git.work@onurozkan.dev>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <10208302f3dc352f4132bcf040d1c0d7c637412d.1797054767.git.work@onurozkan.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-rust-workqueue-v5-4-c9f03cb01d5b@google.com>
 
-On 12/12/26 7:33 AM, Onur Özkan wrote:
->  pub(crate) type IoMem<'a> = kernel::io::mem::IoMem<'a, SZ_2M>;
-> @@ -70,6 +65,12 @@ pub(crate) struct TyrDrmRegistrationData<'drm> {
->      /// Parent platform device.
->      pub(crate) pdev: &'drm platform::Device<Bound>,
->  
-> +    // `ResetHandle::drop()` drains queued/running works and this must happen
-> +    // before clocks/regulators are dropped. So keep this field before them to
-> +    // ensure the correct drop order.
-> +    #[pin]
-> +    pub(crate) reset: reset::ResetHandle<'drm>,
-> +
->      /// Firmware sections.
->      #[pin]
->      #[uses('mmu: invariant)]
-> @@ -87,29 +88,12 @@ pub(crate) struct TyrDrmRegistrationData<'drm> {
->      regulators: Mutex<Regulators>,
->  
->      /// GPU MMIO register mapping.
-> -    pub(crate) iomem: IoMem<'drm>,
-> +    pub(crate) iomem: Arc<IoMem<'drm>>,
+Hi Alice,
 
-Why? ResetHandle is pinned in the same struct, please use a borrow instead.
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 292ac9b693fa0ccb541abb54c60a8507507ce364]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Alice-Ryhl/rust-workqueue-support-stack-allocated-work-items/20261211-132719
+base:   292ac9b693fa0ccb541abb54c60a8507507ce364
+patch link:    https://lore.kernel.org/r/20261211-rust-workqueue-v5-4-c9f03cb01d5b%40google.com
+patch subject: [PATCH v5 4/5] rust: workqueue: add creation of workqueues
+config: um-allmodconfig (https://download.01.org/0day-ci/archive/20261213/20261213041004.P0uwNVqi-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ec3951d8ee954f289d2f4505c1b6ea55cdd41120)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213041004.P0uwNVqi-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213041004.P0uwNVqi-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
+>> clang diag: include/linux/workqueue.h:519:76: warning: diagnostic behavior may be improved by adding the 'format(printf, 1, 4)' attribute to the declaration of 'rust_helper_alloc_workqueue' [-Wmissing-format-attribute]
+--
+   In file included from kernel/sched/rq-offsets.c:5:
+   In file included from kernel/sched/sched.h:28:
+   In file included from include/linux/cgroup_api.h:1:
+   In file included from include/linux/cgroup.h:27:
+   In file included from include/linux/kernel_stat.h:8:
+   In file included from include/linux/interrupt.h:11:
+   In file included from include/linux/hardirq.h:11:
+   In file included from arch/um/include/asm/hardirq.h:24:
+   In file included from include/linux/irq.h:20:
+   In file included from include/linux/io.h:12:
+   In file included from arch/um/include/asm/io.h:24:
+   include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
+    1209 |         return (port > MMIO_UPPER_LIMIT) ? NULL : PCI_IOBASE + port;
+         |                                                   ~~~~~~~~~~ ^
+   1 warning generated.
+   llvm-nm: error: rust/helpers/helpers.o: No such file or directory
+   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
+   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
+>> clang diag: include/linux/workqueue.h:519:76: warning: diagnostic behavior may be improved by adding the 'format(printf, 1, 4)' attribute to the declaration of 'rust_helper_alloc_workqueue' [-Wmissing-format-attribute]
+   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
