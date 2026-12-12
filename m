@@ -1,74 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797057301;
-	b=R5o3c5gK9Pfw0yN2xW8iQtf2PPIRuPfIMEjHzHDAt+eP8En90s5rZbh0FOhi46FkTdVT
-	 4y3+uiQHm9urGIcovQ2xaQBgqyFTl6obrQtVAAHrQ0RzFX2TsVhhhEXVBy+xqFZAPXlD7
-	 9cZJvjeupfS5Iec0DqhOK5I09uBT/GGAZFC0A72Yrveo83R/M6yEpykIl5T7fqrNRU4EZ
-	 5OsfB3OEcGj+pna2CwooWmrdIVz4OxvbGiJkFucVBrd9fDASZEQ/o/Yr4zMtR9k82AWXh
-	 qaX99Ur+n8TNoCgggaz4LYhGumTALhS+bpO/h5D7VRDJsoc6//XSyIzu0KhHm55QZKQ==
+	t=1797059167;
+	b=vx4zGcKGq8GlbjnI2TwPbAl7OWf4FUTTfltJxMh2HEyiPPfRpsMoEW5lPVcIoBXT8lWS
+	 WCP5JtCdfE7fQRa+afhhEyGaTX2yqJv7KEtu2Bcgc1SZMw5un1UXy7dlx6S32WCBNwMN/
+	 lC6YXACwnZsEvEjcAlWqHa7I4mWjl7QlZ2y+01mFrPeZuzk5d7717PbHYW0P3B2QlTiRr
+	 KGiffz2BdRvRLf2b2XumsH1vgbhvLAnSEyLIuJI2eMrky+ymwoJJEbG86eq34F2I5ppGq
+	 ITPUHjhtQIgGiXZ30Y/3EG2f1yRHmD6AiDn5up3SPAzhf7F0ZkFtVlba346SCc5kVkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797057301;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=78Rfet5RzLx7xpF/zKhuUVmnHlKCBU5HEIlbreBs8dk=;
-	b=g7weEBQ51gen5DeYHNaO3arTWN1xiTA5aG8b0jD+Dev9XMhOmXwyADybumnfu7ROoFHJ
-	 tgn9FRolzcmvn2z0hLuMUOS+cYDsMal1j1rQRf73Iy3KY/dv60ueeLSHcGeihho8WmMlv
-	 Q4XwGig8TrH7qDCX0L4gKkoVlb1ze5/mQWPdIvEOpV9r8DjkFPVn3fUs8SmpPA+ypCpDo
-	 j0GL0ojN+AcqL2PcmPO9M56aLaUtPQEWrao15/Q3YY8xVFIYPpWQQEuUijVyZsfLj0lEw
-	 Cn1oZYxwKltJFlqRT2hheZQcIV9x5i5GQJe5YfXKQs96pas8RmG4attvnMzGEPTLEeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797059167;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=W2VZnmecB52FBXuUaCVNC7os4WlZ0sZnSafqls8g2fc=;
+	b=RzvkJkzauEc+uOMRdmguj0LxsEPatNUcdAf8ZWBT2dyREtlW+ILKrqe5DERVqFwYTJ2e
+	 Vrnh7jdnhPG2kpzMG1YCXFzhcO7WWL8c0spNtFKCA+iTDGvC7PnYVAFTp3oev2gGYU4GM
+	 hLfLiahYEWVR2eefKhwgGDujUGYoEGOkmoDA8TSjv/RZQVtxuUYtb4+FM68h9ypKkMAXp
+	 /Zx5/ex1u6hU6K0W5qiUsCHYnB92CNd2OQEp9JlCIEjfNBTpV46cMsg88x3tQV35dYpWd
+	 IC9/J9PP8BXSo7HYatR//ahB9auPulCwoIQGFniPRn/2Hj7sY5HggRs+mzZ8PeLwCVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=onurozkan.dev;
-	spf=pass smtp.mailfrom=onurozkan.dev;
-	dkim=pass header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=ArAhr7+u;
-	arc=none smtp.remote-ip=185.70.43.170
-Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGhuP0LD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C3F606A325
-	for <rust-for-linux@vger.kernel.org>; Sat, 12 Dec 2026 06:35:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69C3F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=onurozkan.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onurozkan.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B64F1606A334;
+	Sat, 12 Dec 2026 07:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=ArAhr7+u
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onurozkan.dev;
-	s=protonmail2; t=1797057295; x=1797316495;
-	bh=78Rfet5RzLx7xpF/zKhuUVmnHlKCBU5HEIlbreBs8dk=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ArAhr7+ur9/OiZ39RvgFxoacEA/ca3LjYT/LcBwzFCb/80OQ9go9jEj7C4yY1NrPy
-	 zut+s3iex4q+0cM3Qdod0VxlEV0uUJACjGBm3uzzVPmoBr+lq/tyKjPESzpapRlKX5
-	 sr7E/TghLuRDrsMe5cYIbX0/efb2boe4+RPMv0G2JweZft4L9zlRILCbsTj4XD+D8h
-	 XH7eX2VbT7U4MLSjwwDCEW1NAlY52pgPOlaBvnQLd5ZwjK82wUlvZKtd3bqDudEsI7
-	 dOQI8u2o/jbNVxyzfj8U/BxIOyXoQkIi0dFJ7nWE6AtV5RFNaoCHlppZGv9zzBZSn3
-	 Ar8lDVwYYBZfA==
-X-Pm-Submission-Id: 4jmcB02R1lz1DDLZ
-From: =?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
-To: linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	dri-devel@lists.freedesktop.org
-Cc: dakr@kernel.org,
-	aliceryhl@google.com,
-	daniel.almeida@collabora.com,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	ojeda@kernel.org,
-	boqun@kernel.org,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	tmgross@umich.edu,
-	boris.brezillon@collabora.com,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
-Subject: [PATCH v10 2/2] drm/tyr: put iomem behind the hardware gate
-Date: Sat, 12 Dec 2026 09:33:32 +0300
-Message-ID: <3995935a37d81114201ec942819325349a53cf37.1797054767.git.work@onurozkan.dev>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <cover.1797054767.git.work@onurozkan.dev>
-References: <cover.1797054767.git.work@onurozkan.dev>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGhuP0LD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8C91F01566;
+	Sat, 12 Dec 2026 07:06:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797059167;
+	bh=W2VZnmecB52FBXuUaCVNC7os4WlZ0sZnSafqls8g2fc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OGhuP0LDEVf/bZoHvGKrkvsKQJbWvab85WQM6Kwdtaxe/SvlLR3Y8SbBssCO4Hm3/
+	 PxbJKnIS0p1Zk0fh/ua6Z3yphRAeGvCq/Z4vv8y1ZPX3Rr2GRUuNrqOB5FuIdB9eTE
+	 4EMXvTCf/wgEpA0RDll8a3W/7pYSmVL/jHbOz1yc=
+Date: Sat, 12 Dec 2026 07:44:29 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Carlos Llamas <cmllamas@google.com>, Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	linux-mm@kvack.org, rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] rust_binder: charge allocated pages to memcg
+Message-ID: <2026121206-helmet-uncrushed-fb78@gregkh>
+References: <20261016-binder-memcg-v1-0-d659b8ae088b@google.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -78,643 +67,26 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261016-binder-memcg-v1-0-d659b8ae088b@google.com>
 
-Move the iomem mapping into HwGate. Firmware and MMU borrow the gate
-from the pinned DRM registration data, while the reset worker shares
-ownership of it through Arc. Callers obtain HwAccessGuard before
-accessing iomem so the reset worker waits for ongoing accesses.
+On Fri, Oct 16, 2026 at 01:30:15PM +0000, Alice Ryhl wrote:
+> Pages allocated by the Rust Binder driver and mapped into a process's
+> VMA are currently not accounted to any memory cgroup. Add
+> `Page::alloc_page_memcg()` (using `put_page()` on drop so folios are
+> uncharged when freed), and use it to charge newly allocated binder pages
+> to the target process's `mm_struct`.
+> 
+> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+> ---
+> Alice Ryhl (2):
+>       rust: page: add Page::alloc_page_memcg()
+>       rust_binder: charge allocated pages to memcg
 
-Acquire the gate once per address-space operation and pass the guarded
-iomem reference to its helpers. This prevents nested gate acquisition
-from deadlocking with reset and keeps each operation protected throughout.
+What's the status of this, can I take it through the char-misc tree, or
+does it go through some other way?
 
-Suggested-by: Daniel Almeida <daniel.almeida@collabora.com>
-Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
-Signed-off-by: Onur Özkan <work@onurozkan.dev>
----
- drivers/gpu/drm/tyr/driver.rs            | 32 ++++----
- drivers/gpu/drm/tyr/fw.rs                | 20 ++---
- drivers/gpu/drm/tyr/mmu.rs               |  6 +-
- drivers/gpu/drm/tyr/mmu/address_space.rs | 93 ++++++++++++++----------
- drivers/gpu/drm/tyr/reset.rs             | 23 +++---
- drivers/gpu/drm/tyr/reset/hw_gate.rs     | 44 ++++++++---
- 6 files changed, 131 insertions(+), 87 deletions(-)
+thanks,
 
-diff --git a/drivers/gpu/drm/tyr/driver.rs b/drivers/gpu/drm/tyr/driver.rs
-index 4953fc4b20d2..c1784a71a9d7 100644
---- a/drivers/gpu/drm/tyr/driver.rs
-+++ b/drivers/gpu/drm/tyr/driver.rs
-@@ -78,8 +78,8 @@ pub(crate) struct TyrDrmRegistrationData<'drm> {
- 
-     /// MMU shared by the firmware and its buffer objects.
-     #[pin]
--    #[uses('iomem: invariant)]
--    mmu: Mmu<'iomem>,
-+    #[uses('hw: invariant)]
-+    mmu: Mmu<'hw>,
- 
-     #[pin]
-     clks: Mutex<Clocks>,
-@@ -87,8 +87,8 @@ pub(crate) struct TyrDrmRegistrationData<'drm> {
-     #[pin]
-     regulators: Mutex<Regulators>,
- 
--    /// GPU MMIO register mapping.
--    pub(crate) iomem: Arc<IoMem<'drm>>,
-+    /// Shared gate that coordinates hardware access with GPU reset.
-+    hw: Arc<reset::HwGate<'drm>>,
- 
-     /// GPU information read from hardware during probe.
-     pub(crate) gpu_info: GpuInfo,
-@@ -122,12 +122,18 @@ fn probe<'bound>(
- 
-             let request = pdev.io_request_by_index(0).ok_or(ENODEV)?;
- 
--            let iomem = Arc::new(request.iomap_sized::<SZ_2M>()?, GFP_KERNEL)?;
-+            let hw = Arc::pin_init(
-+                reset::HwGate::new(request.iomap_sized::<SZ_2M>()?),
-+                GFP_KERNEL,
-+            )?;
- 
--            reset::run_reset(pdev.as_ref(), &iomem)?;
--
--            let gpu_info = GpuInfo::new(&iomem);
--            gpu_info.log(pdev.as_ref());
-+            let gpu_info = {
-+                let hw_guard = hw.access();
-+                reset::run_reset(pdev.as_ref(), hw_guard.iomem())?;
-+                let gpu_info = GpuInfo::new(hw_guard.iomem());
-+                gpu_info.log(pdev.as_ref());
-+                gpu_info
-+            };
- 
-             let pa_bits = MMU_FEATURES::from_raw(gpu_info.mmu_features)
-                 .pa_bits()
-@@ -147,15 +153,15 @@ fn probe<'bound>(
-                     pdev.as_ref(),
-                     unreg_dev,
-                     try_pin_init!(TyrDrmRegistrationData {
--                        iomem,
-+                        hw,
-                         gpu_info,
--                        mmu <- Mmu::new(pdev.as_ref(), iomem, gpu_info),
--                        fw <- Firmware::new(pdev.as_ref(), iomem, &ddev, mmu.get_ref(), gpu_info),
-+                        mmu <- Mmu::new(pdev.as_ref(), hw, gpu_info),
-+                        fw <- Firmware::new(pdev.as_ref(), hw, &ddev, mmu.get_ref(), gpu_info),
-                         _: { fw.boot()?; },
-                         pdev,
-                         // SAFETY: The registration is owned by platform driver data,
-                         // so reset work is drained before borrowed data expires.
--                        reset <- reset::ResetHandle::new(pdev, iomem.as_arc_borrow()),
-+                        reset <- reset::ResetHandle::new(pdev, hw.clone()),
-                         clks <- new_mutex!(Clocks {
-                             _core: core_clk,
-                             _stacks: stacks_clk,
-diff --git a/drivers/gpu/drm/tyr/fw.rs b/drivers/gpu/drm/tyr/fw.rs
-index 19607c50d595..8e22a27af6f2 100644
---- a/drivers/gpu/drm/tyr/fw.rs
-+++ b/drivers/gpu/drm/tyr/fw.rs
-@@ -37,10 +37,7 @@
- };
- 
- use crate::{
--    driver::{
--        IoMem,
--        TyrDrmDevice, //
--    },
-+    driver::TyrDrmDevice,
-     fw::parser::{
-         FwParser,
-         ParsedSection, //
-@@ -66,6 +63,7 @@
-             JOB_IRQ_RAWSTAT, //
-         }, //
-     },
-+    reset::HwGate,
-     vm::Vm, //
- };
- 
-@@ -150,8 +148,8 @@ pub(crate) struct Firmware<'mmu>
- where
-     exists<'res>: 'mmu,
- {
--    /// Iomem need to access registers.
--    iomem: &'mmu IoMem<'mmu>,
-+    /// Shared gate that coordinates hardware access with GPU reset.
-+    hw: &'mmu HwGate<'mmu>,
- 
-     /// List of firmware sections.
-     #[uses('res: invariant)]
-@@ -223,13 +221,13 @@ fn load(
-     /// Load firmware and map sections into MCU VM.
-     pub(crate) fn new<'a, 'res>(
-         dev: &'res Device<Bound>,
--        iomem: &'mmu IoMem<'mmu>,
-+        hw: &'mmu HwGate<'mmu>,
-         ddev: &'a TyrDrmDevice,
-         mmu: &'mmu Mmu<'res>,
-         gpu_info: &'a GpuInfo,
-     ) -> impl PinInit<Self, Error> + use<'a, 'mmu, 'res> {
-         try_pin_init!(Self {
--            iomem,
-+            hw,
-             vm <- Vm::new(dev, ddev, mmu, gpu_info),
-             sections: {
-                 let vm = vm.get_ref();
-@@ -273,7 +271,8 @@ pub(crate) fn new<'a, 'res>(
-     }
- 
-     pub(crate) fn boot(&self) -> Result {
--        let io = self.iomem;
-+        let hw_guard = self.hw.access();
-+        let io = hw_guard.iomem();
- 
-         // Discard any stale global interrupt.
-         io.write_reg(JOB_IRQ_CLEAR::zeroed().with_glb(true));
-@@ -303,7 +302,8 @@ pub(crate) fn boot(&self) -> Result {
-     }
- 
-     fn stop(&self) -> Result {
--        let io = self.iomem;
-+        let hw_guard = self.hw.access();
-+        let io = hw_guard.iomem();
-         io.write_reg(MCU_CONTROL::zeroed().with_req(McuControlMode::Disable));
- 
-         if let Err(e) = poll::read_poll_timeout(
-diff --git a/drivers/gpu/drm/tyr/mmu.rs b/drivers/gpu/drm/tyr/mmu.rs
-index 03c2df8f33e2..d6b0845f47c3 100644
---- a/drivers/gpu/drm/tyr/mmu.rs
-+++ b/drivers/gpu/drm/tyr/mmu.rs
-@@ -27,7 +27,6 @@
- };
- 
- use crate::{
--    driver::IoMem,
-     gpu::GpuInfo,
-     mmu::address_space::{
-         AddressSpaceManager,
-@@ -37,6 +36,7 @@
-         gpu_control::AS_PRESENT,
-         MAX_AS, //
-     },
-+    reset::HwGate,
-     slot::SlotManager, //
- };
- 
-@@ -56,7 +56,7 @@ impl<'res> Mmu<'res> {
-     /// Create an MMU component for this device.
-     pub(crate) fn new(
-         dev: &'res Device<Bound>,
--        iomem: &'res IoMem<'res>,
-+        hw: &'res HwGate<'res>,
-         gpu_info: &GpuInfo,
-     ) -> impl PinInit<Self, Error> + 'res {
-         let present = AS_PRESENT::from_raw(gpu_info.as_present).present().get();
-@@ -64,7 +64,7 @@ pub(crate) fn new(
-             as_manager <- {
-                 let slot_count = present.count_ones().try_into()?;
- 
--                let address_space_manager = AddressSpaceManager::new(dev, iomem, present)?;
-+                let address_space_manager = AddressSpaceManager::new(dev, hw, present)?;
-                 let as_slot_manager =
-                     SlotManager::new(address_space_manager, slot_count).inspect_err(|e| {
-                         dev_err!(
-diff --git a/drivers/gpu/drm/tyr/mmu/address_space.rs b/drivers/gpu/drm/tyr/mmu/address_space.rs
-index 6b6888049564..2c59860e71c8 100644
---- a/drivers/gpu/drm/tyr/mmu/address_space.rs
-+++ b/drivers/gpu/drm/tyr/mmu/address_space.rs
-@@ -50,6 +50,7 @@
-         split_u64,
-         MAX_AS, //
-     },
-+    reset::HwGate,
-     slot::{
-         LockedSeat,
-         Seat,
-@@ -148,12 +149,16 @@ fn as_config(&self) -> Result<AddressSpaceConfig> {
- 
- /// Coordinates all hardware-level address space operations through MMIO register
- /// operations including enabling, disabling, flushing, and updating address spaces.
-+///
-+/// Each hardware operation acquires the hardware-access gate once and passes the
-+/// guarded MMIO reference to its helpers. Helpers must not re-enter the gate while
-+/// an operation holds an SRCU read-side guard.
- pub(crate) struct AddressSpaceManager<'a> {
-     /// Parent device used for logging.
-     dev: &'a Device<Bound>,
- 
--    /// Memory-mapped I/O region for GPU register access.
--    iomem: &'a IoMem<'a>,
-+    /// Shared gate that coordinates hardware access with GPU reset.
-+    hw: &'a HwGate<'a>,
- 
-     /// Bitmask of present address space slots from GPU_AS_PRESENT register.
-     as_present: u32,
-@@ -162,11 +167,11 @@ pub(crate) struct AddressSpaceManager<'a> {
- impl<'a> AddressSpaceManager<'a> {
-     /// Creates a new address space manager.
-     ///
--    /// Initializes the manager with references to the platform device and
--    /// I/O memory region, along with the bitmask of available AS slots.
-+    /// Initializes the manager with the device, hardware-access gate and bitmask
-+    /// of available AS slots.
-     pub(super) fn new(
-         dev: &'a Device<Bound>,
--        iomem: &'a IoMem<'a>,
-+        hw: &'a HwGate<'a>,
-         as_present: u32,
-     ) -> Result<AddressSpaceManager<'a>> {
-         if as_present.trailing_ones() != as_present.count_ones() {
-@@ -179,7 +184,7 @@ pub(super) fn new(
-         }
-         Ok(Self {
-             dev,
--            iomem,
-+            hw,
-             as_present,
-         })
-     }
-@@ -216,8 +221,7 @@ fn validate_as_slot(&self, as_nr: usize) -> Result {
-     /// Waits for an AS slot to become ready (not active).
-     ///
-     /// Returns an error if polling times out after 10ms or if register access fails.
--    fn as_wait_ready(&self, as_nr: usize) -> Result {
--        let io = self.iomem;
-+    fn as_wait_ready(&self, io: &IoMem<'_>, as_nr: usize) -> Result {
-         let op = || {
-             let status_reg = STATUS::try_at(as_nr).ok_or(EINVAL)?;
-             Ok(io.read(status_reg))
-@@ -231,9 +235,8 @@ fn as_wait_ready(&self, as_nr: usize) -> Result {
-     /// Sends a command to an AS slot.
-     ///
-     /// Returns an error if waiting for ready times out or if register write fails.
--    fn as_send_cmd(&mut self, as_nr: usize, cmd: MmuCommand) -> Result {
--        self.as_wait_ready(as_nr)?;
--        let io = self.iomem;
-+    fn as_send_cmd(&mut self, io: &IoMem<'_>, as_nr: usize, cmd: MmuCommand) -> Result {
-+        self.as_wait_ready(io, as_nr)?;
-         let command_reg = COMMAND::try_at(as_nr).ok_or(EINVAL)?;
-         io.write(command_reg, COMMAND::zeroed().with_command(cmd));
-         Ok(())
-@@ -242,20 +245,23 @@ fn as_send_cmd(&mut self, as_nr: usize, cmd: MmuCommand) -> Result {
-     /// Sends a command to an AS slot and waits for completion.
-     ///
-     /// Returns an error if sending the command fails or if waiting for completion times out.
--    fn as_send_cmd_and_wait(&mut self, as_nr: usize, cmd: MmuCommand) -> Result {
--        self.as_send_cmd(as_nr, cmd)?;
--        self.as_wait_ready(as_nr)?;
-+    fn as_send_cmd_and_wait(&mut self, io: &IoMem<'_>, as_nr: usize, cmd: MmuCommand) -> Result {
-+        self.as_send_cmd(io, as_nr, cmd)?;
-+        self.as_wait_ready(io, as_nr)?;
-         Ok(())
-     }
- 
-     /// Enables an AS slot with the provided configuration.
-     ///
-     /// Returns an error if the slot is invalid or if register writes/commands fail.
--    fn as_enable(&mut self, as_nr: usize, as_config: &AddressSpaceConfig) -> Result {
-+    fn as_enable(
-+        &mut self,
-+        io: &IoMem<'_>,
-+        as_nr: usize,
-+        as_config: &AddressSpaceConfig,
-+    ) -> Result {
-         self.validate_as_slot(as_nr)?;
- 
--        let io = self.iomem;
--
-         let (transtab_lo, transtab_hi) = split_u64(as_config.transtab);
-         io.write(
-             TRANSTAB_LO::try_at(as_nr).ok_or(EINVAL)?,
-@@ -286,7 +292,7 @@ fn as_enable(&mut self, as_nr: usize, as_config: &AddressSpaceConfig) -> Result
-             MEMATTR_HI::from_raw(memattr_hi),
-         );
- 
--        self.as_send_cmd_and_wait(as_nr, MmuCommand::Update)?;
-+        self.as_send_cmd_and_wait(io, as_nr, MmuCommand::Update)?;
- 
-         Ok(())
-     }
-@@ -294,13 +300,11 @@ fn as_enable(&mut self, as_nr: usize, as_config: &AddressSpaceConfig) -> Result
-     /// Disables an AS slot and clears its configuration.
-     ///
-     /// Returns an error if the slot is invalid or if register writes/commands fail.
--    fn as_disable(&mut self, as_nr: usize) -> Result {
-+    fn as_disable(&mut self, io: &IoMem<'_>, as_nr: usize) -> Result {
-         self.validate_as_slot(as_nr)?;
- 
-         // Flush AS before disabling
--        self.as_send_cmd_and_wait(as_nr, MmuCommand::FlushMem)?;
--
--        let io = self.iomem;
-+        self.as_send_cmd_and_wait(io, as_nr, MmuCommand::FlushMem)?;
- 
-         io.write(
-             TRANSTAB_LO::try_at(as_nr).ok_or(EINVAL)?,
-@@ -334,7 +338,7 @@ fn as_disable(&mut self, as_nr: usize) -> Result {
-             TRANSCFG_HI::from_raw(transcfg_hi),
-         );
- 
--        self.as_send_cmd_and_wait(as_nr, MmuCommand::Update)?;
-+        self.as_send_cmd_and_wait(io, as_nr, MmuCommand::Update)?;
- 
-         Ok(())
-     }
-@@ -346,7 +350,7 @@ fn as_disable(&mut self, as_nr: usize) -> Result {
-     /// power-of-two region aligned to its size.
-     ///
-     /// Returns an error if the slot is invalid or if register writes/commands fail.
--    fn as_start_update(&mut self, as_nr: usize, region: &Range<u64>) -> Result {
-+    fn as_start_update(&mut self, io: &IoMem<'_>, as_nr: usize, region: &Range<u64>) -> Result {
-         self.validate_as_slot(as_nr)?;
- 
-         // Avoid both an empty range and an inverted range.
-@@ -396,8 +400,6 @@ fn as_start_update(&mut self, as_nr: usize, region: &Range<u64>) -> Result {
-         // because log2(32 KiB) = 15.
-         let lockaddr_size = lock_region_log2 - 1;
- 
--        let io = self.iomem;
--
-         // The LOCKADDR base field stores address bits 63:12, so remove the low 12 bits
-         // before passing this value to the register macro helper.
-         // These bits are guaranteed to be zero anyway because of the minimum
-@@ -418,24 +420,24 @@ fn as_start_update(&mut self, as_nr: usize, region: &Range<u64>) -> Result {
-             LOCKADDR_HI::from_raw(lockaddr_hi),
-         );
- 
--        self.as_send_cmd_and_wait(as_nr, MmuCommand::Lock)
-+        self.as_send_cmd_and_wait(io, as_nr, MmuCommand::Lock)
-     }
- 
-     /// Completes an atomic translation table update.
-     ///
-     /// Returns an error if the slot is invalid or if the flush command fails.
--    fn as_end_update(&mut self, as_nr: usize) -> Result {
-+    fn as_end_update(&mut self, io: &IoMem<'_>, as_nr: usize) -> Result {
-         self.validate_as_slot(as_nr)?;
--        self.as_send_cmd_and_wait(as_nr, MmuCommand::FlushPt)?;
-+        self.as_send_cmd_and_wait(io, as_nr, MmuCommand::FlushPt)?;
-         Ok(())
-     }
- 
-     /// Flushes the translation table cache for an AS slot.
-     ///
-     /// Returns an error if the slot is invalid or if the flush command fails.
--    fn as_flush(&mut self, as_nr: usize) -> Result {
-+    fn as_flush(&mut self, io: &IoMem<'_>, as_nr: usize) -> Result {
-         self.validate_as_slot(as_nr)?;
--        self.as_send_cmd_and_wait(as_nr, MmuCommand::FlushPt)
-+        self.as_send_cmd_and_wait(io, as_nr, MmuCommand::FlushPt)
-     }
- }
- 
-@@ -450,13 +452,16 @@ fn seat(slot_data: &Self::SlotData) -> &LockedSeat<Self, MAX_AS> {
-     /// Activates a VM in a hardware slot.
-     fn activate(&mut self, slot_idx: usize, slot_data: &Self::SlotData) -> Result {
-         let as_config = slot_data.as_config()?;
--        self.as_enable(slot_idx, &as_config)
-+        let hw_guard = self.hw.access();
-+        self.as_enable(hw_guard.iomem(), slot_idx, &as_config)
-     }
- 
-     /// Evicts a VM from a hardware slot.
-     fn evict(&mut self, slot_idx: usize, _slot_data: &Self::SlotData) -> Result {
--        self.as_flush(slot_idx)?;
--        self.as_disable(slot_idx)?;
-+        let hw_guard = self.hw.access();
-+        let io = hw_guard.iomem();
-+        self.as_flush(io, slot_idx)?;
-+        self.as_disable(io, slot_idx)?;
-         Ok(())
-     }
- }
-@@ -470,7 +475,10 @@ pub(super) fn start_vm_update(
-     ) -> Result {
-         let seat = vm_as_data.as_seat.access(self);
-         match seat.slot() {
--            Some(slot) => self.as_start_update(slot, region),
-+            Some(slot) => {
-+                let hw_guard = self.hw.access();
-+                self.as_start_update(hw_guard.iomem(), slot, region)
-+            }
-             _ => Ok(()),
-         }
-     }
-@@ -496,7 +504,10 @@ pub(super) fn extend_vm_update(
- 
-         let seat = vm_as_data.as_seat.access(self);
-         match seat.slot() {
--            Some(slot) => self.as_start_update(slot, region),
-+            Some(slot) => {
-+                let hw_guard = self.hw.access();
-+                self.as_start_update(hw_guard.iomem(), slot, region)
-+            }
-             _ => Ok(()),
-         }
-     }
-@@ -505,7 +516,10 @@ pub(super) fn extend_vm_update(
-     pub(super) fn end_vm_update(&mut self, vm_as_data: &VmAsData<'res>) -> Result {
-         let seat = vm_as_data.as_seat.access(self);
-         match seat.slot() {
--            Some(slot) => self.as_end_update(slot),
-+            Some(slot) => {
-+                let hw_guard = self.hw.access();
-+                self.as_end_update(hw_guard.iomem(), slot)
-+            }
-             _ => Ok(()),
-         }
-     }
-@@ -514,7 +528,10 @@ pub(super) fn end_vm_update(&mut self, vm_as_data: &VmAsData<'res>) -> Result {
-     pub(super) fn flush_vm(&mut self, vm_as_data: &VmAsData<'res>) -> Result {
-         let seat = vm_as_data.as_seat.access(self);
-         match seat.slot() {
--            Some(slot) => self.as_flush(slot),
-+            Some(slot) => {
-+                let hw_guard = self.hw.access();
-+                self.as_flush(hw_guard.iomem(), slot)
-+            }
-             _ => Ok(()),
-         }
-     }
-diff --git a/drivers/gpu/drm/tyr/reset.rs b/drivers/gpu/drm/tyr/reset.rs
-index 98f091d68769..cc81ef81584f 100644
---- a/drivers/gpu/drm/tyr/reset.rs
-+++ b/drivers/gpu/drm/tyr/reset.rs
-@@ -21,7 +21,7 @@
- 
- mod hw_gate;
- 
--use hw_gate::HwGate;
-+pub(crate) use hw_gate::HwGate;
- 
- use kernel::{
-     device::{
-@@ -41,8 +41,7 @@
-             Full,
-             Release, //
-         },
--        Arc,
--        ArcBorrow, //
-+        Arc, //
-     },
-     time,
-     workqueue::{
-@@ -84,13 +83,10 @@ unsafe impl AtomicType for ResetState {
- struct Controller<'ctrl> {
-     /// Parent platform device.
-     pdev: &'ctrl platform::Device<Bound>,
--    /// Mapped register space needed for reset operations.
--    iomem: Arc<IoMem<'ctrl>>,
-     /// State shared by reset schedulers and the worker.
-     state: Atomic<ResetState>,
--    /// Drains reset-sensitive hardware accesses before a reset.
--    #[pin]
--    hw: HwGate,
-+    /// Shared gate that coordinates hardware access with GPU reset.
-+    hw: Arc<HwGate<'ctrl>>,
- }
- 
- impl<'ctrl> ScopedWorkItem for Controller<'ctrl> {
-@@ -103,13 +99,12 @@ impl<'ctrl> Controller<'ctrl> {
-     /// Creates a reset controller.
-     fn new(
-         pdev: &'ctrl platform::Device<Bound>,
--        iomem: Arc<IoMem<'ctrl>>,
-+        hw: Arc<HwGate<'ctrl>>,
-     ) -> impl PinInit<Self, Error> {
-         try_pin_init!(Self {
-             pdev,
--            iomem,
-             state: Atomic::new(ResetState::Idle),
--            hw <- HwGate::new(),
-+            hw,
-         })
-     }
- 
-@@ -137,7 +132,7 @@ fn reset_work(&self) {
-         dev_dbg!(self.pdev, "Starting GPU reset.\n");
- 
-         let reset_guard = self.hw.close();
--        let reset_result = run_reset(self.pdev.as_ref(), &self.iomem);
-+        let reset_result = run_reset(self.pdev.as_ref(), reset_guard.iomem());
-         let _ = self.try_transition(ResetState::InProgress, ResetState::Idle);
-         drop(reset_guard);
- 
-@@ -173,9 +168,9 @@ impl<'reset> ResetHandle<'reset> {
-     /// running [`Drop`], since it owns work that may borrow from `'reset`.
-     pub(crate) unsafe fn new(
-         pdev: &'reset platform::Device<Bound>,
--        iomem: ArcBorrow<'_, IoMem<'reset>>,
-+        hw: Arc<HwGate<'reset>>,
-     ) -> impl PinInit<Self, Error> {
--        let controller = Controller::new(pdev, iomem.into());
-+        let controller = Controller::new(pdev, hw);
- 
-         try_pin_init!(Self {
-             wq: Queue::new_ordered().build(c"tyr-reset-wq")?,
-diff --git a/drivers/gpu/drm/tyr/reset/hw_gate.rs b/drivers/gpu/drm/tyr/reset/hw_gate.rs
-index 54754f9fc05f..201f8c953078 100644
---- a/drivers/gpu/drm/tyr/reset/hw_gate.rs
-+++ b/drivers/gpu/drm/tyr/reset/hw_gate.rs
-@@ -18,9 +18,13 @@
-     },
- };
- 
-+use crate::driver::IoMem;
-+
- /// Synchronizes GPU hardware access with reset.
- #[pin_data]
--pub(super) struct HwGate {
-+pub(crate) struct HwGate<'hw> {
-+    /// GPU MMIO register mapping.
-+    iomem: IoMem<'hw>,
-     /// Admits readers and is held exclusively while the reset worker owns the
-     /// hardware.
-     #[pin]
-@@ -30,30 +34,37 @@ pub(super) struct HwGate {
-     srcu: Srcu,
- }
- 
--impl HwGate {
-+impl<'hw> HwGate<'hw> {
-     /// Creates an open hardware-access gate.
--    pub(super) fn new() -> impl PinInit<Self, Error> {
-+    pub(crate) fn new(iomem: IoMem<'hw>) -> impl PinInit<Self, Error> {
-         try_pin_init!(Self {
-+            iomem,
-             gate_lock <- new_mutex!(()),
-             srcu <- kernel::new_srcu!(),
-         })
-     }
- 
-     /// Enters a reset-sensitive hardware-access section.
--    #[expect(dead_code)]
--    fn access(&self) -> HwAccessGuard<'_> {
-+    ///
-+    /// This gate is not reentrant. Acquire it once for the whole hardware operation
-+    /// and pass the guard's MMIO reference to helpers. Re-entering while holding a
-+    /// guard can deadlock with a reset holding `gate_lock` while draining readers.
-+    pub(crate) fn access(&self) -> HwAccessGuard<'_, 'hw> {
-         let gate_lock = self.gate_lock.lock();
-         let srcu = self.srcu.read_lock();
-         drop(gate_lock);
- 
--        HwAccessGuard { _srcu: srcu }
-+        HwAccessGuard {
-+            gate: self,
-+            _srcu: srcu,
-+        }
-     }
- 
-     /// Stops new readers and drains admitted readers for the reset worker.
-     ///
-     /// Callers must serialize write-side access. The reset controller's state
-     /// machine provides that serialization.
--    pub(super) fn close(&self) -> HwClosedGuard<'_> {
-+    pub(super) fn close(&self) -> HwClosedGuard<'_, 'hw> {
-         let gate_lock = self.gate_lock.lock();
- 
-         // Holding `gate_lock` prevents new readers from entering SRCU. Readers
-@@ -61,6 +72,7 @@ pub(super) fn close(&self) -> HwClosedGuard<'_> {
-         self.srcu.synchronize();
- 
-         HwClosedGuard {
-+            gate: self,
-             _gate_lock: gate_lock,
-         }
-     }
-@@ -68,13 +80,27 @@ pub(super) fn close(&self) -> HwClosedGuard<'_> {
- 
- /// Shared hardware access that blocks reset until dropped.
- #[must_use = "the gate is released when the guard is dropped"]
--struct HwAccessGuard<'a> {
-+pub(crate) struct HwAccessGuard<'a, 'hw> {
-+    gate: &'a HwGate<'hw>,
-     _srcu: srcu::Guard<'a>,
- }
- 
-+impl<'a, 'hw> HwAccessGuard<'a, 'hw> {
-+    pub(crate) fn iomem(&self) -> &IoMem<'hw> {
-+        &self.gate.iomem
-+    }
-+}
-+
- /// Exclusive hardware access for the reset worker that blocks new hardware
- /// accesses until dropped.
- #[must_use = "the gate stays closed until the guard is dropped"]
--pub(super) struct HwClosedGuard<'a> {
-+pub(super) struct HwClosedGuard<'a, 'hw> {
-+    gate: &'a HwGate<'hw>,
-     _gate_lock: MutexGuard<'a, ()>,
- }
-+
-+impl<'a, 'hw> HwClosedGuard<'a, 'hw> {
-+    pub(super) fn iomem(&self) -> &IoMem<'hw> {
-+        &self.gate.iomem
-+    }
-+}
--- 
-2.51.2
-
+greg k-h
