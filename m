@@ -1,93 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.73.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797106861;
-	b=mmzxRH/U0gj5U60ef6jFWQXPL1FkyvNXos0E12QHBqO5UjXquLPlrWoP3fklcX6VCypw
-	 Fye+ZHL+aTUes7KwPybB5W7Lh+69m6axiHcR/ew0LdzkFcCsQCq0h0zPTM7Ohw56KpA5S
-	 O7RZW3XMI2y3e8VHoBLYPdHiHiGX7OzhuPfDWjc+bdNLEBmki9I4dUYOSIFyAk4uPhztf
-	 9qbry9JOQu35rTDI6JRKbPRFc12n8Cw3N1fzn3QNdLUD8dm0JtpZ8cB4H5z2HA+qYS9GY
-	 u/YjS49NdGRc/6AQnWeBC53BsdauBKf0ztBNEGx0dM6niQaeEmujFO44cTNhVTxmo1g==
+	t=1797117630;
+	b=Qkc6AVnnG6ShKpaUG946YyUkAkqdsooYisWW/TPbMV/2GLZmMxDx5zpg6oJGAHXjW74m
+	 iwB0FNDEjinDsclwKGRnVK1VG7dZduSLPhYhnJaqrk9tuU6T60WVIJbEvvR2WKJvD1Cdo
+	 mvu4FLwaWlouU0R+EP+T04RliVrUbv1ySLtaGjOnjeDArs/2qqkZgk8pL4xDlP4RPZd5c
+	 OI3YFFVj7hcV99GID0/PtJHtPyxUuILL20ZwZAt7x5I1sUlMAFBhuL/oC1ZdNNOJdl3nR
+	 lf626mYjMn8Fet9wLqyfHXQDST9qzkUVmlY6gbVWFCiRCmbozkkM7g1jz3TJrJpeG3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797106861;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=4gcI2TQZPOgJ5N9wFSa48h5+9ggxGJDqvT8XXZ2fo88=;
-	b=piMVE7tNnTey/D/c+Lx3sD+OUiIF+QBU6cWp87u2iXCGSwBm3SBMGad/FJlpFikIhlmH
-	 v1RvSsqMv+sJmg3MtzOEUf65DjccZprOjs2Tl0Ftm4OQwWOnkg1rh976oIJY9xKsfSz+N
-	 fmwHGLdrI/i849V9tjM/1b7fQApEwYTi+pv7ZWi86xSTVlU+sV1o/ojv8NbYcFnT4b4Et
-	 Rs2FQUiu6kb+Tbg8MPnkGxRs67CkXbhE17AFTKSD2Qj5OqwJGEzgtflpCR8XQK49PVgqR
-	 cKE0hk6tOqC520BgbtFf8Y6BaWFLbcOmWeF2OGYCjRXA2M10jwNy1NVSj8iBqcxp2ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797117630;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Info:X-JNJ;
+	bh=WdiEd27BGSQdYl4sCxSnYD2ofVzugOhBVOt4sflJ6xw=;
+	b=lFnkg+DVIxIR3V1Ht1nq/xkzZFA3e2gvWXNvvtbmMLGrCOqBGp1g9XGq4VD9xINOUzVs
+	 3i01RFz4N9vCEayUMo30oShrMWOfoDseEft7kKmiTR+dcQa2unNt0XS5e0UGWlz5TqgBl
+	 jDkoziaMNOlYOSLO4FWQabcGxj1d1RmflM2KovNibRimGSf61NmJdTLjTDm5Aypt+ZXVX
+	 Yar0EvF/VYe9Pd+/GMOYW79NAoQnhKNa6GohM6KfjEz7z5e5kd5Xx7E90mTZXTUxpsqde
+	 NFX/jWlsgZhBysHfu0iCwEjQ1s3MTgCaR5NH+XwXjzT8vrlukp+gBZsqDNtFc6pPAbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8olPgoE;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=FDa2SXgC;
+	arc=none smtp.remote-ip=57.103.73.187
+Received: from outbound.ms.icloud.com (ms-2001f-snip4-6.eps.apple.com [57.103.73.187])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E106E606A31D;
-	Sat, 12 Dec 2026 20:20:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E106E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F95606A31D
+	for <rust-for-linux@vger.kernel.org>; Sat, 12 Dec 2026 23:20:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16F95606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8olPgoE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797106860; x=1828642860;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=4gcI2TQZPOgJ5N9wFSa48h5+9ggxGJDqvT8XXZ2fo88=;
-  b=Q8olPgoEZr75CqxfdVNXhUQSMGtlp6Z+xxIZ7zvQMeQqG2mwV0Oqjd5N
-   dm1GP786YFdaBCMC2Jw3LATGCZU2ZNrCj1nY98vPy46pkasj1RyWeW3GS
-   i8RBHq+jr4k5XUdLnRsmpINS5ZFA9CMn7IzetGiaVOweLWZvPInQCpRo4
-   zK7QWUMAB2NtVWaG9nofnA1EWHMiC6AxVjQphoButLvWp1DW+zRyQhRV1
-   CiL+c5ooy4ODKlJZoZqFzqHFEG38oSZAdxBZJpbHyofNpKQgfqjE7Kr62
-   jWGJKlJiNA+orrLzX9CUuKmBYLFhpW5SjWh5D8cgzWK32DWm+g+fxd8De
-   g==;
-X-CSE-ConnectionGUID: nPRxZSYfQK+ZK4ttYz3Obg==
-X-CSE-MsgGUID: Qn6xRiCHQ6qQzsaLPBhbdg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6008531"
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6008531"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 12:20:59 -0800
-X-CSE-ConnectionGUID: iej2Mf6IQoyGWZGw5TEcFg==
-X-CSE-MsgGUID: JshYE17IRYeszyQHiLgOkg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="16086318"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa003.jf.intel.com with ESMTP; 12 Dec 2026 12:20:54 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcTaN-00000000DbF-0aBi;
-	Sat, 12 Dec 2026 20:20:51 +0000
-Date: Sun, 13 Dec 2026 04:20:25 +0800
-From: kernel test robot <lkp@intel.com>
-To: Alice Ryhl <aliceryhl@google.com>, Tejun Heo <tj@kernel.org>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=FDa2SXgC
+Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-3a-100-percent-9 (Postfix) with ESMTPS id 863E818000BB;
+	Sat, 12 Dec 2026 23:20:27 +0000 (UTC)
+X-ICL-RepId: 01a26c8e-cc5c-74aa-b4e5-52715d8d686a
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797117629; x=1828653629; bh=WdiEd27BGSQdYl4sCxSnYD2ofVzugOhBVOt4sflJ6xw=; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme; b=FDa2SXgCJbgsMnZMzTG4x75jZ/Adn7awcxqdyCml9l9V2FTYf33ioXUe8PHID/siUQ+O8TxY23UyhJfkojlfTr5fafVLOV4pXrrC1aNVNELRASEsBGgllbQQGX+830WMsyKDYVnXstJRTolx7wlymbwYCDfLI/o3hS7q2qPbvdCA8vhwL3vEdAAskJoTVTDs2/TAw6Lz1zu8t1rMwViMSzgIBzX2MMLUu8KDhEa3720GRcPB1CNBBcxy55GhHpE4LMq/StcvbYrlUgiBGIq+kyHQfav/tiR4Dd22mYc8MmJkXo+lUXT9mMvPXzjKGylGwwIx4MFhnZHYJggcnthlhQ==
+Received: from ai-dev.bdlab.lan (unknown [17.156.208.39])
+	by p00-icloudmta-asmtp-us-west-3a-100-percent-9 (Postfix) with ESMTPSA id CC7E018000B2;
+	Sat, 12 Dec 2026 23:20:23 +0000 (UTC)
+From: Antonio Cotos <Antoniocfa@icloud.com>
+To: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
 	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
 	Benno Lossin <lossin@kernel.org>,
 	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
 	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
 	Daniel Almeida <daniel.almeida@collabora.com>,
 	Tamir Duberstein <tamird@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	Alice Ryhl <aliceryhl@google.com>
-Subject: Re: [PATCH v5 4/5] rust: workqueue: add creation of workqueues
-Message-ID: <20261213041004.P0uwNVqi-lkp@intel.com>
-References: <20261211-rust-workqueue-v5-4-c9f03cb01d5b@google.com>
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	linux-kbuild@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	Antonio Cotos <acf981@protonmail.com>
+Subject: [PATCH] kbuild: install-extmod-build: Package Rust artifacts for external modules
+Date: Sun, 13 Dec 2026 00:19:41 +0100
+Message-ID: <20261212231949.2158807-1-Antoniocfa@icloud.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -97,56 +75,125 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-rust-workqueue-v5-4-c9f03cb01d5b@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: Heu5K2z0DoTnfWhWa30cEFhw_KidDIrg
+X-Proofpoint-GUID: Heu5K2z0DoTnfWhWa30cEFhw_KidDIrg
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA5MyBTYWx0ZWRfXy3gylFCoN6Zk
+ SNHHY5iCPDVp1TbsWcjbQjf+zxJRv7uFt3w6S3HIx2XGjEka0qYbr13Vc45UlJbwURMj5aDPoVz
+ suX3tVGA8OqIH4hYc6ODNNoB5/+N1teio6it1uwLW3iyvjgR4CtzT1VvyQ3FbLvbnUd7ySwkzvg
+ yd+q6Qtkz9vum/4lKYI2x8AWkoL4p2i3okwtF7LcnYnDHbY9So+0AudZsjrPYo6hFe5f1XH54Sg
+ l+pfBVt3abYrM5rJUh2hvgjWI757QT49TzaEmZl0GaxtHaPl8sNxKUzABVIvo9XcjhdIdKAavG6
+ vc9aSpWn0sIu040xmkEqrqSyB/XbBt7eyp7lbV57n+igqMuTrexKLOccAOJpg4=
+X-Authority-Info-Out: v=2.4 cv=U/UHnuru c=1 sm=1 tr=0 ts=6b1dd6bc
+ cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
+ a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=7XKNFe_TyQsA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=kibvr5HLtuNvmma_iept:22 a=umCF9qffkTw3Y9rqVfUS:22 a=sfOm8-O8AAAA:8
+ a=qz0HHPHZrJQrTVOwCMUA:9 a=QEXdDO2ut3YA:10 a=TvTJqdcANYtsRzA46cdi:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA5MyBTYWx0ZWRfX8uSppoL2RW6Q
+ q3zft5Fbwb2YqUbGRciD7s9gRuOZMkNNDFSdJKf+WyeiornsXguckWcMYY1WprPzyhj2CBYrcEu
+ R/+vTtlz02QNlxbUZmS5LHBPpRnaIZ4=
+X-JNJ: AAAAAAABO4D8eSwS3N75Om3LViASy0dMOWQJ81o7KZLy2yZ1sTelr6DPUI7ptC6OqlNoAj
+ cmCx2Horw92Sj3i5/zyRHpDLVF76TORdeNVZIQ1IsI02U+7ON7XoQsmGYzNedjHD3GzMb6
+ MDeKIpRoVRv7FpAw0WtjdL6rOYoKu+tvaEH9NoWfRqDEROQ/bcVAgYuVUDW4dDHq/o0Ssb
+ lXgSf+VS49F2mI9VRIIns8wvXphrgWRdtLTwhC1bH9YY0adbBpB5kxIoXB0fUclyxGWF/R
+ 0QCvGoCsEq3QJapBEQTmv0RVihO9WxCP21zvsQOkbmW5rwORsEYvWTMiN95vWWHPXFlz5M
+ Y6vydQz3x0c/hXTZI6m/4BtoNBTcQ/1a4n3vrefj3+J20yfo15v3yC9Oe6O9rwNrqUiNxw
+ AEbuX0QXU0Ra9G+hSLhCjlSoMBwvsDYBlP3vKVLx6qoYx/rsm6p9Ka5CszFcU/5Vt18ZVT
+ IR/d7gfpsatuv2d/T373fIkMyxZNxjt8Sy91QPaXiitXdS1X61uaOnnDQTtTSb7TvXOhIx
+ iv9IgQBZAQGV436RmEJprFGqIQJWkPMtMWof2U4sPyESCONdpun2PAnX/aBfYupy+Ybn1/
+ Z2TN2UE3RjT2HmWTTQ7D2tMsgrH2asGV3d88GsOuy2OxEopHsK3jlun4Tnb3Azw4dfgrvo
+ coWoFbW+nZE2s7GgMKwMGlYsL2GOoBQUtJsYSUTMYpLZH0Qpv9nERwZowrkc8TxAp2G2A8
+ 7rQ5c+SGnyi0dTYj2u/7MRfZtatieL0ho5FCtMxWhsiM5Zyyo18mQkicayYJefdPPWo593
+ SMUeGUG04/gIF/MwamuJ4mXarLWfdOg2IHm8vUaMNSkkgv6sLq0qSjLdRB9U06yO1rUUo+
+ IRS7q1U8VYBB4tQ4UzyTHm3LxKHXGflNJTFmxQPL/86Nid5IHJzflIfbP4F7yFFHt4oojn
+ 5OEss5Ya2Ww3ZHUuUzqmTh2u3LStxsm0FRwGwZRtmX718wqHfoIBkPGw8Muuwh5q2+FqXl
+ Zw0YAfgYN8+sxLw0KsShjiO0rOdDCu/lDr2b5B0jhZ3BtHOzGTx9mapul+8baUaREr4jkk
+ KgettQdLNeTWf1LzhzEIh3kUvFJnAYVC/LwpW/C7YvOMBJ9aGfPR6HFuvyYjgE8ZRBiLZY
+ k8egSoafVBllt5p28JiMW57R7zq6txyIdV7iPVynVHuthenHsdtKbq/GX8YzbbZ0k+enUw
+ oEzYxkTD0//nTe/n/g2QHUUnD2rfrie2oJ1FxLRyBeD9jsqe4MI939HbeY4z3dRvbiI3lH
+ JEr6MVhYycH0Mg7R+PKRIEHkTNzamDoYCBIOzuogT0cRjXGX7PSTden9G0C/mgTAjbNsu5
+ 7SZsUSRXVCOWGceZC/ulhOtKAeAJVbTNslCF
 
-Hi Alice,
+From: Antonio Cotos <acf981@protonmail.com>
 
-kernel test robot noticed the following build warnings:
+With CONFIG_RUST=y, building samples/rust/rust_minimal.rs as an external
+module against the linux-headers package from bindeb-pkg fails with
 
-[auto build test WARNING on 292ac9b693fa0ccb541abb54c60a8507507ce364]
+  error[E0463]: can't find crate for `core`
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Alice-Ryhl/rust-workqueue-support-stack-allocated-work-items/20261211-132719
-base:   292ac9b693fa0ccb541abb54c60a8507507ce364
-patch link:    https://lore.kernel.org/r/20261211-rust-workqueue-v5-4-c9f03cb01d5b%40google.com
-patch subject: [PATCH v5 4/5] rust: workqueue: add creation of workqueues
-config: um-allmodconfig (https://download.01.org/0day-ci/archive/20261213/20261213041004.P0uwNVqi-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ec3951d8ee954f289d2f4505c1b6ea55cdd41120)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213041004.P0uwNVqi-lkp@intel.com/reproduce)
+while it builds against the kernel build tree. The package has no rust/
+directory: install-extmod-build copies none of the Rust build artifacts.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261213041004.P0uwNVqi-lkp@intel.com/
+External Rust modules need the crate metadata (rust/*.rmeta), the
+proc-macro libraries (rust/*.so), the rust/kernel/generated_arch_*_asm.rs
+files included by warn_on!() and static_branch_unlikely!() and, with
+CONFIG_RUST_INLINE_HELPERS=y, rust/helpers/helpers_module.bc. Install
+them when CONFIG_RUST=y. The proc-macro libraries are host binaries, so
+skip the Rust files when cross compiling, which leaves the package as
+before.
 
-All warnings (new ones prefixed by >>):
+binrpm-pkg and pacman-pkg use the same script. The modules were built
+against headers generated by bindeb-pkg and loaded into the matching
+kernel in QEMU. For pacman-pkg, only the package contents and the
+propagation of cross_compiling to the script were tested. A real cross
+build and binrpm-pkg were not tested.
 
-   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
->> clang diag: include/linux/workqueue.h:519:76: warning: diagnostic behavior may be improved by adding the 'format(printf, 1, 4)' attribute to the declaration of 'rust_helper_alloc_workqueue' [-Wmissing-format-attribute]
---
-   In file included from kernel/sched/rq-offsets.c:5:
-   In file included from kernel/sched/sched.h:28:
-   In file included from include/linux/cgroup_api.h:1:
-   In file included from include/linux/cgroup.h:27:
-   In file included from include/linux/kernel_stat.h:8:
-   In file included from include/linux/interrupt.h:11:
-   In file included from include/linux/hardirq.h:11:
-   In file included from arch/um/include/asm/hardirq.h:24:
-   In file included from include/linux/irq.h:20:
-   In file included from include/linux/io.h:12:
-   In file included from arch/um/include/asm/io.h:24:
-   include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
-    1209 |         return (port > MMIO_UPPER_LIMIT) ? NULL : PCI_IOBASE + port;
-         |                                                   ~~~~~~~~~~ ^
-   1 warning generated.
-   llvm-nm: error: rust/helpers/helpers.o: No such file or directory
-   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
-   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
->> clang diag: include/linux/workqueue.h:519:76: warning: diagnostic behavior may be improved by adding the 'format(printf, 1, 4)' attribute to the declaration of 'rust_helper_alloc_workqueue' [-Wmissing-format-attribute]
-   clang diag: include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
+With x86_64_defconfig, kvm_guest.config and CONFIG_RUST=y, the
+linux-headers .deb grows from 9.5 MiB to 45.0 MiB.
 
+I used AI to help prepare, test and review the patch.
+I reviewed the final diff myself.
+
+Signed-off-by: Antonio Cotos <acf981@protonmail.com>
+---
+Tested on x86_64 with v7.4-rc6, LLVM=1 and rustc 1.99.1.
+
+QEMU: rust_minimal, a module using warn_on!() and
+static_branch_unlikely!(), and a C module load and unload without
+warnings, also with CONFIG_RUST_INLINE_HELPERS=y (Clang 22, to match
+rustc's LLVM).
+
+With separate source and output trees (O=), all three external modules
+also built against the installed headers in a clean environment with
+neither tree accessible. They loaded and unloaded in QEMU.
+
+helpers_module.bc: with CONFIG_RUST_INLINE_HELPERS=y, removing it from
+the installed headers package makes llvm-link fail for the Rust module,
+while the C module still builds.
+
+Cross compiling: with cross_compiling=1 in the environment, the script
+output is byte-identical to the unpatched one. For pacman-pkg,
+overriding SUBARCH makes Kbuild set the variable, makepkg passes it
+through to the script and the headers package has no rust/.
+
+ scripts/package/install-extmod-build | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/scripts/package/install-extmod-build b/scripts/package/install-extmod-build
+index f12e1ffe4..e634355b5 100755
+--- a/scripts/package/install-extmod-build
++++ b/scripts/package/install-extmod-build
+@@ -46,6 +46,17 @@ mkdir -p "${destdir}"
+ 	if is_enabled CONFIG_GCC_PLUGINS; then
+ 		find scripts/gcc-plugins -name '*.so'
+ 	fi
++
++	# Rust proc macros are binaries for the build host, so skip Rust when cross compiling.
++	if is_enabled CONFIG_RUST && [ -z "${cross_compiling:-}" ]; then
++		find rust -maxdepth 1 \( -name '*.rmeta' -o -name '*.so' \)
++		if [ -d rust/kernel ]; then
++			find rust/kernel -maxdepth 1 -name 'generated_arch_*_asm.rs'
++		fi
++		if is_enabled CONFIG_RUST_INLINE_HELPERS; then
++			echo rust/helpers/helpers_module.bc
++		fi
++	fi
+ } | tar -c -f - -T - | tar -xf - -C "${destdir}"
+ 
+ # When ${CC} and ${HOSTCC} differ, rebuild host programs using ${CC}.
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.47.3
