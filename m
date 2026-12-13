@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150885;
-	b=S9h1PuHegrnZ+psBn88n4nIMxSq+wRGR9pkBTcMULLPwMkifqefU/PbNf4CVvqE33InT
-	 q0za5NRFG19I/ENs8r6tsEGVpTT0L5wlLyi+Ml8Lv4KVbI+V6RCLjV9jVmg4LlvUZAoY9
-	 2oav2Ab/H+GJIhdrOt+/kf9yRun/QW9z+9Ng0xCPnU9j0txdtsuQOfWBG+kS5zsEIgHen
-	 8r7VdUUwwcozfGuzn+R2ijb+kTQY6TuI9JWxIxVyLh0fhiq9R1jPu8CROW5RXEuWAZuwi
-	 yljZuMGKZD7bRW5xP8/hqXVCN9Jg+y2Lx6YvHcM001/aWLhbWTXM5nRL1l7wUb9xUcg==
+	t=1797150886;
+	b=WEAYyJfP3E7MbZJEGRuORip+ndXLBwgOyfLpjb/LNUk7kLKu2QaCxbs91LiD3veXqnTi
+	 rRspfNmJH8nCGYvtpBpqTIGwPExU2KZu3E8rz1q+QNUxW5QoW3ULpN0Gllks6Y9q+CDgv
+	 Ah0CQRjWNNafY5RiQDk2b8DKQsWLvjS+NsFkyMz+SAfc7ff82DbQSmAhuzay6zugxmBPx
+	 Uk0AhXEZY7Ps5ujNsArgwTlNkwBgH5kbImVTTaJcfB4fRxOvn8LMQW5O67qTL5ta2ex6e
+	 /uHBr6TyPwmIeuIEtRVe/zTaSOO+qZH418pgTPemKmpbO+OpCRhyp/iod8QsnQNHvPg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150886;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dVkeCLb90VGzppKpLMGOkjdwYnr0Fl5DnuYfHw+TC+4=;
-	b=P6kj+me4xycIZ8AZUs7B69AuooIfvHooLFk1sQsX4HuX9VTKgzCVAGFj3900L3eKdQi5
-	 ZKHAhdmb/UxaNS0hJW328Ie93B1imOLUxDic/07LXlMhlGg/l8lpJYGFSmJKQsPL7At/0
-	 H4IvghyX/TeFVrpp4Hw5LTDJs9GgCe7G+Dxg7NX04oc1O5qGzXVtF5R2O4pPa+byX+clO
-	 7WwcwEI4qOCDgLDNqWgk/I76GSX8fd5/9qC65/sA1+kEnXCDkK14W3k+A4G0jwemRPy1H
-	 gX4ZYFuv7L0FjV2FUbpjScKW05x8KsiSW6fq3Q/VOLs0a9VR6OhcApqXQ7SUZamYvFA==
+	bh=izRYKNvCykzKiFq4DDl8YcfQCNe1dB8NMKrAs0/CMfc=;
+	b=SSgTIKfgxnLbsatWMAeKn4rI7TjdHyCn3b88CTcWlcK5kaNL3fh60yHf1ot8aB472suD
+	 DTokp+zM5nNc2Sr/PtFEL4cWnJjx1AfkEJcI8tP9Zc42r5Pi31KRVM7bRhPpIYNbziddw
+	 8PQa5occt4xvGBSE3mmW8MIp8N0KrpvAYbrxg/nvuu06OQ2E3j4vhHCnNKAQ9NTeUxLxT
+	 vuaS6LsNv8YU8WonV+vjRmjvpUjL77f6j4vjwbLLnH+dmsb8P7f1B5n5thfi1k3wcQb6c
+	 Ry/lnzestSguHeqyIvI1mVRHZJZFOu/gDXplRe284HWNsDOuH2BYOMulvsJkVl/CgSw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUHkSGvv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKOiYha8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73311606B57D;
-	Sun, 13 Dec 2026 08:34:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C69606D3AB;
+	Sun, 13 Dec 2026 08:34:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUHkSGvv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKOiYha8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150885;
-	b=o9YbStVvU7cKGsHtQINTW1+7grXojJFNLeusr3wYki/OU7hM+XZD/NhkNmf8okSWtpOA
-	 u2eIRBHpknE2p9dq8j+0azYVh7HzfRh3fO28xD9ohWs2YYR1m6wqy6QTJ/VLnIJvku15i
-	 j76roL+10iap7eqxFiUsE8y/FcOwoqKU9z/MbjS5HFGVnvKDu+4cpb1Z6l7LwccVhb5ZT
-	 tdKELWtZqO+BDKLtl/xo3haJFJceVFxmsY+8VEuCp3WNgcre4x9DetZsj8rpG6FbkJi04
-	 xNFAmT2bU8FRsECHmFGJUmmINhMGa8CR89KgAiHiKzbsF/QlBrdCpuY2ifEeoh9SqDA==
+	t=1797150886;
+	b=YNNo+7zeL10ftsy8MVW2cGXHYtE4rPQisqRaB+F2Vy9/ct4FDMacbjq/3gJz45ZupSu2
+	 dusEpq6IciI1uW9Rz7SjuoGUGiT+WINoLOaTm9ES/jy+WfcuMEc8AWkNY6JvcaTG/1Nsm
+	 iQ5IEd64d4vbHsSUGBHGJH85o6PvGlwtro1dRosltb1ROHllkiWFW42R15x6HTzviBQf5
+	 dc9hGOhqpmcJLf+XoG427G+Ttn9n4WrlE69IKEW5thIQgaSm5pi2V16lTZDmiIaR7QXv2
+	 1S5G6++cxL3Yq9welIGbkOQHWKt9xQgg8PaWN538KruXG+I1OWhFBA72OhGRlFLTtGA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150885;
+	c=relaxed/relaxed; t=1797150886;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dVkeCLb90VGzppKpLMGOkjdwYnr0Fl5DnuYfHw+TC+4=;
-	b=LtCpRXKEbMt5/vNXKBO6mXqyF3xrPa2LxEZKh0RNP6Nyl5kbCns25fPCyTZDuBT7/xXN
-	 244qZx1ohe5ffiB7M6nCB8zvUx2FZj7HL1uVsoSADrWGEE30fgrUF7EDL/kCO106X3i/V
-	 uqbGLNJYgNVy41hkPr+s6ZYykog393xSdf0f1v7D1+Ut9AqaN2BHy6TvMl2Fj2krkCojT
-	 xny5Lp/zfR7l82KmlmftVhbGgdtUN8OJbxsxKzeZwZFm2C1/vlGrJBmpc6C92mzUxX9z1
-	 9eINoSea8XkK2xS9oidYEHQ+blTJ+oV3FA3WCq83dDF97qFVfDc5Qq3s1fUrT1gYguA==
+	bh=izRYKNvCykzKiFq4DDl8YcfQCNe1dB8NMKrAs0/CMfc=;
+	b=nMHPBcbs8+4DZ3NzooXqrCavfBTrR3b3Qcs0tJovUlDJxeEPTRsz+FXYgkhk8BVeBt0G
+	 NUy/yhw++QaWGXAA2Ry9La/b215om3+BY9lWxTrmbnvmo9YNkmWsdxSfhnfcWNr9/QR9Y
+	 M0rnj6QZjkRSNXOgKGvJsc5SAors0LrwviVzKlwahLKWabZRhSroNTR+Poi8inQlqqiZm
+	 qZej7QYj7wA7YKmBSwC3pn+Nx314GFQVSk+9uAeLrcn04ozXVp6BoLzUp8/X/ztmZpdTp
+	 KXfv7yk5G6bmhbfNrdCOIOTU1OEriAv7fWhwcZQdjqiamAZwTDPWiUN9Emgs7+dKAVg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E986D1F0156B;
+	by smtp.kernel.org (Postfix) with ESMTPS id E5D131F01566;
 	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150885;
-	bh=dVkeCLb90VGzppKpLMGOkjdwYnr0Fl5DnuYfHw+TC+4=;
+	s=k20260515; t=1797150886;
+	bh=izRYKNvCykzKiFq4DDl8YcfQCNe1dB8NMKrAs0/CMfc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HUHkSGvvBnCYPzXTZQut8YLDuXiyDuHMt53MH7gHYkA3NfEZNgxhhLQvCCukv7Jt8
-	 7txr5n3JVcC4Eaj+ttNNR1VM4IH34EYyWXDdMmKPDxplVmh3k+72rveJmepaFbLyYa
-	 mqZZWnkwflFdw3X4hWWKuqzmP28lRGot33SLXurgcJJhQzenMW1R+FiICfcc9ZRnZ1
-	 cUb5TKCPI77YbUchTGuRYHdjL68VQq7r7+ImhSqOsD/fqw72enoIhLUNezl9BPwkPN
-	 +MdvYZ0zWBAJRPHBb6oWXM9Y7SXy56q7Wrt5nodcpHAoPpSTDRtNs3iJv6YUDY+PnL
-	 b5WNiBJUUm5uQ==
+	b=UKOiYha8ecS1YjpZIZbYWU5+CQVfidZ5DqtQZcuQeshuKlE1StWenl60eeJpUER0D
+	 SaSNj1wAdP1I/t4ohweS6tiT+Ry9/zkyQglvdCmk4FWf1ZVSgpd6Z9+nTGDNF2pU/f
+	 +tFyi3pFAyvKTIo63bl82okSMxZkG3SvmCToHo6IxvFMp/Mlf5bHhubMmo+PMMZOIx
+	 uUq/6AnKm0Gb/D4cHzlqpEs9PpTJNjtA7NWmZkHE119+Q6Jzg4txEfi++fp0AZsN59
+	 3QMJL8+nAFZihE48PJvDNPtK4NvSYr2lhHC2/zY1VhV26Z7E7rNDFi45XG1vq+picj
+	 D9R+bJYXDyeOA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6523053392;
+	by lkml.kernel.org (Postfix) with ESMTP id 396A35338E;
 	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:41 +0530
-Subject: [PATCH 4/6] mailbox: mtk-gpueb: Add MT6983
+Date: Sun, 13 Dec 2026 14:04:40 +0530
+Subject: [PATCH 3/6] dt-bindings: power: mediatek,mt8196-gpufreq: Add
+ MT6983
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-gpu-v1-4-dce6149d3a96@yahoo.com>
+Message-Id: <20261213-aries-gpu-v1-3-dce6149d3a96@yahoo.com>
 References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
 In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
 To: Daniel Almeida <daniel.almeida@collabora.com>, 
@@ -109,11 +110,11 @@ Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
  linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=3168;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=3853;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=iDmisQeiXWLifq/jrq6m39QoUlzNlyvPAJjbTthlDho=;
- b=MJcxmqJXduKTk0nYkMEr5MSZDTtSBBHLuVOdUjln3q23WVG3Il1ZT8jH9UmaHVqtuUHXjNmc+
- L8O/K1UXtVbB/eI3muzRzWA3aynB8gIxL16/SrCOYKDl0UM7unuI7qD
+ bh=FeJQ53tQV68NmWX92P0YrArZASba1JVeUb7lj4rtCpI=;
+ b=+DaDwcrRKObgyszlvSB6APqkufQRUp/itHOCcqPfBgpEFlISmnaVBW9s0OURualxWHRZDdgZB
+ KuqBNiwD4ZiAg0m2T8yiwSqKwvZVP1AfNBa8yeKEWlm/unz8U4EK+DX
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -124,85 +125,144 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the GPUEB mailbox of the MT6983 (Dimensity 9000), with the channel
-layout of its firmware. Its clock isn't controlled by the kernel, so make
-the clock optional.
+The MT6983 (Dimensity 9000) runs an older GPUEB firmware: the GPUEB is
+always on and manages its own clocks, there is no SoC variant register,
+and only the frequency and sleep control mailbox channels are used.
 
-The GPU power domain waits for GPUEB replies in the noirq suspend and
-resume phases: keep the interrupt enabled during suspend on MT6983.
+Add its compatible, and move the MT8196 specific constraints under a
+condition.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/mailbox/mtk-gpueb-mailbox.c | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+ .../bindings/power/mediatek,mt8196-gpufreq.yaml    | 84 +++++++++++++++++-----
+ 1 file changed, 66 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/mailbox/mtk-gpueb-mailbox.c b/drivers/mailbox/mtk-gpueb-mailbox.c
-index cb5d830f760a..34d229ef5746 100644
---- a/drivers/mailbox/mtk-gpueb-mailbox.c
-+++ b/drivers/mailbox/mtk-gpueb-mailbox.c
-@@ -75,6 +75,7 @@ struct mtk_gpueb_mbox_chan_desc {
- };
+diff --git a/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml b/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml
+index 66fc59b3c8b4..0d53e8e41061 100644
+--- a/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml
++++ b/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml
+@@ -19,15 +19,18 @@ properties:
  
- struct mtk_gpueb_mbox_variant {
-+	bool irq_no_suspend;
- 	const u8 num_channels;
- 	const struct mtk_gpueb_mbox_chan_desc channels[] __counted_by(num_channels);
- };
-@@ -150,6 +151,7 @@ static int mtk_gpueb_mbox_send_data(struct mbox_chan *chan, void *data)
- static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
- {
- 	struct mtk_gpueb_mbox_chan *ch = chan->con_priv;
-+	unsigned long irq_flags = IRQF_SHARED | IRQF_ONESHOT;
- 	int ret;
+   compatible:
+     enum:
++      - mediatek,mt6983-gpufreq
+       - mediatek,mt8196-gpufreq
  
- 	atomic_set(&ch->rx_status, 0);
-@@ -163,8 +165,12 @@ static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
+   reg:
++    minItems: 2
+     items:
+       - description: GPR memory area
+       - description: RPC memory area
+       - description: SoC variant ID register
  
- 	writel(BIT(ch->num), ch->ebm->mbox_ctl + GPUEB_MBOX_CTL_IRQ_CLR);
+   reg-names:
++    minItems: 2
+     items:
+       - const: gpr
+       - const: rpc
+@@ -48,24 +51,12 @@ properties:
+       - const: stack1
  
-+	/* The GPU power domain waits for GPUEB replies in the noirq phases. */
-+	if (ch->ebm->v->irq_no_suspend)
-+		irq_flags |= IRQF_NO_SUSPEND;
+   mboxes:
+-    items:
+-      - description: FastDVFS events
+-      - description: frequency control
+-      - description: sleep control
+-      - description: timer control
+-      - description: frequency hopping control
+-      - description: hardware voter control
+-      - description: FastDVFS control
++    minItems: 2
++    maxItems: 7
+ 
+   mbox-names:
+-    items:
+-      - const: fast-dvfs-event
+-      - const: gpufreq
+-      - const: sleep
+-      - const: timer
+-      - const: fhctl
+-      - const: ccf
+-      - const: fast-dvfs
++    minItems: 2
++    maxItems: 7
+ 
+   memory-region:
+     items:
+@@ -90,14 +81,71 @@ required:
+   - compatible
+   - reg
+   - reg-names
+-  - clocks
+-  - clock-names
+   - mboxes
+   - mbox-names
+   - memory-region
+   - "#clock-cells"
+   - "#power-domain-cells"
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: mediatek,mt6983-gpufreq
++    then:
++      description:
++        The MT6983 GPUEB is always on and manages its own clocks; it runs an
++        older gpufreq firmware that only uses the frequency and sleep control
++        mailbox channels.
++      properties:
++        reg:
++          maxItems: 2
++        reg-names:
++          maxItems: 2
++        clocks: false
++        clock-names: false
++        mboxes:
++          items:
++            - description: frequency control
++            - description: sleep control
++        mbox-names:
++          items:
++            - const: gpufreq
++            - const: sleep
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: mediatek,mt8196-gpufreq
++    then:
++      properties:
++        reg:
++          minItems: 3
++        reg-names:
++          minItems: 3
++        mboxes:
++          items:
++            - description: FastDVFS events
++            - description: frequency control
++            - description: sleep control
++            - description: timer control
++            - description: frequency hopping control
++            - description: hardware voter control
++            - description: FastDVFS control
++        mbox-names:
++          items:
++            - const: fast-dvfs-event
++            - const: gpufreq
++            - const: sleep
++            - const: timer
++            - const: fhctl
++            - const: ccf
++            - const: fast-dvfs
++      required:
++        - clocks
++        - clock-names
 +
- 	ret = devm_request_threaded_irq(ch->ebm->dev, ch->ebm->irq, mtk_gpueb_mbox_isr,
--					mtk_gpueb_mbox_thread, IRQF_SHARED | IRQF_ONESHOT,
-+					mtk_gpueb_mbox_thread, irq_flags,
- 					ch->full_name, ch);
- 	if (ret) {
- 		dev_err(ch->ebm->dev, "Failed to request IRQ: %pe\n",
-@@ -224,7 +230,7 @@ static int mtk_gpueb_mbox_probe(struct platform_device *pdev)
- 	if (ebm->irq < 0)
- 		return ebm->irq;
+ additionalProperties: false
  
--	ebm->clk = devm_clk_get_prepared(ebm->dev, NULL);
-+	ebm->clk = devm_clk_get_optional_prepared(ebm->dev, NULL);
- 	if (IS_ERR(ebm->clk))
- 		return dev_err_probe(ebm->dev, PTR_ERR(ebm->clk),
- 				     "Failed to get 'eb' clock\n");
-@@ -298,7 +304,23 @@ static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt8196 = {
- 	},
- };
- 
-+static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt6983 = {
-+	.irq_no_suspend = true,
-+	.num_channels = 8,
-+	.channels = {
-+		{ "fast-dvfs-event", 0, 0x0000, 16, 0x00ac, 16 },
-+		{ "gpufreq",         1, 0x0010, 32, 0x00bc, 32 },
-+		{ "sleep",           2, 0x0030, 12, 0x00dc,  4 },
-+		{ "timer",           3, 0x003c, 12, 0x00e0,  4 },
-+		{ "fhctl",           4, 0x0048, 36, 0x00e4,  4 },
-+		{ "ccf",             5, 0x006c, 16, 0x00e8, 16 },
-+		{ "gpumpu",          6, 0x007c, 24, 0x00f8,  4 },
-+		{ "fast-dvfs",       7, 0x0094, 24, 0x00fc, 24 },
-+	},
-+};
-+
- static const struct of_device_id mtk_gpueb_mbox_of_ids[] = {
-+	{ .compatible = "mediatek,mt6983-gpueb-mbox", .data = &mtk_gpueb_mbox_mt6983 },
- 	{ .compatible = "mediatek,mt8196-gpueb-mbox", .data = &mtk_gpueb_mbox_mt8196 },
- 	{ /* Sentinel */ }
- };
+ examples:
 
 -- 
 2.56.1
