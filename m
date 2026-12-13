@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150896;
-	b=1X9oz7r9u0sL7fNkHNN4Pq5yKCqtSz4wq3YUZsllcgVDgZhfWwky9mJyH4uGU07Qfcl5
-	 dWTm4iHXfx4L8L7ftFvr4HVfpODVFjvfbWpBHMgp+x71I0ArgjvNwWB7tgRtEIo6EB2xF
-	 0adu59JsvFQi/y4JCr1RyquYrXIfWt1VMIgabDiBud57fhmqlOJiXPqHi5koEOi7eh9Vs
-	 yByRv5WWzOmI1Fz3V2N2o4MPaiVSbT48fphZQ5kvm5u0F8tywTulb3ioZ8o8SEeU0YPdt
-	 RC/147snb2ZcBENcw6kKjwJX8Os6N/cMY3PHMW/Fd6fMUoG/h+UX0xlsrtYVaMZXlaw==
+	t=1797155243;
+	b=UpqURj9K20mQZmRYABCVChjT7C6bk8A9exBO/PE8vorgao70DfQEtv+M/TvYHlehPZKt
+	 QmTnWrQYOMQ7mlIXy+b/0IdQ7hoPAAUysBdQ5viFsJaFm23MBv9E+ETok562/Eu8+5afl
+	 DGG3EF7/Wso5MxyH+Nni8aqbEnEpv9WzdH0cAzkARgqRnhEBlDjTlYa05mfjISRw7QW3U
+	 dOE0x6MLXqpkADu8caBoesxktLy9R237VcIyikk/F6pkMdPbVAfsXTCvQToo7HuU59BSg
+	 6ajirgJVgMbPXW1HROS+uS/tgf59xOu5UmyxYl75s8kITQT1CW9fJyEH1NQLezRA0aA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150896;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6BWcetSl2x/gMZX+83UuTOASbQ9vpCbUwpiZJm0GgN8=;
-	b=zgGZvEPqcYOGX/z2VmcQPp4Ch+hqBdCCTAjSXPfEAQG1FKmwSNs3OWCTn4FIgvwC2si8
-	 wqaeE4J4GzHymo+1EXf6Jgzi/xyFr385GJc/NP6vG8jtiPbOkLvBcfsAYJ6Q16DQitw0l
-	 6d/IljAWDOO7lFi0j1JUFU50JYOXRswEdN0BhhgvTSTvhNjzFLvq01LwRK6BzKP0w+mBT
-	 G6zXkZm6JHCiiXkvdp2qsE/hDxzjijlJAhmAF0kK85syvVCD+4QR84ubwCcDklEnogdKY
-	 xbw8RS0PQEj7K7lqBJSUy/5AYqx1JSADDpbqIkj4RIWb0Es4mVoPoVfLWi/+KXYt7Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797155243;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=1cHxa35iZ51XM/5DP7zIGnvOpZOANvuWmE57y9DemLo=;
+	b=jhk9zOH+Gyr9hKIrPGLCLRvYRA2nBtS1fapg9rINayl5aNUW/Y82PZjaLpJd0Ws2dvb3
+	 7P0HdUXhC1CISE7Qpq2kFTkxKtNpXTl2ecnEbHb2YQXg//LOJzxaejy2AQ12g7TGebO1Q
+	 pKZsYMU51VYMKvSgQ2AsjxgZX/hSg40riCWhgwYyfNurQPBWtUdfS5JdycnUTRkWy44mO
+	 YNLq6Y+W2ss5J8FxEJpkZWBj4sOEKnLoeZMmg9gqTJjDMq5tumjK7PvsFgUyuuMkTzkix
+	 Z0Z8ZHGkrokl8KEMtpUyr9VS0cbPw2laiWFM169ld9w7kAlNc5bewp2qGfHOA9ChNrA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF9Zdcdk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBA9607B56B;
-	Sun, 13 Dec 2026 08:34:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF9Zdcdk
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150896;
-	b=JKu04/ylXu4bHIImvNA5hQM+8YoeNYaUQGU31DEWL2RaSai93gGb4nhuNVtHD6W2/bz4
-	 /WuUgqxBUpqPoCUO7UeUE3+lBFl+8Rx0mJmUQ+DRGF84bvKNtVQIDBFG9gWO7ffz4Gk6s
-	 rU65ZZb+OSCHTgBNkUjD5VtZJnp4kcdcaPfX9cPzcDFgYECSlb24dsQB+wFf6dCJB7oHL
-	 QKMITxTKmZkVcz5SxskpIsiTX9HovmZXKFnB6b+e/NGiDLSC4tjG7tuA0j5BixDXFdziv
-	 6PIpQCTu83XJJMFSfqpdQIl4McVLjCUS0kN20BOJXJIwOzn7SYSlnU8pkiwkLzlMDIg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150896;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6BWcetSl2x/gMZX+83UuTOASbQ9vpCbUwpiZJm0GgN8=;
-	b=vbc8l7Gbz97qnWzk32VamkpNWEwDpfISd2e+KJuYTprEFuUXV6T37sh8vABpRtqsHmHN
-	 h6HM/4PPXoRDd3ucustCO69bBVHvH4Hs4el3dLRiVAGbkoNJ/h+IBnqDWzZrE0x1z6TvH
-	 fzQfnhyH94zv/ViwBBYF8E+qLCYVhgQ+Za0SwaLVqmiF7d40Jo7MJdGeHs+PTJHMngZKC
-	 lQMCFIy0asAn/XQHayvNJ6VRf6NV21mcQS8OB6lRPCpp5ryqwiWmra024QLmARD8jqeUL
-	 wSwugAaAPEfaOicv02JsWUsMhNMG23ZaSy7GTjrmybOMcDsTeHAznTjdecbQ+mSSCMw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZMmMVz0D;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AFFFE1F01816;
-	Sun, 13 Dec 2026 08:34:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150896;
-	bh=6BWcetSl2x/gMZX+83UuTOASbQ9vpCbUwpiZJm0GgN8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KF9Zdcdk4zlYnS9QcEvDo7VE9cjOz/Vtook9qy4al8DPH+01zxH3VAWongAFPk1fs
-	 2Lrx20GofDrVNkN36hc6/qC+6OyxUNOjjcsRO9AIYUef4EryfFJJr00KdDaEVhJ80L
-	 WRK8PF3ZpDkkkn8lsMyJLlZetri/79ptrBLHljTabLhfcSlUHazDFmR6wQRlFwVY6x
-	 p/tWIz8xXs2/FRYGnKK2ACtNGFD6qzjqxkLdwkApYEOud2Qah+gSwEU1GeO8fKb7ud
-	 DNXOg+zMBye3iw4ELvaHiJ7Ps9uJUrxe5vq9HHKhVlrlVwjEqpp0SvNpoMjmtC1f1k
-	 jvoNNyG5Ye2nQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BDE4E53399;
-	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
-From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:43 +0530
-Subject: [PATCH 6/6] pmdomain: mediatek: mtk-mfg: Add MT6983
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97531606A31D
+	for <rust-for-linux@vger.kernel.org>; Sun, 13 Dec 2026 09:47:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97531606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZMmMVz0D
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc28257948so20800915e9.3
+        for <rust-for-linux@vger.kernel.org>; Sun, 13 Dec 2026 01:47:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797155241; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZfY6/TIJnGGTxZpi0LoUzA+/wNRg4l6xQwAsPX/JM5nutFyd0WSDGui8YR+8P5+VAG
+         OtjzAJPWwfv360DhXwhFchH0ZN5LLtQKtdiinSufk0oYi6gC23MndKfB577T/0dkkH7P
+         YqBgpB9oNfCkylkFCjxlU/TzUd6fZwpbROyItSbbPitMimC7aRIfIN5IcSvoLpCjrSlt
+         U7geukobQcUd43rFVdX/NLTRZcIIYv684oVERFcPqk2vaRRCcJUbAKPSRovaFXE+Pa8C
+         59WFQuDcJnyAN4iqQVDSnlSlRwULSBJZrJZGPtmpCW3ep5r3maJEjf7BiI2MYIcu8U2n
+         p79w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=1cHxa35iZ51XM/5DP7zIGnvOpZOANvuWmE57y9DemLo=;
+        fh=73GllRq6alcFTM4Ge3mPJpj4HvObt9Kc6Fu+t2G+FCY=;
+        b=PN7+XON6VovrJs1XSYSAhIqZQ5XnfiB2Zeq262quEalxvNUvwpcxShjlxX+Q+ZkdaM
+         bJznyKNnQVq3Ghb/GqNFXq4El/on1QuzDIdrPmJQJ5hqiyoF89xhoJWVmJGJs4Zy99x1
+         dl9S9fvuGu5agNHxAnKyLaWmq1J39kR0kMfoeI+Wycp7JNou9I0IRL/iJuDiL0ENMoNR
+         nZ77bC0EtSCToINNqMpOEzeCQfvWJnyGJRzEvQy0vlG09y9Ik8Fa7KJOroC65+oC0hgr
+         ByZbXRzWImF487Y6kBeRb3s/XYujEsbMjYkieHwcIdVuyb00d69pFF3DyI52kRLH+bol
+         DwNA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797155241; x=1797760041; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1cHxa35iZ51XM/5DP7zIGnvOpZOANvuWmE57y9DemLo=;
+        b=ZMmMVz0DIDVSICa0ZsOQJfsCcSYg88kJlAGCiFr0olbe3xL5mMx1JA78UWWB0+nJZS
+         CfXAG4NdR+PA0LVrRoHWBL5Gi08+vRQcHbNZ1K7xE3b7YwBCqTBsVMoIZSIxOFfGza4v
+         HJ293CP8O9qxCwWJAPX2wKCoMXsmJ596G5GK5M+csVIfBBslYtQLrnHpPH3xdRoyi+8t
+         8lT5cvoqtBs/hvnnuNvIgIPEx+eMiK4RtTiHzEK3UHKXMkgLgrfuIF8EA+EZ2zbHx9u7
+         +dZ2KNhN+T0YYYTzhVNRPzz2gCwYe6voI6CCFCXZk+LES7oUgN+k4ybeqIvXvQArMgia
+         Xe5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797155241; x=1797760041;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1cHxa35iZ51XM/5DP7zIGnvOpZOANvuWmE57y9DemLo=;
+        b=MN7M89QbNBfh9DZ/n5LJv13T/cV1R+MjjcX+sq1kOmge6CQ7TjUfdqLrqZHc79lD/e
+         7PRb5z7hxGnfmmolJ7GQzH/rv+FmqN2BCFwyvzD2CiGrtMaoHNOQG0cDmxPizcNjqvIy
+         /PC8/NWtlu1HQdKD3KolB4vY6wwzgWh2B0ouWbkBdPUyv9bqYhW35BmR5OBbZ1aw6/vI
+         nhEIzhxuLLFxbPWDKvu/ptiu2e6AEZZS3hoPFGNECeKARCRQU52V5wgIQOHONCbWt+3S
+         5inYaXqGZCdbBxGZVZYNAWatO3vyCgQPRGmpqYrnrMBuO0PMsPGQrmF8vif4Z2jFDmVd
+         YFvQ==
+X-Forwarded-Encrypted: i=1; AL+hErGBTJmRuTUkEKg3IzI5ZmsRYJ8hnTcllL7v5pIJ0m8HCpVuSSxXYs8fMviQKxBwvOr/zvwkXUVrsKq6WsS/Mw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHS9I/TUcEFHR7AGc0T78VU8mWlj7ZHjdbJiJ3nhY5IpTI3Z7bR
+	chsRW1+UYO1UY3ibmIRYRWZpOhwvkMq/Hv5e88GgXCjIlAUtcb0V4fiWHBf0p0mBK8cDy8/cm6z
+	l+ubuM7FXX9J7nOgC/kjK+/o0yB9ukfEtjP2OyAkB
+X-Gm-Gg: AZFdTZcU9B7/z+S15MqjNlzZ5iKFUjoL46iFgozRoUQbp+Y910vpJ6eQ4HaXJx6X+8R
+	Y26ZCsGcaGpbznp2jQmMBhpUxv7pdO1RTHfBCWeBWhPnpln+Tse/PG3eC5G7BTEBuZeLqNFQL05
+	ONsfw/erEn+i1W5Xvb7LZX8nUmrtNKsM7aztCsHN9oEgkBe66VLX+vY+PdDCw1yVdzWPpvuQY9x
+	HicAjQczW4BHaLM5tBAoUi1woRC20Dj1V4db5lbXCSyV4RRP5llUdUjRGEpXhEQE+fGom20K+oM
+	GO16RN1YCPr7KZCaXHIk1qrPZTvPVHbTWi127ZQwuzZaADBLsQY3BbKkgafZf+Fc3Z4+HtdHk3v
+	oNYjbPq+FsqFh/n/DDEs9p8RNnUzwWFN+ksIv9Ju5ydGmnfpnqpxIDPPbwDecPFLb1zOhtAzaBa
+	O2mWTBb1Zd5GPLnh7pc2Pd+3JYP3+lqV7HTQ==
+X-Received: by 2002:adf:e19a:0:b0:4a6:d298:832e with SMTP id
+ ffacd0b85a97d-4e4e5e271demr6609836f8f.45.1797155240490; Sun, 13 Dec 2026
+ 01:47:20 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -82,420 +105,49 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-gpu-v1-6-dce6149d3a96@yahoo.com>
-References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
-In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>, 
- Alice Ryhl <aliceryhl@google.com>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
- Lukas Zapolskas <lukas.zapolskas@arm.com>, 
- Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jassi Brar <jassisinghbrar@gmail.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=12326;
- i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=28kMQJzbhs4K7v6Op8jY3OF4sJsQ/wL6gDjGYEAL1nk=;
- b=sjrJgSoTUD1+QsV5puqo74u9supZM7rLGEnpJ6y9lklxkaDquNeEjftcwcqfLpq4m4ZtF45nC
- 3GBSi5O+QVoBDlHzz2JuwafHPodRM1QU7QHmNN+qicZvJtrBrKFyTaz
-X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
- pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
-X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
- with auth_id=1303
-X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Reply-To: venkat.yadlapati@yahoo.com
-Content-Transfer-Encoding: 7bit
+References: <20261016-binder-memcg-v1-0-d659b8ae088b@google.com> <2026121206-helmet-uncrushed-fb78@gregkh>
+In-Reply-To: <2026121206-helmet-uncrushed-fb78@gregkh>
+From: Alice Ryhl <aliceryhl@google.com>
+Date: Sun, 13 Dec 2026 10:47:07 +0100
+X-Gm-Features: Aa3M54oiUMAIw0RPwbXZVWYqempElWD-1u9ePZDt2iBhJNZph_XDN6icIj37Z1w
+Message-ID: <CAH5fLgiMVGJriauvK_M+4eG4MSCcgETx6iAutabhECxt2mvqMw@mail.gmail.com>
+Subject: Re: [PATCH 0/2] rust_binder: charge allocated pages to memcg
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Carlos Llamas <cmllamas@google.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, "T.J. Mercier" <tjmercier@google.com>, 
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	linux-mm@kvack.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+On Sat, Dec 12, 2026 at 8:06=E2=80=AFAM Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
+>
+> On Fri, Oct 16, 2026 at 01:30:15PM +0000, Alice Ryhl wrote:
+> > Pages allocated by the Rust Binder driver and mapped into a process's
+> > VMA are currently not accounted to any memory cgroup. Add
+> > `Page::alloc_page_memcg()` (using `put_page()` on drop so folios are
+> > uncharged when freed), and use it to charge newly allocated binder page=
+s
+> > to the target process's `mm_struct`.
+> >
+> > Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+> > ---
+> > Alice Ryhl (2):
+> >       rust: page: add Page::alloc_page_memcg()
+> >       rust_binder: charge allocated pages to memcg
+>
+> What's the status of this, can I take it through the char-misc tree, or
+> does it go through some other way?
 
-Add the GPU power domain of the MT6983 (Dimensity 9000), with the older
-GPUEB firmware ABI of that SoC: the firmware only gives the number of
-OPPs in the shared memory, and the frequencies are queried one at a
-time. Only the shader stack OPPs are exposed, as the firmware scales the
-GPU top clock with them.
+Hmm, looks like the dependency is now queued in mm-unstable.
 
-The GPUEB is always on and has no power sequence or clock of its own.
-It keeps its OPP across GPU power cycles, and sending the same OPP again
-at every power on sometimes gets no reply, which stalls the GPU: only
-send it when it changed while the GPU was off. It can also take seconds
-to answer an OPP change: wait for replies up to 10 seconds, as the vendor
-driver does.
+I will send a new version of this patch, so you can drop this one for now.
 
-Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
----
- drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 250 ++++++++++++++++++++++++++-
- 1 file changed, 245 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-index 8607da69caf4..528db6463c50 100644
---- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-+++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-@@ -125,6 +125,18 @@
- #define GF_REG_LIMIT_TABLE		0x1d54
- #define GF_REG_GPM3_TABLE		0x223C
- 
-+/*
-+ * Older GPUEB firmware (MT6983) uses a smaller status area at the start of the
-+ * shared memory, followed by a debug area. It holds no OPP tables; those are
-+ * queried one entry at a time over IPI.
-+ */
-+#define GF1_STATUS_SIZE			0x400
-+#define GF1_REG_GPU_OPP_NUM		0x0008
-+#define GF1_REG_STK_OPP_NUM		0x000c
-+#define GF1_REG_FREQ_CUR_GPU		0x0010
-+#define GF1_REG_FREQ_CUR_STK		0x0014
-+#define GF1_REG_SHADER_PRESENT		0x0068
-+
- #define MFG_MT8196_E2_ID		0x101
- #define GPUEB_SLEEP_MAGIC		0x55667788UL
- #define GPUEB_MEM_MAGIC			0xBABADADAUL
-@@ -163,6 +175,39 @@ enum mtk_mfg_ipi_cmd {
- 	CMD_NUM				= 19,
- };
- 
-+/* IPI commands of the older (MT6983) GPUEB firmware ABI. */
-+enum mtk_mfg_ipi_cmd_v1 {
-+	CMD_V1_INIT_SHARED_MEM		= 0,
-+	CMD_V1_GET_FREQ_BY_IDX		= 1,
-+	CMD_V1_POWER_CONTROL		= 6,
-+	CMD_V1_COMMIT			= 7,
-+};
-+
-+/* Targets of the older (MT6983) GPUEB firmware ABI */
-+#define GF1_TARGET_STACK		2
-+
-+/*
-+ * IPI message of the older (MT6983) GPUEB firmware. Like the one below, this
-+ * is part of the firmware ABI. It has no magic, and the union is 8-byte
-+ * aligned in the downstream definition.
-+ */
-+struct __packed mtk_mfg_ipi_msg_v1 {
-+	__le32 cmd;
-+	__le32 target;
-+	union {
-+		s32 __bitwise oppidx;
-+		s32 __bitwise return_value;
-+		__le32 freq;
-+		__le32 power_state;
-+		struct {
-+			__le64 status_base;
-+			__le64 debug_base;
-+			__le32 status_size;
-+			__le32 debug_size;
-+		} shared_mem;
-+	} u;
-+};
-+
- /*
-  * This struct is part of the ABI of the GPUEB firmware. Changing it, or
-  * reordering fields in it, will break things, so don't do it. Thank you.
-@@ -268,6 +313,8 @@ struct mtk_mfg {
- 	unsigned int shared_mem_size;
- 	u16 ghpm_en_reg;
- 	u32 ipi_magic;
-+	/* OPP index GPUEB last accepted, -1 if unknown */
-+	int committed_opp;
- 	unsigned short num_gpu_opps;
- 	unsigned short num_stack_opps;
- 	struct dev_pm_opp_data *gpu_opps;
-@@ -284,6 +331,8 @@ struct mtk_mfg_variant {
- 	unsigned int num_regulators;
- 	/** @turbo_below: opp indices below this value are considered turbo */
- 	unsigned int turbo_below;
-+	/** @eb_always_on: EB has no GHPM sequence and is never put to sleep */
-+	bool eb_always_on;
- 	/** @ipi_timeout_ms: how long to wait for a GPUEB reply */
- 	unsigned int ipi_timeout_ms;
- 	/** @reg_freq_gpu: shared memory offset of current GPU freq in kHz */
-@@ -358,6 +407,9 @@ static int mtk_mfg_eb_on(struct mtk_mfg *mfg)
- 	u32 val;
- 	int ret;
- 
-+	if (mfg->variant->eb_always_on)
-+		return 0;
-+
- 	/*
- 	 * If MFG is already on from e.g. the bootloader, skip doing the
- 	 * power-on sequence, as it wouldn't work without powering it off first.
-@@ -414,6 +466,9 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
- 	u32 val;
- 	int ret;
- 
-+	if (mfg->variant->eb_always_on)
-+		return 0;
-+
- 	ret = mbox_send_message(mfg->slp_mbox->ch, &msg);
- 	if (ret < 0) {
- 		dev_err(dev, "Cannot send sleep command: %pe\n", ERR_PTR(ret));
-@@ -667,6 +722,171 @@ static const struct mtk_mfg_variant mtk_mfg_mt8196_variant = {
- 	.set_oppidx = mtk_mfg_set_oppidx,
- };
- 
-+/**
-+ * mtk_mfg_send_ipi_v1 - send an IPI in the older (MT6983) firmware ABI
-+ * @mfg: pointer to this driver instance's private &struct mtk_mfg
-+ * @msg: message to send
-+ * @reply: if not NULL, filled with the u32 value of the reply's union
-+ *
-+ * Returns 0 on success, negative errno on failure.
-+ */
-+static int mtk_mfg_send_ipi_v1(struct mtk_mfg *mfg, struct mtk_mfg_ipi_msg_v1 *msg,
-+			       u32 *reply)
-+{
-+	struct mtk_mfg_ipi_msg_v1 *rx;
-+	int ret, tries;
-+
-+	ret = mtk_mfg_ipi_xfer(mfg, msg);
-+	if (ret)
-+		return ret;
-+
-+	rx = mfg->gf_mbox->rx_data;
-+
-+	/*
-+	 * The late reply to a request that timed out can still be in flight:
-+	 * drop replies to other commands and wait for the one to this one.
-+	 */
-+	for (tries = 0; le32_to_cpu(rx->cmd) != le32_to_cpu(msg->cmd); tries++) {
-+		dev_warn(&mfg->pdev->dev, "Dropping IPI reply for command %u, expected %u\n",
-+			 le32_to_cpu(rx->cmd), le32_to_cpu(msg->cmd));
-+		if (tries == 2)
-+			return -EPROTO;
-+		reinit_completion(&mfg->gf_mbox->rx_done);
-+		if (!wait_for_completion_timeout(&mfg->gf_mbox->rx_done,
-+						 msecs_to_jiffies(mfg->variant->ipi_timeout_ms)))
-+			return -ETIMEDOUT;
-+	}
-+
-+	if (reply)
-+		*reply = le32_to_cpu((__force __le32)rx->u.return_value);
-+	else if ((__force s32)rx->u.return_value < 0)
-+		return -EPROTO;
-+
-+	return 0;
-+}
-+
-+static int mtk_mfg_v1_init_shared_mem(struct mtk_mfg *mfg)
-+{
-+	struct device *dev = &mfg->pdev->dev;
-+	struct mtk_mfg_ipi_msg_v1 msg = {};
-+	int ret;
-+
-+	if (mfg->shared_mem_size <= GF1_STATUS_SIZE)
-+		return dev_err_probe(dev, -EINVAL, "GPUEB shared memory too small\n");
-+
-+	memset_io(mfg->shared_mem, 0, mfg->shared_mem_size);
-+
-+	msg.cmd = cpu_to_le32(CMD_V1_INIT_SHARED_MEM);
-+	msg.u.shared_mem.status_base = cpu_to_le64(mfg->shared_mem_phys);
-+	msg.u.shared_mem.status_size = cpu_to_le32(GF1_STATUS_SIZE);
-+	msg.u.shared_mem.debug_base = cpu_to_le64(mfg->shared_mem_phys + GF1_STATUS_SIZE);
-+	msg.u.shared_mem.debug_size = cpu_to_le32(mfg->shared_mem_size - GF1_STATUS_SIZE);
-+
-+	ret = mtk_mfg_send_ipi_v1(mfg, &msg, NULL);
-+	if (ret)
-+		return ret;
-+
-+	if (!readl(mfg->shared_mem + GF1_REG_STK_OPP_NUM)) {
-+		dev_err(dev, "EB did not initialise shared memory correctly\n");
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mtk_mfg_v1_read_opp_tables(struct mtk_mfg *mfg)
-+{
-+	struct device *dev = &mfg->pdev->dev;
-+	struct mtk_mfg_ipi_msg_v1 msg = {};
-+	unsigned int i, num;
-+	u32 freq_khz;
-+	int ret;
-+
-+	/*
-+	 * The shader stack clock is what scales with load; the GPU top clock
-+	 * follows it in firmware. Expose the stack OPPs only.
-+	 */
-+	num = readl(mfg->shared_mem + GF1_REG_STK_OPP_NUM);
-+	if (num > MAX_OPP_NUM || num == 0) {
-+		dev_err(dev, "Stack OPP count (%u) out of range %u >= count > 0\n",
-+			num, MAX_OPP_NUM);
-+		return -EINVAL;
-+	}
-+
-+	mfg->gpu_opps = devm_kzalloc_objs(dev, struct dev_pm_opp_data, num);
-+	if (!mfg->gpu_opps)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < num; i++) {
-+		msg.cmd = cpu_to_le32(CMD_V1_GET_FREQ_BY_IDX);
-+		msg.target = cpu_to_le32(GF1_TARGET_STACK);
-+		msg.u.oppidx = (__force s32 __bitwise)cpu_to_le32(i);
-+
-+		ret = mtk_mfg_send_ipi_v1(mfg, &msg, &freq_khz);
-+		if (ret)
-+			return ret;
-+
-+		if (!freq_khz) {
-+			dev_err(dev, "ran into an empty Stack OPP at index %u\n", i);
-+			return -EINVAL;
-+		}
-+
-+		mfg->gpu_opps[i].freq = (unsigned long)freq_khz * HZ_PER_KHZ;
-+		mfg->gpu_opps[i].level = i;
-+		if (i < mfg->variant->turbo_below)
-+			mfg->gpu_opps[i].turbo = true;
-+	}
-+
-+	mfg->num_gpu_opps = num;
-+	mfg->num_stack_opps = 0;
-+
-+	return 0;
-+}
-+
-+static int mtk_mfg_v1_power_control(struct mtk_mfg *mfg, bool enabled)
-+{
-+	struct mtk_mfg_ipi_msg_v1 msg = {};
-+
-+	msg.cmd = cpu_to_le32(CMD_V1_POWER_CONTROL);
-+	msg.u.power_state = cpu_to_le32(enabled ? 1 : 0);
-+
-+	return mtk_mfg_send_ipi_v1(mfg, &msg, NULL);
-+}
-+
-+static int mtk_mfg_v1_set_oppidx(struct mtk_mfg *mfg, unsigned int opp_idx)
-+{
-+	struct mtk_mfg_ipi_msg_v1 msg = {};
-+	int ret;
-+
-+	if (opp_idx >= mfg->num_gpu_opps)
-+		return -EINVAL;
-+
-+	msg.cmd = cpu_to_le32(CMD_V1_COMMIT);
-+	msg.target = cpu_to_le32(GF1_TARGET_STACK);
-+	msg.u.oppidx = (__force s32 __bitwise)cpu_to_le32(opp_idx);
-+
-+	ret = mtk_mfg_send_ipi_v1(mfg, &msg, NULL);
-+	if (ret)
-+		dev_err(&mfg->pdev->dev, "Failed to set OPP %u: %pe\n",
-+			opp_idx, ERR_PTR(ret));
-+
-+	return ret;
-+}
-+
-+static const struct mtk_mfg_variant mtk_mfg_mt6983_variant = {
-+	.turbo_below = 0,
-+	.eb_always_on = true,
-+	/* GPUEB can take seconds to answer an OPP change: the vendor driver waits 10 s */
-+	.ipi_timeout_ms = 10000,
-+	.reg_freq_gpu = GF1_REG_FREQ_CUR_GPU,
-+	.reg_freq_stack = GF1_REG_FREQ_CUR_STK,
-+	.reg_shader_present = GF1_REG_SHADER_PRESENT,
-+	.init_shared_mem = mtk_mfg_v1_init_shared_mem,
-+	.read_opp_tables = mtk_mfg_v1_read_opp_tables,
-+	.power_control = mtk_mfg_v1_power_control,
-+	.set_oppidx = mtk_mfg_v1_set_oppidx,
-+};
-+
- static void mtk_mfg_mbox_rx_callback(struct mbox_client *cl, void *mssg)
- {
- 	struct mtk_mfg_mbox *mb = container_of(cl, struct mtk_mfg_mbox, cl);
-@@ -722,6 +942,16 @@ static void mtk_mfg_detach_dev(struct generic_pm_domain *pd, struct device *dev)
- 	dev_pm_opp_remove_all_dynamic(dev);
- }
- 
-+static int mtk_mfg_commit_opp(struct mtk_mfg *mfg, unsigned int state)
-+{
-+	int ret;
-+
-+	ret = mfg->variant->set_oppidx(mfg, state);
-+	mfg->committed_opp = ret ? -1 : state;
-+
-+	return ret;
-+}
-+
- static int mtk_mfg_set_performance(struct generic_pm_domain *pd,
- 				   unsigned int state)
- {
-@@ -737,7 +967,7 @@ static int mtk_mfg_set_performance(struct generic_pm_domain *pd,
- 	if (mfg->pd.status != GENPD_STATE_ON)
- 		return 0;
- 
--	return mtk_mfg_set_oppidx(mfg, state);
-+	return mtk_mfg_commit_opp(mfg, state);
- }
- 
- static int mtk_mfg_power_on(struct generic_pm_domain *pd)
-@@ -762,16 +992,24 @@ static int mtk_mfg_power_on(struct generic_pm_domain *pd)
- 	if (ret)
- 		goto err_disable_clks;
- 
--	mfg->ipi_magic = readl(mfg->gpr + GPR_IPI_MAGIC);
-+	if (!mfg->variant->eb_always_on)
-+		mfg->ipi_magic = readl(mfg->gpr + GPR_IPI_MAGIC);
- 
- 	ret = mfg->variant->power_control(mfg, true);
- 	if (ret)
- 		goto err_eb_off;
- 
- 	/* Don't try to set a OPP in probe before OPPs have been read from EB */
--	if (mfg->gpu_opps) {
-+	/*
-+	 * An always-on GPUEB keeps its OPP across GPU power cycles, and the
-+	 * vendor driver doesn't commit one at power-on: only do it when the
-+	 * requested OPP changed while the GPU was off. Sending it on every
-+	 * power-on sometimes gets no reply at all, stalling the GPU.
-+	 */
-+	if (mfg->gpu_opps && !(mfg->variant->eb_always_on &&
-+			       mfg->committed_opp == (int)pd->performance_state)) {
- 		/* The aforementioned deferred setting of pmdomain's state */
--		ret = mtk_mfg_set_oppidx(mfg, pd->performance_state);
-+		ret = mtk_mfg_commit_opp(mfg, pd->performance_state);
- 		if (ret)
- 			dev_warn(&mfg->pdev->dev, "Failed to set oppidx in %s\n", __func__);
- 	}
-@@ -962,6 +1200,7 @@ static int mtk_mfg_probe(struct platform_device *pdev)
- 	mfg = devm_kzalloc_obj(dev, *mfg);
- 	if (!mfg)
- 		return -ENOMEM;
-+	mfg->committed_opp = -1;
- 
- 	mfg->pdev = pdev;
- 	mfg->variant = data;
-@@ -978,7 +1217,7 @@ static int mtk_mfg_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(mfg->rpc),
- 				     "Couldn't retrieve RPC MMIO registers\n");
- 
--	mfg->clk_eb = devm_clk_get(dev, "eb");
-+	mfg->clk_eb = devm_clk_get_optional(dev, "eb");
- 	if (IS_ERR(mfg->clk_eb))
- 		return dev_err_probe(dev, PTR_ERR(mfg->clk_eb),
- 				     "Couldn't get 'eb' clock\n");
-@@ -1088,6 +1327,7 @@ static int mtk_mfg_probe(struct platform_device *pdev)
- }
- 
- static const struct of_device_id mtk_mfg_of_match[] = {
-+	{ .compatible = "mediatek,mt6983-gpufreq", .data = &mtk_mfg_mt6983_variant },
- 	{ .compatible = "mediatek,mt8196-gpufreq", .data = &mtk_mfg_mt8196_variant },
- 	{}
- };
-
--- 
-2.56.1
-
-
+Alice
