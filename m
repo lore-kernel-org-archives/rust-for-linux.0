@@ -1,64 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264427;
-	b=POKJWWqScYhERYh3T73OUU1Xqus0gzT6653Wtj5tIy9Zg4eyTAdXae+07iylEKJM/hKd
-	 Q+1Z4OM7/hMCKmsPjgyf59G0GvtBDo/Sjaj2GkeCY2+RnYvros0wCE1qmJcXgu+lWCanR
-	 vS4jRaDimKQEZJCyP9GkLYFszhWlwjmvXqM22XvMwXbKi3QUDPtxzRqn0XbWVrk2ZM4h+
-	 Mblgo2aNUdLJEA2gfESzwkiaqpk/8rPwQeF+buFrx9qpEuJsS2UebzBWbKy9nizB011an
-	 33iqd+6SdygyLhszyz+zTlqLcW3gH4/1EOPAVajlMVLXfTVdGMaGdw9+jAXhbJZwMaQ==
+	t=1797264497;
+	b=LtrsG+apKHgGsZB2fKRaemWPPd/T/9zF23GAKwjwmTOJBWY/cuQPmYqJM9oI9xm2rY50
+	 raDpke2Wx3KjgFFUufN/s+ScfP2dGy/mJAsw6Ur+gI40x+kHJULcvhCSRICjgixayhuqo
+	 k4sfHPoNcRe5e6BA7XVYCIanjkL+KRIgEA6VhkNc7tZ04jU+boh6YQ6thTwZBRI6ghL/p
+	 HZxh3moxR3mFowVj9U2vIeIowpZ/fdvj18L+iq2KceCkOWc07svL0GZy12QMtqFz9E9fY
+	 UGSNql6IBJkf9PtPMNPsEVo63L2B7igO1sMy7RSKECZZ/66FbBk7/IFxyHvbkypOpBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264497;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jUNvVrKNx/2JjKkXcRclTBSZsUDdqAG5QAc5W+fq1uc=;
-	b=5MSIs4RPIRbCidtVY1u28pP3C4LCCcAkvxJ/w261tATKuGifPADWCRcugvIYgYX2Kt14
-	 A+22LFdXVY8Jy7K30MY+2hVMlwYk0Yf+HDcOgQzLsJJWSUrJK00Lvk6sXHpC/gYWLrSK4
-	 4hxBv6fkadUNzE1ey+aCtVHungY5BMmKJTv9mtpdkwxwBvX1SUHYCaEXfJjk+CkHe4Uhv
-	 wt/vz/Io4oLJ3utahRnSzmfHFSwz66rIll5VuAzeXS9V3Lj6lVl7GdEbuGlcDszFHOlOm
-	 F2m20zRBFSv7NAtxa0jPJua3u10YGQ8BZSG2wP8I1d89/RnbR9R8m3BWmHFkD4eH2dQ==
+	bh=BCACmzLyceU2tjKFXvE8TUJwD9H/xKuCCyfH9E7LREY=;
+	b=uEuBqB6juSSy+MtT886EP2JtoAebn+lDH0QKddjD6uwnY+3T0MnAqSM5nHPiRElisLGC
+	 vXAyd+8UFNpGp1eRnPfTDYDWgQBgMeA7kam5dFP8oZMedRglWoRbn3XdOjbQmd3WGXhGE
+	 NAIm7LT4KHfxBMwpi2chiBM7uO1FaiV/J+bzFg+JxstVJW6mux9+UzQI5BNLHBv1dfHWW
+	 k0eGxXiXUJL4o+0GevXI7STdqlHls2HusWLJVlq4PKskltb6jAw9yJuu5CD52aYMg6FVX
+	 zegMaeiyaX32HK35ZxH3EMRXVmByiI/H27NVaCwtWUEVlF+BUVW23csFDTGb+GBrG4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elxQF2To;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XFS0Uj8P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C33606A330;
-	Mon, 14 Dec 2026 16:07:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269B3606A33A;
+	Mon, 14 Dec 2026 16:08:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elxQF2To
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAB781F01565;
-	Mon, 14 Dec 2026 16:07:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264427;
-	bh=jUNvVrKNx/2JjKkXcRclTBSZsUDdqAG5QAc5W+fq1uc=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XFS0Uj8P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D36F1F00936;
+	Mon, 14 Dec 2026 16:08:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797264496;
+	bh=BCACmzLyceU2tjKFXvE8TUJwD9H/xKuCCyfH9E7LREY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=elxQF2TojaDQEPBgtGInE0GPq4zkLl0ZkoYWsNrvREO3vF287emtMeiqL8if1G+J7
-	 saSp46KYF/bcTSljY732wmR8rPke6aQ9L9QtK9ip1fI39pgTzRZw+olZRuAp8A95yp
-	 uMlEu7jEnCSVJCGQEom5XHnFtFInQmC3OIUmB59KMPVqheUi/1y52Z+AsLm3ybknYb
-	 AkNxl8Ek5gvkFj1zdDb/hLfVasUNG9EnQy44JuAsI5/lh+79z2PL7fAMgDZ9dNaHw8
-	 NfYmqfniBXAffdljGV8KChuLVW7JhcWwBHVRVHTSCtl33vnNAcZl2SxAbtmRNw2EYH
-	 M7JsnJApS3NxQ==
-Date: Mon, 14 Dec 2026 16:06:59 +0000
-From: Will Deacon <will@kernel.org>
-To: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com,
-	liviu.dudau@arm.com, robin.murphy@arm.com, joro@8bytes.org,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	gary.yang@cixtech.com, fugang.duan@cixtech.com,
-	daniel.almeida@collabora.com, aliceryhl@google.com,
-	p.zabel@pengutronix.de, daniel@fooishbar.org, akash.goel@arm.com,
-	karunika.choo@arm.com, lukas.zapolskas@arm.com,
-	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org, cix-kernel-upstream@cixtech.com,
-	robin.wang@cixtech.com
-Subject: Re: [PATCH v4 1/6] iommu/io-pgtable-arm: Support PBHA bits for
- AArch64 stage-1 PTEs
-Message-ID: <ayAUI5iDhXGD_vRi@willie-the-truck>
-References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
- <20261208094420.1363742-2-cunyuan.liu@cixtech.com>
+	b=XFS0Uj8PlJe5jnxhBRIrq0dQGPYld1GINkygQ8Nc6IjUFaPmJ8zQoQXEn8SthTLDF
+	 ZBl4DLC8T2cFD/2A92hb+FXfJ3oMzV0NW+pTrrD+OnAwL1tohxDJjPp9Zv3ubIdJUH
+	 JJw17pAXAgjGJ4iFkdI84bb3BIkvspJlTN7qLxI8=
+Date: Mon, 14 Dec 2026 16:53:13 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Shengqiang Zeng <poilandgginchi@gmail.com>
+Cc: Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Carlos Llamas <cmllamas@google.com>,
+	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>,
+	Wedson Almeida Filho <wedsonaf@gmail.com>,
+	Matt Gilbride <mattgilbride@google.com>,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 2/4] rust_binder: return EINVAL for failed ioctl argument
+ copies
+Message-ID: <2026121400-askew-dreamt-3e19@gregkh>
+References: <20261212-binder-batch3-2-functional-v1-20261212-v1-0-e9727a54c222@gmail.com>
+ <20261212-binder-batch3-2-functional-v1-20261212-v1-2-e9727a54c222@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -70,36 +75,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208094420.1363742-2-cunyuan.liu@cixtech.com>
+In-Reply-To: <20261212-binder-batch3-2-functional-v1-20261212-v1-2-e9727a54c222@gmail.com>
 
-On Tue, Dec 08, 2026 at 05:44:15PM +0800, Cunyuan Liu wrote:
-> ARMv8.2 AArch64 stage-1 page table entries provide a 4-bit Page-Based
-> Hardware Attributes (PBHA) field in bits [62:59].
+On Mon, Dec 14, 2026 at 10:42:29PM +0800, Shengqiang Zeng wrote:
+> The C Binder ioctl handlers return EINVAL when the BINDER_VERSION copy
+> to userspace fails, or when the BINDER_SET_MAX_THREADS and
+> BINDER_SET_CONTEXT_MGR_EXT argument copies fail. Rust Binder propagates
+> EFAULT from the user access helpers for these cases.
 > 
-> Mali CSF GPUs (drm/panthor) use ARM_64_LPAE_S1 page tables and can use
-> PBHA together with GPU SYSC_PBHA_OVERRIDE registers to control the
-> system-level cache (SLC) policy per mapping. On SoCs such as CIX Sky1,
-> display and other bus masters cannot access the SLC, so GPU mappings of
-> imported dma-bufs need to bypass the SLC while keeping GPU L2 caching
-> enabled. Clearing IOMMU_CACHE would also disable GPU L2 caching, so
-> PBHA is needed to override only the SLC policy.
+> Map copy errors to EINVAL at those three call sites to preserve the
+> existing ioctl behaviour. Errors from set_as_manager() continue to
+> propagate directly. set_max_threads() only updates the thread limit and
+> cannot fail.
 > 
-> Add IO_PGTABLE_QUIRK_ARM_PBHA for ARM_64_LPAE_S1 (rejecting it on
-> ARM_32_LPAE_S1) and define IO_PGTABLE_ARM_PBHA() and
-> IO_PGTABLE_ARM_PBHA_MASK in <linux/io-pgtable.h>. Reject non-zero PBHA
-> bits in arm_lpae_map_pages() when IO_PGTABLE_QUIRK_ARM_PBHA is not set.
-> Keep these definitions in <linux/io-pgtable.h> instead of
-> <linux/iommu.h> because PBHA is an ARM-specific page table attribute
-> used directly by io-pgtable users.
+> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
 > 
-> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
-> ---
->  drivers/iommu/io-pgtable-arm.c | 21 ++++++++++++++++++++-
->  include/linux/io-pgtable.h     | 13 +++++++++++++
->  2 files changed, 33 insertions(+), 1 deletion(-)
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 
-We can't really support PBHA, as we don't have a clue what the bits end
-up doing and, even if we did, it would be an SoC-specific property that
-would need to be described somehow by firmware.
+No blank line after Fixes: please.
 
-Will
+thanks,
+
+greg k-h
