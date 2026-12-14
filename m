@@ -1,110 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797224171;
-	b=5p0t70EKkktrA3t5P5D01rqR/nwL06gGSmlLc9kTRtFAg48/5FWRiDMz0SxhYA7v1BbV
-	 T7K194hQjndYtsXXxpRJ+C22UKTaeGx0sRSh3+2XXGC+eu3dTuEb3BuGqKrb5ccRMbeFA
-	 dZBeQXuyZKi5I5EnEEHz5ZIfo5JAF9OxEHEuhEcEunTDc7+AHsRjlR0l/kpHMUgcLqAJJ
-	 /9Pp06GyoF7zkIGhfCoMHLXIwPz52i5UOFeQqBnliQBJKUZsrjpPB6uzYIz43JerZpC6V
-	 76CXaN8AJYNz0XokEYPJDFCOHPZUyg3PPRYTqAj+KsmW+i3emHUsbkuJXDzQ+OD5qCQ==
+	t=1797228331;
+	b=P/JbMZsG//hLI0liR2U9ikZx5AFh2nUSopTtWXNjsR2LKYZ7AAOGsDpTDNPyo7EUA6Hd
+	 VuDVpjIzhEjVWJUzthBHipQoynfLWrUwP1N3Ap8R/OmaBPp1WTGaeVup495uW9YXoqICE
+	 KKK6jTiluyz44KONrCISEjhxRHi5CaHSyml0A0ZOKHFVpJODaRHoLC3BweUKeKkYsfrOi
+	 1Enm97McNq+DLQpT4+gwqv9qTlN8iTH2TNu2bTIj1tJgRWhaLpa7KxDtOYXYnWrthu70r
+	 3bLggjalD/4y8h5L8jMBifnlujgrY+ogBOt8LA1beWfJ4sW0EEm4209vcP8cQ8L4u1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797224171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228331;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=PazrnyAwyGavsPSSzx2j0EzNXjJEmpIVoB3W6/6WCIs=;
-	b=cNd/2IMfKRoUseeolOdQTur/vnrCxy1OAgHBblKdxzYfcbV+n4NHVE83NjuBicoXkF1U
-	 k1vNj3RGUkjtuNFhvjzHdWbkDn6sKXAW26lqy5GRYgYKE3OqRSHbgDRANEax6fJ1qq45c
-	 GhZ3c/cuH5Qej5i9nhWzREvjW5xIBHQe1bY9gnToQD8HsvjPg6RlaCQqP5MefSoQ5gTsl
-	 WQvE8n/W3UUm5aDzNz9uZqsPxGbEBMPUhoq7ncqYkauZOYiRoW+Y3KUKJyhgVnBQHPNra
-	 +74UrFK3SLrb2sHBm9nVEDn4OFIgdQMU6TCvXNUqMlhYYic6RuME7LMpBt4vFaKUF3Q==
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=xJeKlNDT1yhI8yFJH278NFq+P2vYxcENy2HIB5PVFYc=;
+	b=fYajbURHPSDiklzdjgf7vMMr/LASR0xNgVykCdgupzW2mjxCc0cdkPgXaS2PoIQx08qq
+	 40Eq9i/VVX1pZEDRTrHyYE0KVL6RTaQ3xEc+IU6Pijw0Bz+Ekh925SPX5K5owpoQHYFPR
+	 0e6kKCRGUIdNboBp2oZFFFH8t2IVB2AroZ6Iw0SK+TLFP95rUIgTw/QSG7qOagbig4bME
+	 PKNEtCSfNf/5RHOorFbe9lblEyvS6EEiTKb5LYVm1aWNlAKB3VdTMBhXyyQAawUgEY7N7
+	 aOnAi+C+FHb1a4nxK1vrgWo0vx3iY05cYKPhCE9fz8mqabWYWGdjVwqDuLnahwcxhbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=x4h+tPoZ;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=t+UPCucz;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79611606A327
-	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 04:56:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79611606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB11606A31D
+	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 06:05:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FB11606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=x4h+tPoZ
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e060f22dc2so1242999b3a.0
-        for <rust-for-linux@vger.kernel.org>; Sun, 13 Dec 2026 20:56:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=t+UPCucz
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f07a960666so26276555ad.1
+        for <rust-for-linux@vger.kernel.org>; Sun, 13 Dec 2026 22:05:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797224171; x=1797828971; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PazrnyAwyGavsPSSzx2j0EzNXjJEmpIVoB3W6/6WCIs=;
-        b=x4h+tPoZboARoowO1Ez2cG7PpRuuUSVfXxqx6ilJvPanpb8qNVs43h8Tr+V124KsNp
-         kkdgKjgZDn2jWbdl8TVs5f8TK7BlpQ+zLmwzxq0eKr/uAmeqhEdcMP13cmgT2b9Yp37R
-         uWesJwe73YpcZXAYVyxhKKX9LrYlxKTZcMeEj2OFN8N2lI4l7Rc7iVAiliCqb/8TAZ/p
-         RtyqT7VhOT9zSqLAFf94KbZQ5Wd6aobIrhXy9WE+8GvgqbJFsQKMehWb0xQiBowgCvrI
-         ZZ+VjR6qvvbbgM0/Oqdd4hl7pwfr4aVgz74lZIZGbbCUvXHwGO8QHA3hQj1tQi0+V9OY
-         PIcw==
+        d=linaro.org; s=google; t=1797228330; x=1797833130; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xJeKlNDT1yhI8yFJH278NFq+P2vYxcENy2HIB5PVFYc=;
+        b=t+UPCuczZizRd6fZB2lgY8S3PZIdhRCwd29xihXmhSdp4quEoXu1AyAseRz9BP/aJu
+         Mn4C5yuLXi+O8Itf37FzD2dFTvUv5om+fWFj048sPF2QVF3xaTCCeyGYi2++4IwXOyZH
+         yjWMIWtsIbpEH5ilnSANQ44g+NWVsurTxCPQesLV8n2NmPRzkEjjLYMdu6URwTiN1k/l
+         lkzFTohXzGIldudIDhhyrUzXnzRWKCrONZbN8EizApKl+xm0O0dEWs65GVZd1r/xMFO6
+         QVvt5y/CWQkOf+H0SJ2vw6QLIYsplpxBTm61iG6TrlNbZk/6BUxs2pyNaMZnJW1fUcXq
+         fmrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797224171; x=1797828971;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PazrnyAwyGavsPSSzx2j0EzNXjJEmpIVoB3W6/6WCIs=;
-        b=b1lEvMEFZo8gbwbe0RC9NRAUVYS18ngEwGeJBOZvhEyI6acaSIeW+gUk3FPa9O+iY7
-         tOVqKM9Cm3TDa8MFTrePdSqSxlZSu5eHMyD1wRrp72SNxOAn7PsK6y3lIctXqeEpKi/D
-         yUZR8vnjl2opO/Vh4T/qBVoc84EZraIhxzizL3FZMUBHjt0asIiZtHpz5ZvnW3u4hQlR
-         sCa6MFY+uhMqD2FN/YklYFi5eEUb0g44W2oGj735hSM81f+C6yV7xqV68bWx2OYrpg/o
-         MbAfklnukRcQh+/We5uld6/teccuvVqFDm0OPRYjvknKKhpEsJ0/RNvtsqlYcBwgEdah
-         W3eQ==
-X-Forwarded-Encrypted: i=1; AL+hErHIzcRNz+e3wnaae/tjpzfEa8L7rhgJf0H6S8/GKLqIrG22m9R4I0EpyVhrY5P5tvV8v0bXjBwVACn3i5yjPg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQiKIi+6vQ302kDcE6R5MbrPxQ99yZkKuXdO52SolSk9yUa+n7
-	oqAKeNDoFD2//46fhsUPvqvvBgjZMxHnfljgOwojEtcuQ9JW2EJO4XATDWLZfB/qAA8=
-X-Gm-Gg: AZFdTZfmyNG3S/OvIQPxOz6Epx54/jfaTfl5bOQ7YfqSavhohKwa2+FFkgqPGBKSzdt
-	z4zs7KCGMFvSt73zqfXDaRpa5wlqa3TtPAZnXuR4NYaZksV2CBlmXtUNPykeDh1fvS66XdX+AmP
-	5xibE/bcbsb7sZFbLvXCHTMe/kx9d4w3wPhRc3oMmBkIhs+pxFaLW5QoU263i+/+AAONvZPQtj5
-	JcO8v9gpgq54hJ6XYiGKyY2Mb+xUKs5fouqQwOPXof2FAT07KTfadl5NoX5VHLOCpKyRItl9VN8
-	7VmTaYzt6RvmlGjU56FuGcn4HMMyhrrWziRXVJ3kP5IKrPhtmaNOjchIvw8y53/06SqnJW7545T
-	21yPCDdxPqp638NKp4A8dtotEHgeXRuQjAzq37ODsDvHGdaVU6p52fJnBIJBRGEWVWb5in++izV
-	lE4ka3yTel47j7gaG1J85fv7IPkkLZhaZujtFu3tnGyx9PggANSRMco/9OwZjdTdEnZ7KuYmhAW
-	L7g1q6cVvQAPGUdFvCImBPrU0LzdCsvva2bGKc5VLkQp8zJjlsvOSQDnYBSvfAxkQnXUFQjZaYV
-	eWBp3CS3zWkWn3+lN8ol8LqTUAw0Tg==
-X-Received: by 2002:a05:6a00:1802:b0:8e3:a91:c217 with SMTP id d2e1a72fcca58-8e983e33111mr3612346b3a.30.1797224170537;
-        Sun, 13 Dec 2026 20:56:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797228330; x=1797833130;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xJeKlNDT1yhI8yFJH278NFq+P2vYxcENy2HIB5PVFYc=;
+        b=j+msX4m+vRd3eqhMRdB4VGoKOwUqOspiIc/ToLm9mbXXb7Qk7t0iwXONDSypbOj4+5
+         QmS7G7CUAj0O23P24rk2VrK0vfEhb/W1L9TTjaVxeHVbLLUcP9YJMZDGT3N8aeBJtgmG
+         27GF5/gK3WrVzM3/oV2HL3qyOioQLsM0RZcZQm2U0GzuRQI4zLsAIf7I7flBha25ueML
+         WUkYc+3YZ/4aHx9Y9yGNP6Q7OSECWWGkua8v05gnwYEKKytCjltBOvJXhPH84l7u84oy
+         j7uF46Lkv3Ftm0Nr/UyDTTrPUYhhDHqpjJv3uTEhHBUPh7ATbo+9Xjkg/WoC3x594CGT
+         uVsg==
+X-Forwarded-Encrypted: i=1; AL+hErHTBMnEbHIjNRqWuMu8dfdy8AEV7ZTN4KY3t1mH2lpjJ3yjXK/YK5zXbB/GQlMPHbjm77ftmgRFVrka5XgJhA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHf0IdBfow58I52i/ojRQAwz0YEiSyYNd8rv0T/OyXgWwxtOzo1
+	bI55dtL4w02YmY0JCOElq398mQRr9vySZTDFZHjh4UX4exUnA8wjp5XIdFtrKNRLIt8=
+X-Gm-Gg: AZFdTZdOwpOyqSQc8sii+jT8v2VoBiTVbV3CX5MFEtYK2p2bVY/t+6lb0vxIoJfn3sl
+	gJ7hO/cmB1Uza7QkHQPS/tHNrOaMNq6ifL7HLi4DEiXrOiV/f4lvNFZzGyFxICa/hzdkncAVUJ6
+	P2FkVrHJpIYpHXc/t3YyU7sZLKJcqoqzfnWz76WAyNYM2xLk/sYcU3SXRiB1CF12D0KoWFRkYf/
+	yNd0lota8o5ZJU5T5nTGZyMjuv4LyEw8oGXETZcGMAxT7hjiVeb+Tv3+ulMmTQ/0eLhfmwg6g8U
+	7gybJlzFOcYX3kMZA0sB1gDCErMAFemJ1nKqC4j/PznfV717aG2WoUQhSqTcSuVVEuNv4nTlgP8
+	wSz+SKLAtMtYCLg8UpXSYdmfLIvhqBAZJy5Bf3KVOUo4dtbqkEiGB0KTjqfFj6Q1+b5ZrJfWxRh
+	OVOhKvXl6t2kIGA+BeMaEWvPlIkDCadcZcI2WO+W4qKko4Mdou2rdpPws2dRgznX8VSF836aEZE
+	uzQYIaAGaaK28OcZ9VHNYvDCmef3Li2V6KHgs4o656pVVxuxFaFksHhErPbNNOupDvznmFetiUP
+	UGvsjT6cQJTSkz1qdbkl9muBIXCHoA==
+X-Received: by 2002:a17:903:4b28:b0:2ed:352d:c619 with SMTP id d9443c01a7336-2f4a92d8b75mr38146035ad.46.1797228330156;
+        Sun, 13 Dec 2026 22:05:30 -0800 (PST)
 Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea44c9e413sm2487974b3a.22.2026.12.13.20.56.09
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30b3b4csm31643115ad.34.2026.12.13.22.05.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 20:56:09 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:26:07 +0530
+        Sun, 13 Dec 2026 22:05:29 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:35:26 +0530
 From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Andreas Hindborg <a.hindborg@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Yury Norov <yury.norov@gmail.com>,
-	Dirk Behme <dirk.behme@de.bosch.com>,
-	Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH v4] rust: add a wrapper for the `num_possible_cpus` C
- function
-Message-ID: <ax9250MtCDKBY9ij@vireshk-B250M-D3H>
-References: <20261030-num-cpus-v4-1-6b59d5470da2@kernel.org>
- <CANiq72nY0jXfbQUH5d1jTTxMSmavwB=nkG4P+h6PLZZwFV7tSA@mail.gmail.com>
+To: Priya Bala Govindasamy <pgovind2@uci.edu>
+Cc: rafael@kernel.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
+	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
+	aliceryhl@google.com, tmgross@umich.edu, dakr@kernel.org,
+	daniel.almeida@collabora.com, tamird@kernel.org,
+	acourbot@nvidia.com, work@onurozkan.dev, nm@ti.com,
+	sboyd@kernel.org, zhongqiu.han@oss.qualcomm.com,
+	linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	ardalan@uci.edu, zhiyunq@cs.ucr.edu, dzueck@uci.edu
+Subject: Re: [PATCH v4 0/2] rust: cpufreq: Add `Send` and `Sync` bounds for
+ `Driver::PData`
+Message-ID: <ax-HJhcZGU7WFZnG@vireshk-B250M-D3H>
+References: <20261214040216.288458-1-pgovind2@uci.edu>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -114,29 +103,27 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANiq72nY0jXfbQUH5d1jTTxMSmavwB=nkG4P+h6PLZZwFV7tSA@mail.gmail.com>
+In-Reply-To: <20261214040216.288458-1-pgovind2@uci.edu>
 
-On 11-12-26, 14:03, Miguel Ojeda wrote:
-> On Fri, Oct 30, 2026 at 5:08 PM Andreas Hindborg <a.hindborg@kernel.org> wrote:
-> >
-> > This function returns the maximum number of CPUs that can be online.
-> >
-> > Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-> > Reviewed-by: Gary Guo <gary@garyguo.net>
-> > Assisted-by: LLM
-> > Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+On 14-12-26, 04:02, Priya Bala Govindasamy wrote:
+> Dear Linux kernel maintainers,
 > 
-> Applied to `rust-next` -- thanks everyone!
+> We are developing a tool called FerroLens to detect potential unsound
+> behavior in Rust code in the Linux kernel. The tool internally uses an
+> LLM to detect bugs. We then perform manual analysis to verify these
+> reports. FerroLens reported the following bug in rust/kernel/cpufreq.rs:
 > 
-> Viresh: I am not sure if you wanted me to pick this up given the
-> Acked-by (normally you commit these, I believe), but I thought perhaps
-> it was due to this coming from a bigger series in earlier versions (?)
-> -- please let me know if you prefer that I drop it, thanks!
+> `Driver::PData` can be moved between threads and shared across them, but
+> it is not required to be `Send` or `Sync`. This is a soundness issue and
+> no known failure is currently triggered by any in-tree users.
+> 
+> Patch 2 adds `Send` and `Sync` bounds to `Driver::PData`.
+> Patch 1 first removes an unused `CpumaskVar` field from the `PData` used
+> in rcpufreq_dt, so the driver still builds once the bounds are added.
 
-Thanks Miguel. Please take it via your tree.
+Applied. Thanks.
 
 -- 
 viresh
