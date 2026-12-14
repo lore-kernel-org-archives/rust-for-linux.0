@@ -1,102 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797253618;
-	b=lFS9A70boQITIcbuxhqhpLK3y4xV98Z2N02tcytE4y57Q/IZfmGrp/uvdQ9YJDkYRP59
-	 G3l7KR2DhBD/8hLLwtnJUJ6AeM9nsQiH0mloQBOWsN4BF6CM1+H2lhEPtm5r8gzycSThq
-	 gFJsHkZjplbfsNG5qViNkAfnIdFTdBPxHKI0aC9tYYEQbvWjb4nIG9PnDqw0L4BavecWE
-	 oORpJFfK+qqMUCQb2kJJFNbJfLhbaWUO8x9Ri4SBaFpy64lFV764xfcBvFJNXkWpBSv4Q
-	 CHnu9WcQN8377KXboLi/RKUp9Ek0jWQqD22vtLqXnu5n0/qc4yFvjhiFsCgY0VokxCw==
+	t=1797253862;
+	b=Nl4LVHry267u1kMQQakWItIW/wJ9Ih+X/wYePubX/EVzaHH276E2fEBxNeqVI+PE9f+o
+	 yplpu3aR3TTHYdtF21Ma36gEd/29dYEVPxnl/BTcy2jk7a0Atxiq4edRWSMqdzn/ErFd7
+	 akQfr+34nbn1FTwe6JyDLEQeJsf8acDg8lomE7PfpLqu6BUnhRWLWInmlWz3X48jIivJy
+	 bf7HJR22YjhnT18oo5eeKcn0F8G+1qOOIuoHzXQXyfn3lHce8WuIE6jVS0sX6yu2S2d+2
+	 uqyFM4fg/Y3L3iyihN8nEvH4g3X2hRe30GOPR0OfNDtAAhHkSKssQuxFDE+nm6TOStA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253618;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=R/kGWkXt8JEvO+G0PQrb96KQyYVPbAqTDWTZO/Q11PY=;
-	b=clYvR6l8KdaysSDYXKVGJycei1C1Z3b0qD4S0IAoTBl030eEiM0kQ8PJTp73sxI5zE4G
-	 /1OxZ5NoaGBdQRqhDH8a8w3C+Ps9njdKM7F8a6NEmOUAdN91o+/eD/OA8Sq03M/+EDKo7
-	 9Q+5xyg9ruJmQc8y5zYr8sgMpSHqXdt+wGEZbpXST/4UuXLvLZDqDNhQn+i7w9ic/j91+
-	 lOZ7k1JCQRoL+hYQTTMRDKEL8tsyleXiy4L/MDwQsB6uXUnXFgli8NRVeblDCwjfgdJiX
-	 kPHKaUivnmwCNzMyF0PfF4kII/FnpKXDT3T+gGCL6emJTGA1LHbzSKyL4bLMNVEIbHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253862;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=vlHKz+5UzqLST09fQs+cfItgM8PNT675rqRbzXBS3vw=;
+	b=Pdzu0zPwfCDCK164Xb+KVQS/+14KmweA7EE6gJiy2rictn09N4eCGp/QvqGdXqw83pix
+	 UTrVRwFbQmqyMGc1hAHN5VtopT2m15rrZmgMy2YgBkjZNZJ7gpEKVhrlPyDtE8fkl5/Dr
+	 qLFqxSBzavLWdaKloOOvc6uELHqoHoi0JdCfkuNO5UBf5NqUYrSVUASLoEJEOgK3eKhfk
+	 xv3bSJxhp6rixAhpdO4xBOjPOheFp7w7s7Fryu2r1MlA5jZ+meTH90McBNmgn7rH95ki6
+	 7eKSRIsxY/kI3dfcxLOJb6wx+v9oOmP/4H+8oZaEaSdlPIU3/ddvqU4zHrt5zWehclg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Txbcx/bL";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=fURYJyZy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F8E606A327
-	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 13:06:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F8E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BD4606A327;
+	Mon, 14 Dec 2026 13:11:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87BD4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Txbcx/bL
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c39b7b65c3so241059e87.3
-        for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 05:06:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797253616; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LivXkW739Gzuiv3jtN48OI1rz/3IajA2h8PMJhIYid6paKoAdc+1ZTG4Obc9l73UVC
-         /loG/Fo2B9dgI42E8BV1FEGTSPbWqMwyoLME5vD472nRT2IS0kOJeJOO5zHlT1YZycZL
-         Wl30GKAHhyrLCkNSpiSqkM8N+oXvKz9O2doezwyswMx6rootjwu88TZudtJN9Ul2Buoe
-         vK3gFoIuh/UGNSPdeMFyeaVysd+JEBtcn92XXGzetHaJBWSd091FMFHvCbsY9r4NxC+2
-         u/MoB9aJ2r8XZ+u21eheKnCpmTSd8gEknCMVnPrsJUpCuu46FwsgC85AOOOwj3C1Rnbt
-         G+pQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=R/kGWkXt8JEvO+G0PQrb96KQyYVPbAqTDWTZO/Q11PY=;
-        fh=s/4Ux92IYvCWIeU5bXBZhI0i5PkbPgn6R83ppPtyOj8=;
-        b=oVi1IWLAfXLM1EaLDX4CsxzVZaMdsen4tglOqYGslkRaw1IfdJH9rL6yp1Z/VmLUT+
-         xsMmRILS+Hk2RBj8/j+lGKuR7zwyy1MGpKOPkeNEH10yfSwMlK8VE5e/KcV4Qj6AVbCN
-         oOtXkm1f5fnUUNkXIN3AYuyjDWfZPsUX7ubds6csdS7cxcEjnuhzXZuDOGcm/hPVi3Oo
-         I92FXmH1prDNLfhuyjVYIBlcv03fiWgkP2pup8jQF3ZGjO6zGbW0razGd/qFSkXb0AW6
-         y9o7iZxOcYoq2sQFEp4EmdPhRRhszvzn5btDjcoS2TucUCdixtMYzaaICZqSchKa24UU
-         M6WQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797253616; x=1797858416; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=R/kGWkXt8JEvO+G0PQrb96KQyYVPbAqTDWTZO/Q11PY=;
-        b=Txbcx/bLPZ6TkADTieYmaxvfUoM6UDc3k4pSSV/Z8of5cpyZ49gf7Qzkgu7d/wlksK
-         xNfd88aLFeqId44O5bWSGoABf/4M557B2c1h7w7+TXDqVvE3wiW9zMPy1IUXt3Vlk5nG
-         lONyMsIaHR6PEtitRiC7PUborMavj9ark90m2X4oPy0fPINcMMGC1SlxdtfXhealaEjv
-         PX4z3yOk6megwfoNtOJy1wcfakRu77q/0cb3L7w24fZp9kIFpn6G6LVVdP9VFq9G12Jm
-         1yTRdfUhQw3H99ac24gHM2tksKh74JcyLlAPGbijogztyBh9KZ9UnkS/dmDtf8KV9qhO
-         pz9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253616; x=1797858416;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R/kGWkXt8JEvO+G0PQrb96KQyYVPbAqTDWTZO/Q11PY=;
-        b=v+w8KHqCyxsIDYC8iwElFuoLpyecnUU4u8IBY5JKNt/I5chdsgBY2tRRn4NZNL4P5W
-         ZvPZHjiLuLMXGXjkcfi7A37iuvCEVPzF/JHGRNt68cxcOM4f79fmHGiAPjH4Upnmzsih
-         NZ1+dY0nT5OMCZPAf0KAD7cVQAOxMd57vXJ5Xw1hip6kjauCYTLlTk7BLzaRXP7iGHCf
-         IzrZg5pVwfLjVZvVEOYaUG6bz1QvzDf6Lq9rUitrcOW7IrEYUv+/QFr3ZFSDeBpMRyfq
-         gCnuadKdIUlZSH9CN3REmgMze9FIt25BbctCqGKnV3NwQbNOG/vRMChuNqKVJduz1I47
-         8mWg==
-X-Forwarded-Encrypted: i=1; AL+hErE7SdHt8GPvqjHW1tQhpGQuiXj+3unnPN1VHxmMhNtResbNyBvsvKP7sEymIX3DNggVOp8yL6nyiG3FWMEZQA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoIpSUivFUZ8yoIpXXcCXr3ePsneaChZEucj6Z7wAfklNFzAwN
-	7rGysjOXmqJlZB0T6wQ3JSFk8OKApqG4HLawyEE1URalrNiyFNtnW0DaVeF/EBazcCGEQ/f8kJS
-	/L/jwakRBmFfHgtD9V2IEF/ZQtdxoRjw=
-X-Gm-Gg: AZFdTZelD7eQj9207SN9W0qRrssT3jY+UaLhZnFG548RJCniF5HYiII55zt5JUtlrRW
-	6UiTWUU74sXGhHvag0+E022p/frQe5yvsSjUs8Fntg1DAxFuY+GA2Ix6tMUrhxJ4Iw2yPrWwms3
-	HUDF9Kt70WZBz7jFDKxOPlNi9YbdSm2xirTYcClohCqGAYt0zwGx/pfsK8LqPSg2SONF6nvM6jT
-	sJnAtfipUAD2OGaO5KDZsuXbnTn9uIccspMs401r8MMQPi2AlwRHSprtiar8CwBsgiGoZeHPIT0
-	qbn/3AYfYWU5X2NZmjKKlm7g8W6/8XQNSrMU/6nZRpmDqtUiXHCKLSNY84w5XdSxlkjiD94ot1G
-	LmfkQw4TCZ1LbSUzd0wFh5wCzIK6zEh6iX+cGOZLGJxe1jTatdudqAxE+DDw4qdLBcHl5og74Vd
-	3cqs/qR6UJBLnGV1WxC2jY8YBiNSPc4B3bcR29PH/hZKoSZwnAiowjkqgYntHUkDo7utLfm24Ki
-	bTvnn/7GJ5FZwFiETrvQTcZhTLtaP673ljBmu9N68gJ+QS6VTbZ9vZNz6wWMQ9y8pnEpjo=
-X-Received: by 2002:ac2:5683:0:b0:5bf:fab6:c41a with SMTP id
- 2adb3069b0e04-5c512658ee2mr1866319e87.3.1797253615764; Mon, 14 Dec 2026
- 05:06:55 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=fURYJyZy
+ARC-Seal: i=1; a=rsa-sha256; t=1797253828; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=BMKBD9YRULbR+ROBc4UP9mFhqjjI5AR1MatXnX5BCQdmCqlZoRbfa3ztFF7o+HBzF2kE3E7nGeI1W7ynTkZDmFWML08QcqyGmJyPH119dO9nsWolA5KbEDHgHCC4pI5Ih8zEucUBlRPM2BgCM08Cr/EVP6dpGUu72miNPfmOWGk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797253828; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=vlHKz+5UzqLST09fQs+cfItgM8PNT675rqRbzXBS3vw=; 
+	b=mt/aCcTF6BMArpf9RLyZlinz9n1kxiI67ZzxPE007Idrqgd1TEdPYAanLWPqW5mw8o6ZxiO88bWD2dw3jhEX8HU0l5DmJmSqSncS+tD2FWyiI3v/7zidreFhZea2OpENrEOo8hji4Rp35Qw8CEr+/XtcitC2z5AANQ9fJgoXfgg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=fURYJyZyNcEqiylYmV/q5vMDAyveVzrrVpN6sEL/SBGV/P+e8juAtar6Vgw8r1JMzUgAvJJev6WnR1r+cCFXeyBcsxUG7HWEBKO5l1Q3pnbne6akGma7oOmS25qHc0Jhwf0p0MrcI+1XMriosAb8bDDPR3A9cqquSWRpZ1qG3xo=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=vlHKz+5UzqLST09fQs+cfItgM8PNT675rqRbzXBS3vw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179725382182692.28022129855913;
+	Mon, 14 Dec 2026 05:10:21 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Daniel Almeida <daniel.almeida@collabora.com>,
+ Alice Ryhl <aliceryhl@google.com>,
+ Boris Brezillon <boris.brezillon@collabora.com>,
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
+ venkat.yadlapati@yahoo.com
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-pm@vger.kernel.org, phone-devel@vger.kernel.org,
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Subject: Re: [PATCH 4/6] mailbox: mtk-gpueb: Add MT6983
+Date: Mon, 14 Dec 2026 14:10:14 +0100
+Message-ID: <qhn7ZEQzRCS9-5EpNT3AGA@collabora.com>
+In-Reply-To: <20261213-aries-gpu-v1-4-dce6149d3a96@yahoo.com>
+References:
+ <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+ <20261213-aries-gpu-v1-4-dce6149d3a96@yahoo.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -106,58 +85,110 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260916-docs-rust-num-integer-sealing-safety-v3-1-00f950426c85@younes.io>
-In-Reply-To: <20260916-docs-rust-num-integer-sealing-safety-v3-1-00f950426c85@younes.io>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Mon, 14 Dec 2026 14:06:44 +0100
-X-Gm-Features: Aa3M54oXl1JH3CR0YUmJ6B20J2nUPEJloAje_Ld8YqW3v4E-nbDh7EN_Q9x6WGU
-Message-ID: <CANiq72=h8_eehKzvbH84DgMjWxiHPTPudWZZOLEzB5Jt3Div8w@mail.gmail.com>
-Subject: Re: [PATCH v3] rust: num: document why Integer is sealed
-To: git@younes.io
-Cc: Alexandre Courbot <acourbot@nvidia.com>, Yury Norov <yury.norov@gmail.com>, 
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, Sep 16, 2026 at 5:10=E2=80=AFPM Younes Akhouayri via B4 Relay
-<devnull+git.younes.io@kernel.org> wrote:
->
-> From: Younes Akhouayri <git@younes.io>
->
-> Bounded relies on Integer implementations to provide primitive integer
-> semantics when justifying unchecked operations.
->
-> Explain why Integer is sealed next to its private supertrait. Document
-> the dependency inside fits_within, so callers can rely on its result
-> without repeating that explanation. Mention sealing in safety comments
-> that directly rely on integer metadata, shifts or conversions.
->
-> Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-> Suggested-by: Gary Guo <gary@garyguo.net>
-> Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
-> Link: https://lore.kernel.org/all/CANiq72m8kycbfQ1teyne-OtB5d5TsUcX_WW0FC=
-kWB3Ayyg-qWw@mail.gmail.com/
-> Link: https://lore.kernel.org/all/DL88SQWYU15W.2CVZB5NVSSJGK@garyguo.net/
-> Link: https://lore.kernel.org/all/CANiq72kx-YPPEruOFdu-Dp7GX+8=3DEt6svG+s=
-QtqEmmF7kpnVyQ@mail.gmail.com/
-> Link: https://lore.kernel.org/all/DLDSZ09SM8HI.3PHPYGLV2YZBX@nvidia.com/
-> Signed-off-by: Younes Akhouayri <git@younes.io>
+On Sunday, 13 December 2026 09:34:41 Central European Standard Time Venkat Yadlapati via B4 Relay wrote:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> 
+> Add the GPUEB mailbox of the MT6983 (Dimensity 9000), with the channel
+> layout of its firmware. Its clock isn't controlled by the kernel, so make
+> the clock optional.
+> 
+> The GPU power domain waits for GPUEB replies in the noirq suspend and
+> resume phases: keep the interrupt enabled during suspend on MT6983.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  drivers/mailbox/mtk-gpueb-mailbox.c | 26 ++++++++++++++++++++++++--
+>  1 file changed, 24 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/mailbox/mtk-gpueb-mailbox.c b/drivers/mailbox/mtk-gpueb-mailbox.c
+> index cb5d830f760a..34d229ef5746 100644
+> --- a/drivers/mailbox/mtk-gpueb-mailbox.c
+> +++ b/drivers/mailbox/mtk-gpueb-mailbox.c
+> @@ -75,6 +75,7 @@ struct mtk_gpueb_mbox_chan_desc {
+>  };
+>  
+>  struct mtk_gpueb_mbox_variant {
+> +	bool irq_no_suspend;
+>  	const u8 num_channels;
+>  	const struct mtk_gpueb_mbox_chan_desc channels[] __counted_by(num_channels);
+>  };
+> @@ -150,6 +151,7 @@ static int mtk_gpueb_mbox_send_data(struct mbox_chan *chan, void *data)
+>  static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
+>  {
+>  	struct mtk_gpueb_mbox_chan *ch = chan->con_priv;
+> +	unsigned long irq_flags = IRQF_SHARED | IRQF_ONESHOT;
+>  	int ret;
+>  
+>  	atomic_set(&ch->rx_status, 0);
+> @@ -163,8 +165,12 @@ static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
+>  
+>  	writel(BIT(ch->num), ch->ebm->mbox_ctl + GPUEB_MBOX_CTL_IRQ_CLR);
+>  
+> +	/* The GPU power domain waits for GPUEB replies in the noirq phases. */
+> +	if (ch->ebm->v->irq_no_suspend)
+> +		irq_flags |= IRQF_NO_SUSPEND;
+> +
+>  	ret = devm_request_threaded_irq(ch->ebm->dev, ch->ebm->irq, mtk_gpueb_mbox_isr,
+> -					mtk_gpueb_mbox_thread, IRQF_SHARED | IRQF_ONESHOT,
+> +					mtk_gpueb_mbox_thread, irq_flags,
+>  					ch->full_name, ch);
+>  	if (ret) {
+>  		dev_err(ch->ebm->dev, "Failed to request IRQ: %pe\n",
+> @@ -224,7 +230,7 @@ static int mtk_gpueb_mbox_probe(struct platform_device *pdev)
+>  	if (ebm->irq < 0)
+>  		return ebm->irq;
+>  
+> -	ebm->clk = devm_clk_get_prepared(ebm->dev, NULL);
+> +	ebm->clk = devm_clk_get_optional_prepared(ebm->dev, NULL);
 
-Applied to `rust-next` -- thanks everyone!
+No, absolutely not.
 
-    [ Dropped the mentions of the seal in the `SAFETY` comments as suggeste=
-d
-      by Alexandre. Moved the comment above the trait so that `rustfmt`
-      keeps formatting it. Reworded accordingly. - Miguel ]
+Let me explain your patch to you, since you're just nodding along to
+your LLM's output with none of the capacity to critically evaluate its
+output:
 
-I also took Alexandre's Acked-by -- I asked him privately to confirm
-just in case (thanks for the quick reply!).
+1. your clock tree definition is incomplete
+2. you depend on the clock either implicitly being on from before Linux
+   starts, or being turned on by a different user
+3. your move is then to make the clock optional for *all* users of this
+   driver
 
-Cheers,
-Miguel
+This is garbage, and I'm not even going to waste my time looking into
+the irq_no_suspend thing.
+
+>  	if (IS_ERR(ebm->clk))
+>  		return dev_err_probe(ebm->dev, PTR_ERR(ebm->clk),
+>  				     "Failed to get 'eb' clock\n");
+> @@ -298,7 +304,23 @@ static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt8196 = {
+>  	},
+>  };
+>  
+> +static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt6983 = {
+> +	.irq_no_suspend = true,
+> +	.num_channels = 8,
+> +	.channels = {
+> +		{ "fast-dvfs-event", 0, 0x0000, 16, 0x00ac, 16 },
+> +		{ "gpufreq",         1, 0x0010, 32, 0x00bc, 32 },
+> +		{ "sleep",           2, 0x0030, 12, 0x00dc,  4 },
+> +		{ "timer",           3, 0x003c, 12, 0x00e0,  4 },
+> +		{ "fhctl",           4, 0x0048, 36, 0x00e4,  4 },
+> +		{ "ccf",             5, 0x006c, 16, 0x00e8, 16 },
+> +		{ "gpumpu",          6, 0x007c, 24, 0x00f8,  4 },
+> +		{ "fast-dvfs",       7, 0x0094, 24, 0x00fc, 24 },
+> +	},
+> +};
+> +
+>  static const struct of_device_id mtk_gpueb_mbox_of_ids[] = {
+> +	{ .compatible = "mediatek,mt6983-gpueb-mbox", .data = &mtk_gpueb_mbox_mt6983 },
+>  	{ .compatible = "mediatek,mt8196-gpueb-mbox", .data = &mtk_gpueb_mbox_mt8196 },
+>  	{ /* Sentinel */ }
+>  };
+> 
+> 
+
+
+
+
