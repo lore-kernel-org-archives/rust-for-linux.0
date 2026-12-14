@@ -1,105 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240188;
-	b=PHB1tXfSG6mC3avqgQqYa7fA6J81LlEwtugHyqFq7gfyvGXQ2pjOw/+nnkOHky0cidzf
-	 PMtCq+cR+kGogvHVnltVC1VVsZBXTcsPPiUNa24ioJaw2vtTiKCw/fc1cb+HZ0mEv2orY
-	 6qmpGQuS2moNppIjix7vDsm04Fd+yRXoUsqnIkCRMl9yuSmRjYc2b+fEn57tU7yXiwZvF
-	 k6CZ2GyKxWKNdThdxGMDIJyc6fAR1LiLHdq3lbxy1DEBDvq6No9qVI8pp2rdu8pcinCmj
-	 FBPmQG7/UQWCljbeeT/vYM6RcznxG+k8gA3xUQENUdeuNNhjQAN1qcOKmswYcbeGVXA==
+	t=1797243693;
+	b=qTEvLX1H2D5S54LQMHbbgLrNNyRx62GzYWmQutAXAGhSZFQEURUz/Q+xFhrJ6iKpkc/F
+	 FhJQ0EmxAEvemNvqkhREbTSGcXycuZmiZdu3jKlDREsW+FQyVtY9Q3sB+qPLEYz2p/oj/
+	 KIHg/I74AZNnCEqUoss80m8j29X7mO/NNEWKt9d1ixGvFgJABBOdNa0P1/ipTJ7i+IIuB
+	 OueDNCCV9X+Bjii8QfV76zx4NOOYJYv8EyQRYk7si8tEbphA+gARU4SNejpkCfbS7E0IR
+	 JVmQNFfdEiluSoGzO2Hg65I5P2TiI+zkuGRN2nis2LTLUA+1AJ3sZMJ8do+ztlCEEaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240188;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:X-Mailer:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=3JzCD09evQM8/1uVOaW4MCVtFC3aub12PQTS8echtQg=;
-	b=oBeiS/IasKGx5GlRgOmzLjc1vkaAYaUGy5OTWLVD9vI+owqYccs2MT/ayHl7uPRkGgyj
-	 sTo0xRd0Yeq3Ri1449pMZ3OBzRY2pzO2zfu5XriCKwQ5FUctGfBRNZz91MzMa9g2vDzka
-	 HdRl3CuhJ+HT//lWbpTAQYrbi4SUcZ69oc8t/cB4vfX3kqMHybyMdwuqbso9pi2pFZH/7
-	 9yWlEaA1fk7VTTfEG6kwPOv7qA7ElHuhQkwJDhWSZavX8BSKprvGD2uFMA4wJ2GIFa1Pk
-	 1PT4fEuObCxZZhvAg2izifHi444Ep9Tb0/g7+t0Y1KbVOGD7LuukqJfnQclftOuN/iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243693;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding;
+	bh=YsRqrPukuCGGtjBOx/idvx9Dylt7HsSd6hRxf5lvLiY=;
+	b=MsXX1chyZGme+67CZmwZVrXsHwhchyxwyMrHcga05G+kPWOymiqIRUWlU/abIAgNLTMe
+	 rGU3zHUfnonww8f1jWCgEqdlk/IoBRAZJYoRUOM1hN94wl4/x5KOgIJ1fz8/rAiFtmfJo
+	 xW5ALBB7GhlMkzPnPUlhV9GXK4iJU5m/YxAn5XOywM2ULc4zEKR8SV/RL1sxQOmOhEd9G
+	 5Rf3d5EMvIhP2DlPg/HjZHICnc2wFTQTrVtf4ENBodAFoRmudPYI4fV/7wvvLlWPypPIx
+	 /Ru6Qk0qJpW3vl0kS5CQOFz1Su1gwvAj2+6VzPwNqq9csgJVweawEvcm74nNnNrrdpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1AvvVdL;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=flapping.org;
+	spf=pass smtp.mailfrom=flapping.org;
+	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=X842GUKC;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l8IRaNGP;
+	arc=none smtp.remote-ip=202.12.124.147
+Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6493B606A327
-	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 09:23:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6493B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64037606A32C
+	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 10:21:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64037606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1AvvVdL
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-382afece6d8so1119172eec.1
-        for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 01:23:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797240186; x=1797844986; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3JzCD09evQM8/1uVOaW4MCVtFC3aub12PQTS8echtQg=;
-        b=Y1AvvVdLshOTO5GzWRvnNv4jUsGa8ASa9TL8Hj7AUc5sBbWX66dE51wPswk64zTDKZ
-         Zxh/KU8PPsw4u/Fc+i8cMcHJmOFOygJjDTaignB6EFM0nL2q3FcEOf05mlXNg2aiWVwS
-         V2OycBDdBAQVCsS0/e+aQn+4aw4h+UwBjSwmnZEMduu7J2OIi4BpBVW4YUV1K3xpGS7V
-         Gn4Aaue0X0+HsAt75qmZ5oNBiDzK7GVHStYeXwxna5E+H8HRjpUVTSzjegLqKOOhoFYG
-         yZ6Bie+p+9aJ0o4PVQ+MUHKoOyxthTIXDfdCU+xPE0RxLb1amzt6iuzfUgFbjFe403Qu
-         arSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797240186; x=1797844986;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3JzCD09evQM8/1uVOaW4MCVtFC3aub12PQTS8echtQg=;
-        b=VQ18GYzHIPoZRa/LI6Xf7+NPpx+T1dK8GExj2Y5K35RAL3j7151RRdGgqQCKtRJuDv
-         5waYdEkBmE88uH8dXKp8w5TMGCHOQp/7W0jIrf5YXjYb9qW4uTg7SM++o+kSeIJVfT2g
-         pN5yzcBP46WpVPzzlFMKJpUukQ25QjurHoI5HucXfAN/D4v3t30IqU9vaHGSO179M1b8
-         IXysiGMy0I197AaJTXRcuLBrgm3DsCGjk6jZw1GkszV9qVYPImJPJhVJoPSh/42UDPS6
-         OYKPr6hc524pBzPLMMIRlZV5a6p0EKSnIfjnwXGLh9OuquJ+8zOdM26tGG4NUAl0T44w
-         iBXA==
-X-Forwarded-Encrypted: i=1; AL+hErG7pc+Cw/dEmO8jhiSGCvCA4QcW+63r25wxWkAM+iSLSFH6dGtCcjgpyPH3+J905nKlxI+6vquNPGmPsbuc2w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLUH1vHF5Xop4BiOylFCy6qCiBAkOEQPHJbVhzVTCSr7IRTNJx
-	Bm8qmoOPG69QvZX/BbLTBLQpALdBuN6AvN76v4PW27iY+DxfTRyXlaM+
-X-Gm-Gg: AZFdTZdK2IlHu3EjJ8g6XRfzDNgFaIdVfBw48hApZ77tjeNrkrrD0iRRGNbVzutm5gc
-	tlhrZnzCG9/uUg/ONSV8oAzNEAZWi+IhDS8VJBB7JW7h4vZshEu9zIoTn27Z1rQnILe7W0azZcO
-	cymLJYBGBEeNX877ildxyRbFFrbNIb5HOWisn4IdkBVO7yRNM2KnbSke5IyHZIRzHIRhzkIjD8J
-	tvDy+IZZi7gjATTnBUyleZbYKuorbu/vQYkA7yXlkTBokMI78ROj8glVmi/0if/QJZ7ljOHlKkY
-	Z0m9cS6/rxrhjAMl1+TWEvQS790dKsoZK/wgC2fR3M8/XeznKdESojTzGbyUthqzv4op6F3K31e
-	hnWznU+psKbqKZ82RVQtkpNYJMs/4YP8vaIbYTBY3JInjA95PVBWo/7/5fBpCCOxLHkdJPxaCHG
-	dNkoZUcaUj8rivkROxV6DssTmtoeFRbzDM+ezoTqxEHu7/WIJSTsnM9toB+D+7k7RR3PLTQNkIf
-	KGfJVoYE8aScx/eZtX+sO8dAq5YsqVi8ccgMga2iX5NqVpJ2FYRH92vLMR8MlL5PNvKzMbvo7oB
-	hP1GOAu3a2dZYai7LwYAS07TkcKKAWnIg4mdIftlEuX8mC/l9OcO/u4eXji6QlBT
-X-Received: by 2002:a05:7300:1911:b0:387:49fa:acd with SMTP id 5a478bee46e88-389f648ef1amr8273170eec.41.1797240186130;
-        Mon, 14 Dec 2026 01:23:06 -0800 (PST)
-Received: from [127.0.1.1] ([108.181.4.107])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6fesm28939222eec.7.2026.12.14.01.23.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 01:23:05 -0800 (PST)
-From: Zixin Wang <w1355457260@gmail.com>
-To: Miguel Ojeda <ojeda@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
- =?utf-8?q?Bj=C3=B6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
- Onur =?utf-8?q?=C3=96zkan?= <work@onurozkan.dev>,
- rust-for-linux@vger.kernel.org, Zixin Wang <w1355457260@gmail.com>
-Subject:
- [PATCH v5] rust: error: add examples and KUnit tests for errno conversions
-Date: Mon, 14 Dec 2026 01:22:44 -0800
-Message-ID: <179724016484.273547.10379063178539278881@gmail.com>
-In-Reply-To: <179723684242.170780.16179594317364862352@gmail.com>
-References: <20261125130930.288234-1-w1355457260@gmail.com>
- <179723684242.170780.16179594317364862352@gmail.com>
-X-Mailer: python-smtplib
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=X842GUKC;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l8IRaNGP
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id 787CB1D000E1
+	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 05:21:31 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 05:21:31 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797243687;
+	 x=1797330087; bh=YsRqrPukuCGGtjBOx/idvx9Dylt7HsSd6hRxf5lvLiY=; b=
+	X842GUKCYbT5ClvP5B9whTcqmeQ17yZ0QSFJDy4uHO+pQd/qnnWqBqXmSFyBdZk6
+	h180Bbmz4DOgoiF09yGv2YNF2OHPTWiq2kAhEDTz+mgvEhcdCbD8qfRCNqtxc/Dx
+	LPcuyOiIPjQp5qR/1ayB4vQj9de4HuT0xAv5w3hHygnW33n+Obc5I1AjXm/7SgvN
+	JOdbC7SKrNxScyoaOfVygwx/zG3i7zafbchiW823AJWZCuviJs2GA0uu/D+aC+Ph
+	EcbeVOvvv+GG8WaVNGrXlFNX3ayOEw1vfy3q7aRIJNLTuRTROCSyFsrJjgUo+vcg
+	PHzIpf0OznUMgUMFvh6/fg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797243687; x=
+	1797330087; bh=YsRqrPukuCGGtjBOx/idvx9Dylt7HsSd6hRxf5lvLiY=; b=l
+	8IRaNGPoanvAe87s0rYXQseebSS+5gj7b+2KVa5iEXQ05d+hxHBQVf9p5w62ZEKX
+	60uQn441yT3xJnUFRTn1cLLNHuTLPOekdp2EyBe118hpZkj/l2xmFqjweoJJW5sN
+	GQT9MAXPDDk6ERl7mtcIkAJI1XVfUC3PPuHjEXh0J9FwSkA7py+/B37I4tyaB018
+	J0O8tNs0enVew/Fhe38BGxy06QQn4GrIGep87SG0DnpbsQOuvxQD4MUUCg27vQwP
+	OU5nYvr4sk20/RE00VC4sP1QAMFtLef2tBQTilS8u2NIW8sYT99jPFAUTBudot4B
+	gsE/q1kw8vuQISeep4CiQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flapping.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797243687; d=flapping.org;
+	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
+	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:R/PKAxHlueD+4L5uTUbLcVGYjAblmKKwo0kWXg14/qQGjgw
+	z/Q+Pc2VqFvRUmmgJemJC0DwZY0idwfWbpb6bAbu0fjUFyZyBdPgpbTTV8qQmJw5
+	BK8RHjqWjtTuy5TVfrJvD0ifGw4Oabt5TDOGPQRKaTfJ6QeVdJmojHh0jP9xiVIK
+	BQAbg2uOD0CSKZtXG4n7T9B83DcRoKc6w72XiKOrEinnowE/rzkOzCScFsuT6irb
+	pq35f2eBrB4RFV+l+aIEENjzM/Je150jWzvT2kcNq3+UhLW2LEmJq/rl2z7Du5cn
+	iYG7D7FZX81oV4UlbOcUwSBbN4E+jMS4ieNbe4A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:V8X+dXR61O3MVMokrWme0DEnm05gmhL7woUXtNuJkEc=:o7HLJLLu/ousST66vdJicaj7eSkL9WwUSGDB9IZ+ty8=;
+X-ME-Sender: <xms:JsMfa0YNcxf-BqldwVK1ga_6Mi5oAIVOYNqwEVfMPJiw1NbqogtULg>
+    <xme:JsMfa27iaALD99dn6IP_ifiAuBa601ClZN5mkroDLyFAXDa7RUTr_G9uR0MWFNLen
+    jc5aoJDFbMgL-MVM7m6Wkd8N-aBf7_3TBy3ON4_tu3PuCtwNqNz1mI6>
+X-ME-Received: <xmr:JsMfa1BTI-0mKItPn853iRpOo-7vztKgK-eboD4XpOJvPYs5W_RyOHKpo7XppjmaCBS8pxecKlwXoX6anWkTfogG>
+X-ME-Proxy-Cause: dmFkZTEG2RZ4h4E2aylOlxSC7X7Y/B6LBfGZKkp4IH1nuMaP67A/0dTEOGJE5nK0Zr2BoE
+    DHs3oyMbqd5PCjRbQ+DCHORlrLkgONlt7wDT52OcIHlsX5dO9N13WYcrK6C0SkSMqvcPXn
+    OBFuUo8DWw06EDsJkQCH8ywD+PY97g5zbiXJ9Vrpmvps6uvsIS72StnlccPUF9OKfxdxU/
+    vNoZJZnZGdJwsJF6HPsrv6mMQOZIAUy4+yhOpewOoQK/E4Sx8ASYccM8oRRekMsgRYVRi2
+    unSm/ndudOw4xr0QqnRf4ONq8kUsGFuIDeVFY/vMq8rc0/NF5zxs9780Lb3axRJHlIC6gJ
+    +mp9iVxGKJyeFjucYIkE/M0C3wcS+JVCPpMJF/eTjchFLVatpV8cdREhrAo09bkLb+XKtJ
+    rKdlh5J95a9UrrLR9cJA8DcmRGyZJ/ZHC9GBfTlo6TUEhE0dfqgmYs8aJgYhTbrhUM1/m+
+    fgOmVUr7DC37okH4CxD7hf0LLu931j0+amE0KLjtcNkpakfuLt5hsjeu98Y1tOUEFRizRC
+    nxZDa6zyeJ4lXu/OeER5yh0Dz3iguXXAMpBPS5Hw1cr5rBHHExclrv63gKrKy5YolUiHs3
+    +8bSqf8StKMSp2Z09vKDk7/V61ugu2Oj1nPZ8o4OngTAZ+AKet6k+wzVf6oQ
+X-ME-Proxy: <xmx:JsMfa8tiVTJqHm_tEpdvNQf4OeUCcnlqeDQkwEBTd-RMO5WNG-UfMQ>
+    <xmx:JsMfa6tT7z_Z1KLFIN4u6LJLgvo-BcRF-JEBgPL1gb7UyR1c1T9TMw>
+    <xmx:JsMfawqV2eYE7Mo25oiX7QRTN9Fa0l4IM0fJbQ6U_xjRbqYgMKOy4g>
+    <xmx:JsMfa2NbfrzfqCwCghlpb_6bmSD5pFh1u2k1FgnV2qzJ2R6a7p9vvA>
+    <xmx:J8Mfa8PLT4s0221xMvcZqi8OMXGbBNieNWxa3PpLF5Tnnd-pUCmfYYC3>
+Feedback-ID: i51fe4b43:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 05:21:20 -0500 (EST)
+Date: Mon, 14 Dec 2026 19:21:17 +0900 (JST)
+Message-Id: <20261214.192117.1730205677385230272.tomo@flapping.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: engineer.jjhama@gmail.com, fujita.tomonori@gmail.com,
+ tmgross@umich.edu, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
+ bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
+ aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com,
+ tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ netdev@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v6 1/2] rust: net: phy: make &mut Device mean
+ exclusive access
+From: FUJITA Tomonori <tomo@flapping.org>
+In-Reply-To: <179723377676.3136.5016019510360969982@kernel.org>
+References: <20261210-exp-phy-rs-maybelocked-v6-1-9906ef758ec7@gmail.com>
+	<179723377676.3136.5016019510360969982@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -108,204 +133,41 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Add the missing rustdoc examples for the error conversions (`to_errno()`,
-`to_ptr()` and `name()`), cover the boundary cases in the examples for
-`from_errno()` and document its unchecked counterpart.
+On Mon, 14 Dec 2026 07:36:16 +0000
+netdev-bot+sashiko@kernel.org wrote:
 
-Doctests are compiled as a separate crate and can only access public
-items, so `try_from_errno()` and `from_errno_unchecked()` are covered by
-KUnit tests instead, which are reduced to just the non-public helpers.
+> [Severity: High]
+> Does soft_reset_callback() still give out a &mut Device on paths that
+> lack the exclusive access from_raw_mut() requires?
+> 
+> The SAFETY comment says the phy_mii_ioctl() path is outside the
+> guarantee. Even so, from_raw_mut() is called unconditionally, and its
+> precondition says "the caller must have the exclusive access that
+> [Device] describes".
 
-Signed-off-by: Zixin Wang <w1355457260@gmail.com>
----
+We agreed on v3 to treat the phy_mii_ioctl() path as an exception:
+https://lore.kernel.org/r/bfd7a44f-2bba-4aee-9758-1dd88f94566f@lunn.ch
 
-Changes in v5:
-- Replace `unwrap()` with a direct comparison to `Some(c"EPERM")` in the
-  `name()` doctest, as reported by Sashiko.
+> The other part of the justification is that an unlocked phy_init_hw()
+> call comes from "a MAC driver that then ensures exclusive access". Does
+> that hold for in-tree callers? bcmgenet_irq_task() runs from a work item
+> while the PHY state machine is active:
+> 
+> drivers/net/ethernet/broadcom/genet/bcmgenet.c:bcmgenet_irq_task() {
+>     ...
+> 	if (status & UMAC_IRQ_PHY_DET_R &&
+> 	    priv->dev->phydev->autoneg != AUTONEG_ENABLE) {
+> 		phy_init_hw(priv->dev->phydev);
+> 		genphy_config_aneg(priv->dev->phydev);
+> 	}
+>     ...
+> }
+> 
+> tc35815_restart() does the same from tc35815_restart_work.
 
-Changes in v4:
-- Add the missing doctest examples for `to_errno()`, `to_ptr()` and
-  `name()`, and cover the boundary cases in the examples for
-  `from_errno()`.
-- Document `from_errno_unchecked()` and reduce the KUnit tests to
-  `try_from_errno()` and `from_errno_unchecked()`, since doctests are
-  compiled as a separate crate and can only access public items.
-- Rewrite the commit message.
-
-Thanks Miguel and Gary for the review.
-
-Changes in v3:
-- Keep `name_reports_errno_name` running in both configurations, with
-  `cfg`-gated assertions for the `CONFIG_SYMBOLIC_ERRNAME` disabled case,
-  as suggested by Miguel. Both configurations now run all six tests.
-
-Changes in v2:
-- Gate `name_reports_errno_name` on `CONFIG_SYMBOLIC_ERRNAME`: when the
-  option is disabled, `errname()` is a stub returning `NULL`, so
-  `Error::name()` returns `None` and the test would fail (reported by
-  Sashiko).
-
-Tooling: v4 and v5 were prepared with the help of an AI coding assistant
-(Qoder), which drafted the rustdoc examples, the KUnit tests and this
-commit message. The input was the v3 patch, the review feedback and
-Sashiko's report.
-
-Tested with Linux v7.4-rc5 built with LLVM=1 (rustc 1.100.1,
-bindgen 0.73.2, clang 23.1.7): KUnit and the `rust_doctests_kernel`
-suite run under QEMU, with and without `CONFIG_SYMBOLIC_ERRNAME`,
-371/371 tests pass in both cases; `checkpatch.pl` is clean.
----
- rust/kernel/Kconfig.test | 10 +++++
- rust/kernel/error.rs     | 80 +++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 89 insertions(+), 1 deletion(-)
-
-diff --git a/rust/kernel/Kconfig.test b/rust/kernel/Kconfig.test
-index 5d9b571..bb5e637 100644
---- a/rust/kernel/Kconfig.test
-+++ b/rust/kernel/Kconfig.test
-@@ -114,4 +114,14 @@ config RUST_TIME_KUNIT_TEST
- 
- 	  If unsure, say N.
- 
-+config RUST_ERROR_KUNIT_TEST
-+	bool "KUnit tests for the Rust error API" if !KUNIT_ALL_TESTS
-+	default KUNIT_ALL_TESTS
-+	help
-+	  This option enables KUnit tests for the Rust error API.
-+	  These are only for development and testing, not for regular
-+	  kernel use cases.
-+
-+	  If unsure, say N.
-+
- endif
-diff --git a/rust/kernel/error.rs b/rust/kernel/error.rs
-index 9003a1b..63a5ea1 100644
---- a/rust/kernel/error.rs
-+++ b/rust/kernel/error.rs
-@@ -220,11 +220,20 @@ impl Error {
-     /// assert_eq!(Error::from_errno(-2), ENOENT);
-     /// ```
-     ///
-+    /// The valid range includes its lower boundary:
-+    ///
-+    /// ```
-+    /// # use kernel::bindings;
-+    /// let max_errno = -(bindings::MAX_ERRNO as i32);
-+    /// assert_eq!(Error::from_errno(max_errno).to_errno(), max_errno);
-+    /// ```
-+    ///
-     /// The following calls are considered a bug:
-     ///
-     /// ```
-+    /// # use kernel::bindings;
-     /// assert_eq!(Error::from_errno(0), EINVAL);
--    /// assert_eq!(Error::from_errno(-1000000), EINVAL);
-+    /// assert_eq!(Error::from_errno(-(bindings::MAX_ERRNO as i32) - 1), EINVAL);
-     /// ```
-     pub fn from_errno(errno: crate::ffi::c_int) -> Error {
-         if let Some(error) = Self::try_from_errno(errno) {
-@@ -253,6 +262,8 @@ const fn try_from_errno(errno: crate::ffi::c_int) -> Option<Error> {
- 
-     /// Creates an [`Error`] from a kernel error code.
-     ///
-+    /// This is the unchecked counterpart of [`Error::from_errno()`].
-+    ///
-     /// # Safety
-     ///
-     /// `errno` must be within error code range (i.e. `>= -MAX_ERRNO && < 0`).
-@@ -264,6 +275,16 @@ const fn try_from_errno(errno: crate::ffi::c_int) -> Option<Error> {
-     }
- 
-     /// Returns the kernel error code.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// assert_eq!(EPERM.to_errno(), -1);
-+    /// assert_eq!(ENOENT.to_errno(), -2);
-+    ///
-+    /// // The conversion round-trips.
-+    /// assert_eq!(Error::from_errno(EINVAL.to_errno()), EINVAL);
-+    /// ```
-     pub fn to_errno(self) -> crate::ffi::c_int {
-         self.0.get()
-     }
-@@ -275,12 +296,32 @@ pub(crate) fn to_blk_status(self) -> bindings::blk_status_t {
-     }
- 
-     /// Returns the error encoded as a pointer.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::error::from_err_ptr;
-+    /// let ptr = ENOMEM.to_ptr::<c_void>();
-+    /// assert_eq!(from_err_ptr(ptr), Err(ENOMEM));
-+    /// ```
-     pub fn to_ptr<T>(self) -> *mut T {
-         // SAFETY: `self.0` is a valid error due to its invariant.
-         unsafe { bindings::ERR_PTR(self.0.get() as crate::ffi::c_long).cast() }
-     }
- 
-     /// Returns a string representing the error, if one exists.
-+    ///
-+    /// Whether a name is available depends on `CONFIG_SYMBOLIC_ERRNAME`; when the
-+    /// option is disabled, there is no name to report.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// #[cfg(CONFIG_SYMBOLIC_ERRNAME)]
-+    /// assert_eq!(EPERM.name(), Some(c"EPERM"));
-+    /// #[cfg(not(CONFIG_SYMBOLIC_ERRNAME))]
-+    /// assert_eq!(EPERM.name(), None);
-+    /// ```
-     #[cfg(not(testlib))]
-     pub fn name(&self) -> Option<&'static CStr> {
-         // SAFETY: Just an FFI call, there are no extra safety requirements.
-@@ -666,3 +707,40 @@ pub fn from_result<T, F>(f: F) -> T
- /// Error message for calling a default function of a [`#[vtable]`](macros::vtable) trait.
- pub const VTABLE_DEFAULT_ERROR: &str =
-     "This function must not be called, see the #[vtable] documentation.";
-+
-+#[cfg(CONFIG_RUST_ERROR_KUNIT_TEST)]
-+#[macros::kunit_tests(rust_kernel_error)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn try_from_errno_bounds() {
-+        let max_errno = -(crate::bindings::MAX_ERRNO as i32);
-+
-+        // The valid range is accepted, including its boundaries.
-+        assert_eq!(Error::try_from_errno(-1).map(Error::to_errno), Some(-1));
-+        assert_eq!(
-+            Error::try_from_errno(max_errno).map(Error::to_errno),
-+            Some(max_errno)
-+        );
-+
-+        // Out-of-range values are rejected.
-+        assert_eq!(Error::try_from_errno(0), None);
-+        assert_eq!(Error::try_from_errno(1), None);
-+        assert_eq!(Error::try_from_errno(max_errno - 1), None);
-+        assert_eq!(Error::try_from_errno(i32::MIN), None);
-+    }
-+
-+    #[test]
-+    fn from_errno_unchecked_round_trips() {
-+        let max_errno = -(crate::bindings::MAX_ERRNO as i32);
-+
-+        // SAFETY: `-1` is within the valid errno range.
-+        assert_eq!(unsafe { Error::from_errno_unchecked(-1) }.to_errno(), -1);
-+        // SAFETY: `max_errno` is within the valid errno range.
-+        assert_eq!(
-+            unsafe { Error::from_errno_unchecked(max_errno) }.to_errno(),
-+            max_errno
-+        );
-+    }
-+}
--- 
-2.56.1
-
+This is an existing race, like the phy_mii_ioctl() path. I think it is
+reasonable for this series to treat it as an exception too.
