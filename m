@@ -1,73 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797292807;
-	b=wMAzUoaQD9TtbzqALhmvRQsRl1rjBFyxH3rOQoZdFaM8vVxv1S9uS0Bxng98GmnZ9qdQ
-	 AiMaDnG1XqQDfkev9VS9CxM0VUzqjbRJkzB5hvXZAbCGimEwze0zQ68Rzu2h6XXW1pQW0
-	 e65NvynnZPk0fsC55oLT4XsUpQtU3C/yooUUykOnma70Eny6zssQSUDSqECgsHHQN6BGp
-	 U9EOqF8fz3Xz0PbMVGwF+IZr71M0MISZcxiUiiYJEzDuo9HY9PGBiXwogrgdKq3tJL5MQ
-	 7h0UJh2ZEMf4VtGChqfootYCNlX23IwAp7V81yYjHb2joblHEl7GrSlUGxRJeq131zg==
+	b=0Nzhv3GLmfon1dv9XnM+VxM1xp+y4gfdqiYDmxB2gFtOmmlb9m2kdiJunyRIvPBAOUCO
+	 vT2GrMGhOVNzEtZF6OITTszBZZS01u2qyzSC0tYLYfJp7pTfZ31RXJUlThqfMbw+1pnt8
+	 B5VuAuoMWkP+weOIB+q5mkySljAB0lI6uNmoGnSrYtv+YlLHq9KuZZ/H3ndAYxp8vlO3G
+	 IB6vfclVAUWjTi0x8ROsnbL3evqGx9cuFHu3T4My7v7+Jq7Zo86JLKYLdnmRRzQxnVqU9
+	 zSvx5DtE9N3BC3yrb5QXYv/zYeo5onTuIwshFiGaPo/+IpcwSjyRwvqlbBcpEnHvIEg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797292807;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received;
-	bh=fLY13jsDHwyISc0dUN6ky1XIrU70a0A/B3o74OtR93o=;
-	b=DV2umKjTOmcn1y1pozYVTSrVIQtbpH7iVKfeToYlmS9Vsc+42ZHyhqIPClDNTaRP0yR0
-	 X2ThfDLPkIHKPY0X5gaS2Ri0feLCCj9cYecdouJAS1MiXWCNXnJPmKaak/dx5vWx8ucVq
-	 WljDUBg3XkEpAY2E6Nq2Hin9TTZuqvMiDerqbZIpY5Cj+Ke5aFr6XYm1yHHH/bavG/QVD
-	 fkAaTLNsLYPWQ1dgYH3Hl2IBYUbZN6ylp9A/Ki/8PwySvjSlVvTKbOkz6aZ7Zaf1Tq7SF
-	 zCqjNUMzl9wnulZtTs834k+GlRVU8ivhTCVCk0osz6w+PrDu+otcobUjl12sghYlHgg==
+	bh=HzbudZV4+Jm82TTuCJwdkBP24jRYZpt2Fn74p59DXVo=;
+	b=AueBM0UfbvRSEE2SRNUvQ4DI0UZYtMh2n9VkuQC0F1OCzadITlH2Qhu9xwh03v0MCL7/
+	 udCVzxxrDRv9IG9AbEFK1MX+GEKB8NuE1nJh5kJ9YPela3xauu2tW0HIEN3049aBUhJiq
+	 jv8YLrP+iSyXUVRtUmUIsEm8DEMZraMT7TO4sm2Dofnsbd+PJL44jddlOqfWkaMZbga5+
+	 hrPQx0h45LXORhV72Wrt2gyMO5ZS2p3TaYchS1WcyXP+fWrsproOdaYDfsG9lmjuPeTKp
+	 GubrR7PFrc5hdb/B7IBHlkNRhH99HngRwtwu2L2b7bjeRH9G3XMM9WLx93yjjyb0H7Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=jPe3xSYo;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=HA4dNKbZ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C0D606A32F
-	for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 00:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE7B606A338
+	for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 00:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=jPe3xSYo
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=HA4dNKbZ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797292806;
-	b=Ib0uRIax1bfw7qWYtrOlLy1d3MyY5zohu7Tr9ygvj05CNqKCGTcum9XoHZDouZodx/7C
-	 +dl5hTHFWf8AH634DKsVIe7LVRPTUsFMbnqAU5847c1yyi318q1TAUSTWQSO/ALe5rezP
-	 tpjzrUsCBTD/dacqa4e1ePb9S4Cph+xWKQrf4W9YBkg2GFOIe4UAwr1ZfAFAtcVMV6Ykd
-	 MMrHLC478HKUopczpX4AiqWhTR+Y/UMQ9JYMLw1rO5cWByJknjueKsHJC6km3Mm9nxAlk
-	 5S2Wdb70zkVmSnlX4LTaHCOFRlqoB9ElAnvqajegjPMgbMGkCM/5X7wzbipc6h80zjg==
+	t=1797292807;
+	b=reJMW4haUg9TaZiJgeKYrgiQv5oo3LSWjgqKlnpqXJv3RAWwtgVlcFkv1Iz9vii0fZyd
+	 3ZMuPUfS7nbd9uTc7s85MyrdxpRyIkKdhN3TTx3rJjZXtsc1PUrlw4q2e0IyfwW1eRwN6
+	 xLUSZwlQ07XuMOCSqsZFLv3ZwKAuvTxnYyTw2MZmzBwFgo6rYFHeFFf/HG9JXUr98m+ND
+	 yfEgUuLsvZwdVFX19tIwtQeh/PWRBEBb6m72nN4oVqAJJK6ECFaDZxB241n3yav/Hqs84
+	 VrOiSmG5LYjESUL/o2iyEnaJG5AkT/nxuk5HZf3wVVMNgXmhBLgg+IwOot+VdqKiuww==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797292806;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
-	bh=fLY13jsDHwyISc0dUN6ky1XIrU70a0A/B3o74OtR93o=;
-	b=wmG3zRmfwHbif8TqODjO35jYaKx0kOkBqvPI6Oim3oF7vrWnHfnjK09VY1HMCaLdrPk5
-	 xpwkNBDaesA7ReY7zKfpoefXv0j+ezWop1SlEH5e5Ebypa14fGDuQgdEiNX7aNK0yC7i1
-	 bt0B1eWL447cssYHheOCUNfN04mOnS/+M5mz2Vg1ay3loMbOYBCXp7qBG7nuarDcw0jKd
-	 ufeZN04U5Shy4QWKbttoRrGOhCFolcMKtDc0+NkK4M2lxNlKast77SeRMsuvplPkEz511
-	 d/XXTfhsN3nuprdHFOR+KBNw0kPk7g2i+ye8vylgLAOPzHwQNnVuCq3NrsxTyGJsNXA==
+	c=relaxed/relaxed; t=1797292807;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received;
+	bh=HzbudZV4+Jm82TTuCJwdkBP24jRYZpt2Fn74p59DXVo=;
+	b=fsQGMpLqT/piEKbGjdl1gjDtthvGBZ2jcOsi3DshUvBH2InsMgx2Q1Nd2zDYgUhL6xPj
+	 DEY3EXpJ8jwIle8kzS0ZMI4TG3HDsG1EenjiDKYZKzw+4D830N36oR4pPq4JDQHhzszj/
+	 aQy9ndQjF6SrORiCYTvbjgcjGSJkAnIzOv7aX/2iKMbcbu9MzoF3+P6Vp9JCuvjrvyAaN
+	 5rTe13jR1/fGH0rxdTpGZAEtx7173nuV/MJxqERbTgZfSt5CBccviEqMsWnHOTIyxk2tQ
+	 uyhuN8MgGG6ykNHcPR6XizVg5cgTiq7bXP+RJZe+jgp400um4FSKXyYGH1X6nyNhiEw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 58D4D1F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id 1DAB11F01564;
 	Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1797292806; bh=fLY13jsDHwyISc0dUN6ky1XIrU70a0A/B3o74OtR93o=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jPe3xSYoQWxIJBzYq26mxn/WwzXTqmCf60279SJB8d5h1aHNIakWrYUcNqlxt0zTb
-	 zrZbdl1L8VMvB1kgaQKYodWRDzNYw0hYq2E8hte1GBMRdNsaiTosSgjQbpCiW4iPJA
-	 P1zh3qQwl7sfNkFAgB1mlhcQ3yaX4Zj+FtAVo8Ig=
+	t=1797292807; bh=HzbudZV4+Jm82TTuCJwdkBP24jRYZpt2Fn74p59DXVo=;
+	h=From:Subject:Date:To:Cc;
+	b=HA4dNKbZ0ritGpqEWcA285VfvjezO/oC8ww9GtIs/XsR1mDxHuNIWpbza6zMgHPbv
+	 Zx2iuYNyDXzdi5TPbGMA5vQ83iEFMcEvC1PmOpEjdzUpu6qukUHSzEScrVceD+EZnl
+	 Z3vXSp1ixsV9/qs5h1kVjL94DXL+Bw5YHS8VhVQk=
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D7FEF53DF0;
+	by lkml.kernel.org (Postfix) with ESMTP id 6A4CF53DFF;
 	Tue, 15 Dec 2026 00:00:04 +0000 (UTC)
 From: Alvin Sun <alvin.sun@linux.dev>
-Date: Tue, 15 Dec 2026 07:47:44 +0800
-Subject: [PATCH v8 1/9] rust: sizes: add SZ_4G constant
+Subject: [PATCH v8 0/9] drm/tyr: add VM and BO ioctl support
+Date: Tue, 15 Dec 2026 07:47:43 +0800
+Message-Id: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -78,10 +80,14 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-tyr-ioctls-v8-1-d37cfdea70e6@linux.dev>
-References: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
-In-Reply-To: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAB+AIGsC/2XR326DIBQG8FdpuB4NHAWlV32PpRf8nWRVN0Cja
+ fruw7psGi8P5MdHvvNA0QZvI7qcHijY0Uffd3mo305IN7L7sNibPCMgwIkgFKc5YN/rdI/YUWI
+ dMVo5yVEGSkaLVZCdbhZiQovDEBPu7JSW+69gnZ9eYe+3PDc+pj7Mr+yxWE5/Y0BsY8YCEwxcM
+ OYUpdSw6+d8910fz7pDyztj+WcpAbKzZbYVKY2tKiMBioNlW1vtLMuWCeOsqLUi5Gj5v6Vk/2e
+ erYJacOVAFVocbLWxADtbZVtIkI5DqYSAa5bDdDZ2RLfn2mOw30PeVVrLXJvXfdv6dDnJkuZFc
+ eMUK2kWzx/L+zdE5QEAAA==
+X-Change-ID: 20260901-tyr-ioctls-f10ef0dcbfa6
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
  Gary Guo <gary@garyguo.net>, 
  =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
@@ -98,63 +104,165 @@ Cc: Sami Tolvanen <samitolvanen@google.com>, rust-for-linux@vger.kernel.org,
  dri-devel@lists.freedesktop.org, Ke Sun <sunke@kylinos.cn>, 
  Alvin Sun <alvin.sun@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292802; l=1808;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292802; l=7181;
  i=alvin.sun@linux.dev; s=20260317; h=from:subject:message-id;
- bh=RC5TQEMWPe7CGSe6NzYoBKUAxyypO/SjxFkEThrMEs0=;
- b=ZtmO1fzhR32Q0IiuuYZ0gci0D+i+MxwvATYOIa5nM//etamK1JGGxJYoxbGSvV/WL8tY37+Ys
- +qzDIVYS3K8Bu95ZlHLPjohKXA6jcXk6+7k7mUFETy7WrKBF1A0NwCr
+ bh=VSXhz21CPTHmdizj9KRy3sX4T23f9PHvrFO8DnGK8wo=;
+ b=a88wJsos2mjNzbAV94brvwQcLeU7wa7RjkYmZTj6xL9Zpqqffmxfod4zEGMP5+ad1O1hcPx17
+ 1zSuocXRaknALse4UJRpjzZRo9nd0AS0CKqgx0fY6HUYyOTTHTZGK0y
 X-Developer-Key: i=alvin.sun@linux.dev; a=ed25519;
  pk=CHcwQp8GSoj25V/L1ZWNSQjWp9eSIb0s9LKr0Nm3WuE=
 X-Endpoint-Received: by B4 Relay for alvin.sun@linux.dev/20260317 with
  auth_id=684
 
-SZ_4G is used by Tyr when splitting the GPU VA range into
-user and kernel regions. Add a LargeSizeConstants trait, implemented
-for u64 since SizeConstants only covers sizes that fit in a u32.
+Add the VM and BO ioctls to the Tyr driver, aligning its userspace
+interface with Panthor.
 
-Signed-off-by: Alvin Sun <alvin.sun@linux.dev>
-Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
-Reviewed-by: Gary Guo <gary@garyguo.net>
-Acked-by: Miguel Ojeda <ojeda@kernel.org>
+The series is based on drm-rust-next, which carries the pinned
+registration data and the dma-buf import fixes it builds on.
+
+The Panthor GEM and VM IGT tests pass on an RK3588S device. The group
+tests are not supported yet.
+
+A branch with the full series is available at:
+https://gitlab.freedesktop.org/alvinsun039/linux/-/tree/tyr-ioctls
+
+Signed-off-by: Ke Sun <sunke@kylinos.cn>
 ---
- rust/bindings/bindings_helper.h |  1 +
- rust/kernel/sizes.rs            | 12 ++++++++++++
- 2 files changed, 13 insertions(+)
+Changes in v8:
+- Rebase onto drm-rust-next, which now has the va_bits clamp plus the
+  pinned registration data and dma-buf v4 merged, so the series has no
+  prerequisites (Deborah).
+- Drop the coherent flag and the DMA attribute patch, move the sg_table()
+  flush into the BO helpers, and make WB_MMAP a separate patch with a
+  creation-flags getter for BO_MMAP_OFFSET (Daniel, Deborah).
+- Return EBUSY when the VM pool is exhausted, as Panthor does (Deborah).
+- Simplify the VM pool: drop the stored device, call as_u32() before
+  acquire(), return Result from remove(), and report conflicts through
+  vm.dev() (Daniel).
+- task_size() returns size_t; widen with from_safe_cast()/from_u64() at
+  the call sites (Daniel).
+- Copy the VM_BIND ops into a pre-sized KVVec after validating the VM id
+  (sashiko, Deborah).
+- Keep the Arc<Vm> across the ops copy, so a concurrent VM_DESTROY plus
+  VM_CREATE cannot redirect the ops to a new VM.
+- Mark the VM unusable when a VM_BIND operation fails (sashiko).
+- Rewrite the VA layout and VM ioctl commit messages (Daniel).
+- Link to v7: https://patch.msgid.link/20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev
 
-diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
-index 3791af0aadc73..fd39cc954eaba 100644
---- a/rust/bindings/bindings_helper.h
-+++ b/rust/bindings/bindings_helper.h
-@@ -116,6 +116,7 @@ const size_t RUST_CONST_HELPER_ARCH_SLAB_MINALIGN = ARCH_SLAB_MINALIGN;
- const size_t RUST_CONST_HELPER_ARCH_KMALLOC_MINALIGN = ARCH_KMALLOC_MINALIGN;
- const size_t RUST_CONST_HELPER_PAGE_SIZE = PAGE_SIZE;
- const size_t RUST_CONST_HELPER_GENLMSG_DEFAULT_SIZE = GENLMSG_DEFAULT_SIZE;
-+const unsigned long long RUST_CONST_HELPER_SZ_4G = SZ_4G;
- const gfp_t RUST_CONST_HELPER_GFP_ATOMIC = GFP_ATOMIC;
- const gfp_t RUST_CONST_HELPER_GFP_KERNEL = GFP_KERNEL;
- const gfp_t RUST_CONST_HELPER_GFP_KERNEL_ACCOUNT = GFP_KERNEL_ACCOUNT;
-diff --git a/rust/kernel/sizes.rs b/rust/kernel/sizes.rs
-index 188e00c2b8b46..760d26ebe6ff6 100644
---- a/rust/kernel/sizes.rs
-+++ b/rust/kernel/sizes.rs
-@@ -177,3 +177,15 @@ impl SizeConstants for $first {
- }
- 
- define_sizes!(u32, u64, usize);
-+
-+/// Large size constants (≥ 4 GiB).
-+///
-+/// Only implemented for [`u64`].
-+pub trait LargeSizeConstants {
-+    /// `0x1_0000_0000`.
-+    const SZ_4G: Self;
-+}
-+
-+impl LargeSizeConstants for u64 {
-+    const SZ_4G: Self = bindings::SZ_4G;
-+}
+Changes in v7:
+- Rebase onto v3 of Danilo's lifetime-parameterized DRM File private
+  data series and v3 of his WaitQueue series.
+- Fix IdPool 32-bit off-by-one in VmPool::new(): size the pool with
+  IdPool::with_capacity(MAX_VMS_PER_FILE + 1) so all 32 VMs can be
+  allocated on 32-bit builds.
+- Fix a vm_bo leak in map_bo_range() when VM_BIND races with VM
+  teardown: run the deferred GPUVM BO cleanup even when the bind is
+  rejected, so the orphaned vm_bo is always flushed.
+- Link to v6: https://patch.msgid.link/20261109-tyr-ioctls-v6-0-b2896bf2b3c9@kylinos.cn
 
--- 
-2.43.0
+Changes in v6:
+- Rebase onto v2 of Danilo's lifetime-parameterized DRM File private
+  data series and use the Driver::File<'a> associated type instead of
+  ForLt.
+- Drop the unrelated Firmware::new closure rework from the VM
+  specifications patch (Deborah).
+- Merge the write-combine and WB_MMAP patches into one, with the full
+  should_map_wc() helper in a single place (Deborah).
+- Accept DRM_PANTHOR_BO_WB_MMAP directly in the BO_CREATE patch,
+  reject NO_MMAP combined with WB_MMAP, and return EOPNOTSUPP for
+  unsupported requests such as an exclusive VM (Deborah).
+- Pass the bound device from file.inner_with() to new_object() and
+  drop the unsafe as_bound() access (Deborah).
+- Expose all three DmaAttr values as constants instead of providing
+  is_coherent() (Deborah).
+- Validate the VM id before the empty-ops early return in VM_BIND and
+  reject sync objects before the size check, as in Panthor (Deborah).
+- Require an exact ops stride for now, use from_safe_cast for the id
+  and size conversions, and add TODO notes for variable strides and
+  zerocopy FromBytes (Deborah).
+- Link to v5: https://patch.msgid.link/20261027-tyr-ioctls-v5-0-59dfe98cb003@kylinos.cn
+
+Changes in v5:
+- Replace the mm-based task_size() (always returned 0) with Sami's
+  CurrentTask::task_size() implementation (Deborah, Alice).
+- Use from_safe_cast() for the id conversions and annotate the AddError
+  fields so the VM pool patch compiles on its own (Deborah).
+- Store a clone on pool conflicts and return the caller's VM instead of
+  expect()-ing (Deborah).
+- Drop the redundant project() in PinnedDrop (Deborah).
+- Fix the rustfmt issues found in the series (Deborah).
+- Link to v4: https://patch.msgid.link/20261020-tyr-ioctls-v4-0-704de77da223@kylinos.cn
+
+Changes in v4:
+- Rework VmPool teardown: add() returns an AddError the caller owns,
+  a conflicting stored VM is killed with EBUSY, and remove() kills
+  before the ID is reused (Daniel, Deborah).
+- Wrap dev_dma_attr in a DmaAttr type with dma_attr()/is_coherent()
+  and rename the patch accordingly (Danilo).
+- Fetch the sg_table unconditionally in new_object() and drop the
+  conditional flush call (Daniel).
+- Use dev_dbg!() instead of dev_err!() for user-input validation and
+  EOPNOTSUPP for the async VM_BIND path (Daniel).
+- Drop the pr_err!() calls from the VM specification patch (Daniel).
+- Link to v3: https://patch.msgid.link/20260929-tyr-ioctls-v3-0-26955fb111d5@kylinos.cn
+
+Changes in v3:
+- Drop the VmOwner wrapper and kill VMs explicitly on destroy and
+  file close (Deborah).
+- Add Sami Tolvanen's buffer cache-management patches: coherent
+  devices map buffers cached, write-combine buffers flush at
+  creation, and BO_CREATE accepts WB_MMAP.
+- Drop the new_dummy_object refactor; the dummy object stays a direct
+  Bo::new since new_object now fetches the sgtable for write-combine
+  buffers.
+- Document the LargeSizeConstants trait in the sizes patch (Miguel).
+- Misc commit message and comment cleanups.
+- Link to v2: https://lore.kernel.org/r/20260908-tyr-ioctls-v2-0-88bea777df67@kylinos.cn
+
+Changes in v2:
+- Fold the VM pool into vm.rs and cap it at 32 VMs per file (Deborah).
+- Add VmOwner so a VM is killed exactly once on drop, regardless of
+  remaining references (Daniel).
+- Replace the VmSpec enum with new_for_fw()/new_for_user()
+  constructors (Daniel).
+- Parse VM_BIND op types via VmBindOpType and use the kernel
+  Atomic<bool> for the unusable flag (Daniel).
+- Use PAGE_SIZE for the dummy object size (Daniel).
+- Rename BoData::create_flags() to flags() (Daniel).
+- Report VA-split failures with dev_err! at the caller.
+- Link to v1: https://lore.kernel.org/r/20260902-tyr-ioctls-v1-0-e0fdbf8bd108@kylinos.cn
+
+---
+Alvin Sun (8):
+      rust: sizes: add SZ_4G constant
+      rust: sync: arc: relax `ForeignOwnable` for `Arc<T>`
+      drm/tyr: add per-file VM pool
+      drm/tyr: add VA layouts for the MCU VM and user VMs
+      drm/tyr: add BO creation and lookup helpers
+      drm/tyr: honor the WB_MMAP BO flag
+      drm/tyr: add VM-related ioctls
+      drm/tyr: add BO-related ioctls
+
+Sami Tolvanen (1):
+      rust: task: add task_size()
+
+ drivers/gpu/drm/tyr/driver.rs   |  10 +-
+ drivers/gpu/drm/tyr/file.rs     | 390 +++++++++++++++++++++++++++++++++++++++-
+ drivers/gpu/drm/tyr/fw.rs       |   3 +-
+ drivers/gpu/drm/tyr/gem.rs      |  60 ++++++-
+ drivers/gpu/drm/tyr/vm.rs       | 370 ++++++++++++++++++++++++++++++++++++--
+ rust/bindings/bindings_helper.h |   1 +
+ rust/helpers/task.c             |   6 +
+ rust/kernel/sizes.rs            |  12 ++
+ rust/kernel/sync/arc.rs         |  12 +-
+ rust/kernel/task.rs             |  12 ++
+ 10 files changed, 839 insertions(+), 37 deletions(-)
+---
+base-commit: a419016dfb5419993790b900be28ab9ef88b601e
+change-id: 20260901-tyr-ioctls-f10ef0dcbfa6
+
+Best regards,
+--  
+Alvin Sun <alvin.sun@linux.dev>
 
 
