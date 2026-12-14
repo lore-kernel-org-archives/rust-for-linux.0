@@ -1,108 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257985;
-	b=KlJ0aE6V7pXnJIChUz9CRvV3JCzFbWCsmGiUfI2m3xZWsAV+ivaCbdvtmEPZIAUxWHPu
-	 GAqANrBhhFIWCqXC4UEh8gGA+aLT2rhjAvV2wbjfbWEAEEHYUoIABKb4O08MuE2hJrXUd
-	 bK350Pw+vjscPAfvIVY2GF+EuMiC80blNM0IiBqpBvOcch7zXwfHOKe9WyZ8CW+kcDxXu
-	 S6dNCyw1rVt414RtdupyG/KlFS8Gy9Raly8aC3/jP6SEd9ckRfLDHjZq3sTjp8pav+MM9
-	 lCBqs2Wx6dfNAtcdA9RR7dFxrxKJC4rVYvfl99NctiYbUXCoHjkBVHHMTvCdUbMD+3Q==
+	t=1797258243;
+	b=MrXlD0dhjwDqnSqdXR2wjqgMK4jqIkYL7n510shClrPHPj+b1UyHWS0Mbxb1oZDofHHc
+	 4t9yHZBgEc2rO3Oq1JAPdLKaS65vY5GbFl2JvPR9WRDKKq131Kh348ybtG9I/mddi2sUW
+	 92qy+13fUEc3vH1K67ZiEI1RfWf6DpD41dVLB1MReWgUb5QFxdSOIFvAG2y1S71CZ1OMC
+	 jjBPFbS+BrqQPWWE59ZGQOyq45WYHj6+dZqt5T6gnqPIQHZOsuUldN1EwLPephxf0GY7u
+	 GJSKfwyzmFG/liVGxSmreJPPrcJ2LKliRRmj6J9sCeZpEJ9VaC9NeV9cIP2M291bXXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258243;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uLBMH52V+zk13t1rCzcYmDor1xg7k/EAEsoyEBDoCfM=;
-	b=d2+mFOFeEOnFPhvGYsnrVsOENMIW5iMI1d2N8gAYWfHmcp0lV1YaPtiFIKH3uWpMB/Eh
-	 2spau8HE6xKCymS2Pux5EctUFoR0jVOd9rNBPje+sY1pQtpkmKpLUbGo482RZWI4hs68N
-	 uT9mxSMcpFA7GUsgQMhfD55MVsMbt3YVA/EWPN3WeAOr6VljysdXbgyA4z+0XzVZodx5z
-	 9/Ut0zkeclk3oDjfroseWjMtCJvy4FXBDt4Cn1DuCBeZ+eD+Ro88hWUabRgidP32o34os
-	 4atn189sNozH8Ekq4pg7auWYs/yqRFuGW5n7CK6M9Kv/j4jluE/ZTM4JrU/O/lfHlJA==
+	bh=98tipYnpB9h9aaKsffUg/HWpayW1DS1eHXpEvlhppnY=;
+	b=zvebfzvzAkmBKnqaH3p3PdZnR5QJrncGU875+ZMm1DGt55AlDUlmD3idc71gzWPV+Jsh
+	 o52FCPs+J9m3HgZxN+D0AFc3yxNSFciQmwVYxCn96tEHHGzqYzPZ3NblTzTvrozpsKqeU
+	 PdeT5roUyNJHc5hab6VtRt4dhX8BWOCgvfUjNP64rjlsdvpiANKIYvITePbhYIGHLeXh/
+	 XDHYLfZfeGSFYkMQvtFyEjivYYxOvGQlIzEEMX7succmtaNZ1CrJ4Ks0W9fzU0jvfJrpf
+	 Draelz2uj+kitHdmEuUJKXxa6t9DfmMhsHQPcHJ65Q7K7xv+HDHdpMMd2j3qPGoRNbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w8ZhR1vs;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LVG4k+2H;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44AA6606A327
-	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 14:19:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44AA6606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 651C0606A339
+	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 14:24:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 651C0606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w8ZhR1vs
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so28957495e9.1
-        for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 06:19:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LVG4k+2H
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso2536432f8f.0
+        for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 06:24:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797257984; x=1797862784; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797258241; x=1797863041; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uLBMH52V+zk13t1rCzcYmDor1xg7k/EAEsoyEBDoCfM=;
-        b=w8ZhR1vshAk7tuBzxl8eJNdBwWHtNPyXmRZCAdlTG4czJKDdPDmvHD8XBycr224GxE
-         lzp/WOhe3J5UnaYu4SXv4IXIc/40vXsVMAJd3P24BQaZ7Idm8cPqy6mYN2FbBs7pyo2h
-         ReaqxuUdKGntq7uWEnBHWEKTYkwnfpny9rz4flnIlsL3n02EGz3Se/ILrUgQC+u9fSRf
-         xq+Qs2p76bHP1ZHY55cPDMhrzb/4/07xswrAvv/rAPNaO7XttlJkE/UTn3nQ7KU9MB0j
-         kDfdThkwtyGfF4IHsWXuNGB5PycolYTRJGTrHgDksaIjbKWy7DlPN8cIbfdEYGjHCagC
-         mjQQ==
+        bh=98tipYnpB9h9aaKsffUg/HWpayW1DS1eHXpEvlhppnY=;
+        b=LVG4k+2HjNL/e1zLwjYeYQVANOXUbjOT6a0AEDw3Xzl57Q3Hmovtl7sA9KzIaCvlQq
+         aokd5dBj3o9DVnqOSyFqjy/OY6yYW2Tw9+YPGwecLrAsiEPLmCOZ+aQpwJAkhlYMH/Xi
+         7Fj2eBfOaAn96PQcGQ6R/g1Uq9+E1dWH1zBKCSJnFRCiZXDbGn5/CaQoyMlSji8I2uis
+         OzVgFbrIyTL1MqRdFxVM4Y3NED7sfvuzJOIdfzuDVgsgGWe5P/AIP0mcgL0K1o543+qW
+         /grs8UcO1ocs7J7PijE1mJDnyhyrWrgX+p+bslBlj9eVpAj/g2kTRx/0noF2MimahtvE
+         a38Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797257984; x=1797862784;
+        d=1e100.net; s=20260707; t=1797258241; x=1797863041;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uLBMH52V+zk13t1rCzcYmDor1xg7k/EAEsoyEBDoCfM=;
-        b=MqMx6hbUuYeyHG/FZZWL9eJ22cohTXZTgikSAx19akNK8rm4TjZ06hcfzenB1UEcah
-         UFA1A4GKVpH6etZ0XTP5ByYC0U7C0aGdkng9HOkzJ4ybU08gkcOQbsznW2zF1vQFWv7A
-         5JnAChmFqJ3kt7Dn4Qs8bjAeJ33DctpIG0LprBgszwmJGP3s1jwtMwYALb6Yo7227TZ4
-         et4vvXFyydXidgwKsYueeDMKqtnbSqR5EFTGhIwPlww908l+KdNGympfhbmKWSer6NrI
-         4nn54Xx3RX6i8o2N9yX8xPWH9+Fr884Xz2EDXoNmkVP7QfyC+oeVlwedRT7w5+616O9j
-         i2nQ==
-X-Forwarded-Encrypted: i=1; AL+hErHb5h2mspLBGhlSFvEM1p12v/CjZ+l+kNgqxstTHKOmlN6POIFqmQqDP0bf59M9DeyABCRKbDXCRUsOKM1kbQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/e9eLhCHLzHO7AlGTF2oG9nQqibByf2pA4V2SrIgTca5vueFde
-	JE9dAPtdDzeDMU1CvjO8bXoCoTTkWzgIkSgeUYzL0iWHrLxQQuBOvHnC
-X-Gm-Gg: AZFdTZfjo3V0eBKWCs/mvA3V3yLMzW/f5Iii/6FLhBaVaGd/XinByFTVG5TWe4C2nlK
-	9cAL/StWlg+9rzqXjgrR9vGUhtG22w7JL4/s7gBYI74nJpfGz+LPPxZwsImgs9G8gNiDk/uEGDp
-	hPiyYxdZHvPtw6SpZAaR8xNH2vqyjmj6/pEF2U9cmXo8SZ2ccWyo9mKQlZUSR18mAddqTmZzItW
-	F1BSDQBQ4Nh00tHGNlVZ30KSZyOCGG3ulmt1G9wpspZlQ/VU2lQuJdx4uxT+2OtBWwVyk6VKaXl
-	RU53QL9TXOvjCyTTkrG5GvAYlVLnI2/i//fe7CH2WK9LGFvfJlTMCR2/tgj8TPwSCz/yyMfQve+
-	LaqjJCN/N2Y+9hYbmAI4OtwuZysHkDzPMLqQZ3lil8zpTnCKNt72H9Hb0C0tS5M5Y0kDeuYKbJe
-	gG7fNdh/U1894Wq3d3VqpceABP+OWziWnT1bC81jHLTalarr8u4SPRz3zyDukTusz+3ql6AFO0r
-	dB7yOO891JXPDleXk7UfLgTlAXajUJuZcxNP23qhSDSrI9I70+KX/Q6dgD+U42F/YU0Wv442pNG
-	cFsUF03Lpes79nJDZdRhtrgimlyENtzJEW8i46Vn1dXr7w==
-X-Received: by 2002:a05:600c:a46:b0:4bd:8348:62b2 with SMTP id 5b1f17b1804b1-4bd834864cdmr47168445e9.29.1797257983528;
-        Mon, 14 Dec 2026 06:19:43 -0800 (PST)
+        bh=98tipYnpB9h9aaKsffUg/HWpayW1DS1eHXpEvlhppnY=;
+        b=LgdaWFQYyh1g4TM9xfxR596hJwGxkMplepupU1gKkqSJNWPYqSQO2Rd5wdjPNa5qg5
+         LAzFtXtYYoQL6N734ZxMvk8lO6xchpr6B5qM0nxt0wuHT1YERbDCCdxsq9kfOM5dwYqK
+         5aE3YawKgq2FK6GTlRWnDTLMYCa2Y2m8l8SeLk8cp3iw2yZshzCqCbkBwFjirgJ2VDkn
+         XQnaYRKSXyWbEkeZ+iv3oE5ynmGIh9kg9Dhqxjt8r/EKkQGUzmThjQXWgkakVgF544Vr
+         tCxowLjWgjgNmIO6IXuOtoPzJQDWN2TYw7w8Jc630CcpYYUCQPLyZpI2xo1F7I3aWI+p
+         heAw==
+X-Forwarded-Encrypted: i=1; AL+hErGYRGUfovq+SSG6ZBrsLVrASk7F9AyHwDvuZ6TnifPSC4us4vXYt1jtQgEEsvEIw3JWQ1xO3Pv28YI6RMEadg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uExR+ffnSYmEnChgCr+WB8cvl7mlOOHw4apRv9JHXaNjMwfTzek
+	tRvrlvNX2XUCYgIdtsSIKgAAQvEka/LTM2jYkzwtDJNxR1HOhooudeIjkLOnJiQ3soIKCQ==
+X-Gm-Gg: AZFdTZfSNoYGaBoRnkQZDSlL5sO3lZQQS5WJME2elfCH6zd8iyU8YwHD0WG6lqVAK3S
+	7tOm5yGG4tx8THMyphjrruc9QswFBSrt6mj8QVTacQjCle/dcVzF/t24ZblD1cJ/P6fgHNzwFAO
+	1mfeRr7CE1mOWIAj8vYAxgcVQBu6ZLdadFNDmQ894h0/c1gYYEDyzBqWU6Jt4fk93J+p0YL9hMv
+	PVleSuTAgqw3Fy75ZvMOTmw87OJhuSsDYrhy2RyCCb6k+K7XVL+Jy02BTz9ixjSlx9D9rD5D6UN
+	vkyEqNT0a4EW8ysQJwKmi1HcEtM+FErIoGZIw1vT1lvEnpIRNyh6VVDiXJo/V2jOocwAg4aJNqd
+	Vq7IH9MuJphXRihBVHBX4QjyHZEBW5hry2nRjq1gWOYJ3B/5gHN8Eddcd1RQAPp42Dy//9JRj7d
+	Dg7h/Zw6g+0vyBAuarFy+zxC0t/x5u5zWCFU00rptRJFAqxDuwn1WaWuUSWHCqWqYJz0EhQmE0X
+	QTDwA0AGpmLckkwVHGwEQWiLMOBucLFfOAeoLIt55hBKnEeGu03E+o0y5IhS3skDl+PSwyunJMc
+	7E46AxC/URPdfkoiJsQD31e8Naw/37mlrxlIrJRqQBV+ueWz/Trrre24172O8nfHlPA=
+X-Received: by 2002:a05:6000:2484:b0:4d0:6857:b96a with SMTP id ffacd0b85a97d-4e55824026dmr9559149f8f.16.1797258240680;
+        Mon, 14 Dec 2026 06:24:00 -0800 (PST)
 Received: from DESKTOP-7KDDCQ4 ([46.2.218.167])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261266sm11065640f8f.46.2026.12.14.06.19.41
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a15289dsm11000448f8f.2.2026.12.14.06.23.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:19:43 -0800 (PST)
+        Mon, 14 Dec 2026 06:24:00 -0800 (PST)
 From: Kerem KIRMACI <kerem300yt@gmail.com>
-To: Andreas Hindborg <a.hindborg@kernel.org>,
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
 	Miguel Ojeda <ojeda@kernel.org>
 Cc: Boqun Feng <boqun@kernel.org>,
-	FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Lyude Paul <lyude@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	John Stultz <jstultz@google.com>,
-	Stephen Boyd <sboyd@kernel.org>,
 	Gary Guo <gary@garyguo.net>,
 	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
 	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
 	Alice Ryhl <aliceryhl@google.com>,
 	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
 	Daniel Almeida <daniel.almeida@collabora.com>,
 	Tamir Duberstein <tamird@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
 	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	driver-core@lists.linux.dev,
 	rust-for-linux@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] rust: time: mark ClockId C wrappers as inline
-Date: Mon, 14 Dec 2026 17:19:39 +0300
-Message-ID: <20261214141939.1716-1-kerem300yt@gmail.com>
+Subject: [PATCH] rust: device: property: mark trivial FwNode wrappers as inline
+Date: Mon, 14 Dec 2026 17:23:57 +0300
+Message-ID: <20261214142357.1678-1-kerem300yt@gmail.com>
 X-Mailer: git-send-email 2.53.0.windows.1
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
@@ -117,27 +114,28 @@ Content-Transfer-Encoding: 8bit
 
 When building the kernel with CONFIG_RUST=y using the kernel.org
 llvm-23.1.7-rust-1.100.1-x86_64 toolchain on x86_64, the following
-ClockId symbols are emitted in rust/kernel.o:
+trivial FwNode and FwNodeReferenceArgs wrapper symbols are emitted
+in rust/kernel.o:
 
-  T <kernel::time::Monotonic as kernel::time::ClockId>::ktime_get_seconds
-  T <kernel::time::Monotonic as kernel::time::ClockId>::ktime_get
-  T <kernel::time::BootTime as kernel::time::ClockId>::ktime_get_seconds
-  T <kernel::time::BootTime as kernel::time::ClockId>::ktime_get
-  T <kernel::time::Tai as kernel::time::ClockId>::ktime_get_seconds
-  T <kernel::time::Tai as kernel::time::ClockId>::ktime_get
-  T <kernel::time::RealTime as kernel::time::ClockId>::ktime_get_seconds
-  T <kernel::time::RealTime as kernel::time::ClockId>::ktime_get
+  - FwNode::is_of_node
+  - FwNode::property_present
+  - FwNode::get_child_by_name
+  - FwNode::property_read_bool
+  - FwNode::from_raw
+  - FwNodeReferenceArgs::as_slice
+  - <FwNodeReferenceArgs as Drop>::drop
+  - <FwNode as AlwaysRefCounted>::inc_ref
+  - <FwNode as AlwaysRefCounted>::dec_ref
 
-Each of these methods is a single-line wrapper around a C ktime_get*()
-function (compiling to an endbr64 + jmp trampoline), while callers such
-as Instant::now() and InstantUnit::now() are already marked #[inline].
+These methods are thin wrappers around C fwnode_*() functions or
+trivial field accessors (the six C wrappers compile to 9-byte
+endbr64 + jmp trampolines). Mark them and the remaining trivial
+accessors (FwNode::as_raw, FwNodeReferenceArgs::len, and
+FwNodeReferenceArgs::is_empty) as #[inline] so callers invoke the
+underlying C functions directly.
 
-Mark the ClockId implementations for Monotonic, RealTime, BootTime, and
-Tai as #[inline] so callers invoke the underlying C timekeeping
-functions directly.
-
-After applying this patch, none of these symbols are emitted when
-running `nm --defined-only --demangle=rust rust/kernel.o | grep ClockId`.
+After applying this patch, none of the symbols listed above are
+emitted in rust/kernel.o.
 
 Suggested-by: Alice Ryhl <aliceryhl@google.com>
 Link: https://github.com/Rust-for-Linux/linux/issues/1145
@@ -146,72 +144,106 @@ Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
 Tested on rust-next (c8346416f) with LLVM 23.1.7, rustc 1.100.1,
 bindgen 0.73.2, and CONFIG_RUST_DEBUG_ASSERTIONS=y: rustfmt --check,
 LLVM=1 CLIPPY=1 build of rust/kernel.o and rust/doctests_kernel_generated.o
-all pass with zero warnings, and all 8 ClockId symbols are no longer
-emitted in rust/kernel.o.
+all pass with zero warnings, and all 9 trivial wrapper symbols listed
+above are no longer emitted in rust/kernel.o.
 
- rust/kernel/time.rs | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ rust/kernel/device/property.rs | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/rust/kernel/time.rs b/rust/kernel/time.rs
-index c5d3a45cb..9e0669883 100644
---- a/rust/kernel/time.rs
-+++ b/rust/kernel/time.rs
-@@ -109,11 +109,13 @@ pub unsafe trait ClockId {
- unsafe impl ClockId for Monotonic {
-     const ID: bindings::clockid_t = bindings::CLOCK_MONOTONIC as bindings::clockid_t;
- 
+diff --git a/rust/kernel/device/property.rs b/rust/kernel/device/property.rs
+index 5aead835f..f4690a78d 100644
+--- a/rust/kernel/device/property.rs
++++ b/rust/kernel/device/property.rs
+@@ -44,6 +44,7 @@ impl FwNode {
+     /// - They relinquish that increment. That is, if there is only one
+     ///   increment, callers must not use the underlying object anymore -- it is
+     ///   only safe to do so via the newly created `ARef<FwNode>`.
 +    #[inline]
-     fn ktime_get() -> bindings::ktime_t {
-         // SAFETY: It is always safe to call `ktime_get()` outside of NMI context.
-         unsafe { bindings::ktime_get() }
+     unsafe fn from_raw(raw: *mut bindings::fwnode_handle) -> ARef<Self> {
+         // SAFETY: As per the safety requirements of this function:
+         // - `NonNull::new_unchecked`:
+@@ -59,11 +60,13 @@ unsafe fn from_raw(raw: *mut bindings::fwnode_handle) -> ARef<Self> {
+     }
+ 
+     /// Obtain the raw `struct fwnode_handle *`.
++    #[inline]
+     pub(crate) fn as_raw(&self) -> *mut bindings::fwnode_handle {
+         self.0.get()
+     }
+ 
+     /// Returns `true` if `&self` is an OF node, `false` otherwise.
++    #[inline]
+     pub fn is_of_node(&self) -> bool {
+         // SAFETY: The type invariant of `Self` guarantees that `self.as_raw() is a pointer to a
+         // valid `struct fwnode_handle`.
+@@ -97,12 +100,14 @@ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+     }
+ 
+     /// Checks if property is present or not.
++    #[inline]
+     pub fn property_present(&self, name: &CStr) -> bool {
+         // SAFETY: By the invariant of `CStr`, `name` is null-terminated.
+         unsafe { bindings::fwnode_property_present(self.as_raw().cast_const(), name.as_char_ptr()) }
+     }
+ 
+     /// Returns firmware property `name` boolean value.
++    #[inline]
+     pub fn property_read_bool(&self, name: &CStr) -> bool {
+         // SAFETY:
+         // - `name` is non-null and null-terminated.
+@@ -201,6 +206,7 @@ pub fn property_read<'fwnode, 'name, T: Property>(
+     }
+ 
+     /// Returns first matching named child node handle.
++    #[inline]
+     pub fn get_child_by_name(&self, name: &CStr) -> Option<ARef<Self>> {
+         // SAFETY: `self` and `name` are valid by their type invariants.
+         let child =
+@@ -322,6 +328,7 @@ pub enum NArgs<'a> {
+ pub struct FwNodeReferenceArgs(bindings::fwnode_reference_args);
+ 
+ impl Drop for FwNodeReferenceArgs {
++    #[inline]
+     fn drop(&mut self) {
+         if !self.0.fwnode.is_null() {
+             // SAFETY:
+@@ -336,6 +343,7 @@ fn drop(&mut self) {
+ 
+ impl FwNodeReferenceArgs {
+     /// Returns the slice of reference arguments.
++    #[inline]
+     pub fn as_slice(&self) -> &[u64] {
+         // SAFETY: As per the safety invariant of `FwNodeReferenceArgs`, `nargs`
+         // is the minimum number of elements in `args` that is valid.
+@@ -343,11 +351,13 @@ pub fn as_slice(&self) -> &[u64] {
+     }
+ 
+     /// Returns the number of reference arguments.
++    #[inline]
+     pub fn len(&self) -> usize {
+         self.0.nargs as usize
+     }
+ 
+     /// Returns `true` if there are no reference arguments.
++    #[inline]
+     pub fn is_empty(&self) -> bool {
+         self.0.nargs == 0
+     }
+@@ -361,12 +371,14 @@ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+ 
+ // SAFETY: Instances of `FwNode` are always reference-counted.
+ unsafe impl crate::sync::aref::AlwaysRefCounted for FwNode {
++    #[inline]
+     fn inc_ref(&self) {
+         // SAFETY: The existence of a shared reference guarantees that the
+         // refcount is non-zero.
+         unsafe { bindings::fwnode_handle_get(self.as_raw()) };
      }
  
 +    #[inline]
-     fn ktime_get_seconds() -> bindings::time64_t {
-         // SAFETY: It is always safe to call `ktime_get_seconds()` outside of NMI context.
-         unsafe { bindings::ktime_get_seconds() }
-@@ -141,11 +143,13 @@ fn ktime_get_seconds() -> bindings::time64_t {
- unsafe impl ClockId for RealTime {
-     const ID: bindings::clockid_t = bindings::CLOCK_REALTIME as bindings::clockid_t;
- 
-+    #[inline]
-     fn ktime_get() -> bindings::ktime_t {
-         // SAFETY: It is always safe to call `ktime_get_real()` outside of NMI context.
-         unsafe { bindings::ktime_get_real() }
-     }
- 
-+    #[inline]
-     fn ktime_get_seconds() -> bindings::time64_t {
-         // SAFETY: It is always safe to call `ktime_get_real_seconds()` outside of NMI context.
-         unsafe { bindings::ktime_get_real_seconds() }
-@@ -166,11 +170,13 @@ fn ktime_get_seconds() -> bindings::time64_t {
- unsafe impl ClockId for BootTime {
-     const ID: bindings::clockid_t = bindings::CLOCK_BOOTTIME as bindings::clockid_t;
- 
-+    #[inline]
-     fn ktime_get() -> bindings::ktime_t {
-         // SAFETY: It is always safe to call `ktime_get_boottime()` outside of NMI context.
-         unsafe { bindings::ktime_get_boottime() }
-     }
- 
-+    #[inline]
-     fn ktime_get_seconds() -> bindings::time64_t {
-         // SAFETY: It is always safe to call `ktime_get_boottime_seconds()` outside of NMI context.
-         unsafe { bindings::ktime_get_boottime_seconds() }
-@@ -195,11 +201,13 @@ fn ktime_get_seconds() -> bindings::time64_t {
- unsafe impl ClockId for Tai {
-     const ID: bindings::clockid_t = bindings::CLOCK_TAI as bindings::clockid_t;
- 
-+    #[inline]
-     fn ktime_get() -> bindings::ktime_t {
-         // SAFETY: It is always safe to call `ktime_get_tai()` outside of NMI context.
-         unsafe { bindings::ktime_get_clocktai() }
-     }
- 
-+    #[inline]
-     fn ktime_get_seconds() -> bindings::time64_t {
-         // SAFETY: It is always safe to call `ktime_get_clocktai_seconds()` outside of NMI context.
-         unsafe { bindings::ktime_get_clocktai_seconds() }
+     unsafe fn dec_ref(obj: ptr::NonNull<Self>) {
+         // SAFETY: The safety requirements guarantee that the refcount is
+         // non-zero.
 -- 
 2.53.0.windows.1
 
