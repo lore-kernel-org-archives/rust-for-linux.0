@@ -1,114 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797220941;
-	b=JmMs9cdYCJ8igcSXWGSNjO5Hn0IOqBrG4nbTTuRKEwwcAK+foKwOurKrfeLLR/+/t7Dk
-	 gDQ8hopLqICHtE+yC3vb7PStr5zjdYmpp6S/vNDtQ7VNuo7lW2bYdz9OexNXGhqEju8aa
-	 VIUG+KnFsIOZyXoY+ecdH45SHS1Z36ZPCdKM7v+oTq4Jc02lWnkbHfX5fVZ13oFqimQhM
-	 U0aX65OpHg3s3fnrAU9wdoayhDVrNlGB6PM96zZWUJMik90PrFDBVsSwFql3UGBWdksTD
-	 cUqxVmsdC8B9IsHbPlz6GVsKubh+alXNMf2zUFcsmyELevhwvSAAXtY6rBMqd1zcjCg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797220941;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hoOUlILAUAibFCJmGGISxYQ9jeFl3ynzmv9Him4IV/U=;
-	b=it4dpN/PtcT9UI+sM8DJvyvlZlxUuTAspuTeLcxwa2ejEJLwnhAdlFbXSDyA9U+oiqRu
-	 NzpHuQvt8KU6uJjBtgz9iHyBGVO/BuBRShI2IM8rIRa+fDeqMxYElAzCGX8j3DOHBKwUL
-	 j6L0LxndZQKyn8+6K0oaPEkKHeJPMlzD9dlb8TSAeHzo2uoXo6sKwXfrTgfZZpNqI+M4O
-	 lmGj4JI9kN1mQJ8T7OvwgjNUR3jJS4qKMSFBz09/uQJv6WTSDuuQSviBriG06FYXv26/J
-	 pNxKVpYkC9X8Ai1Kv0sEG8n41XHOhK6jRMnhcKQIG3oVU0byLYLdQSUJR5qhOFwIb/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uci.edu;
-	spf=pass smtp.mailfrom=uci.edu;
-	dkim=pass header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=LxN5JGyi;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797222540;
+	b=TwiazHBXl0ABE9VGYNdBHN/fNffXaTqpLPy06n8pub+neW/VNtnMeDbtkztbjIkwW7qW
+	 XZUINmUb6oT1eevILzAS+aQpznO8UjyvVcEcFznbjB1+3JJ1My4vFDfoZUFnmIV0gGLsO
+	 5BW59sIvO0eEXygl9MCga5tQRgOwUlS8TQwXDJtZa61WtG8C/1YccltfZ6uMqXje3aFom
+	 1pXxBVX6DbZ8BOFywMUp0Er+1U/KfmGhrLR9tw/lvBBrwJWpnbfKtU/w2gnSjHorF6TuK
+	 FwvnnI3fLG2DxxCVR6g2hIhvhTNIzHFXpBhNxHjOZKmnPk+/Igem1A4p2wiuUznDeaw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797222540;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nSMi44z5OLwh2UqWarZoByFr6Pmm5h1sz9CpeHASuxY=;
+	b=x+w+nnKrQh8yb1RRiDYtKMddLZuen3FgeOdUEo6Ut2AGPhtOn9RabBfXdLWrX3uz0O+O
+	 2rnmMUspnocxVqT6Y6vSZnCDc5MrTFT6zEzbki6m8fPjXTIZ9dCP7LLRU4YPxdDl8EJ3N
+	 3coXyffhjP86YTr06f9jtsEPV19dkP0gEtwGJPcbmYLlOZWXcOmzgjXPH1pfz9WSsTHYP
+	 +PizDcaet8l/u8ZukQyODwWxH4V2ITmIaiHKl8qfUxZK1HsbCZcP+sI/Wqtg+K+WjToI9
+	 t/vi1dMBFb8HzKElwDnmOiIfhputcifKgOgbVvG9ysEfgwyWxsGHuQpl0NTKwtyTVFw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KujxOdK6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CF3606A31D;
+	Mon, 14 Dec 2026 04:29:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KujxOdK6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797222540;
+	b=DQMMqSvHRbELWKoFImCAqpsk+toxSSjgUAzF5n08hurjixDt+0GI2uEyere8btErvmiA
+	 PQS7mQpmEo0+uGGX9EdRagJmGX12n4T4gMPhidhDCpiKwEKEx4TZy4Br/gIRdafhr3bl0
+	 9NIU+YUtCpsmmq42H8xvdbFv43VtbHDMmLFhVXgT6AqybFXqdzSQaee7UGEcxnsbS8/tk
+	 2bY5HfGy9zQUPoLmFpb2Ak1zlTUvFnahyu9bPgtxaJt0vlmuof9MkZxSH9BtXq8Vlx6is
+	 6XH3cksjKdcEFGFEH79cJrQauc7HplHyl6iQqnmlrWcjZjDtMc8NaVm4E68WTu7xKyA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797222540;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nSMi44z5OLwh2UqWarZoByFr6Pmm5h1sz9CpeHASuxY=;
+	b=tNI7JuHuC3xrUO4He7v6pltGLx7mrb84jmLAsO4CJp19xBwRPcY0H48rGCdH7PWmTDrj
+	 DfuJBfRaecn7CvCw3a/LSHuLh/qpaCxpP6T/MSJhnNBEOSaivAFc5nfMxQEU6wJydfgQM
+	 U04mlfORZQ5SLN9VZJOMX5N/EWUMSmPJrr2jc4WpdIaXmy9SHRhQ/Y7vIJ+VvmaLHheVW
+	 BRgnJsQPaISFhc9lrEXNTicElO1DtPcDnFLDasW6eGNRHWDaz1BlYSzKDl4Sum9ng0aAu
+	 JvzPonC0JC9L0S9N4T+YtXDvoyzYOTVqlq1oJyksK6iq5FVOxhMKjVOvSUWy87nF4Cg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A71AE606A33F
-	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 04:02:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A71AE606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uci.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uci.edu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=LxN5JGyi
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3282db206d3so6764715eec.0
-        for <rust-for-linux@vger.kernel.org>; Sun, 13 Dec 2026 20:02:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=uci.edu; s=google; t=1797220940; x=1797825740; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hoOUlILAUAibFCJmGGISxYQ9jeFl3ynzmv9Him4IV/U=;
-        b=LxN5JGyiPvmLf3jOBc91kaUEguRxqgF61wRoU9SLplXAPF/TX+VVcgUIe33avM8I6I
-         SeeXWHE3p4Ktf5xNqA51WXfk9MdzXZlnKyhRtyr3jtIXoMULMKfN2F2qdf6e9rSUFqp6
-         PU8RdTlyAVEBQmvj6SJBFH9WWHbXaqBBtOpx5tKwetfs/nLLc361YJlxAA9Ns5dH2wr8
-         XP1HyHOyGEVCl9Qk5KImbpHqb1x39xwV8KFhf33BcEgAk9L99iUCWTDV1wuORWmXpXGf
-         pkOWHuryz3Ee+rdjKFfACk99w+Xixm8pT3fE20DJiwXllHPT0AOXi3/E6wo4M5MVkoyr
-         K++w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797220940; x=1797825740;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hoOUlILAUAibFCJmGGISxYQ9jeFl3ynzmv9Him4IV/U=;
-        b=QFuq1xTDcSvZMh2KzruiGw/AO1nhygzyGEQ2qmcVbNFniKWVjpfFd4GTH5/fM07DEA
-         bgEF2m37KJtjFx5MgEZpvBVOnM+A1dAvd37SCUqZdt4/qF8lJzciEsr1LKytppO0RsVW
-         ZD5rF/HruIoPqsd0wlfmFyp0ed9U7YwBrAS8tRP1+XxwHOubC25RZmd4vzxLBMoRvmpV
-         DOIJIVS9KgITi6/99EX2qvQf9OZd8K/Hhj4E2U2XmKtLU+OdtrkE98wrT/GC7G5TrOOq
-         PLxNTsaPicukTs+C8OaZDmAjmv3M07LlIQDfQv+MtwO+5B/e6k1d5jgR9NhLvAaDLOp0
-         WqeQ==
-X-Forwarded-Encrypted: i=1; AL+hErHQ35Gge4xG9b2T/PeNmLUeKtOTQTjoOCb/yZLIWDPd+wwVDBOodYahYAUGjB3ast3O03KCDEdBf1sOG9XsQw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z93U7t8MxDN90wVmRtvkeV1ieDIi+A1fMTCFWjeN3JBEZNE/606
-	BjcmgSsZDNEZrkKqX/yL93dprJwKtpt9rDiHmzrW+yYf5VqY+ofrIW+4lgdOoZTwTQk=
-X-Gm-Gg: AZFdTZe3Uqz6ntqBJsPuzXDibIrb3pDbVlOiutt53mblMQX4i7fdnc2w6mZSr7mBoEk
-	hlDvtZHLiNDnU/sqwkWUHyAB5pL3ubpvbRbFIE8tIIzO0enkIw7jVfRWhgjo2K/mmQIaB36jvWJ
-	bVCsgAxOMj1SG9bYY5oqMmjtZS6QQH5sxA9nBV75OCnc3YDbdh5sj9Pb38A3W97XmtkQoF4d76A
-	hkJw6mG7vV/R3TgGFRlgDrGNoRh58rgHyn/txjf4oNtTAaLAOTbnIAIQ5WsOuk98cY3Xb3cZL0K
-	Kxn+8UYplHcyZnQQ57Fq6homNuJleuW1pRyMby9OZVBrhET/r52WIZYjVvwECpPJyKSGIUomJ1v
-	rOQuxT0Fj3swuf4CCxykJxW84PsAfJavinDWZSFq2Ov94WZPpn/x7joYQwslPvrIDHg0Na6bXwa
-	g1SOeQpN+oqhYWN0riKNwdLW7eMGYE7NJu3JFusWzZT7Xh656dQPPyTOW0eWorZ+1gshu2tFbkh
-	oWbKj2nhgdqnkUhWX5eLolpSHKstZLW5v/LZ29Hfq76oq3swXGlmpaEE09Bi75Hcvj6q/azlOUx
-	X7wDuJ4XBxxDxuIZxnJFRttRLHTtVSQiMvorMx1RfrV02/UV+Dq3E6Kb7H/vHFSOi8i/
-X-Received: by 2002:a05:7300:6da1:b0:387:4c2a:ecf4 with SMTP id 5a478bee46e88-389fc9a2c7amr6647989eec.41.1797220939837;
-        Sun, 13 Dec 2026 20:02:19 -0800 (PST)
-Received: from guest1.. (charm.ics.uci.edu. [128.195.4.118])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-389f770bd70sm21906274eec.24.2026.12.13.20.02.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 20:02:19 -0800 (PST)
-From: Priya Bala Govindasamy <pgovind2@uci.edu>
-To: rafael@kernel.org,
-	viresh.kumar@linaro.org,
-	ojeda@kernel.org,
-	boqun@kernel.org,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	aliceryhl@google.com,
-	tmgross@umich.edu,
-	dakr@kernel.org,
-	daniel.almeida@collabora.com,
-	tamird@kernel.org,
-	acourbot@nvidia.com,
-	work@onurozkan.dev,
-	nm@ti.com,
-	sboyd@kernel.org,
-	zhongqiu.han@oss.qualcomm.com
-Cc: linux-pm@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	ardalan@uci.edu,
-	zhiyunq@cs.ucr.edu,
-	dzueck@uci.edu,
-	pgovind2@uci.edu
-Subject: [PATCH v4 2/2] rust: cpufreq: Add `Send` and `Sync` bounds for `Driver::PData`
-Date: Mon, 14 Dec 2026 04:02:16 +0000
-Message-Id: <20261214040216.288458-3-pgovind2@uci.edu>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214040216.288458-1-pgovind2@uci.edu>
-References: <20261214040216.288458-1-pgovind2@uci.edu>
+	by smtp.kernel.org (Postfix) with ESMTPS id 8055F1F01563;
+	Mon, 14 Dec 2026 04:28:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797222540;
+	bh=nSMi44z5OLwh2UqWarZoByFr6Pmm5h1sz9CpeHASuxY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=KujxOdK6lAf3SyJEJ3k5yvzY4iLco9Y0lHiTUPchWrzgyfmzCyX0gk7LCplZAm6E1
+	 RgkK9NnVHTrGS2Igea+1rczOj05SebDwn/FFfpt52m0jRVx7kNeQSjEeZBMKxtbeGB
+	 RBItlnR6IDyAxHft/Sxy4zq89ldMl+4gOv4mOsT7/v7pPi4AX1UoWT6M2Tuodem2WV
+	 ACE/gO/H/gCUy2XjtBc0681twZigIxRaQX0Fm+6xRXJDN2hGGJXcfeXIKZHjrJbQPy
+	 glf/riRX82YtUHnlGxHWiqQc6Vdg0hO8Dm/UBIuKRnClrDetOcYgnfA5lMFe03imCD
+	 SgwkkE7jdLCFQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EE5F35392E;
+	Mon, 14 Dec 2026 04:28:58 +0000 (UTC)
+From: Adam Elkerkouri via B4 Relay <devnull+adamelkerkouri.protonmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 23:28:53 -0500
+Subject: [PATCH] gpu: nova-core: fwsec: use zerocopy instead of
+ transmute::FromBytes
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -118,74 +83,215 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-nova-fwsec-zerocopy-v1-1-f0ec32ca3506@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTOJLQHBqxAXME5lWLSkA6gQ7
+ m6V5Vv8v4NyFFa4ZTtEXkUl+ASTZ0BD55+M8kgGe7GVsaZAH9YO3UuZcOMYKEwfdL0prw2RLWq
+ CVE6Rnbz/1/Z+Wpd+ZJp/KziOL0hZdFp3AAAA
+X-Change-ID: 20261213-nova-fwsec-zerocopy-fb1579cc238c
+To: Danilo Krummrich <dakr@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+ Adam Elkerkouri <adamelkerkouri@protonmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797222538; l=5901;
+ i=adamelkerkouri@protonmail.com; s=20261214; h=from:subject:message-id;
+ bh=RfS+Aulnz0W2h+ykcFPVD+j6bQI3DQXS+uAJvDYx3Vw=;
+ b=uG9wm14YW985MZaYlzOcuJucvReu0publM6kZhTiV5xB9zsSXjhddWUN+BoMHLzZUi3WX6OUS
+ cPk9r9apJ8vBFcTueB4orQLLjIU3p7y6b6VjuDf/pVEYpGnHHyqZJ36
+X-Developer-Key: i=adamelkerkouri@protonmail.com; a=ed25519;
+ pk=JJcwQpNXHVp0TYchOFfkloRHN1eYa1dhGinoWza9tjs=
+X-Endpoint-Received: by B4 Relay for adamelkerkouri@protonmail.com/20261214
+ with auth_id=1868
+X-Original-From: Adam Elkerkouri <adamelkerkouri@protonmail.com>
+Reply-To: adamelkerkouri@protonmail.com
+Content-Transfer-Encoding: 7bit
 
-`Driver::PData` is required to implement `ForeignOwnable`, but
-currently is not required to implement `Send` and `Sync`. Driver
-callbacks can obtain shared references to `PData` via Policy::data()
-and these callbacks could occur concurrently on different threads.
-Additionally, `PData` can be moved across threads through `init_callback`
-and `exit_callback` which transfer ownership to and from the C cpufreq
-core. Therefore, `PData`, a type which may not implement `Send` or `Sync`,
-could be accessed from different threads.
+From: Adam Elkerkouri <adamelkerkouri@protonmail.com>
 
-This is a soundness issue and no known failure is currently
-triggered by any in-tree users.
+Replace the manual `unsafe impl`s of `transmute::{FromBytes, AsBytes}`
+with `zerocopy` derives, and switch callers to `ref_from_prefix()` and
+`mut_from_prefix()`. This lets the compiler check the layout instead of
+relying on `SAFETY` comments. No functional change intended.
 
-Fix this by requiring that `Driver::PData` implement `Send` and `Sync`.
-Additionally, implement `Send` and `Sync` for `FreqTable` so that
-the `PData` used in rcpufreq_dt can also be `Send` and `Sync`.
+Converted using Claude. I have reviewed and compiled, I have not
+runtime-tested.
 
-Fixes: 6ebdd7c93177 ("rust: cpufreq: Extend abstractions for policy and driver ops")
-Reported-by: Dylan Zueck <dzueck@uci.edu>
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Signed-off-by: Priya Bala Govindasamy <pgovind2@uci.edu>
+Suggested-by: Miguel Ojeda <ojeda@kernel.org>
+Link: https://github.com/Rust-for-Linux/linux/issues/1241
+Signed-off-by: Adam Elkerkouri <adamelkerkouri@protonmail.com>
 ---
- rust/kernel/cpufreq.rs | 10 +++++++---
- rust/kernel/opp.rs     |  9 +++++++++
- 2 files changed, 16 insertions(+), 3 deletions(-)
+ drivers/gpu/nova-core/firmware/fwsec.rs | 52 ++++++++++-----------------------
+ 1 file changed, 16 insertions(+), 36 deletions(-)
 
-diff --git a/rust/kernel/cpufreq.rs b/rust/kernel/cpufreq.rs
-index f31671129c98..2a65dafc5f23 100644
---- a/rust/kernel/cpufreq.rs
-+++ b/rust/kernel/cpufreq.rs
-@@ -746,9 +746,13 @@ pub trait Driver {
- 
-     /// Policy specific data.
-     ///
--    /// Require that `PData` implements `ForeignOwnable`. We guarantee to never move the underlying
--    /// wrapped data structure.
--    type PData: ForeignOwnable;
-+    /// Require that `PData` implements `ForeignOwnable` so that ownership can be transferred
-+    /// to the C `cpufreq_policy`.
-+    /// Require that `PData` implements `Send` and `Sync` because `PData` may be accessed
-+    /// from multiple threads concurrently.
-+    /// We guarantee to never move the underlying wrapped data structure while it is owned
-+    /// by the C `cpufreq_policy`.
-+    type PData: ForeignOwnable + Send + Sync;
- 
-     /// Driver's `init` callback.
-     fn init(policy: &mut Policy) -> Result<Self::PData>;
-diff --git a/rust/kernel/opp.rs b/rust/kernel/opp.rs
-index 62e44676125d..5d35a3433d1a 100644
---- a/rust/kernel/opp.rs
-+++ b/rust/kernel/opp.rs
-@@ -35,6 +35,15 @@ pub struct FreqTable {
-         ptr: *mut bindings::cpufreq_frequency_table,
-     }
- 
-+    // SAFETY: `FreqTable` owns the allocation referenced by `ptr`. The allocation
-+    // may be freed from any thread.
-+    // `dev` is an `ARef<Device>`, which is `Send`.
-+    unsafe impl Send for FreqTable {}
+diff --git a/drivers/gpu/nova-core/firmware/fwsec.rs b/drivers/gpu/nova-core/firmware/fwsec.rs
+index db6aa0a70370..3c541aa2e427 100644
+--- a/drivers/gpu/nova-core/firmware/fwsec.rs
++++ b/drivers/gpu/nova-core/firmware/fwsec.rs
+@@ -21,10 +21,11 @@
+     },
+     num::casts::FromSafeCast,
+     prelude::*,
+-    transmute::{
+-        AsBytes,
+-        FromBytes, //
+-    },
++};
 +
-+    // SAFETY: The allocation referenced by `ptr` remains alive while `FreqTable` is borrowed.
-+    // `dev` is `Sync`. Safe access to shared references of `FreqTable` does not permit writes.
-+    unsafe impl Sync for FreqTable {}
-+
-     impl FreqTable {
-         /// Creates a new instance of [`FreqTable`] from [`Table`].
-         pub(crate) fn new(table: &Table) -> Result<Self> {
--- 
-2.34.1
++use zerocopy_derive::{
++    Immutable,
++    KnownLayout, //
+ };
+ 
+ use crate::{
+@@ -51,26 +52,22 @@
+ const NVFW_FALCON_APPIF_ID_DMEMMAPPER: u32 = 0x4;
+ 
+ #[repr(C)]
+-#[derive(Debug)]
++#[derive(Debug, FromBytes, KnownLayout, Immutable)]
+ struct FalconAppifHdrV1 {
+     version: u8,
+     header_size: u8,
+     entry_size: u8,
+     entry_count: u8,
+ }
+-// SAFETY: Any byte sequence is valid for this struct.
+-unsafe impl FromBytes for FalconAppifHdrV1 {}
+ 
+ #[repr(C, packed)]
+-#[derive(Debug)]
++#[derive(Debug, FromBytes, KnownLayout, Immutable)]
+ struct FalconAppifV1 {
+     id: u32,
+     dmem_base: u32,
+ }
+-// SAFETY: Any byte sequence is valid for this struct.
+-unsafe impl FromBytes for FalconAppifV1 {}
+ 
+-#[derive(Debug)]
++#[derive(Debug, FromBytes, IntoBytes, KnownLayout)]
+ #[repr(C, packed)]
+ struct FalconAppifDmemmapperV3 {
+     signature: u32,
+@@ -91,12 +88,8 @@ struct FalconAppifDmemmapperV3 {
+     ucode_cmd_mask1: u32,
+     multi_tgt_tbl: u32,
+ }
+-// SAFETY: Any byte sequence is valid for this struct.
+-unsafe impl FromBytes for FalconAppifDmemmapperV3 {}
+-// SAFETY: This struct doesn't contain uninitialized bytes and doesn't have interior mutability.
+-unsafe impl AsBytes for FalconAppifDmemmapperV3 {}
+ 
+-#[derive(Debug)]
++#[derive(Debug, FromBytes, IntoBytes, KnownLayout)]
+ #[repr(C, packed)]
+ struct ReadVbios {
+     ver: u32,
+@@ -105,12 +98,8 @@ struct ReadVbios {
+     size: u32,
+     flags: u32,
+ }
+-// SAFETY: Any byte sequence is valid for this struct.
+-unsafe impl FromBytes for ReadVbios {}
+-// SAFETY: This struct doesn't contain uninitialized bytes and doesn't have interior mutability.
+-unsafe impl AsBytes for ReadVbios {}
+ 
+-#[derive(Debug)]
++#[derive(Debug, FromBytes, IntoBytes, KnownLayout)]
+ #[repr(C, packed)]
+ struct FrtsRegion {
+     ver: u32,
+@@ -119,22 +108,15 @@ struct FrtsRegion {
+     size: u32,
+     ftype: u32,
+ }
+-// SAFETY: Any byte sequence is valid for this struct.
+-unsafe impl FromBytes for FrtsRegion {}
+-// SAFETY: This struct doesn't contain uninitialized bytes and doesn't have interior mutability.
+-unsafe impl AsBytes for FrtsRegion {}
+ 
+ const NVFW_FRTS_CMD_REGION_TYPE_FB: u32 = 2;
+ 
++#[derive(FromBytes, IntoBytes, KnownLayout)]
+ #[repr(C, packed)]
+ struct FrtsCmd {
+     read_vbios: ReadVbios,
+     frts_region: FrtsRegion,
+ }
+-// SAFETY: Any byte sequence is valid for this struct.
+-unsafe impl FromBytes for FrtsCmd {}
+-// SAFETY: This struct doesn't contain uninitialized bytes and doesn't have interior mutability.
+-unsafe impl AsBytes for FrtsCmd {}
+ 
+ const NVFW_FALCON_APPIF_DMEMMAPPER_CMD_FRTS: u32 = 0x15;
+ const NVFW_FALCON_APPIF_DMEMMAPPER_CMD_SB: u32 = 0x19;
+@@ -153,11 +135,9 @@ pub(crate) enum FwsecCommand {
+ 
+ /// A single signature that can be patched into a FWSEC image.
+ #[repr(transparent)]
++#[derive(FromBytes)]
+ pub(crate) struct Bcrt30Rsa3kSignature([u8; BCRT30_RSA3K_SIG_SIZE]);
+ 
+-/// SAFETY: A signature is just an array of bytes.
+-unsafe impl FromBytes for Bcrt30Rsa3kSignature {}
+-
+ impl From<[u8; BCRT30_RSA3K_SIG_SIZE]> for Bcrt30Rsa3kSignature {
+     fn from(sig: [u8; BCRT30_RSA3K_SIG_SIZE]) -> Self {
+         Self(sig)
+@@ -238,7 +218,7 @@ fn new_fwsec(bios: &Vbios, cmd: FwsecCommand) -> Result<Self> {
+ 
+         let hdr = ucode
+             .get(hdr_offset..)
+-            .and_then(FalconAppifHdrV1::from_bytes_prefix)
++            .and_then(|b| FalconAppifHdrV1::ref_from_prefix(b).ok())
+             .ok_or(EINVAL)?
+             .0;
+ 
+@@ -256,7 +236,7 @@ fn new_fwsec(bios: &Vbios, cmd: FwsecCommand) -> Result<Self> {
+ 
+             let app = ucode
+                 .get(entry_offset..)
+-                .and_then(FalconAppifV1::from_bytes_prefix)
++                .and_then(|b| FalconAppifV1::ref_from_prefix(b).ok())
+                 .ok_or(EINVAL)?
+                 .0;
+ 
+@@ -273,7 +253,7 @@ fn new_fwsec(bios: &Vbios, cmd: FwsecCommand) -> Result<Self> {
+ 
+             let dmem_mapper = ucode
+                 .get_mut(dmem_mapper_offset..)
+-                .and_then(FalconAppifDmemmapperV3::from_bytes_mut_prefix)
++                .and_then(|b| FalconAppifDmemmapperV3::mut_from_prefix(b).ok())
+                 .ok_or(EINVAL)?
+                 .0;
+ 
+@@ -291,7 +271,7 @@ fn new_fwsec(bios: &Vbios, cmd: FwsecCommand) -> Result<Self> {
+ 
+             let frts_cmd = ucode
+                 .get_mut(frts_cmd_offset..)
+-                .and_then(FrtsCmd::from_bytes_mut_prefix)
++                .and_then(|b| FrtsCmd::mut_from_prefix(b).ok())
+                 .ok_or(EINVAL)?
+                 .0;
+ 
+
+---
+base-commit: dafa9218c3bfdef1d86111e4d2c298cb37a1aea3
+change-id: 20261213-nova-fwsec-zerocopy-fb1579cc238c
+
+Best regards,
+--  
+Adam Elkerkouri <adamelkerkouri@protonmail.com>
+
 
