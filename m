@@ -1,73 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289003;
-	b=NPdCGv5bekBHDV3b8zdhTtUklowjW7VS68d4NTeXzhwMM9cYL+irDqRGj8a4r01Q0yFC
-	 MXx9GMUfuw4XDtPmnhfyFDQcKo6dPID1OZM+hNkUWskFtFBbRzxd1+Yc8sL99iELCN4w3
-	 wKIWmTR5+ARBD3QJ4d/G8C2RpgE+zRRBoicAZM+EN10OLkcHj0O+qZiSxah8/+gTDRTw3
-	 oWqoE8Vh14KaFyEizohCUsI6gDbwWumkbQm7nErb07n0LzVCaWIg+Rj48oysQpR7DR6RQ
-	 KCBYjst3kLb+ObxNX9o4TzHfr85kWgv8fTlIo2s7dhC7dzWUqlA94K4IHJyWeNY6WQQ==
+	t=1797290538;
+	b=vbqs8keG7vYmsIpu4hsfyVSUmG1MSJow4JfYF2fZp+GaEaSYA3SzK0KhSBtlLLmHwoYO
+	 7XkUL4zC4JpqsOWcjKRdlPtDPyQ4wkkVhjcfSl+7wRRGXkHUzfyLpcSETsWtWpyfKLch8
+	 yJcNmf+PfSYxnP4Qkg7XsUz/8wWG50xHVpxyBYaEwqPWvtWH97JO7lgPMhthreOgXYvlD
+	 eEBxY2hRghzXyKInjwu9nyA6orxvSNQE0SOD7Zd9YsT7aLShaa6nF+6Z+wDuQppI6HIQU
+	 RNWbvqEREfPA2JfQpZu0IWAddN7sRsLlvjhO3/I2zlHhJIhcrgwToxVlWS0wQ1y35zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289003;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=heBuVpuMrKUtxDrlVtvEPGjvVu58JxDGmyFxXw42k2c=;
-	b=hDPM9sALvJMdzEwLbh8BE4bY1e7MWYIAmUDxI+wGZBWWWEoE/srCWE1X9fG7qEw6g2oG
-	 aRaR1le6tPKYB8mn4Y6MK3NxgCe53xpdE0JHL2mkyHKbWkbiM6nod4TwD+q8a10uRajeX
-	 qJ0ycbdcJ6+LoEfLK2AHXR+UiizJggHEPGDH3XFC8zB4D93xJQHAbYUbbaujVHabfcs5l
-	 EdRXf4VHxquMXrZ1weVJNiCOvb5WhFquetcDgLI1SH83kkiN+SgxHuUtmetuHQINPpZX0
-	 ixmV/q4nDe4xYKDxajWF18ttl7E5fzB98wq/N5D/nVq6UqPfGZBTwuyCMfGbCX8MfZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290538;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WVzUIbVjPconf6Nfa1yAWRBxYVFKL3XK+FJJRqHepOY=;
+	b=UZoPc48RTMeZqz/Wq+s6NHys0v6l2yp++llZtgaxkREnRFteZevKI4PPOquB1j9eWyxn
+	 0zrUM6lbHMb49Tn7QdQU/lfnzgvg2ltnp/JuCw3gMn9199Eq13Z3smNARhy8QavDsSxW/
+	 veybXm2mTt66SBa9kG/b4tlZID4sPqPlgI24rzAyS9N9LW8S85/k/CFbEIisAYAwMYtWr
+	 An3bUBqr69iHtR2uadM/XM4EB/MsHDi4WXMOezOP1pzdPMPXdnTKJYt56uAscueCWrLTw
+	 BpVawZeirUu0G0h+FpVxn1q+vhoy3n+BffoDg7msBmB1NPBfmvI8oi4pgRAoegera1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNuZuKQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=flapping.org;
+	spf=pass smtp.mailfrom=flapping.org;
+	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=2DLn+MEp;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UuBexWBj;
+	arc=none smtp.remote-ip=103.168.172.148
+Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4359F606A33C;
-	Mon, 14 Dec 2026 22:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 328E4606A31D
+	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 23:22:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 328E4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNuZuKQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898F11F01564;
-	Mon, 14 Dec 2026 22:56:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797289003;
-	bh=heBuVpuMrKUtxDrlVtvEPGjvVu58JxDGmyFxXw42k2c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UKNuZuKQ0m+4RfSTK5Q68cTZnneeEwnO2s8JH1Q0fdezEFt9pDpPPm2SU5tNYB1Ai
-	 x7y2LzpYc9TBRS3jqDNQyZ9kspiWEU9zYo3g5l0QCprG+VCj5xhTqoL7MxUm1mB6Ka
-	 PgRa2FrH5C63h/ABeeazAsyQ7ACzgV6FoJ+gmOtWrBYKp54HtKE+g6nrmjoNvTNiUq
-	 DpktH7GK++4bn0mtx5BlhasZ/lBuiD6g8/at3Qpe43trspl2kfzNdOAC9+0iiAxvjk
-	 txub7VrbnPDQZxXGR/rDEPmUH+s6oYbYlxBEFwWdCwm00RDOrMm1XudL80IO+BNjPc
-	 pOsrgqlVYiysw==
-Date: Mon, 14 Dec 2026 15:56:36 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Giuliano Procida <gprocida@google.com>, Nicolas Schier <nsc@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>, rust-for-linux@vger.kernel.org,
-	Alice Ryhl <aliceryhl@google.com>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	linux-modules@vger.kernel.org, Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Linux Kbuild mailing list <linux-kbuild@vger.kernel.org>
-Subject: Re: [PATCH v5 1/4] kbuild: respect skip_gendwarfksyms in
- cmd_gensymtypes_S
-Message-ID: <20261214225636.GB1245957@ax162>
-References: <20261112121512.1670347-1-gprocida@google.com>
- <20261112121512.1670347-2-gprocida@google.com>
- <CANiq72n7=R6Lto5v7beUr5Np+qOpW1jajebRSKHCrRhyDvPfZA@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=2DLn+MEp;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UuBexWBj
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id 50FA1EC0393
+	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 18:22:17 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 18:22:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm3; t=1797290536; x=1797376936; bh=WVzUIbVjPconf6Nfa1yAW
+	RBxYVFKL3XK+FJJRqHepOY=; b=2DLn+MEpPxglP0Rvfq4hjGRdNXYHBP6rqY6R2
+	/YXa95Bv5XhuFlN16u0/9TtoHwmf1cQxAKVQFsbNCM3UqOfJ3WqdjNU5JSyXtLj9
+	IbG8NZxkrB6CZlHzdMdduSYcd6cKWkkJhQ63eyDABF/cBm7EGJaUiY6g3MRZ1Df1
+	dtdbd6VyAP12kHvdq94R9CI6In06Rmm5MF8Y3zUsQXFNPtbhev+5laNo3axZoSwF
+	FRcXFDkEYYEm4DNCPOCby8ylSdQqx95p8ZXYRnt30MAqJKRfJ42+JTA19MIrUmcV
+	O4RBztqY2B9EOYR6xrBBMgXw6UITx3fBQ1SOnMlf4aPQaz93g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797290536; x=1797376936; bh=WVzUIbVjPconf6Nfa1yAWRBxYVFKL3XK+FJ
+	JRqHepOY=; b=UuBexWBjaeM8krgVG4UBCJzNoa93BVhE3lnFpFjC7R2DvNuNohF
+	VLX1vhb26gdQxKBrOBosduXmt8Ml7iiyYJMoFsD8ND2wxJe5qlTH1kvwaZek72l7
+	CfRyHFGZ7WXHio+Sa2Ow8FBrGgPIGHjAOB+iqWdALzUhcqfnaCZk00MS4DUxdQy/
+	OmW/6IcK6zMSnDD3lMgehOehZl+WbT7q6ph+9wogZhGvaK9qf0wBP4yoqolGD9m4
+	Y+E5xTOlV2MneMQnN21x1br7H4mwCtTdmuMClZeoKgDqZFycbA0CJKCB2k7L7zeu
+	Zb3UqA9rixDc+tvCgLlt7EouuT+z4rF7nmQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flapping.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797290536; d=flapping.org;
+	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
+	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:Q/TXxZpg1u10sJLaGfxfd2U4kC8C4JaHx6ebIWII+xfjg8q
+	RrL+m1DONrFCAMCF3KegFFYW1CSOjOmoNhO8f6BLPVY5aZPrZt8i5mB32p6QIwF7
+	LL7PSVBiYvzlMT6OknE/XaTlfdFFjwGx6dBD6eUxrDpiFAJJt3lkkuxLERHTIcXP
+	mBs8lhXNr3ia/g+HWNPNB4Trc0yY4PMmTFEDZfAf/myxqJKelWQtlRceYnlmyXJO
+	cd3cFfNY+AUqfOJryyzKo9sq0MTiJRqEwTkCZtBxnA32cEQKNpWmfCYea8vW9fbJ
+	K2vYbaz4qKW+c1m9HxRu49WIxjiZXFoxBFVpebQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:qiyC8AobDVwWTDlVZ88fR5g3kvuYFqOphDYF47osLkA=:VH+lNw7Qd0PC6wuUsSrtA3OM15FbAb2DKZJQXDg3aRk=;
+X-ME-Sender: <xms:KHogazVtFq6R_ih7pnZOFPRZFRkr2f4lOFkYkdOaAwA90mWQX9QcIA>
+    <xme:KHoga3dsicSO8BaS9X8T4rd7L9c6KkXLS1AcxQ5gZxsjJRu61j7eS-5NsDBmCBMYo
+    CQxvS79oOYEeAsDjYi4oClpE7yTJxMc8gZN0qDu4fejtzRA40QNRw54>
+X-ME-Received: <xmr:KHoga67_vV4Z5Go_jvyfN-cTvVRnSxlengcL3NO5TdNpo3a89ZO-ZiO47wgZMuhmy-RFxvarPhsB8fHHuck>
+X-ME-Proxy-Cause: dmFkZTGXACuX8/v4qN/Mu10dkQLtQimQD5fyk2zba9Cejhyk+HKZHzFF4VdwdjoXrDaHnh
+    foQGO7JZehwV5i3i55iBEiWnrI7vOF7/cIsamjxPPgVtfsFw5t51RzzFCvZ6rqpwmlWNhJ
+    A1lwEAv30fZwtp1WDH43WOeoAjssGvN5/FeyGqhUa671pn7fOrjRlWLtdMtqJ1BGjhz1Ai
+    zBj9KASvhjeiqdxzo4r1BT+k/JLeKelA7byEHMsuGYaugLqucLwoZt+qpOyHZmxoirKvc/
+    rQbcfDwUiVgHzgm8HBFalIp2YLsOnJuWXDaKf5rG+nKpQuOIY8Vq8NC2nImEaMBKx4Upe8
+    DwDhpBZiUEBo1z7zJHsxG1P9cxe66W8+9TgFjkLuRG9bdRGt6xQx3XIDNP0dMLnFJiZPHe
+    se5ZzpsNAVKjPksNQATazTB+vtV6Ej4hiiQIduQtzJlMWZbj/RGhvhNZqXQrOVoC/UxSfv
+    nSKvH6oqskzqC+9n/yAJLjj/b/YYbmCYzyeFR7jeVbuzkL8RzC/xa5PHSXpgz+pU1Xilkg
+    McF4zmzkyMvJN3D9fRvgaj280w4YNEWeaeSTvCd7hNRzkyjeP2kVVDDr197p8T/Nc5bZld
+    fhLu4ZiyMwVV7aYJjmA46gtUXxWeYUlwlZBFu0GMTUdePHZNZmqi90spbQ0Q
+X-ME-Proxy: <xmx:KHogayQbd_bjOxMsqzzmBGZHWCvRfN6KKva50bXK6XqVWeYxfDO4Nw>
+    <xmx:KHoga1eftKuVwnzNMrhGiZDrUFc2XdJdnox4EwPKWnAa1ef3zs_CQg>
+    <xmx:KHoga6SYn3narGXPVso0RY51g4nqjMHkC5wSUs8daJChlbqLgAEZdg>
+    <xmx:KHoga2N3ESWGSJBYpzJaJw3IiwQnN98e6ZIBumO4jDZ1iWmc6anRDw>
+    <xmx:KHoga0xKOGenBWdFZPUeZ_EmjW1dauOsnvbOorFdrQyQEAOFGEI1FFIz>
+Feedback-ID: i51fe4b43:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 18:22:12 -0500 (EST)
+From: FUJITA Tomonori <tomo@flapping.org>
+To: a.hindborg@kernel.org,
+	ojeda@kernel.org
+Cc: acourbot@nvidia.com,
+	aliceryhl@google.com,
+	anna-maria@linutronix.de,
+	bjorn3_gh@protonmail.com,
+	boqun@kernel.org,
+	dakr@kernel.org,
+	daniel.almeida@collabora.com,
+	frederic@kernel.org,
+	gary@garyguo.net,
+	jstultz@google.com,
+	lossin@kernel.org,
+	lyude@redhat.com,
+	sboyd@kernel.org,
+	tamird@kernel.org,
+	tglx@kernel.org,
+	tmgross@umich.edu,
+	work@onurozkan.dev,
+	rust-for-linux@vger.kernel.org,
+	FUJITA Tomonori <fujita.tomonori@gmail.com>
+Subject: [PATCH v1] rust: time: fix function name in Tai::ktime_get() SAFETY comment
+Date: Tue, 15 Dec 2026 08:22:04 +0900
+Message-ID: <20261214232204.1214569-1-tomo@flapping.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -77,36 +139,34 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANiq72n7=R6Lto5v7beUr5Np+qOpW1jajebRSKHCrRhyDvPfZA@mail.gmail.com>
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 03:49:17PM +0100, Miguel Ojeda wrote:
-> On Thu, Nov 12, 2026 at 1:15 PM Giuliano Procida <gprocida@google.com> wrote:
-> >
-> > Commit 9c3681f9b9fd ("kbuild: Add gendwarfksyms as an alternative to
-> > genksyms") added `skip_gendwarfksyms` handling to `cmd_gensymtypes_c` so
-> > that `rust/exports.o` could skip symbol version generation, as CRCs are
-> > computed directly from the defining Rust and helper object files.
-> >
-> > `cmd_gensymtypes_S` is meant to mirror `cmd_gensymtypes_c`, as noted in
-> > the comments above both definitions, but omitted the
-> > `skip_gendwarfksyms` check. Respect `skip_gendwarfksyms` in
-> > `cmd_gensymtypes_S` as well so that `rust/exports.c` can be converted to
-> > assembly without `getasmexports` attempting to compile undeclared Rust
-> > and helper symbols against `<asm/asm-prototypes.h>` when
-> > `CONFIG_MODVERSIONS` is enabled.
-> >
-> > Signed-off-by: Giuliano Procida <gprocida@google.com>
-> 
-> Cc'ing the Kbuild folks, since this one touches `scripts/Makefile.build`.
+From: FUJITA Tomonori <fujita.tomonori@gmail.com>
 
-Thanks, patch seems fine to me, so I assume it will go with the rest of
-the series.
+The SAFETY comment in Tai::ktime_get() names ktime_get_tai(), but the
+code calls ktime_get_clocktai().
 
-Acked-by: Nathan Chancellor <nathan@kernel.org>
+Fixes: cc6d1098b4cc ("rust: time: Add ktime_get() to ClockSource trait")
+Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+---
+ rust/kernel/time.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/rust/kernel/time.rs b/rust/kernel/time.rs
+index c5d3a45cbc65..e7a49cb4f82b 100644
+--- a/rust/kernel/time.rs
++++ b/rust/kernel/time.rs
+@@ -196,7 +196,7 @@ unsafe impl ClockId for Tai {
+     const ID: bindings::clockid_t = bindings::CLOCK_TAI as bindings::clockid_t;
+ 
+     fn ktime_get() -> bindings::ktime_t {
+-        // SAFETY: It is always safe to call `ktime_get_tai()` outside of NMI context.
++        // SAFETY: It is always safe to call `ktime_get_clocktai()` outside of NMI context.
+         unsafe { bindings::ktime_get_clocktai() }
+     }
+ 
+
+base-commit: 2ec69d94f8c9dc1a56bd29053cbe3918378455c6
 -- 
-Cheers,
-Nathan
+2.43.0
+
