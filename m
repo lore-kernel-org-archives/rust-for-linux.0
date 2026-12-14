@@ -1,75 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797292807;
-	b=0Nzhv3GLmfon1dv9XnM+VxM1xp+y4gfdqiYDmxB2gFtOmmlb9m2kdiJunyRIvPBAOUCO
-	 vT2GrMGhOVNzEtZF6OITTszBZZS01u2qyzSC0tYLYfJp7pTfZ31RXJUlThqfMbw+1pnt8
-	 B5VuAuoMWkP+weOIB+q5mkySljAB0lI6uNmoGnSrYtv+YlLHq9KuZZ/H3ndAYxp8vlO3G
-	 IB6vfclVAUWjTi0x8ROsnbL3evqGx9cuFHu3T4My7v7+Jq7Zo86JLKYLdnmRRzQxnVqU9
-	 zSvx5DtE9N3BC3yrb5QXYv/zYeo5onTuIwshFiGaPo/+IpcwSjyRwvqlbBcpEnHvIEg==
+	t=1797292808;
+	b=HOpSXZFWY9BvIvW9Jv//EHB12sGnBEKVeZiaefeIBowILKelNdmEzv5oLnTa6+AdxskG
+	 AnEHDHGC51lC7NLyfarbPrGminFngkFjgQuIFlaLokbzbn69lcIkdpu9q6LP41FaAwQsu
+	 R+h4IfubRMlO7qlT1V+jwyLohHPY7sr8cogWTqaClF7DlRnAAM2jG66ZH/U3gl+qlxIUV
+	 UVB8oNJAal+eJC+YR++ipGeosz2wDxLb9OShaNMaYEHboY9AMM4AHQhN9nWPUFZqoPzA2
+	 1LQjiP5uaU77Kou2po46d4UCxJ3BonOEROSnf5rqZp0Ip1zRCwCknM3W/vT7YbGbYYw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292807;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292808;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received;
-	bh=HzbudZV4+Jm82TTuCJwdkBP24jRYZpt2Fn74p59DXVo=;
-	b=AueBM0UfbvRSEE2SRNUvQ4DI0UZYtMh2n9VkuQC0F1OCzadITlH2Qhu9xwh03v0MCL7/
-	 udCVzxxrDRv9IG9AbEFK1MX+GEKB8NuE1nJh5kJ9YPela3xauu2tW0HIEN3049aBUhJiq
-	 jv8YLrP+iSyXUVRtUmUIsEm8DEMZraMT7TO4sm2Dofnsbd+PJL44jddlOqfWkaMZbga5+
-	 hrPQx0h45LXORhV72Wrt2gyMO5ZS2p3TaYchS1WcyXP+fWrsproOdaYDfsG9lmjuPeTKp
-	 GubrR7PFrc5hdb/B7IBHlkNRhH99HngRwtwu2L2b7bjeRH9G3XMM9WLx93yjjyb0H7Q==
+	bh=k5ndgi+lPEFpACnoI9H0uaeq5wVZsrQ7x2lfU8OHRIw=;
+	b=gXYdHUhlg/SKlW205apKgJ/qbQBkqkkN8dMPEqC47PQmuVTVUD0noNYF21iUhgod0Lti
+	 GqufFpqxX7YJYnFOM4IFF0qjw8dVS5qhc84WfRFa6pHR+RPZkygfm0vsIq+GXGao+KdIF
+	 sAGaKXz8buuLfmFOVtYeN0c5nKIiCKnjduChy8OfOKnr4obtj22NnL1UdZt5NUOCIbcud
+	 rheRA2Park4WNbLK48X3s7WzKOkY6Ov1Rw4jcJrmVPJQVOvvl7IRTnsfvfdgbd4XcjzjV
+	 qtNAKdt1bwlJqAvCgFi/QSoHng8wRstzyQZYJUrsJ5poITpfBSMJb5gmIyF3xcgVkeA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=HA4dNKbZ;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=Huxz1PLM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE7B606A338
-	for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 00:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D67E606A332
+	for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 00:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=HA4dNKbZ
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=Huxz1PLM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797292807;
-	b=reJMW4haUg9TaZiJgeKYrgiQv5oo3LSWjgqKlnpqXJv3RAWwtgVlcFkv1Iz9vii0fZyd
-	 3ZMuPUfS7nbd9uTc7s85MyrdxpRyIkKdhN3TTx3rJjZXtsc1PUrlw4q2e0IyfwW1eRwN6
-	 xLUSZwlQ07XuMOCSqsZFLv3ZwKAuvTxnYyTw2MZmzBwFgo6rYFHeFFf/HG9JXUr98m+ND
-	 yfEgUuLsvZwdVFX19tIwtQeh/PWRBEBb6m72nN4oVqAJJK6ECFaDZxB241n3yav/Hqs84
-	 VrOiSmG5LYjESUL/o2iyEnaJG5AkT/nxuk5HZf3wVVMNgXmhBLgg+IwOot+VdqKiuww==
+	t=1797292808;
+	b=XTT1NcYOYiCHbp+e2BDN7oHuOO+FbKNWnk5h/AJo0sE0aKgZEopNa5OTC++f5CiWpRA4
+	 G5tWJWvbQUfA4BcIgJ8tSFT81gu9ztma26WN05GPtQtWAsZszGJ9h9huGJljAIvx5wsJw
+	 m9S/quvAdl9qR17OzomjJmSAjpJCZVGC4tPIrIdpQ6p5vSVGN1KkJnkE9CvO8AvEi5+3r
+	 0Ils+bU6xBxtstYVleu/llSfPnvXERTTAvKdOxxvwvPH1lNW5hjAt1nEdqL9rqb5xARWI
+	 xBPVisngFbMz1DjEAnHRNIzGD2Oq2eSs9qbHMSB3NQNhObs5iiXNuPeFYpuhQ+WmNKg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797292807;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received;
-	bh=HzbudZV4+Jm82TTuCJwdkBP24jRYZpt2Fn74p59DXVo=;
-	b=fsQGMpLqT/piEKbGjdl1gjDtthvGBZ2jcOsi3DshUvBH2InsMgx2Q1Nd2zDYgUhL6xPj
-	 DEY3EXpJ8jwIle8kzS0ZMI4TG3HDsG1EenjiDKYZKzw+4D830N36oR4pPq4JDQHhzszj/
-	 aQy9ndQjF6SrORiCYTvbjgcjGSJkAnIzOv7aX/2iKMbcbu9MzoF3+P6Vp9JCuvjrvyAaN
-	 5rTe13jR1/fGH0rxdTpGZAEtx7173nuV/MJxqERbTgZfSt5CBccviEqMsWnHOTIyxk2tQ
-	 uyhuN8MgGG6ykNHcPR6XizVg5cgTiq7bXP+RJZe+jgp400um4FSKXyYGH1X6nyNhiEw==
+	c=relaxed/relaxed; t=1797292808;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
+	bh=k5ndgi+lPEFpACnoI9H0uaeq5wVZsrQ7x2lfU8OHRIw=;
+	b=Yt5HWqVvZpRRbWbAFKopEvMCxe6xh9+bOUQiCL8U4Qr1KeTP89U+dnxZmDdIhHb4arr2
+	 60v/+LcBcYvU72AclCFmSYldYVaz1so12uroRzzev1A55JFaeMoA1R94aZnWpLneN8E2j
+	 e8rMj0dRyVdIKGTO4lDV7fo6EZSf8qjkoTIh4ANynj614UFa9MWC/htHRSzDLccLl3v1E
+	 cprLkIdXIlESnVz+Cg5Eqi45SPh9ioxWdnX9NMcPKoCWL4LGlGX9m6cLmCWHnsG6ia7vy
+	 2+JWHsAh8hhmBWOMA4y1flHQE5e8z+82rwprI1Rl2ZniZSc0tXW5Yg+On1PyD6cungQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1DAB11F01564;
+	by smtp.kernel.org (Postfix) with ESMTPS id F069E1F00936;
 	Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1797292807; bh=HzbudZV4+Jm82TTuCJwdkBP24jRYZpt2Fn74p59DXVo=;
-	h=From:Subject:Date:To:Cc;
-	b=HA4dNKbZ0ritGpqEWcA285VfvjezO/oC8ww9GtIs/XsR1mDxHuNIWpbza6zMgHPbv
-	 Zx2iuYNyDXzdi5TPbGMA5vQ83iEFMcEvC1PmOpEjdzUpu6qukUHSzEScrVceD+EZnl
-	 Z3vXSp1ixsV9/qs5h1kVjL94DXL+Bw5YHS8VhVQk=
+	t=1797292808; bh=k5ndgi+lPEFpACnoI9H0uaeq5wVZsrQ7x2lfU8OHRIw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=Huxz1PLM5ykjdPXfuCGEvl1WmxIe+H0Rule+dCnJcYUWvYW8WyaApQjVlobMZsj6j
+	 hGl91z7T2I+7meCqx+tOufyNo/iKBn0ndBzUVSUam+rz/t8bQ5SX/3mcEPbmJVv82A
+	 1pkRtV3tkSREW0auTj/HpQi1OJZTH+VgvbgvpbgQ=
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6A4CF53DFF;
-	Tue, 15 Dec 2026 00:00:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 76B1B53E16;
+	Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
 From: Alvin Sun <alvin.sun@linux.dev>
-Subject: [PATCH v8 0/9] drm/tyr: add VM and BO ioctl support
-Date: Tue, 15 Dec 2026 07:47:43 +0800
-Message-Id: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
+Date: Tue, 15 Dec 2026 07:47:47 +0800
+Subject: [PATCH v8 4/9] drm/tyr: add per-file VM pool
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -81,13 +79,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAB+AIGsC/2XR326DIBQG8FdpuB4NHAWlV32PpRf8nWRVN0Cja
- fruw7psGi8P5MdHvvNA0QZvI7qcHijY0Uffd3mo305IN7L7sNibPCMgwIkgFKc5YN/rdI/YUWI
- dMVo5yVEGSkaLVZCdbhZiQovDEBPu7JSW+69gnZ9eYe+3PDc+pj7Mr+yxWE5/Y0BsY8YCEwxcM
- OYUpdSw6+d8910fz7pDyztj+WcpAbKzZbYVKY2tKiMBioNlW1vtLMuWCeOsqLUi5Gj5v6Vk/2e
- erYJacOVAFVocbLWxADtbZVtIkI5DqYSAa5bDdDZ2RLfn2mOw30PeVVrLXJvXfdv6dDnJkuZFc
- eMUK2kWzx/L+zdE5QEAAA==
-X-Change-ID: 20260901-tyr-ioctls-f10ef0dcbfa6
+Message-Id: <20261215-tyr-ioctls-v8-4-d37cfdea70e6@linux.dev>
+References: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
+In-Reply-To: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
  Gary Guo <gary@garyguo.net>, 
  =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
@@ -104,165 +98,195 @@ Cc: Sami Tolvanen <samitolvanen@google.com>, rust-for-linux@vger.kernel.org,
  dri-devel@lists.freedesktop.org, Ke Sun <sunke@kylinos.cn>, 
  Alvin Sun <alvin.sun@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292802; l=7181;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292802; l=6321;
  i=alvin.sun@linux.dev; s=20260317; h=from:subject:message-id;
- bh=VSXhz21CPTHmdizj9KRy3sX4T23f9PHvrFO8DnGK8wo=;
- b=a88wJsos2mjNzbAV94brvwQcLeU7wa7RjkYmZTj6xL9Zpqqffmxfod4zEGMP5+ad1O1hcPx17
- 1zSuocXRaknALse4UJRpjzZRo9nd0AS0CKqgx0fY6HUYyOTTHTZGK0y
+ bh=dp4C90aaN3phBq4gS0e8dqRp9F8N8MG9ARd/kvk7/U4=;
+ b=bV5X42D5dvbpYGRZ0iQVEnOX34l1zqtlVU7cih32VYt+1bm1NvnunmJSRJIIMozcgM207OFD/
+ 5XCvW5I5jAwDFVNdaCpA9F5j+N6TjAtDofvLWj4R0KCPa2VOE4lvTEq
 X-Developer-Key: i=alvin.sun@linux.dev; a=ed25519;
  pk=CHcwQp8GSoj25V/L1ZWNSQjWp9eSIb0s9LKr0Nm3WuE=
 X-Endpoint-Received: by B4 Relay for alvin.sun@linux.dev/20260317 with
  auth_id=684
 
-Add the VM and BO ioctls to the Tyr driver, aligning its userspace
-interface with Panthor.
+Userspace needs multiple independent GPU address spaces per file,
+addressed by ID through the VM ioctls as in Panthor. Store them in an
+XArray keyed by IDs from an IdPool, capped at 32 as in Panthor. On
+failure the returned error carries the VM to tear down: the clone that
+was not stored yet, or the original on an ID conflict. An aborted
+creation thus never leaks a VM. The pool kills every VM still stored
+when the file closes.
 
-The series is based on drm-rust-next, which carries the pinned
-registration data and the dma-buf import fixes it builds on.
-
-The Panthor GEM and VM IGT tests pass on an RK3588S device. The group
-tests are not supported yet.
-
-A branch with the full series is available at:
-https://gitlab.freedesktop.org/alvinsun039/linux/-/tree/tyr-ioctls
-
-Signed-off-by: Ke Sun <sunke@kylinos.cn>
+Signed-off-by: Alvin Sun <alvin.sun@linux.dev>
 ---
-Changes in v8:
-- Rebase onto drm-rust-next, which now has the va_bits clamp plus the
-  pinned registration data and dma-buf v4 merged, so the series has no
-  prerequisites (Deborah).
-- Drop the coherent flag and the DMA attribute patch, move the sg_table()
-  flush into the BO helpers, and make WB_MMAP a separate patch with a
-  creation-flags getter for BO_MMAP_OFFSET (Daniel, Deborah).
-- Return EBUSY when the VM pool is exhausted, as Panthor does (Deborah).
-- Simplify the VM pool: drop the stored device, call as_u32() before
-  acquire(), return Result from remove(), and report conflicts through
-  vm.dev() (Daniel).
-- task_size() returns size_t; widen with from_safe_cast()/from_u64() at
-  the call sites (Daniel).
-- Copy the VM_BIND ops into a pre-sized KVVec after validating the VM id
-  (sashiko, Deborah).
-- Keep the Arc<Vm> across the ops copy, so a concurrent VM_DESTROY plus
-  VM_CREATE cannot redirect the ops to a new VM.
-- Mark the VM unusable when a VM_BIND operation fails (sashiko).
-- Rewrite the VA layout and VM ioctl commit messages (Daniel).
-- Link to v7: https://patch.msgid.link/20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev
+ drivers/gpu/drm/tyr/vm.rs | 135 +++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 134 insertions(+), 1 deletion(-)
 
-Changes in v7:
-- Rebase onto v3 of Danilo's lifetime-parameterized DRM File private
-  data series and v3 of his WaitQueue series.
-- Fix IdPool 32-bit off-by-one in VmPool::new(): size the pool with
-  IdPool::with_capacity(MAX_VMS_PER_FILE + 1) so all 32 VMs can be
-  allocated on 32-bit builds.
-- Fix a vm_bo leak in map_bo_range() when VM_BIND races with VM
-  teardown: run the deferred GPUVM BO cleanup even when the bind is
-  rejected, so the orphaned vm_bo is always flushed.
-- Link to v6: https://patch.msgid.link/20261109-tyr-ioctls-v6-0-b2896bf2b3c9@kylinos.cn
+diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
+index 2177ccd2f631c..81fad916241e0 100644
+--- a/drivers/gpu/drm/tyr/vm.rs
++++ b/drivers/gpu/drm/tyr/vm.rs
+@@ -11,6 +11,7 @@
+ use core::ops::Range;
+ 
+ use kernel::{
++    alloc::AllocError,
+     device::{
+         Bound,
+         Device, //
+@@ -33,6 +34,7 @@
+         }, //
+     },
+     fmt,
++    id_pool::IdPool,
+     impl_flags,
+     io::PhysAddr,
+     iommu::pgtable::{
+@@ -53,7 +55,11 @@
+         Arc,
+         Mutex, //
+     },
+-    uapi, //
++    uapi,
++    xarray::{
++        AllocKind,
++        XArray, //
++    }, //
+ };
+ 
+ use crate::{
+@@ -1182,3 +1188,130 @@ fn pt_unmap_mapped(dev: &Device, pt: &IoPageTable<'_, ARM64LPAES1>, range: Range
+         None => Ok(()),
+     }
+ }
++
++/// Maximum number of VMs a single file may hold, matching panthor's
++/// `PANTHOR_MAX_VMS_PER_FILE`.
++const MAX_VMS_PER_FILE: usize = 32;
++
++/// Per-open-file pool of VMs.
++#[pin_data(PinnedDrop)]
++pub(crate) struct VmPool<'a> {
++    #[pin]
++    ids: Mutex<IdPool>,
++    #[pin]
++    vms: XArray<Arc<Vm<'a, 'a>>>,
++}
++
++/// Error returned when a VM cannot be added to the pool. The caller
++/// owns the teardown of the VM in [`AddError::vm`].
++pub(crate) struct AddError<'a> {
++    #[expect(dead_code)]
++    pub(crate) error: Error,
++    #[expect(dead_code)]
++    pub(crate) vm: Arc<Vm<'a, 'a>>,
++}
++
++impl<'a> VmPool<'a> {
++    /// Creates a new [`VmPool`].
++    ///
++    /// IDs start at 1, so [`MAX_VMS_PER_FILE`] + 1 slots are needed.
++    #[expect(dead_code)]
++    pub(crate) fn new() -> Result<impl PinInit<Self>, AllocError> {
++        let ids = IdPool::with_capacity(MAX_VMS_PER_FILE + 1, GFP_KERNEL)?;
++        Ok(pin_init!(Self {
++            ids <- new_mutex!(ids),
++            vms <- XArray::new(AllocKind::Alloc),
++        }))
++    }
++
++    /// Stores the VM and returns the allocated ID.
++    ///
++    /// On failure - ID space exhausted or a store failure - the VM is
++    /// returned in an [`AddError`] so the caller owns the teardown.
++    // TODO: allocate IDs with the XArray directly (once it grows range
++    // allocation, the equivalent of C's `XA_LIMIT`) and drop the IdPool.
++    #[expect(dead_code)]
++    pub(crate) fn add(&self, vm: Arc<Vm<'a, 'a>>) -> Result<u32, AddError<'a>> {
++        let id32 = {
++            let mut ids = self.ids.lock();
++            match ids.find_unused_id(1) {
++                Some(unused) => {
++                    let id32 = unused.as_u32();
++                    unused.acquire();
++                    id32
++                }
++                None => return Err(AddError { error: EBUSY, vm }),
++            }
++        };
++
++        let mut vms = self.vms.lock();
++        match vms.store(usize::from_safe_cast(id32), vm.clone(), GFP_KERNEL) {
++            Ok(prev_vm) => {
++                if let Some(prev_vm) = prev_vm {
++                    // An existing VM at the freshly allocated slot means the
++                    // IdPool and the XArray are out of sync: the stored VM is
++                    // a pool entry, so the pool kills it and the caller's VM
++                    // is returned for teardown.
++                    drop(vms.remove(usize::from_safe_cast(id32)));
++                    drop(vms);
++                    prev_vm.kill();
++                    self.ids.lock().release_id(usize::from_safe_cast(id32));
++                    dev_err!(vm.dev(), "VM id {id32} marked free but still in use\n");
++                    return Err(AddError { error: EBUSY, vm });
++                }
++                Ok(id32)
++            }
++            Err(err) => {
++                // Drop the XArray spinlock before acquiring the `ids` mutex.
++                drop(vms);
++                // Release the pooled id; the VM never entered the pool, so it
++                // is returned to the caller for teardown.
++                self.ids.lock().release_id(usize::from_safe_cast(id32));
++                Err(AddError {
++                    error: err.error,
++                    vm: err.value,
++                })
++            }
++        }
++    }
++
++    /// Removes and kills the VM with the given ID.
++    #[expect(dead_code)]
++    pub(crate) fn remove(&self, id: u32) -> Result {
++        let mut vms = self.vms.lock();
++        let vm = match vms.remove(usize::from_safe_cast(id)) {
++            Some(vm) => vm,
++            None => return Err(EINVAL),
++        };
++        // Drop the XArray spinlock before killing, since `kill()` may sleep.
++        drop(vms);
++        // Kill the VM before handing the id back to the pool, so a VM is
++        // never reusable while still alive.
++        vm.kill();
++        self.ids.lock().release_id(usize::from_safe_cast(id));
++        Ok(())
++    }
++
++    /// Gets a shared reference to the VM with the given ID.
++    #[expect(dead_code)]
++    pub(crate) fn get(&self, id: u32) -> Option<Arc<Vm<'a, 'a>>> {
++        let vms = self.vms.lock();
++        let borrow = vms.get(usize::from_safe_cast(id))?;
++        Some(Arc::from(borrow))
++    }
++}
++
++#[pinned_drop]
++impl PinnedDrop for VmPool<'_> {
++    fn drop(self: Pin<&mut Self>) {
++        // Kill every VM left in the pool. The ID range is bounded by
++        // `MAX_VMS_PER_FILE`, so this loop is cheap and runs at file close.
++        for id in 1..=MAX_VMS_PER_FILE {
++            // Release the XArray lock guard before killing: `kill()` may sleep.
++            let vm = self.vms.lock().remove(id);
++            if let Some(vm) = vm {
++                vm.kill();
++            }
++        }
++    }
++}
 
-Changes in v6:
-- Rebase onto v2 of Danilo's lifetime-parameterized DRM File private
-  data series and use the Driver::File<'a> associated type instead of
-  ForLt.
-- Drop the unrelated Firmware::new closure rework from the VM
-  specifications patch (Deborah).
-- Merge the write-combine and WB_MMAP patches into one, with the full
-  should_map_wc() helper in a single place (Deborah).
-- Accept DRM_PANTHOR_BO_WB_MMAP directly in the BO_CREATE patch,
-  reject NO_MMAP combined with WB_MMAP, and return EOPNOTSUPP for
-  unsupported requests such as an exclusive VM (Deborah).
-- Pass the bound device from file.inner_with() to new_object() and
-  drop the unsafe as_bound() access (Deborah).
-- Expose all three DmaAttr values as constants instead of providing
-  is_coherent() (Deborah).
-- Validate the VM id before the empty-ops early return in VM_BIND and
-  reject sync objects before the size check, as in Panthor (Deborah).
-- Require an exact ops stride for now, use from_safe_cast for the id
-  and size conversions, and add TODO notes for variable strides and
-  zerocopy FromBytes (Deborah).
-- Link to v5: https://patch.msgid.link/20261027-tyr-ioctls-v5-0-59dfe98cb003@kylinos.cn
-
-Changes in v5:
-- Replace the mm-based task_size() (always returned 0) with Sami's
-  CurrentTask::task_size() implementation (Deborah, Alice).
-- Use from_safe_cast() for the id conversions and annotate the AddError
-  fields so the VM pool patch compiles on its own (Deborah).
-- Store a clone on pool conflicts and return the caller's VM instead of
-  expect()-ing (Deborah).
-- Drop the redundant project() in PinnedDrop (Deborah).
-- Fix the rustfmt issues found in the series (Deborah).
-- Link to v4: https://patch.msgid.link/20261020-tyr-ioctls-v4-0-704de77da223@kylinos.cn
-
-Changes in v4:
-- Rework VmPool teardown: add() returns an AddError the caller owns,
-  a conflicting stored VM is killed with EBUSY, and remove() kills
-  before the ID is reused (Daniel, Deborah).
-- Wrap dev_dma_attr in a DmaAttr type with dma_attr()/is_coherent()
-  and rename the patch accordingly (Danilo).
-- Fetch the sg_table unconditionally in new_object() and drop the
-  conditional flush call (Daniel).
-- Use dev_dbg!() instead of dev_err!() for user-input validation and
-  EOPNOTSUPP for the async VM_BIND path (Daniel).
-- Drop the pr_err!() calls from the VM specification patch (Daniel).
-- Link to v3: https://patch.msgid.link/20260929-tyr-ioctls-v3-0-26955fb111d5@kylinos.cn
-
-Changes in v3:
-- Drop the VmOwner wrapper and kill VMs explicitly on destroy and
-  file close (Deborah).
-- Add Sami Tolvanen's buffer cache-management patches: coherent
-  devices map buffers cached, write-combine buffers flush at
-  creation, and BO_CREATE accepts WB_MMAP.
-- Drop the new_dummy_object refactor; the dummy object stays a direct
-  Bo::new since new_object now fetches the sgtable for write-combine
-  buffers.
-- Document the LargeSizeConstants trait in the sizes patch (Miguel).
-- Misc commit message and comment cleanups.
-- Link to v2: https://lore.kernel.org/r/20260908-tyr-ioctls-v2-0-88bea777df67@kylinos.cn
-
-Changes in v2:
-- Fold the VM pool into vm.rs and cap it at 32 VMs per file (Deborah).
-- Add VmOwner so a VM is killed exactly once on drop, regardless of
-  remaining references (Daniel).
-- Replace the VmSpec enum with new_for_fw()/new_for_user()
-  constructors (Daniel).
-- Parse VM_BIND op types via VmBindOpType and use the kernel
-  Atomic<bool> for the unusable flag (Daniel).
-- Use PAGE_SIZE for the dummy object size (Daniel).
-- Rename BoData::create_flags() to flags() (Daniel).
-- Report VA-split failures with dev_err! at the caller.
-- Link to v1: https://lore.kernel.org/r/20260902-tyr-ioctls-v1-0-e0fdbf8bd108@kylinos.cn
-
----
-Alvin Sun (8):
-      rust: sizes: add SZ_4G constant
-      rust: sync: arc: relax `ForeignOwnable` for `Arc<T>`
-      drm/tyr: add per-file VM pool
-      drm/tyr: add VA layouts for the MCU VM and user VMs
-      drm/tyr: add BO creation and lookup helpers
-      drm/tyr: honor the WB_MMAP BO flag
-      drm/tyr: add VM-related ioctls
-      drm/tyr: add BO-related ioctls
-
-Sami Tolvanen (1):
-      rust: task: add task_size()
-
- drivers/gpu/drm/tyr/driver.rs   |  10 +-
- drivers/gpu/drm/tyr/file.rs     | 390 +++++++++++++++++++++++++++++++++++++++-
- drivers/gpu/drm/tyr/fw.rs       |   3 +-
- drivers/gpu/drm/tyr/gem.rs      |  60 ++++++-
- drivers/gpu/drm/tyr/vm.rs       | 370 ++++++++++++++++++++++++++++++++++++--
- rust/bindings/bindings_helper.h |   1 +
- rust/helpers/task.c             |   6 +
- rust/kernel/sizes.rs            |  12 ++
- rust/kernel/sync/arc.rs         |  12 +-
- rust/kernel/task.rs             |  12 ++
- 10 files changed, 839 insertions(+), 37 deletions(-)
----
-base-commit: a419016dfb5419993790b900be28ab9ef88b601e
-change-id: 20260901-tyr-ioctls-f10ef0dcbfa6
-
-Best regards,
---  
-Alvin Sun <alvin.sun@linux.dev>
+-- 
+2.43.0
 
 
