@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267809;
-	b=Oy4POvSKZ52veqUs8gmOxah3ZppMNL0YSw6r1EZbTcJK8YtGFPxrW31WSG67T+VVTCOP
-	 y31/lp/12DKG90iVZBIcXOh2Tymn5g3RJOg6N/s+tk4NlDpnz/zrMqQ1U7FqTN5G44eNp
-	 AaUS3hRluomVPhC1sNfJXVutQH1GT2a+fiy7mCRXwlGGcNOtT2NlSWj/1PgNe4gTsxU23
-	 egG8gV8pO147CmA1J6olYD0R3swaXNaxNpuR3E8g503etDjVpKBqtjJW4ifcXiXbisAKw
-	 bSazYIasNm5Q94iIGWWGPg0t0IbcCJ7n5bvPRaGgZqKDSHMmnGboUIthQMg2sLYPLgg==
+	t=1797267822;
+	b=lr39MMz8aQyTCOd+eEXNckUgNv11ggJK9iWDIQenkKsj5t6ZRsqvwn+HXIefsXYqaRmv
+	 rcm25pWZqY4agtsUBscpT/9/ZDWTvUEqk2BpmrRr6yZL6S74sB1UuowtT4J6NK+DltUyy
+	 b2SWGxdutRdF02jD1Y69yuO3YUZM+t+UdZgEeUJM/f9EgY7AAhEnJIJpk24Pf47F1L48h
+	 4gfrErdz8iug0joo72+DkxZlw2/+1hUqSTFcdm8vNIAWUHfhvOV2bWO15kBmLyzr2FGtj
+	 jvYo91/bWcTGiGrMVHn+0C5F/M5MUwCVtrGJstjwjIH4qoJow2/K9M8iBqd/RCZhfDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267822;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=fwmGEYlWgsm8QzvRjdYcOdLXmfCrO2PWC1L4b4g5EOA=;
-	b=N23BAaHt/J+2p/p5H78i9tKh06p474K6Ze0OTAPGsmwjq5/n3Ui/vaC5xdgENoYHoeCo
-	 1nsjWLCW6IgKG+1pYnyy2nKOl+Cg15XeTFVVXfyPoh6udmWYFxnmGREi7NusUoFimeu/t
-	 TcOmh5k2Z03uNe2TwINtvg+buz0CeY9mG3GOJB3RiUSkyhUV1rLyT8Ihzw1NeG0KK8xvm
-	 IrZx5Hl9bP2dlIjnKcIbTFxoVsrrx6ORq7Gu6ze9A3SK6Zcs8uLHNUc97yKBZkeIeNZWY
-	 pF3M+f6EoReSKvxMfDXpV5tDgzj4X0kYCauechrdCIMv+hbElxmS9tFO6kRFujsrq9A==
+	bh=pBn/9mlRTyXSVJ9rdF/b5supKVvUercAW/fnBkykwgQ=;
+	b=wNKbuk4JWpTr0SPDpuTfCL8eTvdH2Z3yc+kVPpLq8IrWfKwYHq1VLfeEgmR947ylikH0
+	 POgRvQhZaxD2c22QscTmCAkYrujUTKj40zsQfZw/7cN5e1cSt++53XU7LGkTRiCofxZn0
+	 nuXnz+T8+lWAcvrRvoCFBWaNoe1XORlXyITpSS3pRmCd2RIQ6Hho0182pwCXjEZJcEasr
+	 ntwshBDPmlOL9rEh45o5m3zeBC4uexQN11T/KayOMdOGBX5dehQEYyLYNcnREt9m/96M8
+	 9JTtYh+mxJUT5nelkSxxhWbJCvi3az/96J8+SIY4m+O52wrcDGawsFCkRLscyrpwnZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Kp04uN3S;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="CmF8J/PU";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6344A606A31D
-	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 17:03:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6344A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 526AF606A329
+	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 17:03:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 526AF606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Kp04uN3S
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CmF8J/PU
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1B7F71476;
-	Mon, 14 Dec 2026 09:03:26 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 072C61476;
+	Mon, 14 Dec 2026 09:03:39 -0800 (PST)
 Received: from [10.57.34.193] (unknown [10.57.34.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D27163F632;
-	Mon, 14 Dec 2026 09:03:25 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DA2943F632;
+	Mon, 14 Dec 2026 09:03:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797267808; bh=jTvqozXdy1lPoNffEXyg0QSPcGHtD811vGbDDNK6s8Q=;
+	t=1797267821; bh=VHuPna/E04PzxPf9dTWZEaGC0XYzjx1/3Cotpw9kJ30=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Kp04uN3SaOLK6KczysjI1TgNcLaVtGnnGnpXNczhDdK/BlRpUEElgO6IxAS0d40/j
-	 gL8q36xhpQWcs95uwgdBzU+WUsaEAF9rOXLV3T+l/lY3zfhPEbkiZhwLWa08InAzFR
-	 N9DKQPXtCTQbuAF7yL5oyYi5iTx4fytCgOoA/5HQ=
-Message-ID: <3f9408f7-2c5b-413b-b5a3-25bf88005f7b@arm.com>
-Date: Mon, 14 Dec 2026 17:03:24 +0000
+	b=CmF8J/PUtmzLZ6bvq468V4BN6yRjGiWewmvBYojsqeTpGeWanQgHg70j4aAE+pyOK
+	 QR2e2zL12rPP4UfL8SXq+bX3PvsOjxKk2JUZ4F5Jf9SQgcCWrjPv4JCZnU/+9HGVG3
+	 cAMttLtMzhQ4LKqN4+1LuGeOT7TCJjHPGcmN9Su8=
+Message-ID: <7c2fc5d9-53bb-49e5-82a5-ba541dc82446@arm.com>
+Date: Mon, 14 Dec 2026 17:03:37 +0000
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -54,7 +54,7 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/4] drm/panfrost: Use drm_gem_shmem_sync()
+Subject: Re: [PATCH v2 3/4] drm/panfrost: Refuse to export WB_MMAP BOs
 To: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
@@ -71,126 +71,61 @@ To: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
 Cc: kernel-dev@igalia.com, dri-devel@lists.freedesktop.org,
  rust-for-linux@vger.kernel.org
 References: <20261122-pan-drop-dma-buf-hooks-v2-0-2ed42dce9db6@igalia.com>
- <20261122-pan-drop-dma-buf-hooks-v2-2-2ed42dce9db6@igalia.com>
+ <20261122-pan-drop-dma-buf-hooks-v2-3-2ed42dce9db6@igalia.com>
 From: Steven Price <steven.price@arm.com>
 Content-Language: en-GB
-In-Reply-To: <20261122-pan-drop-dma-buf-hooks-v2-2-2ed42dce9db6@igalia.com>
+In-Reply-To: <20261122-pan-drop-dma-buf-hooks-v2-3-2ed42dce9db6@igalia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 On 22/11/2026 22:14, Maíra Canal wrote:
-> panfrost_gem_sync() walks the shmem sgt without holding the resv lock,
-> so the shrinker can purge a BO and free the sgt during the walk. It also
-> repopulates purged BOs, allocating memory the shrinker can no longer
-> reclaim.
+> When a buffer is shared through dma-buf, clients are expected to bracket
+> their CPU accesses with DMA_BUF_IOCTL_SYNC, but there's no way to ensure
+> they do. With WC mappings, there are no CPU cache lines to maintain, so
+> waiting on fences is enough. With WB mappings, a missed sync can leave
+> dirty cache lines behind, which may later be written back over data the
+> GPU produced for another client.
 > 
-> The common helper drm_gem_shmem_sync() has the same functionality as
-> panfrost_gem_sync(), but it also handles the mentioned cases. Translate
-> the Panfrost UAPI sync type to the common shmem type and use the helper
-> instead.
+> To avoid this, don't allow WB_MMAP BOs to be shared. PanVK already keeps
+> WB_MMAP BOs private, so this makes the kernel follow the same policy.
 > 
-> Fixes: 7be45f548976 ("drm/panfrost: Add a PANFROST_SYNC_BO ioctl")
+> Suggested-by: Faith Ekstrand <faith.ekstrand@collabora.com>
+> Suggested-by: Boris Brezillon <boris.brezillon@collabora.com>
 > Signed-off-by: Maíra Canal <mcanal@igalia.com>
 
 Reviewed-by: Steven Price <steven.price@arm.com>
 
 > ---
->  drivers/gpu/drm/panfrost/panfrost_gem.c | 74 +++------------------------------
->  1 file changed, 5 insertions(+), 69 deletions(-)
+>  drivers/gpu/drm/panfrost/panfrost_gem.c | 4 ++++
+>  include/uapi/drm/panfrost_drm.h         | 1 +
+>  2 files changed, 5 insertions(+)
 > 
 > diff --git a/drivers/gpu/drm/panfrost/panfrost_gem.c b/drivers/gpu/drm/panfrost/panfrost_gem.c
-> index 518f24549b9d..8c0facd498d7 100644
+> index 8c0facd498d7..e5546b5755f8 100644
 > --- a/drivers/gpu/drm/panfrost/panfrost_gem.c
 > +++ b/drivers/gpu/drm/panfrost/panfrost_gem.c
-> @@ -555,84 +555,20 @@ int
->  panfrost_gem_sync(struct drm_gem_object *obj, u32 type, u32 offset, u32 size)
->  {
->  	struct panfrost_gem_object *bo = to_panfrost_bo(obj);
-> -	struct drm_gem_shmem_object *shmem = &bo->base;
-> -	const struct drm_device *dev = shmem->base.dev;
-> -	struct sg_table *sgt;
-> -	struct scatterlist *sgl;
-> -	unsigned int count;
-> -
-> -	/* Make sure the range is in bounds. */
-> -	if (offset + size < offset || offset + size > shmem->base.size)
-> -		return -EINVAL;
-> -
-> -	/* Disallow CPU-cache maintenance on imported buffers. */
-> -	if (drm_gem_is_imported(&shmem->base))
-> -		return -EINVAL;
-> +	enum drm_gem_shmem_sync_type shmem_type;
+> @@ -391,6 +391,10 @@ panfrost_gem_prime_export(struct drm_gem_object *obj, int flags)
+>  		.resv = obj->resv,
+>  	};
 >  
->  	switch (type) {
->  	case PANFROST_BO_SYNC_CPU_CACHE_FLUSH:
-> +		shmem_type = DRM_GEM_SHMEM_SYNC_CPU_CACHE_FLUSH;
-> +		break;
->  	case PANFROST_BO_SYNC_CPU_CACHE_FLUSH_AND_INVALIDATE:
-> +		shmem_type = DRM_GEM_SHMEM_SYNC_CPU_CACHE_FLUSH_AND_INVALIDATE;
->  		break;
-> -
->  	default:
->  		return -EINVAL;
->  	}
->  
-> -	/* Don't bother if it's WC-mapped */
-> -	if (shmem->map_wc)
-> -		return 0;
-> -
-> -	/* Nothing to do if the size is zero. */
-> -	if (size == 0)
-> -		return 0;
-> -
-> -	sgt = drm_gem_shmem_get_pages_sgt(shmem);
-> -	if (IS_ERR(sgt))
-> -		return PTR_ERR(sgt);
-> -
-> -	for_each_sgtable_dma_sg(sgt, sgl, count) {
-> -		if (size == 0)
-> -			break;
-> -
-> -		dma_addr_t paddr = sg_dma_address(sgl);
-> -		size_t len = sg_dma_len(sgl);
-> -
-> -		if (len <= offset) {
-> -			offset -= len;
-> -			continue;
-> -		}
-> -
-> -		paddr += offset;
-> -		len -= offset;
-> -		len = min_t(size_t, len, size);
-> -		size -= len;
-> -		offset = 0;
-> -
-> -		/* It's unclear whether dma_sync_xxx() is the right API to do CPU
-> -		 * cache maintenance given an IOMMU can register their own
-> -		 * implementation doing more than just CPU cache flushes/invalidation,
-> -		 * and what we really care about here is CPU caches only, but that's
-> -		 * the best we have that is both arch-agnostic and does at least the
-> -		 * CPU cache maintenance on a <page,offset,size> tuple.
-> -		 *
-> -		 * Also, I wish we could do a single
-> -		 *
-> -		 *      dma_sync_single_for_device(BIDIR)
-> -		 *
-> -		 * and get a flush+invalidate, but that's not how it's implemented
-> -		 * in practice (at least on arm64), so we have to make it
-> -		 *
-> -		 *      dma_sync_single_for_device(TO_DEVICE)
-> -		 *      dma_sync_single_for_cpu(FROM_DEVICE)
-> -		 *
-> -		 * for the flush+invalidate case.
-> -		 */
-> -		dma_sync_single_for_device(dev->dev, paddr, len, DMA_TO_DEVICE);
-> -		if (type == PANFROST_BO_SYNC_CPU_CACHE_FLUSH_AND_INVALIDATE)
-> -			dma_sync_single_for_cpu(dev->dev, paddr, len, DMA_FROM_DEVICE);
-> -	}
-> -
-> -	return 0;
-> +	return drm_gem_shmem_sync(&bo->base, offset, size, shmem_type);
+> +	/* WB_MMAP BOs can't be shared. */
+> +	if (to_panfrost_bo(obj)->wb_mmap)
+> +		return ERR_PTR(-EINVAL);
+> +
+>  	return drm_gem_dmabuf_export(dev, &exp_info);
 >  }
 >  
->  void
+> diff --git a/include/uapi/drm/panfrost_drm.h b/include/uapi/drm/panfrost_drm.h
+> index 7831c48c59c0..2cc44591e82b 100644
+> --- a/include/uapi/drm/panfrost_drm.h
+> +++ b/include/uapi/drm/panfrost_drm.h
+> @@ -126,6 +126,7 @@ struct drm_panfrost_wait_bo {
+>  
+>  /* Valid flags to pass to drm_panfrost_create_bo.
+>   * PANFROST_BO_WB_MMAP can't be set if PANFROST_BO_HEAP is.
+> + * Also, PANFROST_BO_WB_MMAP BOs can't be exported.
+>   */
+>  #define PANFROST_BO_NOEXEC	1
+>  #define PANFROST_BO_HEAP	2
 > 
 
