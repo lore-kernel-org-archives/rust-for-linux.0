@@ -1,69 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263218;
-	b=NH5052DClbo1IeRdhaabro+JIaaenrv6iLpK1YFugFgCub9QIIzYQp/ekECKu+iVincm
-	 rpG9t/x7BGLMkaxoEeRCyxiWvSDsL065S93vKK4wUoj+v/6oVkfwU9ONqafYas+XGsjvL
-	 aogW9D1W9+Ayj4Nshb0/Kyk8X6yvYAFPZ6gx9BD2ErWmHXM9M/2UvDUh/Hrdhxk6uroNH
-	 vfYf29acI+IpF0yfbj3MzseBxVfiQwzYYYgahrbyK2RkP4gFQ8s/8jRw/F+bvzRZEti4C
-	 /inki5l3EieaP0nnVzi6ohCBtVoSlmJHPteC3Y77nKiugMI4I+r4qgWFsZCovsGd1xA==
+	t=1797264427;
+	b=POKJWWqScYhERYh3T73OUU1Xqus0gzT6653Wtj5tIy9Zg4eyTAdXae+07iylEKJM/hKd
+	 Q+1Z4OM7/hMCKmsPjgyf59G0GvtBDo/Sjaj2GkeCY2+RnYvros0wCE1qmJcXgu+lWCanR
+	 vS4jRaDimKQEZJCyP9GkLYFszhWlwjmvXqM22XvMwXbKi3QUDPtxzRqn0XbWVrk2ZM4h+
+	 Mblgo2aNUdLJEA2gfESzwkiaqpk/8rPwQeF+buFrx9qpEuJsS2UebzBWbKy9nizB011an
+	 33iqd+6SdygyLhszyz+zTlqLcW3gH4/1EOPAVajlMVLXfTVdGMaGdw9+jAXhbJZwMaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264427;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1L2iA7fhiAxVm+4UPssCwN/rkW57gVo8lXOfovfF5A0=;
-	b=zs9P9h6lJ2ONGl4FOv5y7I1n1okv9AI+vVTo1YkEKSHJN1LYaWF9lAdKoIqdb/R800hV
-	 H6BqDHKzSCPfmleCPASMURxDSgm6YshHtC/RfQVjS2dJbEpn01dQAn6ue5H3TxW5upQCo
-	 Y7WqeNzz/fXI5pVKZRseuxZLZaQlHJoiwn0nnWTzrXC4Al/AnAW309cf05sMyuu4Tj/uJ
-	 QhrIfEr4EFc7KPez3eD7np8FXP0Y0zOI1rEfnbtLekfKEBr1WtAh9SquEgRFmJRAwgKDp
-	 Kg0Ec1MA2kvrosKOygbgJMs7/ypIc64+XTyRSsBxRYM+aSET6UsWkS0UO5EoSOeaWoQ==
+	bh=jUNvVrKNx/2JjKkXcRclTBSZsUDdqAG5QAc5W+fq1uc=;
+	b=5MSIs4RPIRbCidtVY1u28pP3C4LCCcAkvxJ/w261tATKuGifPADWCRcugvIYgYX2Kt14
+	 A+22LFdXVY8Jy7K30MY+2hVMlwYk0Yf+HDcOgQzLsJJWSUrJK00Lvk6sXHpC/gYWLrSK4
+	 4hxBv6fkadUNzE1ey+aCtVHungY5BMmKJTv9mtpdkwxwBvX1SUHYCaEXfJjk+CkHe4Uhv
+	 wt/vz/Io4oLJ3utahRnSzmfHFSwz66rIll5VuAzeXS9V3Lj6lVl7GdEbuGlcDszFHOlOm
+	 F2m20zRBFSv7NAtxa0jPJua3u10YGQ8BZSG2wP8I1d89/RnbR9R8m3BWmHFkD4eH2dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsH378Oo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elxQF2To;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52503606A31D;
-	Mon, 14 Dec 2026 15:46:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C33606A330;
+	Mon, 14 Dec 2026 16:07:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsH378Oo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABA91F00936;
-	Mon, 14 Dec 2026 15:46:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elxQF2To
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAB781F01565;
+	Mon, 14 Dec 2026 16:07:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797263218;
-	bh=1L2iA7fhiAxVm+4UPssCwN/rkW57gVo8lXOfovfF5A0=;
+	s=k20260515; t=1797264427;
+	bh=jUNvVrKNx/2JjKkXcRclTBSZsUDdqAG5QAc5W+fq1uc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RsH378Oor/xn7ONbn+m5IY5P9oL0+L1N+Plumg9n9v8qftR5jxOOirxkqvzQ5RmDQ
-	 qY4Bnx3QJ2VKQB/0KP7g5tb22TjP8N3R4TJSVn4Lx4IwnLvTp5ZsUd9R73aMF20GHE
-	 9fJ35hMT+zsl6Cht50V4v6y8vN9PacDEFIeFaTtPIVJTpoQum6xFozAuDz/d7gwjQO
-	 C5Gh129+FVfSZzonJK/XALyaeN5A++Y1XHxpJIqMg5NeraO4AgFwbCdU576PFmyKBT
-	 0uiJ8Mm+fGiQMPGZxSuWzKxwbd0pDutYnglujz3QDfUNugAHrY2xE4bWLDNtdL+TKy
-	 d2kdZ05qkvLew==
-Date: Mon, 14 Dec 2026 15:46:47 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, linux-pm@vger.kernel.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Nathan Chancellor <nathan@kernel.org>, 
-	Nicolas Schier <nsc@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>, 
-	Thomas Renninger <trenn@suse.com>, Shuah Khan <shuah@kernel.org>, 
-	"John B. Wyatt IV" <jwyatt@redhat.com>, John Kacur <jkacur@redhat.com>
-Subject: Re: [PATCH v8 0/7] kbuild: significantly speed up kernel builds
-Message-ID: <ayAOvkPr6bOMI4iA@gremlin>
-References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
- <b73d3c30-d059-47b6-a282-4b007edae9aa@app.fastmail.com>
+	b=elxQF2TojaDQEPBgtGInE0GPq4zkLl0ZkoYWsNrvREO3vF287emtMeiqL8if1G+J7
+	 saSp46KYF/bcTSljY732wmR8rPke6aQ9L9QtK9ip1fI39pgTzRZw+olZRuAp8A95yp
+	 uMlEu7jEnCSVJCGQEom5XHnFtFInQmC3OIUmB59KMPVqheUi/1y52Z+AsLm3ybknYb
+	 AkNxl8Ek5gvkFj1zdDb/hLfVasUNG9EnQy44JuAsI5/lh+79z2PL7fAMgDZ9dNaHw8
+	 NfYmqfniBXAffdljGV8KChuLVW7JhcWwBHVRVHTSCtl33vnNAcZl2SxAbtmRNw2EYH
+	 M7JsnJApS3NxQ==
+Date: Mon, 14 Dec 2026 16:06:59 +0000
+From: Will Deacon <will@kernel.org>
+To: Cunyuan Liu <cunyuan.liu@cixtech.com>
+Cc: boris.brezillon@collabora.com, steven.price@arm.com,
+	liviu.dudau@arm.com, robin.murphy@arm.com, joro@8bytes.org,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	gary.yang@cixtech.com, fugang.duan@cixtech.com,
+	daniel.almeida@collabora.com, aliceryhl@google.com,
+	p.zabel@pengutronix.de, daniel@fooishbar.org, akash.goel@arm.com,
+	karunika.choo@arm.com, lukas.zapolskas@arm.com,
+	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+	robin.wang@cixtech.com
+Subject: Re: [PATCH v4 1/6] iommu/io-pgtable-arm: Support PBHA bits for
+ AArch64 stage-1 PTEs
+Message-ID: <ayAUI5iDhXGD_vRi@willie-the-truck>
+References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
+ <20261208094420.1363742-2-cunyuan.liu@cixtech.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -75,89 +70,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <b73d3c30-d059-47b6-a282-4b007edae9aa@app.fastmail.com>
+In-Reply-To: <20261208094420.1363742-2-cunyuan.liu@cixtech.com>
 
-On Mon, Dec 14, 2026 at 04:35:53PM +0100, Geert Uytterhoeven wrote:
-> Hi Lorenzo,
->
-> Thanks for the update!
+On Tue, Dec 08, 2026 at 05:44:15PM +0800, Cunyuan Liu wrote:
+> ARMv8.2 AArch64 stage-1 page table entries provide a 4-bit Page-Based
+> Hardware Attributes (PBHA) field in bits [62:59].
+> 
+> Mali CSF GPUs (drm/panthor) use ARM_64_LPAE_S1 page tables and can use
+> PBHA together with GPU SYSC_PBHA_OVERRIDE registers to control the
+> system-level cache (SLC) policy per mapping. On SoCs such as CIX Sky1,
+> display and other bus masters cannot access the SLC, so GPU mappings of
+> imported dma-bufs need to bypass the SLC while keeping GPU L2 caching
+> enabled. Clearing IOMMU_CACHE would also disable GPU L2 caching, so
+> PBHA is needed to override only the SLC policy.
+> 
+> Add IO_PGTABLE_QUIRK_ARM_PBHA for ARM_64_LPAE_S1 (rejecting it on
+> ARM_32_LPAE_S1) and define IO_PGTABLE_ARM_PBHA() and
+> IO_PGTABLE_ARM_PBHA_MASK in <linux/io-pgtable.h>. Reject non-zero PBHA
+> bits in arm_lpae_map_pages() when IO_PGTABLE_QUIRK_ARM_PBHA is not set.
+> Keep these definitions in <linux/io-pgtable.h> instead of
+> <linux/iommu.h> because PBHA is an ARM-specific page table attribute
+> used directly by io-pgtable users.
+> 
+> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+> ---
+>  drivers/iommu/io-pgtable-arm.c | 21 ++++++++++++++++++++-
+>  include/linux/io-pgtable.h     | 13 +++++++++++++
+>  2 files changed, 33 insertions(+), 1 deletion(-)
 
-No worries!
+We can't really support PBHA, as we don't have a clue what the bits end
+up doing and, even if we did, it would be an SoC-specific property that
+would need to be described somehow by firmware.
 
->
-> On Mon, Dec 14, 2026, at 15:43, Lorenzo Stoakes (ARM) wrote:
-> > A typical kernel build consists of a frustratingly large amount of time
-> > spent stuck in single-threaded bottlenecks.
-> >
-> > It turns out that there's a lot we can do about this and doing so
-> > significantly impacts kernel build times.
-> >
-> > This series makes allmodconfig builds up to 36% faster, incremental builds
-> > up to ~70% faster, and noop builds up to ~90% faster.
-> >
-> > Builds are faster across the board on every device I tested.
-> >
-> > Machines used for perf testing:
-> >
-> > * Threadripper -   x86, AMD Threadripper 9980X, 64 cores, 128 threads
-> > * EPYC         -   x86, 2 socket EPYC 9754, 256 cores, 512 threads
-> > * M2           - arm64, 2022 M2 macbook pro, 8 cores, 8 threads
-> >                         (4 perf, 4 efficiency)
-> >
-> > Cutting to the chase:
-> >
-> > 		== IMPORTANT NOTE on dependencies/build configuration ==
-> >
-> > Performance numbers are based on a build which:
-> >
-> > * Is based on v7.4-rc1, which contains the first 11 patches of v4 (see
-> >   the Patches section).
->
-> This is getting hard to apply, as some patches of your v6 have
-> been applied already:
-
-Yeah sorry, there's a mismatch I think maybe in how mm typically does series
-(respins resend everything) vs. perhaps what other subsystems do where a respin
-might subtract already applied patches, + I'm rather used to the former.
-
-In general I wanted to keep all of the 'not yet upstream' stuff in one series so
-somebody without it could apply all of it in one go.
-
-If it makes people's lives easier, future revisions can just do the incremental
-bits + I can say that in the cover letter? Nathan - what do you think?
-
->
-> > Lorenzo Stoakes (ARM) (7):
-> >       kbuild: calculate list, composite object state per object
->
-> commit d3c49492f644acdc ("kbuild: calculate list, composite object state per object") in kbuild/kbuild-for-next?
->
-> >       kbuild: implement and use depcheck to check dependency timestamps
-> >       modpost: cache section relocation mismatch state
->
-> commit db57178ff6ff4c4c ("modpost: cache section relocation mismatch state") in kbuild/kbuild-for-next?
->
-> >       modpost: emit module descriptors as assembly
->
-> commit 4894ced3e513ef5d ("modpost: emit module descriptors as assembly") in kbuild/kbuild-for-next?
->
-> >       kbuild: batch module finalisation
->
-> commit 81593e2e2eb2dd0e ("kbuild: batch module finalisation") in kbuild/kbuild-for-next?
->
-> >       rust: make exports.o depend on the headers generated for it
-> >       kbuild: build rust crates in parallel with the rest of the build
->
-> Gr{oetje,eeting}s,
->
->                                                 Geert
->
-> --
-> Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
->
-> In personal conversations with technical people, I call myself a hacker. But
-> when I'm talking to journalists I just say "programmer" or something like that.
->                                                             -- Linus Torvalds
-
---
-Cheers, Lorenzo
+Will
