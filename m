@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797274597;
-	b=gQKamblYlJNkXwoEPg5XVfLWIxE7rYy4Qs0ASPSBjdejO7OAREA4Oc8u2IGOjEEVx1gE
-	 wDKdOo4m0fiyaDTucRrhfXr+8Q2omin9f6rZawopr31l7Ei17JpuePxmW9kbFmgU/mu4J
-	 hNNyTXLShnsHILl7AYL2OMsmejLZzRQHHRa5URIJ9dIRD4e+W2mhlhY2oyDTNRYlZpNeV
-	 c2r9AWags7OoJsRLsxde//M+GmYm0uUVneJnk3JSyAa4BTSsPTQj0NOVX6QPEIKx/Y9+4
-	 WeIxHpVX5LHvYAF9KhT4dO6pemZK7MK3C4AOwNRvBtJGCdrqcqSWtg0QpJL1gp9z9Qg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274597;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797284623;
+	b=CWQ94+vf5ZgDG+FZOd+baD8IsdKHmHNqp46bSfo/6E3AF4e8vjmKKgTwtbrPlOpSUEFN
+	 cos06SilPe13VqON3l1ye6wtf7eeM9Y6m8WoEKdKijpAH72gwrIi5jtWWoO+2psfRoCpC
+	 mDPlQUSKK5E6iKNFrTyD4VT8PPmVjv1Ld8QA5/hUnOhvpN0o7p31uZg0WfTNO7hPzWVVa
+	 T0dPaPTGoKuB9gUCHY/T4HD99wN/aLV3dHU62LWD4sM47vlhsGP4XH0FA5F8pRmrhKpV3
+	 Nk0s7+Y4ztV3hrSxgVRoSMtb9v+Nz+OARf5NfMLNjKNUyc9gn2vXIwEyJ/LAoCEFmEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284623;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZzZuAR2lfJL+B6v9EC4oZtbxMIe8MW+Jg6kT5Nw/waw=;
-	b=IYB/7wBCXI1W206blb5OsclHsuGJ7eaMFEeybc2BQ5KW13ul1xyt+PHc8VF+V7zKwXpG
-	 qrHLGvKVHs2hhzyiyGeL30dzai/sqryz9cDW4VufycOZXLjI0VmvSrr+Rk/LQORJxgjo6
-	 xErN/9c5Kos9WjkdXtQ+yRl/ZF8Vvd2mgvpqVfaHJAbCpl2aPtK5iaDK94U5vp/+UV6tx
-	 F07mcB2rT3Pd3zmIy7lADf5TiystcnkpfFmgyn2hTBGJll1b76Aa8MbM/BqYZMjbZ8P4X
-	 zDeUCgihR5+CQxn/pnxf4gJkvWhqoD6efNFtS8erz8bGrtlJd3qKFtPODynDhAcW8ew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDJT2iEB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=VvlyMY0bDTeFeDIh4B5HE36xja4Vw8dlpA0azcQNy+I=;
+	b=kM9Y9RCPak10JqPSzglco1hMP9KeemEbw+mhAU0HLccn3n8wqqOCav/3H5GkvcdE1Zw3
+	 CJn9lLey9eUqH4XIiqWsSd9CtddAWHSqEPOlDFLKLre6okn6QVTwsEtrEuEA3RlbHc9UW
+	 uWgSTuYgxO77ctSPw+pkI+tv1yGM1V5VzQjMiSvnnBlVqFX2gWYwVrsE4CDZ041LbUJlB
+	 t5KJkmORpbAmzbPhHr1O7vdxjRZfdwISwStcE2ASyiMRMkxJGhrh1TaC9B96Sg22VNtva
+	 tcHeiQCEh92MjTLZCW6NS1E7BaLRBT47cd5c+OgOBb8HMOiim/xfCRPT8QwpifM8pGA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=luLWBQaX;
+	arc=none smtp.remote-ip=209.85.128.72
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42E6606A321
-	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 18:56:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D42E6606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553DC606A339
+	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 21:43:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 553DC606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDJT2iEB
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c39b3be1feso286845e87.0
-        for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 10:56:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797274595; cv=none;
-        d=google.com; s=arc-20260327;
-        b=piP/JrD8n0sO95X+GCBL3zTOx1Jjyh4OagWEkC0L3l8R2qu+GM+jz8WAU6iR7Horhf
-         4K1aUsxnZT0PCCDICNUXke9TukEIc4Dg1N7HqEfvtgVULTSulqKc6EbUiKl2EpPTGtLK
-         5Ra4+BkTTamLviOe1qs4kLpu69kTgicNGDi0rie+QKb8ULhXbKzJ29ZGJTOKKJdvOqV/
-         navWneycET7waNuUdk1A/+GhE3xbvp8ZOrysSDKmVvr9s6dUGB5djJXTNQeAWpE1NF8R
-         1ufKlMalCSbp85ItLq4/N0zOTBsDiDJgJGp16c4YycytdCjHWANauvUJi4N/Wbi2qD9R
-         j+cA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ZzZuAR2lfJL+B6v9EC4oZtbxMIe8MW+Jg6kT5Nw/waw=;
-        fh=5nhDXAd0Gu/alRnEIV2foXjBgckvC3JF9fT5ucopSLQ=;
-        b=izV7AcXKQg9B9YSNaV9f5ksIMj0RYQNf9LQn0bEL0IYbdVPln8cx6ZjqXgDvCopxsE
-         K+TWg77mAUhWjXuknDI9FIS02qH8/JOoWcRkC8I6qS9vqu2xxwkqTTCCxwCLiau8sU8G
-         N7zGI+ZS9h1DmkKbTwR5HyFh7dwYNEYz42WmYVmPGTRzTnM8L3y/bLRsb0XXosb4VGIy
-         LgrHvGXLQITyL6Gd5fxXYTumM65SkGUHbFCz1OEl20FOmxa2KNl3N/scmS1AMepudApH
-         /EJWJq44VX1jIxgLEjUKvzacBjUdaVS/aDC0mqo2L1lMewpuwgXg+/C2GxMtEuho0AIP
-         O36g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=luLWBQaX
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4994d67d0e3so621595e9.2
+        for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 13:43:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797274595; x=1797879395; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZzZuAR2lfJL+B6v9EC4oZtbxMIe8MW+Jg6kT5Nw/waw=;
-        b=YDJT2iEBXoQuH/PXyRnV5lUCGQ/lK/xSo7lUSCE2Rww0ghdXbk4yBarzBKNgIM2vFD
-         n/ansy4+n881axCIgIE+wcbH2BFb9VlyPlnv1UfTOx9HhtXrhWhhgGC9BDL0WIb3KtN8
-         nxFAVW8Ax9CFfwAG9eyLcisBSwGtnVUhoK9LhDY2O/6nigUiRCskz+INQ4RiY4aPThPK
-         1whXIiqcYTiWDvBXWcrtmAs1TJfm6EPS7E7/LRJnUmaSRnMby/EW/BN9M/W01l4LCZ4e
-         rAw+pm3jDroo/s5SzFmCr5RoxwQeoQSza5NHUpTMcwE+Q/DH5voMt9Bh1XJu6bCYoxYb
-         FLcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797274595; x=1797879395;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797284622; x=1797889422; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZzZuAR2lfJL+B6v9EC4oZtbxMIe8MW+Jg6kT5Nw/waw=;
-        b=U37ne/K39MYO/ZU8r6pufarE/wkhqeFl34HigNNHrlwjRGenrsoNKGYDb+cQOqaczs
-         CLk2h4pkyRwnN2W0ReOdDQkbjVH2JwehoG+YVBK/y5PjDhTsLmiFg2BQnqEB7TM2TCDA
-         vZ0dpP1cAJQNDcwMkYbkqlgTGJL/cjj4iLSpN2NH5nxTglgVd9gKDIutLA3VO5YMBuek
-         7pNueuEDIipIhPYf1/KWhk2G0mDCjf+S4/RTClm0FSKQtwv8BfFNRtbP7CLKk+39XJXf
-         52XwmVPq4lhwCL4nUnhWnyBLDZlPoGfb99xcOKzNNq4/8j9iR/MYeqIxt415V3O6Z4K6
-         LnMA==
-X-Gm-Message-State: AB4q+uHESttOZaITQeXKhmQxLZnjT7rDwgfiou2uuiZUv/1V4/nlcjDb
-	i50IO/fWwUg+uqVGIewhGC5qcn6AsE5pLYW6bLEBoCmh1tUjHgM5wQbtQG9AGL9qBqoime8iXtH
-	/+vyhMPHnFjDhbc4VLDb98fc3TREWMXnG1w==
-X-Gm-Gg: AZFdTZdpbBO6kgZ0tynL873fkgdQ/cyNoubHBvt/9WkNsxDnL1iTB5fj574KKR2NKNE
-	lDkXrbSl6WwEecf4CwedPLyRdNSL/s9HQRwQnzEqFTJ1OmrM61WpG2Cj20YSh1pppH7+JFQJE0K
-	k4A3Hf/UfAC4apFDz7DW1ZkIWC0GAoXRzedWDJKPLddZwAAukUuNxUVOVLGf9zTaqNmhqfDKRTK
-	wwpQtm77d46hcao/+fask8NbSkzgvBDFxvci8pwIyLSedFafvGnFSkta9cwaM8ijm+EtGDWqlOm
-	0+d2tw5nD0ewJ8TPPiOQEvWAxklAsHCr2vqHb/Ty5VQ0seq7PT+g5d3TRVsQfg/fls4sSpdo4P1
-	2DKgPbBaFY/+7XagS/nHS1jw6T8ilY3iaNjGHN15xvtk7exkXiSUTCfPcLcQB1SpMyH5/y9RAB2
-	70RNTz0HmQH5SqqYq9k2ODWIa7SMLdyXto/o+u2lhfvy21jCRLrQWCi+xY8GyidN2NaZ1+qbc/x
-	Gr8jCFVIgqPielaxp0Z0Zg+56kDdI3MFgDz5JNIbx0EjV9g4i4vOaSyYCGhp6xAD3rrPlQ=
-X-Received: by 2002:a05:6512:3e14:b0:5c1:7a17:6f69 with SMTP id
- 2adb3069b0e04-5c512836a2fmr2809024e87.6.1797274594709; Mon, 14 Dec 2026
- 10:56:34 -0800 (PST)
+        bh=VvlyMY0bDTeFeDIh4B5HE36xja4Vw8dlpA0azcQNy+I=;
+        b=luLWBQaXB3QtPNfftRamuqRfgk3o0A5qiIr+kohZbwL21g6p5vij2GDGwD5LH76J5x
+         JOhVwrxYPi9E9xiBi74ELyni8UMZC/j4tRBSVNfDXmQeVMtdecL4wCtbAevcj37+rN6J
+         A8wo/BX9NtTn3OdNvA6X95VHUX3JyWLN691gB9HbcB4pOTSfYglzyaTYAKR1Tj6Ukwei
+         O5XR9U3tpHBa6PLmhltxpiw7E3L3klS1JIox0GZbiIE2D9ZyLdqTv/OtJfO5YijfzjfH
+         ofLJqyQmsonoyeXiKxi1oMPH6MWvfqw07ouRJCfh7wQCrbA9pBDq8i+XUoiTEMb6cEBz
+         r0sw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797284622; x=1797889422;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VvlyMY0bDTeFeDIh4B5HE36xja4Vw8dlpA0azcQNy+I=;
+        b=tgQ3vrXGTD63+KMj1yY8ZxvnBwVbCyo5MdDjuJELfJjEBjOqJ0VAKWOzfb3HM5Tt6b
+         LWucg4P5B7OnJsC/m+yqFvzXV6IF9N12f5i0kAk/fStGxhq3XsaofQPH8nrHWheXAwK9
+         7dGbCmIti66Hku0iGUOBjJoItn/DlLdZ/KrmtftVoENE8a6fg9aYnWEyBxmaJfEtcbxz
+         SCmeuzbis+9YGKC5LpS89lhtQ2rXMtkx1mhgkw2taiuajWYksjNC3pHJeoUDFCwbZd18
+         xjAUaSQPOIfoPu8f6zF4UJk0odS7DB/zKKREDAZIxSHcVj+eerKYXIKrxEqw27TZdnnd
+         PT9Q==
+X-Forwarded-Encrypted: i=1; AL+hErG8UPW51T0bS9vqv/as0Ms6guPElov2lANhZP410g8KAE60PH5Gl+9tA4aj0pCDHBM7NzKB/LjZDYhxn9Rd8Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NhT4qTcAueSJ+c2x0ux5dQVC5JDewUR5q0jKZhfLNdv6AZk/X
+	UR9C9Ge6hZq9DlVHjBfnQ8pl9dRAamFQsM6CDHaa7jS8TJLqcnMiQCNGL2ytzxw8G8xLMzUxK0L
+	A4eMy9ndGNgYmJ9iG1A==
+X-Received: from wmdp16.prod.google.com ([2002:a05:600c:5d0:b0:4bb:5bb3:d15b])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:1d29:b0:4bc:319b:358 with SMTP id 5b1f17b1804b1-4bc3686d34emr148001055e9.6.1797284621532;
+ Mon, 14 Dec 2026 13:43:41 -0800 (PST)
+Date: Mon, 14 Dec 2026 21:43:40 +0000
+In-Reply-To: <ayAfScldC2BpU4qS@tardis.local>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -104,33 +78,55 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261123171042.62348-2-ardb@kernel.org> <CANiq72mwRwpeDMNjC4z+n9sUvEznJ15U0-cauTyUm_exjDVeXQ@mail.gmail.com>
-In-Reply-To: <CANiq72mwRwpeDMNjC4z+n9sUvEznJ15U0-cauTyUm_exjDVeXQ@mail.gmail.com>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Mon, 14 Dec 2026 19:56:22 +0100
-X-Gm-Features: Aa3M54qatWiCVwu-U_yXnVZ1CQqjbomB1lkOtsQO-NjEPy9LJX3V04jTHz8HpsE
-Message-ID: <CANiq72nrEy29arR_Nkwccv+ekkrH9kvrqUmY5rJSWV5g9XM3rg@mail.gmail.com>
-Subject: Re: [PATCH] rust: Omit visibility pragma when calling bindgen
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: rust-for-linux@vger.kernel.org, linux-efi@vger.kernel.org, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Mime-Version: 1.0
+References: <20261126-condvar-finish-wait-v1-1-296b5a05045b@google.com> <ayAfScldC2BpU4qS@tardis.local>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214214340.1448666-1-aliceryhl@google.com>
+Subject: Re: [PATCH] rust: sync: condvar: call finish_wait() before relocking
+From: Alice Ryhl <aliceryhl@google.com>
+To: Boqun Feng <boqun@kernel.org>
+Cc: Alice Ryhl <aliceryhl@google.com>, Gary Guo <gary@garyguo.net>, 
+	Lyude Paul <lyude@redhat.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	"=?UTF-8?q?Onur=20=C3=96zkan?=" <work@onurozkan.dev>, Miguel Ojeda <ojeda@kernel.org>, 
+	"=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, Wedson Almeida Filho <walmeida@microsoft.com>, 
+	Martin Rodriguez Reboredo <yakoyoku@gmail.com>, linux-kernel@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 2:26=E2=80=AFPM Miguel Ojeda
-<miguel.ojeda.sandonis@gmail.com> wrote:
->
-> I added both as `Link:`s.
+On Mon, Dec 14, 2026 at 08:54:33AM -0800, Boqun Feng wrote:
+> On Thu, Nov 26, 2026 at 12:32:00PM +0000, Alice Ryhl wrote:
+> >      /// Performs a single non-exclusive prepare-to-wait / finish-wait cycle, calling `schedule_fn`
+> >      /// in between. Non-exclusive waiters are all woken by [`wake_up()`](Self::wake_up).
+> > +    ///
+> > +    /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
+> > +    /// before returning (e.g. before reacquiring a lock).
+> 
+> I think we should be more accurate about when finish_wait() because of
+> its subtlety, we want to make sure 1) it must be called before return,
+> and 2) it must be called before the `schedule_fn` doing any thing that
+> might be blocked (i.e. we need to restore to RUNNABLE before we go to
+> the block path).
+> 
+> I also tried myself a bit to see if I can come up with any type-checking
+> solution to capture this "must be called before blocking" requirement,
+> but no joy. So I think we can ship with the current design and improved
+> documentation, but we might have a choice to rework it a bit in the
+> future.
+> 
+> Thoughts?
 
-This last bit didn't happen, but it doesn't matter, the links are here
-which is linked too from the commit.
+Sounds good to me - thanks for the Acked-by!
 
-Cheers,
-Miguel
+How about this wording?
+
+    /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
+    /// before returning, and before doing any potentially blocking operations. This ensures that
+    /// the RUNNABLE bit is restored before the thread goes back to sleep.
+    ///
+    /// As an example, if the closure acquires a mutex, it must call `finish_wait` before locking
+    /// the mutex.
+
+Alice
