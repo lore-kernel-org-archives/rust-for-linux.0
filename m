@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797284623;
-	b=CWQ94+vf5ZgDG+FZOd+baD8IsdKHmHNqp46bSfo/6E3AF4e8vjmKKgTwtbrPlOpSUEFN
-	 cos06SilPe13VqON3l1ye6wtf7eeM9Y6m8WoEKdKijpAH72gwrIi5jtWWoO+2psfRoCpC
-	 mDPlQUSKK5E6iKNFrTyD4VT8PPmVjv1Ld8QA5/hUnOhvpN0o7p31uZg0WfTNO7hPzWVVa
-	 T0dPaPTGoKuB9gUCHY/T4HD99wN/aLV3dHU62LWD4sM47vlhsGP4XH0FA5F8pRmrhKpV3
-	 Nk0s7+Y4ztV3hrSxgVRoSMtb9v+Nz+OARf5NfMLNjKNUyc9gn2vXIwEyJ/LAoCEFmEw==
+	t=1797285902;
+	b=dGUYm/sBR3urYFOraXUQGG/LXwNpSzJkAp0m6BG1+3Bwo6/47ox8qwORamfx+BuBDVLP
+	 GEor5bVDS8P3R2/IA+l22VUV+KBirH4QOaeHDkSe6isCqkpOw0V1Z3O95TpkimSGCfUjX
+	 P2+pJ5mMCuFs6UdeLNLx8HoWCDGLW0C6fg2R6nz9sJS5ZoKlP31VHEJR6o8L2D2oatQ1C
+	 xM/jhzzAFLWteSlEARn/0XtYaLpZV76FIIvuHd+K8yPR03KR6mMnJ20ReVVzM4eDoxl2y
+	 5NHaaB7DbpV25wGJ+DLbsUhLNumqLXb+jrKhG6Xx1AX0CMfXjBaSxjwFh30BB2p8kfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284623;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=VvlyMY0bDTeFeDIh4B5HE36xja4Vw8dlpA0azcQNy+I=;
-	b=kM9Y9RCPak10JqPSzglco1hMP9KeemEbw+mhAU0HLccn3n8wqqOCav/3H5GkvcdE1Zw3
-	 CJn9lLey9eUqH4XIiqWsSd9CtddAWHSqEPOlDFLKLre6okn6QVTwsEtrEuEA3RlbHc9UW
-	 uWgSTuYgxO77ctSPw+pkI+tv1yGM1V5VzQjMiSvnnBlVqFX2gWYwVrsE4CDZ041LbUJlB
-	 t5KJkmORpbAmzbPhHr1O7vdxjRZfdwISwStcE2ASyiMRMkxJGhrh1TaC9B96Sg22VNtva
-	 tcHeiQCEh92MjTLZCW6NS1E7BaLRBT47cd5c+OgOBb8HMOiim/xfCRPT8QwpifM8pGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797285902;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=jxdIiw/Po5s4oV03skJCMMgeJ+n2RXQuyYNaOaW9bXs=;
+	b=eDvcQnnsNGZYi+Q8nGgX+vY6lqBc4xO+ocKYChCBQfHvgAdychxOabPfF13XEZTdI4rs
+	 Si0shbC4Q57dn7Ll6/ofShn/TYiZ+0/wl4IQ9GdyRRTIrRjPj9vS4nXIP1zhDwmHbwnSG
+	 JF15XA7Y0daiYhFXYqSEHeH44tSFhPbbo3vGlQweAnheODkHsGYKRHNMN14+NUS13YKSg
+	 SERpSXGIVEgASjIkBaIBSrsobEcTJwWWJCpAuHCUJxlWE0avwCAk0zG1VDsHWy+pFZ8HT
+	 LqPsQ13plDqGBWhppMg03XWUVgUPy/uS3+U76T5suNK2pyo3PMXNBT+dsJNq0lnNrYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=luLWBQaX;
-	arc=none smtp.remote-ip=209.85.128.72
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=3j8KUtAt;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553DC606A339
-	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 21:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 553DC606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C001606A31D;
+	Mon, 14 Dec 2026 22:05:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C001606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=luLWBQaX
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4994d67d0e3so621595e9.2
-        for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 13:43:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797284622; x=1797889422; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VvlyMY0bDTeFeDIh4B5HE36xja4Vw8dlpA0azcQNy+I=;
-        b=luLWBQaXB3QtPNfftRamuqRfgk3o0A5qiIr+kohZbwL21g6p5vij2GDGwD5LH76J5x
-         JOhVwrxYPi9E9xiBi74ELyni8UMZC/j4tRBSVNfDXmQeVMtdecL4wCtbAevcj37+rN6J
-         A8wo/BX9NtTn3OdNvA6X95VHUX3JyWLN691gB9HbcB4pOTSfYglzyaTYAKR1Tj6Ukwei
-         O5XR9U3tpHBa6PLmhltxpiw7E3L3klS1JIox0GZbiIE2D9ZyLdqTv/OtJfO5YijfzjfH
-         ofLJqyQmsonoyeXiKxi1oMPH6MWvfqw07ouRJCfh7wQCrbA9pBDq8i+XUoiTEMb6cEBz
-         r0sw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797284622; x=1797889422;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VvlyMY0bDTeFeDIh4B5HE36xja4Vw8dlpA0azcQNy+I=;
-        b=tgQ3vrXGTD63+KMj1yY8ZxvnBwVbCyo5MdDjuJELfJjEBjOqJ0VAKWOzfb3HM5Tt6b
-         LWucg4P5B7OnJsC/m+yqFvzXV6IF9N12f5i0kAk/fStGxhq3XsaofQPH8nrHWheXAwK9
-         7dGbCmIti66Hku0iGUOBjJoItn/DlLdZ/KrmtftVoENE8a6fg9aYnWEyBxmaJfEtcbxz
-         SCmeuzbis+9YGKC5LpS89lhtQ2rXMtkx1mhgkw2taiuajWYksjNC3pHJeoUDFCwbZd18
-         xjAUaSQPOIfoPu8f6zF4UJk0odS7DB/zKKREDAZIxSHcVj+eerKYXIKrxEqw27TZdnnd
-         PT9Q==
-X-Forwarded-Encrypted: i=1; AL+hErG8UPW51T0bS9vqv/as0Ms6guPElov2lANhZP410g8KAE60PH5Gl+9tA4aj0pCDHBM7NzKB/LjZDYhxn9Rd8Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+NhT4qTcAueSJ+c2x0ux5dQVC5JDewUR5q0jKZhfLNdv6AZk/X
-	UR9C9Ge6hZq9DlVHjBfnQ8pl9dRAamFQsM6CDHaa7jS8TJLqcnMiQCNGL2ytzxw8G8xLMzUxK0L
-	A4eMy9ndGNgYmJ9iG1A==
-X-Received: from wmdp16.prod.google.com ([2002:a05:600c:5d0:b0:4bb:5bb3:d15b])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:1d29:b0:4bc:319b:358 with SMTP id 5b1f17b1804b1-4bc3686d34emr148001055e9.6.1797284621532;
- Mon, 14 Dec 2026 13:43:41 -0800 (PST)
-Date: Mon, 14 Dec 2026 21:43:40 +0000
-In-Reply-To: <ayAfScldC2BpU4qS@tardis.local>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=3j8KUtAt
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=jxdIiw/Po5s4oV03skJCMMgeJ+n2RXQuyYNaOaW9bXs=; b=3j8KUtAtnlbDYjfqbai9LZTETm
+	2Au58bTam952nIQWK7rqNGRxMkmoRfDM6ULL2lvRucClO46iekMz9jLGmkQIjo9GUG1hKWw5wgpoK
+	U/luvnPJ/WTg7XaqinxqcdDwqiKxF0GGTj3qmLoxMO+2zsJBJQjyOx7exmFZYedJzPkk=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdE9y-005AUR-Gc; Mon, 14 Dec 2026 23:04:42 +0100
+Date: Mon, 14 Dec 2026 23:04:42 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Kyle Stanfield <kylesonfon@gmail.com>
+Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Miguel Ojeda <ojeda@kernel.org>, netdev@vger.kernel.org,
+	rust-for-linux@vger.kernel.org, Trevor Gross <tmgross@umich.edu>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] rust: net: phy: mark trivial C wrappers as
+ inline
+Message-ID: <8f21e385-6aef-4177-8020-e69844b992f1@lunn.ch>
+References: <20261213001621.353-1-kylesonfon@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -78,55 +78,50 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261126-condvar-finish-wait-v1-1-296b5a05045b@google.com> <ayAfScldC2BpU4qS@tardis.local>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214214340.1448666-1-aliceryhl@google.com>
-Subject: Re: [PATCH] rust: sync: condvar: call finish_wait() before relocking
-From: Alice Ryhl <aliceryhl@google.com>
-To: Boqun Feng <boqun@kernel.org>
-Cc: Alice Ryhl <aliceryhl@google.com>, Gary Guo <gary@garyguo.net>, 
-	Lyude Paul <lyude@redhat.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	"=?UTF-8?q?Onur=20=C3=96zkan?=" <work@onurozkan.dev>, Miguel Ojeda <ojeda@kernel.org>, 
-	"=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, Wedson Almeida Filho <walmeida@microsoft.com>, 
-	Martin Rodriguez Reboredo <yakoyoku@gmail.com>, linux-kernel@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213001621.353-1-kylesonfon@gmail.com>
 
-On Mon, Dec 14, 2026 at 08:54:33AM -0800, Boqun Feng wrote:
-> On Thu, Nov 26, 2026 at 12:32:00PM +0000, Alice Ryhl wrote:
-> >      /// Performs a single non-exclusive prepare-to-wait / finish-wait cycle, calling `schedule_fn`
-> >      /// in between. Non-exclusive waiters are all woken by [`wake_up()`](Self::wake_up).
-> > +    ///
-> > +    /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
-> > +    /// before returning (e.g. before reacquiring a lock).
+On Sat, Dec 12, 2026 at 04:16:21PM -0800, Kyle Stanfield wrote:
+> When building with CONFIG_RUST_PHYLIB_ABSTRACTIONS=y, the following
+> trivial C wrapper functions in phy.rs and phy/reg.rs are emitted in
+> vmlinux:
 > 
-> I think we should be more accurate about when finish_wait() because of
-> its subtlety, we want to make sure 1) it must be called before return,
-> and 2) it must be called before the `schedule_fn` doing any thing that
-> might be blocked (i.e. we need to restore to RUNNABLE before we go to
-> the block path).
+>   T <kernel::net::phy::Device>::read_paged
+>   T <kernel::net::phy::Device>::resolve_aneg_linkmode
+>   T <kernel::net::phy::Device>::genphy_soft_reset
+>   T <kernel::net::phy::Device>::init_hw
+>   T <kernel::net::phy::Device>::start_aneg
+>   T <kernel::net::phy::Device>::genphy_resume
+>   T <kernel::net::phy::Device>::genphy_suspend
+>   T <kernel::net::phy::Device>::genphy_update_link
+>   T <kernel::net::phy::Device>::genphy_read_lpa
+>   T <kernel::net::phy::Device>::genphy_read_abilities
+>   T <kernel::net::phy::Registration as core::ops::drop::Drop>::drop
+>   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read
+>   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::write
+>   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read_status
+>   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read
+>   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::write
+>   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read_status
 > 
-> I also tried myself a bit to see if I can come up with any type-checking
-> solution to capture this "must be called before blocking" requirement,
-> but no joy. So I think we can ship with the current design and improved
-> documentation, but we might have a choice to rework it a bit in the
-> future.
+> These methods are simple wrappers around C phylib / mdiobus functions.
+> Mark them #[inline] so callers invoke the C function directly.
 > 
-> Thoughts?
+> After this change, none of these symbols are emitted when running
+> `nm vmlinux | grep ' _R' | rustfilt | grep 'net::phy'`.
+> 
+> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> Link: https://github.com/Rust-for-Linux/linux/issues/1145
+> Signed-off-by: Kyle Stanfield <kylesonfon@gmail.com>
 
-Sounds good to me - thanks for the Acked-by!
+I don't know much about the Rust compiler, but for a C compiler, it is
+considered bad practice to mark functions as inline, since it takes
+the choice away from the compiler, and the compiler is generally
+better at deciding than a human.
 
-How about this wording?
+Could this cause us problems in the future when the Rust compiler gets
+better at inlining?
 
-    /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
-    /// before returning, and before doing any potentially blocking operations. This ensures that
-    /// the RUNNABLE bit is restored before the thread goes back to sleep.
-    ///
-    /// As an example, if the closure acquires a mutex, it must call `finish_wait` before locking
-    /// the mutex.
-
-Alice
+       Andrew
