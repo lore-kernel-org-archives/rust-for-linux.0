@@ -1,86 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265654;
-	b=K5skl/2Pg8exbCY8BRV/Z/yDA0e7ml3bYLvQkTx9ikgnPynAQ8Awtc3zLQT4MtkL4Heg
-	 9E/vL6IS47ddyJlUWwXM7Ywfdbca+p8ycEl6pJFv8xBTPPerVK3s9S2ip2u1VCAfmPXTe
-	 4bnN+qG7y/g5bnE0orC4tuYcBpZIQ1/Atm3UDIYB5ofcllHdlMGqwevA09ceRvyrxZa1x
-	 xuEfHjf1sMoPsA0ebQKO+F+2MHCQy2Dy0byoB6Hshj0rliWIyC5Xg2W+UOrJw50zPZZcn
-	 w5FfKAsFOIN/NWjxO/qvMQdsetc4WcBPCV/OuZ7+M6vUSPTUWbxFwVP8uGaM+Xzy2VQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265654;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+ZouWjJFkI/Km/eXOlhQ+RYhZdZ2DIT5iblAYEWsJ4M=;
-	b=xoiG4hyfF1VfCfWXHgnGO9aHyAgMSAIDIcXIA2tzKbHx/4XQ3hePsRuG2IeAprWW3XFE
-	 bgqT2z2oG7X/OUvoOsV1N/IvaXKcDXVwRoT/fuWYDszsEdf4zq1VUoXUmxdtZK8/4BGeF
-	 YZKUcHxq0UJnvpAizgIB6ZPO2FuNmUL+USQp3JxDsyig1wqmqhbg+HtGTBD30VcPlE9eg
-	 tYrfWFNv0NkZc/J/gQhwM+L+N4ovyk3Z4DD0t539498zQngw6sjXHXAKji9r9xQ04DpTL
-	 aFisVa0x9oKJ6hh3QWRPgmWFPaXwaCbVFupwVng+zDecpLGCBV/jILVuxNEy4QU+hdQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIPVRc+i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797266981;
+	b=lwrJY7TCJs55a10nWy+4CIB2oksYIBRo6PJfDGrHumN2Zk4LSEcXiVK5a9vdc02cNSNw
+	 JX/oX1NvFzyyER9hSvEK2amTfk2F/d1bjReQjRuHHT3f3mZ7TfIprk/Ve0bwC6I4GYt+A
+	 Zr+O/g2eFJWRM24hlu+nC39wVEI4s5Ph+YqiIHcugYRJddGrjHocKvfxV3Cyi6XddjFsL
+	 tVNusE7ya2+dqXopLikPu9PlG7OiF0pgI9G6aFS7ER7J6gSJ2tJiUTvkby4ZACfLuoYCJ
+	 8OeTTCTYS/LzKMl7CBHkhnWP8wtrBRAtitJHFDUaq0fwos21PL+f47sxVo0KorwNxfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266981;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=2/jaEdybKeZXN9ia28NDKA3gkxUnag58no4gByhYbx8=;
+	b=ikYh516MvaQCbC8J7qek3RzH11h3TDx80okJ41AO0A4o8/co2PW3nDRMdlBm3XtVIZER
+	 x5crCpfTPGQ4zGc4KZpMGm4pQoNDeNwiiu41Tt2aVOy9rZb3LdM875VnB6TmL11imJklN
+	 zKpvHSh1pVAVZgQvmYD4hlRXcjq+JK6NPXL9LyRx+5hqBb+CwlDTLeQlX31w3/gb/YXBp
+	 g/fN8zP8vuSSTOe9Gbhln2nEs1Rv+9gQMSwm91IkM9Yk5UtYPUpRzTMdzkzQteO6/YSH7
+	 Kw27bVj7o2AAl1eMyfJYduRgYICFd4Lggpwk1TUSm/xJ2H8ZGDO2DW9iajUT05qOZRg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RiJjTZkN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1018B606A33B
-	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 16:27:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA9C606A6A3
+	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 16:49:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DA9C606A6A3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIPVRc+i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FB1E1F01567;
-	Mon, 14 Dec 2026 16:27:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797265653;
-	bh=+ZouWjJFkI/Km/eXOlhQ+RYhZdZ2DIT5iblAYEWsJ4M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mIPVRc+i9XDUU0+jSbx+ALHcjgyFIIqRwDtBfeLVXv9pO64bsmES2n79ijNMQrEV+
-	 fsSvC+fPBZtiiXksZtrgMM7MTU7eoQAeCo0ZuPCG8Y51E4z8wxfl77bAp4HjHoPJcO
-	 QJY2H7WWqIpZ4FZYQ+L37tmuOEryqRvj4ddxaUCF2mE5lmi87SJSCjwifbXpVn3L88
-	 xCE6dAuxX9Bkd5TD0fNP5uLO8Q5agVVMl9UKf+IbH/0icfJbydC/Ky8q4qU2mc8/Ds
-	 ErXRO2laV6Gm0TVIH56h7feMEuPiJr2AEjzdw2HrJ4MMKiTCgGFJ7g+pieCSBtdt35
-	 DKPNbVGb45Dug==
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 8DF7DF40066;
-	Mon, 14 Dec 2026 11:27:32 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Mon, 14 Dec 2026 11:27:32 -0500
-X-ME-Sender: <xms:9BggaytPQkFtkUvnFWD2wIbXalRipN_LwRlW_F9ACAOCsaSIZi0UtQ>
-    <xme:9Bgga8qegNK0ByKN4IEnu4cvFQdnMj1Yf8elIFkRD_GEXocDb24BWG_egLK5CIsdg
-    -DBmv5jIh_SSg3gRaABR2F16tfi5Tt0a7vJbXLqwUu0SgSwjR7W>
-X-ME-Received: <xmr:9BggaxKgD91b07ja-zn88uR0-CViyzA7kENfN9V5M9Q2U7dqB1LRkFttVlKe9VBqw5SWeSGIU7PVLRW0YeF5ZDuH4vgjMyWs>
-X-ME-Proxy-Cause: dmFkZTGR6h/Qm4BK2pRrhO6HxLUxUZqPevct1v8ZD5tQz+DLtVkelNvLCnjFo9IsYb6TuL
-    v2cUjK/nxm79pRissM/JW0JyLrPDVSatA7UykOtq/Xv/83nyv69QAshEdAorXcjyDu3Jbm
-    rmUvm4TPpkgPTE0fjUCph24Bnk/A/lJMrrhqFyEJSgCCdHZDlojEcvkyN0WDA5eBv0r0QQ
-    V8LQF6TaD5W8zPiZdmqjNXH3p/aPkMGwUvonYw7eQM9GP3aHT8Jw0NbXP0fihmMDQVms6E
-    XAtveRVYSeNU1IPK3+TV2TIXMx5DBu9TOxloUoEXQqNS3pY4koBHNI+bcWBENEPIMQ9mI3
-    p067fFqQ7iv4/YAwbNRGygaiQrsAzzp41u2pYxv+Q6eGEArSnJoFQfh9HNY2yKrSi6w49s
-    C+Qgosy+wqdF8xa6Wgt1c+SY91nfk8edTHFpr4v2sKUT3p023m1q4DXPm164OgpqwKISNg
-    arGr1k+GsX+65ZBZWR2Q4JU4HlCUpK/Qz/l6Wcv1CFxwPjbnAJ9l0n6v1YQctGBrLQ8MBp
-    AdnvSAtoGSPjctLZ1h7+ScEaaRvZ0t3psEthDkvQLpWDVgrvb/5IWrdYLuW0H4JkgiZqyo
-    RvgOne1totxa+fWKIRyjixEOh4Hx0FKZMlG++wc0rbQGryWwChOCUqqCyhNw
-X-ME-Proxy: <xmx:9Bgga8uSLfQ1frLWjS3d8fiCq05WpQBdKPBGQc0AlT5u65eEO-UfUg>
-    <xmx:9Bgga-B16Sj5IvsIpsY9-FjH8Xw4z8g2195L4LgtnuJ4c7U-bcOfSw>
-    <xmx:9Bgga07wrlYB6cCmicxUlMYx42ErFnOB0bPteCciY-nN4Qa7GkzMHA>
-    <xmx:9Bgga2D2BYMbeBXRXyfUpOEKj3DBWIlGmOYExQROHHFNvDWsnBEpkQ>
-    <xmx:9Bgga647mQzZLS3OT_-x2_RjAsekJQ-hqYFdMl1L8kl2ot8EuprGRyGy>
-Feedback-ID: i8dbe485b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 11:27:32 -0500 (EST)
-Date: Mon, 14 Dec 2026 08:27:31 -0800
-From: Boqun Feng <boqun@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@kernel.org>, Will Deacon <will@kernel.org>,
-	Waiman Long <longman@redhat.com>, Gary Guo <gary@garyguo.net>,
-	Alice Ryhl <aliceryhl@google.com>, Lyude Paul <lyude@redhat.com>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Miguel Ojeda <ojeda@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-Subject: Re: [GIT PULL] [PATCH 0/3] Rust synchronization changes for v7.5
-Message-ID: <ayAY8zfGu4rcSRyg@tardis.local>
-References: <20261209163059.79810-1-boqun@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RiJjTZkN
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so30982085e9.2
+        for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 08:49:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797266978; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GOQVnCrEhVc428NIhrbu5OYrOnvurDiPyu1+eW14tVgrP0TiHIno0yUltq1JI/yJll
+         e9L9U9QLOCOi4V2AbAqhETc2KZusTuCgLbxg21ioGtpb7bI7P8WXo4XXb7kJS/DzMSxL
+         //2vDMn9nzgSkg9DmiQ/Fns0AYnnZZBOdFNah2WLzZaa1WorHOEXPHVMhL96ee54FNO8
+         1vWoMWJp1G2w9LVciXOESUSe3sx0PNlEhc1dhWUzLBWOjkDq/Ky8dsG7DGOlIyzqtCgl
+         gMXDxzPLUxJ9HOjnEojCatS1DV/xGf2YS/fXVPFuWc3cXU9N9Qa/POT8kUuKYr7K4JOD
+         5qmw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=2/jaEdybKeZXN9ia28NDKA3gkxUnag58no4gByhYbx8=;
+        fh=qeIEpvx9YAjaQw0bNlq+AUz0UhUUJve/h7tRXhBswbU=;
+        b=dk52DTnup0lwjlaf32RGKHb8xQAXIX4zMWPfJ7tYfDnMRUBuZpoLu1MGHNYXSiaP4J
+         3zhXikzfpFVEI7Z8CEoQ0BTMZOK46JBV80bhowKpWLc5/QklmkDwfDr/a1KP3jPoENNO
+         s9Up8esHym2OXBcvYm63LdVKrrGG4yZDjqf7O1WielXSo5NXTmqylthrSVYodUcVAMxl
+         7feswr8ZfipnzdiB7jY57q1/V8BkwPdluhfM2L9OdDlobX9C3v2Pck34CJ3S6QZ6dilj
+         oSWxyL05NDwEZZvS+YR/Bo4Lh4tFDItp0cEIv8qAgDYFvWoEMeMPmacn0Qu1riaPpBwk
+         2Y0g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797266978; x=1797871778; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2/jaEdybKeZXN9ia28NDKA3gkxUnag58no4gByhYbx8=;
+        b=RiJjTZkNH4cMnOdbgMyqA6abLIcPRx7gv76iOlAwhAeeH3G4fJtAz+4RTzDDMymexW
+         u7Wsfsg11p42ogpH1d3uLRRHc7lKh9+mAlF3eWN/pC5AR00yYNsz6xvOtAvMV5HafrI+
+         G/sYtOfVgDc8Q4oP687WUg7IOjw3ZtQ0zP6DScN6sGYQLzU3rgdnz/MUEN/ydfVA8ebV
+         0XCxl/8VY8UKv+Yn/5GN3WZGXOqby3R/hydQd4GuxfNCAurXcqmnqy597yFEJj/Uo+ax
+         e7aWpijsZcve9iaoEmrcYP8H5HH6HQVF+Hfe4j75OXcRAK/30WsbIxm7356Ce4Lvde7s
+         e42Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797266978; x=1797871778;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2/jaEdybKeZXN9ia28NDKA3gkxUnag58no4gByhYbx8=;
+        b=WtGqzqmC/pbFO+U6BhDNd0CEfwxub8Jm5dWTjhUAZ88b9fKaYEYaZDPcvAT1hj9V2J
+         tIaTEx2kqGp5VKTfUmrv5nnfL/s0LXQrISUk7jwyyU+uZ50lfTWFM/LRv9VpcKG599Xn
+         54k0S/cO0adnXsMmASVMPLaEqmg0pSVJ84SMw4qmPRuudmDSrbrx53lwZ3QVQJx7eH6H
+         uzVysR8H+LjODbOlRs2TglM5kJemzLGSQkk5LVzAlIrvL9itBrIluE3nRwrL8PokcX//
+         Kh+OMCahERIbeLby4DtN+YhJpBYg1n24bZOiFgPCegyPGCN7525ru+fdfFJyhP2crkcM
+         in3g==
+X-Forwarded-Encrypted: i=1; AL+hErGvzbEDh96Tgcr/c0/OD90dMccg3jtapDktYMnsGy2fEAuFFP8GWJTc6KdHgilc3kUp9ZY0nTzGJJvcbWhlLQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z89BJEOYjRF8Adhqq0NgignXe2BUMDpCxiKw6ChZElU4PQnedb5
+	1ud118wkQb+8iuWYJCJm9WMFHLtbm29ST3iw38m5j7Nk4NA9o+MuP0FK5+DNRlYY75GFQrt+BfE
+	ubwZKsDuFi+Cs4fnN0j8Cpp6njAwgZ0vJ2DKG5dd0
+X-Gm-Gg: AZFdTZcS6Difatc8IItqHhS0xdoqDXOXvcqOn/Vja2KYb/VFBlmFqUhRL5VALKHC0zz
+	kBhFhphenKkx0fcGkaqFwxPPukLdW/HeBktXEsZ8GmHCKCwSfpaHUlB5Tnq4GDdKu2HzGFLQIPp
+	yG268tCMHjw30GT631TWG1J/zd1PqVUU53hmbbDwU95JKk9+5LUZrGpVequjP5Xh4D2uorMbPBP
+	5hgH/wvgv2qJAt+HnbNZdi0eC5/ksjLZvgm//xvHB3aGS4FqYmCVcfezT6HODnswwqthk8G5hqD
+	tweT889Uc6iJpS3SCV7sXPV0J3XFgKaVqV3oVxVivkUXbbZWS7oJdeZd8EfFJZUUAnAqh4Nml6m
+	xa9H485j0op29+mWj4+yTC0nwVppZV5zbw3eOqfkNnAdQs24JPefGyX3hMACKsZduoaPh4P1Ryx
+	OUmbSatiBk0D/qebXs49geIqcUDlMGQeJ7Wzk=
+X-Received: by 2002:a05:600c:b8d:b0:4bb:aa4f:c01d with SMTP id
+ 5b1f17b1804b1-4bc36816e4amr134470265e9.1.1797266977298; Mon, 14 Dec 2026
+ 08:49:37 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -90,75 +105,122 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209163059.79810-1-boqun@kernel.org>
+References: <20261113-page-volatile-io-v6-0-5603e527c919@kernel.org> <20261113-page-volatile-io-v6-2-5603e527c919@kernel.org>
+In-Reply-To: <20261113-page-volatile-io-v6-2-5603e527c919@kernel.org>
+From: Alice Ryhl <aliceryhl@google.com>
+Date: Mon, 14 Dec 2026 17:49:24 +0100
+X-Gm-Features: Aa3M54ol95TRAldS8qlAEgigigf7MrLjWLegGhCKpJsgIXN6hTPxiOfzNv2xLAA
+Message-ID: <CAH5fLggy1YryUuZV7pvAgLB-D0wHx8-1Zcp55mskr94c0jbFdA@mail.gmail.com>
+Subject: Re: [PATCH v6 2/4] rust: sync: atomic: add memcpy
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Will Deacon <will@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Lyude Paul <lyude@redhat.com>, Abdiel Janulgue <abdiel.janulgue@gmail.com>, 
+	Robin Murphy <robin.murphy@arm.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, linux-mm@kvack.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
+	dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 08:30:56AM -0800, Boqun Feng wrote:
-> Hi Peter,
-> 
-> Please pull the Rust synchronization changes for v7.5 into tip.
-> 
+On Fri, Nov 13, 2026 at 2:15=E2=80=AFPM Andreas Hindborg <a.hindborg@kernel=
+.org> wrote:
+>
+> Add a helper to copy `len` bytes from `src` to `dst` using byte-wise atom=
+ic
+> memory operations. This is the concurrent-safe counterpart of
+> `core::ptr::copy_nonoverlapping()` (the equivalent of standard C's
+> `memcpy()`). Because of the atomicity at byte level, when the copy races
+> with another concurrent atomic access (or when a normal read races with a=
+n
+> atomic read), or with an external access (from DMA or userspace), the
+> behavior of this function is defined: the memory is copied at (at least)
+> byte granularity.
+>
+> The helper is the building block for higher-level copy operations that ne=
+ed
+> to remain defined under racing accesses, such as the `SysMem` I/O backend=
+,
+> which copies to and from memory that may be shared with hardware or user
+> space.
+>
+> The implementation forwards to the kernel's `memcpy()`, which is
+> implemented in a way that byte-wise atomic memory load/store instructions
+> are used.
+>
+> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+> ---
+>  rust/kernel/sync/atomic.rs | 36 ++++++++++++++++++++++++++++++++++++
+>  1 file changed, 36 insertions(+)
+>
+> diff --git a/rust/kernel/sync/atomic.rs b/rust/kernel/sync/atomic.rs
+> index 6d27898add42..d25627fa6557 100644
+> --- a/rust/kernel/sync/atomic.rs
+> +++ b/rust/kernel/sync/atomic.rs
+> @@ -848,3 +848,39 @@ pub unsafe fn cmpxchg<T: AtomicType, Ordering: order=
+ing::Ordering>(
+>      // per LKMM.
+>      unsafe { Atomic::from_ptr(ptr) }.cmpxchg(old, new, o)
+>  }
+> +
+> +/// Copy `len` bytes from `src` to `dst` using byte-wise atomic operatio=
+ns.
+> +///
+> +/// This is the concurrent-safe counterpart of `core::ptr::copy_nonoverl=
+apping()` (the equivalent
+> +/// of standard C's `memcpy()`). Because of the atomicity at byte level,=
+ when racing with another
+> +/// concurrent atomic access (or when a normal read races with an atomic=
+ read), or with an external
+> +/// access (from DMA or userspace), the behavior of this function is def=
+ined: the memory is copied
+> +/// at (at least) byte granularity.
+> +///
+> +/// Implementation note: this is currently implemented by the kernel's `=
+memcpy()`, which is
+> +/// implemented in a way such that byte-wise atomic memory load/store in=
+structions are used.
+> +///
+> +/// # Safety
+> +///
+> +/// Callers must ensure that:
+> +///
+> +/// - `src` is valid for atomic reads for `len` bytes for the duration o=
+f the call.
+> +/// - `dst` is valid for atomic writes for `len` bytes for the duration =
+of the call.
+> +/// - The memory regions `src .. src + len` and `dst .. dst + len` do no=
+t overlap.
+> +#[inline]
+> +pub unsafe fn memcpy(src: *const u8, dst: *mut u8, len: usize) {
+> +    // SAFETY: By the safety requirements of this function, the followin=
+g operation will not:
+> +    //  - Trap.
+> +    //  - Invalidate any reference invariants.
+> +    //  - Race with any operation by the Rust AM, as `bindings::memcpy` =
+is a byte-wise atomic
+> +    //    operation and all operations by the Rust AM to the involved me=
+mory areas use byte-wise
+> +    //    atomic semantics.
+> +    //  - Copy between overlapping regions, which `memcpy()` does not su=
+pport.
+> +    unsafe {
+> +        bindings::memcpy(
+> +            dst.cast::<kernel::ffi::c_void>(),
+> +            src.cast::<kernel::ffi::c_void>(),
+> +            len,
+> +        )
+> +    };
 
-Ping! :)
+It was previously believed that bindings::memcpy is not treated
+specially by LLVM, but it looks like that isn't the case (or if it
+used to be, I don't think it is anymore). Should we ask Rust about
+using the unstable volatile memcpy intrinsic instead?
 
-Regards,
-Boqun
-
-> The following changes since commit 366f9b2ba4bc7087c302c50b39f994962b759ccb:
-> 
->   locking/rwsem: Don't let readers retain the lock past a queued writer (2026-12-08 15:26:19 +0100)
-> 
-> are available in the Git repository at:
-> 
->   git://git.kernel.org/pub/scm/linux/kernel/git/boqun/linux.git tags/rust-sync-7.5
-> 
-> for you to fetch changes up to 1e050a2339f610f3dba0533119cf2207d0a868f2:
-> 
->   rust: sync: Make `GlobalLockedBy::as_ref` unavailable if T is not Sync (2026-12-08 13:49:31 -0800)
-> 
-> ----------------------------------------------------------------
-> Rust synchronization changes for v7.5
-> 
-> * Make `GlobalLockedBy::as_ref` unavailable if T is not Sync.
-> 
-> * Use the new NMI_BITS definition in selftests/bpf.
-> 
-> * Export lock::do_unlocked() as a public API.
-> 
-> ----------------------------------------------------------------
-> 
-> Regards,
-> Boqun
-> 
-> Andreas Hindborg (1):
->       rust: sync: Export lock::do_unlocked()
-> 
-> Boqun Feng (1):
->       selftests/bpf: Use the new NMI_BITS definition
-> 
-> Priya Bala Govindasamy (1):
->       rust: sync: Make `GlobalLockedBy::as_ref` unavailable if T is not Sync
-> 
->  rust/kernel/sync/lock.rs                       | 26 +++++++++++++++++++++++++-
->  rust/kernel/sync/lock/global.rs                |  5 ++++-
->  tools/testing/selftests/bpf/bpf_experimental.h |  7 ++++++-
->  3 files changed, 35 insertions(+), 3 deletions(-)
-> 
-> Andreas Hindborg (1):
->   rust: sync: Export lock::do_unlocked()
-> 
-> Boqun Feng (1):
->   selftests/bpf: Use the new NMI_BITS definition
-> 
-> Priya Bala Govindasamy (1):
->   rust: sync: Make `GlobalLockedBy::as_ref` unavailable if T is not Sync
-> 
->  rust/kernel/sync/lock.rs                      | 26 ++++++++++++++++++-
->  rust/kernel/sync/lock/global.rs               |  5 +++-
->  .../testing/selftests/bpf/bpf_experimental.h  |  7 ++++-
->  3 files changed, 35 insertions(+), 3 deletions(-)
-> 
-> -- 
-> 2.54.0 (Apple Git-157)
-> 
+Alice
