@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797292809;
-	b=eRJcISh0mjcej1/lneAcQrjuQhR2V53MlcWiU+b2HXUaMTIpEUukyl7aSS2IHxbZf+l1
-	 oMwDK7L7DnWHPcQbwZyYJ5l54qFSUeIWHu2CCdduncUrUygfa0xsg4ziMKkbWr33klDdo
-	 G6MQdQAb1bA+emX2gBZE6e2r5rwWxWl4n0U6ugGdz5b3Jj3sHToxNlmiScdBQL9SCBcRP
-	 cpZLflk5ETQz9eOaHSIwZ6EcpNQFOelHoH+UDoakrx3Zjq+KJHZ7DeXf/JgGEV5S/ZSTz
-	 3E5XD96T2NXH+1bJ2C3LRzY23l/k/mhCKFAI/s2631rFUarkPNAO7dydLEd0NkNLWZg==
+	t=1797292810;
+	b=JYXhzcmpRk//30nSI858nVU4eZu1aG+Wff/aPfVgwtfZR3a1HREp9mOksmHgPcQ4yNhr
+	 Jb9sBsr5FpGppDwNdIFdbIf9jOZxUgycO/O3B7BIwti4IgQp+CvTZXWtVay3dA81d7HL0
+	 nRnop1S5rWY/FnOPn3VU2NS4Cw+xDFh1kJqtiBUdICMrOp3cEZ+8Qjfe8HydqiSlGHXni
+	 ULpPUkQtNb0XF03mUKbq4Uo8Vk4rBsmn0uFpyy/xjinC/kdflHxLoRVXRjlh6ZvPwExcE
+	 oRwBarRhz8xuA7fZxAaetKqr1YlN+t0h00CEDfO5BJcFtyXvCspIBJ5lnarKTSW2ezQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292810;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received;
-	bh=IVI3Hlnmj+xUA0HAUYWgQxYJMtQsRyzhNCR62c7CRoI=;
-	b=4tZbiyIzbHMuDO31qWY9J4rnSdBXdb6wxc6Zp2Spvg+7H8nJytjdKrpGmSxdwEBg4+M1
-	 zqoT3pKFlK7aLxAfglaOD2DnrqTrS2mYLOjp/jrsXtAjAcN5zgmI3lK2pkLtM6F9UD1ML
-	 hNY/1PrlO6g8hzfVFKHVjULTHy5fFSC68M8xcQOuVvaV26wv4rCi1koXIhWAUhaehUsKs
-	 5i2vOrtvyq7UtdzYk7oQu+zCF5Xcp8T56DoqZLlKiPYYwSmsYlYSW172ntH3Uo431hQTT
-	 Yb0l0j8ltYCq1HwFuEkmm1Io37Dne2ckIM8Y/BssAJrEgai29WGTg2Lc+wYvv51mzUQ==
+	bh=nhxmwINEwTkxBuSE6XET0uCaXQcPFeMtxPdSFiGOPaw=;
+	b=LKUmPD1qpqTBrtKUWB3u4NN501GjkTm2TVW9F2fj2iJD8IzfPfSQ6x60qRyQFgmXqvJT
+	 dQIMzlN5B0w04G+kcR8lZtLINzUP+kS+QyfbbM7yYt8fRkZ3jgokYMK65ImGvk+whHFWI
+	 gOwuVbJ8wP+I4gbbwKScpqDLYY+h8WQSdZSTg/gYeLN+Isoa/AcDx1sTZniWoTmkLrAAn
+	 pVbaQsMdtQ+QPM6OIq05wbJwr7Z5IaBUcv8gVleyOuXDWPknDyT2sFUM3tkDtkohyX4a1
+	 45vBeweVLC+VrvbA2osu5Un4g3TgmrHDCnsdNRfxzvCd/Zg6ynAleMOHC+VErfIKUAQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=PxAoYIUT;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=TdICdib4;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A7D606A329
-	for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 00:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E84F606A68D
+	for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 00:00:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=PxAoYIUT
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=TdICdib4
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797292809;
-	b=gqZ3FtBd6A47MSWBWTZJMVgVUj0PQjzJa9qrao16UA+mUbgJeBmEOWn41F3WZrehzbN/
-	 aaze8RHY9+iQbg4LkHa3QNO/he+ifLNb4dhcFnq/IcgpMAang0LZ9Lv9T/A1Ew2txPRpp
-	 +QqMTW5MbhH9i0rFZcM2j/5PwhMZb7ZxYwM508CfIXiaCh1mtx4ujGzKXh+cbs6gPxqwg
-	 Oy9OUDKALHkSY5m5+xtfWDxHwJGwEDWJVjEZoXYiR8FLoYF+PjXdt584YuBIZyZclPDOz
-	 f5q2i5/2/WGNJJOUGbmxPJAtsg1PMjNOFcKl/7lSH2xd5rzbcEYKtPRk1I6qTi4Y/jQ==
+	t=1797292810;
+	b=c/cc1SiPZZlcStDW4H5R41ZuLlqVeTtspyQTKy8H8vW3ADGD1EWdKT0x1eV5jMhKZsT+
+	 Lik3jT9eaODrjWakoVaL0pR17v8BSvH6JqPsanN0QTj54k7CXeaesFUVsCR0eE4bhBCo6
+	 JRFo/YRMseW/3YtOa6Uq1WoLUygDBe6m9xddXYbi7hXhMguyRtGq5/shHvZhGIDQPloXi
+	 WYnfX23PC0z3JeyKx63PS0qhSozuslQQXgz2FVMGaolC+CNZFFGEt0QXkW6jqhZ+k8uSa
+	 l5S0FRJykbAuNwE2900cpfE/k+MFNgvg9CAC4FquGNqceuTIW2RNNmvPIoT4Vte+Qjw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797292809;
+	c=relaxed/relaxed; t=1797292810;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
-	bh=IVI3Hlnmj+xUA0HAUYWgQxYJMtQsRyzhNCR62c7CRoI=;
-	b=SBzGtiN62rcY3DzQAYMAjMj9it4+QyXchkBMR4v9IiFVeja1rD1TKBOFmDePJv/xEMVN
-	 Ks7QUvkYfxpyat3WB621WzWEcLj7gNhSXHKx2PUiZtfPHTX/y41UKfF/rj3x8cH0NRmIz
-	 NLOgjICmET+I1OQM6TC5hF0MNanyNuK6Z+SJ67bOU2/rQ8GQrBDwuyr4YdXc2xGgl0WmB
-	 468PiCHm8A8N7AOfrj5yjTy7p53a4GwKjE+pf+4ugLGriCSYCbYVrShPO7V7ClzNOkBMG
-	 cGHrDICB6xFABLmzgjHPeLqU5RYiKirIcIL3cB/CVCbVLvdNsLjNsahlEAdhbD1tG2Q==
+	bh=nhxmwINEwTkxBuSE6XET0uCaXQcPFeMtxPdSFiGOPaw=;
+	b=k3DdVTwUAt51oItXLbMGMGMBe8c8YHFvtpVWr/WygMYNJWjw31HD0cCjDiyj3s+T6EZA
+	 VCr7OWZYdAW1IHgZ09mzfEnVjjzSK+wF6e2RBuNRfIc28/2bVUBIaQlJc7lIbpj97eOb9
+	 6fWJx4tAwmg6sTjgRf8JVmxbf+HKdwV75RV/CNRVhpasrIQEOxNb2J0LnsdIo7KGYSz2F
+	 wAoCEgSVH2sRsxaE+4JQaiGvFRBjeE0E2TxIDyn2b6gxICT0AUDeezah8Q/nrCctS6qrK
+	 gSrh0OAPAIQC7bx8pSCdtn84TOXQ7mOVJk2ut3Ex9j3uYK0GaG25sJ1VQX86n/0+kpQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 32E8A1F01569;
+	by smtp.kernel.org (Postfix) with ESMTPS id 6205D1F0156A;
 	Tue, 15 Dec 2026 00:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1797292809; bh=IVI3Hlnmj+xUA0HAUYWgQxYJMtQsRyzhNCR62c7CRoI=;
+	t=1797292810; bh=nhxmwINEwTkxBuSE6XET0uCaXQcPFeMtxPdSFiGOPaw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=PxAoYIUT7s8DUCxf4yQboYOC9a78RP9cNZl+ezZQNMbrlPs04AEKxCeALk6V9igck
-	 5EARtPhh4t7S6cUTt8gfBXQlC0ndLZAMhwRT24BfV80ey3f8y4lAI4WJDAGMpFDp+7
-	 WkEaTvAr3VFXtWud9ObbiUhlyxu10jBxraTnldo8=
+	b=TdICdib4I1GQ+7rLGqp1DesNz5nLOe7HLburwX5s4JOZwWGqyCc+UKVkgPDK6QGiE
+	 iAoSaVuDFyTWoV0wYHy42QzIbbe1GKGaww6iSkJ2n3olPT1ADdXUrd0xrSNA0zImxY
+	 AHLfyPi5gXfsw019iabqQuHKFn8bm8JU3WP0Jx5A=
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A6A2953E1A;
-	Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 12EFB53E22;
+	Tue, 15 Dec 2026 00:00:06 +0000 (UTC)
 From: Alvin Sun <alvin.sun@linux.dev>
-Date: Tue, 15 Dec 2026 07:47:48 +0800
-Subject: [PATCH v8 5/9] drm/tyr: add VA layouts for the MCU VM and user VMs
+Date: Tue, 15 Dec 2026 07:47:50 +0800
+Subject: [PATCH v8 7/9] drm/tyr: honor the WB_MMAP BO flag
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -79,7 +79,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-tyr-ioctls-v8-5-d37cfdea70e6@linux.dev>
+Message-Id: <20261215-tyr-ioctls-v8-7-d37cfdea70e6@linux.dev>
 References: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
 In-Reply-To: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -98,319 +98,61 @@ Cc: Sami Tolvanen <samitolvanen@google.com>, rust-for-linux@vger.kernel.org,
  dri-devel@lists.freedesktop.org, Ke Sun <sunke@kylinos.cn>, 
  Alvin Sun <alvin.sun@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292802; l=10729;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292803; l=1528;
  i=alvin.sun@linux.dev; s=20260317; h=from:subject:message-id;
- bh=SYlVac5xGoFGb/SAOyBYZ0LR/1F0F9vuxHTY+X5xgt8=;
- b=dbWiDkFpxtmLAZSgAxMUsPLW2ntwxL9ebS9r19icT76DMiF5xo9knOMMIUwi9J8NrQh1OK1o+
- c9s7/g+323yA9cUzvZl/QJ8DOh/JtNuL8ZrVaT2krkxRokm33ashOys
+ bh=KFWi6UFvFTvg8boV+bPQZMec85rbLI2ZO2Xd1E8L8oI=;
+ b=WSb0zUrGk8XzLSqhMRb3AcWbsJ0n9awA18QN0RS87UbCfYas6cvf4BWcSyTQiHKu63Ms1vsoa
+ pE3bCF3MpQfCMogwM0LiRIWXX80oMjjk1gFskdkjbsVSfKMd0KqfQK+
 X-Developer-Key: i=alvin.sun@linux.dev; a=ed25519;
  pk=CHcwQp8GSoj25V/L1ZWNSQjWp9eSIb0s9LKr0Nm3WuE=
 X-Endpoint-Received: by B4 Relay for alvin.sun@linux.dev/20260317 with
  auth_id=684
 
-Vm::new() creates a VM that spans the whole GPU address range,
-0..1 << va_bits. Its only caller creates the MCU VM.
+Tyr maps every BO write-combine, which only helps sequential
+writes; reads and non-sequential writes are slow. Honor
+DRM_PANTHOR_BO_WB_MMAP so userspace can choose write-back caching
+for CPU-heavy buffers, as Panthor does.
 
-User VMs, which VM_CREATE adds later in this series, cannot use that
-range as is, because the uAPI splits a user VM in two. User space gets
-the lower part, and the kernel keeps the rest for objects it maps into
-the VM. The MCU VM does not need the whole range either, since firmware
-sections are mapped at 32-bit addresses and Panthor creates this VM
-with a 4 GiB range.
-
-Add VmLayout, which holds the full range of a VM and its user part, and
-replace Vm::new() with two constructors:
-
-- Vm::new_for_fw() covers 0..4G and has no user part.
-- Vm::new_for_user() covers the whole GPU range and splits it with
-  VmLayout::compute().
-
-The split follows panthor_vm_create_check_args() and leaves the kernel
-at least 256 MiB.
+Userspace is responsible for cache maintenance of WB_MMAP mappings.
 
 Signed-off-by: Alvin Sun <alvin.sun@linux.dev>
-Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
 ---
- drivers/gpu/drm/tyr/fw.rs |   3 +-
- drivers/gpu/drm/tyr/vm.rs | 167 +++++++++++++++++++++++++++++++++++++++++-----
- 2 files changed, 153 insertions(+), 17 deletions(-)
+ drivers/gpu/drm/tyr/gem.rs | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/tyr/fw.rs b/drivers/gpu/drm/tyr/fw.rs
-index 19607c50d5953..f069af75c8c00 100644
---- a/drivers/gpu/drm/tyr/fw.rs
-+++ b/drivers/gpu/drm/tyr/fw.rs
-@@ -51,7 +51,6 @@
-         KernelBoVaAlloc, //
-     },
-     gpu::GpuInfo,
--
-     mmu::Mmu,
-     regs::{
-         gpu_control::{
-@@ -230,7 +229,7 @@ pub(crate) fn new<'a, 'res>(
-     ) -> impl PinInit<Self, Error> + use<'a, 'mmu, 'res> {
-         try_pin_init!(Self {
-             iomem,
--            vm <- Vm::new(dev, ddev, mmu, gpu_info),
-+            vm <- Vm::new_for_fw(dev, ddev, mmu, gpu_info),
-             sections: {
-                 let vm = vm.get_ref();
-                 vm.activate()?;
-diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
-index 81fad916241e0..b28868627646e 100644
---- a/drivers/gpu/drm/tyr/vm.rs
-+++ b/drivers/gpu/drm/tyr/vm.rs
-@@ -8,6 +8,7 @@
- //! mapped into hardware address space (AS) slots for GPU execution.
+diff --git a/drivers/gpu/drm/tyr/gem.rs b/drivers/gpu/drm/tyr/gem.rs
+index a4ee354cf3945..a89dd85fbc266 100644
+--- a/drivers/gpu/drm/tyr/gem.rs
++++ b/drivers/gpu/drm/tyr/gem.rs
+@@ -19,6 +19,7 @@
+     page::PAGE_SIZE,
+     prelude::*,
+     sync::aref::ARef, //
++    uapi,             //
+ };
  
- use core::marker::PhantomData;
-+use core::num::NonZeroU64;
- use core::ops::Range;
+ use crate::{
+@@ -69,6 +70,11 @@ fn create_imported(_dev: &TyrDrmDevice, _size: usize) -> impl PinInit<Self, Erro
+ /// Type alias for Tyr GEM buffer objects.
+ pub(crate) type Bo = gem::shmem::Object<BoData>;
  
- use kernel::{
-@@ -49,7 +50,10 @@
-         Alignable,
-         Alignment, //
-     },
--    sizes::SizeConstants,
-+    sizes::{
-+        LargeSizeConstants,
-+        SizeConstants, //
-+    },
-     sync::{
-         aref::ARef,
-         Arc,
-@@ -181,6 +185,90 @@ fn try_from(value: u32) -> Result<Self, Self::Error> {
-     }
- }
- 
-+/// User VA size request for a user VM.
-+pub(crate) enum UserVaRequest {
-+    /// Split based on `task_size()` and the GPU VA range.
-+    Auto,
-+    /// Caller-specified size; construction guarantees `> 0`.
-+    Fixed(NonZeroU64),
++/// Returns whether a BO should be mapped write-combine.
++pub(crate) fn should_map_wc(flags: u32) -> bool {
++    flags & uapi::drm_panthor_bo_flags_DRM_PANTHOR_BO_WB_MMAP == 0
 +}
 +
-+impl UserVaRequest {
-+    /// UAPI boundary normalization: `0` -> [`Auto`](Self::Auto).
-+    #[expect(dead_code)]
-+    pub(crate) fn from_uapi(v: u64) -> Self {
-+        match NonZeroU64::new(v) {
-+            Some(size) => Self::Fixed(size),
-+            None => Self::Auto,
-+        }
-+    }
-+}
-+
-+/// Final user/kernel VA layout for a VM.
-+pub(crate) struct VmLayout {
-+    /// Full GPU VA range covered by this VM.
-+    pub(crate) full: Range<u64>,
-+    /// User-accessible VA range. Empty for MCU VMs.
-+    pub(crate) user: Range<u64>,
-+}
-+
-+impl VmLayout {
-+    /// Kernel VA range, reserved for future kernel object allocation.
-+    #[expect(dead_code)]
-+    pub(crate) fn kernel(&self) -> Range<u64> {
-+        self.user.end..self.full.end
-+    }
-+
-+    /// Compute a user/kernel split for a user VM from the full GPU VA range and
-+    /// a user request.
-+    pub(crate) fn compute(full: Range<u64>, req: UserVaRequest) -> Result<Self> {
-+        // Minimum VA space reserved for kernel objects (heaps, ring buffers, ...).
-+        const MIN_KERNEL_VA: u64 = u64::SZ_256M;
-+
-+        if full.end <= MIN_KERNEL_VA {
-+            return Err(EINVAL);
-+        }
-+
-+        let user_max = full.end - MIN_KERNEL_VA;
-+
-+        let user_end = match req {
-+            UserVaRequest::Fixed(v) => {
-+                let user_size = v.get();
-+                if user_size > user_max {
-+                    return Err(EINVAL);
-+                }
-+                user_size
-+            }
-+            UserVaRequest::Auto => {
-+                let task_size = u64::from_safe_cast(current!().task_size());
-+                let candidate = if task_size < full.end {
-+                    task_size
-+                } else {
-+                    // If the range exceeds 4G, split it in two so CPU and
-+                    // GPU share the same addresses (SVM).
-+                    if full.end > u64::SZ_4G {
-+                        full.end / 2
-+                    } else {
-+                        user_max
-+                    }
-+                };
-+                candidate.min(user_max)
-+            }
-+        };
-+
-+        let delta = full.end - user_end;
-+        // Pick a kernel VA range that's a power of two, to have a clear split.
-+        let kernel_va_range = 1u64 << delta.ilog2();
-+        let kernel_va_start = full.end - kernel_va_range;
-+        let full_start = full.start;
-+
-+        Ok(Self {
-+            full,
-+            user: full_start..kernel_va_start,
-+        })
-+    }
-+}
-+
- /// Arguments for a virtual memory map operation.
- struct VmMapArgs<'res> {
-     /// Access permissions and caching behavior for the mapping.
-@@ -437,21 +525,68 @@ pub(crate) struct Vm<'a, 'res> {
-     /// Non-core part of the GPUVM. Can be used for stuff that doesn't modify the
-     /// internal mapping tree, like GpuVm::obtain()
-     gpuvm: ARef<GpuVm<GpuVmData<'res>>>,
--    /// VA range for this VM.
--    va_range: Range<u64>,
-+    /// VA layout for this VM.
-+    pub(crate) layout: VmLayout,
- }
- 
- impl<'a, 'res> Vm<'a, 'res> {
--    /// Creates a new GPU virtual address space.
-+    /// Creates the MCU/firmware VM.
-     ///
--    /// The VM is initialized with a page table configured according to the GPU's
--    /// address translation capabilities and registered with the GPUVM framework.
--    pub(crate) fn new<'b>(
-+    /// The MCU VM is entirely kernel-managed: it has no user-accessible range.
-+    pub(crate) fn new_for_fw<'b>(
-         dev: &'res Device<Bound>,
-         ddev: &'b TyrDrmDevice,
-         mmu: &'a Mmu<'res>,
-         gpu_info: &'b GpuInfo,
-     ) -> impl PinInit<Self, Error> + 'b
-+    where
-+        'a: 'b,
-+    {
-+        // As in panthor: the CSF MCU is a Cortex-M7 and can only address 4G.
-+        let layout = VmLayout {
-+            full: 0..u64::SZ_4G,
-+            user: 0..0u64,
-+        };
-+        Self::new_internal(dev, ddev, mmu, gpu_info, layout)
-+    }
-+
-+    /// Creates a user VM, splitting the GPU VA range per `user_va`.
-+    #[expect(dead_code)]
-+    pub(crate) fn new_for_user<'b>(
-+        dev: &'res Device<Bound>,
-+        ddev: &'b TyrDrmDevice,
-+        mmu: &'a Mmu<'res>,
-+        gpu_info: &'b GpuInfo,
-+        user_va: UserVaRequest,
-+    ) -> impl PinInit<Self, Error> + 'b
-+    where
-+        'a: 'b,
-+    {
-+        pin_init::pin_init_scope(move || {
-+            let mmu_features = MMU_FEATURES::from_raw(gpu_info.mmu_features);
-+            let va_bits = mmu_features.va_bits().get();
-+            let range = 0..(1u64 << va_bits);
-+
-+            let layout = VmLayout::compute(range.clone(), user_va).inspect_err(|_| {
-+                dev_dbg!(
-+                    dev,
-+                    "Failed to split GPU VA range {:#x}..{:#x} into user and kernel regions\n",
-+                    range.start,
-+                    range.end
-+                );
-+            })?;
-+            Ok(Self::new_internal(dev, ddev, mmu, gpu_info, layout))
-+        })
-+    }
-+
-+    /// Initializes a VM with the given layout.
-+    fn new_internal<'b>(
-+        dev: &'res Device<Bound>,
-+        ddev: &'b TyrDrmDevice,
-+        mmu: &'a Mmu<'res>,
-+        gpu_info: &'b GpuInfo,
-+        layout: VmLayout,
-+    ) -> impl PinInit<Self, Error> + 'b
-     where
-         'a: 'b,
-     {
-@@ -460,7 +595,6 @@ pub(crate) fn new<'b>(
-             let va_bits = mmu_features.va_bits().get();
-             let pa_bits = mmu_features.pa_bits().get();
- 
--            let range = 0..(1u64 << va_bits);
-             let reserve_range = 0..0u64;
- 
-             // dummy_obj is used to initialize the GPUVM tree.
-@@ -472,7 +606,7 @@ pub(crate) fn new<'b>(
-                 c"Tyr::GpuVm",
-                 ddev,
-                 &*dummy_obj,
--                range.clone(),
-+                layout.full.clone(),
-                 reserve_range,
-                 GpuVmData::<'res> {
-                     pt_out_of_sync: 0..0,
-@@ -492,7 +626,7 @@ pub(crate) fn new<'b>(
-                 mmu,
-                 gpuvm,
-                 gpuvm_unique <- new_mutex!(gpuvm_unique),
--                va_range: range,
-+                layout,
-             }))
-         })
-     }
-@@ -523,7 +657,10 @@ pub(crate) fn kill(&self) {
-         // TODO: Turn the VM into a state where it can't be used.
-         let _ = self.deactivate();
-         let _ = self
--            .unmap_range(self.va_range.start, self.va_range.end - self.va_range.start)
-+            .unmap_range(
-+                self.layout.full.start,
-+                self.layout.full.end - self.layout.full.start,
-+            )
-             .inspect_err(|e| {
-                 dev_err!(self.dev, "Failed to unmap range during deactivate: {:?}", e);
-             });
-@@ -660,14 +797,14 @@ pub(crate) fn unmap_range(&self, va: u64, size: u64) -> Result {
- 
-         let end = va.checked_add(size).ok_or(EINVAL)?;
- 
--        if va < self.va_range.start || end > self.va_range.end {
-+        if va < self.layout.full.start || end > self.layout.full.end {
-             dev_err!(
-                 self.dev,
-                 "Unmap range {:#x}..{:#x} exceeds VM range {:#x}..{:#x}",
-                 va,
-                 end,
--                self.va_range.start,
--                self.va_range.end
-+                self.layout.full.start,
-+                self.layout.full.end
-             );
-             return Err(EINVAL);
-         }
-@@ -677,7 +814,7 @@ pub(crate) fn unmap_range(&self, va: u64, size: u64) -> Result {
-             region: va..end,
-         };
- 
--        let full_vm = va == self.va_range.start && end == self.va_range.end;
-+        let full_vm = va == self.layout.full.start && end == self.layout.full.end;
- 
-         let mut resources = VmOpResources {
-             preallocated_gpuvas: if full_vm {
+ /// Create a new GEM buffer object.
+ #[expect(dead_code)]
+ pub(crate) fn new_object(
+@@ -87,7 +93,7 @@ pub(crate) fn new_object(
+         ddev,
+         aligned_size,
+         shmem::ObjectConfig {
+-            map_wc: true,
++            map_wc: should_map_wc(flags),
+             parent_resv_obj: None,
+         },
+         BoCreateArgs { flags },
 
 -- 
 2.43.0
