@@ -1,94 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267276;
-	b=V0fYt9+sFcj1gZQOosojiF8bR1hhHFMcix10ahtg5lN6QTXEftsxb6guEjM+XQSERgoC
-	 dfNl7KpiDPqW5tLK8n+z1NboyNlYNtoTKhx4Mt9eQuZwhQW0QVOcdyA9TdeKzGJXekL70
-	 PwjcgzzHvLVtxGXZdllo/bw0ZQV3l3eGjeA2pU8teJ8yuy3u9jfHLkuZ5yW0aOKGGUviJ
-	 jl9UqUxN0GO92sY6MZccUGeI+4HdU0BIF8Gyk8kVGTKv2F4uk0bqBj0fFrWfb07vGRx0P
-	 cUY9upxytLQq/RIaJamJMDpcWywsznK9BcPDfh1SxdT6vnpimGgrGbR59J/GdV9E5lQ==
+	t=1797267780;
+	b=BCCqlx0qg2O3fIdEb4saNXusPmGMmsTmYJ77lw1BnpScH5vzpu8JWfH9iUnUXmvEt5EH
+	 DuGmtPTjNehqCmc1zkGO4pFo66NExfxp/rT7siqI51f9pHvYKV+9MrWgSI4Tf02gMFU0Z
+	 Ct8Lo5N/6XPIT1k0pe0FKIKDHTY6jVKwO8xH7s2xRKTcY+g0kazDbMSaCNnsh3t/4tOQK
+	 D43ppt7gzVSe6Y5ZKovY6wg9p3xJXM1l6S/8czZQw6nnugKAZHuFz8EbGyuAu/bgxW5h5
+	 z7CxlO/4iP9SmP+HhL3y1s+lY+qhdnBKFwi+rbMjWW7Qc3Zr1Nt2UgrYR9VOiVtS9Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267276;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HDQZ2o3Bx2RAqf/KMixmS4zFzOHYOubMsy6aRO0skVI=;
-	b=Zratqscadp3Z+seXfoRUWeAXeUew/1MG7xs6gt/pyrLuuQFKUpODfZ7tZNE2x/nVTg3k
-	 aL6i3H3zO+447Hvug0LG4hUFeWME6WPlQlzvaUnFOPvRt9pn43MhvUjNkKLxtOfEvA2a2
-	 EeDEG5vju0JemcyNYWArHl/8PkBzbU+i1eivLX4v9A5nvAst9dYqt96rwapC9cMZejiu3
-	 /tmKlV5u9QJ6KDFVeRvMYpGWGHhuu+6BXMFzb9PTNoTcNEzHoxModyjd7flQGULByf4Yf
-	 6LTtcVgvUpiSDD4RROROJkT+eASJNWVR9wTvjp+XlUGuM1DXzOJu9iety0feaOOOPbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267780;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=itJzevNL2ZczJEOBcm2BXOzL1i0UDf99iMLV4dkorfA=;
+	b=n8xotP9Kf9J2ag0KXxhM9104JdxM9epjOiD5cgeLjcs9u/87VildlYa0iGqPsRgjfN9u
+	 8y3GUx6SvGkqjAXwsCgV253f4gt3bBZ6K28IWmgj14j5eO1pxUSrzKWjRWeRBNq1lZqZy
+	 gimB6X4tg5LNZs22h+7673hfzG0A5n0rXgqekdmpXV5sZiASv0+xbL8iXML2W1IOyMIp8
+	 BB9jenHty2b9cSspHpqbAJ885ENK/VuNImKl1rNv/EBJde11opLqgph6DSx9UT3gwcCbj
+	 /cvJ6NFxGH+PIynORBgB9s3bXDFumw+1TknDR1xHrsS1mCLuvY/afZ3KG+ic2N4kelQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II+zJywm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2996A606A31D;
-	Mon, 14 Dec 2026 16:54:35 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=EJ0dr9q+;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70152606A33F
+	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 17:03:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70152606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II+zJywm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828A01F01566;
-	Mon, 14 Dec 2026 16:54:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267275;
-	bh=HDQZ2o3Bx2RAqf/KMixmS4zFzOHYOubMsy6aRO0skVI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=II+zJywm+uHp3De903WlqcFSnzVSSXuKSTXqv8T+z27eBH/+wIVaKebtp7b9oJsl2
-	 Zn02h1XgishT47zz2xHchDkNqmsdBCRo3SiQR5aMDU52erP9GjlVfwVzoqe4GZo+qy
-	 fV0VseEP+skKWL9fgQDj6NQS/AICU+k6r04Fwc4mVHfdsUH+BfZ2ZAYSfa4rAQ36pY
-	 HeUF2VT/Hni/CB09xYuP0QOgNr6VSSqabGkShi6RA31pP092c1Q1hUdvkEwKhRBVP7
-	 LsGUUI8s1kfrUZkmasswhb02oYqwQF2ufbVjOHcCQ36EfaQ/xguIaDX0+tfWtbDucO
-	 q9pYDUP4VEOpg==
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfauth.phl.internal (Postfix) with ESMTP id BEF70F40068;
-	Mon, 14 Dec 2026 11:54:34 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 11:54:34 -0500
-X-ME-Sender: <xms:Sh8gaytqPgTTF_JbKgnsAATfWnMEAoYbzZl124cBSiKE8A2Y9nkC0Q>
-    <xme:Sh8ga_aMkA_We1nbZAFNWAz-wO66gWfJKQoRbUWHSdnauhOVYXeicfaieJIr1tE1B
-    Yr3TU1UbCvziAIse6fb3UJoWuorDXVvfXX09GCkucmWQbxc-FoKr88>
-X-ME-Received: <xmr:Sh8ga08Sn9ujy0id4xo664N_ajKGW-XG9v_PN4XIXcArxDZk3W1k-mVijR2n3jw37P65UoR9hJYYH3fAZFJSgHd0oqpOq6nt>
-X-ME-Proxy-Cause: dmFkZTE+fqRUuftwQdT723OdBB5aLbsBzDjHxSqGk8sNqg1XrZdM4+nZnXAu+czlkobwEc
-    hR+q4SxbxGFJQW2kAuiImg6Bj5X8w0OrDW5mHAA9Mqw0xwraUxAxHLVXCMwSK9KSOPBCaB
-    VaZHNyU8MBfpVPc9ZxEpKk26dzzDLL2NSUXeeUcomIaB0GTY1/uAaO48PcWvNo0TnCQnZJ
-    1Z8BKyM5ixjKAWlzb9p4uadYpZjFS1geM5ULXnyZKktOj9KIHn2zYHlo/eZaJR05HuszBu
-    gf67rUP42Tapo5S+T8v1uhUmIAYO6qeKYBKQ3/P2NIVCQW6nGS9/ohjaWCCyRYrFXX2sXS
-    bnMg57eynhJLVEVQpuUvxF72wj7PEJEY4c0up7b84WnF0Swwc9N0UFDKb9xTZs/mASRkoL
-    X2wf572bYQ05TRjHt/K+OQqF78mY421UC6tVSMfy/dX1DjYV8W+TEdUyy2WT6504GbajED
-    zdhSrEYpnBmSmzVRsLC+L4yG/AVU6Bks1Rez3g72ZYmUQZu3LWX+xc41ERFeWI7tzRS+Z7
-    gHTXu9Ah0DRcaKOr+onKMspVABVcYj4H9m0EU+nCqv3OIY2ZciquIigrDZZUaH7en/E40X
-    VmUke6PesPF5zQBDkQG44IHzdNC0TSOKo81iKhakAuHruniSoiZz8jVavVWw
-X-ME-Proxy: <xmx:Sh8gazoj5eSIF5SZYJFhXZWr-K6p1DJYBTk5AwZbWIC6y4JaCSVluQ>
-    <xmx:Sh8ga_FtncoNvpBVlptBErCID5TtC1i0och-x5yr28GA5XW-otGVfg>
-    <xmx:Sh8ga7mNsDJGqSvWNgZSQF-fgGk6XJ3fLxXOlZ6tF_HIgGuA_18M1Q>
-    <xmx:Sh8gaz-Ca2MzE-SR9sNiI8COxqcm7Auq8pIoTMLes9AqBSlvgq9uDg>
-    <xmx:Sh8ga0nmsBzf-AaZTtE199kNdBEqgA9DpqTGT9BdOWrvXMtryzA8Ma49>
-Feedback-ID: i8dbe485b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 11:54:34 -0500 (EST)
-Date: Mon, 14 Dec 2026 08:54:33 -0800
-From: Boqun Feng <boqun@kernel.org>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Gary Guo <gary@garyguo.net>, Lyude Paul <lyude@redhat.com>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Wedson Almeida Filho <walmeida@microsoft.com>,
-	Martin Rodriguez Reboredo <yakoyoku@gmail.com>,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] rust: sync: condvar: call finish_wait() before relocking
-Message-ID: <ayAfScldC2BpU4qS@tardis.local>
-References: <20261126-condvar-finish-wait-v1-1-296b5a05045b@google.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=EJ0dr9q+
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 035FF1476;
+	Mon, 14 Dec 2026 09:02:57 -0800 (PST)
+Received: from [10.57.34.193] (unknown [10.57.34.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A86783F628;
+	Mon, 14 Dec 2026 09:02:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797267779; bh=HN0Y8y3eg23rkvxDt9yRHKeI6vfSAlQGiX3nzYvsiSs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=EJ0dr9q+igRYXiHpBNvCxFJ5NgUISj+/OFF8+9VijGCZ29bkrXtBs8+qO5mt9zKZr
+	 UQLP+xrCm33cogUBXccBbAuS+HqWl4Z6P/8SPSzLPWCvflTv092Et3+Aw5Nq0nhjGp
+	 wr9egm6TF6XCQW2kvwlwv7B64405CXl6kToa3A2c=
+Message-ID: <2e110cd8-5622-4472-8218-df8dce6316b8@arm.com>
+Date: Mon, 14 Dec 2026 17:02:53 +0000
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -98,202 +53,197 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-condvar-finish-wait-v1-1-296b5a05045b@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/4] drm/shmem: Add a drm_gem_shmem_sync() helper
+To: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Faith Ekstrand <faith.ekstrand@collabora.com>,
+ Boris Brezillon <boris.brezillon@collabora.com>,
+ Rob Herring <robh@kernel.org>, =?UTF-8?Q?Adri=C3=A1n_Larumbe?=
+ <adrian.larumbe@collabora.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Alice Ryhl <aliceryhl@google.com>
+Cc: kernel-dev@igalia.com, dri-devel@lists.freedesktop.org,
+ rust-for-linux@vger.kernel.org
+References: <20261122-pan-drop-dma-buf-hooks-v2-0-2ed42dce9db6@igalia.com>
+ <20261122-pan-drop-dma-buf-hooks-v2-1-2ed42dce9db6@igalia.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261122-pan-drop-dma-buf-hooks-v2-1-2ed42dce9db6@igalia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 12:32:00PM +0000, Alice Ryhl wrote:
-> When schedule_timeout() returns due to a signal or timeout, you must
-> invoke finish_wait() right away, before invoking any potentially
-> sleeping operations.
+On 22/11/2026 22:14, Maíra Canal wrote:
+> From: Faith Ekstrand <faith.ekstrand@collabora.com>
 > 
-> However, the CondVar will currently relock the lock before invoking
-> finish_wait(), which may sleep in mutex_lock() while the wait queue
-> entry is still queued. For exclusive waiters, a concurrent notify_one()
-> or notify_sync() can then match the task in TASK_UNINTERRUPTIBLE and
-> lose the wakeup for other waiters.
+> This enables syncing mapped GEM objects between the CPU and GPU via calls
+> to dma_sync_*().  It's a bit annoying as it requires walking the sg_table
+> so it's best if every driver doesn't hand-roll it.
 > 
-> For non-exclusive waiters or notify_all(), keeping the wait entry queued
-> across relock does not lose wakeups, but it can still cause a spurious
-> wakeup inside mutex_lock() and nests wq_head->lock under the guard's
-> lock.
-> 
-> Thus, have the callback invoke finish_wait() at an appropriate time
-> instead of letting WaitQueue::wait_once*() do it. A token is used to
-> enforce that this method is called.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 19096bce8157 ("rust: sync: introduce `CondVar`")
-> Fixes: 4afe54ecfe50 ("rust: sync: convert CondVar and PollCondVar to use WaitQueue")
+> Signed-off-by: Faith Ekstrand <faith.ekstrand@collabora.com>
+> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+> [mcanal: rebased on top of drm-misc-next, fixed kernel-doc nits, added a
+> resv lock across the sgt walk, and skip unbacked/purged BOs]
+> Signed-off-by: Maíra Canal <mcanal@igalia.com>
 
-We certainly need to fix the issue, hence
+Reviewed-by: Steven Price <steven.price@arm.com>
 
-Acked-by: Boqun Feng <boqun@kernel.org>
-
-However, I have some comments around the WaitFinish design/doc, please
-see below..
-
-> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 > ---
->  rust/kernel/sync/condvar.rs | 19 ++++++++++++-------
->  rust/kernel/sync/wait.rs    | 44 +++++++++++++++++++++++++++++++++++++-------
->  2 files changed, 49 insertions(+), 14 deletions(-)
+>  drivers/gpu/drm/drm_gem_shmem_helper.c | 108 +++++++++++++++++++++++++++++++++
+>  include/drm/drm_gem_shmem_helper.h     |  17 ++++++
+>  2 files changed, 125 insertions(+)
 > 
-> diff --git a/rust/kernel/sync/condvar.rs b/rust/kernel/sync/condvar.rs
-> index 89f1a31afb89..d1f9b8d78680 100644
-> --- a/rust/kernel/sync/condvar.rs
-> +++ b/rust/kernel/sync/condvar.rs
-> @@ -109,8 +109,11 @@ fn wait_internal<T: ?Sized, B: Backend>(
->          guard: &mut Guard<'_, T, B>,
->          timeout: Delta<Jiffy>,
->      ) -> Delta<Jiffy> {
-> -        self.wq.wait_once_exclusive(wait_state, || {
-> -            guard.do_unlocked(|| task::schedule_timeout(timeout))
-> +        self.wq.wait_once_exclusive(wait_state, |finish| {
-> +            guard.do_unlocked(|| {
-> +                let ret = task::schedule_timeout(timeout);
-> +                (ret, finish.finish_wait())
-> +            })
->          })
->      }
->  
-> @@ -180,11 +183,13 @@ pub fn wait_interruptible_freezable_nonexclusive<T: ?Sized, B: Backend>(
->          &self,
->          guard: &mut Guard<'_, T, B>,
->      ) -> bool {
-> -        self.wq.wait_once(TASK_INTERRUPTIBLE | TASK_FREEZABLE, || {
-> -            guard.do_unlocked(|| {
-> -                task::schedule_timeout(Delta::from_jiffies(task::MAX_SCHEDULE_TIMEOUT))
-> -            })
-> -        });
-> +        self.wq
-> +            .wait_once(TASK_INTERRUPTIBLE | TASK_FREEZABLE, |finish| {
-> +                guard.do_unlocked(|| {
-> +                    task::schedule_timeout(Delta::from_jiffies(task::MAX_SCHEDULE_TIMEOUT));
-> +                    ((), finish.finish_wait())
-> +                })
-> +            });
->          crate::current!().signal_pending()
->      }
->  
-> diff --git a/rust/kernel/sync/wait.rs b/rust/kernel/sync/wait.rs
-> index 399760e475cc..f378f0b0f110 100644
-> --- a/rust/kernel/sync/wait.rs
-> +++ b/rust/kernel/sync/wait.rs
-> @@ -18,6 +18,7 @@
->  };
->  
->  use core::{
-> +    marker::PhantomData,
->      pin::Pin,
->      ptr, //
->  };
-> @@ -228,27 +229,33 @@ fn wait_event_timeout_internal<F: FnMut() -> bool>(
->  
->      /// Performs a single non-exclusive prepare-to-wait / finish-wait cycle, calling `schedule_fn`
->      /// in between. Non-exclusive waiters are all woken by [`wake_up()`](Self::wake_up).
-> +    ///
-> +    /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
-> +    /// before returning (e.g. before reacquiring a lock).
-
-I think we should be more accurate about when finish_wait() because of
-its subtlety, we want to make sure 1) it must be called before return,
-and 2) it must be called before the `schedule_fn` doing any thing that
-might be blocked (i.e. we need to restore to RUNNABLE before we go to
-the block path).
-
-I also tried myself a bit to see if I can come up with any type-checking
-solution to capture this "must be called before blocking" requirement,
-but no joy. So I think we can ship with the current design and improved
-documentation, but we might have a choice to rework it a bit in the
-future.
-
-Thoughts?
-
-Regards,
-Boqun
-
->      #[inline]
->      pub(super) fn wait_once<F, R>(&self, wait_state: c_int, schedule_fn: F) -> R
->      where
-> -        F: FnOnce() -> R,
-> +        F: for<'a> FnOnce(WaitFinish<'a>) -> (R, WaitFinishCalled<'a>),
->      {
->          self.wait_once_internal(wait_state, false, schedule_fn)
->      }
->  
->      /// Performs a single exclusive prepare-to-wait / finish-wait cycle, calling `schedule_fn`
->      /// in between.
-> +    ///
-> +    /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
-> +    /// before returning (e.g. before reacquiring a lock).
->      #[inline]
->      pub(super) fn wait_once_exclusive<F, R>(&self, wait_state: c_int, schedule_fn: F) -> R
->      where
-> -        F: FnOnce() -> R,
-> +        F: for<'a> FnOnce(WaitFinish<'a>) -> (R, WaitFinishCalled<'a>),
->      {
->          self.wait_once_internal(wait_state, true, schedule_fn)
->      }
->  
->      fn wait_once_internal<F, R>(&self, wait_state: c_int, exclusive: bool, schedule_fn: F) -> R
->      where
-> -        F: FnOnce() -> R,
-> +        F: for<'a> FnOnce(WaitFinish<'a>) -> (R, WaitFinishCalled<'a>),
->      {
->          let wait = Opaque::<bindings::wait_queue_entry>::uninit();
->  
-> @@ -268,10 +275,11 @@ fn wait_once_internal<F, R>(&self, wait_state: c_int, exclusive: bool, schedule_
->              }
->          };
->  
-> -        let ret = schedule_fn();
-> -
-> -        // SAFETY: Both `wait` and `wait_queue_head` point to valid memory.
-> -        unsafe { bindings::finish_wait(self.wait_queue_head.get(), wait.get()) };
-> +        let (ret, _finished) = schedule_fn(WaitFinish {
-> +            wq: self,
-> +            wait: &wait,
-> +            _invariant: PhantomData,
-> +        });
->  
->          ret
->      }
-> @@ -328,6 +336,28 @@ pub(super) fn wake_up_pollfree(&self) {
->      }
+> diff --git a/drivers/gpu/drm/drm_gem_shmem_helper.c b/drivers/gpu/drm/drm_gem_shmem_helper.c
+> index d654a22a30de..cc3d04d2d58e 100644
+> --- a/drivers/gpu/drm/drm_gem_shmem_helper.c
+> +++ b/drivers/gpu/drm/drm_gem_shmem_helper.c
+> @@ -901,6 +901,114 @@ struct sg_table *drm_gem_shmem_get_pages_sgt(struct drm_gem_shmem_object *shmem)
 >  }
+>  EXPORT_SYMBOL_GPL(drm_gem_shmem_get_pages_sgt);
 >  
-> +#[must_use]
-> +pub(super) struct WaitFinish<'a> {
-> +    wq: &'a WaitQueue,
-> +    wait: &'a Opaque<bindings::wait_queue_entry>,
-> +    _invariant: PhantomData<fn(&'a ()) -> &'a ()>,
-> +}
+> +/**
+> + * drm_gem_shmem_sync - Sync CPU-mapped data
+> + * @shmem: shmem GEM object
+> + * @offset: Offset into the GEM object
+> + * @size: Size of the area to sync
+> + * @type: Type of synchronization
+> + *
+> + * Returns:
+> + * 0 on success or a negative error code on failure.
+> + */
+> +int drm_gem_shmem_sync(struct drm_gem_shmem_object *shmem, size_t offset,
+> +		       size_t size, enum drm_gem_shmem_sync_type type)
+> +{
+> +	const struct drm_device *dev = shmem->base.dev;
+> +	struct sg_table *sgt;
+> +	struct scatterlist *sgl;
+> +	unsigned int count;
+> +	int ret;
 > +
-> +impl<'a> WaitFinish<'a> {
-> +    #[inline]
-> +    pub(super) fn finish_wait(self) -> WaitFinishCalled<'a> {
-> +        // SAFETY: Both `wait` and `wait_queue_head` point to valid memory.
-> +        unsafe { bindings::finish_wait(self.wq.wait_queue_head.get(), self.wait.get()) };
-> +        WaitFinishCalled {
-> +            _invariant: PhantomData,
-> +        }
-> +    }
-> +}
+> +	/* Make sure the range is in bounds. */
+> +	if (offset + size < offset || offset + size > shmem->base.size)
+> +		return -EINVAL;
 > +
-> +pub(super) struct WaitFinishCalled<'a> {
-> +    _invariant: PhantomData<fn(&'a ()) -> &'a ()>,
-> +}
+> +	/* Disallow CPU-cache maintenance on imported buffers. */
+> +	if (drm_gem_is_imported(&shmem->base))
+> +		return -EINVAL;
 > +
->  /// A wait was interrupted by a signal.
->  #[derive(Clone, Copy, Debug, Eq, PartialEq)]
->  pub struct Interrupted;
+> +	switch (type) {
+> +	case DRM_GEM_SHMEM_SYNC_CPU_CACHE_FLUSH:
+> +	case DRM_GEM_SHMEM_SYNC_CPU_CACHE_FLUSH_AND_INVALIDATE:
+> +		break;
+> +
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +
+> +	/* Don't bother if it's WC-mapped */
+> +	if (shmem->map_wc)
+> +		return 0;
+> +
+> +	/* Nothing to do if the size is zero. */
+> +	if (size == 0)
+> +		return 0;
+> +
+> +	ret = dma_resv_lock_interruptible(shmem->base.resv, NULL);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* No CPU mapping can exist without pages, and purged BOs have
+> +	 * no content to be synced.
+> +	 */
+> +	if (!shmem->pages || shmem->madv < 0)
+> +		goto out_unlock;
+> +
+> +	sgt = drm_gem_shmem_get_pages_sgt_locked(shmem);
+> +	if (IS_ERR(sgt)) {
+> +		ret = PTR_ERR(sgt);
+> +		goto out_unlock;
+> +	}
+> +
+> +	for_each_sgtable_dma_sg(sgt, sgl, count) {
+> +		if (size == 0)
+> +			break;
+> +
+> +		dma_addr_t paddr = sg_dma_address(sgl);
+> +		size_t len = sg_dma_len(sgl);
+> +
+> +		if (len <= offset) {
+> +			offset -= len;
+> +			continue;
+> +		}
+> +
+> +		paddr += offset;
+> +		len -= offset;
+> +		len = min_t(size_t, len, size);
+> +		size -= len;
+> +		offset = 0;
+> +
+> +		/* It's unclear whether dma_sync_xxx() is the right API to do CPU
+> +		 * cache maintenance given an IOMMU can register their own
+> +		 * implementation doing more than just CPU cache flushes/invalidation,
+> +		 * and what we really care about here is CPU caches only, but that's
+> +		 * the best we have that is both arch-agnostic and does at least the
+> +		 * CPU cache maintenance on a <page,offset,size> tuple.
+> +		 *
+> +		 * Also, I wish we could do a single
+> +		 *
+> +		 *	dma_sync_single_for_device(BIDIR)
+> +		 *
+> +		 * and get a flush+invalidate, but that's not how it's implemented
+> +		 * in practice (at least on arm64), so we have to make it
+> +		 *
+> +		 *	dma_sync_single_for_device(TO_DEVICE)
+> +		 *	dma_sync_single_for_cpu(FROM_DEVICE)
+> +		 *
+> +		 * for the flush+invalidate case.
+> +		 */
+> +		dma_sync_single_for_device(dev->dev, paddr, len, DMA_TO_DEVICE);
+> +		if (type == DRM_GEM_SHMEM_SYNC_CPU_CACHE_FLUSH_AND_INVALIDATE)
+> +			dma_sync_single_for_cpu(dev->dev, paddr, len, DMA_FROM_DEVICE);
+> +	}
+> +
+> +out_unlock:
+> +	dma_resv_unlock(shmem->base.resv);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(drm_gem_shmem_sync);
+> +
+>  /**
+>   * drm_gem_shmem_prime_import_sg_table - Produce a shmem GEM object from
+>   *                 another driver's scatter/gather table of pinned pages
+> diff --git a/include/drm/drm_gem_shmem_helper.h b/include/drm/drm_gem_shmem_helper.h
+> index bcbb92f3fe9b..a5def70fae7a 100644
+> --- a/include/drm/drm_gem_shmem_helper.h
+> +++ b/include/drm/drm_gem_shmem_helper.h
+> @@ -122,6 +122,23 @@ void drm_gem_shmem_vunmap_locked(struct drm_gem_shmem_object *shmem,
+>  				 struct iosys_map *map);
+>  int drm_gem_shmem_mmap(struct drm_gem_shmem_object *shmem, struct vm_area_struct *vma);
+>  
+> +/**
+> + * enum drm_gem_shmem_sync_type - Type of synchronization
+> + */
+> +enum drm_gem_shmem_sync_type {
+> +	/** @DRM_GEM_SHMEM_SYNC_CPU_CACHE_FLUSH: Flush CPU caches */
+> +	DRM_GEM_SHMEM_SYNC_CPU_CACHE_FLUSH = 0,
+> +
+> +	/**
+> +	 * @DRM_GEM_SHMEM_SYNC_CPU_CACHE_FLUSH_AND_INVALIDATE: Flush and
+> +	 * invalidate CPU caches
+> +	 */
+> +	DRM_GEM_SHMEM_SYNC_CPU_CACHE_FLUSH_AND_INVALIDATE,
+> +};
+> +
+> +int drm_gem_shmem_sync(struct drm_gem_shmem_object *shmem, size_t offset,
+> +		       size_t size, enum drm_gem_shmem_sync_type type);
+> +
+>  int drm_gem_shmem_pin_locked(struct drm_gem_shmem_object *shmem);
+>  void drm_gem_shmem_unpin_locked(struct drm_gem_shmem_object *shmem);
+>  
 > 
-> ---
-> base-commit: 7402dd230f4497954b465145a22cff7a5a488629
-> change-id: 20261125-condvar-finish-wait-453cbda470da
-> 
-> Best regards,
-> -- 
-> Alice Ryhl <aliceryhl@google.com>
-> 
+
