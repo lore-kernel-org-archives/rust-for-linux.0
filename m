@@ -1,108 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797236896;
-	b=QLQo8ecAOQJL8vwgOrt89WGADax0Xv3tcidGw2qrv6ccaL2qd6/VzPd8L+vZHJW1xSd5
-	 UiEmEbPHfdZPRFYBYGowNY2iUPd8KmL2BBeGQM1obefDnUuOtqzs79NGWdxkK+akpxHYJ
-	 xRKPZcNp/gFiB9VU2FUzM8oD9Tp1/GBVo2yg0ojZVtV2q9AkI9tPAs2qaOqzEt+g8XA43
-	 WKROo2g55ArzWFjl7eKkzy2rlS31e7in/zbvYYiEtBMCdxe9sdnTnQZjUjzk2NKeTh4f3
-	 GIIooIAeg6xW7B/nsjsEqvDM2oaQKIeN3Qiu6Bz1VSiNCy72GTMsjuMYEKwAPvRxuPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236896;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
-	 Subject:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=TlNmR5NTX9wHZ828dX2ysA+vhVQvJ1XKltkkkagxFwM=;
-	b=Boxncr1NSp7AUp9Py/qaig/+nh05V+QTSIyoM9vLIGsY7iv1aWH6fEEglLXdfgN9UUFa
-	 TqQ3xEttA3lC4h3eUMP0+M7IK9TQtA+csBMhtbSA4XhpXZm2yfJN1LgtQHWsW98Uyk/JV
-	 Pq0LpcUYxuGjiUExzyS2rvsiv8AKDXO+7FRdl5kIOB5vt01iQucHm5D+4yph+gg6v/Y3K
-	 E5MWWnJ0HZkmMBdf1NysjzLYtFcv+wBYTRr5ERGTcEQT7/PmlkOSLw3GlT7FLWkhukY/O
-	 E1VhS79GrxmPSCIW0cJbLMpRH4nFPAyHVFiyDgnSlV9ZJGl4WlkByySD9uONQH9mUhg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QLdiJFbQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.71
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010071.outbound.protection.outlook.com [52.101.201.71])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797240188;
+	b=PHB1tXfSG6mC3avqgQqYa7fA6J81LlEwtugHyqFq7gfyvGXQ2pjOw/+nnkOHky0cidzf
+	 PMtCq+cR+kGogvHVnltVC1VVsZBXTcsPPiUNa24ioJaw2vtTiKCw/fc1cb+HZ0mEv2orY
+	 6qmpGQuS2moNppIjix7vDsm04Fd+yRXoUsqnIkCRMl9yuSmRjYc2b+fEn57tU7yXiwZvF
+	 k6CZ2GyKxWKNdThdxGMDIJyc6fAR1LiLHdq3lbxy1DEBDvq6No9qVI8pp2rdu8pcinCmj
+	 FBPmQG7/UQWCljbeeT/vYM6RcznxG+k8gA3xUQENUdeuNNhjQAN1qcOKmswYcbeGVXA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240188;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:X-Mailer:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=3JzCD09evQM8/1uVOaW4MCVtFC3aub12PQTS8echtQg=;
+	b=oBeiS/IasKGx5GlRgOmzLjc1vkaAYaUGy5OTWLVD9vI+owqYccs2MT/ayHl7uPRkGgyj
+	 sTo0xRd0Yeq3Ri1449pMZ3OBzRY2pzO2zfu5XriCKwQ5FUctGfBRNZz91MzMa9g2vDzka
+	 HdRl3CuhJ+HT//lWbpTAQYrbi4SUcZ69oc8t/cB4vfX3kqMHybyMdwuqbso9pi2pFZH/7
+	 9yWlEaA1fk7VTTfEG6kwPOv7qA7ElHuhQkwJDhWSZavX8BSKprvGD2uFMA4wJ2GIFa1Pk
+	 1PT4fEuObCxZZhvAg2izifHi444Ep9Tb0/g7+t0Y1KbVOGD7LuukqJfnQclftOuN/iw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1AvvVdL;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6DE3606A31D;
-	Mon, 14 Dec 2026 08:28:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6DE3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6493B606A327
+	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 09:23:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6493B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QLdiJFbQ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kejUpUC+6oOxFDBOKT7wBjSTsbNdyCZjkj1U+Bl/xQRYX0nJmayZ++XeVsoY70h5GMHnhay0djVmECmZHFq6q5ix1ucUoIezGkx5pA1N/jAisp+YGDcLkeXOFDA8a7zICHGFkduncysPT4caDeBVq+9A+Tal5v52f7nNiKRmYWTbLEccxMtGT4w9BhzWwNixW/vJ0MOPo+a/s/9UigAJKO3FGOonPR9Lk2p9307AjKxmUBiMYLTdgkQJNHBFQ4nPgEgQ22osyKTHHHJDz+0JGgNYJhQerL88LGJj7NDidDfLC/TIIA+iI80YcGoHjevMQqGjvKRAvCZ58d2IrNjkkQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TlNmR5NTX9wHZ828dX2ysA+vhVQvJ1XKltkkkagxFwM=;
- b=qWucfAplm2cJsffOKzosPs7aSGsqhDYGgP9rwF88GpdXk+wMDhS60KU75YULEB9yHu9+3Fc5UPlnNQMEhicyXvu3RSEGWdjXZnd5F1pMKco1a64MCcL0w4V9UmZvCLXsHdOYMh96CRrLnWs4uliLWJ3u/70W4JzrnVxwgwDM+BE8NbVF1McsP8E17xwRkZwMirX5zKJA4pE4vBvQcMCe4nFcP3kQhfaqvXx4srVkHbmouAt3erczzqE9xlATrOF3KJaVVQz5Danmz+0ihAiHUaBaWJNOeSCxJtSV5UeIqG4srpuNlptTek9hdCPxdbxfIZhXjuBprcrmVs3Tq7Q8DQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TlNmR5NTX9wHZ828dX2ysA+vhVQvJ1XKltkkkagxFwM=;
- b=QLdiJFbQu5hVweiie/AIp/nq/mM06P1WKNQ1eme0h4c6q01pMeP0VQui3T9MQ8+m9jCTIXeEbWbbGfcoW4zT94Zt0ZoHy/hXq7xy+vX1ZLGXeKRiPKl7JNgpMw29+jkiDGnTHJInSfcDxmIYyCyrR7sG98KpnqfjXE0ZnvgmndsuMAzP9WNxBPozq/OL2DzFs3hj/6i4P6B9im+Y1PIhROuemUbSBOfYn1+yecFiD2rBl4E9fIsxkOiGkC3jOjUGwyZAxFCsiTXomkFAoZ+a+B0ui9hUi403Va4QPYJEZEnfA4UfzWmvZELr6AlL+Gr55r25Aw6NFvuMrkyxn44OdQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by CH3PR12MB9122.namprd12.prod.outlook.com (2603:10b6:610:196::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 08:28:10 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
- 08:28:10 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 17:28:06 +0900
-Message-Id: <DNKBAZPUHGQC.2QIF3XYGJHBO3@nvidia.com>
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Eliot Courtney" <ecourtney@nvidia.com>
-Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
- <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
- <simona@ffwll.ch>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
- <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
- Gross" <tmgross@umich.edu>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "John Hubbard"
- <jhubbard@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Timur Tabi"
- <ttabi@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
- <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
- <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH v2 13/17] gpu: nova-core: firmware: add r000 GSP
- bindings
-References: <20261211-b4-r000-switch-v2-0-0b869dcbefec@nvidia.com>
- <20261211-b4-r000-switch-v2-13-0b869dcbefec@nvidia.com>
- <DNK2WD515VY3.33V7DGXMQPNLD@nvidia.com>
-In-Reply-To: <DNK2WD515VY3.33V7DGXMQPNLD@nvidia.com>
-X-ClientProxiedBy: TY4P301CA0078.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:405:36f::16) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1AvvVdL
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-382afece6d8so1119172eec.1
+        for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 01:23:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797240186; x=1797844986; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3JzCD09evQM8/1uVOaW4MCVtFC3aub12PQTS8echtQg=;
+        b=Y1AvvVdLshOTO5GzWRvnNv4jUsGa8ASa9TL8Hj7AUc5sBbWX66dE51wPswk64zTDKZ
+         Zxh/KU8PPsw4u/Fc+i8cMcHJmOFOygJjDTaignB6EFM0nL2q3FcEOf05mlXNg2aiWVwS
+         V2OycBDdBAQVCsS0/e+aQn+4aw4h+UwBjSwmnZEMduu7J2OIi4BpBVW4YUV1K3xpGS7V
+         Gn4Aaue0X0+HsAt75qmZ5oNBiDzK7GVHStYeXwxna5E+H8HRjpUVTSzjegLqKOOhoFYG
+         yZ6Bie+p+9aJ0o4PVQ+MUHKoOyxthTIXDfdCU+xPE0RxLb1amzt6iuzfUgFbjFe403Qu
+         arSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797240186; x=1797844986;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3JzCD09evQM8/1uVOaW4MCVtFC3aub12PQTS8echtQg=;
+        b=VQ18GYzHIPoZRa/LI6Xf7+NPpx+T1dK8GExj2Y5K35RAL3j7151RRdGgqQCKtRJuDv
+         5waYdEkBmE88uH8dXKp8w5TMGCHOQp/7W0jIrf5YXjYb9qW4uTg7SM++o+kSeIJVfT2g
+         pN5yzcBP46WpVPzzlFMKJpUukQ25QjurHoI5HucXfAN/D4v3t30IqU9vaHGSO179M1b8
+         IXysiGMy0I197AaJTXRcuLBrgm3DsCGjk6jZw1GkszV9qVYPImJPJhVJoPSh/42UDPS6
+         OYKPr6hc524pBzPLMMIRlZV5a6p0EKSnIfjnwXGLh9OuquJ+8zOdM26tGG4NUAl0T44w
+         iBXA==
+X-Forwarded-Encrypted: i=1; AL+hErG7pc+Cw/dEmO8jhiSGCvCA4QcW+63r25wxWkAM+iSLSFH6dGtCcjgpyPH3+J905nKlxI+6vquNPGmPsbuc2w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLUH1vHF5Xop4BiOylFCy6qCiBAkOEQPHJbVhzVTCSr7IRTNJx
+	Bm8qmoOPG69QvZX/BbLTBLQpALdBuN6AvN76v4PW27iY+DxfTRyXlaM+
+X-Gm-Gg: AZFdTZdK2IlHu3EjJ8g6XRfzDNgFaIdVfBw48hApZ77tjeNrkrrD0iRRGNbVzutm5gc
+	tlhrZnzCG9/uUg/ONSV8oAzNEAZWi+IhDS8VJBB7JW7h4vZshEu9zIoTn27Z1rQnILe7W0azZcO
+	cymLJYBGBEeNX877ildxyRbFFrbNIb5HOWisn4IdkBVO7yRNM2KnbSke5IyHZIRzHIRhzkIjD8J
+	tvDy+IZZi7gjATTnBUyleZbYKuorbu/vQYkA7yXlkTBokMI78ROj8glVmi/0if/QJZ7ljOHlKkY
+	Z0m9cS6/rxrhjAMl1+TWEvQS790dKsoZK/wgC2fR3M8/XeznKdESojTzGbyUthqzv4op6F3K31e
+	hnWznU+psKbqKZ82RVQtkpNYJMs/4YP8vaIbYTBY3JInjA95PVBWo/7/5fBpCCOxLHkdJPxaCHG
+	dNkoZUcaUj8rivkROxV6DssTmtoeFRbzDM+ezoTqxEHu7/WIJSTsnM9toB+D+7k7RR3PLTQNkIf
+	KGfJVoYE8aScx/eZtX+sO8dAq5YsqVi8ccgMga2iX5NqVpJ2FYRH92vLMR8MlL5PNvKzMbvo7oB
+	hP1GOAu3a2dZYai7LwYAS07TkcKKAWnIg4mdIftlEuX8mC/l9OcO/u4eXji6QlBT
+X-Received: by 2002:a05:7300:1911:b0:387:49fa:acd with SMTP id 5a478bee46e88-389f648ef1amr8273170eec.41.1797240186130;
+        Mon, 14 Dec 2026 01:23:06 -0800 (PST)
+Received: from [127.0.1.1] ([108.181.4.107])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6fesm28939222eec.7.2026.12.14.01.23.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 01:23:05 -0800 (PST)
+From: Zixin Wang <w1355457260@gmail.com>
+To: Miguel Ojeda <ojeda@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
+ Onur =?utf-8?q?=C3=96zkan?= <work@onurozkan.dev>,
+ rust-for-linux@vger.kernel.org, Zixin Wang <w1355457260@gmail.com>
+Subject:
+ [PATCH v5] rust: error: add examples and KUnit tests for errno conversions
+Date: Mon, 14 Dec 2026 01:22:44 -0800
+Message-ID: <179724016484.273547.10379063178539278881@gmail.com>
+In-Reply-To: <179723684242.170780.16179594317364862352@gmail.com>
+References: <20261125130930.288234-1-w1355457260@gmail.com>
+ <179723684242.170780.16179594317364862352@gmail.com>
+X-Mailer: python-smtplib
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -112,93 +109,203 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|CH3PR12MB9122:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7a624292-abbf-4db1-2eaf-08df59bc2f9b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|10070799003|376014|7416014|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261026121527099003|5023799004|11063799006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	y4DAMSDAkv3cT04+euhnjQRCGK9GX1RL46Cu8qJsUn3PqzdJpX0Sv6BaPszyieN2u7PxTNfF5T+Gg1yicTyIsbGBngR2HAx0BxqlZqOKW/6EPLRwLzk5Wd6qbusVUQwcp3GgtNXCaFKZ4WWZY08QdstY1wNtjGJgJZ2CzNJibQf7dwvoppTiANpSQE+goFSeZE4tcLBDN+EmoiR6oX5lYNB+Sv4gVALP0ZkzphxcHMhUiePKfU6jUV6FMuIUBAO+FNNX55DRrQlW0JVkYXnzcZdExqCOswrsi/6rssnvE6WgzW3oozbKK7RJPRn+s4fI4i7ouGexLhWcOoNzp/xv/W0Z/wBuJVBS9PTcI6xhwyUEde0/7W/pSfje+PWGPGNT/pkSWhBX0delTzHGmLSqUqRf6Sc1mBhgrNUbQJ9y06A4f5OtNe2kTdnUNIMMgHDaj68YtSrlQi++198EZnTIXOzkM8ZgTgr8LgtQln7E+EDB1BjK6CerxG9rqwoMpuUdBJX7SDCN4tU6zeplUGIEEV/x/4Yrz36XpvfsS8Z5vGW1d1SkG+XSsfZ+14RODrhulMsLeomzRSmLB98/0ok4K9+paC253L6SmonFzQUyJCSrjzMz/f2Cxk85p5AESZxdFtYTCSvemVgYjYCUEZooNnLvPOOlWJ0eewXxG2qAJmk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(10070799003)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(5023799004)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?REY0WlpoVkdtRDZ2MXFyelBWejB5SzNabFlnTTQzV2I0WXJHZjMxVW1GTVU5?=
- =?utf-8?B?L1RWR2VwSzBmNERrRnUyWGxEUjNnZllITnNwMlZJNXc2dFhmamJHR3NaTzJQ?=
- =?utf-8?B?VWJRVG82NjArT2RIU0tpWkJTYVFzQ1RjSEo1WkhvVUI3NTJGcTA3U1dqMTFX?=
- =?utf-8?B?ejRBdkJWMExsblM5T2dIK241bWk4dU1nTnI3UDBBcTE0ZFpFNmRtQ1d0NDZD?=
- =?utf-8?B?ZnF3eHVabEtFSVhkS2VwcUFSbGMyUTFmaWUzT2FNZTZOZWRVcWpEUERiV3FU?=
- =?utf-8?B?TVZRNmZva0hsbnVvYnBaQlNaaVYxMGZWKzUrNmlKOVRFUWgyN1VlQjFVV0s5?=
- =?utf-8?B?TzBOQkdZcFpJTnhWSUZXVjlZZnpXUng3NG1UMVBweTNLWWdKdklGWVppcnRZ?=
- =?utf-8?B?OFZrZzFKbjlPQlBEQlZDK2VsQTczRUJOcnhPVkoxZk9jY2Q4T0R4NlFNSG9m?=
- =?utf-8?B?YUNtaTB2RGd0SVRiV2ZjVGkvWVVJcjlHL0l1Z2JORlBqOW9oRG03cWE2czlZ?=
- =?utf-8?B?ZXpCb3c3UGJrNFRNcHQrYTN1TkszMkVhWFkyTlZaUzkyS1pZOHR4TVpLUWd3?=
- =?utf-8?B?TkxOdS9oZi93TjZ2Nm5wNEIwZDlIODFuN2h5dGJPQnVpcE1icFpBeFFYRWRJ?=
- =?utf-8?B?RXIrLzBxZG1ENFRhU09paG9QZDhxaEo4RTRJSnZ3Um91VVJmMGtTK0xHb2JR?=
- =?utf-8?B?VzJmNElQWENaTHpnNGNhV3Z4a1BQM0tZb2piNzZOWmFYeWJVZEFvMkwxQ2FD?=
- =?utf-8?B?d1l4ZTRMYngzcklzWmNDa0xpaXhGUXdWaHI2b3J1M01vYUJUSmM3eWg0V0VT?=
- =?utf-8?B?NWg3UVp3M1BaUEx3WXlrc2Q4RWswMlIrVFVXWTRyYVNRNlZ5S2MyZDdwRnhN?=
- =?utf-8?B?MGlRNCszMXJWY2lnTWZOS2pKYTJtUkdJcXFHQWFvcWNNcTJLSG9NcWJqNkE4?=
- =?utf-8?B?YnExNXFnOUdOQmFsV0N6MnM1elY0cEx2NnpxWXZyMURmb1BUa2ZTQXZzVDBt?=
- =?utf-8?B?d2svemJUTWQrMGRNN25aU01nRlVzM3JaQ0pReTNLZ2Y0bk1xUTc5cHNqL2ky?=
- =?utf-8?B?aEJVMERaR1pZc0p5dEpFcVh4ZmhlQ1E2QlJLemxRUTNwd3h3aXFQQ0VseUJM?=
- =?utf-8?B?azZOUHQ5cVBrUEVuWTRSVU5Ja2tTMmdlYnZ5Ujh5VWN1cWRWS2RHMWdOSGoy?=
- =?utf-8?B?UU10TFd3SDNaNDZzaGtUeEdCK3hEY013NTEvYUk5NmpZYktoQVJXaWtGSFF1?=
- =?utf-8?B?NWViM2FiMXV2eTVKaElNemVyMjE2QUZlcGR1TGw5NGU4eHhiSFVNVjZEa3Q3?=
- =?utf-8?B?VjJVQUpzOE9DbDlqVDJ1V0lBSUt5citaSi9uMHR5bll4NlJaNGtQTi94YXpy?=
- =?utf-8?B?UzVKYVBFQUJCM1FzQzVOby8wVnBZT2tGYVFoOCt4YzhSMGRWWXhEM281RzdF?=
- =?utf-8?B?cGpRa3FmWGd1N0tvRk1tNVpBR0JiNGgvYllpSm1FU24wOVQ5MnJHdVVTdUZW?=
- =?utf-8?B?OWpRYUFKVFZIQnJaVnRJYWtKdWVwK1hnMEhZd0JJYngrVWFGSDAyditGMUZp?=
- =?utf-8?B?aUR4QUgreklwVklYYmR1OElZL2dHREIxOUV1RnIxYW9GL2RHWERRNGlzRDE1?=
- =?utf-8?B?UGlPcjkzdjlWYVZKZHMvVDArTTFDUUNLYnJ1N0psd2Y2U0tYT3lBanJDem9q?=
- =?utf-8?B?RmVlcDRLRTZseHJMZzRyY3JBckxUL01xdC9UTVV4MWtjT2xudC84S2xlMEJE?=
- =?utf-8?B?RXlZaDQ1WUV0cHlxVDlhYnN6U0FYU1U1UEhRblBlZC9nWVRwWGdFbmtWWjVh?=
- =?utf-8?B?MlZuOFFSNnJISHJ6STlZNU5QRWdWR2lIaUdqY0t4SGJ1ZmFuaU53bTVRdUlV?=
- =?utf-8?B?ZlY4SEtva21iM0J5WDZXYyttYVcvVEYweXYrcGVzYlFzalE0S2lFRjkzM056?=
- =?utf-8?B?YVJDRDAwbXlnYXJJeTN6SXgxSUtyRW90VjhqNCtJaURpaDZWTEFGZkU2Z3dE?=
- =?utf-8?B?UUpYbnBxMXVNeUp4d0FNNXFldytXZGlrK2ZveW5mQVp0YWVySWRYdmhvdHdp?=
- =?utf-8?B?c0hndzF2MlZlSUR0Qm0wUWxvRVBPcGR6RGVrOXAzb0tTNVdhMjd4cEd0dDls?=
- =?utf-8?B?SnpLT3ozN3VjNFdxQ0t0Zlp1RHFMQ0xTNTE0VnB4aW5SdEsrZHB4WksreStj?=
- =?utf-8?B?UEpqbjBldDJIYVBrbUZxZmdvYTJ1UXMvUCtjdWxpZ2ZOdzZQamh6Zitpa0sx?=
- =?utf-8?B?QTF3ZnV2dEs3eWtsZS9EaVdlQlNwVXhwenZMSHViTGlCWGtNaURJenZhdita?=
- =?utf-8?B?SFNQZzhxcW9yM1Mrd1JxekhWRlgxQWloVmw5ZzY4dDI0VUpmUnJ4TXFoeXky?=
- =?utf-8?Q?JRbwBjSgLKlcLfBJLBBYDrVGKRG8AIh9O+OVz4FkOkzcC?=
-X-MS-Exchange-AntiSpam-MessageData-1: T3/byNJGbqaqNA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7a624292-abbf-4db1-2eaf-08df59bc2f9b
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 08:28:09.9268
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kXd7ddYM6mgQODt+yZ3YlaLrL3ejvVB76uwb6b2WE7Q2y51kaRC7AK9+dC6Vs5z0mIsV3fkxmj6lnlgU5B1VlQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9122
 
-On Mon Dec 14, 2026 at 10:52 AM JST, Eliot Courtney wrote:
-> On Fri Dec 11, 2026 at 3:09 PM JST, Alexandre Courbot wrote:
->> From: John Hubbard <jhubbard@nvidia.com>
->>
->> Add the generated r000 GSP firmware bindings required to switch the
->> driver from r570 to r000: heap parameters, RPC header and function/event
->> codes, WPR metadata, LibOS memory region arguments, msgq TX header, GSP
->> startup arguments and FMC boot parameters.
->>
->> Nothing uses these definitions until the switch to r000.
->>
->> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
->> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
->> Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
->> ---
->
-> Still r-b but it might be good to clarify in the commit message that
-> Timur's upcoming series will delete some of these (or we should remember
-> to delete). Because currently these are r615 specific and change in
-> r620, which doesn't make sense for a stable binding.
+Add the missing rustdoc examples for the error conversions (`to_errno()`,
+`to_ptr()` and `name()`), cover the boundary cases in the examples for
+`from_errno()` and document its unchecked counterpart.
 
-The bindings (and r000 ABI) aren't stable until we have committed a
-firmware binary in linux-firmware, so having them change at the current
-stage is expected imho.
+Doctests are compiled as a separate crate and can only access public
+items, so `try_from_errno()` and `from_errno_unchecked()` are covered by
+KUnit tests instead, which are reduced to just the non-public helpers.
+
+Signed-off-by: Zixin Wang <w1355457260@gmail.com>
+---
+
+Changes in v5:
+- Replace `unwrap()` with a direct comparison to `Some(c"EPERM")` in the
+  `name()` doctest, as reported by Sashiko.
+
+Changes in v4:
+- Add the missing doctest examples for `to_errno()`, `to_ptr()` and
+  `name()`, and cover the boundary cases in the examples for
+  `from_errno()`.
+- Document `from_errno_unchecked()` and reduce the KUnit tests to
+  `try_from_errno()` and `from_errno_unchecked()`, since doctests are
+  compiled as a separate crate and can only access public items.
+- Rewrite the commit message.
+
+Thanks Miguel and Gary for the review.
+
+Changes in v3:
+- Keep `name_reports_errno_name` running in both configurations, with
+  `cfg`-gated assertions for the `CONFIG_SYMBOLIC_ERRNAME` disabled case,
+  as suggested by Miguel. Both configurations now run all six tests.
+
+Changes in v2:
+- Gate `name_reports_errno_name` on `CONFIG_SYMBOLIC_ERRNAME`: when the
+  option is disabled, `errname()` is a stub returning `NULL`, so
+  `Error::name()` returns `None` and the test would fail (reported by
+  Sashiko).
+
+Tooling: v4 and v5 were prepared with the help of an AI coding assistant
+(Qoder), which drafted the rustdoc examples, the KUnit tests and this
+commit message. The input was the v3 patch, the review feedback and
+Sashiko's report.
+
+Tested with Linux v7.4-rc5 built with LLVM=1 (rustc 1.100.1,
+bindgen 0.73.2, clang 23.1.7): KUnit and the `rust_doctests_kernel`
+suite run under QEMU, with and without `CONFIG_SYMBOLIC_ERRNAME`,
+371/371 tests pass in both cases; `checkpatch.pl` is clean.
+---
+ rust/kernel/Kconfig.test | 10 +++++
+ rust/kernel/error.rs     | 80 +++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 89 insertions(+), 1 deletion(-)
+
+diff --git a/rust/kernel/Kconfig.test b/rust/kernel/Kconfig.test
+index 5d9b571..bb5e637 100644
+--- a/rust/kernel/Kconfig.test
++++ b/rust/kernel/Kconfig.test
+@@ -114,4 +114,14 @@ config RUST_TIME_KUNIT_TEST
+ 
+ 	  If unsure, say N.
+ 
++config RUST_ERROR_KUNIT_TEST
++	bool "KUnit tests for the Rust error API" if !KUNIT_ALL_TESTS
++	default KUNIT_ALL_TESTS
++	help
++	  This option enables KUnit tests for the Rust error API.
++	  These are only for development and testing, not for regular
++	  kernel use cases.
++
++	  If unsure, say N.
++
+ endif
+diff --git a/rust/kernel/error.rs b/rust/kernel/error.rs
+index 9003a1b..63a5ea1 100644
+--- a/rust/kernel/error.rs
++++ b/rust/kernel/error.rs
+@@ -220,11 +220,20 @@ impl Error {
+     /// assert_eq!(Error::from_errno(-2), ENOENT);
+     /// ```
+     ///
++    /// The valid range includes its lower boundary:
++    ///
++    /// ```
++    /// # use kernel::bindings;
++    /// let max_errno = -(bindings::MAX_ERRNO as i32);
++    /// assert_eq!(Error::from_errno(max_errno).to_errno(), max_errno);
++    /// ```
++    ///
+     /// The following calls are considered a bug:
+     ///
+     /// ```
++    /// # use kernel::bindings;
+     /// assert_eq!(Error::from_errno(0), EINVAL);
+-    /// assert_eq!(Error::from_errno(-1000000), EINVAL);
++    /// assert_eq!(Error::from_errno(-(bindings::MAX_ERRNO as i32) - 1), EINVAL);
+     /// ```
+     pub fn from_errno(errno: crate::ffi::c_int) -> Error {
+         if let Some(error) = Self::try_from_errno(errno) {
+@@ -253,6 +262,8 @@ const fn try_from_errno(errno: crate::ffi::c_int) -> Option<Error> {
+ 
+     /// Creates an [`Error`] from a kernel error code.
+     ///
++    /// This is the unchecked counterpart of [`Error::from_errno()`].
++    ///
+     /// # Safety
+     ///
+     /// `errno` must be within error code range (i.e. `>= -MAX_ERRNO && < 0`).
+@@ -264,6 +275,16 @@ const fn try_from_errno(errno: crate::ffi::c_int) -> Option<Error> {
+     }
+ 
+     /// Returns the kernel error code.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// assert_eq!(EPERM.to_errno(), -1);
++    /// assert_eq!(ENOENT.to_errno(), -2);
++    ///
++    /// // The conversion round-trips.
++    /// assert_eq!(Error::from_errno(EINVAL.to_errno()), EINVAL);
++    /// ```
+     pub fn to_errno(self) -> crate::ffi::c_int {
+         self.0.get()
+     }
+@@ -275,12 +296,32 @@ pub(crate) fn to_blk_status(self) -> bindings::blk_status_t {
+     }
+ 
+     /// Returns the error encoded as a pointer.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::error::from_err_ptr;
++    /// let ptr = ENOMEM.to_ptr::<c_void>();
++    /// assert_eq!(from_err_ptr(ptr), Err(ENOMEM));
++    /// ```
+     pub fn to_ptr<T>(self) -> *mut T {
+         // SAFETY: `self.0` is a valid error due to its invariant.
+         unsafe { bindings::ERR_PTR(self.0.get() as crate::ffi::c_long).cast() }
+     }
+ 
+     /// Returns a string representing the error, if one exists.
++    ///
++    /// Whether a name is available depends on `CONFIG_SYMBOLIC_ERRNAME`; when the
++    /// option is disabled, there is no name to report.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// #[cfg(CONFIG_SYMBOLIC_ERRNAME)]
++    /// assert_eq!(EPERM.name(), Some(c"EPERM"));
++    /// #[cfg(not(CONFIG_SYMBOLIC_ERRNAME))]
++    /// assert_eq!(EPERM.name(), None);
++    /// ```
+     #[cfg(not(testlib))]
+     pub fn name(&self) -> Option<&'static CStr> {
+         // SAFETY: Just an FFI call, there are no extra safety requirements.
+@@ -666,3 +707,40 @@ pub fn from_result<T, F>(f: F) -> T
+ /// Error message for calling a default function of a [`#[vtable]`](macros::vtable) trait.
+ pub const VTABLE_DEFAULT_ERROR: &str =
+     "This function must not be called, see the #[vtable] documentation.";
++
++#[cfg(CONFIG_RUST_ERROR_KUNIT_TEST)]
++#[macros::kunit_tests(rust_kernel_error)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn try_from_errno_bounds() {
++        let max_errno = -(crate::bindings::MAX_ERRNO as i32);
++
++        // The valid range is accepted, including its boundaries.
++        assert_eq!(Error::try_from_errno(-1).map(Error::to_errno), Some(-1));
++        assert_eq!(
++            Error::try_from_errno(max_errno).map(Error::to_errno),
++            Some(max_errno)
++        );
++
++        // Out-of-range values are rejected.
++        assert_eq!(Error::try_from_errno(0), None);
++        assert_eq!(Error::try_from_errno(1), None);
++        assert_eq!(Error::try_from_errno(max_errno - 1), None);
++        assert_eq!(Error::try_from_errno(i32::MIN), None);
++    }
++
++    #[test]
++    fn from_errno_unchecked_round_trips() {
++        let max_errno = -(crate::bindings::MAX_ERRNO as i32);
++
++        // SAFETY: `-1` is within the valid errno range.
++        assert_eq!(unsafe { Error::from_errno_unchecked(-1) }.to_errno(), -1);
++        // SAFETY: `max_errno` is within the valid errno range.
++        assert_eq!(
++            unsafe { Error::from_errno_unchecked(max_errno) }.to_errno(),
++            max_errno
++        );
++    }
++}
+-- 
+2.56.1
+
