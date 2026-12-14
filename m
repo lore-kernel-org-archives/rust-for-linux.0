@@ -1,138 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797292317;
-	b=BOSJEOZ9jJfx45UuLFiO5n8O121ppReCVTfSvmJ/9n1KjW69+KRw8VOwmKDPDab12tw5
-	 x3sSpUBFn5H8AFUU+XnwxgRVXro54KOUTwlqRZ+p3OC0WIfsx39UA47aTULNo4a7/OhKW
-	 KZjj3FBoMac7UN7wCmdJFyRmD6L9ju+JjXLm5ykuUri+2Lk2i5IACx8v/7rgXQWV8I4Z6
-	 mHguVuPrmD6S+jipGucSXVuo3ElwnY2k09h46GURI94rq2qmytM3qjxZmSW2nNpfukXFs
-	 TPXFYHotI+0+ftQIIx0fcL9m8Y/33+ZqJbvUonYy0RSrmo3KPwQt+DlTu5cKuY65IyA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292317;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ifX9ubVAhvL2qQmPoy77vmTCjqgtKn07igk8exhiAlk=;
-	b=yGTzvvzC8wEWBD6tueR4RwPybN32ZyvTMtAuNKVtUi9XwKMr9X25ckDZXsV2t/LfvvcC
-	 tpcrY3DClFqhQBbhNIDdeLcEZAxE8rnjhrVGpX5MIC7Ab8rIqGCt3aVcA17+2bm2XXJWH
-	 FfyKEcWfiXQ6G3dhoj/1+SAHE8N8hn5JMtekydh6M4D8VVHX9rId9cmc20s5JsSc8/wCC
-	 PDbVOty2CW5dsYguwfZEMNyND/kls8VBofIO/WNcktck7bbtE/wy1r44uUOM3sQ9Qxdby
-	 6EyWlm7hoH6CbNLYDX2y7gKjJnLEBmYmxEUcKKO6qeeUo576Jlj+66KlXhN8e0dJ3Aw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=FzKEQoJE;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SXRrDV2v;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797292807;
+	b=wMAzUoaQD9TtbzqALhmvRQsRl1rjBFyxH3rOQoZdFaM8vVxv1S9uS0Bxng98GmnZ9qdQ
+	 AiMaDnG1XqQDfkev9VS9CxM0VUzqjbRJkzB5hvXZAbCGimEwze0zQ68Rzu2h6XXW1pQW0
+	 e65NvynnZPk0fsC55oLT4XsUpQtU3C/yooUUykOnma70Eny6zssQSUDSqECgsHHQN6BGp
+	 U9EOqF8fz3Xz0PbMVGwF+IZr71M0MISZcxiUiiYJEzDuo9HY9PGBiXwogrgdKq3tJL5MQ
+	 7h0UJh2ZEMf4VtGChqfootYCNlX23IwAp7V81yYjHb2joblHEl7GrSlUGxRJeq131zg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292807;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received;
+	bh=fLY13jsDHwyISc0dUN6ky1XIrU70a0A/B3o74OtR93o=;
+	b=DV2umKjTOmcn1y1pozYVTSrVIQtbpH7iVKfeToYlmS9Vsc+42ZHyhqIPClDNTaRP0yR0
+	 X2ThfDLPkIHKPY0X5gaS2Ri0feLCCj9cYecdouJAS1MiXWCNXnJPmKaak/dx5vWx8ucVq
+	 WljDUBg3XkEpAY2E6Nq2Hin9TTZuqvMiDerqbZIpY5Cj+Ke5aFr6XYm1yHHH/bavG/QVD
+	 fkAaTLNsLYPWQ1dgYH3Hl2IBYUbZN6ylp9A/Ki/8PwySvjSlVvTKbOkz6aZ7Zaf1Tq7SF
+	 zCqjNUMzl9wnulZtTs834k+GlRVU8ivhTCVCk0osz6w+PrDu+otcobUjl12sghYlHgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=jPe3xSYo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7AF5606A31D
-	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 23:51:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7AF5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C0D606A32F
+	for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 00:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=FzKEQoJE;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SXRrDV2v
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailflow.stl.internal (Postfix) with ESMTP id 6AFBC1304FEA
-	for <rust-for-linux@vger.kernel.org>; Mon, 14 Dec 2026 18:51:55 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Mon, 14 Dec 2026 18:51:55 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797292314;
-	 x=1797299514; bh=ifX9ubVAhvL2qQmPoy77vmTCjqgtKn07igk8exhiAlk=; b=
-	FzKEQoJEynbjlG0bq9otD/MQraeDF4U0ttBJ/1ZEO5o/zrfCKeq4rxXdbCPfZD1V
-	loFsTCia7m4XF+uWYh+JW8++M4iCBWlZzOwUAMZuqA8TUNB4yQ/GJ0sr4NObSfn7
-	uzTwvNAo1DnNUk9zLHqolDN7wbP0o5gIZbAqeERCWbOBAvNbuXHsSH/s9FJaWYLu
-	1gbAFgUZ+033oELnoUlAiS615NRF18nJXO4SG7veQXUFoqqTNf2MPsubqcr2CNch
-	gxNnjKw7bhfwL/AA/O2ZL7veiBlDifn4jToCqBcD/oPcXAu388ajyv0wYqKdWB+y
-	uGrtbFrKucPsdqjiHfl8DA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797292314; x=
-	1797299514; bh=ifX9ubVAhvL2qQmPoy77vmTCjqgtKn07igk8exhiAlk=; b=S
-	XRrDV2vz3BR/llFKeIfBnQ23UvaV1F74QBP9Pdxnl1Duqa3WHNHyKUtot01KrYti
-	AlCqSRTcsD2kDD9XpDVJ+L7NRKPnUiaehzlAuBhwFd5GybCu8hAAfNApgnlSSPZj
-	m6wys8Si/YXlg8u/WMk4BvlK+hMqzbH03K9utcGbnLS7RFxa4hXy8RLoeno2EuZM
-	oLU5ZzBgm+3apJMGMtpNCyHsA9vkN7iVIVkTI0QuJegVD3PLHAMGFqGq7i5Rq3mh
-	ccyk35+cUKXI+P94Ht+S7d08O2V6k6p8/oD3/wJ2t5uHtNzyG49iW+nI+tVdnffB
-	Msjtn9sbUBWaRvMGon5dg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797292314; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:aD/R9uy/EsiB+tgAFsVhTJ0OCREwaqRuQYf01CtWAhIZJ4P
-	MRaEmfDq9QfO/+yPVPGnuyh49t7lxQ461nMZDLXiQtZlB2awp7Q4Yr9r5w4G/Rzk
-	HP5yNPGTSHdZBBEYIsLlDsdQBZ+JDwqre7tchu5rygv/6QgXONLU6Vl2+oQNsT7f
-	wGmFZgV4/h9Opl/o1vFii2PnYB/CuuJWg0OyRHh24ZS+ZLFt1v01WfE3BpZFSv85
-	sfdbg0Rh+UdpxXGTYu3vWPe/vUnlOg40eqi4BwGD4oCkzv0Pzby4WbkWDAMWOHAm
-	q/rf32ySEBXQB/pTGOnVx97AI/wXee2D25v+ttw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:+zCTrKbbg2CUSy0tg6nAG7L6lSpzBomaPvnQHaqIdDE=:uf+mhBWxWjTCWozdEyKGIzjPTPkVbkGzjSiMorMhPjo=;
-X-ME-Sender: <xms:GoEga48EINBuRn2O4PPOCwfw7waFMlwgqINcPD7MUXIpPr9mIC8yQg>
-    <xme:GoEga36waVoS4T9svywNv2pLrUx2tcAisRHVFcDfkQxobUZoIgZNKCFtL9HknpAEd
-    aUYIo52hKQbTdXzkIdidmoVoWOc0vGr4xRn3HT_FnIRhST7c6kmcg>
-X-ME-Received: <xmr:GoEgayZQGBRzoVhv0RevaUIafBcn5jx_NoTBAQgf7QXaKYO7O3QcHzDepTo_WQ>
-X-ME-Proxy-Cause: dmFkZTFP4QrNLD89jV+XBh/i6KtufxS4rVABawrmzsp61bgiuTVqXlLwPHISR2X2u0wCbA
-    F0v+SvEzHaT1wTYjLOGbijNIwSqlzdP0JDTTPsuvPXx91h/4dx1NNaLXtFIVX+Zo2AI5Ld
-    VEpSLzBvnGdFyT5qF0zk7EMLpjdv4Ax55mmTHK2Q2UzTGJpXCKQN+sIrPtQVqmAGl0BXzO
-    1L/DMshqm805euBC8aJvA3dDDzoWZ9HupoNZxfpitClimBAlI23WJK5LDSgtgSXyN3dTzY
-    ON3tagwoDiamBNkDd3PZBm0gNWmTi8+rmfqsRGRYPIdCNNkbM+bNNWkyVwAsB9yuwaTEoi
-    +JGkJnxOCMUglO3tU7q0zsYFhSktImZyP9zSFayw/KXZ7wjj6RddppSoLjNYe8ot0RDIj4
-    TLS+qSfPLq4cDp5W3gJjQ67/NAjUjsYr8+LGLS0xQjCY7KLmFgBW14wJo9pQIY+uzr6tSc
-    B28RhFDsgIQLhsEILnu/twD20/UkE4lQRIvM/6cUEPPYIZZl5BBNAH54CMg8xKPFb/9y8j
-    BMW9DJhv8MGKca4dE5FWQ1KnMbJO16LS6vqCgmpvPrUjyh4uPw/e/d5NLmhKxoFGRfPMZR
-    7d0JlXE/b1AhzrkijkLdM41I1l9Qw2lnUFf/iRPpHS5jFA14AlsTnCm5dNRQ
-X-ME-Proxy: <xmx:GoEgaxKu5lca48aGqAlt-K8ECRBeqlnA5bizKG5wos9POwVGbqnFNw>
-    <xmx:GoEga1jJYsIPKKhTd1--hUbpxiHkeruH7FhXKCMrvgOFlt-864RE2A>
-    <xmx:GoEga1wAo27vjrnaJfv3MontH9pGHEpcJ9uDgK9mHyKr1hlK8jmx7g>
-    <xmx:GoEga32g90mNLuJLs1X6NBjQtUZkZv9Noaz2FoosAkIgrP4aQTtL2A>
-    <xmx:GoEga9DGSFcTZHpKM2iaeT-ZZBCeV8To9tIEPEz2-vvWb-uZ2DGgqQhG>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 18:51:51 -0500 (EST)
-Date: Mon, 14 Dec 2026 16:51:38 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: "Danilo Krummrich" <dakr@kernel.org>
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>, alex@shazbot.org
-Subject: Re: [PATCH v6 6/7] rust: vfio: add PCI variant driver abstractions
-Message-ID: <20261214165138.1eea88e0@shazbot.org>
-In-Reply-To: <DNHFDFAPNFQ3.A06BYZA8L3S4@kernel.org>
-References: <20261210154611.2648364-1-xinmengs@nvidia.com>
-	<20261210154611.2648364-7-xinmengs@nvidia.com>
-	<DNHFDFAPNFQ3.A06BYZA8L3S4@kernel.org>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=jPe3xSYo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797292806;
+	b=Ib0uRIax1bfw7qWYtrOlLy1d3MyY5zohu7Tr9ygvj05CNqKCGTcum9XoHZDouZodx/7C
+	 +dl5hTHFWf8AH634DKsVIe7LVRPTUsFMbnqAU5847c1yyi318q1TAUSTWQSO/ALe5rezP
+	 tpjzrUsCBTD/dacqa4e1ePb9S4Cph+xWKQrf4W9YBkg2GFOIe4UAwr1ZfAFAtcVMV6Ykd
+	 MMrHLC478HKUopczpX4AiqWhTR+Y/UMQ9JYMLw1rO5cWByJknjueKsHJC6km3Mm9nxAlk
+	 5S2Wdb70zkVmSnlX4LTaHCOFRlqoB9ElAnvqajegjPMgbMGkCM/5X7wzbipc6h80zjg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797292806;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
+	bh=fLY13jsDHwyISc0dUN6ky1XIrU70a0A/B3o74OtR93o=;
+	b=wmG3zRmfwHbif8TqODjO35jYaKx0kOkBqvPI6Oim3oF7vrWnHfnjK09VY1HMCaLdrPk5
+	 xpwkNBDaesA7ReY7zKfpoefXv0j+ezWop1SlEH5e5Ebypa14fGDuQgdEiNX7aNK0yC7i1
+	 bt0B1eWL447cssYHheOCUNfN04mOnS/+M5mz2Vg1ay3loMbOYBCXp7qBG7nuarDcw0jKd
+	 ufeZN04U5Shy4QWKbttoRrGOhCFolcMKtDc0+NkK4M2lxNlKast77SeRMsuvplPkEz511
+	 d/XXTfhsN3nuprdHFOR+KBNw0kPk7g2i+ye8vylgLAOPzHwQNnVuCq3NrsxTyGJsNXA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 58D4D1F01565;
+	Tue, 15 Dec 2026 00:00:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
+	t=1797292806; bh=fLY13jsDHwyISc0dUN6ky1XIrU70a0A/B3o74OtR93o=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=jPe3xSYoQWxIJBzYq26mxn/WwzXTqmCf60279SJB8d5h1aHNIakWrYUcNqlxt0zTb
+	 zrZbdl1L8VMvB1kgaQKYodWRDzNYw0hYq2E8hte1GBMRdNsaiTosSgjQbpCiW4iPJA
+	 P1zh3qQwl7sfNkFAgB1mlhcQ3yaX4Zj+FtAVo8Ig=
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D7FEF53DF0;
+	Tue, 15 Dec 2026 00:00:04 +0000 (UTC)
+From: Alvin Sun <alvin.sun@linux.dev>
+Date: Tue, 15 Dec 2026 07:47:44 +0800
+Subject: [PATCH v8 1/9] rust: sizes: add SZ_4G constant
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -142,89 +77,84 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261215-tyr-ioctls-v8-1-d37cfdea70e6@linux.dev>
+References: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
+In-Reply-To: <20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev>
+To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Lyude Paul <lyude@redhat.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: Sami Tolvanen <samitolvanen@google.com>, rust-for-linux@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, Ke Sun <sunke@kylinos.cn>, 
+ Alvin Sun <alvin.sun@linux.dev>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797292802; l=1808;
+ i=alvin.sun@linux.dev; s=20260317; h=from:subject:message-id;
+ bh=RC5TQEMWPe7CGSe6NzYoBKUAxyypO/SjxFkEThrMEs0=;
+ b=ZtmO1fzhR32Q0IiuuYZ0gci0D+i+MxwvATYOIa5nM//etamK1JGGxJYoxbGSvV/WL8tY37+Ys
+ +qzDIVYS3K8Bu95ZlHLPjohKXA6jcXk6+7k7mUFETy7WrKBF1A0NwCr
+X-Developer-Key: i=alvin.sun@linux.dev; a=ed25519;
+ pk=CHcwQp8GSoj25V/L1ZWNSQjWp9eSIb0s9LKr0Nm3WuE=
+X-Endpoint-Received: by B4 Relay for alvin.sun@linux.dev/20260317 with
+ auth_id=684
 
-On Fri, 11 Dec 2026 00:01:22 +0100
-"Danilo Krummrich" <dakr@kernel.org> wrote:
+SZ_4G is used by Tyr when splitting the GPU VA range into
+user and kernel regions. Add a LargeSizeConstants trait, implemented
+for u64 since SizeConstants only covers sizes that fit in a u32.
 
-> On Thu Dec 10, 2026 at 4:46 PM CET, Simon Song wrote:
-> > +impl<'a, T: Operations> Registration<'a, T> {
-> > +    /// Allocate a VFIO PCI device for `pdev` and register it with its callback data.
-> > +    ///
-> > +    /// Initialization fails with [`EINVAL`] if the PCI driver bound to `pdev` does not manage
-> > +    /// DMA ownership, or if it provides an SR-IOV configuration callback, which this abstraction
-> > +    /// does not support.
-> > +    ///
-> > +    /// # Safety
-> > +    ///
-> > +    /// The returned initializer must be run with `pdev`'s device lock held on the current  
-> 
-> We can avoid this safety requirement, see below.
-> 
-> > +    /// thread. If initialization succeeds, the `Registration` must remain in the bus device
-> > +    /// private data of the driver bound to `pdev` and be dropped with that lock held, during
-> > +    /// unbind or probe failure. It must not be leaked. Discarding the initializer without
-> > +    /// running it is permitted.  
-> 
-> Please drop " Discarding the initializer without running it is permitted.", it
-> is not a safety requirement.
-> 
-> > +    pub unsafe fn new<E>(
-> > +        pdev: &'a pci::Device<device::Core<'_>>,  
-> 
-> If we name this lifetime we can use it to constrain the initializer.
-> 
-> > +        reg_data: impl PinInit<T::RegistrationData<'a>, E>,
-> > +    ) -> impl PinInit<Self, Error>
-> > +    where
-> > +        Error: From<E>,
-> > +    {
-> > +        // Capture the bound reference without retaining `Core`'s callback brand. Running the
-> > +        // initializer still requires the lock stated in the safety contract.
-> > +        let pdev: &'a pci::Device<device::Bound> = pdev;  
-> 
-> This is not needed, as we can capture the pci::Device<Core<'_>> in the
-> initializer.
-> 
-> With the diff below applied, this looks good to me!
-> 
-> diff --git a/rust/kernel/vfio/pci.rs b/rust/kernel/vfio/pci.rs
-> index 9da50b191a83..1915a482a3d2 100644
-> --- a/rust/kernel/vfio/pci.rs
-> +++ b/rust/kernel/vfio/pci.rs
-> @@ -853,22 +853,17 @@ impl<'a, T: Operations> Registration<'a, T> {
->      ///
->      /// # Safety
->      ///
-> -    /// The returned initializer must be run with `pdev`'s device lock held on the current
-> -    /// thread. If initialization succeeds, the `Registration` must remain in the bus device
-> -    /// private data of the driver bound to `pdev` and be dropped with that lock held, during
-> -    /// unbind or probe failure. It must not be leaked. Discarding the initializer without
-> -    /// running it is permitted.
-> -    pub unsafe fn new<E>(
-> -        pdev: &'a pci::Device<device::Core<'_>>,
-> -        reg_data: impl PinInit<T::RegistrationData<'a>, E>,
-> -    ) -> impl PinInit<Self, Error>
-> +    /// If initialization succeeds, the `Registration` must remain in the bus device private data of
-> +    /// the driver bound to `pdev` and be dropped with that lock held, during unbind or probe
-> +    /// failure. It must not be leaked.
-> +    pub unsafe fn new<'core, E, I>(
-> +        pdev: &'a pci::Device<device::Core<'core>>,
-> +        reg_data: I,
-> +    ) -> impl PinInit<Self, Error> + use<'a, 'core, E, I, T>
->      where
-> +        I: PinInit<T::RegistrationData<'a>, E>,
->          Error: From<E>,
->      {
-> -        // Capture the bound reference without retaining `Core`'s callback brand. Running the
-> -        // initializer still requires the lock stated in the safety contract.
-> -        let pdev: &'a pci::Device<device::Bound> = pdev;
-> -
->          try_pin_init!(Self {
->              dev: {
->                  if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_configure() {
+Signed-off-by: Alvin Sun <alvin.sun@linux.dev>
+Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
+Reviewed-by: Gary Guo <gary@garyguo.net>
+Acked-by: Miguel Ojeda <ojeda@kernel.org>
+---
+ rust/bindings/bindings_helper.h |  1 +
+ rust/kernel/sizes.rs            | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
 
-Preemptive for v7 with these changes:
+diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
+index 3791af0aadc73..fd39cc954eaba 100644
+--- a/rust/bindings/bindings_helper.h
++++ b/rust/bindings/bindings_helper.h
+@@ -116,6 +116,7 @@ const size_t RUST_CONST_HELPER_ARCH_SLAB_MINALIGN = ARCH_SLAB_MINALIGN;
+ const size_t RUST_CONST_HELPER_ARCH_KMALLOC_MINALIGN = ARCH_KMALLOC_MINALIGN;
+ const size_t RUST_CONST_HELPER_PAGE_SIZE = PAGE_SIZE;
+ const size_t RUST_CONST_HELPER_GENLMSG_DEFAULT_SIZE = GENLMSG_DEFAULT_SIZE;
++const unsigned long long RUST_CONST_HELPER_SZ_4G = SZ_4G;
+ const gfp_t RUST_CONST_HELPER_GFP_ATOMIC = GFP_ATOMIC;
+ const gfp_t RUST_CONST_HELPER_GFP_KERNEL = GFP_KERNEL;
+ const gfp_t RUST_CONST_HELPER_GFP_KERNEL_ACCOUNT = GFP_KERNEL_ACCOUNT;
+diff --git a/rust/kernel/sizes.rs b/rust/kernel/sizes.rs
+index 188e00c2b8b46..760d26ebe6ff6 100644
+--- a/rust/kernel/sizes.rs
++++ b/rust/kernel/sizes.rs
+@@ -177,3 +177,15 @@ impl SizeConstants for $first {
+ }
+ 
+ define_sizes!(u32, u64, usize);
++
++/// Large size constants (≥ 4 GiB).
++///
++/// Only implemented for [`u64`].
++pub trait LargeSizeConstants {
++    /// `0x1_0000_0000`.
++    const SZ_4G: Self;
++}
++
++impl LargeSizeConstants for u64 {
++    const SZ_4G: Self = bindings::SZ_4G;
++}
 
-Acked-by: Alex Williamson <alex@shazbot.org>
+-- 
+2.43.0
+
+
