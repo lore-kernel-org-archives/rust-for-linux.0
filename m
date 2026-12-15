@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.57
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797297932;
-	b=VjX0Itpndps/eLt8rL0ANExN/MuycM3UtFHf7Gy9moL1N+NAY+Dx/hon7Y045EWGJtHv
-	 8RrQJQmRiZzvj1kCy0Z3vILr/D/9DnKzgYxTlpr3IlVMUlVSCQgX55FFjaoLOZrdv36C8
-	 sCwaLIaB8Z92zhSISTfTeG3Hy3KGard4i88pN5+Ce3+UG/Ybkl8/o8lR+VWS3EKRBw4MM
-	 MuKsgzo7ysJG6GndhebwhQjC/jLwVQSt24S09b6XK7X6J45AcomPMFbI3x7yJbYlG6/Qb
-	 TnYoGdo2cx4Jt2cQ/cxHSG8guxpLPJGjDapIJpv9i65bjeNEQZxf3cqYH8c2qNtYbVA==
+	t=1797297938;
+	b=wNs8Qe0GiMxULtFTqK4SvsbdUsa0ltnziSvBE+pmjy5QTp/8mwduiKwpKEM3/+hwTTR5
+	 efZXaZnxCRoG7LxYV/Cz6ECZJjN66OmUwv9N6/cK3n3AMXzTiHJhZN7QfKhpzLNJ8klCq
+	 2NdPnOj8U3Gqe0qNF7ouyN0SuXHEWXIe6nqkuuwPxtCmgCzM9aebJn1t00OhC3FebKOgb
+	 C2E6mXrgRdwM8Z9gB6rdjjekHwSPfhdmMaOCvskZ5+OmXD8SvOLaRF6BIBHPmcvNG8UDj
+	 QgliW1Rl+FFqodWL+jSZWCav6jBT1R9GlGuOJbmbADWnxql6SuhF5MKfZW0Ib8YShtg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297938;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
@@ -26,77 +26,77 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3gzr/RbAXId7cWrsuk86VZvuMpbv8wBaWRdqBOicS0M=;
-	b=llxiDXsBHY/WivQT9G1XLgqY59v73X0UbnjJaZjKSEryYuD0lNvdZEeUVFNY8OxdahrZ
-	 4qCC/masWh20u79Q4MtdTFpuVft/qFb/NuEJIICgd0Mz2SjJqE6qIv+/Rc5+dDCqrhfdP
-	 W0nl+aJYEdLm+A3R9l4GTt0T1jh2liNbjMqJxCsZHFR/xI3j81RJqVO0hosXl3xAzjGG6
-	 KjcYuC75gfCmVap8F/RnDEdzIXSnuZUrYOM6EqFcKfh/KmUKgkeRiHqt9yo2GpR7QcbR0
-	 L0FEfKySUob8EoH9r3x0EaWDdC/GbyjLpQTgd2ZQcXhjWNpbN3JmfsRK8ZqVX3jgODA==
+	bh=jLR7qSPxTd+afqPsiPrscoff0J1nzKBbW+gkdkUAwv0=;
+	b=EHKYsEIUXGHCMgvmjrGn3fTL176R7PZnHEbEkibHNKDnxWQO25iqtI9g4o4of9aOdtVH
+	 6w7Xy2qlvdw1siS3VJvM9hr1d8PpI5zsldkOuzWTx4WzJZ2XTxqV+zcFgcaFyXjlsfviu
+	 jsLjZQXAJ4nEkfKjRwA/xlYU1jKU2dvg1XDOmOm2bZQeAv88Wz1TtExBqFR7id0XxOLSS
+	 oc4NC5ws/BdhC/ifJXByBLBl4PZFI81w+uP5LEmayRg47F2xmqnU7S6brVx5jSIXg/LoJ
+	 U35z6TZtwF0LvSiOvpTUSaPBQ/jMHminkxjkpvV485hhC/Tp/qDH3iUh/KgkILvYylA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TFuK9H+V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.57
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012057.outbound.protection.outlook.com [52.101.53.57])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="gmNdghI/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.13
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012013.outbound.protection.outlook.com [40.107.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D01606A321;
-	Tue, 15 Dec 2026 01:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8D01606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C66606A327;
+	Tue, 15 Dec 2026 01:25:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22C66606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TFuK9H+V
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gmNdghI/
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SYTOx3HiksLUOmcFkvkyfNmkP+4O/xoxAeyB1+PO7i4+zw87/v/xUGHcnH4hhysD895TF8M8ABhbj0l/2rWoA1dfldE/ah29OL4FwCS4l9gpEl4KgxcbJmJOQJKLG0+S5lOPebzcY/RHj4FwUyl+dtXd24wmD6SsgRRhKjO7aIZlfBSTw0FBf7q+pMk4Iwru/gxaCw4hratB2H9r4jhVCyeStgVaWU7hRo18H4hAa1HgI9Bw8NW6Ogg5UyOLrURNQb09L/mlME9wS4v+eOq6GXhy/SLMUJd/Ym6dLlvx7zud9m6LuqL+GtRlmBLfvHOYNunHY0UUbUwJj7BH7fDl7g==
+ b=nGmvneI6RyPdMFmO3C2S2q/xAy5uWe5cfBDLFeaeWUjr7yRiU1byNNqHb2psZQwQHjHJiY8NaGqVOm53mJaXlC1RVgFqAQoDObo7yqkUp/FYGnDExKGpEd1WL6+7ERccBrttaCKnIcsMeK1/302ofVMfrZ4HizHCnArki3a8LOnmzJVgE8Ad9YgxXZaJWON0xUPhyAf680emROXqcoN8dhUApHtPQdJN3MNJBtUHEQwEN3G/X2NYJviVVnTyU/hJZRsAmFdeEikyn2aROWNv5w4oKA+jrRKSg4GaM2YHMFnh4ayubEExDzJ3KgQSC8jwiBMANIQCsuIYYKWEZBC06Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3gzr/RbAXId7cWrsuk86VZvuMpbv8wBaWRdqBOicS0M=;
- b=yOeo9+1LpUBAzHJTEb8PRL9cLa7EyGTJmAETtHuZXYi0MwPfkXv5m8DHDbIyjRrfwEJkimOKhyyLX9f6lDPlI/hxMaxW/ya5Z96dVMR+0oNId1V5uWnI26TZAsdzfjWDSptTbnnKWKBl7CjnCuyPDIzzAoAAxwGvIRPl6smrST5w+C6eTCNwg/atB9kwf2c7/3IISm9R/YrBkoxzk/ykRtICK1qLC0NFEzdHRxWtZfcKU+p+MEH7Vy04IHn/+rFqYum9FEcaXf36LOMKTLh5Fyf+uvw6XayRXSCpFjiMNjv25uRTQALaamBGZNyujF6fpGHynxwwcFrdB0LiVdYcGQ==
+ bh=jLR7qSPxTd+afqPsiPrscoff0J1nzKBbW+gkdkUAwv0=;
+ b=Mfay+RpWXRLMqAuWNhYzfLA3hJAeYG4pE9FXwari4k8RcLg4dxHWvnbVq9079UtqfR54FPA11t7Y8FQ4SxqR/1KFeWPdlbFBTIN7Us1foVgQWc2r1+Y7SERCwjZwg8YoFvjnJP9UjYV9SAOzlqEdNqk4YGkqcWmwNpNYzBudbs4ePXTsa3Xscub0NbQcjrIYh3/0lCzzP7qe36karU7Y5b8BCwb+/gtg86y+l6OAT8v/HcZDMphyqzAypuP1Q4lTUKlMAPivI2N+wtDPATLxwXk2iG1rsTRyXlbn5aBV8Owb9tdAHqmFduzXWEHUKfZai3jmWwUmvoGeka6sWACb1w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3gzr/RbAXId7cWrsuk86VZvuMpbv8wBaWRdqBOicS0M=;
- b=TFuK9H+VR5OXkwHTzeK9Yw7YnN8dcXjM2HstHnY5sMd3FWzpibEiJyBAYvTR5x72WPtpShYPsJTUqIl5CXKK7wsOCCJvsEkpI7YFI++Y/VDLvAK3MW79ywQ9odJjfHw6LDC/m46Cpovb/lpxiwaFyG0r2jWKVrCDxvLb8xK3f1C1RvFPiMUpTI650BNLya/gLNWlpPUZelaEHfzuhdkFTgZaWJ3YCtuDw3xX8KDjgSBH6dNLUlU8sN/TwTi+FmmKsnb2HTFWy+3dOKqBBj+9bICiR2O+V+mxQSj3a5ms+4BXWHOOeoW98Oiy68VKH8ywGjeS8gi1i0oAyop66wQchA==
-Received: from CH0PR03CA0450.namprd03.prod.outlook.com (2603:10b6:610:10e::28)
- by MW3PR12MB4425.namprd12.prod.outlook.com (2603:10b6:303:5e::21) with
+ bh=jLR7qSPxTd+afqPsiPrscoff0J1nzKBbW+gkdkUAwv0=;
+ b=gmNdghI/dWFLdcP3YZQ+grSmkj9r/EGedtrZ18fMcjtsgm7HWC5FHdDiLAtKWxmYjRbmszpAKWYb2JIkp5P3uVw/mtG3ec4+LYIs7cQhxL4O4Qv7JQXNyn/ytKHJMKT3vVgzDYb+dw38U71P+Qju/dT/XCnNIRKjC4aPAve64LKfyiqBGAY77lfZjsHBN3CDmFdV2Q0iG4v/79MZKZFe+xBeSzjJYJpNsHyIbmfNYNwHFuJsIA3BujRfQSkQkI+m8eowquNskmLSnGKwZOpgzO0nO0Lqo9Ku8KZClDgxwgHI2p4gF5YrHGaoEPS+GL91butqzLYl8Ytn7qU3HwZ3sA==
+Received: from BY5PR13CA0023.namprd13.prod.outlook.com (2603:10b6:a03:180::37)
+ by LVXPR12MB999196.namprd12.prod.outlook.com (2603:10b6:408:3dc::16) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 01:25:24 +0000
-Received: from CH3PEPF0002457C.namprd04.prod.outlook.com
- (2603:10b6:610:10e:cafe::9c) by CH0PR03CA0450.outlook.office365.com
- (2603:10b6:610:10e::28) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 01:25:24 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Tue, 15 Dec
+ 2026 01:25:32 +0000
+Received: from PH7PEPF00000007.namprd04.prod.outlook.com
+ (2603:10b6:a03:180:cafe::4c) by BY5PR13CA0023.outlook.office365.com
+ (2603:10b6:a03:180::37) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Tue, 15
+ Dec 2026 01:25:32 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
 Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- CH3PEPF0002457C.mail.protection.outlook.com (10.167.252.22) with Microsoft
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ PH7PEPF00000007.mail.protection.outlook.com (10.167.243.38) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 01:25:24 +0000
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 01:25:32 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 14 Dec
- 2026 17:25:04 -0800
+ 2026 17:25:12 -0800
 Received: from xinmengs-dev-vm-linux.nvidia.com (10.126.230.37) by
  rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 17:25:02 -0800
+ 15.2.2562.58; Mon, 14 Dec 2026 17:25:10 -0800
 From: Simon Song <xinmengs@nvidia.com>
 To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
 	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
 	<linux-pci@vger.kernel.org>
-CC: Zhi Wang <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
+CC: Simon Song <xinmengs@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
 	<yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
 	<airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
 	<alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
@@ -105,15 +105,15 @@ CC: Zhi Wang <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
 	<ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
 	<kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
 	<aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
-	<daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
-	<jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
-	<dri-devel@lists.freedesktop.org>, <peter@colberg.org>,
-	<xinmengs@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
 	<linux-mm@kvack.org>, Lorenzo Stoakes <ljs@kernel.org>
-Subject: [PATCH v7 2/8] rust: vfio: add common VFIO device handling
-Date: Mon, 14 Dec 2026 17:24:37 -0800
-Message-ID: <20261215012447.2730289-3-xinmengs@nvidia.com>
+Subject: [PATCH v7 7/8] rust: pci: add StandardBarIndex and Device::from_raw()
+Date: Mon, 14 Dec 2026 17:24:42 -0800
+Message-ID: <20261215012447.2730289-8-xinmengs@nvidia.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261215012447.2730289-1-xinmengs@nvidia.com>
 References: <20261215012447.2730289-1-xinmengs@nvidia.com>
@@ -132,530 +132,120 @@ X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PEPF0002457C:EE_|MW3PR12MB4425:EE_
-X-MS-Office365-Filtering-Correlation-Id: c3f98826-3013-4384-feac-08df5a4a4b37
+X-MS-TrafficTypeDiagnostic: PH7PEPF00000007:EE_|LVXPR12MB999196:EE_
+X-MS-Office365-Filtering-Correlation-Id: 712eefb9-a3ec-4ff0-d9b5-08df5a4a4fd6
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|36860700016|23010399003|82310400026|18002099003|22082099003|10067099003|261021121427099003|261009223027099003|261102123227099003|261026121527099003|261022075727099003|261026140227099003|261022105027099003|261028144727099003|6133799003|11063799006|5023799004|56012099006|13003099007;
+	BCL:0;ARA:13230040|376014|82310400026|7416014|36860700016|23010399003|1800799024|11063799006|261009223027099003|6133799003|261021121427099003|261021123027099003|18002099003|22082099003|261102123227099003|56012099006|261022105027099003|261026140227099003|261028144727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	N+P8EDGxBKDB82+EpzVECqcmNLHKwP3i4mp6eQHdbG0mTAZvj2S4D6G4nSjloQP7+kQr+slN89OaVezqZk5QYfK3PWFaEeV24zsDMhqE9sHO/Nfanq6Gvzeg7hjCP2tL4lqF1VddkT/1OVov+W8xyGa5leTLqv8uqmoN/yxAV2EZ0+B9ET5dNgtpp6iBX3vOCf1h1+pE0RMkyJD5fV3Lhe0U6X3b7xU1LYJsAhZVOTbYKzgTYLx7KXGty46crf5PUclO86EOq+U1tA90m23UqS43ygg9FU6T4Jz8P2+U7NaMik6GAldHe/ImT3IBy37yENpYkfLLklk2ygYfMmJRX0fDJA8TpuG5HRynp/doThLbmFSOhEbaFaaIL3EZwE+vXCpnRd4FcLzs3duUCq/FOxR3ECEXlcVcFGRto+qSUImQx5z8Pnhh1xsfYeyqLRctlRZ2nfdvKYzrd4cwgTnLHIgpZqJVd8XVeTzS+9IWMHs0GlTKBQ+vz4cRutwnKS1BGf5TAgFJGmy5retpvFZTomfcGDemRQKuip+eJvJDTDsCEvSFbRhoNsM68PLf8WZ+0QKgwqJ6InaRdONTNXjR7ORzLjth/r6qCVKsR98VBr7UKS0XwkbLxtu64mjDD0WEmOzpct4QFKvZo9K/2i2izx1LYgu00GWQf2xeQJP1sFcVE4zYKuRi9+rwy/SPKCOhYDRVIQLUKrGfpqJTCMKvqg==
+	t85GvidHLtzbkSjWZW7M7zNWFJYAYTUa42oWr2/9QE1lvMdcI8vpi5qtv9O1Kx0XD9mBcdV3jJHdKxxb8N/0ySf0qIoD7KmXIoepVephzU1U7lHkGVM89cwj1YNSR5m46i4Ff4wIyEKr4mc4rNWYObNCaTMzf2cffse4XYaR0WNb1LsUe4tzScXLHhHUDrrPa8ruwd7kgWxfRK3gO0TpGNm99RC0sEjW72pHf0j7xG64Su8wPuHuk9EgCxnceuBF+kHkXIDYvuKX+4IfjATFQ1rtRPJHWafNzyd9OGvBuz26KF0jOHwEUQ0gdSwZsz49/txEbGgMzxj8HbEjGQST6fXm6yxVYWWa/x5if1NxpH9VUrAyEQCmojzyJMX2PFbpjflJuQjAD5hPZNJLh2dPxE3Ic7NOsrgDPXklhbOQb9wrZcgUJdy/PaExsZ4JOCdcCYybKGzjR2QTGbOHTDxXW7jgqyQhjPHOunbaUcQxnhEAhC0BUW9g9rsRTQdQWfuqYrd4BJwPmzZ4ZP3cUlB6hCU8WTK9KscNqydLj/KXhRATqu6YXOOPIfMeI1w8PHlVdwpK/9insCw7nImZBfr6VG/5xATGPHUJK+/18M3cJvjIguKH1I64B924LgnsphXDlhL6B5dESIUmx22k5k6yVBfRJXAg8CtuAiHiMBwLcqqFBtIc/zh9yXSbOk4MwWf23aK3CziAu6O5rWQLRdXyJA==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(18002099003)(22082099003)(10067099003)(261021121427099003)(261009223027099003)(261102123227099003)(261026121527099003)(261022075727099003)(261026140227099003)(261022105027099003)(261028144727099003)(6133799003)(11063799006)(5023799004)(56012099006)(13003099007);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(82310400026)(7416014)(36860700016)(23010399003)(1800799024)(11063799006)(261009223027099003)(6133799003)(261021121427099003)(261021123027099003)(18002099003)(22082099003)(261102123227099003)(56012099006)(261022105027099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	90R6SGj+w36oS9rmvBSx0Vn/dOTS+5buWGXQiyyLHkIUtv5RPbifYZQ8CCOcBNOqjb8T8sMCI9aXV27oBMEsL8uxqBBo5w1KuTPr9rwd3c87IVGPiviDJvOzG6SNRSLB69CBYBVs1wZuTrEp2DmZIVbq4Y2YZ4HGF5K6EZ1q86fdtNkHpbuRFf/80K6d4IiM9mRweyH58UjKwZVWrRgJBkWHxLXfHfqIPLh8VQkb3xus8x6mzUlHdpU0EzCyipflIt2NYKTYO0YQiRQt7CjIGgOhhMwtGgHoo371iAwL28mLw1jvOfEoCUYK8B/QD6ZerniX8ZlM4iPwd+ZNswTMkPkZoZ8VZDuf9tO3Eyvg1+vuADclpyyHxkAJ07fRz6kkJakU+izRgPg9TF/L9cvuln71rOOCYUMywLLT1JPksEVGkGs2cawou4oaKKahgarb
+	+9mUgJHs4/5DqZ/Thp6YqdnJf8nO8p1rEOnGmqOZ/YsE+5Ej+SFPoCiwWgbPuEh3IpvoG6RZ6jrqhprEDtXjNMDx18tc/qj/N7Oyk9EZI/snciOwPhmKeqn16zQddV9MuubTOy89GuhxAX4hx7gXz17BNtx4ElouPBbKGIyH6WVwctxd9xrdOZB+c3raIOaiFXBMRHPUg6hMCpdWiNr6+WR1vPi5cw6KgGhxBOIzvlo0ZYZA3lMUbFSTU3F2lcx743PQTB9oxnSweb2pvWysLMQrXZmUKQAHYy3a8Wt562DRrZCahxHiR3K31KUwhMNOUetZmC5KQbc04hpcfFplc2GG/yfkQpkt0EjiF3DrtpLqJvh73x32W4hCMV/Y0PZ2Hf9961tIgJaKpdoGUJY8/uChypf/d+w2tzTF74D5AbZOaJhtxiemwIOl3g4X0J9y
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 01:25:24.4838
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 01:25:32.2895
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c3f98826-3013-4384-feac-08df5a4a4b37
+X-MS-Exchange-CrossTenant-Network-Message-Id: 712eefb9-a3ec-4ff0-d9b5-08df5a4a4fd6
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH3PEPF0002457C.namprd04.prod.outlook.com
+	PH7PEPF00000007.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4425
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LVXPR12MB999196
 
-From: Zhi Wang <zhiw@nvidia.com>
+The Rust VFIO PCI abstraction needs a checked type for standard BAR
+indices in its BAR length callback. It also needs to borrow a
+pci::Device from the struct pci_dev pointer that the VFIO PCI core
+keeps, to read the resource length.
 
-A VFIO PCI device contains a VFIO device. Expose that relationship in
-Rust so common device handling is independent of PCI resources.
+Add StandardBarIndex for indices below PCI_STD_NUM_BARS and
+Device::from_raw() to borrow a Device from a struct pci_dev pointer.
 
-Add vfio::DeviceBase, a C VFIO device structure followed by pointers to
-callback data, and vfio::Device, its alias for struct vfio_device. The
-data is registration data and data kept from the first successful open
-until the last close, which can borrow the former. Share reference
-counting and callback-data lifetime handling in vfio.
-
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Reviewed-by: Danilo Krummrich <dakr@kernel.org>
-Acked-by: Alex Williamson <alex@shazbot.org>
+Suggested-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Simon Song <xinmengs@nvidia.com>
 ---
- MAINTAINERS                     |   4 +
- drivers/vfio/Kconfig            |   8 +
- rust/bindings/bindings_helper.h |   2 +
- rust/helpers/helpers.c          |   1 +
- rust/helpers/vfio.c             |  12 ++
- rust/kernel/lib.rs              |   2 +
- rust/kernel/vfio.rs             | 362 ++++++++++++++++++++++++++++++++
- 7 files changed, 391 insertions(+)
- create mode 100644 rust/helpers/vfio.c
- create mode 100644 rust/kernel/vfio.rs
+ rust/kernel/pci.rs    | 16 +++++++++++++++-
+ rust/kernel/pci/io.rs | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 44 insertions(+), 1 deletion(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 49b3d2d26e97d..0bb66f8b92632 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -29361,6 +29361,8 @@ F:	drivers/vfio/cdx/*
+diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+index 706e8d8907477..1cbd61353c7b5 100644
+--- a/rust/kernel/pci.rs
++++ b/rust/kernel/pci.rs
+@@ -59,7 +59,8 @@
+     ConfigSpaceSize,
+     DevresBar,
+     Extended,
+-    Normal, //
++    Normal,
++    StandardBarIndex, //
+ };
+ pub use self::iov::{
+     SriovDisable,
+@@ -690,6 +691,19 @@ pub struct Device<Ctx: device::DeviceContext = device::Normal>(
+ );
  
- VFIO DRIVER
- M:	Alex Williamson <alex@shazbot.org>
-+M:	Simon Song <xinmengs@nvidia.com> (RUST)
-+M:	Danilo Krummrich <dakr@kernel.org> (RUST)
- L:	kvm@vger.kernel.org
- S:	Maintained
- T:	git https://github.com/awilliam/linux-vfio.git
-@@ -29371,6 +29373,8 @@ F:	drivers/vfio/
- F:	include/linux/vfio.h
- F:	include/linux/vfio_pci_core.h
- F:	include/uapi/linux/vfio.h
-+F:	rust/helpers/vfio.c
-+F:	rust/kernel/vfio.rs
- F:	tools/testing/selftests/vfio/
- 
- VFIO FSL-MC DRIVER
-diff --git a/drivers/vfio/Kconfig b/drivers/vfio/Kconfig
-index b9d6e1c22aed5..3b8a647d8ba49 100644
---- a/drivers/vfio/Kconfig
-+++ b/drivers/vfio/Kconfig
-@@ -14,6 +14,14 @@ menuconfig VFIO
- 	  If you don't know what to do here, say N.
- 
- if VFIO
-+
-+config RUST_VFIO_ABSTRACTIONS
-+	bool "Rust VFIO abstractions"
-+	depends on RUST && VFIO=y
-+	help
-+	  This enables the Rust abstractions for the VFIO API, used by Rust
-+	  drivers that expose devices to userspace through VFIO.
-+
- config VFIO_DEVICE_CDEV
- 	bool "Support for the VFIO cdev /dev/vfio/devices/vfioX"
- 	depends on IOMMUFD && !SPAPR_TCE_IOMMU
-diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
-index 3791af0aadc73..a5781bc1ea85f 100644
---- a/rust/bindings/bindings_helper.h
-+++ b/rust/bindings/bindings_helper.h
-@@ -93,6 +93,7 @@
- #include <linux/task_work.h>
- #include <linux/tracepoint.h>
- #include <linux/usb.h>
-+#include <linux/vfio.h>
- #include <linux/wait.h>
- #include <linux/workqueue.h>
- #include <linux/xarray.h>
-@@ -115,6 +116,7 @@
- const size_t RUST_CONST_HELPER_ARCH_SLAB_MINALIGN = ARCH_SLAB_MINALIGN;
- const size_t RUST_CONST_HELPER_ARCH_KMALLOC_MINALIGN = ARCH_KMALLOC_MINALIGN;
- const size_t RUST_CONST_HELPER_PAGE_SIZE = PAGE_SIZE;
-+const unsigned int RUST_CONST_HELPER_VFIO_DEVICE_RESET = VFIO_DEVICE_RESET;
- const size_t RUST_CONST_HELPER_GENLMSG_DEFAULT_SIZE = GENLMSG_DEFAULT_SIZE;
- const gfp_t RUST_CONST_HELPER_GFP_ATOMIC = GFP_ATOMIC;
- const gfp_t RUST_CONST_HELPER_GFP_KERNEL = GFP_KERNEL;
-diff --git a/rust/helpers/helpers.c b/rust/helpers/helpers.c
-index d62c7be1ca7bd..520df156283cc 100644
---- a/rust/helpers/helpers.c
-+++ b/rust/helpers/helpers.c
-@@ -105,6 +105,7 @@
- #include "time.c"
- #include "uaccess.c"
- #include "usb.c"
-+#include "vfio.c"
- #include "vmalloc.c"
- #include "wait.c"
- #include "workqueue.c"
-diff --git a/rust/helpers/vfio.c b/rust/helpers/vfio.c
-new file mode 100644
-index 0000000000000..f1b371554b43e
---- /dev/null
-+++ b/rust/helpers/vfio.c
-@@ -0,0 +1,12 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include <linux/vfio.h>
-+
-+#if IS_ENABLED(CONFIG_RUST_VFIO_ABSTRACTIONS)
-+
-+__rust_helper void rust_helper_vfio_put_device(struct vfio_device *device)
-+{
-+	vfio_put_device(device);
-+}
-+
-+#endif
-diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
-index 1ab41129d557a..6cb471b386b45 100644
---- a/rust/kernel/lib.rs
-+++ b/rust/kernel/lib.rs
-@@ -147,6 +147,8 @@
- pub mod uaccess;
- #[cfg(CONFIG_USB = "y")]
- pub mod usb;
-+#[cfg(CONFIG_RUST_VFIO_ABSTRACTIONS)]
-+pub mod vfio;
- pub mod workqueue;
- pub mod xarray;
- 
-diff --git a/rust/kernel/vfio.rs b/rust/kernel/vfio.rs
-new file mode 100644
-index 0000000000000..1744bca3f70c5
---- /dev/null
-+++ b/rust/kernel/vfio.rs
-@@ -0,0 +1,362 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+//! Virtual Function I/O (VFIO) devices and callback data.
-+//!
-+//! A [`Device`] wraps a C `struct vfio_device` together with the data its driver's callbacks
-+//! use.
-+//!
-+//! C header: [`include/linux/vfio.h`](srctree/include/linux/vfio.h)
-+
-+// The PCI abstraction is currently the only user of these helpers.
-+#![expect(dead_code)]
-+
-+use crate::{
-+    bindings,
-+    prelude::*,
-+    sync::aref::AlwaysRefCounted,
-+    types::{
-+        ForeignOwnable,
-+        NotThreadSafe,
-+        Opaque, //
-+    }, //
-+};
-+use core::{
-+    cell::UnsafeCell,
-+    marker::PhantomData,
-+    ptr::NonNull, //
-+};
-+
-+/// Reset the VFIO device.
-+pub const DEVICE_RESET: u32 = bindings::VFIO_DEVICE_RESET;
-+
-+/// The context in which a VFIO device reference is valid.
-+///
-+/// Callback views can only be borrowed from the corresponding VFIO trampoline.
-+/// They cannot be refcounted or shared across threads.
-+pub trait DeviceContext: private::Sealed {}
-+
-+/// A callback context in which VFIO keeps the device open.
-+///
-+/// Registration data and open data are available throughout such a callback.
-+pub trait IoContext: DeviceContext {}
-+
-+/// An ordinary device reference, without callback-specific operations.
-+pub struct Normal;
-+
-+/// The device is undergoing its exclusive first-open callback.
-+pub struct Open;
-+
-+/// The device is borrowed for a VFIO ioctl callback on the current thread.
-+pub struct Ioctl;
-+
-+/// The device is borrowed for a VFIO read callback on the current thread.
-+pub struct Read;
-+
-+/// The device is borrowed for a VFIO write callback on the current thread.
-+pub struct Write;
-+
-+/// The device is borrowed for a VFIO mmap callback on the current thread.
-+pub struct Mmap;
-+
-+/// The device is borrowed for a VFIO region-info callback on the current thread.
-+pub struct GetRegionInfo;
-+
-+mod private {
-+    pub trait Sealed {}
-+
-+    impl Sealed for super::Normal {}
-+    impl Sealed for super::Open {}
-+    impl Sealed for super::Write {}
-+    impl Sealed for super::Mmap {}
-+    impl Sealed for super::Ioctl {}
-+    impl Sealed for super::Read {}
-+    impl Sealed for super::GetRegionInfo {}
-+}
-+
-+impl DeviceContext for Normal {}
-+impl DeviceContext for Open {}
-+impl DeviceContext for Write {}
-+impl DeviceContext for Mmap {}
-+impl DeviceContext for Ioctl {}
-+impl DeviceContext for Read {}
-+impl DeviceContext for GetRegionInfo {}
-+
-+impl IoContext for Write {}
-+impl IoContext for Mmap {}
-+impl IoContext for Ioctl {}
-+impl IoContext for Read {}
-+impl IoContext for GetRegionInfo {}
-+
-+/// The data the driver of a [`Device`] shares with its callbacks.
-+///
-+/// Bus-specific operations traits extend this trait.
-+pub trait Operations: Sized + Send + Sync + 'static {
-+    /// Data owned by the registration and passed to VFIO callbacks.
+ impl<Ctx: device::DeviceContext> Device<Ctx> {
++    /// Creates a reference to a [`Device`] from a pointer to a `struct pci_dev`.
 +    ///
-+    /// It can borrow resources of the driver's binding for `'res`. Per-device state lives here.
-+    type RegistrationData<'res>: Send + Sync + 'res;
-+
-+    /// Data shared by callbacks from the first successful open until the last close.
++    /// # Safety
 +    ///
-+    /// It can borrow the registration data for `'reg`.
-+    type OpenData<'reg, 'res: 'reg>: Send + Sync + 'reg;
-+}
++    /// `ptr` must point to a valid `struct pci_dev` whose reference count remains nonzero
++    /// throughout `'a`. The caller must uphold the guarantees of `Ctx` throughout `'a`.
++    #[inline]
++    pub unsafe fn from_raw<'a>(ptr: *mut bindings::pci_dev) -> &'a Self {
++        // SAFETY: By the safety requirements, `ptr` is valid for `'a`, and `Self` is a
++        // transparent wrapper of `struct pci_dev`.
++        unsafe { &*ptr.cast() }
++    }
 +
-+/// Callback data stored after the C device structure.
-+///
-+/// The registration data and the open data of `T` are both written with the placeholder
-+/// lifetime `'static`, because the device has no lifetime to name.
+     #[inline]
+     fn as_raw(&self) -> *mut bindings::pci_dev {
+         self.0.get()
+diff --git a/rust/kernel/pci/io.rs b/rust/kernel/pci/io.rs
+index 953e16735c6ed..e4e6e36a99d24 100644
+--- a/rust/kernel/pci/io.rs
++++ b/rust/kernel/pci/io.rs
+@@ -158,6 +158,35 @@ fn as_view(self) -> ConfigSpace<'a, T> {
+     }
+ }
+ 
++/// The index of one of the standard BARs of a PCI device.
 +///
 +/// # Invariants
 +///
-+/// `reg_data` is `None` until a registration publishes its data, and is not changed again. The
-+/// data is pinned and remains valid while the device is registered. After unregistration or a
-+/// failed registration attempt, the pointer may dangle; its pointee must never again be
-+/// accessed through this device.
-+/// `open_data` is `None` outside a successful first open, otherwise it owns a pinned allocation
-+/// until the last close. The bus-specific layer drains callbacks before either is released.
-+struct CallbackData<T: Operations> {
-+    reg_data: UnsafeCell<Option<NonNull<T::RegistrationData<'static>>>>,
-+    open_data: UnsafeCell<Option<NonNull<T::OpenData<'static, 'static>>>>,
-+}
++/// The index is less than `PCI_STD_NUM_BARS`.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct StandardBarIndex(u32);
 +
-+/// A C VFIO device structure `Raw`, followed by the callback data of the driver `T`.
-+///
-+/// `raw` is the first field, so the `vfio_device` at the beginning of `Raw` is also at the
-+/// beginning of `Self`, as `vfio_alloc_device()` requires.
-+///
-+/// Use the alias [`Device`].
-+///
-+/// # Invariants
-+///
-+/// - `Raw` is a C structure that begins with its `struct vfio_device`.
-+/// - The data stored is only valid as described for `CallbackData`.
-+/// - `raw` is initialized and remains alive while borrowed. The reference count of its embedded
-+///   `vfio_device` owns the allocation.
-+/// - For [`Open`] and [`IoContext`] references, registration data is published and remains
-+///   valid for the reference's lifetime.
-+#[doc(hidden)]
-+#[repr(C)]
-+pub struct DeviceBase<Raw, T: Operations, Ctx: DeviceContext = Normal> {
-+    raw: Opaque<Raw>,
-+    data: CallbackData<T>,
-+    _context: PhantomData<(T, Ctx, NotThreadSafe)>,
-+}
-+
-+/// A VFIO device, wrapping `struct vfio_device`.
-+pub type Device<T, Ctx = Normal> = DeviceBase<bindings::vfio_device, T, Ctx>;
-+
-+impl<Raw, T: Operations, Ctx: DeviceContext> DeviceBase<Raw, T, Ctx> {
-+    /// Initializes the Rust fields of a newly allocated device.
++impl StandardBarIndex {
++    /// Creates a standard BAR index.
 +    ///
-+    /// # Safety
-+    ///
-+    /// `this` must point to an allocation with the size and alignment of `Self`, whose `raw`
-+    /// has been initialized. `Raw` must be a C structure that begins with its
-+    /// `struct vfio_device`. Nothing else may access the allocation during this call.
++    /// Returns [`EINVAL`] if `index` is at least `PCI_STD_NUM_BARS`.
 +    #[inline]
-+    unsafe fn init(this: *mut Self) {
-+        // SAFETY: The caller provides exclusive access to a suitable allocation.
-+        // INVARIANT: No data is published, and no open data exists.
-+        unsafe {
-+            (&raw mut (*this).data).write(CallbackData {
-+                reg_data: UnsafeCell::new(None),
-+                open_data: UnsafeCell::new(None),
-+            })
-+        };
-+        // SAFETY: By the same reasoning above, `_context` can be written.
-+        unsafe { (&raw mut (*this)._context).write(PhantomData) };
++    pub const fn new(index: u32) -> Result<Self> {
++        if index >= bindings::PCI_STD_NUM_BARS {
++            return Err(EINVAL);
++        }
++
++        // INVARIANT: `index` was checked above.
++        Ok(Self(index))
 +    }
 +
-+    /// Recovers `&Self` from the `vfio_device` VFIO passes to a callback.
-+    ///
-+    /// # Safety
-+    ///
-+    /// `vdev` must point to the `vfio_device` at the beginning of a `Self` that remains alive
-+    /// for `'a`. The caller must provide the guarantees of `Ctx` throughout the borrow.
++    /// Returns the index as an integer.
 +    #[inline]
-+    unsafe fn from_raw_vfio<'a>(vdev: *mut bindings::vfio_device) -> &'a Self {
-+        // SAFETY: By the type invariants, `Raw` begins with its `vfio_device`, and `raw` is the
-+        // first field of `Self`. The caller guarantees validity.
-+        // INVARIANT: The caller provides the guarantees of `Ctx`.
-+        unsafe { &*vdev.cast() }
-+    }
-+
-+    #[inline]
-+    fn as_raw(&self) -> *mut Raw {
-+        self.raw.get()
-+    }
-+
-+    #[inline]
-+    fn as_raw_vfio(&self) -> *mut bindings::vfio_device {
-+        // By the type invariants, `Raw` begins with its `vfio_device`.
-+        self.as_raw().cast()
++    pub const fn as_u32(self) -> u32 {
++        self.0
 +    }
 +}
 +
-+impl<Raw, T: Operations> DeviceBase<Raw, T> {
-+    /// Publishes the registration data passed to callbacks.
-+    ///
-+    /// # Safety
-+    ///
-+    /// The device must not have been registered, and this must be the only call for it.
-+    /// `data` must point to pinned data that remains valid until the device has been
-+    /// unregistered or, if registration fails, is not accessed through this device.
-+    #[inline]
-+    unsafe fn publish_registration_data<'res>(&self, data: NonNull<T::RegistrationData<'res>>) {
-+        // SAFETY: The device has not been registered, so no callback can read the slot, and
-+        // this is the only call that writes it.
-+        // INVARIANT: The slot is written once; the caller keeps `data` valid.
-+        unsafe { *self.data.reg_data.get() = Some(data.cast()) };
-+    }
-+
-+    /// Destroys the open data.
-+    ///
-+    /// # Safety
-+    ///
-+    /// Call once after a successful [`DeviceBase::open`], with all I/O callbacks drained and
-+    /// the next first open excluded. Registration data and the resources the open data borrows
-+    /// must remain alive.
-+    unsafe fn close(&self) {
-+        // SAFETY: The last close exclusively takes the allocation published by `open()`.
-+        let raw = unsafe { &mut *self.data.open_data.get() }
-+            .take()
-+            .expect("VFIO OpenData is expected to be populated.");
-+        // SAFETY: `raw` came from `into_foreign()` in `open()` and is not used again. The
-+        // allocation is destroyed without moving it.
-+        drop(unsafe {
-+            <Pin<KBox<T::OpenData<'static, 'static>>>>::from_foreign(raw.as_ptr().cast())
-+        });
-+    }
-+}
-+
-+impl<Raw, T: Operations> DeviceBase<Raw, T, Open> {
-+    /// Creates the open data from the registration data.
-+    ///
-+    /// The [`Open`] context guarantees an exclusive first open of a registered device, whose
-+    /// registration data remains valid until the last close.
-+    ///
-+    /// # Safety
-+    ///
-+    /// - No open data may exist.
-+    /// - The caller chooses `'a` and `'res`; this function cannot tie either to the time the
-+    ///   data is valid. `init` must therefore use the registration data parametrically, as a
-+    ///   function generic over its lifetimes does: nothing borrowed from it may escape, other
-+    ///   than into the returned open data.
-+    /// - `init` must not capture references that are only valid for the callback and store
-+    ///   them in the open data, which outlives the callback.
-+    /// - The open data must be destroyed with [`DeviceBase::close`] at the last close.
-+    unsafe fn open<'a, 'res: 'a, I>(
-+        &'a self,
-+        init: impl FnOnce(&'a T::RegistrationData<'res>) -> I,
-+    ) -> Result
-+    where
-+        I: PinInit<T::OpenData<'a, 'res>, Error>,
-+    {
-+        // SAFETY: By the type invariants, an `Open` reference only exists for a registered
-+        // device, which has published registration data that nothing changes anymore. The
-+        // data remains valid until the last close.
-+        let reg_data = unsafe { *self.data.reg_data.get() }
-+            .expect("VFIO registration data is expected to be published.");
-+        // SAFETY: By the same reasoning above, the registration data is valid; only its
-+        // lifetime is named here.
-+        let reg_data = unsafe { reg_data.cast::<T::RegistrationData<'res>>().as_ref() };
-+
-+        // Allocate before calling the driver so allocation failure cannot follow open.
-+        let data = KBox::pin_init(pin_init::pin_init_scope(|| Ok(init(reg_data))), GFP_KERNEL)?;
-+        // The stored type only differs in lifetimes, which do not affect the layout.
-+        let raw = data.into_foreign().cast::<T::OpenData<'static, 'static>>();
-+        // SAFETY: The first open is exclusive, and no I/O callback runs before it returns.
-+        // INVARIANT: The allocation is pinned and owned by the slot until `close()`.
-+        unsafe { *self.data.open_data.get() = NonNull::new(raw) };
-+        Ok(())
-+    }
-+}
-+
-+impl<Raw, T: Operations, Ctx: IoContext> DeviceBase<Raw, T, Ctx> {
-+    /// Returns the registration data and the open data, for an I/O callback.
-+    ///
-+    /// # Safety
-+    ///
-+    /// The data is named with the placeholder lifetime `'static`, which is not the time the
-+    /// data is valid. The caller must use both parametrically, as a function generic over
-+    /// their lifetimes does: nothing borrowed from them may outlive the callback, and nothing
-+    /// borrowed for the callback may be stored in them.
-+    #[inline]
-+    unsafe fn callback_data(
-+        &self,
-+    ) -> (
-+        &T::RegistrationData<'static>,
-+        Pin<&T::OpenData<'static, 'static>>,
-+    ) {
-+        // SAFETY: By the type invariants, an `IoContext` reference only exists during an I/O
-+        // callback on an open, registered device. VFIO excludes the last close and
-+        // unregistration for its duration, so by the type invariants of `CallbackData` both
-+        // slots hold valid data that nothing changes, and the open data is pinned.
-+        let reg_data = unsafe { *self.data.reg_data.get() }
-+            .expect("VFIO registration data is expected to be published.");
-+        // SAFETY: By the same reasoning above, nothing changes the open data slot.
-+        let open_data = unsafe { *self.data.open_data.get() }
-+            .expect("VFIO OpenData is expected to be populated.");
-+        // SAFETY: By the same reasoning above, the registration data is valid for this callback.
-+        let reg_data = unsafe { reg_data.as_ref() };
-+        // SAFETY: `open_data` came from `into_foreign()` in `open()`. By the same reasoning
-+        // above, `close()` cannot pass it to `from_foreign()` during this callback.
-+        let open_data = unsafe {
-+            <Pin<KBox<T::OpenData<'static, 'static>>>>::borrow(open_data.as_ptr().cast())
-+        };
-+        (reg_data, open_data)
-+    }
-+}
-+
-+// SAFETY: VFIO uses the embedded class device's refcount to own the full allocation.
-+unsafe impl<Raw, T: Operations> AlwaysRefCounted for DeviceBase<Raw, T> {
-+    #[inline]
-+    fn inc_ref(&self) {
-+        // SAFETY: A shared reference keeps the initialized VFIO device alive.
-+        unsafe { bindings::get_device(&raw mut (*self.as_raw_vfio()).device) };
-+    }
-+
-+    #[inline]
-+    unsafe fn dec_ref(obj: NonNull<Self>) {
-+        // By the type invariants, `Raw` begins with its `vfio_device`, and `raw` is the first
-+        // field of `Self`.
-+        let vdev = obj.as_ptr().cast::<bindings::vfio_device>();
-+        // SAFETY: The caller owns the VFIO reference being released.
-+        unsafe { bindings::vfio_put_device(vdev) };
-+    }
-+}
-+
-+// SAFETY: VFIO serializes open/close transitions, and callback data is `Send + Sync`.
-+unsafe impl<Raw, T: Operations> Send for DeviceBase<Raw, T> {}
-+
-+// SAFETY: Shared access only changes the embedded class device's reference count. I/O callbacks
-+// share `Sync` data; VFIO excludes them from mutations of `open_data` during first open and
-+// last close, and registration data follows the registration lifetime. Mutable C state is
-+// managed by the VFIO core.
-+unsafe impl<Raw, T: Operations> Sync for DeviceBase<Raw, T> {}
-+
-+/// Capability buffer supplied by VFIO for a region-info callback.
-+#[repr(transparent)]
-+pub struct InfoCap(Opaque<bindings::vfio_info_cap>);
-+
-+impl InfoCap {
-+    /// Creates a reference to an [`InfoCap`] from a raw pointer.
-+    ///
-+    /// # Safety
-+    ///
-+    /// `ptr` must point to a `struct vfio_info_cap` that satisfies the VFIO core's invariants,
-+    /// remains valid for `'a` and is not accessed in any other way for the duration of `'a`.
-+    #[inline]
-+    pub(crate) unsafe fn from_raw<'a>(ptr: *mut bindings::vfio_info_cap) -> &'a mut Self {
-+        // SAFETY: `Self` is a transparent wrapper around `struct vfio_info_cap`. The caller
-+        // guarantees that `ptr` is valid and exclusively accessible for `'a`.
-+        unsafe { &mut *ptr.cast() }
-+    }
-+
-+    /// Returns a raw pointer to the `struct vfio_info_cap`.
-+    #[inline]
-+    pub(crate) fn as_raw(&self) -> *mut bindings::vfio_info_cap {
-+        self.0.get()
-+    }
-+}
+ /// A PCI BAR to perform I/O-Operations on.
+ ///
+ /// I/O backend assumes that the device is little-endian and will automatically
 -- 
 2.43.7
 
