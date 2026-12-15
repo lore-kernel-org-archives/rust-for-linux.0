@@ -1,107 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324592;
-	b=aZQWTKQId7g4LtHgrwT2H+HfhJmGso5NPXyBv+6D7Tn8ufh7zRdKd33DGNnkd59ARXUb
-	 k2EKVpiTnBZHj26RGGKiMrlrdk99YhEhKTySJ/6gA4CrxIB7Uk6M/oLCN70dByujr6G60
-	 bDc1WknKfr0Qi5NFYRYrIxOa5i2EQN7y6kwouZ5mc21xeuuUwPXC/SjBy5ck8P7zNXB6H
-	 BIt5G/Nl9X9qWQsgXKVwIfFbi4PBY269XyX5ko7ADtOlI383+MlrtPtfLXrCvfKLLd+R4
-	 CEc1sS5LtCkoAxTYNZNRSR5z23sxM23o6Mpkkdru6AOz9Iq+JS6ZyRQtRGGog7hu2Mg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=gC2uMI+GZGWWc5lRjFdcKbVS5Eitfdi69onQsrS9kbc=;
-	b=fBDz1CEt83CnJ1K6Ln6s2Ltzx15OoAZZzb/CqKui/K2okm3T7cWReRYw8W3nKKn5URU3
-	 970CVbTYBBUU3Fv1pMOW/GWWuRdNvp4HO32VMVsdemClKJrJva0uciSEfOd0E1z1zS388
-	 BdGhUVHXDWCBmrqgZthqunKMp8acrjFY5UxqEuHzO4oonoSi4Nj2kd0/2SyAL6GSGOX1F
-	 5rX3UollBXH7xx2n8f1Y2k5khq9ZAnE9cMRK/qoy4a2vQJmYb24LNcbfoDdEn0mbndl8t
-	 6UlOUqYjjOY2ckWtS0BPFEyul3X3AtnJtHf7UT/nD8rI9K4DBK1HhItGX2Ja3dZtxMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mnxIqRFp;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.98
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797329477;
+	b=i/LcC5eXXBvLHtv7AiDbHKgYWWYS9qVeHKlJlTN0DHs12EE0bbtnNe0JdnZ7cfk8nC3z
+	 yR8iG73voRYqzigxBAwXy58U7Vg68IahcQqmr5SocgSROacGY56kTx6MAgkrJhRjWZaEz
+	 BxBYlz8LRNh2LaCHE1Qf1kP3xOxmjEUIFKJ4cqXGgBCA77T3E5P4DSD/WYjKdGSjocfVJ
+	 +8quQxHriIdVwXR6NKfGCeoMyUNQxvnEjzYrrqS0PHwbHIlIBFaTZpVHZkNJ3Jo+h6pov
+	 leX9fbJgpMH5s+TIbx8BOvIxsVjmzz8YUQLSCm1I3ER+9ae5+ex66qDiCl9cSRSy1Dg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329477;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=m5cGBjJuX373HrW4CHWdpINvxeF5Yr0hVKDfu3rk3LQ=;
+	b=JIIeQQdbDixWlBPF2flEDwtcQgkiIRlJoBVsZOevtBz/JIVKfjNBCH/DPj0aHiD82QHb
+	 hjR16uDTvZDGMb871OKsZJgxVHQuYAgkQD4yB6YqoLsbtlfyjUvrGUV10bOFb+tGFB8fW
+	 J9Pqq+CnOgC1LkbaL31ZPGBZQ5ehLj4wEpjCaKmyO+aT/BJi8bmAuMbIZphIfzIPec+yo
+	 IEqbkh9YzMzYy4q3msp8HzaXAudgYJvW5fTi0tuByvQ/cNxyNttNIpZI2hwc4LlJvzl5i
+	 84bkGFe0GW+CAVtuaQvZi2qbWe7H5MN7Ys3I0FTvnRJ/O/UcdQNwd2QX086hOy1JqzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=XvowDyBE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.98
+Received: from CWXP265CU008.outbound.protection.outlook.com (mail-ukwestazon11020098.outbound.protection.outlook.com [52.101.195.98])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5865C606A31D
-	for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 08:49:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5865C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F17606A31D;
+	Tue, 15 Dec 2026 10:11:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F17606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mnxIqRFp
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso227156a12.2
-        for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 00:49:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797324591; x=1797929391; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gC2uMI+GZGWWc5lRjFdcKbVS5Eitfdi69onQsrS9kbc=;
-        b=mnxIqRFp6/UqlBMJDlWZcwtWN5ximV/tq+23QrVMxHbVFk47M69EceHtNZk4u49rFC
-         9r27e5qzFKsCCNRkq3h2sIGY8jnvheLiBsA4AaoMbgsNNyjHCir6RwhV5amHr73FbFqx
-         aZqIlFxBB+i+L+lxQuRqyFby0+oBPLMOLgSH4maeQMzS49fvsV2ixB7CYvCOC9jb3ODq
-         0hSR/Lwww6FT77SFToY3vAMLuwP02viXZ9wo4J4ZYaib6cKv8ubggt0MvtxBzitwA9um
-         Y+lu6Qj6EcFEPBFb9egqKrj/N8CBzt2eKR6QHCvetGoNWZqGmsQbQZIoKRHoCMGKoqpO
-         w52g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797324591; x=1797929391;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gC2uMI+GZGWWc5lRjFdcKbVS5Eitfdi69onQsrS9kbc=;
-        b=Q8QDznOCupOYLydKqBArLvmIkJQK5m6B3jxY3upvU6hl+7tm0p+dpj9Q7N9dG41shn
-         cWV5XKPs0v19JhGbmOZhUEsghRCVCP6gEo2BQ1ucUozos1cV1dZYo4Nom3ohnAo22I7L
-         vOfFKs3+0eU8PrZ9AltEWGsmMhhIXDlnZJQDZVBjGUV7fc2fhjV6m0dibHSY2jpUGyM0
-         zCR00V0u/ZzogCjgswGJTOvJ+UVv5NIExGQfKFN8GtWEG9GRimcSeG8ZZAGccoI3hSt4
-         RNvuSwFKZouzbwUAs7HfWs6Ttb4/DMrCDIbCIonD7bUvbyDFOJzrziEPEB2fpsVFjOjZ
-         QeYQ==
-X-Forwarded-Encrypted: i=1; AL+hErF9l1BXVc9Y2uKRphoYr9YmAATV8RZFJsB63UH4lFu9zFVKyjjqq0OsR6L/E07kmwTL93uASHtQgBoHQLysgg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEc0vgHn9xZe77akohb0FrPR9Tj3GbLb+AtVo0xziPXjoq5kG6G
-	NEjKh8tPfvyo2odPMiPqLeYhADg32Sthf7diiIP2KuuuMbXoqoXS5zRO
-X-Gm-Gg: AZFdTZftktTCaXDLjaiv2xhR5lEmkTdqtqLlHOzEIPj7R6KK+aMcax9Z+hl5p89Xus5
-	Ao4u90pCgKe3F37RZ3wM7bkfT928KDQwCgWvPoPc2/A//Mu/0/zqEpf9EmrgUy123H+pcv6ecYl
-	yKauZgR2JtnbwV3XNIo6T1QfQj0JzMEClWzQggnm34AtcP/cg1jpkKmOIIAUsrP/s5toJkL0vc2
-	48q/3A2FmQnyN69XTfWCKO3fEyyWQ1tTLDtTerMIRLzi5nSf8a1bK5KpIDfND25qwCSblSXAjUz
-	YKCeCHNuJbZ167Zilkxxv2OAI9LwOLvKcd4/ZyBDgQHY8HplJ4caz2QvP3EtqM0GZM+IHJx4SMJ
-	R8StwflOZpwyCNHB6+plLwuvQzCcSc/Jsty2wqoNldhEFaGWpmbkqqiSH5APbJuPXUlD72kAeP4
-	yzWZHHh2miZM/ykGIBMehgl8rcEO5AYDA3rMXdXdz2CkgUiErcXje/7d3CchBEr9FYiFZfp1dEY
-	rqFBwBzW59stxN4Yf1IBPmAzqkAyN5kBnF17VAwKEEfZ4oqozsnEOrwuPdisrlHrMP58mG2frTs
-	vdwtPx3WcIlD/zfjbR3n4Z7dwyr20A2J
-X-Received: by 2002:a17:90b:3c0b:b0:3b0:a3eb:759d with SMTP id 98e67ed59e1d1-3b8ea00f5c0mr6273388a91.10.1797324590367;
-        Tue, 15 Dec 2026 00:49:50 -0800 (PST)
-Received: from ysq-QiTianM428-A376 ([111.201.209.250])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9aebesm12112435ad.43.2026.12.15.00.49.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:49:49 -0800 (PST)
-From: Shuoqi Yu <yusq77@gmail.com>
-To: Andreas Hindborg <a.hindborg@kernel.org>,
-	Lyude Paul <lyude@redhat.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>
-Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	rust-for-linux@vger.kernel.org,
-	Thomas Gleixner <tglx@kernel.org>,
-	John Stultz <jstultz@google.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
-	stable@vger.kernel.org,
-	Shuoqi Yu <yusq77@gmail.com>
-Subject: [PATCH v6 2/2] rust: time: add KUnit tests for Instant Delta clamping
-Date: Tue, 15 Dec 2026 16:48:40 +0800
-Message-ID: <8a14e77cfff254bf448db5a763b7301571579e67.1797301594.git.yusq77@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1797301594.git.yusq77@gmail.com>
-References: <cover.1797301594.git.yusq77@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=XvowDyBE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LyxILL96vmG+/wRlBbuP0MqzGc2O2Gg5S0I37qzBYCp9ehlXjKFTDdUYL5+a0XSkBGjGdhp5f0Ng+4fpHXPlkSS0juecJehWDQaZiGEe2ARwn+N7zU0StN768a49DPgBATlpiQI2Kaxho3Ke0d9GTIyVU+Unnsl1DUTGwSmO1PynaqQDy1Ajr3EgiWEIehKVTIyZLcLqFLw9O8FREEYVTnC04k6fGgbQunggLLlki5yk90Ha661EBPHXBq0cU1wmpGUBxbS5aIlUBpwQHLsbl1GT0jXxbFtDxv1n++zNjHuP7eOpVL45FUOvHCCFEg2cM1AB1psikyntTk8eN7QdzA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=m5cGBjJuX373HrW4CHWdpINvxeF5Yr0hVKDfu3rk3LQ=;
+ b=o3gJ6ZpSbDSjW1+E7ZilpGe/U5od3yJNuL6M4kHtNmqmoa4lAY3HlZgtTmJLe54ileT5O7ItPc2aEkGsfyebk7mai6UAzVmlthgt2IJhT+0pW/JPxsydFgRFxuOeFgMrTk7cmzw6yA35+v2/Ibq9jP2jaZUHdaAPYSHNcqwpOs9Kjo/whAjeANA2vEgroTRqHGSVgX6W6rWnzW8zivIpetv1FCVoSVrXgeEG8uUYVgUNMPr+fk83JEGwJM0lLUsDBPXcj5iNNtdaVjO9aejKv5I9RxEMDF1ZDqukvmj0MYT15g6qmnUWXLpIiZLalB1v2IwP6FAwhaDtt2X4Fzqpxg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=m5cGBjJuX373HrW4CHWdpINvxeF5Yr0hVKDfu3rk3LQ=;
+ b=XvowDyBEGR8iksgdpQDXZLmpemAQyOYKuyA96Rbty1ScKU9my9kY5pf+4tBeOGf2nsIXS2BmTQCb5PTVUirdh/6pccNubhsE6KsPY6CyUpKupbmJjodbqh+bwWy9Ir9Fv0wvvO+iPD7d/wgVrztzfxoIwQ1BQDrhYUGBRR4Hlsw=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by CW1P265MB7806.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:203::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Tue, 15 Dec
+ 2026 10:11:12 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
+ 10:11:12 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 10:11:11 +0000
+Message-Id: <DNL84GGE6MM3.NY1558NYOQYY@garyguo.net>
+Cc: <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>
+Subject: Re: [PATCH] gpu: nova-core: fwsec: use zerocopy instead of
+ transmute::FromBytes
+From: "Gary Guo" <gary@garyguo.net>
+To: "John Hubbard" <jhubbard@nvidia.com>, <adamelkerkouri@protonmail.com>,
+ "Danilo Krummrich" <dakr@kernel.org>, "Alexandre Courbot"
+ <acourbot@nvidia.com>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+X-Mailer: aerc 0.22.0
+References: <20261213-nova-fwsec-zerocopy-v1-1-f0ec32ca3506@protonmail.com>
+ <10da5f83-e1b0-4d94-8026-b3fc44172b56@nvidia.com>
+In-Reply-To: <10da5f83-e1b0-4d94-8026-b3fc44172b56@nvidia.com>
+X-ClientProxiedBy: LO4P123CA0089.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:190::22) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -111,114 +107,111 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CW1P265MB7806:EE_
+X-MS-Office365-Filtering-Correlation-Id: aae524cf-ca94-4547-133f-08df5a93bef2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|10070799003|23010399003|366016|7416014|376014|22082099003|18002099003|921020|10067099003|261022105027099003|261021121427099003|261026121527099003|261021135927099003|261026140227099003|261028144727099003|261102123227099003|6133799003|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	gdr524SCUtNmaoBaQYMHkfzQ+JWpMnlx0o9tjOYiY5wDvHeCTdO0tPXBlyl/s+jtCpEWFDllDz9juWv7EeJFeZ4tR98rLoQWKvU6LghTwkhdOrnyagBMPsH6Kw9WGGkGYlfGTBbj5GlKE4ujaOEwtM0TmGeBi9e1+28f35k9bs9fLHQ40CgPXxxp4GT3SUOXhcWix4uPkpTQdEVoztf2aB0KE+zbNFnAx+BH2t4uJ0vaAcpNfxvFBEDil34F0wQ5DIE95yq+nE2FAAcCoPecZPYR31Q7Ar87S0xrsreyq59T+lyWwtYPUj3AAY22f6sKk5oWYBJPxDWBgD8MBrbADsaTonPNWS+uwK8dBjKX7N5LIoyEDn32fvil+KmAWJG6RMLwne/eThNbUJ4d2w46Yj++JchhcsEmK87bJ4SSCmrjrAbZHe2j+18w5p+mxNUfFID+V1LuQ+Gb3PyHelKwEgy/aX1rUQm1XHirdWdoMKETtDZNhb7UZpa2DgBQSHx7y6mYO0IcB1w7quBCX+ekQPCWaIBfdDGDx935CktRFPa68SNpbLdswxGNDluX1SVhdBxQA+yt8ZYxk+3ZvrEk7NF27NFtwraZSQZkOp49dHxwaDrRnKALKlaozPluByKUcBaIVFc9s+kYuDm3KcI21Pv1f9IxmSn6gOddnY+qscqALe6PRs9H5ibJBzHe8qmYoL/ZPyJAx3yREq5iZzO3CQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(23010399003)(366016)(7416014)(376014)(22082099003)(18002099003)(921020)(10067099003)(261022105027099003)(261021121427099003)(261026121527099003)(261021135927099003)(261026140227099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OEZ3Q3lmQjRIT1gxcWZFVW5rZFNRdnJ1VlpuclZJeWFCR01vRFQ2eUFqTlgz?=
+ =?utf-8?B?djFWbWZ0djJkVXV2RGozTU5jdmRRQkhJcGRKcHB4WVYwT3dLY3Y0Z2hyV01u?=
+ =?utf-8?B?SFo1WitETzlLNUQ3aUtkS3RoK2Zja1pITFJNUEJJYjdCNG5iajl4V3lLZ0JO?=
+ =?utf-8?B?T01Ed2k5dkJ3bXpQbzVLakhYbWpaL0lwOWI3NWxRRGl4R1QrbncxaG9tWC8r?=
+ =?utf-8?B?WlFsaU4zQVNkcThCYWNrOHBmSG0vc3N2SUl2WWZVWE1jWXQyUzlMTVBVTVVL?=
+ =?utf-8?B?WnlCeS9aVXFwRlV0SVNxbnlBSmhtMk5NTDREQk9KQjk1bS9va1hFcCtDbXZv?=
+ =?utf-8?B?aGZmdjU1UXN0WnkrcWVBdVliZVpXSkxSNVpkSFgrdE1jTzRRZjlwSk5NMU91?=
+ =?utf-8?B?TWk0L3RGOGtjMm5VMDV5dFkvZURYbkh6U3hhUTRNcHRkYXlJak5nempiaDhB?=
+ =?utf-8?B?K1ZKSDRVN2lFRU94NHhhTjE4aGpCMTJ4VlFUMXBVSVhPd0gwcFMwMmhkajNM?=
+ =?utf-8?B?RklUNTQxNjZvUk9VOTQ1SklhOUhKbTlQcUQwRUVXdy9XaGwrNmU4WkhBcm9I?=
+ =?utf-8?B?WjZIeGRSM2pvUGFmWGdPMTFMS0xFTFNCM2Y5d0ZiN2FPKzBQUW00WENqWERH?=
+ =?utf-8?B?WVNVb21YbXJHdTFyU3ZqVyswTUNXZC9ZOXlXYmU0Zm5QNE5XNG1wRVNQUStu?=
+ =?utf-8?B?YVNQQUtpMVRXenkra052NW9WWXdEMVpJa2VrNlhUTnprRUV6OW1xSCtCWmhB?=
+ =?utf-8?B?c04zQmtpVEx4ZE5DT1E2cmZUUllyK1VNU25RTURuZDNjV0IrRXpLOWwrOW05?=
+ =?utf-8?B?dEFJdDVuT2pvOEZRV2RxZVNHWm12Z2VyRHd5cjhkRVJLOGpHdTRLNUNNdEho?=
+ =?utf-8?B?UitJUFpaRjVPN3BHbW9uN3NsRU43a055K0pVMVFXcENTb2ZlN0ZiWmovVFl2?=
+ =?utf-8?B?T0RpRHBNQ2RVOGVISzZNNEp5OUdoVUNJRFdEcVRVV2JrMEUvRCt2T0hCaTk2?=
+ =?utf-8?B?bkdleG9PcEE4SGFMM1BFSlJpZzNFcEFoUTE4K1hiMnFBYll6WjEyRVg3YTNQ?=
+ =?utf-8?B?QjlleDZUTFl0NzBKRkhNSWpvcjZad1FNcjFNVXpHZmV2Tis2amVWUXlSTVJN?=
+ =?utf-8?B?c1pLbmtqOW1scWkyQUMvRXpmRkgyeDhpZUY1SmFPcTVWNG0wdVU0UEFxc3NW?=
+ =?utf-8?B?UVlTZ093S2tmRU5Jam43cTk2L3BmNWdveS83TnJtWFVpZVZab0Z4VTcyU2kv?=
+ =?utf-8?B?SGpoWG84UHY3ditQQURwOUZ6OVRLaG9FcWVUWjZWSDhWN1UyUUlvazZSY3JQ?=
+ =?utf-8?B?Z3R2VjBnYS8vMDIrcTlRQkdxcmlpdWFMbXEvZWdRMkVLKzJMRFhyMThUQVVG?=
+ =?utf-8?B?aHhmbjd5a3B4TDdDb2pQV2tRQ0VhRzZSOVJDcEhHNG9XUFVlOWRjaGhVN3Jv?=
+ =?utf-8?B?VnZxT010T2xYU3FkNWhqNnB0WFRUN1lpZkJtZy9ncURmdXFaeVlNL2tsVHhL?=
+ =?utf-8?B?ekt0dkpBWUFYaGliS3JaLzZ1M0NaLzEwa0cxUHptREpRNjMyQ1F3NUpLYlV2?=
+ =?utf-8?B?ZmUyMXNZTVhzL3ArSndsN0dSdnlBU3dPRVNlVGQ5czg2Zi9ZSXdmNEJRbVVj?=
+ =?utf-8?B?YTA5VFFwdGFxMzRtMjNiYzBTRmxoZHdObW81NVZpcUN6ak51TjhXamg1azA3?=
+ =?utf-8?B?blFIcWRLZFQ3NXNxQ0xsZ0NvVEsrVlVCRkErU1JaN3dzRThzZW9mWWhOQUt2?=
+ =?utf-8?B?UitIR2dIYzZTRnNhU2dFcVBjdVVqdHMxaVBaRlNJUkpxeHgxVXcxWm0yZG9v?=
+ =?utf-8?B?N3Z0a3p1RmRobEVCNi9oSUNzSDJwSkt5Z3E4SlRjeXZET0RRMUxTWTFnbEFt?=
+ =?utf-8?B?eGFvVVBzdW5kT1dHcEJjVW55SGtYRE90NHdEYzB5SzJiTjdEd1NDVWdXekxM?=
+ =?utf-8?B?TlZwYldGTkloQUt0YlZaUVFRMXIvTUlJdFN2aGR1blB3WlQ4aFNZR0IvNGl1?=
+ =?utf-8?B?eWY5RDgxMXlqWEJYbFNkYjFkb3MzSVViaEtkTkQzeUNvcE1DeE1yQzBzdHp4?=
+ =?utf-8?B?Ym5IZjNmZ1RSSWR3bnk2Y2p6VU1IN0RyOUQ4Q3ViWnEvNS9INFNXYkt1Tkp4?=
+ =?utf-8?B?V3IyTU1JVEZXTHgvQnFnVzR1dzVlc0JnaHpxSzR1dlVHaUc5SXcvRlFmWkJP?=
+ =?utf-8?B?Uk1xSTFsNXNEdnphMW10V2NDUXpLa0tUdjFQOHFBczdOWFVxSVFwQ05UQ0Vh?=
+ =?utf-8?B?Z2x1eWpLMW5kbzJyN0pXRFgxajgxTTAvWWRuVlRmVzlWV0lRNDFDYjJTYlhO?=
+ =?utf-8?B?SmJxdFNpNUtWZTZiNnF0TDEzTGwxRDc4bEh5OVY0aTIyRXBxbFpJZz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: aae524cf-ca94-4547-133f-08df5a93bef2
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 10:11:12.2402
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: sAFJu6D5jtvwoiYVZVQ+tqvy2J3pyq5fNNchMSRttqE9+KlJbUx5PYHabQ2jwn41vBB5lX/nRSXS3a4pn8Au2Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CW1P265MB7806
 
-Add KUnit coverage for Instant + Delta and Instant - Delta after the
-invariant-preserving arithmetic change.
+On Tue Dec 15, 2026 at 2:48 AM GMT, John Hubbard wrote:
+> On 12/13/26 8:28 PM, Adam Elkerkouri via B4 Relay wrote:
+>> From: Adam Elkerkouri <adamelkerkouri@protonmail.com>
+>>=20
+>> Replace the manual `unsafe impl`s of `transmute::{FromBytes, AsBytes}`
+>> with `zerocopy` derives, and switch callers to `ref_from_prefix()` and
+>> `mut_from_prefix()`. This lets the compiler check the layout instead of
+>> relying on `SAFETY` comments. No functional change intended.
+>>=20
+>> Converted using Claude. I have reviewed and compiled, I have not
+>> runtime-tested.
+>
+> This is a device driver. Runtime testing, even if only on one particular
+> GPU, is a big part of the value of a patch to a this device driver. If
+> you are going to contribute to this project, I expect you to at least
+> least take the time to test whatever it is that you've posted.
 
-Test an in-range add/sub path, and the clamping paths used when
-CONFIG_RUST_OVERFLOW_CHECKS is disabled: a result below 0 clamps to 0,
-and a result above KTIME_MAX (i64::MAX) saturates at KTIME_MAX. The
-out-of-range panic paths under overflow checks are left for later
-should_panic support.
+I wouldn't encourage doing that for many other changes, especially Nova-tar=
+geted
+ones, but this one is part of RfL core cleanup (see the referenced GitHub i=
+ssue)
+and for tree-wide changes it's often reasonable to only do human review + b=
+uild
+testing. I often do that for tree-wide changes that affect Nova and Tyr and=
+ I
+have no way of testing Tyr at all.
 
-Build fixtures in the test module with an assert that ns is in range,
-rather than restoring Instant::from_ktime() only for tests.
+This change looks fair mechanical and it does look fine.
 
-Suggested-by: Andreas Hindborg <a.hindborg@kernel.org>
-Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-Suggested-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
-Signed-off-by: Shuoqi Yu <yusq77@gmail.com>
----
+Best,
+Gary
 
-Changes in v6:
-- No code change relative to v5 2/2.
+>
+> If that's somehow too hard, then please consider looking at some other
+> project to send patches to.
+>
+> Also, some prior communication with the community can also ease the
+> way. It helps people figure out where a patch fits, in the spectrum
+> from "drive-by AI-generated noise", to "a human actually thought about
+> this and it is reasonable".
+>
+> thanks,
 
-Changes in v5:
-- Build Instant fixtures in the test module with assert!(ns in range);
-  do not restore from_ktime() (Tomonori, 0day dead_code with KUNIT=m).
-- From / Signed-off-by: Shuoqi Yu (real name).
-
-Changes in v4:
-- Temporarily restored from_ktime() for fixtures (Miguel); dropped in v5.
-
-Changes in v3:
-- Add KUnit tests for in-range Instant±Delta and the nochecks clamping
-  paths (Andreas, Miguel).
-
-v1: https://lore.kernel.org/rust-for-linux/179610727734.137620.3884652165779521586@gmail.com/
-v2: https://lore.kernel.org/rust-for-linux/20261202080227.898512-1-yusq77@gmail.com/
-v3: https://lore.kernel.org/rust-for-linux/20261203092101.63850-3-yusq77@gmail.com/
-v4: https://lore.kernel.org/rust-for-linux/20261204092910.253781-1-yusq77@gmail.com/
-v5: https://lore.kernel.org/rust-for-linux/20261208075337.10399-1-yusq77@gmail.com/
-
- rust/kernel/time.rs | 54 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
-
-diff --git a/rust/kernel/time.rs b/rust/kernel/time.rs
-index d59adc4d6eac..214518352464 100644
---- a/rust/kernel/time.rs
-+++ b/rust/kernel/time.rs
-@@ -979,4 +979,58 @@ fn to_jiffies_timeout_saturates() {
-         let negative = Delta::from_nanos(i64::MIN).to_jiffies_timeout();
-         assert_eq!(negative.as_jiffies(), 0);
-     }
-+
-+    /// Build an [`Instant`] with a chosen nanosecond value for boundary tests.
-+    ///
-+    /// `ns` must be in `0..=KTIME_MAX` (`i64::MAX`).
-+    fn instant_at(ns: i64) -> Instant<Monotonic> {
-+        assert!((0..=i64::MAX).contains(&ns));
-+        // INVARIANT: `ns` is in `0..=KTIME_MAX` by the assertion above.
-+        Instant {
-+            inner: ns,
-+            _c: PhantomData,
-+        }
-+    }
-+
-+    #[test]
-+    fn instant_add_sub_delta_in_range() {
-+        let t = instant_at(NSEC_PER_SEC);
-+
-+        assert_eq!((t + Delta::from_secs(1)).as_nanos(), 2 * NSEC_PER_SEC);
-+        assert_eq!((t - Delta::from_secs(1)).as_nanos(), 0);
-+    }
-+
-+    // Clamping only applies when overflow checks are disabled; with them enabled the
-+    // out-of-range cases panic instead (covered manually / once `should_panic` lands).
-+    #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+    #[test]
-+    fn instant_add_clamps_above_ktime_max() {
-+        let t = instant_at(i64::MAX);
-+
-+        assert_eq!((t + Delta::from_nanos(1)).as_nanos(), i64::MAX);
-+    }
-+
-+    #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+    #[test]
-+    fn instant_sub_clamps_below_zero() {
-+        let t = instant_at(0);
-+
-+        assert_eq!((t - Delta::from_nanos(1)).as_nanos(), 0);
-+    }
-+
-+    #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+    #[test]
-+    fn instant_add_negative_delta_clamps_below_zero() {
-+        let t = instant_at(5);
-+
-+        assert_eq!((t + Delta::from_nanos(-10)).as_nanos(), 0);
-+    }
-+
-+    #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+    #[test]
-+    fn instant_sub_negative_delta_clamps_above_ktime_max() {
-+        let t = instant_at(i64::MAX);
-+
-+        assert_eq!((t - Delta::from_nanos(-1)).as_nanos(), i64::MAX);
-+    }
- }
--- 
-2.55.0
 
