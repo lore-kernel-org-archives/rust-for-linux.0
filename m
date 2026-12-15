@@ -1,105 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797362057;
-	b=5g8cW+4w/mKjBoVyvn5S+drcJ2FK4oKsPzp7h3HjgndqqqqJVsLFwXe/8b5rxJqCSy+X
-	 gdDDKGIVZ4dc3pM0ahj822FE2DTL21hOWekTGB9P7Wamtd01ZcSaK4fyz/ZMxmZT8ZUQS
-	 qEbJAMYYiHoCWYEqAnjr7xXZMjqsGKX35SVtX880+QdRSiy0Mr/bGhBdqiO+WyOYwuASi
-	 GRImLM+tGRMsZTp1ZHikaTGDgWIx/kzt0d4MlF9s1uH3IsxfmMov3j3ZVq/J8b5eucEcq
-	 8cANsAYqoj6c0hdhNXNskB5O1GOOWe7MT3H16LxAtRd4cfUB+3OTjFtJFZcZojm8Ahw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362057;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rtZKrG/DNCiGOCS6wcVaC4+6Tjnil34aA2a+WKBI/Ck=;
-	b=PXGsBy2ovFnlX9nm1dNBkfWJ0doW6dzfF4UbfvPW0J6GOh9gXWsZBoh60CkPa85a3yYe
-	 whpdVks04J0d9sV728hyCXhY9eknHzz0opbD9D3S1pfAerVLWD6tqitvZMcV11HSHo1NH
-	 vqS0GSJcYSIgXNDqOGatMvplNpw3bqLGgQ/r7ShVp2CT6cmFxbvpyzkgv+681EO84DyLY
-	 uiqQrHK8EIWYV/5z9hauyzb7xtsb/LX6vHxYkk8t1tzILtaipC/SODtVJV5cvEmwycxEo
-	 KGD8pTxobYSQkNxYKbQweedTkFJDz4SjtZFQJvT3XPe02YYyrfNXv16jVJmp51culaw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Zr40i5Rj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.46
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011046.outbound.protection.outlook.com [40.107.208.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D896606A31F;
-	Tue, 15 Dec 2026 19:14:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D896606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797364359;
+	b=rudl4MsmTzwYd9p1KLIzZGxHSLrpTy8TMDSrGfVNXjKd0RTRQjx/ILt/m5IQPnkTM2Lr
+	 f4Rum3FOAF2FDImuvBBCQc51z/d8j4s699yyzlxkup82F/hT+6LIyUxfbkkyI1WRLA2xo
+	 KEE/FKEFmrune4KGZTD+8MGNDx1gTjgCSkVFSss4rqpTGK/bSmtlKJ4xJHgnrnKn+ZyAa
+	 dd/Jb9zhMTxavQrQiOAy36Fv1x8JeOhYYZ4nGkj+l2h8Z0bAfF+0X8AI5vDowyOfqJixz
+	 TiTasSPYFXVO6l2muIVv1H337bjzEgHgAawA9jddUh1mDyLASypqLv+x/z1x4SQ+abQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364359;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=Xfq1tIeLeWvugwFSLy5iX4N7uQarG854nAzUnbD0ZCw=;
+	b=mqqTgxLUKgdX72vaOiO30wtjIjhLuHIo8I6F/WnJ2IcllsLJDiX4PqFOTS24PlBY42g/
+	 GkDbPw+64Zf7gYLwFq715oQRw6jwIsByGnaopolIvCAmfYjKdvJGDZSjydLa3iFUOK5jN
+	 DiKpYfoJlNBi6x6X09Y4SH3cri7rp0ug2GoohfRVAx0vsmI6fp7wzIzYyHIEMG0wZhNDC
+	 ruaoIFIUpfLJyjKnJN2nl3HWK6Lq/PDp34449VMPrmAe8dA/uDIL6jWwF7iVo9cTFXaN7
+	 keF0to5qZWvGUTRASgHhQNfRzge3WIpKYnCGWClMU7VoPHIWUPWCm4HdBOEYBrVoYGQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l+I3ZxKz;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4F1B606A31D;
+	Tue, 15 Dec 2026 19:52:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F1B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Zr40i5Rj
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cpqVkFTUb/USqUWN1L7veJgl//Yh5vkR7LQdBTBzUa3/j6SMPG0jMoblKGToB8IcsQAKdwd5jsWEtwvWACjqwIYPZ92jTGLiE1Q/lC9OkaMYsqWR5Ho2BE3CV7UwiFLVHQsyJoxtbQE4MjuvghrQxZ53b30e4CQClRpq3yjOnfdsusCDEDiHZmVxWC8NpaO0ur2+sNd5I9fNzplvbuztSmrkK7VuBqsrycU4pkSbQ+D/RP7MKpBjIIt0dBXiKWrvDi0JTUHVQ9SoyP0L9VSgymv9nqQVI1kMPBizPhHig2l0GqiyIO5OCSc7rAlWERkFyjfl3hh+tGyFTHsXYiuzYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rtZKrG/DNCiGOCS6wcVaC4+6Tjnil34aA2a+WKBI/Ck=;
- b=naU0LS4ErQ0ysdxADusZzZPLl2J2GL5nSb2NRI2oTpwh79S7R3fFwB40qTPYVRxc4UVI4mXyLvsKvj4VCc9zgkkv3s/7Ur575VmqunXkRrhFDpaHbDb442Zw0/r+FtvXdbjcuQmVgTVvlxegeT6igLk0CSS33ceN3lCXFs7pxHyroPn3Xo8jStcRsaQjOAXsAiXFIVe/mm1Fr9Z6ljuGiIra5vNL3NB4kuYraujFD/IGVkLpr9gAVp74bMO5IHwNLbywuZwLkyVA0RoQH3xOpRv6RIkUvDaaw3w8tXbJCFhLsegjj1dFRLfhEpE+3/qc1h2GV4zQT6yKyvMavaK55g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rtZKrG/DNCiGOCS6wcVaC4+6Tjnil34aA2a+WKBI/Ck=;
- b=Zr40i5RjzVxmdXC2kUz/un8sO7sIwtsfaITtwuC4nqtQzb7cF1B2uE7PulfVUAJLfaqui9WK3LbuxxAXmNYibCKxPoXwtcV2fUn0MU1tg/QRk2LwA86NAGFsR0IqsvV/mLtwbU6oHEJRD98kek1vwrc//+E1E3bi6jW1R/xWxHntvh05KV1Ay8QnOv84oEFDBH/bQN+BYIsMWbvGc0WvSA02zIu4xtsL93vrpXffJqF4aFOFdVS1o01oWSUr4guMsn1xRm6meYi2d7u6V+U0Z6VWPIk9i74D1vcnf+CL4Bjr6+yKtChTKs+F4jD//YwIJO3/C2lTwuCLn7DYqgaKpQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
- by PH8PR12MB6746.namprd12.prod.outlook.com (2603:10b6:510:1c1::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 19:14:10 +0000
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 19:14:10 +0000
-Message-ID: <67d0fa3a-4b96-42c4-8616-23563ff6e816@nvidia.com>
-Date: Tue, 15 Dec 2026 11:14:07 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] gpu: nova-core: fwsec: use zerocopy instead of
- transmute::FromBytes
-To: Gary Guo <gary@garyguo.net>, adamelkerkouri@protonmail.com,
- Danilo Krummrich <dakr@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
- Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>
-Cc: nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-References: <20261213-nova-fwsec-zerocopy-v1-1-f0ec32ca3506@protonmail.com>
- <10da5f83-e1b0-4d94-8026-b3fc44172b56@nvidia.com>
- <DNL84GGE6MM3.NY1558NYOQYY@garyguo.net>
-Content-Language: en-US
-From: John Hubbard <jhubbard@nvidia.com>
-In-Reply-To: <DNL84GGE6MM3.NY1558NYOQYY@garyguo.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR13CA0240.namprd13.prod.outlook.com
- (2603:10b6:a03:2c1::35) To SA1PR12MB5614.namprd12.prod.outlook.com
- (2603:10b6:806:228::7)
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l+I3ZxKz
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AF6A7143D;
+	Tue, 15 Dec 2026 11:52:33 -0800 (PST)
+Received: from arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D178C3F628;
+	Tue, 15 Dec 2026 11:52:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797364356; bh=3Jl0jCwswAUEBhg0oldabqbrPA9acdYLihtQ+s7YYhc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=l+I3ZxKzL1e/xBV5RaAV86ToWaYkk92OSKc8TAa+ne8z3PmPJhvPYdGBxqC02Eqoo
+	 zRcP1C18+7pL2qTwtmaTECY0NyCas5QgBsaMvMQ+QrcHgdVFsfRYPIYHL2HX6Gik4i
+	 +zDbw60oxTANwmJQvkczuXlTL4ZiJVQR1wZYZAT8=
+Date: Tue, 15 Dec 2026 20:52:22 +0100
+From: Beata Michalska <beata.michalska@arm.com>
+To: Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>
+Cc: rust-for-linux@vger.kernel.org, lossin@kernel.org, lyude@redhat.com,
+	ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
+	gary@garyguo.net, a.hindborg@kernel.org, aliceryhl@google.com,
+	tmgross@umich.edu, dakr@kernel.org, peterz@infradead.org,
+	mingo@redhat.com, will@kernel.org, longman@redhat.com,
+	felipe_life@live.com, daniel@sedlak.dev,
+	daniel.almeida@collabora.com, thomas.hellstrom@linux.intel.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v13 6/7] rust: ww_mutex: implement DynLockSet
+Message-ID: <ayGadm0kFde9rDvL@arm.com>
+References: <20261020153112.299745-1-work@onurozkan.dev>
+ <20261020153112.299745-7-work@onurozkan.dev>
+ <avTIMTuuFnxHhS74@arm.com>
+ <20261112144158.278467-1-work@onurozkan.dev>
+ <av7ur4dNCArFPTSY@arm.com>
+ <20261211082319.61536-1-work@onurozkan.dev>
+ <ayD8XE3adUO5G_4M@arm.com>
+ <20261215084734.96629-1-work@onurozkan.dev>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -109,120 +72,266 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|PH8PR12MB6746:EE_
-X-MS-Office365-Filtering-Correlation-Id: c687e73b-8f12-48ad-f808-08df5adf98c2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|22082099003|18002099003|921020|10067099003|261026140227099003|261026121527099003|261021135927099003|261102123227099003|261021121427099003|261028144727099003|261022105027099003|6133799003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	QdZbIbjwVEX7YkMqI80wvZlrpWBXeEUxIl7KLT3vZ/o3SymSPU8oLdzl54IKVehksdowaox1vOvMC4uqgzAV9SBtd18BlDnVk9q78AzNmPF97cBYPpr0CzlI+tv4zNgkgnk46BCI8C5PvydQf8XBPfzmKnify4ZU2p94XjD3sD1IorJCiiKRJImUu14xJjG1t8NvemM8RpMsFIvKcYrclH4PHjwoKdfqlhohlCjrRGgohK9yf8lz9WHfCmoXFX9VRxBFexAlei3yWQkrR19B1Wr4dXnsUASsAfKQko+9/AYKxCkupY3ioZuiyASF10/PUGat7WdotlgLUuYNH5sByCW2Kle2ogq5WRg4TbWnRyCRW9ImtLrTLf6dng5RZwCnhmqaIGNqPWDgdKoH+yvEKdxjRUZiF9s64NcLqX0go9EmhcR2b79zXFfq3ykz9ZrKvDfs/+f3PWhGH0mnGjH12dwIW23AXc08V5QQ2I16XqtHZID4sCsiZksJK9dE5V41qyGtKpawAjRVdPt4zx2ybH57/FtWEZ3ge39seTFgTwE4jNwMCtAZyqUrK6yv4n2kYfH7MON/+Xv4QJAjbw+5Zoa0CriUvT0dBz8MKmDRtJEf0/NLYYht0kzgyaRXbhi93FelBHtRhoaUuR+cL6hwoJSEcakR/ebrtspdFgW0renOfN6uDL20vLG2QTdKB8JkF2owK9Pgq28xgGceroSHdg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(22082099003)(18002099003)(921020)(10067099003)(261026140227099003)(261026121527099003)(261021135927099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022105027099003)(6133799003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?L2xIZkViUDRCM2ZqOVd4THp5ZXBaekhUeUxmbmJXRSt1UmliZUFQeFd5bmxl?=
- =?utf-8?B?bW1pNlpZVUxVeUR2MnFaeWJYVllTUU4yYXpOUEVKaW90cUN1b21LRFNLU2l4?=
- =?utf-8?B?K1JWeTRMdzRPWFJ1dmRMOGpqU1dra082UTdpSmZpV1JEVWRIeTBXZ2dtNW9N?=
- =?utf-8?B?M0tqZjQyQThrZlJMdkxBOVVXYXNkMmxUVXg1ZjJGWUVCSzliOWtrUDRMckdi?=
- =?utf-8?B?S1pZQmlTWlRMUmxJaTByUlZmUE1tb0RtcmdIblgwVDd1UVdpa3I3VU5jN0Rj?=
- =?utf-8?B?ckZyQ2hWVnVIUWdiNHlyOUFuQ3g2YW5xL0w0Y01lYVN3K0Z4dTZOcHFqczEv?=
- =?utf-8?B?STZYRWNMK0NFWnh4M0l3ZU9pSmxZT3FOTUhlcmU3ajQydk9iZlcrRlY1ZEFl?=
- =?utf-8?B?T2Z4YS9uSUhYeGg0V0hvOXh0ZGRKZ0FTUnIwRzgrd1MxWlBvRTVvZ285cXpq?=
- =?utf-8?B?VkFIaTd2N1loVW1pU2w4MUhaa3crZG82STJMcURSc0IrMDBHN1ZZVHdTZVlG?=
- =?utf-8?B?ZEpoc28yZy9laFAwV2dYOE50bmRINlIwYmxNd2dBY08xUWttaHhjU2lzT2VO?=
- =?utf-8?B?TGh3T2luaE50cnJIYUtyWnFZWVRCUmhCMkFHbVR1RllpaGoxWVp4b2MvME0x?=
- =?utf-8?B?cGFQUGxsbExpczh6bElJaVFVa2JhSGp6WURkUUwwRzhRY3krai9QWk1leXMx?=
- =?utf-8?B?NVA0bjZCSGpKUFpvT1JHcktGN1dEeWdYdEZqRWpTQnNnamxvNkFMWEY1dHFD?=
- =?utf-8?B?SzdWRVFzVGNETlhObHI5ZGdHTFNTSEFCY1NyVkRmdmtzaWxrU2FIeUlPbjBW?=
- =?utf-8?B?bWEwNG1LY3pLVHZFcFI1Zlh0RmpkUUl2ZFVtaGMvc0hwd25JQ2Q0OHRqV3NY?=
- =?utf-8?B?OFQrV0pvY0FQNjRZVHdiWExEY1BTTUdYSmdqU2xBTHdCd0h6MGNvMWtlOEpW?=
- =?utf-8?B?b1lWWUE0eERoZUhkbENGbWMzam5TQ0NQQkpmblVlNy9OK25TZUY2ZVJibk43?=
- =?utf-8?B?cjkxVEp1MnRncGZKOWQra3JJMkh5TVhUbFB6Q2krWnQ4bzlhTkpKUTZ6M0Zy?=
- =?utf-8?B?dHoyMXBIN0Z6bnBRMmFrbWRkR3JqZnZlWGdGSlBJYTNTNnN1MmFTWXJwMHE1?=
- =?utf-8?B?Tm0yNVh5aXJIQ2ZpZi9JN1lNMXlpWmZsRDhTZU9Jenh3bHpHQ3FTdTdUQ1dP?=
- =?utf-8?B?Kysya1FYa2ZFeXdNbmJMU2dzR3RrTFpSU1l1LzVSWEhIckhkVWdIWE1Gd1hl?=
- =?utf-8?B?a3dFUTRSZnVDVzRXcWhKUWlidjNxSTVFUjFqYjhTM2pOWFhZSHk2ZHFRZmlH?=
- =?utf-8?B?clNxR1VtOTFLcXRFdVQxREUrOGh1THFBYU9ocHFneWdObjdyWnJXenl2WlE2?=
- =?utf-8?B?YjRNNlF6RTRtVERvekhKS2wzMitCVWo3Rlhub1BnYVJqY2hWZEN2ZUhzYmNT?=
- =?utf-8?B?MXlBVUdYSVV1R2x1U0RacFhjRDJDM3FTT1EvOEF3YmppS09qNWdhQlM4QS8v?=
- =?utf-8?B?TUpoODFPM3EyRmRVWlM2dXVNcUY1MHNQczFIdDBHQ2cwWnNoMlRhdnVuRVRt?=
- =?utf-8?B?bFprbkJneXROWnQzZitmNElaZG5ZVFc3RFhBMjRoNjhwcXNSbzZEZVZkbFZ5?=
- =?utf-8?B?cHZaRlVoOXBIUzBVWHBlME9rbGd5QXdYMmREQjdER2JGSmFYak13SXY5SGZp?=
- =?utf-8?B?VmJmaEh1djdlajZBZnlEWUMzTkdmTG5Tenc1MkNUOHY1dXJWQ3RwRVBLbWFt?=
- =?utf-8?B?d1ArWnVjK1FXYUIwNmZnZEF1RWdNZTRrQmtRenZlNlpYeWFlUkNLM3JWU2lU?=
- =?utf-8?B?VmsrUDR6TDdWNU81RDJveVFUQU0vUy9FRE5WbldpT3FRdThVSkZEcG02QnBZ?=
- =?utf-8?B?VE9kdEFKZXZvVWl5R28xbnAyV1B4MDE1K0dLdVRqOS9nRjRFYWFTT0JuVVlP?=
- =?utf-8?B?NThIem54S3FrQ005cncra1dSZW1aRFp3K05UTm8xanFyOVg4RTJ1NTl0VHFo?=
- =?utf-8?B?dFJubzV3cTJlTlpCbnpINEF4NEdzcFBVSnNiRkNudGd3SlFuSHhoQjkvY2ZQ?=
- =?utf-8?B?M2cxcHppbUFyVHVzL0RMdHh6MHZTY08wZUR2aFF2UEJGZUpReUk0b3FVSEhV?=
- =?utf-8?B?VHZ3bFBsMzN0d2k1dTBMRk01N2I0VjBGa1VNWkNscmxMeXB4MmxSVU9ydklE?=
- =?utf-8?B?OEJPTlAyNldtM0RIZmFMcTd1MFFqY29aMXE4K1FUTUpZaktaNHlKZjJNS3Fo?=
- =?utf-8?B?NU1Jd0ZLRkd3bHFLaGdEMUJMVzhNUmduM3BLTG5hYUVJRWZ0UFlTNjExUWxU?=
- =?utf-8?B?SjBKOE1OTVREV3JHNWZDS3IyUVFSMHFGam01ekVaOHZnMGV1MXdGQT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c687e73b-8f12-48ad-f808-08df5adf98c2
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:14:10.0191
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Vd45sdoU0QPjWA6kidmzljm1fyU2a1vJI5TaXWJPN2zq6svu+JEbZN8gmbfrH0pbmBD3cySR/yFYw5cJoRyq1A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6746
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215084734.96629-1-work@onurozkan.dev>
 
-On 12/15/26 2:11 AM, Gary Guo wrote:
-> On Tue Dec 15, 2026 at 2:48 AM GMT, John Hubbard wrote:
->> On 12/13/26 8:28 PM, Adam Elkerkouri via B4 Relay wrote:
->>> From: Adam Elkerkouri <adamelkerkouri@protonmail.com>
->>>
->>> Replace the manual `unsafe impl`s of `transmute::{FromBytes, AsBytes}`
->>> with `zerocopy` derives, and switch callers to `ref_from_prefix()` and
->>> `mut_from_prefix()`. This lets the compiler check the layout instead of
->>> relying on `SAFETY` comments. No functional change intended.
->>>
->>> Converted using Claude. I have reviewed and compiled, I have not
->>> runtime-tested.
->>
->> This is a device driver. Runtime testing, even if only on one particular
->> GPU, is a big part of the value of a patch to a this device driver. If
->> you are going to contribute to this project, I expect you to at least
->> least take the time to test whatever it is that you've posted.
+On Tue, Dec 15, 2026 at 11:47:33AM +0300, Onur Özkan wrote:
+> On Tue, 15 Dec 2026 09:37:48 +0100
+> Beata Michalska <beata.michalska@arm.com> wrote:
 > 
-> I wouldn't encourage doing that for many other changes, especially Nova-targeted
-> ones, but this one is part of RfL core cleanup (see the referenced GitHub issue)
-> and for tree-wide changes it's often reasonable to only do human review + build
-> testing. I often do that for tree-wide changes that affect Nova and Tyr and I
-> have no way of testing Tyr at all.
-
-Yes, agreed. My response here is aimed at a patch that is purely AI-generated,
-by a new contributor who has never communicated with the community at all,
-and who hasn't done any testing either. There is a steady trickle of this
-kind of "contribution" attempt, and I think a slightly higher bar might
-help. Maybe.
-
-thanks,
--- 
-John Hubbard
-
+> > On Fri, Dec 11, 2026 at 11:23:17AM +0300, Onur Özkan wrote:
+> > > On Thu, 19 Nov 2026 13:42:23 +0100
+> > > Beata Michalska <beata.michalska@arm.com> wrote:
+> > > 
+> > > > Hi Onur,
+> > > > 
+> > > > Apologies for late reply, got wrapped up in other things.
+> > > > 
+> > > > On Thu, Nov 12, 2026 at 05:41:46PM +0300, Onur Özkan wrote:
+> > > > > On Wed, 11 Nov 2026 20:55:29 +0100
+> > > > > Beata Michalska <beata.michalska@arm.com> wrote:
+> > > > > 
+> > > > > > Hi Onur,
+> > > > > > 
+> > > > > > On Tue, Oct 20, 2026 at 06:29:42PM +0300, Onur Özkan wrote:
+> > > > > > > DynLockSet is a high-level and safe API built on top of ww_mutex
+> > > > > > > for dynamically discovered locks. It keeps acquired locks held,
+> > > > > > > handles repeated objects and provides access to their data.
+> > > > > > > 
+> > > > > > > When EDEADLK is hit it drops all held locks and waits for the
+> > > > > > > contended mutex. It then retries the given (by the user)
+> > > > > > > locking algorithm with that mutex held and the same acquire
+> > > > > > > context until it succeeds.
+> > > > > > > 
+> > > > > > > Signed-off-by: Onur Özkan <work@onurozkan.dev>
+> > > > > > > ---
+> > > > > > >  rust/kernel/sync/lock/ww_mutex.rs             |   4 +
+> > > > > > >  .../sync/lock/ww_mutex/acquire_ctx_backoff.rs | 138 ++++++-
+> > > > > > >  .../kernel/sync/lock/ww_mutex/dyn_lock_set.rs | 351 ++++++++++++++++++
+> > > > > > >  3 files changed, 489 insertions(+), 4 deletions(-)
+> > > > > > >  create mode 100644 rust/kernel/sync/lock/ww_mutex/dyn_lock_set.rs
+> > > > > > > 
+> > > > > > > diff --git a/rust/kernel/sync/lock/ww_mutex.rs b/rust/kernel/sync/lock/ww_mutex.rs
+> > > > > > > index 2249214959b1c..fea2603d1bd1f 100644
+> > > > > > > --- a/rust/kernel/sync/lock/ww_mutex.rs
+> > > > > > > +++ b/rust/kernel/sync/lock/ww_mutex.rs
+> > > > > > > @@ -7,6 +7,8 @@
+> > > > > > >  //! [`AcquireCtx`] to track ordering and ensure forward progress.
+> > > > > > >  //!
+> > > > > > >  //! [`ww_transaction`] provides automatic deadlock recovery for ordinary guards.
+> > > > > > > +//! Use [`DynLockSet::ww_transaction`] for dynamically discovered locks and
+> > > > > > > +//! separate acquisition and work callbacks.
+> > > > > > >  //!
+> > > > > > >  //! See srctree/Documentation/locking/ww-mutex-design.rst for more details.
+> > > > > > >  
+> > > > > > > @@ -28,10 +30,12 @@
+> > > > > > >      AcquireCtxBackoff, //
+> > > > > > >  };
+> > > > > > >  pub use class::Class;
+> > > > > > > +pub use dyn_lock_set::DynLockSet;
+> > > > > > >  
+> > > > > > >  mod acquire_ctx;
+> > > > > > >  mod acquire_ctx_backoff;
+> > > > > > >  mod class;
+> > > > > > > +mod dyn_lock_set;
+> > > > > > >  
+> > > > > > >  /// A wound-wait (ww) mutex that is powered with deadlock avoidance
+> > > > > 
+> > > > > [...]
+> > > > > 
+> > > > > > > +
+> > > > > > > +    /// Acquires a dynamic set, retrying on deadlock then runs `work` once.
+> > > > > > > +    ///
+> > > > > > > +    /// Each call releases existing locks and starts a new transaction. Retries keep
+> > > > > > > +    /// the same ticket. The set retains its allocation across retries and calls.
+> > > > > > > +    ///
+> > > > > > > +    /// `work` runs once after acquisition and must not acquire more locks. Its errors
+> > > > > > > +    /// are returned without retrying. All locks and pending backoff state are released
+> > > > > > > +    /// on return. The callbacks must not change the set's context or nest transactions
+> > > > > > > +    /// on that context.
+> > > > > > > +    ///
+> > > > > > > +    /// # Panics
+> > > > > > > +    ///
+> > > > > > > +    /// Panics if the context holds caller-owned locks outside this set at a transaction
+> > > > > > > +    /// boundary, including forgotten guards.
+> > > > > > > +    ///
+> > > > > > > +    /// # Examples
+> > > > > > > +    ///
+> > > > > > > +    /// ```
+> > > > > > > +    /// use kernel::{
+> > > > > > > +    ///     define_ww_class,
+> > > > > > > +    ///     prelude::*,
+> > > > > > > +    ///     sync::lock::ww_mutex::{
+> > > > > > > +    ///         AcquireCtx,
+> > > > > > > +    ///         AcquireCtxBackoff,
+> > > > > > > +    ///         DynLockSet,
+> > > > > > > +    ///         Mutex, //
+> > > > > > > +    ///     }, //
+> > > > > > > +    /// };
+> > > > > > > +    /// use pin_init::stack_pin_init;
+> > > > > > > +    ///
+> > > > > > > +    /// define_ww_class!(CLASS);
+> > > > > > > +    ///
+> > > > > > > +    /// stack_pin_init!(let first = Mutex::new(1, &CLASS));
+> > > > > > > +    /// stack_pin_init!(let second = Mutex::new(2, &CLASS));
+> > > > > > > +    ///
+> > > > > > > +    /// stack_pin_init!(let acquire_ctx = AcquireCtx::new(&CLASS));
+> > > > > > > +    /// let ctx = AcquireCtxBackoff::new(acquire_ctx.as_mut());
+> > > > > > > +    /// let mut set = DynLockSet::new(&ctx);
+> > > > > > > +    ///
+> > > > > > > +    /// set.ww_transaction(
+> > > > > > > +    ///     |set| {
+> > > > > > > +    ///         set.lock(&first)?;
+> > > > > > > +    ///
+> > > > > > > +    ///         if set.with_locked(&first, |value| *value > 0)? {
+> > > > > > > +    ///             set.lock(&second)?;
+> > > > > > > +    ///         }
+> > > > > > > +    ///
+> > > > > > > +    ///         Ok(())
+> > > > > > > +    ///     },
+> > > > > > > +    ///     |set| set.with_locked(&first, |value| *value += 1),
+> > > > > > > +    /// )?;
+> > > > > > > +    /// # Ok::<(), Error>(())
+> > > > > > > +    /// ```
+> > > > > > > +    pub fn ww_transaction<R>(
+> > > > > > > +        &mut self,
+> > > > > > > +        mut acquire: impl FnMut(&mut Self) -> Result,
+> > > > > > > +        work: impl FnOnce(&mut Self) -> Result<R>,
+> > > > > > > +    ) -> Result<R> {
+> > > > > > So I have been pondering a bit on that one, in a context of drm_exec and
+> > > > > > potentially having a Rust version of drm_gpuvm_exec_lock & co, and I'm having
+> > > > > > some doubts really. The `drm_exec` implementation, apart from locking and
+> > > > > > reserving fences, also plays with the `drm_gem_object` reference counting.
+> > > > > > The `drm_exec` pairs each tracked lock with a GEM reference and releases both
+> > > > > > during backoff or cleanup. Proposed implementation makes it rather cumbersome
+> > > > > > to drop the reference when unlocking the mutex on a rollback (or backoff in
+> > > > > > this series terminology). I assume that would require some sort of extension
+> > > > > > to the `DynLockSet` ? Or am I missing smth ?
+> > > > > > 
+> > > > > > ---
+> > > > > > BR
+> > > > > > Beata
+> > > > > 
+> > > > > Current API tracks the locks but leaves ownership of the objects to the caller
+> > > > > and, yes, we need some sort of extension on DynLockSet probably together with
+> > > > > AcqureCtx and its wrapper type.
+> > > > > 
+> > > > > Does current API limit your GPUVM use case? Could you share an example of the
+> > > > > flow you need? I would be happy to extend the API if that's needed.
+> > > > > 
+> > > > 
+> > > > So what I have been looking into, is locking selected BO's - which is where the
+> > > > `DynLockSet` comes into play. The tricky bit is when we need/should pair each
+> > > > lock taken with bumped reference count on the object itself, and drop that
+> > > > reference on releasing the lock. And as the first step is pretty
+> > > > straightforward, the second is the one that needs a bit of attention.
+> > > > That said, It has been suggested (credits for Gary) that we could simply
+> > > > bump the reference count before entering the retry loop, so we do not have to go
+> > > > back and forth on each retry.
+> > > > I still need to explore the viability of this approach but it looks like it is
+> > > > worth the shot.
+> > > > 
+> > > > ---
+> > > > BR
+> > > > Beata
+> > > 
+> > > Hi Beata,
+> > > 
+> > 
+> > Hi
+> > 
+> > Still in the prototyping phase, with progress largely governed by the
+> > availability of the rather finite resource that is time.
+> > 
+> > I'll share an update once there is something of technical substance to discuss.
+> > At this point, I don't anticipate needing any further changes to the ww_mutex
+> > implementation itself.
+> > 
+> > That said, one question has come up in the course of prototyping: is there
+> > a particular reason why DynLockSet does not support interruptible locking?
 > 
-> This change looks fair mechanical and it does look fine.
+> Earlier versions supported it, we decided to drop it because we didn't have a
+> usecase for it.
 > 
-> Best,
-> Gary
-> 
->>
->> If that's somehow too hard, then please consider looking at some other
->> project to send patches to.
->>
->> Also, some prior communication with the community can also ease the
->> way. It helps people figure out where a patch fits, in the spectrum
->> from "drive-by AI-generated noise", to "a human actually thought about
->> this and it is reasonable".
->>
->> thanks,
-> 
+> I would be happy to re-introduce it if you need that feature.
+>
+I think that might be needed, after all.
+Bit surprised though that there was no usecase for that as, with dma_resv
+being the major user of ww_mutex, bunch of the drivers already rely on
+DRM_EXEC_INTERRUPTIBLE_WAIT.
+That said, I might have missed smth, in which case, I would gladly stand
+corrected.
 
 
+--
+BR
+Beata
+
+> - Onur
+> 
+> > 
+> > ---
+> > Best Regards
+> > Beata
+> > > Is there any update regarding to the ww_mutex usage on GPUVM work?
+> > > 
+> > > - Onur
+> > > 
+> > > > > Thanks,
+> > > > > Onur
+> > > > > 
+> > > > > > 
+> > > > > > > +        let ctx = self.ctx;
+> > > > > > > +        self.clear();
+> > > > > > > +        ctx.restart();
+> > > > > > > +
+> > > > > > > +        let result = retry(ctx, || {
+> > > > > > > +            if let Some(guard) = self.ctx.take_contended_guard() {
+> > > > > > > +                self.add_guard(guard)?;
+> > > > > > > +            }
+> > > > > > > +
+> > > > > > > +            let result = acquire(self);
+> > > > > > > +            if result.is_err() {
+> > > > > > > +                self.clear();
+> > > > > > > +            }
+> > > > > > > +
+> > > > > > > +            result
+> > > > > > > +        });
+> > > > > > > +
+> > > > > > > +        let result = result.and_then(|()| work(self));
+> > > > > > > +
+> > > > > > > +        self.clear();
+> > > > > > > +        ctx.clear_backoff();
+> > > > > > > +        ctx.assert_no_locks_held();
+> > > > > > > +
+> > > > > > > +        result
+> > > > > > > +    }
+> > > > > > > +
+> > > > > 
+> > > > > [...]
+> > > > > 
+> > > > > > > +
+> > > > > > > +        assert_eq!(set.with_locked(&mutex, |v| *v), Err(EINVAL));
+> > > > > > > +
+> > > > > > > +        Ok(())
+> > > > > > > +    }
+> > > > > > > +
+> > > > > > > +    #[test]
+> > > > > > > +    fn test_class_mismatch() -> Result {
+> > > > > > > +        stack_pin_init!(let mutex = Mutex::new(5, &TEST_WOUND_WAIT_CLASS));
+> > > > > > > +        stack_pin_init!(let acquire_ctx = AcquireCtx::new(&TEST_WAIT_DIE_CLASS));
+> > > > > > > +        let ctx = AcquireCtxBackoff::new(acquire_ctx.as_mut());
+> > > > > > > +        let mut set = DynLockSet::new(&ctx);
+> > > > > > > +
+> > > > > > > +        assert_eq!(set.lock(&mutex), Err(EINVAL));
+> > > > > > > +        assert!(!mutex.is_locked());
+> > > > > > > +
+> > > > > > > +        Ok(())
+> > > > > > > +    }
+> > > > > > > +}
+> > > > > > > -- 
+> > > > > > > 2.51.2
+> > > > > > > 
+> > > > > > > 
