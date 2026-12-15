@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.31
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797302895;
-	b=yrvc26ZXDcPugpnL0NXgyP3yE2bAixDlKUBNST2eLyLBWkSwFFdLb/YEwjoRmJuXp5T8
-	 JM1EWj6xrep8MhhNSzg91acKlIyb/1LrTya6mu6NzikKAzIo+hvVSjskFOwhJ9kzi1Eh+
-	 ah2zAsQ131138cEZtyh/MU55stQ45HWQMaYc6Oqaob86YGPoihtoAq6gOoOlFom9J2t34
-	 RdG3jADM0IMudN3TBs4p9zqak3T8wu0uZ/eNT/SZqgdiUN/daQ1qxmC9aaOe2WoYRvNZg
-	 +mcKJ54Pk1Vzw8o8TDFORol6QW21WmmEhOFl1urSCi9ngIcP+gc07r4zWxEAx0i1JeQ==
+	t=1797304850;
+	b=N5fPdzcT4kAn3kPrpS5JrSQ1g+1pc1Wv9y+eg0vbaRMkPwRai2JM4yxbQ7vURPgvhSKt
+	 DnIRRJ+ljVYyKWLqBC+ZHs65Jt9XKmC7FZ/u15GhvynNGSBWLAf2II5KidVqs2ZB6kuz3
+	 7AVuYXrI8FWz94pNWYkUVFpMap5LcShHBKJUBUtGM0ZIFM86tazSsjRa64lD7q6YGzYLi
+	 6YrG9dCd5UyO0TxKTsUSAJJwYIR8MCMArTiT2aHqnsUEGU6mU/XImfFEvO2wq68dMG/Kr
+	 rt5FX+jC18Uq+Dd4X8y6i40p+TuDuR4GmGfaIxcZ+bUzrbL77T78L976hLjE/3TqCIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302895;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ys/jIOrPZQcvPJxlnu3uNqCWWM2qv4DBZ00zspmfoAI=;
-	b=rQOpN1PwwLBt1Fq0KTFU/6RUcZfOznPMwvBFUnX4r2BhJh024wLj4fYBb9ihD8irwzGP
-	 DDmm1SN+VaNPrijBb+wM8mZGnMo5fVDAMQ1trDNMLb53SZD2UTgeikzHJ9e+tfCDBlyFs
-	 Y6TVoFCZN4MPvJlLj4APMz3cA45rGfhhbEz3bBn851Nek34xLNGgUStjpQA3omYBo8dkU
-	 aEUMJKGAhc8GvvrQatIy5UYj2veoEeNgPwCoxr81HwC0z3vR+I1ihORLfbsDCxRKbhfQX
-	 fjQs/sJ+/f8CINawR9TPxVui8xpsJmsMA17w8AAMQ6ugAjsLkjKpyxH4INz6dCEQRCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304850;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bEQo7osyExlRVwxLwZcjJJvfXlKqCHz/NE3mxLDW1ns=;
+	b=BlbyS+WGr4+2Xm19SzPFgaCfny0GizQGaG2EPlFRED5yINYbKJmWLumZxyuZfngBzlT4
+	 qWFICjc0rlhZLbauszP7NiNcbsyyAViQxeb/E8beDnbzIFeW+EE5T85O2MdEGDagSf8tJ
+	 gRofiklr5whMVKyAHRHiVWu4VivVKmVTi7N/EaXsm7cFYDjrOULHX9o635GsGsDp1Z8LC
+	 r2mBI++ZiYH6p4wrXW4dtiNpd4C2mGpN7+JKRxx9C+3i6ZOg+Qirc2p79hFi3kDmPZqWE
+	 Mp8mM2iY+JbHw6KvBUXvsTd46ZH/sA2iDACgCzNczG7AWJBr+03vn7v/mgszZtaylmw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QHHMtx7r;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.31
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012031.outbound.protection.outlook.com [52.101.43.31])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKBCMkMD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7139E606A31D;
-	Tue, 15 Dec 2026 02:48:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7139E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21E9606A31F;
+	Tue, 15 Dec 2026 03:20:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QHHMtx7r
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=th126r5xHHDtKcIDH1PZcYIP2kheQJSzYDaw5zYR5rWGxFwaPt+rB5b1JlIDyJSkkIVRUbRAIxPha7KWoq/uwZHjk7YKJ/H0hqHUoZX6m9Kx/EwGu/A7jChDGBCias3CbvWxhmj6IFzqL283hBQza2EbK9OZ3ptL93T/nqwhKhBh3ii/EMgMDdV+EWWdqUXtlfAn7tmVm5GhOlYmOsBYp4PnwxAsA+D5eB6CLbZDrSAZy6lxLmU82cj++LXMfMt55fGlT80ek8aL+KjAnrAzI+bsc0QAz76wzuviL/cp+d0o/UbZ68QXQrd421hPJ1+II/DVpvBg41dW1Jxp3dyGgQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ys/jIOrPZQcvPJxlnu3uNqCWWM2qv4DBZ00zspmfoAI=;
- b=qZ068pSXAkrsFshwsJxP+EsI2wE3Hd/c+RGatsfP5+rGSKuP3HD0pMxUwvx9wYpIHjatdnWH4/HUD7ZxzI+5+bGKI9zuI1IJ79CCtBB+lwPRfHn2HzIzC+4bzM76GgYlLND0g0tOJOp1wU5l6nifTLUvErN8nuBw5dRNIJZlKW6t+M/Rbh+BQpUaipUW1L3D25Qy5iC8A/qQ/6cFt/FazEXyKwypKgFq4YeupF91sUn0rWQfgtTP8w8qonEmKzHodDMDoBb99Li8PKCOocjQDEyHYgpTZm/UWpu2CP27bi5ZRfmS52+7dw45oAb+dZOI1rIYZ/hftnOVOhysbYYfPw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ys/jIOrPZQcvPJxlnu3uNqCWWM2qv4DBZ00zspmfoAI=;
- b=QHHMtx7rywnZqBKm3I3HQeemsxoggeg1Ew4zPTsE0BaNUCoj1EoKze5CIDA38GnOm4PwGMro7bQ8MkzcCrieEowoK1HE3JhaI4IpaYIw/0DbGA6EBW3Qsl9CT/5DTiE4zY5CjHqi1pj42d96/pfFOTB86ICJySGHsgZX8mDrGb/Ago++gev1eN5NvjY2LQSbWhWraDrmOeiFD+LBKptgAc8Se3JdKb2vFnVyclodvwpvcAdubAI/+XapWvE3w+e7NyVXZvF0RqJtmwXz3YoQJQ/u4ZwOhufwk4cBOl1FkF+B3zwD28vDxXkexswIztC98eJVHnKlbpt1g1/lf4gq6w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
- by CH1PPFC8B3B7859.namprd12.prod.outlook.com (2603:10b6:61f:fc00::622) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
- 2026 02:48:08 +0000
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 02:48:08 +0000
-Message-ID: <10da5f83-e1b0-4d94-8026-b3fc44172b56@nvidia.com>
-Date: Mon, 14 Dec 2026 18:48:06 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] gpu: nova-core: fwsec: use zerocopy instead of
- transmute::FromBytes
-To: adamelkerkouri@protonmail.com, Danilo Krummrich <dakr@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>
-Cc: nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-References: <20261213-nova-fwsec-zerocopy-v1-1-f0ec32ca3506@protonmail.com>
-Content-Language: en-US
-From: John Hubbard <jhubbard@nvidia.com>
-In-Reply-To: <20261213-nova-fwsec-zerocopy-v1-1-f0ec32ca3506@protonmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ2P221CA0004.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:a03:5db::14) To SA1PR12MB5614.namprd12.prod.outlook.com
- (2603:10b6:806:228::7)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKBCMkMD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797304850;
+	b=XJdjJS/dMMocMh3L8tvmsPRdh0egmycGqlUF4v2BP5kF7mdgotKoysB3CaP2M36YAgR6
+	 alO8qthnFn9OUdx0f+Z8wMcveai5t8VHPwHzvBJfImzhLqEKLR9WCuQPYYLbegBLJzKnh
+	 nWyIqlKjpBGJ4usxCx+uQzlxgX8ltCP3HPlmwu9ElZt1lzzjvqCH9MC8J2EvuAm1mf7iN
+	 tCEVyhlMHYWX5tDxKHuEdRvnaGxF6ncF0LbPfeIzmc0cVDm+jcrBWdriyEMedtxodYi0P
+	 +zQUVu5IZ/ivGyuE5G+A4oApq+9LdxcUu3j1nuxt2a3+/FseSjC7/DlECt+OVj99wYw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797304850;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bEQo7osyExlRVwxLwZcjJJvfXlKqCHz/NE3mxLDW1ns=;
+	b=GWfrKc14Jyg88DhoduKnaQ0ZgzIBjnyZknmGquMwXphgEVywyw+U2PxMutihQEuFSnft
+	 MTIO3VJT3V4FuUobUIkcznPW0MRKSoD6PogYMILaGzPtHPo+gbslhHlJ8/FKq5ZqnPBi/
+	 nrUN4Jd+c6rTnKmYpgo+zQab2TReftASqCrVqoxWwO66YqpE/Cug1CbwoqyJB5QlerbXh
+	 2F3LhLfvjgU81ZXRQJsDBsZv1AyvGCuhO7xiYfHE8TLNRE0GuTc4JphhlAXnnaS68nWvI
+	 rUUneSYH3K3cwZJynOlmFOlL9PeZ136suGT3ClhgYmsXhEu0pCpXopWUJKQzNrT/1VQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B1FB51F01565;
+	Tue, 15 Dec 2026 03:20:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797304850;
+	bh=bEQo7osyExlRVwxLwZcjJJvfXlKqCHz/NE3mxLDW1ns=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=LKBCMkMDHSle8hkSSWprTlBeRjYCWkTvF5EXHEHWaf4iGGCnFR5jaZLkLZetw8mTG
+	 jsgigZ6gPmL16uHBGdRPnq0mzKzZ2Vm1lTK8s4yj8SS5Mxo2nNq98b7+77TvRRbK2n
+	 DpvbLtIrsOqqQYCr0qtBh+RRnVPFL1nkS6OHPKHSZP/9gqEyRHcrIlmlmMLdEDGxsm
+	 itHqWliaaM0x//vrgmbPv6Cy4qgwzgxPDyiPdGP6QslC+77ZtPTSoXwrmpA7Aimvvo
+	 UnjH7By15Vmai219d11b3Xlz75wnQAAJs2xu4Itl5lz3VsNb7dgKi11rkkfHOEGIbR
+	 37K4rfLXtyU1g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1178E53F43;
+	Tue, 15 Dec 2026 03:20:49 +0000 (UTC)
+From: Juha Jeon via B4 Relay <devnull+jjuha.vt.edu@kernel.org>
+Date: Tue, 15 Dec 2026 03:18:32 +0000
+Subject: [PATCH] rust: opp: hold the required device in ConfigToken to fix
+ a use-after-free
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -107,264 +83,166 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|CH1PPFC8B3B7859:EE_
-X-MS-Office365-Filtering-Correlation-Id: 773c1cf4-022b-468f-228b-08df5a55d997
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|18002099003|22082099003|921020|261026140227099003|10067099003|261022115727099003|261021135927099003|261021123027099003|261022075727099003|261026121527099003|261021121427099003|261102123227099003|261028144727099003|261022105027099003|261009223027099003|6133799003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	LjkjaP4sy+DR/rhZCFhdlRrXVhv3MV+Ivlz7z3ZcNa1I/l4DVyMPLnWnM2L94Q2PoVi+UoAU43iczhvYNfsJhDi9Ty+RnK49fInWf9O8tEC8w5VmjYAqemr98dCqzS4MRRMk2HvNTX7oAEZ0I1U4BIbjpeVH6GIAc8ZzxviyI59+yCQFM5V/5KAldaasDjPorK1MR2szDU1XxqiXQjTiqwrUrv0TxVkLgt76Fh8XA02j5Io+TMGOXODtvRjZAq7xSar6L6QcKA1wmT2G84jnyEhKKhl5f7x9T09rReMYPvkkI+v1+Xq7Xj5lw0VbHlWKS1r/7n7B22appiEgzXBCebGudpPu8efPZLwKpyFof9giiaRq84EaMZJbOrHM1RDgdKmbYkbNFYFQDpMlpaSGQpyvlB3DQaClKCcZ8eRMnSgnWLs3xfIzdkG10mph5RG7kYLUPB7WpfOEhr18z3Z3s3V2BnrpndSXSDlaXAHQmtBDWyrSfkEuducboCqElsTAf8uV4stj7YV8Weafw1FfuZTYD/kVgwHMKaqK0nS2xMV1REHZU8MaGfsLdep9LynPhZaVUcEQGLj3J3SpBVXdAZEGcvRxGcf9CCqmVV9HoLe3hucjSUjrwqQeHTekCDNgepTLIMOjltuQOVrqLuxTqP8+8ol6I3w3JkEDfN/CENDpjquNdpdS/kWiS8G2Sppyk19VdT38BWOqh+Sl5tS6Qw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(18002099003)(22082099003)(921020)(261026140227099003)(10067099003)(261022115727099003)(261021135927099003)(261021123027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261102123227099003)(261028144727099003)(261022105027099003)(261009223027099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Z2lzUmo4azZmaVRHb2dudkpEZ0xwQm5CWXkwSWdVWjFvUUtnbkRLRGJCbDVp?=
- =?utf-8?B?d1I4UTd6RXBEYUluWVIzRUp6bkFXYU5mZThkVHZDUFhNYThlaEFLY3d1VFZy?=
- =?utf-8?B?VUJGRDJCWWw2b1gzN3lNNFpwL2dlWTR1RnBkd3F3SnprZ1c5aWJPenBXdzlD?=
- =?utf-8?B?dmZyNmh4bDhhN1ZoSlY1QXJhYjJBNlV1aHJYY1llbFhsK25IczNZQ3p2UUpo?=
- =?utf-8?B?NUJ0WjlOWllkODVkbmp0a2x5RXNoVkRWSXVkODVTQlU5akUvdGxoNHFJUzJG?=
- =?utf-8?B?NDhBNmwvRFhqVVdxNGJvRnJoMWhuSWh2YnBZeGlTMkNxMzBnbW9FOWp4dk4x?=
- =?utf-8?B?V044K1hlVkFhWDRoNFNMMHo5RnV4Qk9CQ0JFTFNWeTlaOXhVM2o0cThBa3VZ?=
- =?utf-8?B?d0c4U0daUXhzRFgrUWs5QjMyNTEvVjFNcDlYR0RGQ2hiR1pMVGZ5V2lIOGNR?=
- =?utf-8?B?SGgxL0UwTGxBcmhMM3o5S1ZSWU85ZGRBd2I1YjZBdFRkeE92YkxmREY1bjY3?=
- =?utf-8?B?YS9FQXVYczExdm0veTZxQUNDQUt2SjBFenRvUytnSnk5MjBLTUs4bENJVjhR?=
- =?utf-8?B?cW81eXNkT3RWVVpLMytXZjdhZ244TENodHl6UW5UdElTSVUwZGN3Y0pBRXZk?=
- =?utf-8?B?dGU2c0kwK3dlRE5ySWZaOEVVdHoreVRXVmVqaFlkaStrQURBQStEQUdPL1d0?=
- =?utf-8?B?ZHZGM0Rzbk04SGxMVlhnallPTGs2L2htanRvYjU2b0FsOUIwRkNuZUl2ZnJF?=
- =?utf-8?B?Z0pYQ1JlejNhWlo5RjVDL1NIVENrckJlTGhyZlRFa00rWW50L2dxN2lYKzFC?=
- =?utf-8?B?UkRXOWV5V09OZUtvN04xakIwM2ZRYkpYOHJyRWJhYU5SRzNPZGtNd0xQQ0Rv?=
- =?utf-8?B?T2QvYXN3SWQ5Vkt6UHZxc2NYc09EeVJtM3FMTzVwbDl5Zm1Xc0Z3NmdtclVI?=
- =?utf-8?B?Vk5RckdCRnVhdHJPSUhRRFhUQjBUb3RKeWhrbDlFa0ZjVm9jSEVvemlyZS9Y?=
- =?utf-8?B?b0ZkNFhKOTB4TzFHMEVqOE5WV2dRQVQwQ1dQUG4yU3Y4aC82SFA4ZGlWWWts?=
- =?utf-8?B?eWVKejlkRXVZUnhBMnE3S3BmZTZ0OEpMTHZKT0hXRmxKeWJiSlREWUUyTjdw?=
- =?utf-8?B?UzJ1aDNURTI4VVBwWHY1Uk5wVStIL1RTUGRkMlVnQk5HYnB1MmlMMnBCK0g5?=
- =?utf-8?B?c0FBQW9SMTFsL3RPUnVwUGhWSzF3YlhPOEZTOEVNN1BNZ2Q1UVlvUTdZR1lZ?=
- =?utf-8?B?aFdlOWJUdXAwTGJQRllCeVNVL2JoUUhqYmpVY3JJbkN1MVZJUGx6ckpaRzlB?=
- =?utf-8?B?YVpYMTRPUEZwczBZRGhGaXBlemFSTWlacDZ5eWxNR1JLR3ZXckdvd2NCUzlX?=
- =?utf-8?B?K0xWRlpURU1oUFY1ZkhLM012Vlg5WEZKNVRHQmlMSU1TWTVhQmpFTGxCSlJ6?=
- =?utf-8?B?K1lXZStiSGsrZi9zL1dBVzNTWXZ2L25WOGFSVW5TMFNXNk5wOXpyYWlZMTBR?=
- =?utf-8?B?ZlJHbHpJNkl3NGxhUk1JK1ZweENqR3ZIUVB4THlVelZDQkZNV3BNQ1pBN1JJ?=
- =?utf-8?B?UWVpT2h5eUlzMytQc1BzMm8yTERrWm0wM2sycS84TUE0eWFJK0hrMnNZb3d2?=
- =?utf-8?B?blJBL1h3bmhUOHNVdUhCZysrdjZ5RDJZZVNEUTZ5em95dGNxN2NobDk2Z1o0?=
- =?utf-8?B?RjhwY1V6Y2VrTDNJSXNmSFdBcXlIbGlpdEN5RnFIR3BYRi9ETi8zQTlWWGNn?=
- =?utf-8?B?Mzg4cTBNMHZsMGRVQ1FBVm9wVytTQzl5c01LNDJnd1JISGZWQng5TklROUg3?=
- =?utf-8?B?L0lrdHdoRFFsT2FpYk5nS0VKUVBPTFVMaW05T2lVbWFDNFdpTjZjaW16WGg1?=
- =?utf-8?B?Sm1kN2FBM0FsV2dOamFHTVZZcGZaMXIzQlAxOUl5OTJqaUJOOVhZUm56dkRG?=
- =?utf-8?B?clNWVVpRTGNFeHkzS0xGdWxtdWo2TnIxS25oNWdIYjM1bjVQOEw3MTNNUi90?=
- =?utf-8?B?eEp1Y3lyN2hSdFk4NCs3eWlpb0pGTjRXOUdUS2NiZTBzaFlaUjBBcEY2L0dZ?=
- =?utf-8?B?K2tMN1E5QTZpN2dvVERVaVF1b1dkdlczQ1NYUlBZMnRPWlJtU3pkV2FGVEN0?=
- =?utf-8?B?Yll4KytTUVo2UUlRZXpzVnNYSXU1ZTIya2NUV0d2QTdiK21NWHVpelpsemh1?=
- =?utf-8?B?OG1PUkd3S0s4ZzRIVzdKaXZZMkRubmNXa2JsdmZFYWJYQlN1TlhnY2JXS1lm?=
- =?utf-8?B?cVdJWGxETDVoUjB5Z3BwRHlQU2QxY2tRSVpWL29KVjkrcHN6V1lGYmlXQk8z?=
- =?utf-8?B?dHE1SnFPSkhNZGVBTE1MWHJaWHBwbFRYOUtSaUQwZ3p5YXNCQnFFZz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 773c1cf4-022b-468f-228b-08df5a55d997
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 02:48:08.0410
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Q2pvmoqAP/5rAedJY/tockpMEpIToa2CAsPeH2HxtSOfawCwk7ZDM5NouyedIShwCvStx2fKj22p8lnW6EnlFg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPFC8B3B7859
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-opp-required-dev-v1-1-a50d8108b663@vt.edu>
+X-B4-Tracking: v=1; b=H4sIAIexIGsC/yXMQQqDMBBG4avIrDuQBCzaqxQXmvza6ULjpIog3
+ t1Yl9/ivZ0SVJDoVeykWCXJNGbYR0H+044DWEI2OeOe1tmSpxhZMS+iCBywctXCmzrUVWl6yll
+ U9LL9l+/mdlq6L/zv+tBxnKmShex0AAAA
+X-Change-ID: 20261215-opp-required-dev-8aec09d9850f
+To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
+ Stephen Boyd <sboyd@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, linux-pm@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org, Juha Jeon <jjuha@vt.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797304848; l=6033;
+ i=jjuha@vt.edu; s=mir6; h=from:subject:message-id;
+ bh=FxfkBSy3j9fmuNQ56oMB5yZt88lHCzKI33JImYCLZQg=;
+ b=W1bqoTJjSYx6qSHCs0sUt2cRSAchKGFnHWadjBrJXIykkn4dW2/n6x0XCIKMHbliG8wQ9lJF2
+ BA7zuvLLPMRCd550xxfI3vFOxiowLSi1/KoJfG0CROp4Cuhcuir6qCS
+X-Developer-Key: i=jjuha@vt.edu; a=ed25519;
+ pk=+Su1nHA9TVNSDwJn1gukeF/8lCMOto+hEOEZR8XHrvU=
+X-Endpoint-Received: by B4 Relay for jjuha@vt.edu/mir6 with auth_id=1882
+X-Original-From: Juha Jeon <jjuha@vt.edu>
+Reply-To: jjuha@vt.edu
+Content-Transfer-Encoding: 7bit
 
-On 12/13/26 8:28 PM, Adam Elkerkouri via B4 Relay wrote:
-> From: Adam Elkerkouri <adamelkerkouri@protonmail.com>
-> 
-> Replace the manual `unsafe impl`s of `transmute::{FromBytes, AsBytes}`
-> with `zerocopy` derives, and switch callers to `ref_from_prefix()` and
-> `mut_from_prefix()`. This lets the compiler check the layout instead of
-> relying on `SAFETY` comments. No functional change intended.
-> 
-> Converted using Claude. I have reviewed and compiled, I have not
-> runtime-tested.
+From: Juha Jeon <jjuha@vt.edu>
 
-This is a device driver. Runtime testing, even if only on one particular
-GPU, is a big part of the value of a patch to a this device driver. If
-you are going to contribute to this project, I expect you to at least
-least take the time to test whatever it is that you've posted.
+Config::set() passes the raw pointer of the device stored by
+Config::set_required_dev() to dev_pm_opp_set_config() and then drops
+the Config, and with it the ARef it holds to that device. The OPP core
+takes no reference either: _opp_set_required_dev() stores the pointer
+in opp_table->required_devs[], and _set_required_opps() uses it on
+every OPP change until the configuration is cleared. If the required
+device is freed before that, the next OPP change reads freed memory.
+Safe Rust code can get there. So, the abstraction is unsound and the
+SAFETY comment on the dev_pm_opp_set_config() call is wrong for the
+required device.
 
-If that's somehow too hard, then please consider looking at some other
-project to send patches to.
+Keep a clone of the ARef in ConfigToken. Fields are dropped after
+Drop::drop() returns, so the reference is released after
+dev_pm_opp_clear_config(). Update the SAFETY comment to match.
 
-Also, some prior communication with the community can also ease the
-way. It helps people figure out where a patch fits, in the spectrum
-from "drive-by AI-generated noise", to "a human actually thought about
-this and it is reasonable".
+No in-tree driver calls set_required_dev() today. In a test, a module
+with no unsafe code calls set_opp() after the required device has been
+removed. On v7.4-rc5 (arm64 QEMU virt, KASAN), every iteration gave
+this report:
 
-thanks,
--- 
-John Hubbard
+  BUG: KASAN: slab-use-after-free in dev_pm_domain_set_performance_state+0x3c/0x8c
+  Read of size 8
+  Call trace:
+   dev_pm_domain_set_performance_state
+   _set_opp
+   dev_pm_opp_set_opp
 
-> 
-> Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-> Link: https://github.com/Rust-for-Linux/linux/issues/1241
-> Signed-off-by: Adam Elkerkouri <adamelkerkouri@protonmail.com>
-> ---
->  drivers/gpu/nova-core/firmware/fwsec.rs | 52 ++++++++++-----------------------
->  1 file changed, 16 insertions(+), 36 deletions(-)
-> 
-> diff --git a/drivers/gpu/nova-core/firmware/fwsec.rs b/drivers/gpu/nova-core/firmware/fwsec.rs
-> index db6aa0a70370..3c541aa2e427 100644
-> --- a/drivers/gpu/nova-core/firmware/fwsec.rs
-> +++ b/drivers/gpu/nova-core/firmware/fwsec.rs
-> @@ -21,10 +21,11 @@
->      },
->      num::casts::FromSafeCast,
->      prelude::*,
-> -    transmute::{
-> -        AsBytes,
-> -        FromBytes, //
-> -    },
-> +};
-> +
-> +use zerocopy_derive::{
-> +    Immutable,
-> +    KnownLayout, //
->  };
->  
->  use crate::{
-> @@ -51,26 +52,22 @@
->  const NVFW_FALCON_APPIF_ID_DMEMMAPPER: u32 = 0x4;
->  
->  #[repr(C)]
-> -#[derive(Debug)]
-> +#[derive(Debug, FromBytes, KnownLayout, Immutable)]
->  struct FalconAppifHdrV1 {
->      version: u8,
->      header_size: u8,
->      entry_size: u8,
->      entry_count: u8,
->  }
-> -// SAFETY: Any byte sequence is valid for this struct.
-> -unsafe impl FromBytes for FalconAppifHdrV1 {}
->  
->  #[repr(C, packed)]
-> -#[derive(Debug)]
-> +#[derive(Debug, FromBytes, KnownLayout, Immutable)]
->  struct FalconAppifV1 {
->      id: u32,
->      dmem_base: u32,
->  }
-> -// SAFETY: Any byte sequence is valid for this struct.
-> -unsafe impl FromBytes for FalconAppifV1 {}
->  
-> -#[derive(Debug)]
-> +#[derive(Debug, FromBytes, IntoBytes, KnownLayout)]
->  #[repr(C, packed)]
->  struct FalconAppifDmemmapperV3 {
->      signature: u32,
-> @@ -91,12 +88,8 @@ struct FalconAppifDmemmapperV3 {
->      ucode_cmd_mask1: u32,
->      multi_tgt_tbl: u32,
->  }
-> -// SAFETY: Any byte sequence is valid for this struct.
-> -unsafe impl FromBytes for FalconAppifDmemmapperV3 {}
-> -// SAFETY: This struct doesn't contain uninitialized bytes and doesn't have interior mutability.
-> -unsafe impl AsBytes for FalconAppifDmemmapperV3 {}
->  
-> -#[derive(Debug)]
-> +#[derive(Debug, FromBytes, IntoBytes, KnownLayout)]
->  #[repr(C, packed)]
->  struct ReadVbios {
->      ver: u32,
-> @@ -105,12 +98,8 @@ struct ReadVbios {
->      size: u32,
->      flags: u32,
->  }
-> -// SAFETY: Any byte sequence is valid for this struct.
-> -unsafe impl FromBytes for ReadVbios {}
-> -// SAFETY: This struct doesn't contain uninitialized bytes and doesn't have interior mutability.
-> -unsafe impl AsBytes for ReadVbios {}
->  
-> -#[derive(Debug)]
-> +#[derive(Debug, FromBytes, IntoBytes, KnownLayout)]
->  #[repr(C, packed)]
->  struct FrtsRegion {
->      ver: u32,
-> @@ -119,22 +108,15 @@ struct FrtsRegion {
->      size: u32,
->      ftype: u32,
->  }
-> -// SAFETY: Any byte sequence is valid for this struct.
-> -unsafe impl FromBytes for FrtsRegion {}
-> -// SAFETY: This struct doesn't contain uninitialized bytes and doesn't have interior mutability.
-> -unsafe impl AsBytes for FrtsRegion {}
->  
->  const NVFW_FRTS_CMD_REGION_TYPE_FB: u32 = 2;
->  
-> +#[derive(FromBytes, IntoBytes, KnownLayout)]
->  #[repr(C, packed)]
->  struct FrtsCmd {
->      read_vbios: ReadVbios,
->      frts_region: FrtsRegion,
->  }
-> -// SAFETY: Any byte sequence is valid for this struct.
-> -unsafe impl FromBytes for FrtsCmd {}
-> -// SAFETY: This struct doesn't contain uninitialized bytes and doesn't have interior mutability.
-> -unsafe impl AsBytes for FrtsCmd {}
->  
->  const NVFW_FALCON_APPIF_DMEMMAPPER_CMD_FRTS: u32 = 0x15;
->  const NVFW_FALCON_APPIF_DMEMMAPPER_CMD_SB: u32 = 0x19;
-> @@ -153,11 +135,9 @@ pub(crate) enum FwsecCommand {
->  
->  /// A single signature that can be patched into a FWSEC image.
->  #[repr(transparent)]
-> +#[derive(FromBytes)]
->  pub(crate) struct Bcrt30Rsa3kSignature([u8; BCRT30_RSA3K_SIG_SIZE]);
->  
-> -/// SAFETY: A signature is just an array of bytes.
-> -unsafe impl FromBytes for Bcrt30Rsa3kSignature {}
-> -
->  impl From<[u8; BCRT30_RSA3K_SIG_SIZE]> for Bcrt30Rsa3kSignature {
->      fn from(sig: [u8; BCRT30_RSA3K_SIG_SIZE]) -> Self {
->          Self(sig)
-> @@ -238,7 +218,7 @@ fn new_fwsec(bios: &Vbios, cmd: FwsecCommand) -> Result<Self> {
->  
->          let hdr = ucode
->              .get(hdr_offset..)
-> -            .and_then(FalconAppifHdrV1::from_bytes_prefix)
-> +            .and_then(|b| FalconAppifHdrV1::ref_from_prefix(b).ok())
->              .ok_or(EINVAL)?
->              .0;
->  
-> @@ -256,7 +236,7 @@ fn new_fwsec(bios: &Vbios, cmd: FwsecCommand) -> Result<Self> {
->  
->              let app = ucode
->                  .get(entry_offset..)
-> -                .and_then(FalconAppifV1::from_bytes_prefix)
-> +                .and_then(|b| FalconAppifV1::ref_from_prefix(b).ok())
->                  .ok_or(EINVAL)?
->                  .0;
->  
-> @@ -273,7 +253,7 @@ fn new_fwsec(bios: &Vbios, cmd: FwsecCommand) -> Result<Self> {
->  
->              let dmem_mapper = ucode
->                  .get_mut(dmem_mapper_offset..)
-> -                .and_then(FalconAppifDmemmapperV3::from_bytes_mut_prefix)
-> +                .and_then(|b| FalconAppifDmemmapperV3::mut_from_prefix(b).ok())
->                  .ok_or(EINVAL)?
->                  .0;
->  
-> @@ -291,7 +271,7 @@ fn new_fwsec(bios: &Vbios, cmd: FwsecCommand) -> Result<Self> {
->  
->              let frts_cmd = ucode
->                  .get_mut(frts_cmd_offset..)
-> -                .and_then(FrtsCmd::from_bytes_mut_prefix)
-> +                .and_then(|b| FrtsCmd::mut_from_prefix(b).ok())
->                  .ok_or(EINVAL)?
->                  .0;
->  
-> 
-> ---
-> base-commit: dafa9218c3bfdef1d86111e4d2c298cb37a1aea3
-> change-id: 20261213-nova-fwsec-zerocopy-fb1579cc238c
-> 
-> Best regards,
-> --  
-> Adam Elkerkouri <adamelkerkouri@protonmail.com>
+With this change, none did.
+
+Fixes: ce32e2d47ce6 ("rust: opp: Add abstractions for the configuration options")
+Signed-off-by: Juha Jeon <jjuha@vt.edu>
+---
+The fix could instead go in the OPP core with get_device() in
+_opp_set_required_dev() and put_device() in _opp_put_required_dev().
+That would cover every user of required_dev, but the C users today
+(genpd and dev_pm_domain_attach_list()) clear the configuration before
+the required device goes away, so they do not need it. I can send the
+C version instead if you prefer it.
+
+With either fix the removed device stays allocated until the
+configuration is cleared. genpd has taken it off the domain and set its
+pm_domain to NULL by then, so later OPP changes skip it.
+
+ConfigToken does not hold the device passed to set() either. The OPP
+core keeps bare pointers to it in four places. The clocks named in the
+configuration and the table's own clock keep a pointer to its name,
+which clk_summary in debugfs prints. The table's interconnect paths
+keep the device, and interconnect_summary and the icc_set_bw
+tracepoints read its name. The tracepoints also read it when the paths
+are put as the table is freed, which can happen inside
+dev_pm_opp_clear_config(). The table's device list keeps the device
+until the table is freed, and debugfs reads it there when a table
+shared by several devices is released. So, a ConfigToken kept after its
+device is freed can lead to reads of freed memory, but only through
+debugfs or tracing. None of these is reproduced. C callers have the
+same rule. Holding a reference to the device in ConfigToken the same
+way as the required device would cover the usual case where only one
+device uses the table. I can send that as a separate patch.
+
+Tested on v7.4-rc5 (arm64 QEMU virt, KASAN) with a test module that has
+no unsafe code and test-only scaffolding, a genpd provider without
+hardware and a bus whose unbind removes the required device. The
+control keeps its own reference to the required device. Each case ran
+15 times, 2000 iterations per run. Iterations with a KASAN report, the
+same in every run:
+
+    v7.4-rc5               test      2000
+    v7.4-rc5               control      0
+    v7.4-rc5 + this patch  test         0
+    v7.4-rc5 + this patch  control      0
+
+rust/kernel/opp.rs and drivers/opp/core.c are the same in v7.4-rc7. The
+patch builds on v7.4-rc7 and applies to next-20261211. The test module
+is at https://github.com/jjuha0/rust-opp-required-dev-test/tree/v1.
+---
+ rust/kernel/opp.rs | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/rust/kernel/opp.rs b/rust/kernel/opp.rs
+index 62e44676125d..e49c820f92ee 100644
+--- a/rust/kernel/opp.rs
++++ b/rust/kernel/opp.rs
+@@ -314,12 +314,17 @@ fn config_regulators(
+ ///
+ /// Returned by the OPP core when configuration is applied to a [`Device`]. The associated
+ /// configuration is automatically cleared when the token is dropped.
+-pub struct ConfigToken(i32);
++pub struct ConfigToken {
++    token: i32,
++    // The OPP core keeps the required device's pointer until the configuration is cleared, and
++    // takes no reference to it. Keep one here; it is dropped after `dev_pm_opp_clear_config`.
++    _required_dev: Option<ARef<Device>>,
++}
+ 
+ impl Drop for ConfigToken {
+     fn drop(&mut self) {
+         // SAFETY: This is the same token value returned by the C code via `dev_pm_opp_set_config`.
+-        unsafe { bindings::dev_pm_opp_clear_config(self.0) };
++        unsafe { bindings::dev_pm_opp_clear_config(self.token) };
+     }
+ }
+ 
+@@ -492,10 +497,14 @@ pub fn set(self, dev: &Device) -> Result<ConfigToken> {
+ 
+             // SAFETY: The requirements are satisfied by the existence of [`Device`] and its safety
+             // requirements. The OPP core guarantees not to access fields of [`Config`] after this
+-            // call and so we don't need to save a copy of them for future use.
++            // call, except the required device, which it uses until the configuration is cleared.
++            // The returned [`ConfigToken`] keeps a reference to it until then.
+             let ret = unsafe { bindings::dev_pm_opp_set_config(dev.as_raw(), &mut config) };
+ 
+-            to_result(ret).map(|()| ConfigToken(ret))
++            to_result(ret).map(|()| ConfigToken {
++                token: ret,
++                _required_dev: self.required_dev.as_ref().map(|(req, _)| req.clone()),
++            })
+         };
+ 
+         // Ensure the closure does not accidentally drop owned data; if violated, the compiler
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261215-opp-required-dev-8aec09d9850f
+
+Best regards,
+--  
+Juha Jeon <jjuha@vt.edu>
 
 
