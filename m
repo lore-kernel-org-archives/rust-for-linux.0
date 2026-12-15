@@ -1,78 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797340228;
-	b=nX9kJGcKIngQZJMKIREWKtnTJF2SEftDlrjjGhv6YNfTztulXDbXpwnygC6q7F0I1G2T
-	 MKUTWb+BE073lQPMkmUAmYkm0b/utBQVjnF+Whp3bZjNYh8TptqeieiJFakXt+zbgztxy
-	 QzsKVo3y6+iWMj2GMikJrmUo8DOP7gFeT8kUiqBD75oS3k0Sq0+SbWr7zK3YGgddKdlgL
-	 tfpySsJBFAJPI9rmRdH41teKE4l+ljXztDycrrHBqATbdSKnEs8jPDy8G8nqRSUZHyTkQ
-	 Bn8S1Yks/DW7ERh0SwN1+EUH3EDpp0ocH+td2D7zcRa+Cae5jwWnGD8JMlhkArayigg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340228;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9Q87R7sCLqWzW8Uao5rt553yw72/zscUoLu5LfkdxpQ=;
-	b=tKLjZ9fjtH1siHnANK9VTdPuZCJ9JObHpu0EEmRA/3i0RwJmcHtC7/Nv5iJXArVXzcYh
-	 wfPi+lrXjfrfsUwr2zp6k4A55FiCw4wW7QYDItFX8j/DC9xcEqPwJQeaMT2sN/oRV7m5Z
-	 eFZtRXxg80nSfoUkeycNjm+ldDN8OOZ5DI3+LJwGskTREgGfvFsKSNHN2Mdl97EDvV+8I
-	 jw0SZ++au87kfzXOCbtRXwDY37lqeDR9in+f5WpmMfhtLO2AfcIUNPuZ0aGSAUTl7RKZv
-	 j9Ya9h9WGyFg7g6PvYaagS6iguO/euCuHSQbnB5n9hYVbthJ/fZk9aoHU9fPHQnYqWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIpXEUkA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2FEB606A31D;
-	Tue, 15 Dec 2026 13:10:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIpXEUkA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797340228;
-	b=GuQhKquLTlaAaRj0WxGNrPgZsbveXHsugs+NLtrzJM1EC9PrA2t+M58704jDXwwupw9c
-	 nfrag9covjgqsEMY267W+/gLfrDz4aJqL+smPDnEkXOe8tp9Wps6BcdPIBYUP1gQh5FZo
-	 Ia0YXWzY8B3ZPM+23zbUuSJT5JOh+9xZFhXT+kvsdvOM89jI+tiBhKi++PBIyuVL2F/As
-	 hReNzEwDM7OkKHLUE9QO+8vbvHin0YmRwdi59TQFSGV6cSZLzMJzPOPOh1/KzdWbMSfAT
-	 WlhG35HdTw4CJjMiwSLK0cMaYe5LnIMbJi7lqEoEQWW2xEvDnvyTOsWIXl20IcKaKKw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797340228;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9Q87R7sCLqWzW8Uao5rt553yw72/zscUoLu5LfkdxpQ=;
-	b=DbZHKiidQc7dgo/bTilheeR2zD/l3Vj1FtMVsHr2byOv8tSsEBX4dCRrEGW65Jcs9nli
-	 uNRZWXGA3SZmiR2wXKEPyzbU0F1ZGfvbPktWAFbEwjHGcBayskYNbqU0erVOenvN0WWn2
-	 AX2kj4pM3rx86gGWC7Cr+oGmgY82z/ytYWKiQrSfPmggVvPm/1BCkcSHv4wQp31UvZ+zy
-	 j9rJdFIBACvbNbxr95Leen9SV2wqXYaYvCtsJADlaueac/+c8zb4CX1RMQ8xmafERo5zi
-	 N1XM4QXnk4BUkG8VpKlpFtp0JnlBhSK2xAF4WE7sM644uE5yplRDAy5FJ/JlECPneIA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797344626;
+	b=Q6SSE1mC2KewOby5pnSd5fduCb91G6sMUOvXxeXx4pZmQkA0eZc5gFtY9+AVCBDKqC6e
+	 9hnTvM+jPzKFna94ZZwwkLdlVlc6zovO5CiKzI8CRcK7yMm2MscR1ywvSbT8mrpIg6ATR
+	 6LbaF62K7+x+kRfECC2o0M40gscDhrYKB6jV3rt600Lnu/AMsJgeR9mfIcLv556ycXAiA
+	 QkLccKp6T++9qv4vjLRyCiV4CMpzt77gbJGm/KhlJODS5CoR79SvTZPGQtTGOXIREgGKe
+	 mhMtnEEE8sTZ16XhcHfyj66C041RZYfAJQbmVSaZtOjephQ5j2pX8Vp184+5Vk6ifFw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344626;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=7YuRfaSoMgMLqigcmTD9Vim/x4H6xiGaUrc6eXntsxA=;
+	b=q0LT0xU6ZrugcQl1rpdfXz3sky6rxOFbQDMfAoGsN/a5AWtnTCsoyAU4vlAAngbw0RGS
+	 ix/dri7kRSHv0bEH1TY8i3rvQx6Kl6Ub2W6X/HC1YZ8uQQ1QxtMSamYM1ykA1lSG+10jj
+	 FgP2swdBAyt2A+Gb5b+HCziueQAdtwUwj5nfI/JSORcE42wlsDgX3a6xJ+fMn9fBMuX8J
+	 ihAN5c9wB7lrp/rhRIvloRndGAp9LoQTRCfBTubBPjZX8r5xQ8dB+wDmUzohl5d3EB5me
+	 VDj2z4GKOg1/TK25sAtQZW7S6jwUpaxq2JVh5bjNMI6GvLhfwVWXjxwCoo/nGhBy/XA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LnrO4Qpj;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EDB101F01564;
-	Tue, 15 Dec 2026 13:10:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797340228;
-	bh=9Q87R7sCLqWzW8Uao5rt553yw72/zscUoLu5LfkdxpQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=HIpXEUkA/NL2edOlG9CwaM/R5ol/eOX3UjgGTvbmrJgOO5XXzfg7mbrcF6CKamXC5
-	 W6yK23sy4M5epXj9SPQec9C/drdu+n68uOjeq4+itBLykyWPcm4jnQ+e/IGbWOlGrX
-	 NsoZRWBKX74HLwPxoPaAfDLwntuoEnziiqViDoChyJwq74eETWm5n3KDG0yCYFSRgI
-	 5v1I0FYynKmOOtcPlGnBHSPAGdv7jYDpuTfOzayz0yUUBm3mKfNZzlqE8mFSVRexH+
-	 U3SQjgLJzZnF5obdnhGIiDHJqXMYUKXz66Nq3hZfvxqI5k9Yc2M9/7MG8h9/arChnX
-	 D0jbL8cvbqIAA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4F47954158;
-	Tue, 15 Dec 2026 13:10:27 +0000 (UTC)
-From: Joseph Zhao via B4 Relay <devnull+zhaozihan542259545.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 05:10:22 -0800
-Subject: [PATCH] rust: sync: atomic: Add wrapping arithmetic tests
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14AD2606A31F;
+	Tue, 15 Dec 2026 14:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14AD2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LnrO4Qpj
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0RrT665152;
+	Tue, 15 Dec 2026 14:23:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=7YuRfaSoMgMLqigcmTD9Vim/x4H6xiGaUrc6eXnts
+	xA=; b=LnrO4Qpj3YoXbp89EH5Ci13QhskbaZq4pZfqYt5j3u9XXYdNBk3g5tJmd
+	8aXm02yHS6ZFRS3kAdI4LHSjemyCXUMsPTnOEQ4DW/23VFLyds23JLOdPaO1pSpa
+	3QA9jTaVPE2EYTek04weuI1VW4+Ht2vECz1bqkE4W+nzljbo3CbaApfuPcm1Vkdu
+	G64e7G+PP/gdpYPb5Mt1pKmaREIdaGet6mC963WeeLNtHhbIR7kUgX29EKURQUZe
+	uv8DdqQDqnx8Mf4HfasHa4GS/3eAwu5wr61vhHW1DI1lr508NdVSt1DH+yL5YET8
+	e0WnRbQJR2Oak9qdDgYvMAA7CKVBQ==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmf6nj-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 14:23:40 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFE8Zfk2581861;
+	Tue, 15 Dec 2026 14:23:39 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk725r1kd-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 14:23:39 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFENbTr58458600
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 14:23:38 GMT
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A87FA58059;
+	Tue, 15 Dec 2026 14:23:37 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6529558065;
+	Tue, 15 Dec 2026 14:23:36 +0000 (GMT)
+Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
+	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 14:23:36 +0000 (GMT)
+From: Jan Polensky <japo@linux.ibm.com>
+To: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>, Miguel Ojeda <ojeda@kernel.org>,
+        Gary Guo <gary@garyguo.net>, linux-s390@vger.kernel.org,
+        rust-for-linux@vger.kernel.org
+Subject: [PATCH v3 1/1] s390/rust: Use -Cforce-frame-pointers instead of -Ctarget-feature=+backchain
+Date: Tue, 15 Dec 2026 15:23:20 +0100
+Message-ID: <20261215142320.104843-1-japo@linux.ibm.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -82,103 +93,79 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-rust-atomic-wrapping-tests-v1-1-1639a3850563@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrDtgUi3Yq5QuknSiU2gMmWgF8
- e5N7PJ/PL4dhBKTwL3ZIdHKwnMooS4NuMmEkZBfpUG3+qa06jEtktHk+cMOv8nEyGHETJIFh77
- 1/krdoG0HBYiJPG8n/nj+Wxb7JperWB/WCKFNJripTqcdaMtwHD9pKC5RmgAAAA==
-X-Change-ID: 20261215-rust-atomic-wrapping-tests-950ff3e492b4
-To: Will Deacon <will@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Boqun Feng <boqun@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Gary Guo <gary@garyguo.net>, Alice Ryhl <aliceryhl@google.com>, 
- Lyude Paul <lyude@redhat.com>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Miguel Ojeda <ojeda@kernel.org>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
- Joseph Zhao <zhaozihan542259545@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797340225; l=2085;
- i=zhaozihan542259545@gmail.com; s=linux-b4; h=from:subject:message-id;
- bh=0smWO0Srw5kCJzrB0ryWPd991sNkAg5QcKGfw+tn8JU=;
- b=eUgN9om282qFUb/46vojyZfdFdO0ETa7ZnQhRxZuurQEegRs+JgP/iVbkJxy91SsmaI4+I+0A
- +Hm4Xf2/NzBClRCxzK6RumqzpuC4aarUzqtW+Jfv/1facFNP01ES8fU
-X-Developer-Key: i=zhaozihan542259545@gmail.com; a=ed25519;
- pk=tlGTSIf4t9+d81ly063uxsNr6Dmmf3cpkEiZ3ua2sXU=
-X-Endpoint-Received: by B4 Relay for zhaozihan542259545@gmail.com/linux-b4
- with auth_id=1886
-X-Original-From: Joseph Zhao <zhaozihan542259545@gmail.com>
-Reply-To: zhaozihan542259545@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b214d6c cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=-Ez5TdE009pfIDZhwIIA:9
+X-Proofpoint-ORIG-GUID: HbPZZ7j_PSq0dqGtikJF__uBdhkNTyTb
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfX3pu6NgfYgcWf
+ GFefXiloyetGdVKPtNQGlfU80XdmiPrTLGy3O6rUzIjC2uA1my4HFlqDo6vTaLPb0lJ0zlWXiyf
+ t4FGmkH0e/7zGiNJ8n8KIEzskPfXso8=
+X-Proofpoint-GUID: HbPZZ7j_PSq0dqGtikJF__uBdhkNTyTb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfX+q2wThqQQ3sJ
+ ufs4c2gA9wyRWNh0INxDBD+zFgyoDeRNQuKq6PqJsXD4/kw8m+Om7/vR3nxSaSLyKpvFrjtJuQv
+ 0Zv1yJDFuCphfKdPDCjYzo9oAIkzhdHB8w2Mi3mhvLRNCLWIaaFrQGNjmnOyQkXWTsURwd0m0Ch
+ VONuqLBh6QvhP7zbCAdkv3M5FKF9KJCzUifqV7i6+DIw7w4ODdhc45mDxFpigJrgRZXzmo+D+m9
+ 4BBiowAt0K0ifSmziCy285o/tfvAO1bFoy8Obt4GKihb1xXEWBjt77pyxq4D1Ji1IcX9bvz8mFc
+ so83niI23NrXe4ssq4V7GFXASUnJlR5PvBCwzTSljN3lLZYK+CcI1mDGjMNW1cr23vtIqnwhKuc
+ 0gGguCZ+2mbgX+egCSwNGesX0JUHDmxRm/42W/0J2JMrFwdaVA4Iu/Wl49952EJkDqlAO+ZEdPU
+ M9Fbef/Z/huRhhiclFg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150055
 
-From: Joseph Zhao <zhaozihan542259545@gmail.com>
+Newer rustc releases stabilized backchain support on s390x and reject
+-Ctarget-feature=+backchain with
 
-The existing atomic arithmetic tests do not cover integer wraparound.
+  error: target feature `backchain` cannot be enabled with
+  `-Ctarget-feature`: use `-Cforce-frame-pointers` compiler flag instead
 
-Extend atomic_arithmetic_tests() to verify that fetch_add(), fetch_sub()
-wrap correctly at the bounds of signed and unsigned integer types. Also
-check that fetch_add() and fetch_sub() return the original value.
+On s390x, -Cforce-frame-pointers now enables the "backchain" LLVM function
+attribute instead of the generic "frame-pointer" attribute. Older rustc
+releases do not do that and still need -Ctarget-feature=+backchain.
 
-Tested with the rust_atomics KUnit suite on arm64 under QEMU.
+Probe for -Ctarget-feature=+backchain and fall back to
+-Cforce-frame-pointers=y if rustc rejects it. The target stays
+s390x-unknown-none-softfloat, which is required to combine backchain with
+-Zpacked-stack.
 
-Signed-off-by: Joseph Zhao <zhaozihan542259545@gmail.com>
+Signed-off-by: Jan Polensky <japo@linux.ibm.com>
 ---
- rust/kernel/sync/atomic/predefine.rs | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+Changes since v2:
+- Guard KBUILD_RUSTFLAGS with ifdef CONFIG_RUST to avoid probing rustc on
+non-Rust builds (reported by Sashiko)
 
-diff --git a/rust/kernel/sync/atomic/predefine.rs b/rust/kernel/sync/atomic/predefine.rs
-index 3d63f40791fa..8204e182551f 100644
---- a/rust/kernel/sync/atomic/predefine.rs
-+++ b/rust/kernel/sync/atomic/predefine.rs
-@@ -168,6 +168,22 @@ macro_rules! for_each_type {
-         }
-     }
- 
-+    // Check that add and sub operations wrap around at the type's bounds.
-+    macro_rules! check_wrapping {
-+        ($integer_type:ty) => {{
-+            let x = Atomic::new(<$integer_type>::MAX);
-+
-+            assert_eq!(<$integer_type>::MAX, x.fetch_add(1, Full));
-+            assert_eq!(<$integer_type>::MIN, x.load(Relaxed));
-+
-+            assert_eq!(<$integer_type>::MIN, x.fetch_sub(1, Full));
-+            assert_eq!(<$integer_type>::MAX, x.load(Relaxed));
-+
-+            x.add(1, Relaxed);
-+            assert_eq!(<$integer_type>::MIN, x.load(Relaxed));
-+        }};
-+    }
-+
-     #[test]
-     fn atomic_basic_tests() {
-         for_each_type!(42 in [i8, i16, i32, i64, u32, u64, isize, usize] |v| {
-@@ -273,6 +289,13 @@ fn atomic_arithmetic_tests() {
- 
-             assert_eq!(v + 25, x.load(Relaxed));
-         });
-+
-+        check_wrapping!(i32);
-+        check_wrapping!(i64);
-+        check_wrapping!(u32);
-+        check_wrapping!(u64);
-+        check_wrapping!(isize);
-+        check_wrapping!(usize);
-     }
- 
-     #[test]
+Changes since v1:
+- Keep backwards compatibility with rustc < 1.102 using rustc-option probe
+(suggested by Gary, confirmed by Heiko)
 
----
-base-commit: 21227ca9c49b3755414b4cfc8e492538d1dee0a4
-change-id: 20261215-rust-atomic-wrapping-tests-950ff3e492b4
+ arch/s390/Makefile | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Best regards,
---  
-Joseph Zhao <zhaozihan542259545@gmail.com>
+diff --git a/arch/s390/Makefile b/arch/s390/Makefile
+index 8b712cd85fcd..5097c65df5c9 100644
+--- a/arch/s390/Makefile
++++ b/arch/s390/Makefile
+@@ -35,7 +35,10 @@ KBUILD_CFLAGS_DECOMPRESSOR += $(if $(CONFIG_DEBUG_INFO),-g)
+ KBUILD_CFLAGS_DECOMPRESSOR += $(if $(CONFIG_DEBUG_INFO_DWARF4), $(call cc-option, -gdwarf-4,))
+ KBUILD_CFLAGS_DECOMPRESSOR += $(if $(CONFIG_CC_NO_ARRAY_BOUNDS),-Wno-array-bounds)
 
+-KBUILD_RUSTFLAGS += --target=s390x-unknown-none-softfloat -Zpacked-stack -Ctarget-feature=+backchain
++ifdef CONFIG_RUST
++KBUILD_RUSTFLAGS += --target=s390x-unknown-none-softfloat -Zpacked-stack
++KBUILD_RUSTFLAGS += $(call rustc-option,-Ctarget-feature=+backchain,-Cforce-frame-pointers=y)
++endif
+
+ UTS_MACHINE	:= s390x
+ STACK_SIZE	:= $(if $(CONFIG_KASAN),65536,$(if $(CONFIG_KMSAN),65536,16384))
+--
+2.55.0
 
