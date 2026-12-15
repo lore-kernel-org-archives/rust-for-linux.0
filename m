@@ -1,126 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797337825;
-	b=nc6VeWuVqGpOscKJXrM6btfirEnjOkTjO2oY/PLHX8kqMmi1hsBMt2qMardEZ34MrL76
-	 OvQuzT96xIOODzULP21yl5cYkKq9N/AjopkxY2MI4SInAKs0mOvi9ygV2LAAzaMGRGN+N
-	 KcRbMbBX6ICsFoHRY89FMIGEf9JpLpm50Osrs/6MmtoI824yQqCwgdPHEvjcFTw2JVbXV
-	 7H4vh+gcG+v0xv25/Qmy7IxVvrsYnATSycFwfbO8XBLEGKa9xF2Lxab1KBMEB6fizJqEX
-	 lE4ZsDPHwsIbxjZ49lIARrXqAKzvYmBEw/O7GxOPT376b5LkndA8OlVPQmjtyUlN5gg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797337825;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2GiAlSqQFAGiNzFDHsOg9SPw9xmxefFMCC7O6UtywAM=;
-	b=NUBv/J6nTgvZmCb6crLu6VxzMUhMzTTwq/V04umZXVeFZ7tiXUVaf1muiHaEbNOH29FR
-	 LUCLifCf4+WbkxTMWyMRRGMv7lakF35gwHxt3wIaly8ZcfUVbVKwdOVZ8TjN/XFPhnvWl
-	 DKslQAUMYoFPNZ5i2skkO2+g3MYAqVkfpBWo+WmBxdoD+3ixLJ326WhRujHwOm+baA7Mn
-	 jB8sKHAcww3hCBUGp40mBSjrDCRORTpuNfmQcbv+i2al4v3YuAAWtJEmCINLzwkX3vANy
-	 nvRP7Y/ZqTNWl+hqD6fUJHhlWfqisHvtmsvJPPnwiWklujJakohvQnsGU4OeFcHx0kw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b="K/CLZJJd";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fHq7uCy1;
-	arc=none smtp.remote-ip=103.168.172.156
-Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797340228;
+	b=nX9kJGcKIngQZJMKIREWKtnTJF2SEftDlrjjGhv6YNfTztulXDbXpwnygC6q7F0I1G2T
+	 MKUTWb+BE073lQPMkmUAmYkm0b/utBQVjnF+Whp3bZjNYh8TptqeieiJFakXt+zbgztxy
+	 QzsKVo3y6+iWMj2GMikJrmUo8DOP7gFeT8kUiqBD75oS3k0Sq0+SbWr7zK3YGgddKdlgL
+	 tfpySsJBFAJPI9rmRdH41teKE4l+ljXztDycrrHBqATbdSKnEs8jPDy8G8nqRSUZHyTkQ
+	 Bn8S1Yks/DW7ERh0SwN1+EUH3EDpp0ocH+td2D7zcRa+Cae5jwWnGD8JMlhkArayigg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340228;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9Q87R7sCLqWzW8Uao5rt553yw72/zscUoLu5LfkdxpQ=;
+	b=tKLjZ9fjtH1siHnANK9VTdPuZCJ9JObHpu0EEmRA/3i0RwJmcHtC7/Nv5iJXArVXzcYh
+	 wfPi+lrXjfrfsUwr2zp6k4A55FiCw4wW7QYDItFX8j/DC9xcEqPwJQeaMT2sN/oRV7m5Z
+	 eFZtRXxg80nSfoUkeycNjm+ldDN8OOZ5DI3+LJwGskTREgGfvFsKSNHN2Mdl97EDvV+8I
+	 jw0SZ++au87kfzXOCbtRXwDY37lqeDR9in+f5WpmMfhtLO2AfcIUNPuZ0aGSAUTl7RKZv
+	 j9Ya9h9WGyFg7g6PvYaagS6iguO/euCuHSQbnB5n9hYVbthJ/fZk9aoHU9fPHQnYqWw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIpXEUkA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2FEB606A31D;
+	Tue, 15 Dec 2026 13:10:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIpXEUkA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797340228;
+	b=GuQhKquLTlaAaRj0WxGNrPgZsbveXHsugs+NLtrzJM1EC9PrA2t+M58704jDXwwupw9c
+	 nfrag9covjgqsEMY267W+/gLfrDz4aJqL+smPDnEkXOe8tp9Wps6BcdPIBYUP1gQh5FZo
+	 Ia0YXWzY8B3ZPM+23zbUuSJT5JOh+9xZFhXT+kvsdvOM89jI+tiBhKi++PBIyuVL2F/As
+	 hReNzEwDM7OkKHLUE9QO+8vbvHin0YmRwdi59TQFSGV6cSZLzMJzPOPOh1/KzdWbMSfAT
+	 WlhG35HdTw4CJjMiwSLK0cMaYe5LnIMbJi7lqEoEQWW2xEvDnvyTOsWIXl20IcKaKKw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797340228;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9Q87R7sCLqWzW8Uao5rt553yw72/zscUoLu5LfkdxpQ=;
+	b=DbZHKiidQc7dgo/bTilheeR2zD/l3Vj1FtMVsHr2byOv8tSsEBX4dCRrEGW65Jcs9nli
+	 uNRZWXGA3SZmiR2wXKEPyzbU0F1ZGfvbPktWAFbEwjHGcBayskYNbqU0erVOenvN0WWn2
+	 AX2kj4pM3rx86gGWC7Cr+oGmgY82z/ytYWKiQrSfPmggVvPm/1BCkcSHv4wQp31UvZ+zy
+	 j9rJdFIBACvbNbxr95Leen9SV2wqXYaYvCtsJADlaueac/+c8zb4CX1RMQ8xmafERo5zi
+	 N1XM4QXnk4BUkG8VpKlpFtp0JnlBhSK2xAF4WE7sM644uE5yplRDAy5FJ/JlECPneIA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53263606A339
-	for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 12:30:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53263606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=K/CLZJJd;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fHq7uCy1
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 6D69C140027C
-	for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 07:30:23 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Tue, 15 Dec 2026 07:30:23 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797337823;
-	 x=1797424223; bh=2GiAlSqQFAGiNzFDHsOg9SPw9xmxefFMCC7O6UtywAM=; b=
-	K/CLZJJdP+eNfDagM3rDCjXL6fg3vHjLdr/1h4QQi3saIndwlcvdkfO17FFsPs7M
-	ECAweeqtUsFAb6MG04jtl1BywJWefLWgMu0fVtGAT0JHXgnZgiTLC/IvebK2oDrs
-	RvybhaKKk6qlnWkWBVOQvQCwaYxFRkyLFMD3T2osUAwvd1NZDvYhCdC7HQTT/9W1
-	y2gqFuxvVpccbuRrFsK5Xho+M/NhcgpCPZ3XzcS8q47UKCSdSOs7B9qy9IM0gKyW
-	yh1hoX3Yd1I+vKBEjKuz4gQFGaWIeajasGHdWc/gtBzjSbOY1BeQtMuUHRTKo5yp
-	NVvVcOZcumW4bwxAj3FwCg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797337823; x=
-	1797424223; bh=2GiAlSqQFAGiNzFDHsOg9SPw9xmxefFMCC7O6UtywAM=; b=f
-	Hq7uCy1A8q5Wqwwky9sbwG2ueQMQI9NSANR9z5z/eSy4sKiDdsczpbl6DdAN/XDv
-	ne1/9fj26W9KpaIJGuJuCpDaAOS+vAwYai8aAh81uqryyA3sd1tzJk7Lmvxs0Op6
-	6eU8lZhIgnyDCFKzEWSAmqSAO/06g5R2p/iiyr+rCx1WofyRIRwMV67sqjsXfm5p
-	bzkxWzqAmOSbSR95uNjyQFFpD/BBP3cw8UoCF6NCpfLhpaSulz4MFZsfqibwpR1G
-	WzZFynnFeBpWcftXzP8nS/6NhJRZ+n8Mxq+xiByEfrG8bP7x7Md+/LxrzdbuTkKz
-	kB+yInwndGLud99Ps85JQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797337823; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:qYgp4Ati1D9UYuihQ8a5veKKhrLCQZBBu6WPU3QGe07a29u
-	f/xsZBmwwDsMSsTsbwybOIxDyL6lNTcuWfk6n+KD+rrGdGOo5eOBdIbMFD1f9PD7
-	6AzRJa3kVde6AR1ZBjhzFqc8ZZdSFlqpxcb5++8gt4QT/xVw2TT9E3gswvJ5gNnp
-	lxke8BGAFWpRNSkwTMUXN0+BTjqPxjUPEnK2SlMRaeFIRYQE8tRLfC/TCei1AKRD
-	vrDAWSXKSlJhhUfL/7b06Zs/PvkodsbJfwoGItTITErLBgopX9UJeNnziD/z1ZR2
-	kqFz3D21F4ziQI7HwbETVojCpWO2EvClmOA1wxA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:6u0jpB2c6+OR5pWmvcL9xcJvy/SKcxeX5xf9JeshhRs=:QTQXhhphOUgZ7AfFG7WjqZuXuhAlgCVath6SeCGFdNc=;
-X-ME-Sender: <xms:3jIha0cWU4YbsV_wQuWpgqrdpQRIw9sFU7htL5czE8xOLflMNDS_ww>
-    <xme:3jIhazadEAnaQQyUysvGJAWM81qabV0gu6ojGsPstDsBK0-0UuYlgzWgtyshLFEG-
-    5VKUGnF9W-h9Jsk5CMTpBmeQxRzV630wOvL1wPPjeenR3TSWfMrtk90>
-X-ME-Received: <xmr:3jIha6Ds0IIRw2Usya-5B9DWKMj0kEMtGBG2yM4xbEUvJcFzWF2x52xKk1_9mF210S0pxMucELSbIYZdd3JfPrGA>
-X-ME-Proxy-Cause: dmFkZTEuXaohnXZ3EQ0/utzWV4aRsfVoeUx4bR1ODk/rtkrE5bzLKcvpW5dHfzXS5oMCSW
-    GR4t/yMm+1ZMhEjVmiC4MBoz+jh2QvuV+qZJ6P+1gMTVxAtTNi4gXeYR/Fdvg69tPRAB4a
-    35eyl8RPi3G1Iu84xHFkxok2kePk6KMo6DQ3BvDTJypQdswqK6ko7I3yqNo5kMcJpccSRA
-    dA8NInEeFpKZNggo5sFg0vuEQ7Ds84QwhrlvgdQkCLohSph2FiBvF9L4MiFF3Lb4y917Rc
-    2c5ZO1v/d4PSeu0Q6iToMQ1BVzZ2AEJ5g/X3nhvxQIcbJlsOdWHeE55PbOl9Dw8LfFSrjT
-    L/pxkqRLYd9iUSvStvwtO1kuBQWUkyGYFHaXxte1wqmdPeG0oRhP+qQm8elnXk2z4MR6Qn
-    IJgdlosNkDHMJOC9XkE+Ms099mha2mCox4sA0oHv6lJnw8TqKq3/92/6usfFFCC6B03rx/
-    0ojbVGB/B40n5dzt5TKnf1loiA3vyix0rr5IZFMDdoGww+Fw9bDkI0USlhXfhmDPWNl33j
-    BH7A6a6TtjBIPNAlSlLpI3ljJgL7qLzeFzdqEBCQpI9G3mI+Q3NQ02cwi7eBMc6/FtYJHM
-    yOPfkXy1njAzgXaYxdCCo+iZm8hZg/2T7pJS7snsP0lci0V0T57vNtsJFPcg
-X-ME-Proxy: <xmx:3jIha2KH1WBVYnlaboRCbKYDT3auWJ607XHgYTa5iooWKVg0DBNmXA>
-    <xmx:3jIhaxqWpkN3m-fPoICSHeCReGKpiXn2psbl6eNAE1i4SJMQVPqLtA>
-    <xmx:3jIha_Pr0iqNMqiZngdghRMNkA4B6BROYTGZ6mD5XvjAhCTI3qslgg>
-    <xmx:3jIha-NkycePnyFQ10fi2R5bpKiGQMq2mw1fzbtCJwJg0HyzBwWwIw>
-    <xmx:3zIha0wGDCdz-1d3NxALKfO8t_uDhVPbEmneVHFCMzEaqV_UArXbI5Sy>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 07:30:16 -0500 (EST)
-Date: Tue, 15 Dec 2026 21:30:13 +0900 (JST)
-Message-Id: <20261215.213013.1302992759950245706.tomo@flapping.org>
-To: kerem300yt@gmail.com
-Cc: a.hindborg@kernel.org, ojeda@kernel.org, boqun@kernel.org,
- fujita.tomonori@gmail.com, frederic@kernel.org, lyude@redhat.com,
- tglx@kernel.org, anna-maria@linutronix.de, jstultz@google.com,
- sboyd@kernel.org, gary@garyguo.net, bjorn3_gh@protonmail.com,
- lossin@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
- dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
- acourbot@nvidia.com, work@onurozkan.dev, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rust: time: mark ClockId C wrappers as inline
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <20261214141939.1716-1-kerem300yt@gmail.com>
-References: <20261214141939.1716-1-kerem300yt@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id EDB101F01564;
+	Tue, 15 Dec 2026 13:10:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797340228;
+	bh=9Q87R7sCLqWzW8Uao5rt553yw72/zscUoLu5LfkdxpQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=HIpXEUkA/NL2edOlG9CwaM/R5ol/eOX3UjgGTvbmrJgOO5XXzfg7mbrcF6CKamXC5
+	 W6yK23sy4M5epXj9SPQec9C/drdu+n68uOjeq4+itBLykyWPcm4jnQ+e/IGbWOlGrX
+	 NsoZRWBKX74HLwPxoPaAfDLwntuoEnziiqViDoChyJwq74eETWm5n3KDG0yCYFSRgI
+	 5v1I0FYynKmOOtcPlGnBHSPAGdv7jYDpuTfOzayz0yUUBm3mKfNZzlqE8mFSVRexH+
+	 U3SQjgLJzZnF5obdnhGIiDHJqXMYUKXz66Nq3hZfvxqI5k9Yc2M9/7MG8h9/arChnX
+	 D0jbL8cvbqIAA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4F47954158;
+	Tue, 15 Dec 2026 13:10:27 +0000 (UTC)
+From: Joseph Zhao via B4 Relay <devnull+zhaozihan542259545.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 05:10:22 -0800
+Subject: [PATCH] rust: sync: atomic: Add wrapping arithmetic tests
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -129,39 +81,104 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-rust-atomic-wrapping-tests-v1-1-1639a3850563@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrDtgUi3Yq5QuknSiU2gMmWgF8
+ e5N7PJ/PL4dhBKTwL3ZIdHKwnMooS4NuMmEkZBfpUG3+qa06jEtktHk+cMOv8nEyGHETJIFh77
+ 1/krdoG0HBYiJPG8n/nj+Wxb7JperWB/WCKFNJripTqcdaMtwHD9pKC5RmgAAAA==
+X-Change-ID: 20261215-rust-atomic-wrapping-tests-950ff3e492b4
+To: Will Deacon <will@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ Boqun Feng <boqun@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Gary Guo <gary@garyguo.net>, Alice Ryhl <aliceryhl@google.com>, 
+ Lyude Paul <lyude@redhat.com>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Miguel Ojeda <ojeda@kernel.org>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+ Joseph Zhao <zhaozihan542259545@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797340225; l=2085;
+ i=zhaozihan542259545@gmail.com; s=linux-b4; h=from:subject:message-id;
+ bh=0smWO0Srw5kCJzrB0ryWPd991sNkAg5QcKGfw+tn8JU=;
+ b=eUgN9om282qFUb/46vojyZfdFdO0ETa7ZnQhRxZuurQEegRs+JgP/iVbkJxy91SsmaI4+I+0A
+ +Hm4Xf2/NzBClRCxzK6RumqzpuC4aarUzqtW+Jfv/1facFNP01ES8fU
+X-Developer-Key: i=zhaozihan542259545@gmail.com; a=ed25519;
+ pk=tlGTSIf4t9+d81ly063uxsNr6Dmmf3cpkEiZ3ua2sXU=
+X-Endpoint-Received: by B4 Relay for zhaozihan542259545@gmail.com/linux-b4
+ with auth_id=1886
+X-Original-From: Joseph Zhao <zhaozihan542259545@gmail.com>
+Reply-To: zhaozihan542259545@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On Mon, 14 Dec 2026 17:19:39 +0300
-Kerem KIRMACI <kerem300yt@gmail.com> wrote:
+From: Joseph Zhao <zhaozihan542259545@gmail.com>
 
-> When building the kernel with CONFIG_RUST=y using the kernel.org
-> llvm-23.1.7-rust-1.100.1-x86_64 toolchain on x86_64, the following
-> ClockId symbols are emitted in rust/kernel.o:
-> 
->   T <kernel::time::Monotonic as kernel::time::ClockId>::ktime_get_seconds
->   T <kernel::time::Monotonic as kernel::time::ClockId>::ktime_get
->   T <kernel::time::BootTime as kernel::time::ClockId>::ktime_get_seconds
->   T <kernel::time::BootTime as kernel::time::ClockId>::ktime_get
->   T <kernel::time::Tai as kernel::time::ClockId>::ktime_get_seconds
->   T <kernel::time::Tai as kernel::time::ClockId>::ktime_get
->   T <kernel::time::RealTime as kernel::time::ClockId>::ktime_get_seconds
->   T <kernel::time::RealTime as kernel::time::ClockId>::ktime_get
-> 
-> Each of these methods is a single-line wrapper around a C ktime_get*()
-> function (compiling to an endbr64 + jmp trampoline), while callers such
-> as Instant::now() and InstantUnit::now() are already marked #[inline].
-> 
-> Mark the ClockId implementations for Monotonic, RealTime, BootTime, and
-> Tai as #[inline] so callers invoke the underlying C timekeeping
-> functions directly.
-> 
-> After applying this patch, none of these symbols are emitted when
-> running `nm --defined-only --demangle=rust rust/kernel.o | grep ClockId`.
-> 
-> Suggested-by: Alice Ryhl <aliceryhl@google.com>
-> Link: https://github.com/Rust-for-Linux/linux/issues/1145
-> Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
+The existing atomic arithmetic tests do not cover integer wraparound.
 
-Reviewed-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+Extend atomic_arithmetic_tests() to verify that fetch_add(), fetch_sub()
+wrap correctly at the bounds of signed and unsigned integer types. Also
+check that fetch_add() and fetch_sub() return the original value.
+
+Tested with the rust_atomics KUnit suite on arm64 under QEMU.
+
+Signed-off-by: Joseph Zhao <zhaozihan542259545@gmail.com>
+---
+ rust/kernel/sync/atomic/predefine.rs | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/rust/kernel/sync/atomic/predefine.rs b/rust/kernel/sync/atomic/predefine.rs
+index 3d63f40791fa..8204e182551f 100644
+--- a/rust/kernel/sync/atomic/predefine.rs
++++ b/rust/kernel/sync/atomic/predefine.rs
+@@ -168,6 +168,22 @@ macro_rules! for_each_type {
+         }
+     }
+ 
++    // Check that add and sub operations wrap around at the type's bounds.
++    macro_rules! check_wrapping {
++        ($integer_type:ty) => {{
++            let x = Atomic::new(<$integer_type>::MAX);
++
++            assert_eq!(<$integer_type>::MAX, x.fetch_add(1, Full));
++            assert_eq!(<$integer_type>::MIN, x.load(Relaxed));
++
++            assert_eq!(<$integer_type>::MIN, x.fetch_sub(1, Full));
++            assert_eq!(<$integer_type>::MAX, x.load(Relaxed));
++
++            x.add(1, Relaxed);
++            assert_eq!(<$integer_type>::MIN, x.load(Relaxed));
++        }};
++    }
++
+     #[test]
+     fn atomic_basic_tests() {
+         for_each_type!(42 in [i8, i16, i32, i64, u32, u64, isize, usize] |v| {
+@@ -273,6 +289,13 @@ fn atomic_arithmetic_tests() {
+ 
+             assert_eq!(v + 25, x.load(Relaxed));
+         });
++
++        check_wrapping!(i32);
++        check_wrapping!(i64);
++        check_wrapping!(u32);
++        check_wrapping!(u64);
++        check_wrapping!(isize);
++        check_wrapping!(usize);
+     }
+ 
+     #[test]
+
+---
+base-commit: 21227ca9c49b3755414b4cfc8e492538d1dee0a4
+change-id: 20261215-rust-atomic-wrapping-tests-950ff3e492b4
+
+Best regards,
+--  
+Joseph Zhao <zhaozihan542259545@gmail.com>
+
+
