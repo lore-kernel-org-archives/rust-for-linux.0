@@ -1,75 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345162;
-	b=m8vcRP37+FDmcDQYg6OhSP9LYgFaK7wtqKrg0hKlCmBGf1MCOEi3A18iSeNXNLw6TqUc
-	 6eYkZoS1y2vYnE7sYiyworqfDA8Ju7IrnLBc1BUfoMqGi4LtJL+MtF2IUg0eLD7jeyTjD
-	 z2BWi0BIAusTwZWg7L2Thq45TUYN+IPlQkQRkBAcYInaSnQ0xzGSXQNg9vlo9ksItVtYd
-	 Fqqrrst2tC/nTWvAomlB47yRnRJWFIcsHBk/LDOBaf7opFgLwbHhQ4Uc/6PxO2RVT0UPa
-	 Lf4yEweIrPCU68z/ujaThb41sw5deW9wrs76WpNpH3Sif788B2HWOUfDSTg194EDkCg==
+	t=1797345985;
+	b=kD6JvXuaV5lhiYiZHT0b3CKQ7o3XhKYLB3I3DPe7kriyR18oLenhaNpfRXTlgOKuYOOT
+	 CTcF4UxAZLpBVwgLoqeDJ92f4xD0D17cwdzdA7cwTbb3ozP/n5iHq+66t5w6VWUEBJkGC
+	 nUdRF3d1gAMkrN2QwXeVrCJHaCn2ViGFMKkfyczRu3yg+iktGcyXPEq/qQvZAVh1cDC03
+	 5b3BT1N/LPYTmVjGZ2dJ4eJEXqzYzYvoOs72J8m9Y0r3mS4ah17DMhVOgbUMddh2aC/+P
+	 4EUCYz36ad4KxjZM7S53L7FHoY/PBRivZFJNjm1SPDxktx+f/7Y8zKa9dvIjPtGUTTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345162;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=gJwbUX3cx9yjQnC2PFRchnwznbXLMehVkX4Rwpn0KyY=;
-	b=nIMqhiSHMFKAzgmu+Vo+2UTUpUss55M5dnz46J4cd3VdiWAHu3m+kQToimy/81LnMLGt
-	 zhz5M+kE4PrMDWQqoYhnwmBQHG0zHzQh/0BUKiJ2aVA8BZSye2/zi8P+GnoRMXjtZZ2p4
-	 PYeKOzTyc8ct7xTZjjbLhgEBEpeM+XuARWHSCqGIf4PAN+NBPNMr7mDcnUG7iO+ERt/sA
-	 xPhF+VDIVD0uLH1813T5krm+pIhbShKQsM8NopDlu1adZ3kc+3nuUQIikGaW8p/tIMRIg
-	 4CIrl+92iXH9G3Mu76WTaUMj8WaTDJZf8ihRH+OcwsJArmANve3bZMtz7qD0PL+ZAtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345985;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-AI-Review-Draft;
+	bh=aDYj03f8gZ/Dpkc94FtT83GE6OXXDBCJn21ukseHhC4=;
+	b=Xy15tM1R9P6+Z9X9Rp3XCXTRBAGWzQ69CC6Fwm3UQPpukCoOhUXy9rfclBSpc+ZHqGOz
+	 Ebsnt5J2WBFcF6FpK4RJ3WjH6h8eu6V0tslUQsgd9SWLseJp93VXUvSVTqUMCq13+Gz4W
+	 aTT4PmE8BmDIcE/v+1phtVsn2y47xgXow91xdyh/oqNwH24KixxKQv/qpWjW6us54m5kl
+	 veW7rM2SJcXkLaEZQvB7dMaxFS3god5DaKdi1UHGEVvz/+dq1iVNq+2+KDIUYBvvK2hQi
+	 jd5sn3AUwzUZEZ7CqSHKrhThlGejYfjkreVz9E0spml8EveskHCAlbgsFBZU8/ZTs/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qH5wxsM9;
-	arc=none smtp.remote-ip=209.85.167.72
-Received: from mail-lf1-f72.google.com (mail-lf1-f72.google.com [209.85.167.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxiyTUoF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01158606A339
-	for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 14:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01158606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87370606A31D;
+	Tue, 15 Dec 2026 14:46:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qH5wxsM9
-Received: by mail-lf1-f72.google.com with SMTP id 2adb3069b0e04-5c51747ce6cso368914e87.0
-        for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 06:32:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797345160; x=1797949960; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gJwbUX3cx9yjQnC2PFRchnwznbXLMehVkX4Rwpn0KyY=;
-        b=qH5wxsM9NLZqX24nls1eNRDRcp7k1za50hZLPOsocuy22z5Dabx7yMSkYsAkSQqdTQ
-         fGGZ1hm9Z8wps7aTS8mI1vjcE06AEP2ybsI3x27fa4hxmrogx44hRpMIBniu17zVXuuH
-         5/yabB7J8tsBg0C3ogDYs3rPhx3Z0VgpkL2LwaufMZ52SI3osyjEQR/yrgMNvH3cmfok
-         bopNxXgneJLlVTZ7QBFwn6loHHAQ03T6GuQ1jzmGiMAuOTe7ZoXExr2sXFpJfZFYV4Mz
-         gS7VTb7uPXkgRG9dkx6WALEsIGqnniHlEbmQ9CqF8tGeHFWINESXfTFmacv6H79ErY2S
-         tu+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797345160; x=1797949960;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gJwbUX3cx9yjQnC2PFRchnwznbXLMehVkX4Rwpn0KyY=;
-        b=SWYo07vrWjJuviuvSGYlHsNWttgD1wZwsX7xhdLUsyNtCofpMXkz/DUiHh9nYafJqq
-         xN3YcUoRj1JyEXOndzc+K5/yXhdvWalVuEX+WuWaEzuYYaUWdA2gujzb7YjUPGA9O3di
-         i5lvvFodZdIe8WuLJ/QF4d5vHvIT/aQvEHQj9Ns7IU2TIh9tjM1P8kPdAMaXHfwAWjA6
-         QiDrMzYwVXkY00r6PQwbDeJR+tPRT8vBbWFbv+dfGxqeGf9fUER6jBQPrjo6ZL1fyzo9
-         mPrMhFfGJWjIqFlUP22jp+9olc0+0nXkcwVYQpDIM2E25UrOzMoFRf2koZszbwPniP7t
-         wqfg==
-X-Forwarded-Encrypted: i=1; AL+hErHMMjGN/2rKkUnhT81mvsoRtlVYRMxlBywHFIf8CG7hkpPImXrckqdiUv1VUtPTBYnqL/FMD9RusLhk9uxquQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG174EggZitQfyUefc2z4k0rcpFM+3ONNWnfB+dv0pTgPuZdwAA
-	sACZcpcGJeHHPu+UQPVxI2d6GnQPuXy7fH5VfnNpfg9DxCzfmKUY77ZYU7Ctvqs67gZ8hRNiTlB
-	C8LRmDBlASg2h4rnIaQ==
-X-Received: from wrwt12.prod.google.com ([2002:a5d:6a4c:0:b0:4c4:b8e5:88fa])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6512:3f10:b0:5c3:35f6:bc44 with SMTP id 2adb3069b0e04-5c53f1f4d96mr921568e87.42.1797345159720;
- Tue, 15 Dec 2026 06:32:39 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:32:26 +0000
-In-Reply-To: <20261215-binder-kvvec-v1-0-ff0fc90293bc@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxiyTUoF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6721F01564;
+	Tue, 15 Dec 2026 14:46:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797345985;
+	bh=aDYj03f8gZ/Dpkc94FtT83GE6OXXDBCJn21ukseHhC4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TxiyTUoFkd+0GAkqyglaPeINWmtufbDVZvYrcb8hPPGnI+NSRvzzIYcIidl0CrqYN
+	 qhUjaH1btp0kyVG8CIvUH2gKfsCSMrAzGLVxxB3/C/L0MJcGkJoO5WPIFxT9Q5t+84
+	 ORSp9LPjeVQHFnOE3kFxsMui6npwscnze89zRZzkcijmFgiaWo/fsOtLvBT4Lxmu77
+	 ATgJ7dmMRVDAgJH30u8tqzZMh17jgycnUFhVmqdGdCdUX0iCeCAuBCsVkxPr1tEJOX
+	 tunqRrns3QxG+/SpHj16PtR+SW9XkoPTTZpRk500p+xTjTa/qEDUUKxmHdisgbCdve
+	 oKEqelUhwmNnw==
+Date: Tue, 15 Dec 2026 14:46:17 +0000
+From: Lee Jones <lee@kernel.org>
+To: Markus Probst <markus.probst@posteo.de>
+Cc: Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev
+Subject: Re: [PATCH v2 4/4] leds: Add driver for disk leds in synology devices
+Message-ID: <179689859434.50849.13114356620266677521@kernel.org>
+References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
+ <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -78,75 +73,94 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261215-binder-kvvec-v1-0-ff0fc90293bc@google.com>
-X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1753; i=aliceryhl@google.com;
- h=from:subject:message-id; bh=S7i68V2splzsIL+vqiO8nXq7Zs68LLybax6vO1SQD+g=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrIU9/IH7afVE8IQ1RsnVlhc6hFCiD8dYpu4geS
- IMWGhSxMMqJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCayFPfwAKCRAEWL7uWMY5
- RluOD/9Oc+YHPwRhmgp8afiEGngjsB8VDjDqMCRLpX/jpcskKVK2W3bFmthbp7e0OWSZsPVSLZI
- +jzz/C+GXLSxAYSCJG6eRwCEdGm5x0+c5R+3R2MUPsAX8AjosvqA82Wsd8iIfo2JhCvoKryO1Io
- QR6mxmxclc2Ld8IVCSlLCisQmaCgtlJlm7tSRp9n1QVB/omZeqV8lG07daJEdR6Mq1KbqmduBf2
- nefiE21mzboArhg6jZfaYWxPOak2Oy7dGLrx9t6rKkO7BbMiwHVf+EvueJxmJj+KvLFBM5lVWbJ
- Fvk5S0GhjPcCFvgor2kI5UMpq5d6ZSvdNH2thDGj9Q7DDvQ31xgzMxsh6FwR1wPfJurhJn9P+Lc
- 3hKzQP8MzvlTTufnhgQQRqYcFY7pMrpqRqTwkCsBlM2HxDh9aQ7OMHqoTHADKLs/lkLPCXZtnLD
- JuM2wswePPsH4AgOdZsyF2yidz39grJPa8tgkWDPTS3O9rtE9h7g10GzPC6wyj9YCsE6ZSg4hfQ
- xMso0NC4iFCfjLXP/oqxmcABtl5bFqY1X7GBx7cVjo1qTv9yp54M5Vzs6j3HQBlMBF+3jXQYeHM
- iIiRoVw5foGk874t4cNsPrmFSIKwFbhtLm353z6dASfHCpTeugj4SteuGX+cCBQd/HSAZQHoXRX 0R/PUfML/uZEHPQ==
-X-Mailer: b4 0.14.3
-Message-ID: <20261215-binder-kvvec-v1-3-ff0fc90293bc@google.com>
-Subject: [PATCH 3/3] rust_binder: use KVVec for procs in ioctl_freeze()
-From: Alice Ryhl <aliceryhl@google.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+X-AI-Review-Draft: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
 
-`ioctl_freeze()` currently collects all matching `Process` objects for
-the target PID into a `KVec`, but a process can open binder arbitrarily
-many times (up to `RLIMIT_NOFILE` / `fs.file-max`), allowing `procs` to
-exceed `KMALLOC_MAX_SIZE` (4 MiB) and trigger `WARN_ON_ONCE` in
-`___kmalloc_large_node()`. Thus, switch to kvmalloc().
+--- checkpatch.pl (1 issue) ---
+Line 43: WARNING: please write a help paragraph that fully describes the config symbol with at least 4 lines
+----------------------------------
 
-Even with `KVVec`, a machine with sufficient RAM and fd limits could
-technically allow a process to hold over 268M open binder fds and grow
-`procs` past `kvmalloc()`'s `INT_MAX` (2 GiB) limit. Thus, switch
-`procs` to `KVVec` with `__GFP_NOWARN` so both warnings are avoided and
-the allocation fails cleanly with `ENOMEM`.
+On Fri, 04 Dec 2026, Markus Probst wrote:
 
-Cc: stable@vger.kernel.org
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
----
- drivers/android/binder/process.rs | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Synology uses an atmega1608 microcontroller as led controller for disk
+> leds via the I2C bus on its NAS devices. This adds the driver to control
+> those leds.
+>
+> Successfully tested on a Synology DS923+.
+>
+> Signed-off-by: Markus Probst <markus.probst@posteo.de>
+> ---
+>  MAINTAINERS                        |   7 +
+>  drivers/leds/Kconfig               |   9 +
+>  drivers/leds/Makefile              |   1 +
+>  drivers/leds/leds_synology_disk.rs | 453 +++++++++++++++++++++++++++++++++++++
+>  4 files changed, 470 insertions(+)
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index d4fc9f48db34..ef1db5f95a37 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -27144,6 +27144,13 @@ F:	drivers/dma-buf/sync_*
+>  F:	include/linux/sync_file.h
+>  F:	include/uapi/linux/sync_file.h
+>
+> +SYNOLOGY DISK LED CONTROLLER DRIVER
+> +M:	Markus Probst <markus.probst@posteo.de>
+> +L:	linux-leds@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
+> +F:	drivers/leds/leds_synology_disk.rs
+> +
+>  SYNOPSYS ARC ARCHITECTURE
+>  M:	Vineet Gupta <vgupta@kernel.org>
+>  L:	linux-snps-arc@lists.infradead.org
+> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
+> index 7ec2c8d78542..f8d543971847 100644
+> --- a/drivers/leds/Kconfig
+> +++ b/drivers/leds/Kconfig
+> @@ -332,6 +332,15 @@ config LEDS_WRAP
+>  	help
+>  	  This option enables support for the PCEngines WRAP programmable LEDs.
+>
+> +config LEDS_SYNOLOGY_DISK
+> +	tristate "LED Support for disk leds used in Synology devices"
+> +	depends on LEDS_CLASS=y && LEDS_CLASS_MULTICOLOR=y
+> +	depends on I2C=y
+> +	depends on RUST
+> +	help
+> +	  This option enables support for the led controller for disk leds in
+> +	  synology devices.
 
-diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
-index 1089d71478ac..6a4acc9f4aa7 100644
---- a/drivers/android/binder/process.rs
-+++ b/drivers/android/binder/process.rs
-@@ -1663,12 +1663,12 @@ fn ioctl_freeze(reader: &mut UserSliceReader) -> Result {
- 
-     // Very unlikely for there to be more than 3, since a process normally uses at most binder and
-     // hwbinder.
--    let mut procs = KVec::with_capacity(3, GFP_KERNEL)?;
-+    let mut procs = KVVec::with_capacity(3, GFP_KERNEL)?;
- 
-     let ctxs = crate::context::get_all_contexts()?;
-     for ctx in ctxs {
-         for proc in ctx.get_procs_with_pid(info.pid as i32)? {
--            procs.push(proc, GFP_KERNEL)?;
-+            procs.push(proc, GFP_KERNEL | __GFP_NOWARN)?;
-         }
-     }
- 
+Please capitalise 'LED' and 'Synology' here, and consider expanding the
+help text a little to describe the hardware (e.g.  the ATmega1608 I2C
+controller) and the module name.
+
+> +
+>  config LEDS_COBALT_QUBE
+>  	tristate "LED Support for the Cobalt Qube series front LED"
+>  	depends on LEDS_CLASS
+> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
+> index 4d4b089156e2..0c53186e819a 100644
+> --- a/drivers/leds/Makefile
+> +++ b/drivers/leds/Makefile
+> @@ -91,6 +91,7 @@ obj-$(CONFIG_LEDS_SC27XX_BLTC)		+= leds-sc27xx-bltc.o
+>  obj-$(CONFIG_LEDS_ST1202)		+= leds-st1202.o
+>  obj-$(CONFIG_LEDS_SUN50I_A100)		+= leds-sun50i-a100.o
+>  obj-$(CONFIG_LEDS_SUNFIRE)		+= leds-sunfire.o
+> +obj-$(CONFIG_LEDS_SYNOLOGY_DISK)	+= leds_synology_disk.o
+>  obj-$(CONFIG_LEDS_SYSCON)		+= leds-syscon.o
+>  obj-$(CONFIG_LEDS_TCA6507)		+= leds-tca6507.o
+>  obj-$(CONFIG_LEDS_TI_LMU_COMMON)	+= leds-ti-lmu-common.o
+> diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_synology_disk.rs
+> new file mode 100644
+> index 000000000000..6ae60bc89cac
+> --- /dev/null
+> +++ b/drivers/leds/leds_synology_disk.rs
+
+This needs a Rust review.
 
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Lee Jones
