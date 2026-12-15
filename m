@@ -1,70 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345985;
-	b=kD6JvXuaV5lhiYiZHT0b3CKQ7o3XhKYLB3I3DPe7kriyR18oLenhaNpfRXTlgOKuYOOT
-	 CTcF4UxAZLpBVwgLoqeDJ92f4xD0D17cwdzdA7cwTbb3ozP/n5iHq+66t5w6VWUEBJkGC
-	 nUdRF3d1gAMkrN2QwXeVrCJHaCn2ViGFMKkfyczRu3yg+iktGcyXPEq/qQvZAVh1cDC03
-	 5b3BT1N/LPYTmVjGZ2dJ4eJEXqzYzYvoOs72J8m9Y0r3mS4ah17DMhVOgbUMddh2aC/+P
-	 4EUCYz36ad4KxjZM7S53L7FHoY/PBRivZFJNjm1SPDxktx+f/7Y8zKa9dvIjPtGUTTQ==
+	t=1797347169;
+	b=a1HDhuLVCqKNJunNDuWByV7QaMsleEnrgY0TnL2xEkpqB4vtuYnHU7voluMUijEklu/X
+	 2YOgrmafqIJsoMAmJUZRgTQrotSmL8+DY90I/DlwDFwdJ2eZV3pbon031l3dAh5A70pPc
+	 ZTM1WxC5sVd79zEl/hYXli1JNq/LHGeSJHmNO/UBr6ruC5mABcWwR89ZCcPmTYBdJY6+E
+	 gm/kmQNh2bFTo/QJUuu8gqhI88moFNi7AmN15ZWGXoQ2ROSgiZApGN9xwDLHsXoIYC0VZ
+	 ZJ+D6RNl86p8Ifbzi5FFnADIGasidMsKE4YrdK0qV/sjtwvo42wvQs0J5/2M+c9UeZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345985;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=aDYj03f8gZ/Dpkc94FtT83GE6OXXDBCJn21ukseHhC4=;
-	b=Xy15tM1R9P6+Z9X9Rp3XCXTRBAGWzQ69CC6Fwm3UQPpukCoOhUXy9rfclBSpc+ZHqGOz
-	 Ebsnt5J2WBFcF6FpK4RJ3WjH6h8eu6V0tslUQsgd9SWLseJp93VXUvSVTqUMCq13+Gz4W
-	 aTT4PmE8BmDIcE/v+1phtVsn2y47xgXow91xdyh/oqNwH24KixxKQv/qpWjW6us54m5kl
-	 veW7rM2SJcXkLaEZQvB7dMaxFS3god5DaKdi1UHGEVvz/+dq1iVNq+2+KDIUYBvvK2hQi
-	 jd5sn3AUwzUZEZ7CqSHKrhThlGejYfjkreVz9E0spml8EveskHCAlbgsFBZU8/ZTs/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347169;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HilVXUBURp6YSVusyjBYwVESfwJRE+AO+2kG2LTHzG8=;
+	b=VaYQFXlqi09ir+6ya2/GjVy86UogTji4xzlpHg7pdmUAlML8qAZpK4xT5y6EPUQKXZS8
+	 /8qr5DZHg1M+764EAqLVi8d4WCzgSqI8wravCzc3GDW+TBaxerBTeuez9oAQHAfAEHBPV
+	 yl4nqKxgFT+bcaoeijv6pp2CV24V7NmLjdsCHaQ+CYSK9x2NNqfHwr0kyc9WA6ZffdyMR
+	 NdwEUnxckIlgyibUb5ahIAx7I4T+i5OGp/wzo/HOHk5RJxFF3kp+E26fvjAN6U3yxn55D
+	 tNLhrcDrec/kushgvrPr7B1iidppwN3YxesO1OpfXyUg42aWXXdyYHITLrqwQJPm7hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxiyTUoF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJbYv6Zo;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87370606A31D;
-	Tue, 15 Dec 2026 14:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98FE7606A33C
+	for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 15:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98FE7606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxiyTUoF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6721F01564;
-	Tue, 15 Dec 2026 14:46:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345985;
-	bh=aDYj03f8gZ/Dpkc94FtT83GE6OXXDBCJn21ukseHhC4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TxiyTUoFkd+0GAkqyglaPeINWmtufbDVZvYrcb8hPPGnI+NSRvzzIYcIidl0CrqYN
-	 qhUjaH1btp0kyVG8CIvUH2gKfsCSMrAzGLVxxB3/C/L0MJcGkJoO5WPIFxT9Q5t+84
-	 ORSp9LPjeVQHFnOE3kFxsMui6npwscnze89zRZzkcijmFgiaWo/fsOtLvBT4Lxmu77
-	 ATgJ7dmMRVDAgJH30u8tqzZMh17jgycnUFhVmqdGdCdUX0iCeCAuBCsVkxPr1tEJOX
-	 tunqRrns3QxG+/SpHj16PtR+SW9XkoPTTZpRk500p+xTjTa/qEDUUKxmHdisgbCdve
-	 oKEqelUhwmNnw==
-Date: Tue, 15 Dec 2026 14:46:17 +0000
-From: Lee Jones <lee@kernel.org>
-To: Markus Probst <markus.probst@posteo.de>
-Cc: Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJbYv6Zo
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so8101225e9.2
+        for <rust-for-linux@vger.kernel.org>; Tue, 15 Dec 2026 07:06:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797347164; x=1797951964; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HilVXUBURp6YSVusyjBYwVESfwJRE+AO+2kG2LTHzG8=;
+        b=CJbYv6ZoO4Huu12pN6lWJK0xbZOhK+SOGVk4OWCR4j3sdIf1RszpIdMHTC/oJr8wCl
+         My6DgoZF2UMWXuCfzIgWEMCv79pM3TkV6GTIFqbPjo6LFvviFG/ufhviNlQR0Pbj7eUZ
+         eg+PuoKvf+VqSggAnnIT+tG6tVA373i1/ZRDutFnhbO6GLTPMf0HeLOGyBe8HQNah8Km
+         7aPw7AELhLCDlykf/AVSpCKOmJWQDJ8afNLZ4kZbGN/g2mYFtnpOw+Fm2U/GrTZGfZId
+         2g6P2Y/Y+mfv3n0q34k/o9jcvuA255Q9jHMPnupP6S5kO0631LdZyoQKYlXXkDtnk1vK
+         soKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797347164; x=1797951964;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HilVXUBURp6YSVusyjBYwVESfwJRE+AO+2kG2LTHzG8=;
+        b=ezGJUw69bjaxBxXf5Lj9twUhKxd0keFC4kpK9zVTW+HsfsGbBnPTylWmfbgCW5Iv0X
+         c9CmZLM6Xv9K3qDAF7+Hf/3Z8v1DTr/w3WmS/pgipTZdAkx+sVGCFprjixBMuBuygBIT
+         I95D2yH/c6zQsLzZf9bmecDsfizptXL170yd/PezJxsAEhw9+u73OhbU1ZJ1R4uzL+S6
+         J2OcvIGaX82BnnFkvAGfWXalYPU4U1/3/MLvAZCYGxDUd9DL0AG4JdetHkjXrk40YoYV
+         kEssVHN79i1sZsp5n8eqbnjnfk1zNkasmFfnsRtdk7Ef06RTDWVfzcUAlBtONlL9Nm5T
+         CDcA==
+X-Forwarded-Encrypted: i=1; AL+hErH6nD3aZdiCtNSSOZYUFwG+kaDwX1PH1lPhdmuf9n9+WhsEzpsPDi91G1LF/aJYUJQM/LpIpF2s2o6hbr8eKg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHq6s+SCST3IjVE14RPnIQ98gXafVdbeojieYb8OWWDRf5XEK45
+	9rw/fo1KxjtMMNqVpEFAgGobbK4rWX0u9/pcBSbFgulE6Bq0M3Q2R4b1
+X-Gm-Gg: AZFdTZcsNdicva1W9An+ygvVcKqBYFAVmXl9DOKRACNv6u8dkcce02KX6u9iiVsIdk+
+	9KakjByr3VSrKGEKD4icSRYlP1vPgR1FHWuq5WcQtnvRlHgnCgymSQE8f6Y5iykosI6OfNguAL3
+	556CzkgL2L9KGfVkzVFlN/DWZ5p317yS8PNRg3tq2fyxb7ywSe+rxgz01nd+L6tAE74TkIJtJv0
+	K0isGxI0ku6ZVKlsFvMRiYAYwlfQCc2GJlmUc+VynNho10LnBWUSS0P6q9upHYkndR8kzMpah8+
+	VhmQGWistjPx0K8t2oEXFkD0DaUgYf1qfY0lfloQqNhFa72QPmivOD2h/Sw7ZUkdh4yF/UiNe3S
+	gAIsJaJCYIAI90xkSudtbaa9nosKbNOAmyXAI0lxgxh2zNjn5CDRCAcZefYOi2hww3WVHSesFZ1
+	WG1QLyUpbX1OFslvLgh9okpH7emGmZpaX9jX8gPw69LGxzLGx3C4WHZ74vPLRgPXC4hQG9ZZKPW
+	6izSeJAqlwsTPRIlJYj7qw2BgKOqwKI/PA3RUZhQfJj0Cf81dUay697E/dCOfZJ4UgjqEFEwwPP
+	MbBTmJ+7KkEg4dhWOCRTezIyOkwO+iBE55iXsU1WVSwy+Hw=
+X-Received: by 2002:a05:600c:b8d:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bc368171bdmr200855975e9.1.1797347163728;
+        Tue, 15 Dec 2026 07:06:03 -0800 (PST)
+Received: from DESKTOP-7KDDCQ4 ([46.2.218.167])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28aebf83sm324668475e9.4.2026.12.15.07.06.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 07:06:01 -0800 (PST)
+From: Kerem KIRMACI <kerem300yt@gmail.com>
+To: Sumit Semwal <sumits@kernel.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
 	Benno Lossin <lossin@kernel.org>,
 	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
 	Daniel Almeida <daniel.almeida@collabora.com>,
 	Tamir Duberstein <tamird@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev
-Subject: Re: [PATCH v2 4/4] leds: Add driver for disk leds in synology devices
-Message-ID: <179689859434.50849.13114356620266677521@kernel.org>
-References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
- <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] rust: dma_buf: dma_fence: mark trivial Fence wrappers as inline
+Date: Tue, 15 Dec 2026 18:05:58 +0300
+Message-ID: <20261215150558.1359-1-kerem300yt@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.1
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -74,93 +112,94 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
-X-AI-Review-Draft: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+Content-Transfer-Encoding: 8bit
 
---- checkpatch.pl (1 issue) ---
-Line 43: WARNING: please write a help paragraph that fully describes the config symbol with at least 4 lines
-----------------------------------
+When building the kernel with CONFIG_RUST=y using the kernel.org
+llvm-23.1.7-rust-1.100.1-x86_64 toolchain on x86_64, the following
+trivial dma_fence wrapper symbols are emitted in rust/kernel.o:
 
-On Fri, 04 Dec 2026, Markus Probst wrote:
+  - Fence::lock
+  - Fence::as_raw
+  - <FenceGuard as Drop>::drop
+  - <Fence as AlwaysRefCounted>::inc_ref
+  - <Fence as AlwaysRefCounted>::dec_ref
 
-> Synology uses an atmega1608 microcontroller as led controller for disk
-> leds via the I2C bus on its NAS devices. This adds the driver to control
-> those leds.
->
-> Successfully tested on a Synology DS923+.
->
-> Signed-off-by: Markus Probst <markus.probst@posteo.de>
-> ---
->  MAINTAINERS                        |   7 +
->  drivers/leds/Kconfig               |   9 +
->  drivers/leds/Makefile              |   1 +
->  drivers/leds/leds_synology_disk.rs | 453 +++++++++++++++++++++++++++++++++++++
->  4 files changed, 470 insertions(+)
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index d4fc9f48db34..ef1db5f95a37 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -27144,6 +27144,13 @@ F:	drivers/dma-buf/sync_*
->  F:	include/linux/sync_file.h
->  F:	include/uapi/linux/sync_file.h
->
-> +SYNOLOGY DISK LED CONTROLLER DRIVER
-> +M:	Markus Probst <markus.probst@posteo.de>
-> +L:	linux-leds@vger.kernel.org
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
-> +F:	drivers/leds/leds_synology_disk.rs
-> +
->  SYNOPSYS ARC ARCHITECTURE
->  M:	Vineet Gupta <vgupta@kernel.org>
->  L:	linux-snps-arc@lists.infradead.org
-> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-> index 7ec2c8d78542..f8d543971847 100644
-> --- a/drivers/leds/Kconfig
-> +++ b/drivers/leds/Kconfig
-> @@ -332,6 +332,15 @@ config LEDS_WRAP
->  	help
->  	  This option enables support for the PCEngines WRAP programmable LEDs.
->
-> +config LEDS_SYNOLOGY_DISK
-> +	tristate "LED Support for disk leds used in Synology devices"
-> +	depends on LEDS_CLASS=y && LEDS_CLASS_MULTICOLOR=y
-> +	depends on I2C=y
-> +	depends on RUST
-> +	help
-> +	  This option enables support for the led controller for disk leds in
-> +	  synology devices.
+These methods are thin wrappers around C dma_fence functions
+(dma_fence_get, dma_fence_put, dma_fence_lock_irqsave,
+dma_fence_unlock_irqrestore) or trivial field accessors, while callers
+such as Fence::is_signaled() and Fence::seqno() are already marked
+as `#[inline]`.
 
-Please capitalise 'LED' and 'Synology' here, and consider expanding the
-help text a little to describe the hardware (e.g.  the ATmega1608 I2C
-controller) and the module name.
+Mark them and FenceGuard::deref() as `#[inline]` so callers invoke the
+underlying C functions directly without going through Rust wrapper
+trampolines.
 
-> +
->  config LEDS_COBALT_QUBE
->  	tristate "LED Support for the Cobalt Qube series front LED"
->  	depends on LEDS_CLASS
-> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
-> index 4d4b089156e2..0c53186e819a 100644
-> --- a/drivers/leds/Makefile
-> +++ b/drivers/leds/Makefile
-> @@ -91,6 +91,7 @@ obj-$(CONFIG_LEDS_SC27XX_BLTC)		+= leds-sc27xx-bltc.o
->  obj-$(CONFIG_LEDS_ST1202)		+= leds-st1202.o
->  obj-$(CONFIG_LEDS_SUN50I_A100)		+= leds-sun50i-a100.o
->  obj-$(CONFIG_LEDS_SUNFIRE)		+= leds-sunfire.o
-> +obj-$(CONFIG_LEDS_SYNOLOGY_DISK)	+= leds_synology_disk.o
->  obj-$(CONFIG_LEDS_SYSCON)		+= leds-syscon.o
->  obj-$(CONFIG_LEDS_TCA6507)		+= leds-tca6507.o
->  obj-$(CONFIG_LEDS_TI_LMU_COMMON)	+= leds-ti-lmu-common.o
-> diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_synology_disk.rs
-> new file mode 100644
-> index 000000000000..6ae60bc89cac
-> --- /dev/null
-> +++ b/drivers/leds/leds_synology_disk.rs
+After applying this patch, running
+`nm --defined-only --demangle=rust rust/kernel.o | grep dma_fence`
+produces no output.
 
-This needs a Rust review.
+Suggested-by: Alice Ryhl <aliceryhl@google.com>
+Link: https://github.com/Rust-for-Linux/linux/issues/1145
+Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
+---
+Tested on rust-next (2938a4ce7) with LLVM 23.1.7, rustc 1.100.1,
+bindgen 0.73.2, and CONFIG_RUST_DEBUG_ASSERTIONS=y: rustfmt --check,
+LLVM=1 CLIPPY=1 build of rust/kernel.o and rust/doctests_kernel_generated.o
+all pass with zero warnings, and all 5 dma_fence symbols are no longer
+emitted in rust/kernel.o.
 
+ rust/kernel/dma_buf/dma_fence.rs | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
+index 18a43e1bb..7c9fadf65 100644
+--- a/rust/kernel/dma_buf/dma_fence.rs
++++ b/rust/kernel/dma_buf/dma_fence.rs
+@@ -470,12 +470,14 @@ struct FenceGuard<'a> {
+ impl<'a> Deref for FenceGuard<'a> {
+     type Target = &'a Fence;
+ 
++    #[inline]
+     fn deref(&self) -> &Self::Target {
+         &self.inner
+     }
+ }
+ 
+ impl Drop for FenceGuard<'_> {
++    #[inline]
+     fn drop(&mut self) {
+         // SAFETY: `fence` is valid because `self` is valid. `flag_ptr` is
+         // merely a pointer to an integer, which lives as long as this function.
+@@ -526,6 +528,7 @@ pub fn is_signaled(&self) -> bool {
+     }
+ 
+     /// Lock the fence. A helper only to be used internally in this module.
++    #[inline]
+     fn lock(&self) -> FenceGuard<'_> {
+         let mut guard = FenceGuard {
+             inner: self,
+@@ -547,6 +550,7 @@ pub fn seqno(&self) -> u64 {
+         unsafe { (*self.as_raw()).seqno }
+     }
+ 
++    #[inline]
+     fn as_raw(&self) -> *mut bindings::dma_fence {
+         self.inner.get()
+     }
+@@ -566,11 +570,13 @@ pub unsafe fn from_raw<'a>(ptr: *mut bindings::dma_fence) -> &'a Self {
+ // SAFETY: These implement the C backends refcounting methods which are proven
+ // to work correctly.
+ unsafe impl AlwaysRefCounted for Fence {
++    #[inline]
+     fn inc_ref(&self) {
+         // SAFETY: `self.as_raw()` is a pointer to a valid `struct dma_fence`.
+         unsafe { bindings::dma_fence_get(self.as_raw()) }
+     }
+ 
++    #[inline]
+     unsafe fn dec_ref(ptr: NonNull<Self>) {
+         // SAFETY: `ptr` is never a NULL pointer; and when `dec_ref()` is called
+         // the fence is by definition still valid.
 -- 
-Lee Jones
+2.53.0.windows.1
+
