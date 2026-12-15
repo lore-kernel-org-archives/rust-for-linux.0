@@ -1,108 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797335430;
-	b=vSMuL5Xq9VJ7DFRkrwI8wcYV3pg+YolvMmb/14EjtZSgsIuXrfUjScpi4/DLXURQoK7m
-	 aBQcPoV38/DSxZAUWnXwZqZTlZpBV6Ciw/1OOzgKwWaq3Z/+8pDDBNeTRt+Jgs5HP970B
-	 1aSEfZ/4fNmhvJg1seDi9J3VJ2KhA5ES49hKRudawZbA1SPAChghj8Z40/ap0BWY++m/u
-	 Qf4qy2DulVA2v6pJ3a9heXHCjqJcNLq4rfCuEibDM7eZ9cIL2yTISM+s9RFKxASwQ4wdw
-	 47Pct45Cw9NKgALNoOFiU6iU1R7UbEw7jeLlo/0H6e71YV4RvYu6GSgBE8KGezVTTMg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335430;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lCpyaEsiZjz7av2TTPVU8HpiSTpFtlHopRp7bRCt3zU=;
-	b=ZON5ebzGRntzQXFiBH6uBkNnOqN+Y0ozERysNLa261v6TCIJtIWTtUR3BroC3In3vfxm
-	 zrX7UUrJVj7YcC8SzHdgHcenFFqFH1Q5cTCdXhMOB+mZXemRIra3Pd9YoSxRllZu3AKh5
-	 D0yAP9TP8xeqcdPpiT5W6AibLzmc8ALCPXRqUfauPOuweprGqgYmpqNkcrD9a30yj+jP7
-	 EgRXDrU7rS6R0Nn6g9q55vUlIiGgLHbnVSMdH0RRY8V0Q4BoudVBjy7SyB+m4/MMauAXS
-	 SEWTKYA3IxKlKqPmN5GlnSqBtxAm2KH7D9GhzXzVEb0JbN/nZiV/7toHGcYFx1bCbVw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iHZk4B+N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.16
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010016.outbound.protection.outlook.com [52.101.85.16])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797335606;
+	b=jVCN11hB8HPEr9VCaw5Iw93esqMfZZJRkdQG5ojXjIClzPxKWHvoJbjjtjEfSwRVha36
+	 DXOJPezOsJSASp4XeWHh60HcQC3r1+aZ2NKg6j/ELlFdnfo+nwRs0srOjFbwQ5gPr2Y+e
+	 y5o2hqhJbKb92Egi35+dCQIzZX67NxFfoTH5RZ9/TQCFC0v2Lj9EOwbEcmx88SYQG+TOn
+	 Z460yav3Mx3wdKhMBH4NOVPCGKjpJvBdOj7rNnuQadtq+GOFOQ2GV/rB0q5THuwNa5qbh
+	 tviiD0AjEIW6V7eaNrur2I46Rsj0T6biwQF0SpRQMmgA8S9NOWyvMH9t3/2VHLxc08Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335606;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=0QAMH8uv9UiTBJwAj69jQB3noFLVGYBWuLSgzgSuqx0=;
+	b=4lULoi01WM5WtRVqwtvvGLD/hYuVMGjHHNDSWluxXGJ0j9EteTDwxjL5AfBW4579JHgN
+	 X8crLkogAMUoE95+RylwSHDw71rHtG7UkTUo/PtbKxHmG5V/qDvnvjvohHlQFMUlgboUn
+	 PTU5i8MexhRQKA07c6Kp8p3ObyHqXYEDLON5woKDh0OoPNGl9YaVUHFvSszx3DLmcGhhy
+	 oqbRRx48xmHwWQQ0DR7/MddZnYs+CiTdr2z0c+4ZifghF9Rp8Y2q7rMnl8vEfEDUevKfB
+	 RZ38XK/P5+jMhdWtTNKzh2jevZxidDTQ1w+nedI106Njoz7an1h65iedAqYLI8jBPVA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WNUZG8+b;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE1B0606A329;
-	Tue, 15 Dec 2026 11:50:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE1B0606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC5A9606A33A;
+	Tue, 15 Dec 2026 11:53:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC5A9606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iHZk4B+N
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ws6tIcjsLvAjR5PmYmjSphLnTC5pkFS/15BNkrji5ARmvYwUs4Toe36xAbzzffP3PHJ7ipXpFvP7zDcrlK79wXKtoApZZkzGGN+nTIESZqe4/DR84guxlLd7SqL0m0t/poPPBgyYmSlbBYIGwCY/D5LHsCx6BhBo/5rB2Do8RwzzmcMxDvfXnmF6gK10YNjv6zK8QJW4FJr6f+buvto7mlstDp6Uw1KQPUCDCyn58nzkAGscOqpZvxZ7w9/SAS79PUOQU8FaIhw2RbedjzVZ40K6y1pkGy/4l6ZEpgYibs16YHt0JYFIbAhK3MN9GDfw/IVNZePuu2HG3brhVpk4yQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lCpyaEsiZjz7av2TTPVU8HpiSTpFtlHopRp7bRCt3zU=;
- b=TEgHk7q7hr5935x8Qe3tVL5GGUt8LJqxzadYyModMDB9GsBQAaCDq6mIoZj2JAuy9c062XiPE0QUSrwUS3SdiAOnLJs7O9b9eUlRadiPgsSTh1+58DT3zoiE3oG11P0LtXhcWCexdNUi9xzfTp5XoCevDJaNOXlZSSTmKd0CATYK4tPK43ety63TVGU6IDkoBZGY5q/+ehc6HhCooRs7SEEVxHVm4R8GdRqEQOjMTYzTrxYhVWu2p7FUq53pOvOSsDxh4WiWdt8XtnHrpd3mYVmXLGFY7fUR1JZr4yGkqhETdQ3jgn9VwCdUVr89Q8M5uuk2mMw/B4OMcudwRr5zTA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lCpyaEsiZjz7av2TTPVU8HpiSTpFtlHopRp7bRCt3zU=;
- b=iHZk4B+NpTXs4YlxhaHGcDNn/CiirXkg7ozvG5W/NeDaCkQqp4vYGXzwX3jWp80BYg/2idSim+sIIHFhz6liyYr6Tb249QHiMVbreg4M+dCbj3y18WVz0r2PrvjGZRMZgsi9z+JDzf44JPqSz5RXWzEyQ13XgEx/xF9V8HlX351EQ+Os9FKC7T9X+YkmCZDdkspk0636I+vv+dWkA1qLPYYrKLMB7o4L4/mkXXFJxOGFwF1ROEUz6otcIeWokgfMviGXfMXQkoU+QEtu4la4G93UXqepGMKN04h0G6ObZ1dKr0MCiuWUWQLiZyVYw4S2BbcsgU0U3mg58PnHJ61nQA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by CY5PR12MB6204.namprd12.prod.outlook.com (2603:10b6:930:23::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 11:50:25 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 11:50:25 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 20:50:22 +0900
-Message-Id: <DNLA8E89HX8P.OSOI9F1P2QOX@nvidia.com>
-Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
- <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
- <simona@ffwll.ch>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
- <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
- Gross" <tmgross@umich.edu>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "John Hubbard"
- <jhubbard@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Timur Tabi"
- <ttabi@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
- <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
- <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH v2 03/17] gpu: nova-core: gsp: add the GSP_INIT command
- and its reply
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Eliot Courtney" <ecourtney@nvidia.com>
-References: <20261211-b4-r000-switch-v2-0-0b869dcbefec@nvidia.com>
- <20261211-b4-r000-switch-v2-3-0b869dcbefec@nvidia.com>
- <DNKF2NMMQN5G.Y8YU6TIZ6R4F@nvidia.com>
-In-Reply-To: <DNKF2NMMQN5G.Y8YU6TIZ6R4F@nvidia.com>
-X-ClientProxiedBy: TY4PR01CA0046.jpnprd01.prod.outlook.com
- (2603:1096:405:372::18) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WNUZG8+b
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UFgL3625131;
+	Tue, 15 Dec 2026 11:53:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=0QAMH8uv9UiTBJwAj
+	69jQB3noFLVGYBWuLSgzgSuqx0=; b=WNUZG8+bMJDHImX9bURGYNrR6B/139H5P
+	Dq/R3YSenWEMHwLvVQnypuWXzB/eAW4AiiQpVpncSAGHjvkIjwobYAAZbdVXWZHJ
+	jTKoxQS9Q9uT2jI1s6z71hQqO0lxXmFgq5tq5KlBn+pWlBtJl6+CTjgRmNuESqSO
+	QQCFtYEzvpe2RyrJcWq0rRdFLNg9otglDOGEJnOjYZyvEMbvuSlbmwHGzzzRQ3ie
+	eCRIjLAJEqyqFoQzGy786IgIs3hsn7ypqgtuerLWNwH6eDI2mc3MZ/TZjwNX1vU9
+	LAfylOHOGz5SjJCjLqVvyUG799bZCCbOzrUIOtfRAk/nQ/ORBDDgQ==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpkg9c-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 11:53:16 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFBS4Q82280616;
+	Tue, 15 Dec 2026 11:53:15 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk4pt82r7-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 11:53:15 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFBrEAG30409454
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 11:53:14 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1F1FC58060;
+	Tue, 15 Dec 2026 11:53:14 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2F3F058059;
+	Tue, 15 Dec 2026 11:53:12 +0000 (GMT)
+Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 11:53:11 +0000 (GMT)
+From: Jan Polensky <japo@linux.ibm.com>
+To: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>, Miguel Ojeda <ojeda@kernel.org>,
+        Gary Guo <gary@garyguo.net>, linux-s390@vger.kernel.org,
+        rust-for-linux@vger.kernel.org
+Subject: [PATCH v2 1/1] s390/rust: Use -Cforce-frame-pointers instead of -Ctarget-feature=+backchain
+Date: Tue, 15 Dec 2026 12:53:07 +0100
+Message-ID: <20261215115307.3709145-1-japo@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202163721.2587240-1-japo@linux.ibm.com>
+References: <20261202163721.2587240-1-japo@linux.ibm.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -112,216 +95,68 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|CY5PR12MB6204:EE_
-X-MS-Office365-Filtering-Correlation-Id: 34cc8b31-0702-4a4a-a462-08df5aa19b2e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|10070799003|18002099003|22082099003|10067099003|261009223027099003|261021135927099003|261021121427099003|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|11063799006|4143699003|56012099006|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	UsPHG8vP1LCWk261B80gfYNX2cn+hy0f6pvGw42OwT3bvoo5tiMytL3WsjTrsgGfFOYfzR7Reu9NkKSNV1Y0nyM1mIdbgM9fQbUzuV6MIS4kgVYzX9Sjs6ULWxUYOCEx838FQ0kR13MSBcFYXz/0sOV5RazThCw7pXdwY2q4XP/Z+NamPoUYIN+EylIWGiVoihlP8UcLddnNHDFaQ/NXJDlzLhW5YHqem0e4rdCcWjt6aLdoBul15uZKYBAK71Zqv6mdqlpyuY4isjJwXU4wVM3R+MZ5ARgXwR6MC+AjIluZmFT4PzuljnUmVPaiTFkmk1WKNoIIS/d3aSOfvTZmDlVyuOH+ID16wQFxUUn6YV+BMIB6oA8MHttIszshJe0yfeV7RMbzdilQu15qCGdB/hbjbi1G9g28FcV6UOlp7ns6la49zq7sOUnTg1VFjeu3T0sHyvGHPFo0K4La3XZ06nmNS/ChSC1YW2QTVcx5XG6tcr73pacExybaSrwMDIdGBlfIUoeIHWfYJsSPewAZCKsPtvkNKuLiz+UVNWXHwiWDBAtD8beymc63BUlUkYm+CSZQVFJHsJdMu57wTnR0fnDhhYHCXmIaLG+2y2LRNHN8lSisEnrIKZC3uuocmQ40u+VrOnnSwT/kF7N5hkQ7rnJRzr+hLEToRgrRjSIcg2g=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(10070799003)(18002099003)(22082099003)(10067099003)(261009223027099003)(261021135927099003)(261021121427099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(11063799006)(4143699003)(56012099006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?R0RwMEVlSGVhYzBsVEhCczVkYVNjZHR3VUNpREFrL28rT3BRdFNKeVNSNEFr?=
- =?utf-8?B?a09VSnA1allNNTF1cDRjaHZKTEZzY0d0QzE3ekVpYjZ4M0lSbUJNZisrRnJ0?=
- =?utf-8?B?Nmt5RnF1bGFPZ3RzNUVxNFVkODhvTHUzaWlvMDdKSHpJUngyT3AwblZ3ZTl2?=
- =?utf-8?B?SU9PTXA0Y3N0T2ZTVkZCK3pHS0FBR3JJcnNHblZPd2FmVnhYMEtMakpvWFFQ?=
- =?utf-8?B?M3FtVytNSTZpQTlEZjdzZURXYTArdGpPc0tNQUgyajdGR2RsWjZLRjlVZ0E3?=
- =?utf-8?B?V05uUksxU2o3cUs0Q2lVMzlqYTFCRjEzK2pWNE5MOUI5SDBqUDZHcHN4Q2l5?=
- =?utf-8?B?MDNlbEo0OU1nTUlTcmthdS8xOFY3Vm1LVitCSTZodVROSDRoeGV0dVk0UlFp?=
- =?utf-8?B?T0R3M2NyRnJmT3NURVUwUWladGtIYnRwSkdDZDJxbHBQQjJDMlh4ZmlleEF2?=
- =?utf-8?B?bGY4T0IxakwzRnI5MDZjMjM3YmNBb0RsYnk1M2U4Q21oRVA4UCtYTVh0NHFH?=
- =?utf-8?B?b0F1eW93dEhTb2pOZ2lRWS8yQjNDMFhLaUN3azBoYTBHNTJacXVQSVlsYmR1?=
- =?utf-8?B?Y1IrTFZnZGQ4ODJwakFXRzg0Z0RZRXljMGQ5NEllQ05XNktPUWd6blNpQnZi?=
- =?utf-8?B?bW5BR3dVMG9jYnlSVnlwN2I3M3R6TlVtSzdjYlJzS3AvbTE5SEFDSnF4NUZw?=
- =?utf-8?B?T1dHY2ZEZElpSjJPUjhaa1dSWElrUTBTT2NEQ0N5Y3JpbXZuSXZGekxQMHRm?=
- =?utf-8?B?ZE1OUkg5ZXVVdDZpNERsSkVNZUtGams5K0JlSGJmMjVzTzM4bEtRTk5TeThl?=
- =?utf-8?B?RStrSGpVelg2Z1F3THN1MzZzdU1wQ2R4dmdIcU5idi95d2FIWkxLOS9WY0xE?=
- =?utf-8?B?aTZlUlM5TDZhSk00SW9YRERiYTBWaS9ObHoxWGtZaEFkMDVHUGZVbTNVVFFV?=
- =?utf-8?B?NXZCUGhRL1BwaW9JUlpPOS9pcXRZT3lvc0s5TE0zSXdFa0IvM1Zaa0lyZlhz?=
- =?utf-8?B?RkhlbjZNd20veGpDTVNlY25WVElVVDE5U2c1RXE5NFdTUW1xd2VCZmpKWGJR?=
- =?utf-8?B?NEluS3U2UWs4WFlnY291aUpFM0tSbm9oYXRLVEhlVXJNQ1pmd1kvUWxqWmI5?=
- =?utf-8?B?a052WkI1MkZUTkJMQVRielQ0bWNCZHY5em5nVHhTNWN3UkloK3g3VENGZ1Zk?=
- =?utf-8?B?ajRWdVZsOGJwTE9naGQyZk1lYXMwVkhzL1daRzQzYUxYMko2TXBUZ0xVSDBR?=
- =?utf-8?B?TFZROGk1SndGdzRoRWpzb2dYQTRneEY3UTkwdXMrWDRGbk01dy83S1JCeWIr?=
- =?utf-8?B?aythcjZBQlp5ZFpab2VWam5FV0g3NVFBUEFiREt2TGVrdHZkVVNUM01SN0lF?=
- =?utf-8?B?VzJpSEpraTk2bWdWRTlxNWdnSkdyWm5qU2hjRkk2cVhZUkF4Z0dic3pxSUls?=
- =?utf-8?B?RlVUWHp2UXVnRFRYSG5maWVFMDZ0RUw3d0h6ZDlraU5mdUNJNGVlRzROcHB0?=
- =?utf-8?B?Y1ZEdFZpRkx0UTAyWTE4KzQ1enBXWldUMWlpWjdzaDF5N3lQZlJ5bWlTaU9U?=
- =?utf-8?B?OHdBMHc1OU4weU8wY0w2MGlrN1R5YlhobElDckRCUHprLzRoM1pvM2hQTGxl?=
- =?utf-8?B?elJrSXdLYlpUbmhhZkxyMmNlWEpxWWpvbi82SytmQ0wxTkd5VzNRQVNKbWVj?=
- =?utf-8?B?bnpSNmEyQnlwRGU0ZE92ZkVyRHFtaHJYNDhISFVuQjhNTkt2T3BRcFl5ZWhw?=
- =?utf-8?B?ZUR5WkpVUVNSTU9YVmNSOXhJeVE4eElsWmtwelp6WW5JNFFTZnJPaTRRdVFj?=
- =?utf-8?B?dUZzYmw5Wis0K3hEbVB5N2ZneE13d1hlVy9OUWw3dEg5RVNsUkIyemxoOFVo?=
- =?utf-8?B?b2w1dU0vT1JTeDZXK3hZdHdjbys4N013TjIySGJPVmdWa2dCdDV3MXY2MkxS?=
- =?utf-8?B?K2JHZzY3aHdRNWlSUWZPQlZRYW5wcHljVjZrYWVRY2c5RjgyZGViYVNpcVFi?=
- =?utf-8?B?a0NGZVNtK1RQU05aMVhvL0FNb0RlU2dtRjlPYjZjWnR3RFphR0I4QjQrN0xI?=
- =?utf-8?B?cy8zSFhUaW9icDZGSXBiT3pqRkZNYlZBNFhMdk9uVFhkTnJ0dGUxakVjS3oy?=
- =?utf-8?B?YjdxRXpvVkNpL2hSS3UveGd1aWtEYzNzNkREWFhHNVc2VUx4MGxuTDR5cm83?=
- =?utf-8?B?czBlK25sZWZrMXJTSGZSSnNNMlNmUGlrZzVSZ1FXTDNianV0ZGxjN3FIc1J4?=
- =?utf-8?B?N1F4MStRMmxTNkJ3WWxHeUNxMXU4UHlpT2tWaG9RS2VrcFZUZk0yTVkrQktX?=
- =?utf-8?B?VjJLNmJueGV5aDZwNGtpOEh3djBIM1FmdjBHMUsyZnZsZnNFQkhYNW53bWty?=
- =?utf-8?Q?ZvX5M6xEIHEYKydkMs9WWVv/Oo+ZEvhct6Amj+f/4Khca?=
-X-MS-Exchange-AntiSpam-MessageData-1: +m4uPLpdgUPuNQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 34cc8b31-0702-4a4a-a462-08df5aa19b2e
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 11:50:25.1853
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hrIAtzQPXMBuxYSFvf+aSs8/YF2pqISYO0CiiJCVEOGCxHbQPwBJg+euYbkX4FYeRivMv8FReviQhZ6f6R48eA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6204
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: n2a-CekOEr7AMHU4GhgCzUDE-k5t2Fox
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b212a2c cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=-Ez5TdE009pfIDZhwIIA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0NSBTYWx0ZWRfX6+EWMez2EJom
+ sMsBgPkps82CgKJIxsVJP9gD4Y9kf5PaN/6XNhthKPUPB51H2WyDIsouEXfRaJ6FFQRou+WrxwO
+ /9B+vcsJzRvxCM5raxnjgxYlB/6KvQ0=
+X-Proofpoint-ORIG-GUID: n2a-CekOEr7AMHU4GhgCzUDE-k5t2Fox
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0NSBTYWx0ZWRfX6qoUHp3w6mun
+ 7Ko6laEsMroJvRjALFVtcDRvy5ySQ99f4+/eSfEIr1A2lQvwnj1s6RJt77m8Saf85rB9dvrImiV
+ ww4fDFprPuahWVKDO5dl3y4fGGAjfnkKNcLGcmPtlZKjhcYLkEyeFaZh8a67YTOkUdF7zIrFajY
+ bZ2ra0zj3uWzWOj4iaoVi5rXSrwvqwBnc4EAoRKTvI6B9GG4TxLkmaMXk71dW5wn33YR0uJxaie
+ lC+bsirDgXNzaKlamdQhGnSKQdSmdowCoCCneSB2594r5uvtIAWn6WawNxHA2K25ZwthMp28zjp
+ f0sFQ/5dpbXHgQHAlSOTAgmVMQCOQYIsC6sLgRqCUHDqXgzNZcxs8o8+Owf6CHEdIo3akvyFZg9
+ 2hl9KbLmlZxRwWsxwmfU/K2qtcPw7a1eOHwuduNxjY/yngb5HdiBhi4MXBbeXZYpjUtQoALl4It
+ 1/15TGsPrzZ47YI9gfQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150045
 
-On Mon Dec 14, 2026 at 8:25 PM JST, Eliot Courtney wrote:
-<...>
->> +impl GspInitRequest {
->> +    /// Host OS type value identifying Unix/Linux systems.
->> +    const HOST_OS_TYPE_UNIX: u32 =3D 1;
->> +
->> +    /// Creates the request for `dev`.
->> +    ///
->> +    /// The registry keys are [`REGISTRY_ENTRIES`].
->> +    ///
->> +    /// # Errors
->> +    ///
->> +    /// - `ENOMEM` if the registry list cannot be allocated.
->> +    /// - `EINVAL` if a PCI BAR resource cannot be queried.
->> +    pub(crate) fn new(
->> +        dev: &pci::Device<device::Bound>,
->> +        chipset: Chipset,
->> +        sys_timer_offset_ns: u64,
->> +    ) -> Result<Self> {
->> +        let mut regkeys =3D KVVec::new();
->> +        for entry in REGISTRY_ENTRIES {
->> +            regkeys.push(entry, GFP_KERNEL)?;
->> +        }
->> +
->> +        let (pci_mirror_base, pci_mirror_size) =3D chipset
->> +            .pci_config_mirror_range()
->> +            .map_or((0, 0), |range| (range.start, range.end - range.sta=
-rt));
->> +
->> +        Ok(Self {
->> +            pci_device_id: PciId::device_id(dev).into(),
->> +            pci_sub_device_id: PciId::sub_device_id(dev).into(),
->> +            pci_revision_id: u32::from(dev.revision_id()).into(),
->> +            pci_config_mirror_base: pci_mirror_base.into(),
->> +            pci_config_mirror_size: pci_mirror_size.into(),
->> +            host_arch: HostArch::host().into(),
->> +            host_os_type: Self::HOST_OS_TYPE_UNIX.into(),
->> +            host_page_size: cv!(page::PAGE_SIZE =3D> u32).into(),
->> +            gpu_phys_addr: dev.resource_start(0)?.into(),
->> +            gpu_phys_fb_addr: dev.resource_start(1)?.into(),
->> +            gpu_phys_inst_addr: dev.resource_start(3)?.into(),
->
-> This is using fixed indices for the BARs, but sometimes they're 64 bit
-> and take up two slots (see driver::bar1_resource_index). Let me send a
-> patch extending that helper so we can use it for bar2 as well, so you
-> can use it for both what's currently 1 and 3 here.
+Newer rustc releases stabilized backchain support on s390x and reject
+-Ctarget-feature=+backchain with
 
-If doable, a BAR iterator at the PCI level that checks the width of
-the BAR (and them maybe letting the caller filter valid entries
-themselves) sounds like the correct design for this.
+  error: target feature `backchain` cannot be enabled with
+  `-Ctarget-feature`: use `-Cforce-frame-pointers` compiler flag instead
 
->
->> +            bus_device_func: u64::from(DomainBusDevice::new(dev)).into(=
-),
->> +            // Using TASK_SIZE in r535_gsp_rpc_set_system_info() seems =
-wrong because
->> +            // TASK_SIZE is per-task. That's probably a design issue in=
- GSP-RM though.
->> +            max_user_va: ((1u64 << 47) - 4096).into(),
->
-> Agree using TASK_SIZE sounds busted, otoh this value is x64 specific
-> IIUC and even 4/5 level paging specific. What about using TASK_SIZE_MAX
-> on x64 and TASK_SIZE_64 otherwise? There is no rust helper for this atm,
-> let me send a patch.
+On s390x, -Cforce-frame-pointers now enables the "backchain" LLVM function
+attribute instead of the generic "frame-pointer" attribute. Older rustc
+releases do not do that and still need -Ctarget-feature=+backchain.
 
-Sounds good; let me change that comment into a TODO for now.
+Probe for -Ctarget-feature=+backchain and fall back to
+-Cforce-frame-pointers=y if rustc rejects it. The target stays
+s390x-unknown-none-softfloat, which is required to combine backchain with
+-Zpacked-stack.
 
->
->> +            sys_timer_offset_ns: sys_timer_offset_ns.into(),
->> +            regkeys,
->> +            vf_info: None,
->> +        })
->> +    }
->> +}
->> +
->>  // Decode:
->> =20
->>  // Should decode with UnknownKeyPolicy::Ignore.
->>  nvkv_decode! {
->>      /// Schema for the `GSP_INIT` response.
->> -    // TODO: expect() doesn't work here before rustc 1.97.0
->> -    // https://github.com/rust-lang/rust/pull/154377
->> -    #[allow(dead_code)]
->> -    struct GspInitResponseSchema =3D> GspInitResponse {
->> +    pub(crate) struct GspInitResponseSchema =3D> GspInitResponse {
->>          gpu_name: TruncatingArray<u8, { GspStaticInfo::MAX_GPU_NAME_LEN=
- }, 0x2000>,
->>          gpu_short_name: TruncatingArray<u8, { GspStaticInfo::MAX_GPU_NA=
-ME_LEN }, 0x2001>,
->>          gpu_gid: TruncatingArray<u8, { GspStaticInfo::GID_LEN }, 0x2002=
->,
->> @@ -427,10 +545,7 @@ struct GspInitResponseSchema =3D> GspInitResponse {
->>  }
->> =20
->>  /// Payload of the `GSP_INIT` response.
->> -// TODO: expect() doesn't work here before rustc 1.97.0
->> -// https://github.com/rust-lang/rust/pull/154377
->> -#[allow(dead_code)]
->> -struct GspInitResponse {
->> +pub(crate) struct GspInitResponse {
->>      gpu_name: ArrayVec<u8, { GspStaticInfo::MAX_GPU_NAME_LEN }>,
->>      gpu_short_name: ArrayVec<u8, { GspStaticInfo::MAX_GPU_NAME_LEN }>,
->>      gpu_gid: ArrayVec<u8, { GspStaticInfo::GID_LEN }>,
->> @@ -439,6 +554,72 @@ struct GspInitResponse {
->>      vmmu_segment_size: u64,
->>  }
->> =20
->> +/// Copies `src` to the start of a zero-initialized array.
->> +fn zero_padded_array<const N: usize>(src: &ArrayVec<u8, N>) -> [u8; N] =
-{
->> +    let mut dst =3D [0u8; N];
->> +    // PANIC: `src.len()` never exceeds `N` per the invariant of `Array=
-Vec`.
->> +    dst[..src.len()].copy_from_slice(src);
->> +    dst
->> +}
->> +
->> +impl GspInitResponse {
->> +    /// Tag of a general-purpose region. Any other tag marks a region t=
-hat GSP-RM reserves for the
->> +    /// use that the tag names.
->> +    const FB_REGION_TAG_NONE: u32 =3D 0;
->> +
->> +    /// Returns the GPU name, zero-padded to [`GspStaticInfo::MAX_GPU_N=
-AME_LEN`] bytes.
->> +    pub(crate) fn gpu_name(&self) -> [u8; GspStaticInfo::MAX_GPU_NAME_L=
-EN] {
->> +        zero_padded_array(&self.gpu_name)
->
-> nit: it's (theoretically) possible for this to be sent as longer than
-> MAX_GPU_NAME_LEN (with the null byte). OpenRM's behaviour is to write
-> the 63 indexed byte as 0 to ensure it's always null terminated.
+Signed-off-by: Jan Polensky <japo@linux.ibm.com>
+---
+ arch/s390/Makefile | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-I'll make sure to zero-terminate the returned value for now.
+diff --git a/arch/s390/Makefile b/arch/s390/Makefile
+index 8b712cd85fcd..3fc524f858ae 100644
+--- a/arch/s390/Makefile
++++ b/arch/s390/Makefile
+@@ -35,7 +35,8 @@ KBUILD_CFLAGS_DECOMPRESSOR += $(if $(CONFIG_DEBUG_INFO),-g)
+ KBUILD_CFLAGS_DECOMPRESSOR += $(if $(CONFIG_DEBUG_INFO_DWARF4), $(call cc-option, -gdwarf-4,))
+ KBUILD_CFLAGS_DECOMPRESSOR += $(if $(CONFIG_CC_NO_ARRAY_BOUNDS),-Wno-array-bounds)
+ 
+-KBUILD_RUSTFLAGS += --target=s390x-unknown-none-softfloat -Zpacked-stack -Ctarget-feature=+backchain
++KBUILD_RUSTFLAGS += --target=s390x-unknown-none-softfloat -Zpacked-stack
++KBUILD_RUSTFLAGS += $(call rustc-option,-Ctarget-feature=+backchain,-Cforce-frame-pointers=y)
+ 
+ UTS_MACHINE	:= s390x
+ STACK_SIZE	:= $(if $(CONFIG_KASAN),65536,$(if $(CONFIG_KMSAN),65536,16384))
+-- 
+2.53.0
 
-> Ideally we can also return ArrayVec here instead of the static array.
-> But that's a bit awkward to do with r570 code still around. Let me send
-> a follow-up for this.
->
-> I think the only thing that can't be addressed as a follow-up is the bar
-> index stuff. Let me send a pre-req patch and if you use that,
-
-Even that should be safe for the time being, as all the GPUs we support
-have the same BAR layout AFAICT. Let me know if you think this can be
-addressed at the PCI layer in a way that is usable by other drivers; if
-not, then I guess we can go with your patch, either as a follow-up or a
-prerequisite if you think that's necessary.
