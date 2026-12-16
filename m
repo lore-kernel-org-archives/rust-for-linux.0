@@ -1,63 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455713;
-	b=4FtcG2bgojhP8Rc6Dxxs0AKONiOoudjqDqFPsjxRmx2JQgQx8Z8qN53vbyEHxXPQPeF1
-	 OIhmBy+gNKgSSdBOMvYtZKArwNs+CgzOXlikUulNZWnZ2EjHqz8b3OsBRPOXh39JA5wTN
-	 ERl1gKE9wGAcn/nKgiKgfpnW8UhBznMGJUnpV5uSgcroy/ZBaqpSYHhRfbHE7Cjff4j7W
-	 OV/A9xeuJ2eWR4oyuR8bAcAbSji22RFpeQ55YlHkZWoG4vxrdAR9RK/GzUCUdtVXUIHcd
-	 6wWp/lNfNh2AIF8NRebwO3ieM8krPQkQ4jWGfFhBUJB89NiNIYczCJPeoMGKa/U+SeA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455713;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=pyEoV16Jjzxvfmb4ckOQSH4h86Z2HZ56DBwLFHAjsHY=;
-	b=hzdpcd/0EU+wBbx+IAonYaaewYaxFsBmPfqKoH392/UujSQkhxNERI0PQ77p79wUxj+N
-	 W6bF0KrHYMLSUB2CS0uO8LTy4KCirNJVISuBJhqf/iTZf3enBKQUjnqQGRikGnOWVNYI9
-	 iQNn6EjJtJnBkTdYwisfkjHy24iB0T/nhsYeNALfNQkU9YOoCrjmAk5PzmhJpB1Z/HXJ9
-	 j1kCjZWGMYu+UBpqAHqE5tK3oV4d+H1Kvm6c8XO3afZYtAJJnLxYPT9HQwziYnsjIf2tG
-	 AWm0Z0izaGTPC6aDz1+UmX5eA8zvBlkETI1NxUdsMNEVYOFFpfDMhEFoeFSgrC5OSzw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l+kQJqYn;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99452606A33F
-	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 21:15:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99452606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797455798;
+	b=Wx8WHufLp+IiweKc9gh6cU/HNuVgY2viN9XZDayfxU4kv2cuOznMtEF/ujY8he/U15IL
+	 /2ai8EbzhmFlpkr65T11CsZrAjaXH1dw4SWLLREgKQaifOZ7bLxLGI0hdN7dELzG4+GW5
+	 NDBnsPiFmh6g1c4zqsF1No4xv5oZMZx7qrVH9ynQVzeroftIFx6ISTRmKni8qb1BOTjGb
+	 cB7OSdoCiaNIvYxBkwVYhVoNNq3BfPjoVDMOdDCEKJA3UdAyaYjXHCQdlGBt18F0wEwSs
+	 OxSGUeUe48IeOG/7jHpKkhGgg9SQ/XzREjvYkiDlG7DcQYLpJ5LwuIwi6sFHJWTdysg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cYvr9UlbUfFwEH4Pbqa7ToZGkt5AAIaimSMHxgjnV+Q=;
+	b=KzM1UhSjCgtwSrokjdxia++his5W0vK5WDTW+Pyt0E3vDyMN3Tygs1VB1jKFi4HALdZi
+	 uLHp5jU0MnlgAIMchnjgwx5yZr7DrAsQRNjydhQDE3+JlXSs4xF40mKe9fN9LZAN/pa3T
+	 MUDcigUrckL/KCsfN3uva08Fvxli5ybN+VsvUnMHOegGxVqDExWxPmYxLDXu6grP23Aid
+	 n0oSeAkmh0m5Zo0djnA3HlGetMJqsnhTReEiTfyKnnjTE3Qd2Art2pDOxmtSzzmHodBSX
+	 6r+67kE301JLAnnWUQB+jkwOH2L61QG5TjU+AQJg2E2EF2lYyk7TTm80XSlVpfjvjDQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vCll19sj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A31B606A326
+	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 21:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A31B606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l+kQJqYn
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5B09B1476
-	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 13:15:09 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id CDEC33F632
-	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 13:15:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797455712; bh=/Xana0WRe5uUFagIYHqi0g4XXiByjCvTim3p2qGJiCk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=l+kQJqYniWhmltOkA+OKHDHRjFKtEwbHGqLoKnP4/yg2PLzLkZc1QphOj6GzjrUs6
-	 bhZ6i2ZGvcQIwgNFZJkOROoiCS+TGgIOTgcPjjybeXdlGdfxG6DPfIbtmDXjcUwoyf
-	 rPSBNutjUYjWB+Ior0u2xi8vdTQJSy3wNXW2YCXA=
-Date: Wed, 16 Dec 2026 21:14:50 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
-	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
-	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
-	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
-	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
-Subject: Re: [PATCH v5 4/5] drm/panthor: Add CIX Sky1 compatible
-Message-ID: <ayL_Snv46D5WCqrz@e142607>
-References: <20261216123226.1848422-1-cunyuan.liu@cixtech.com>
- <20261216123226.1848422-5-cunyuan.liu@cixtech.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vCll19sj
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3596f18a8so263547e87.3
+        for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 13:16:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797455797; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L6w36LAGppAQO41qo1mt1WYcJGyexWRmFkT3sRmcKIzVdbRqa1KnyP3T40LM1/cg02
+         o6QuUVEPDtCDqqzTnU+nEX1G4SyB/mwHumR2veVjpZz4XKZMspvQaka3IHYhSOXjxSwR
+         a+BGCK+1UdgJ9MPEJI4ut5FSOYz6MzrNaMMAAvvttMMDNOTRfF3jtVQY+PAQ6GPuB44W
+         /ewLfw7KKFB7ZXFrV6TdgZl4QamTkLamoKuClbxREzPJptjsxKm3I7qwPnPNwvBlmYdi
+         MFoR1otWyjiRRFLHKdcqOGMvOAB9vOgZYm5w4yLMYgVK03fsEOcIrFI88iSGoEdlOm4I
+         F4og==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cYvr9UlbUfFwEH4Pbqa7ToZGkt5AAIaimSMHxgjnV+Q=;
+        fh=6ft7lENN/0H+GdwoNsn+ylTUWa9hKMkDCykuHvYN3/0=;
+        b=FI0M9AhICMFFKg71CQlYrj8GGmZmTa0SMvIbcU/j/pQ/4m5ew/hsZBwbhAAruhryx6
+         vL4WvL4izS1LfKOA+8j1h3pGl8sW92rI1gHtlZVANKQm+vw02qw3FIlFvqALJhDTQw5Q
+         jYpmPNZTJWFoRopQO7ObIiX8B57/W+A9+2lQW7K435kw7DbM6DoaZuhJsQAB7brY6jyt
+         NSSjgZNTCBNmO0YzrmaUrPodfUFRbkCCgNvkfzBs3xzfxHrKOt286gL5I6fHZZm4vguh
+         JB2WOObRv1LXHY7EPLN3jeE21uYaSqOlvCDlHCHHiBOIQIoxEb3K4a+xp8R+4HpBGQ6A
+         I7xA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797455797; x=1798060597; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cYvr9UlbUfFwEH4Pbqa7ToZGkt5AAIaimSMHxgjnV+Q=;
+        b=vCll19sjrjmekOQZcEusdjs3f7tVNx6wGWIZaqTaKv5Fruo/8X4ayPcwX5I2PMHafY
+         o0Ss6gyGIEDjPh4yzh83DhKUmYF+KIiuWq5RdRfF8BBZaxCZ8jbftT3ywcnbx2B2q+Mr
+         ePG9rw9Ee1A/qUZGJM5TGWZH6mg1fv4mqB+FebK1jBJCGNHZFDiDdbAkcipl7Y5KaiJp
+         nrCPhrc0I08dC1kpPOjO7rOLAwY0bDYaimb5xnU97cpdNOfRXG4PbF/EupHxfwcvNlot
+         I/bV5JYaGvA/kM7SWFummiwh2CuEVpm3SQ6onlo8zuvomqkBlXLaC3lva17wHUxtM7mq
+         3JdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797455797; x=1798060597;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cYvr9UlbUfFwEH4Pbqa7ToZGkt5AAIaimSMHxgjnV+Q=;
+        b=IeFw6cNTs53hQ6uoJkOZ4JR5t/vC+qElPKK9kl0/Ozzn5l9hL+cHaeRGgCQ3i5hlVE
+         nGzQIUd9KH4N8HVw0a0ILhxWneMFz1tF28hjJEt9EQagyzNWboQhDtgnARWvTyCscPBP
+         XN9LyxwLO6Z7yKb9CtVaI9PFWpFF1bcYyGYOBdgh5CDN8kwtMczwQv7LfZPK9L/A9S5o
+         OHBU3pItkY59KcD3qTkMNLBJ5fCEYGFOQZoOa1AKvQZTzfhpUgaBJbp9uWYBOoFKMDuy
+         Frg2O8EtnEdLQlmVvix0tFu54gFAcFs42JBXNI3YDmcJpkdAbjGJQ64ufdvJx9SnPDlt
+         j/kA==
+X-Forwarded-Encrypted: i=1; AL+hErGRPrRZs0SJb37JibY8J0Y1qn3ZsXpqgoXiBUjx/Gaq8C+ieO1a5R7UG1s/eDpWSCMr+66wpZCy+K1eI9cxWg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgiFBzg7yd1jBvDOe/PUHRSyBHG4o/2ocLFBn/jZKRqcSB4kt2
+	HA2UjaXkg9bMPxV6BlS0DyetGAqkr3ZuTI02A7WXhjvsWSVoxf32ECuSZp36cvLRzKQ0kzKMOo0
+	LgmK36IoVr+6l0WbfEjmhQs6JWNa73k0=
+X-Gm-Gg: AZFdTZfn5D7UiscGeX33xYiG+AQFB604+fRuZslN8ugj8JEXECptoigZ78+nz97igjt
+	wlkq2wBqdEIXq5kwJlK9UGvC8jKXj5vJmAocftWVymFva1ycdjYVtB/Pb8LFcScpjI6QDV5W7hH
+	ArT2saSVA2fU0p3fYnoIfu/wdOwV2Ub3h7BchIwH+3absiM08RdhXYUexJMacSXtgtDmyi7aGkG
+	8od6HlnSr2jF/wBVWpe5gkoijCINOp8eirhrlJlca8315u9Qmo01yhpmFxAunf5sMZ6EFGjvreO
+	mtYK7scsjXTDZKy2AUkNmTZeCv5pM5iMJRXUclQ3wmZ8TmY6tb40U/ox0WCnVJEBzhjlekgROgD
+	ectLWbnH/mBwMGFE8dTeku7v3fE0lwHs/e0mWyyLb9QQ197dNOUC1xVcmdxhWzcX57wMsgpq8/5
+	jBWEB0ibf/AYzSolXZfoy4aDH4a5hOsVVnsE9B6AjHYtelaVEA+pJw4bYni422ymMIWE2BuI6dp
+	kufVvqcZZOgbEBsqz2B19e5xDySG7VJ1Ofn5RqYmVusuuC8hRILjUrRCIlERnC5HcvXLcsdaB+R
+	iQbRt1DomAjVY58Jduw74hkwzURcWcPRUEtIpQ8=
+X-Received: by 2002:a05:6512:3e12:b0:5bf:f87e:3d25 with SMTP id
+ 2adb3069b0e04-5c54bce314fmr1131847e87.2.1797455796399; Wed, 16 Dec 2026
+ 13:16:36 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -67,67 +107,40 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261216123226.1848422-5-cunyuan.liu@cixtech.com>
+References: <20261216200806.1110049-1-gary@garyguo.net>
+In-Reply-To: <20261216200806.1110049-1-gary@garyguo.net>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Wed, 16 Dec 2026 22:16:25 +0100
+X-Gm-Features: Aa3M54pCCyeCmmltWjZKkWg09LYS1Vl1zB3PxcbBjyAC8fMncnG54NASgfUBde8
+Message-ID: <CANiq72kgBExcPkzZKTmuBFsUWVUpSzpsOsUmer6HmqaOuuvctA@mail.gmail.com>
+Subject: Re: [PATCH] rust: doc: fix incorrect rustdoc indentation
+To: Gary Guo <gary@garyguo.net>
+Cc: Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Bjorn Helgaas <bhelgaas@google.com>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Johan Hovold <johan@kernel.org>, Michal Wilczynski <m.wilczynski@samsung.com>, 
+	Markus Probst <markus.probst@posteo.de>, rust-for-linux@vger.kernel.org, 
+	linux-pci@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-pwm@vger.kernel.org, linux-serial@vger.kernel.org, 
+	linux-usb@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 08:32:25PM +0800, Cunyuan Liu wrote:
-> Add a match entry and SoC data for the Mali GPU on CIX Sky1 using the
-> cix,sky1-mali compatible string.
-> 
-> Set devfreq_disabled because Sky1 SCMI firmware performance levels also
-> encode shader-core counts and are not mapped to Panthor OPPs yet.
-> 
-> Set sysc_alloc_disabled because devices on the Sky1 MMHUB bus cannot
-> access the system-level cache, so GPU accesses must not allocate into
-> the system-level cache while keeping GPU L2 caching.
-> 
-> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+On Wed, Dec 16, 2026 at 9:08=E2=80=AFPM Gary Guo <gary@garyguo.net> wrote:
+>
+> I leave this as a single commit as they look like copy-pasted from a
+> single place, and trivial enough to be taken via rust tree or
+> driver-core tree. I can split this up if people prefer.
 
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Sounds fine -- if no one shouts, I will eventually pick it up.
 
-Best regards,
-Liviu
+Thanks!
 
-> ---
->  drivers/gpu/drm/panthor/panthor_drv.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-> index 94320799d5d7..882a7ec51d94 100644
-> --- a/drivers/gpu/drm/panthor/panthor_drv.c
-> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
-> @@ -1877,6 +1877,11 @@ static struct attribute *panthor_attrs[] = {
->  
->  ATTRIBUTE_GROUPS(panthor);
->  
-> +static const struct panthor_soc_data soc_data_cix_sky1 = {
-> +	.devfreq_disabled = true,
-> +	.sysc_alloc_disabled = true,
-> +};
-> +
->  static const struct panthor_soc_data soc_data_mediatek_mt8196 = {
->  	.asn_hash_enable = true,
->  	.asn_hash = { 0xb, 0xe, 0x0, },
-> @@ -1887,6 +1892,7 @@ static const struct panthor_soc_data soc_data_gen5_am = {
->  };
->  
->  static const struct of_device_id dt_match[] = {
-> +	{ .compatible = "cix,sky1-mali", .data = &soc_data_cix_sky1, },
->  	{ .compatible = "mediatek,mt8196-mali", .data = &soc_data_mediatek_mt8196, },
->  	{ .compatible = "rockchip,rk3588-mali" },
->  	{ .compatible = "arm,mali-valhall-csf" },
-> -- 
-> 2.53.0
-> 
-
--- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+Cheers,
+Miguel
