@@ -1,64 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446674;
-	b=0fMRO8syvPl1eHMGEVEQcg5Vw1J929Bri9ZNn9dlvNN6827M1AvlfyOyS0MU+O7G1wAZ
-	 A8n0iVQycYDrg+oyG1WfUONrBHlMgRLfmKNhFt/xCzW5GdhuIGZ/PQBeBkpQXVXlNGrzU
-	 eYmzMVzkmxUYeASRHU8i48OK1muW0RTWWlBfB64e2/9aS7abKDWv5O0l7BlAUvLkZJJOW
-	 IzbZPjL7uXWhZ0XauvYhzHQYCpatir1214sOvQg0zmEPyrk1sRPps9P23o5LCPAOxXBav
-	 7mzzcpUkK+lPtyDdMcVBCkw+1fSCRuMiCog648oJbUPBHEq0x949Ig/v7/5cDC9RcPw==
+	t=1797447428;
+	b=Zb7/l1ahxZbY1kV/GhtgjIhMPKUS8+8N1veVLvQ+bN5UiEH5rHLSD6uOrvBBWSopyl0L
+	 gMaDrt15V01kSfTCnB2Axz/Htj4N+aQr2MA6rPQbDIXM6DBivhrO75muzHrBuq8+j6A+X
+	 85ANh65+fZEORTNe5HQwFhP+HruWugfqWTIsshZhScEjPwO2Pz+juYJ9ieRbybBH4mWVm
+	 wJnOQQoYcBHjDg72nPosrNDG8P2xGKs/zhWiJ1OZHIJm8U7Xg3Ve7/4F9sbxf40S53Pf5
+	 MWKtn2Ku1YtmyW7rfiYFjE4EAquy6SLBl4hNExiLTMGzenNd+u+S1anksep4vdDBd4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446674;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=RrS2jFWxnORkLwemTMAIYUonDc3yHBT/bkLoudEWTDg=;
-	b=G0Y6CmtCSfm35YMFjD1LvH4zspCUd1/PoPAzap57EqQkLfFSCNa5nRcal71i5E/Y6qvv
-	 cosWHvN0FT2bQDdWihlXj3OLPBdwInq9GrjBnllODneaV/mL46Yp8TiKl3tXmD30gMPfw
-	 PQsEEOcD8ABHo5YYyIIzvW6sMQ5KbxkL5YSAB9dhQhwRLLUphOs0ev/xAyptaTExtjzcx
-	 5Eh6AEbba84ttf0phJborX3FglKglAiUti2q4aNVQGYZvUluUncWsJeeCm4pgacNAc9Qz
-	 y5MDCl83Mvm7mCwy117F2YOHY8Ibr/6oOtbqk4QTX9seFQSI4R1eQRoNI09o+elvJIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447428;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=+RXOWNcoE9fCR1w668gnMmT8fovdZVnFounA2bDx0+g=;
+	b=G2Vc2CgBf0sLS25jpQv3Y0lGnoJ/BnYGvV1SVuV7lNTzR7dZ9dOf/dpdN+gbu9CN89f3
+	 5mD/UmohLyNtASpkY/Wo45afmyqUfpfWV3bXd0itFFsa59MyMvmoIortAjWuMZklzH+Us
+	 Tunf1Yeock3ytUG8+PT66ha+Qz0jOytx/1VouTTBa+TRp09nZKvvJekwztgstqfeUU7Hk
+	 9w1IeTuJWiKP/DVR9RRfPlhR0vyifZjH+B5G6cjEyEPpDPvNSlAUAfE+Y5j0UxOYBQr8w
+	 xv7H9Zm2WP54H2x4XXKJ/X/o4KM8ztgWh0FFPx+5/UMVnOYvsijP7SiWP6JtbpdzUqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bs+TS6jA;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A287E606A326
-	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 18:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A287E606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMllpye3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A7FC606A320;
+	Wed, 16 Dec 2026 18:57:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bs+TS6jA
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6FF26176C
-	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 10:44:30 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id E415B3F628
-	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 10:44:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797446673; bh=TjS4IY5BfK5+9WHaCh6hJ8zrFZGMppWrW1UzBDOBByk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bs+TS6jAHZMaNgcrwCJqC/mjsbBt0W45/ps6BoX8kKvLPC1oTAaqAAjRhnO5jr7+/
-	 4NXT5dK0CVv5YZYPsk9iwc6budOBpOp9ZslabhqslYpumE1jbNvOoXhh1kbfOmVV9+
-	 /f9gmU72cMFj5VyBVhBwDJy237+o3NgAElvd9x/c=
-Date: Wed, 16 Dec 2026 18:44:11 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
-	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
-	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
-	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
-	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
-Subject: Re: [PATCH v5 2/5] drm/panthor: Support disabling system cache
- allocation
-Message-ID: <ayLb-696Afqcw-Aw@e142607>
-References: <20261216123226.1848422-1-cunyuan.liu@cixtech.com>
- <20261216123226.1848422-3-cunyuan.liu@cixtech.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMllpye3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7598B1F00936;
+	Wed, 16 Dec 2026 18:57:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797447427;
+	bh=+RXOWNcoE9fCR1w668gnMmT8fovdZVnFounA2bDx0+g=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=lMllpye3hQpimxM05ZheWIZpQMEG3MjfRFheUmt3NhdCIb9Gkem2L7h+jzCiadimt
+	 5hUfSj6Mk0luB1M7dGE7l6vruSd7CntQGo61n3D/wALJJ1RZ/COMaGn/QGS3YY5F36
+	 ORCO5Hq2qStP5KW130tGD7IMHVaWihAtWGSdBaPvQLo1HVOWswFf3XqRexsy/V9NMn
+	 EylQqdnSr2zS2fLroGgVJBO7gWIiOgyTG56jj1SdPKGpjkC9WyfBt7JHvh5i2whnzW
+	 /HNPiCOHpY680g6vDAinjyzxyOi6LXBWeJhWXE9W47IIn602aZ47gu6hbGSlbyI1W5
+	 5KBt7m8b2E/xw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Kerem KIRMACI <kerem300yt@gmail.com>, Sumit Semwal <sumits@kernel.org>,
+ Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>, Philipp
+ Stanner
+ <phasta@kernel.org>, Danilo
+ Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Miguel
+ Ojeda <ojeda@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?utf-8?Q?Bj=C3=B6rn?= Roy
+ Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Trevor
+ Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
+ linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linaro-mm-sig@lists.linaro.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rust: dma_buf: dma_fence: mark trivial Fence wrappers
+ as inline
+In-Reply-To: <20261215150558.1359-1-kerem300yt@gmail.com>
+References: <6rerm1tU7fF4g2Y_vIcWOb0ois5p3-uE20EYAcM0kVA5Unum3ACB_31VaoqxFsof_b3Jc-vMu85_cn033v0OGw==@protonmail.internalid>
+ <20261215150558.1359-1-kerem300yt@gmail.com>
+Date: Wed, 16 Dec 2026 19:34:11 +0100
+Message-ID: <87mrq5nkgs.fsf@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -68,197 +71,42 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261216123226.1848422-3-cunyuan.liu@cixtech.com>
+Content-Type: text/plain
 
-On Wed, Dec 16, 2026 at 08:32:23PM +0800, Cunyuan Liu wrote:
-> On some SoCs, the display controller or other devices cannot access the
-> system-level cache (SLC). When the GPU renders into buffers shared with
-> these devices, GPU accesses must not allocate into the SLC, while still
-> using the GPU L2 cache.
-> 
-> Add a sysc_alloc_disabled flag to struct panthor_soc_data. SYSC_ALLOC
-> registers are available from GPU architecture 11.0.3 onwards; since this
-> implementation configures them before L2 power-on in
-> panthor_gpu_l2_power_on(), it currently supports architecture 11.0.3 to
-> 13.x. When sysc_alloc_disabled is set, program all SYSC_ALLOC registers
-> to NEVER_ALLOC for both reads and writes.
-> 
-> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
-> ---
->  drivers/gpu/drm/panthor/panthor_device.h   |  6 +++++
->  drivers/gpu/drm/panthor/panthor_gpu.c      | 15 +++++++++++
->  drivers/gpu/drm/panthor/panthor_gpu_regs.h | 12 +++++++++
->  drivers/gpu/drm/panthor/panthor_hw.h       | 31 ++++++++++++++++++++++
->  4 files changed, 64 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/panthor/panthor_device.h
-> index 562606be9093..ebe57d687ea6 100644
-> --- a/drivers/gpu/drm/panthor/panthor_device.h
-> +++ b/drivers/gpu/drm/panthor/panthor_device.h
-> @@ -50,6 +50,12 @@ struct panthor_soc_data {
->  
->  	/** @devfreq_disabled: True if devfreq is handled external to Panthor */
->  	bool devfreq_disabled;
-> +
-> +	/**
-> +	 * @sysc_alloc_disabled: True if GPU accesses must not allocate into the
-> +	 * system-level cache.
-> +	 */
-> +	bool sysc_alloc_disabled;
+"Kerem KIRMACI" <kerem300yt@gmail.com> writes:
 
-I have a small nit with the name here: compared to devfreq_disabled that reflects a state,
-this is a flag that triggers an action. I would call it sysc_never_alloc.
+> When building the kernel with CONFIG_RUST=y using the kernel.org
+> llvm-23.1.7-rust-1.100.1-x86_64 toolchain on x86_64, the following
+> trivial dma_fence wrapper symbols are emitted in rust/kernel.o:
+>
+>   - Fence::lock
+>   - Fence::as_raw
+>   - <FenceGuard as Drop>::drop
+>   - <Fence as AlwaysRefCounted>::inc_ref
+>   - <Fence as AlwaysRefCounted>::dec_ref
+>
+> These methods are thin wrappers around C dma_fence functions
+> (dma_fence_get, dma_fence_put, dma_fence_lock_irqsave,
+> dma_fence_unlock_irqrestore) or trivial field accessors, while callers
+> such as Fence::is_signaled() and Fence::seqno() are already marked
+> as `#[inline]`.
+>
+> Mark them and FenceGuard::deref() as `#[inline]` so callers invoke the
+> underlying C functions directly without going through Rust wrapper
+> trampolines.
+>
+> After applying this patch, running
+> `nm --defined-only --demangle=rust rust/kernel.o | grep dma_fence`
+> produces no output.
+>
+> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> Link: https://github.com/Rust-for-Linux/linux/issues/1145
+> Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
 
->  };
->  
->  /**
-> diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
-> index 2e1b00e86cde..ebd278665618 100644
-> --- a/drivers/gpu/drm/panthor/panthor_gpu.c
-> +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
-> @@ -13,6 +13,7 @@
->  #include <linux/iopoll.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
-> +#include <linux/wordpart.h>
->  
->  #include <drm/drm_drv.h>
->  #include <drm/drm_managed.h>
-> @@ -64,6 +65,19 @@ static void panthor_gpu_coherency_set(struct panthor_device *ptdev)
->  		  ptdev->gpu_info.selected_coherency);
->  }
->  
-> +static void panthor_gpu_sysc_alloc_set(struct panthor_device *ptdev)
-> +{
-> +	u32 val = REPEAT_BYTE_U32(GPU_SYSC_ALLOC_POLICY(GPU_SYSC_ALLOC_NEVER_ALLOC,
-> +							GPU_SYSC_ALLOC_NEVER_ALLOC));
-> +	unsigned int i;
-> +
-> +	if (!panthor_hw_sysc_alloc_disabled(ptdev))
-> +		return;
-> +
-> +	for (i = 0; i < GPU_SYSC_ALLOC_COUNT; i++)
-> +		gpu_write(ptdev->gpu->iomem, GPU_SYSC_ALLOC(i), val);
-> +}
-> +
->  static void panthor_gpu_l2_config_set(struct panthor_device *ptdev)
->  {
->  	struct panthor_gpu *gpu = ptdev->gpu;
-> @@ -320,6 +334,7 @@ int panthor_gpu_l2_power_on(struct panthor_device *ptdev)
->  	/* Set the desired coherency mode and L2 config before the power up of L2 */
->  	panthor_gpu_coherency_set(ptdev);
->  	panthor_gpu_l2_config_set(ptdev);
-> +	panthor_gpu_sysc_alloc_set(ptdev);
->  
->  	return panthor_gpu_power_on(ptdev, L2, 1, 20000);
->  }
-> diff --git a/drivers/gpu/drm/panthor/panthor_gpu_regs.h b/drivers/gpu/drm/panthor/panthor_gpu_regs.h
-> index 60819c4ace42..f85a0b15fcc3 100644
-> --- a/drivers/gpu/drm/panthor/panthor_gpu_regs.h
-> +++ b/drivers/gpu/drm/panthor/panthor_gpu_regs.h
-> @@ -4,6 +4,9 @@
->  #ifndef __PANTHOR_GPU_REGS_H__
->  #define __PANTHOR_GPU_REGS_H__
->  
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +
->  #define GPU_ID						0x0
->  #define   GPU_ARCH_MAJOR(x)				((x) >> 28)
->  #define   GPU_ARCH_MINOR(x)				(((x) & GENMASK(27, 24)) >> 24)
-> @@ -115,4 +118,13 @@
->  #define   GPU_COHERENCY_ACE				1
->  #define   GPU_COHERENCY_NONE				31
->  
-> +#define GPU_SYSC_ALLOC(n)				(0x340 + ((n) * 4))
-> +#define   GPU_SYSC_ALLOC_COUNT				8
-
-Move this line before GPU_SYSC_ALLOC(n) and remove the extra spaces between #define and the name.
-
-> +#define   GPU_SYSC_ALLOC_READ_POLICY			GENMASK(3, 0)
-> +#define   GPU_SYSC_ALLOC_WRITE_POLICY			GENMASK(7, 4)
-> +#define   GPU_SYSC_ALLOC_POLICY(read, write) \
-> +	(FIELD_PREP(GPU_SYSC_ALLOC_READ_POLICY, (read)) | \
-> +	 FIELD_PREP(GPU_SYSC_ALLOC_WRITE_POLICY, (write)))
-> +#define   GPU_SYSC_ALLOC_NEVER_ALLOC			2
-> +
->  #endif /* __PANTHOR_GPU_REGS_H__ */
-> diff --git a/drivers/gpu/drm/panthor/panthor_hw.h b/drivers/gpu/drm/panthor/panthor_hw.h
-> index 8d61a1099aa5..ae4b3d1d53c6 100644
-> --- a/drivers/gpu/drm/panthor/panthor_hw.h
-> +++ b/drivers/gpu/drm/panthor/panthor_hw.h
-> @@ -4,6 +4,8 @@
->  #ifndef __PANTHOR_HW_H__
->  #define __PANTHOR_HW_H__
->  
-> +#include <drm/drm_print.h>
-> +
-
-Drop this ...
-
->  #include "panthor_device.h"
->  #include "panthor_gpu_regs.h"
->  
-> @@ -105,6 +107,35 @@ static inline bool panthor_hw_is_devfreq_disabled(struct panthor_device *ptdev)
->  	return data->devfreq_disabled;
->  }
->  
-> +static inline bool panthor_hw_has_sysc_alloc(struct panthor_device *ptdev)
-> +{
-> +	const struct panthor_gpu_id *gpu_id = &ptdev->gpu_id;
-> +
-> +	/*
-> +	 * SYSC_ALLOC is available from arch 11.0.3 onwards, and is currently
-> +	 * only programmed by panthor_gpu_l2_power_on() (arch < 14).
-> +	 */
-> +	return (gpu_id->arch_major >= 12 && gpu_id->arch_major < 14) ||
-> +	       (gpu_id->arch_major == 11 &&
-> +		(gpu_id->arch_minor > 0 || gpu_id->arch_rev >= 3));
-> +}
-> +
-> +static inline bool panthor_hw_sysc_alloc_disabled(struct panthor_device *ptdev)
-> +{
-> +	const struct panthor_soc_data *data = ptdev->soc_data;
-> +
-> +	if (!data || !data->sysc_alloc_disabled)
-> +		return false;
-> +
-> +	if (!panthor_hw_has_sysc_alloc(ptdev)) {
-> +		drm_err_once(&ptdev->base,
-> +			     "sysc_alloc_disabled is only supported on GPU architecture 11.0.3 to 13.x\n");
-
-... and this! Or move it into panthor_gpu_sysc_alloc_set() when this function returns false.
-
-> +		return false;
-> +	}
-> +
-> +	return true;
-> +}
-> +
->  static inline bool panthor_hw_has_gpu_discover(struct panthor_device *ptdev)
->  {
->  	return ptdev->gpu_id.arch_major >= 15;
-> -- 
-> 2.53.0
-> 
-
-With these changes:
-
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Reviewed-by: Andreas Hindborg <a.hindborg@kernel.org>
 
 Best regards,
-Liviu
+Andreas Hindborg
 
 
--- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+
