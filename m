@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410695;
-	b=WwKlglEN7R8WqVphlvOoH/0xsQ5sRxLH0iRi6cQRIxGnpDR0QDg8OSXHYrjPNV/ObML4
-	 bVjy4Lr3pXsaC5ffcZi+IvvT7McLZegH8vqb2t9j/XVmjzmXaWKuBUgcQHPHY/w1e4dly
-	 t0mGS0KTQxa3+r4zGcubKYdoIUY1fb+2XLyJOTbva9HA7Za136z3aI0N7fFAbzXGRGwWM
-	 lULq5wPy6YvZ/WDiRH4qvf0Bycvgjg1/s/QM8CTyOPfpjocZZzrup/TlVsT/407nl5Ytj
-	 Gw7YpVsKvEtQamjWTI92307VXJc2WCkyWt9/ng87mCDnNZ8iHTU4VbHPm1RdAOmVGjA==
+	t=1797410699;
+	b=Nbd/tcASyvaf1JVCvrSpb25mKzKJOtap9PhXf9y2lH99/jNYUGYI6/hjo0Tsv9j7jG35
+	 PUBk0deFeQQ87R4Oir8IhvGyHdDtvNA1h0kLyn53C6hDK5aEuvHmkYTmTusLLPc/acvXN
+	 Is4qwcW6ULmARoVMUGh1jH4dq5VB8/38yMpBMVeTO4nIbXRmL6tmiNJXeFtf5dXQIw9/u
+	 BR9/QQYKzXY9gKhO27NUGJXX9xmGXJPFKfnih05qq8EBsXnEa1SzqC7u0o79aOlSjjOSD
+	 xtGjkY1NTpGwaEu3YnRvHZqlwiqhOO3nRnZBoOFguHnYUM7HmIGxw/WHCjH8vwsE5Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410699;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:Date:Subject:
 	 MIME-Version:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Developer-Signature:X-Developer-Key:X-Scanned-By:
 	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+mFz0cwJ5yofgjUtaNovE0vAatfafvPp64+BjOOGcvk=;
-	b=BlBnu/LeL8mLhJ0RuzWf9PBkLiC51d7RoItJBET/bmzpfZKFG1IX7iM1riRiQvT66kmL
-	 5QIIQ6TD+JfStDjZuFQv7O/QcAmeshGYQpYcbd+LnAm1fIa3IoWCCtxDMPuxyChUygtiB
-	 5zi5slD7Phwl4b7WXyMjXjE5KXQp6/S/IVg/FCFhvg76dy12VOGv719wVb5xOP6obcSco
-	 lxkcAxa4fcCvrth5zX9XEGRwoytUYqX8Tc6ivYDzs8TgnV6rLzV6gsPcRCQhDrvweHOBn
-	 OLLQdyYZyRIxOia4HDtYEYW1RO+J+u+N6PUglw10xWXBQrZgfwvAmLqD6a2AQA4VcOA==
+	bh=coi+ahvqTTbOePcFMnamFSXedo2QVeg30iZ2TLXWzw0=;
+	b=Vv/vF2FqKWPgoeGIh9tsZOjkL1L09jbDIAyZyVrznp5rxAz0NuKEMx4IjdpBJnTjbBoR
+	 XSPk6oD7yCCGqBBMznkm7N4x96E8NYTjZszyLxmOxDfCKAndsTB8Q1gFuwX+2Ko+HxtJM
+	 jszhMb7DfVPt1FytH1WY3F5ClaYpdE0rEwjxIGDuBzpHVS6nBEvHM3dOHb6RuUo6/+BYK
+	 LZu5jKKIp2JW4SayqJZZVV54GPrI6Q0jGvtuGN1Ed7eh9ZMpJUOLttOB60eVXrtMm76s3
+	 A42LLnOHscF41sevKWbKR6yFyf2M5/F2Jisge8OmrH1inf9E/bZujBdaqwTBG4uagYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cDubb3rl;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X3pLRbIA;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85064606A321
-	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 08:44:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85064606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 163B8606A31F
+	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 08:44:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 163B8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cDubb3rl
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X3pLRbIA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797410693;
+	s=mimecast20190719; t=1797410697;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=+mFz0cwJ5yofgjUtaNovE0vAatfafvPp64+BjOOGcvk=;
-	b=cDubb3rlLZ6gjAZkgfgvbf8saswB+49z4XubsOILEflhBHeK3tTAR8iFXIn2g7ABVzK/vt
-	29+bzw59IGYjBmEKlqy5OeSJkVHQzS+5dhsG8dwth12qSYu4T+HVH8gLyzaU/HB/nTqlRq
-	7uWLmzYpPzZ7Dz2oWnzm5oKMXZZLBgk=
+	bh=coi+ahvqTTbOePcFMnamFSXedo2QVeg30iZ2TLXWzw0=;
+	b=X3pLRbIAtvJBIcJXLMJ6Z7b7DtVxFjClbC9ad4/cHejIW52J0WJLIbA0FZSftqX9r+PHxw
+	T/UwgJCL1afEBpu+VNFe9vGbyWfVu/m1v3zmgYxTHrzaal6ojv71EFAocqfIEODUffq0Ne
+	0uGAmPiTntsq5u3LuC6fPMrzoL9Jkqs=
 Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-529-OKyk_hFdMly_-syGWTq6dA-1; Wed,
- 16 Dec 2026 08:44:48 +0000
-X-MC-Unique: OKyk_hFdMly_-syGWTq6dA-1
-X-Mimecast-MFC-AGG-ID: OKyk_hFdMly_-syGWTq6dA_1797410685
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-672-n9HwrPaXPKCwSeSv-BYxKQ-1; Wed,
+ 16 Dec 2026 08:44:53 +0000
+X-MC-Unique: n9HwrPaXPKCwSeSv-BYxKQ-1
+X-Mimecast-MFC-AGG-ID: n9HwrPaXPKCwSeSv-BYxKQ_1797410691
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C9A671800488;
-	Wed, 16 Dec 2026 08:44:44 +0000 (UTC)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B72EC180049F;
+	Wed, 16 Dec 2026 08:44:50 +0000 (UTC)
 Received: from aesteve-thinkpadp1gen8.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A368B180034C;
-	Wed, 16 Dec 2026 08:44:38 +0000 (UTC)
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2037418004FF;
+	Wed, 16 Dec 2026 08:44:44 +0000 (UTC)
 From: Albert Esteve <aesteve@redhat.com>
-Date: Wed, 16 Dec 2026 09:44:20 +0100
-Subject: [PATCH 2/7] rust: drm: add connector abstraction
+Date: Wed, 16 Dec 2026 09:44:21 +0100
+Subject: [PATCH 3/7] rust: drm: add encoder abstraction
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -74,7 +74,7 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <20261216-drm_bridge_bindings-v1-2-6d6239c260c0@redhat.com>
+Message-Id: <20261216-drm_bridge_bindings-v1-3-6d6239c260c0@redhat.com>
 References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
 In-Reply-To: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -94,211 +94,97 @@ Cc: rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  Albert Esteve <aesteve@redhat.com>, mripard@kernel.org, 
  luca.ceresoli@bootlin.com
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410662; l=6927;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410662; l=2581;
  i=aesteve@redhat.com; s=20260827; h=from:subject:message-id;
- bh=B3x0Tb+u1PHJ9UuqZtOltojZ1ElY4yF2ehHPMILz81M=;
- b=l75OwyFO8eDHmaKuCTZ2c+0aUr5oHLnWfQnuWtCVPA08aYaErYeHZI95tiic/e5NUJ6Ik0tvn
- 0GxQLfArQ7OBubJNUnWoeBLQSWmadU4y9ykIC4jNzzUsq2vqc5oWqKr
+ bh=9Q+PTkysAcoXvTxu8JlT76U8sc8HBqCU/9l8ckYd8Yk=;
+ b=md0Om/qV56UpJGN2ugbIVfNOqhRsuLITpbSyeR8r+gPpOXkH7D4I+RABXU2b/2OL1KDBFOd5w
+ luxQ4GvrPUfBbx81o9ZEn1lQME/F23M3cFgsKPVrK6eyZZw6wQq8g6i
 X-Developer-Key: i=aesteve@redhat.com; a=ed25519;
  pk=zI2RBeZgocwYm3AkJW4CtjoJnKoDZrfBl1xe5Ed6h+U=
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-X-Mimecast-MFC-PROC-ID: vQDkqyGJ6eS17d2cpBtsELL3uLcMgtNWWFGJargVGKA_1797410685
+X-Mimecast-MFC-PROC-ID: fHqRIZl0E7ksiLKC-j5F7CGHNEG9-vwxEH94kqol9ew_1797410691
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 
-Add a Rust abstraction for DRM Connector wrapping `struct drm_connector`.
-Used by the DRM bridge abstractions added in the following patches.
-Since it is merely used as a raw pointer and managed internally by
-the DRM bridge core functions, the Connector does not need to expose
-anything else for now.
+Add a Rust abstraction for a DRM Encoder wrapping `struct drm_encoder`.
+Used by the DRM bridge abstractions added in the following
+patches as the encoder argument for bridge attach operations.
+
+Since it is merely used as a raw pointer and owned by the
+display driver, the Encoder does not need to expose anything
+else for now.
 
 Signed-off-by: Albert Esteve <aesteve@redhat.com>
 ---
- rust/bindings/bindings_helper.h |   1 +
- rust/kernel/drm/connector.rs    | 149 ++++++++++++++++++++++++++++++++++++++++
- rust/kernel/drm/mod.rs          |   1 +
- 3 files changed, 151 insertions(+)
+ rust/bindings/bindings_helper.h |  1 +
+ rust/kernel/drm/encoder.rs      | 33 +++++++++++++++++++++++++++++++++
+ rust/kernel/drm/mod.rs          |  1 +
+ 3 files changed, 35 insertions(+)
 
 diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
-index 3791af0aadc7..96f00809f32c 100644
+index 96f00809f32c..82e0806059bc 100644
 --- a/rust/bindings/bindings_helper.h
 +++ b/rust/bindings/bindings_helper.h
-@@ -30,6 +30,7 @@
- 
- #include <linux/acpi.h>
- #include <linux/gpu_buddy.h>
-+#include <drm/drm_connector.h>
+@@ -33,6 +33,7 @@
+ #include <drm/drm_connector.h>
  #include <drm/drm_device.h>
  #include <drm/drm_drv.h>
++#include <drm/drm_encoder.h>
  #include <drm/drm_file.h>
-diff --git a/rust/kernel/drm/connector.rs b/rust/kernel/drm/connector.rs
+ #include <drm/drm_gem.h>
+ #include <drm/drm_gem_shmem_helper.h>
+diff --git a/rust/kernel/drm/encoder.rs b/rust/kernel/drm/encoder.rs
 new file mode 100644
-index 000000000000..03b862553fa9
+index 000000000000..bc176175d1e2
 --- /dev/null
-+++ b/rust/kernel/drm/connector.rs
-@@ -0,0 +1,149 @@
++++ b/rust/kernel/drm/encoder.rs
+@@ -0,0 +1,33 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
-+//! DRM connector abstractions.
++//! DRM encoder abstractions.
 +//!
-+//! C header: [`include/drm/drm_connector.h`](srctree/include/drm/drm_connector.h)
++//! C header: [`include/drm/drm_encoder.h`](srctree/include/drm/drm_encoder.h)
 +
-+use crate::{bindings, prelude::*, types::Opaque};
++use crate::{bindings, types::Opaque};
 +
-+/// A DRM connector (`struct drm_connector`).
++/// A DRM encoder
 +///
 +/// # Invariants
 +///
-+/// The inner pointer is always a valid, non-null pointer to a `struct drm_connector`.
++/// The inner pointer is always a valid, non-null pointer to a `struct drm_encoder`.
 +#[repr(transparent)]
-+pub struct Connector(Opaque<bindings::drm_connector>);
++pub struct Encoder(Opaque<bindings::drm_encoder>);
 +
-+impl Connector {
-+    /// Creates a reference to a [`Connector`] from a raw pointer.
++impl Encoder {
++    /// Creates a reference to a [`Encoder`] from a raw pointer.
 +    ///
 +    /// # Safety
 +    ///
-+    /// `ptr` must be a valid, non-null pointer to a `struct drm_connector` that
++    /// `ptr` must be a valid, non-null pointer to a `struct drm_encoder` that
 +    /// remains valid for at least the lifetime `'a`.
-+    pub unsafe fn from_raw<'a>(ptr: *mut bindings::drm_connector) -> &'a Self {
++    pub unsafe fn from_raw<'a>(ptr: *mut bindings::drm_encoder) -> &'a Self {
 +        // SAFETY: Caller guarantees `ptr` is valid and lives for `'a`.
 +        unsafe { &*ptr.cast() }
 +    }
 +
-+    /// Returns the raw pointer to the underlying `struct drm_connector`.
-+    pub fn as_raw(&self) -> *mut bindings::drm_connector {
++    /// Returns the raw pointer to the underlying `struct drm_encoder`.
++    pub fn as_raw(&self) -> *mut bindings::drm_encoder {
 +        self.0.get()
 +    }
 +}
-+
-+/// This enum is used to track the connector status.
-+///
-+/// C header: [`include/drm/drm_connector.h`](srctree/include/drm/drm_connector.h)
-+#[repr(u32)]
-+pub enum ConnectorStatus {
-+    /// The connector is definitely connected to a sink device, and can be enabled.
-+    Connected = 1,
-+    /// The connector isn't connected to a sink device which can be autodetect.
-+    /// For digital outputs like DP or HDMI (which can be realiable probed) this
-+    /// means there's really nothing there. It is driver-dependent whether a
-+    /// connector with this status can be lit up or not.
-+    Disconnected = 2,
-+    /// The connector's status could not be reliably detected. This happens when
-+    /// probing would either cause flicker (like load-detection when the connector
-+    /// is in use), or when a hardware resource isn't available (like when
-+    /// load-detection needs a free CRTC). It should be possible to light up the
-+    /// connector with one of the listed fallback modes. For default configuration
-+    /// userspace should only try to light up connectors with unknown status when
-+    /// there's no connector with [Connected].
-+    Unknown = 3,
-+}
-+
-+impl TryFrom<u32> for ConnectorStatus {
-+    type Error = Error;
-+    fn try_from(v: u32) -> Result<Self> {
-+        match v {
-+            1 => Ok(Self::Connected),
-+            2 => Ok(Self::Disconnected),
-+            3 => Ok(Self::Unknown),
-+            _ => Err(EINVAL),
-+        }
-+    }
-+}
-+
-+/// The type of a DRM connector.
-+///
-+/// Mirrors the `DRM_MODE_CONNECTOR_*` defines in
-+/// [`include/uapi/drm/drm_mode.h`](srctree/include/uapi/drm/drm_mode.h).
-+#[repr(u32)]
-+pub enum ConnectorType {
-+    /// Unknown connector type (`DRM_MODE_CONNECTOR_Unknown`).
-+    Unknown = 0,
-+    /// VGA connector (`DRM_MODE_CONNECTOR_VGA`).
-+    VGA = 1,
-+    /// DVI-I connector (`DRM_MODE_CONNECTOR_DVII`).
-+    DVII = 2,
-+    /// DVI-D connector (`DRM_MODE_CONNECTOR_DVID`).
-+    DVID = 3,
-+    /// DVI-A connector (`DRM_MODE_CONNECTOR_DVIA`).
-+    DVIA = 4,
-+    /// Composite connector (`DRM_MODE_CONNECTOR_Composite`).
-+    Composite = 5,
-+    /// S-Video connector (`DRM_MODE_CONNECTOR_SVIDEO`).
-+    SVIDEO = 6,
-+    /// LVDS connector (`DRM_MODE_CONNECTOR_LVDS`).
-+    LVDS = 7,
-+    /// Component connector (`DRM_MODE_CONNECTOR_Component`).
-+    Component = 8,
-+    /// 9-pin DIN connector (`DRM_MODE_CONNECTOR_9PinDIN`).
-+    NinePinDin = 9,
-+    /// DisplayPort connector (`DRM_MODE_CONNECTOR_DisplayPort`).
-+    DisplayPort = 10,
-+    /// HDMI type A connector (`DRM_MODE_CONNECTOR_HDMIA`).
-+    HDMIA = 11,
-+    /// HDMI type B connector (`DRM_MODE_CONNECTOR_HDMIB`).
-+    HDMIB = 12,
-+    /// TV connector (`DRM_MODE_CONNECTOR_TV`).
-+    TV = 13,
-+    /// Embedded DisplayPort connector (`DRM_MODE_CONNECTOR_eDP`).
-+    #[allow(non_camel_case_types)]
-+    eDP = 14,
-+    /// Virtual connector (`DRM_MODE_CONNECTOR_VIRTUAL`).
-+    Virtual = 15,
-+    /// MIPI DSI connector (`DRM_MODE_CONNECTOR_DSI`).
-+    DSI = 16,
-+    /// DPI connector (`DRM_MODE_CONNECTOR_DPI`).
-+    DPI = 17,
-+    /// Writeback connector (`DRM_MODE_CONNECTOR_WRITEBACK`).
-+    Writeback = 18,
-+    /// SPI connector (`DRM_MODE_CONNECTOR_SPI`).
-+    SPI = 19,
-+    /// USB connector (`DRM_MODE_CONNECTOR_USB`).
-+    USB = 20,
-+}
-+
-+impl TryFrom<u32> for ConnectorType {
-+    type Error = Error;
-+
-+    fn try_from(v: u32) -> Result<Self> {
-+        match v {
-+            0 => Ok(Self::Unknown),
-+            1 => Ok(Self::VGA),
-+            2 => Ok(Self::DVII),
-+            3 => Ok(Self::DVID),
-+            4 => Ok(Self::DVIA),
-+            5 => Ok(Self::Composite),
-+            6 => Ok(Self::SVIDEO),
-+            7 => Ok(Self::LVDS),
-+            8 => Ok(Self::Component),
-+            9 => Ok(Self::NinePinDin),
-+            10 => Ok(Self::DisplayPort),
-+            11 => Ok(Self::HDMIA),
-+            12 => Ok(Self::HDMIB),
-+            13 => Ok(Self::TV),
-+            14 => Ok(Self::eDP),
-+            15 => Ok(Self::Virtual),
-+            16 => Ok(Self::DSI),
-+            17 => Ok(Self::DPI),
-+            18 => Ok(Self::Writeback),
-+            19 => Ok(Self::SPI),
-+            20 => Ok(Self::USB),
-+            _ => Err(EINVAL),
-+        }
-+    }
-+}
 diff --git a/rust/kernel/drm/mod.rs b/rust/kernel/drm/mod.rs
-index fd6ed35bc35a..a0b1553d277a 100644
+index a0b1553d277a..67d97915740b 100644
 --- a/rust/kernel/drm/mod.rs
 +++ b/rust/kernel/drm/mod.rs
-@@ -2,6 +2,7 @@
- 
- //! DRM subsystem abstractions.
- 
-+pub mod connector;
+@@ -5,6 +5,7 @@
+ pub mod connector;
  pub mod device;
  pub mod driver;
++pub mod encoder;
  pub mod file;
+ pub mod gem;
+ pub mod gpuvm;
 
 -- 
 2.55.0
