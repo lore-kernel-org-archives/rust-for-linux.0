@@ -1,62 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418503;
-	b=e2c52LJRV+DsAPd1JGgQJqQjjDjxXeGYi/HvIwA0s3ENpx8LXWQIkSW+KZERM9MIt8D7
-	 jP03eoh4BoSFIS9H4vzqy6f8yLodxkJe/Ct0TwAjIZDFS8EX4Aj1Dea3+xrfrTqBJRguT
-	 vuniPbV9VGPla1W5PvR5l42KIzscOTFD1hgfOumHXVN0F3xiHv25X4S3oh/WIr41Jv1Lr
-	 yxvoh7ZdumUft7sKvqd3gOCUmSu8Ym+wByK16lKensr+LiLaEiQ0hb3i+uVC5KwDt/gJp
-	 HgstvZLi6djzPw99goI3L57oRH/2NzrEfBRxLZ7uGkDdAx6z9/zmzJYlXYYDVabgrkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418503;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GZXEdWgyb1L5oZA+NjBYRtMa9pWW1UaRKH6KtZUKucE=;
-	b=D2O4dfta+3RN5ASCPXaiqscL6LIMg4lWH5qzzhnTqHavSWFZU0pKQIPCDXlLiyiKspv2
-	 UkO18bOIsb1OBPxwukMZVnWzNCTiBk4H/XBaSp+O7h4AEF2UP1RcbPuatlunTp6I7yw+t
-	 aOS8ZPSYyR7d7iLMFvtt+YstoGsYNVTQUKkV3y9PyAT1Zzlg1USK/GR7PJv1EKFjMeNUV
-	 +SwRdC/fuubhq6TCwuF8V3dsZOJu/SfBQMlUC61PIN46QbAB0u+QwuEYrfSb4hnjwmmDC
-	 ekpaUrg7vC+D3+wprvXs4oN469Dm5LGcUBL/kr8hgFPjbJm825yteveXCjrrfDW0dOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNo0Y0Ur;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.24
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797422679;
+	b=4zNMDALY/CpwPsoD///ehhaz1h59SW+uMEQ2iQ/8rKFYr5MzrQJ4AuKWRnq0i8jeIXam
+	 6lYPuotj79gjcid2/VZuEQRSO64mEhN4tDbcT7pXZUFrVqAKE9Jd633Dm4d1PijVBdZfY
+	 i6Lp5SMZKz56L5dB9Py/amjGpWmgwrhUO+mmMKoVPyAb+sPYdf+60rWU6O0fCKTKvd7ww
+	 2PGvmjoM6/i8WF67ja+7LNMl1xBZEaFluO4W6dC69iLH5oz3hFDshdGj7XOf0/MGxJS9j
+	 QxvzfRiJg2AtSd2Wqe3TLu44SKZLv0r7W+/PNzAMZM2HGLRXlRVg+PU0zjcoKjFlvwg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422679;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=eL+zvSBxC+JdZLDHjuECjgamxTTFqNbTCbzl2SXpp1s=;
+	b=bQlqk+6yWzfc5D2nmlXDvy1a+HAvKubMWeRWZtnZKoCSuKtK4hlyw3y9f4Vi8qXZxE56
+	 wad6NmEqgMpEbPFWrzTczVJL5OpcZRD6qS3nErwrc4oVe0UHgzqw0YtlLf5wT5znQUfXS
+	 7lWEsN85udMndjjBVHe3AFJN22xHB/iUZEKAI92SQ9Q8xvbqkdWR9cCK2YWBaw5qk3rKJ
+	 r3wrF5M0J1aN5qPVDmJGnRwTnFhthRYBr4HlwWhZVQK/luhDs0YslPBM9oge/Lm/eD4uV
+	 baTeiUXlvqkcyZ74ub0tNaT/PAE70mi1UHgRBj+/aODkuafKe4vkEsYZG8bA8OHHlXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dCHGD0Wj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.24
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011024.outbound.protection.outlook.com [40.107.208.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E605606A685;
-	Wed, 16 Dec 2026 10:55:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1143A606A336;
+	Wed, 16 Dec 2026 12:04:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1143A606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNo0Y0Ur
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E8F71F01573;
-	Wed, 16 Dec 2026 10:55:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418503;
-	bh=GZXEdWgyb1L5oZA+NjBYRtMa9pWW1UaRKH6KtZUKucE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JNo0Y0UrbJbM9knuiQZloO43+EhQRNFGdOgZoqn3Oa+O29omMFFXCEsZG8AyKKh7+
-	 Qnvi3KSQIQ8W1MrQmL0TRGl7qWs81vPNeD0l5B2KXVNVzd5bhDNtsINLlPwIuAxniI
-	 tt4LqaBkBG20oIu+oI9sfxo5gd0qc5Es+pUX/hBWcL2ZRm1VWLiiP2DhxECq5b8xRX
-	 ylhuNneJmsGJWbgVRMXlBkmA+GEDBfKtqP0ZC2bogaUmsmW25bq68ANuVLWdLZg/OZ
-	 S759AapV47bjv575NyRn9oe7zZ5aXuW18FkNzXFzYZFYbUqt6D780BwHtqC6QfuPHf
-	 murIH7cPn5zTg==
-Date: Wed, 16 Dec 2026 11:54:59 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Albert Esteve <aesteve@redhat.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Rob Herring <robh@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Igor Korotin <igor.korotin@linux.dev>, 
-	rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, luca.ceresoli@bootlin.com
-Subject: Re: [PATCH 4/7] rust: drm: add EDID abstraction
-Message-ID: <ayJp7_LHLQteHGid@houat>
-References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
- <20261216-drm_bridge_bindings-v1-4-6d6239c260c0@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dCHGD0Wj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UkCkAfoODnMXC01axt/Zo+befpEcUrrFKOH7HSAkoTJcQByh3LgjRmrL8tNLA5h5CZhJTZP2gGOfsSKTi0Nq6I+ICuCj2B4a41v9zvd4GZA9mRgNaMEWO7XtzhzdWaMn7Fk9B9bDMOI9zb6+XnCMB5srKfGLh9ataL42y21gh5ZajFEA09EpmZxvgo9d3x56wRqe795ea2NdH4Zi07PWmldc/tCL/prpiz+lmb0vaIdPQZS3UzyClTppzgPlOBvTWmvoiRa2jh4K7NOtjlpVkdg0Xo7W1XNds/uHaSxTapU6yC1S1Eyt9lg8eI/UH7c8BzTxbf2mg/m+cAS7cbLYmQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eL+zvSBxC+JdZLDHjuECjgamxTTFqNbTCbzl2SXpp1s=;
+ b=piPz5/FNxJRg6+G+iSii3yK9yoVeUkST4NXHZrJ0PQI/QirF0SyJUlot3BebUvocuuaQOXdIeYiuzg4eA2Hs/ytWdrC73o9jLkk+DY5AK2cZcZJLPQXvTcyuFi+/EICuD5h3HlJsT5rDBLwqqwzgnTHzxc9AivoaiVfQWgPGcwwYUF+/wJokq4OqlUma5t4W7Nik6Y7LxObpyzE21JOWhNughBCTBqLMOTzm1YZFXmHf7Ssag3RHmevNlPmGM9RJlJkjdGkrmz3WW+mIoqd/bkhaiKW1UGmj76sGvw172TcIT/aa/7B2HDPe3UGFf8wWZuJiFUey8u8aV3fhJUUg8Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=eL+zvSBxC+JdZLDHjuECjgamxTTFqNbTCbzl2SXpp1s=;
+ b=dCHGD0WjcJ3ugj7pQpLoLQtwKeJDqidvNEnTWhfOu/6vXmpTNj3aIhQmRVVWl9pgk3fJedUW4Y2QoPH0lVTxBBZQgre0k4fqtQMyXlj8cFfrVqrl90VsM6BbN76bZhGST9buOZkIoFnZo6QidNBee4UflS6DuWPb5GH7INPYF0vt5Xw6lpJoWpBVDnH3v4hFgdBA8ssPxC5vfK3jQE9Ubx7aUllGj0/X/XTIwgMGA/MWAk4zN6GSUu8MvrmHLZGWwF1tKrRMf6htnIiL73EA9mKVpdifIRxcC2G19i7gVE1of5HpN1Zd6WzG80Bm9ds+u9rggO3jZjLsFm71iAEKZA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by DSVPR12MB922022.namprd12.prod.outlook.com (2603:10b6:8:3e9::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 12:04:34 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 12:04:34 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 21:04:31 +0900
+Message-Id: <DNM55S1CQ34K.UAH1ZS8MYCGL@nvidia.com>
+Subject: Re: [PATCH] gpu: nova-core: fwsec: use zerocopy instead of
+ transmute::FromBytes
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Adam Elkerkouri" <adamelkerkouri@protonmail.com>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Gary Guo" <gary@garyguo.net>,
+ "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
+ "David Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
+ "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
+ Gross" <tmgross@umich.edu>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>
+References: <20261213-nova-fwsec-zerocopy-v1-1-f0ec32ca3506@protonmail.com>
+ <10da5f83-e1b0-4d94-8026-b3fc44172b56@nvidia.com>
+ <DNL84GGE6MM3.NY1558NYOQYY@garyguo.net>
+ <67d0fa3a-4b96-42c4-8616-23563ff6e816@nvidia.com>
+ <H0Of-0Sv6GAj8d6UmFSpRx3nRq5fjIXEM5DU1ItT7sjDX43-qfBmDi09JVkpOLwvjOGaGMx1NKsHqEfs5UceBPAQm9JhX4VEuQZn5minogg=@protonmail.com>
+In-Reply-To: <H0Of-0Sv6GAj8d6UmFSpRx3nRq5fjIXEM5DU1ItT7sjDX43-qfBmDi09JVkpOLwvjOGaGMx1NKsHqEfs5UceBPAQm9JhX4VEuQZn5minogg=@protonmail.com>
+X-ClientProxiedBy: TYCPR01CA0198.jpnprd01.prod.outlook.com
+ (2603:1096:405:7a::19) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -66,220 +110,105 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="lyhi4uzv6323eynb"
-Content-Disposition: inline
-In-Reply-To: <20261216-drm_bridge_bindings-v1-4-6d6239c260c0@redhat.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|DSVPR12MB922022:EE_
+X-MS-Office365-Filtering-Correlation-Id: f794716a-87b0-452a-49e6-08df5b6cbfcb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|10070799003|7416014|376014|1800799024|23010399003|11063799006|4143699003|56012099006|22082099003|18002099003|261028144727099003|261021121427099003|261026121527099003|261022105027099003|261026140227099003|261022113327099003|261022075727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	ylnL/o0YamKpoXHLbU2cMOvaYrq0xS6t7hMD69mbT0DDqLZJZ0wJOnVIduUsQKRv9DfZVizquxpzRMoxC39zc2ZYf73hxK+UnwukThJU2BCZFBKBuF22b51MUqbf4k/GbZG2iaoLTDT6JDFWd6PnLNEVd9a5w5Bb9ET2cyFhwJtvGPgfHQkaa8N0QI0sHdem6mQdcssbaMqB23abDEWat0V6+EQMIRjqRjC+sm5UOl2ZtgHtjEHen+Agi2qy8jWSE2IWpQgLpoO+SR8u/W/MlEsZilzzfE+r167cO4aP+JDm7QSgKu9kZXlGn86mWN3pk9iDtsLhkKdVxeo5rzNTsUn9HQCaVe7e0sGwRuX7TDlVrMAABlVDKcrddH15+DZxi8ODQigIEVtY1EdVCgsiJ0VudWN/ZbN7WS8Nlc7sNV4+kOeNHnP8TReoDaJtjUkpPG05wskb33fpIIqW1GHRgXKzg0aRFELauwxgPSstmAntrHicfwPf0veem2HCeVcnMy07oPkawGPbdYrgqMLbAKrGp6Awhb2QTrcPAa7jKg0RFqvmUlObSNA7xH+sscozN03EtOlF/oNJ55MdB24nAMktvR/GPboPgpJJGJnSR+/4yNh5YbceGV3KeTLy3Adgphn7OTevysii9LpjbjCci3EzQBrtMygWGul544dURy4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(10070799003)(7416014)(376014)(1800799024)(23010399003)(11063799006)(4143699003)(56012099006)(22082099003)(18002099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022113327099003)(261022075727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Z05BZXlMU1lnUDdTRkhwMjY1SzhxZWdiY1VBMXZ0WXQvSEYrclBOTTloUHNu?=
+ =?utf-8?B?eXdNVjZPQUpPOHVEaUgzclZscnFjeWwrbGdRU2lFOVpCbHhESTdRZUJQQ1dw?=
+ =?utf-8?B?aGdYSWhiU1BScXRRL0FrYzVwUEdHTG55Y0tLRjArVzk4elMvRE0xTFpjbkRr?=
+ =?utf-8?B?alNGOTN0UzFGV1NNOVFSdUVmQm1uZXhWQzJvUkN0QkV5MEltdUZYbDhoanFh?=
+ =?utf-8?B?cWxlWGdEVWg5RTViNUxyL3B1Tk5RMU9udnlKVjJEQ29GQmpKQm1Rc3ErZU1M?=
+ =?utf-8?B?TEdHL2NXR2pkNHNjTnVwcExyREFBMWxQeUNQMVl2S01hTHBrRlRFTjNZSENB?=
+ =?utf-8?B?cEdTWkN4SXYvWmY0YjRvYmFLcnludjljRUhIb3R1S3I2OHl6TnhieTJ4dUli?=
+ =?utf-8?B?dmx1VXlseGltT25QcWp0WWE3NU40alRNSHpkSTJkY3cvWitYMEJhOEFxZktJ?=
+ =?utf-8?B?SDA1Z2xCS29qMk1SbHJRSW95eHdUOVpUbFNOeDlWbloxcWc5dW9uQUFWZXB2?=
+ =?utf-8?B?YXpZckhwS1Z4aUsxTC9PaHFzd0dJSUhkNUFraHk1ZGVQZG1IckZidmxzajNE?=
+ =?utf-8?B?dEtLQ3Zac3AvM0tEd1FuOEh3cGxLTEZSeGNOSnFaUU1rRVFIMy9PK3lzV2E0?=
+ =?utf-8?B?ZEszY2pyL3Y3Y2MzWFRmNGN1YWJuVlc4UllUUThlV2FBK3pLNEpYMlUxQkk4?=
+ =?utf-8?B?cVBRMUY0K2FSMFhmWjM4cU1hSlZWMjAzMWpjOGdUL0M2UllvbXZndGJpamdL?=
+ =?utf-8?B?ZUF3YnBXQVhHa0JYczI3Y09UenVScDlUSzZMNi9FM2FEOEhWOVo3ckhPclpk?=
+ =?utf-8?B?ak04NWhvSjlIZm1OMVVrQ2xVSlk0ZGdHeDFzRy9Udjh3TXRGdzV6L3c4Q1l4?=
+ =?utf-8?B?MjRuYmJ6NWlBV2tUL2gyWUZUTENQMjdDTERtRjA2elNSUGp4OWM5cnVvNDZD?=
+ =?utf-8?B?MWR4TzIvdlcwNk51ZEZJejZjK25IUG1MZitzYXZJN0l1bkxQVVZKWVREam5k?=
+ =?utf-8?B?V1pyRDhrenhvbmY2aHZDYW9zdFYyTldQWm5DL3hPYlZ5WGtobUJjNFNuMzJV?=
+ =?utf-8?B?eng1dmpCUDErWC9aYXF2OG5acTVXWGZTQkFabDJaVVc1S3BSeHkwdnlFT2dJ?=
+ =?utf-8?B?N1k0NUNkZ210TFMrRmtFUEFNcXJzbXkwK2dvR3pVekdQY3pNcjgyS0N1UEww?=
+ =?utf-8?B?TDF1SFp4VEF4aVV4OFFnK2dESEN1Ym8zQjdKc2tNL2V6S2tlMG9lL1hkc1F4?=
+ =?utf-8?B?by9oeEU1d2dlMkpjMkZkRlIzTkVUeWh6ME5nYzhaVnNNLzRjbGhoa243bUhT?=
+ =?utf-8?B?QnZhdDJUMHlFbmFyNSsvb044amFGcUg2dE9YSEREQ0NxVWlZODQ0OE40TGZ4?=
+ =?utf-8?B?cW1yTlAyYkNxRHNjNGthQXdlSndMcGFTZ3kxWXppdExrVFVNQW9rMU9zb29k?=
+ =?utf-8?B?SzgxSkhJRDRRWUs2bDhpY1ozdjhKSDV1REtramF3WW5wb0NCNDR2M2dWUnBl?=
+ =?utf-8?B?QkdmYTQ3a2J4b3JwcFVWNnNMcHNsMXF2ektmTnJlcnFBazFaUDVYMlNiV3Ey?=
+ =?utf-8?B?SytORTVTbVAwTG44SHdkc3VHVVdnNU9FbFA1Wmp1M29kTnYvaDJvMlZtdW1u?=
+ =?utf-8?B?K0ZHbks5THVwMkJRdDhCeThwMDZSTSsrNTdlalQvR0V3djZqODJ5M1pzell0?=
+ =?utf-8?B?eW1CZFV4Rmw5dWdPWnJweHd3ZmFYdjY1TzVsL1JkbU4ybUJ3UTIwalFKNmUw?=
+ =?utf-8?B?MnVwR0g5TTlkeG9WNm9JVDh5eENEd3JQZkVTZW9yaUNBeC9jdEVIQUlGaUdG?=
+ =?utf-8?B?L0lZNVhSc2VvUGZvZlhJU0lZWUNIb2hUWk9IZnFtUk1uNCtqN2RlS2FRS1Ra?=
+ =?utf-8?B?WDdvTUhjYlM2RGllRHdYc0lvM0lDSktYbWVLT1VzNmJ4Y1k3YWlUT0VaSGtL?=
+ =?utf-8?B?a2N6VnRFa292TG00UG5jeUIvWFJwZXRDK0xoNk4yZlVqK1NXaUp3aXRIdk1X?=
+ =?utf-8?B?amdleXJIcHhaeFJzSGtid2FDY2RQalMrWEwwNXdVL3RYd0xFRGpNNTd0UTZV?=
+ =?utf-8?B?dXV3TGRZcnpIYnRuZW9yNnpvdXZBMlBpZkc4K0s3MVUwRG5IdlI1S2tEU21n?=
+ =?utf-8?B?U2lqUUVDYnMxR2hHMnpwVFVJdkg5U2wrQTRVMHYrNWordHR5WDhqeUNoenAw?=
+ =?utf-8?B?azZHZ21QRVBoZG9qakkyRHd4SGJzTlZYRXVadDRmNGRMOTZaaExBaWFIdmVa?=
+ =?utf-8?B?c3k0aEFTaWZNYjk0dlJOckduUWgyRG96dVhJb3daYmVBczN2bGZNQVRMZHZU?=
+ =?utf-8?B?SFI0ekdIaUMxdUFZREtqSTJnZllrUlBUVWx2YUhBRmNKYmJuSmFCMmhGUENi?=
+ =?utf-8?Q?vchu5JqU0K7vpAXYCVby7gFkwZHxhD8wij8/WC5Z+g/pV?=
+X-MS-Exchange-AntiSpam-MessageData-1: xiWAPb+LRIdvaQ==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f794716a-87b0-452a-49e6-08df5b6cbfcb
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:04:34.5183
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: NcJb6/BdogufwO0eUlrLqg9g/rTEwGkXvFOMvMEaLbwsLmmdWVQiCGu2k0Wawk9+3Eju7aI+YHc/g98YNXbvPw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB922022
 
+On Wed Dec 16, 2026 at 1:49 PM JST, Adam Elkerkouri wrote:
+> Hi all,
+>
+> Thank you both for your responses, I really appreciate it. I understand
+> the concern around AI-generated code, especially since nobody here knows
+> me. I never try to send anything that is purely AI-written, I always
+> review, and I am honest about any usage. I'll be sure to introduce
+> myself on Zulip and check before sending patches in the future.
+>
+> I did want to test this, however the only GPU I have access to at this
+> very moment is an RTX 50 series card, which does not boot through
+> FWSEC. I do have an Ampere card somewhere that I can hook up later for
+> future use and to test this patch if that is still wanted.
 
---lyhi4uzv6323eynb
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 4/7] rust: drm: add EDID abstraction
-MIME-Version: 1.0
+If you are doing due diligence in terms of understanding the code you
+are sending (and rewriting the comments and commit log so they don't
+read like slop), then I think the latest social contract is that you
+don't need to mention that AI has been used. It's pretty much assumed
+nowadays that most people will involve a LLM to some degree anyway.
 
-On Wed, Dec 16, 2026 at 09:44:22AM +0100, Albert Esteve wrote:
-> Add a Rust abstraction for `struct drm_edid`, the kernel's
-> wrapper around an EDID data blob.
->=20
-> The `Edid` owns the underlying `struct drm_edid` and releases it
-> via `drm_edid_free()` in `Drop`. Reading EDID data is supported
-> over an I2C DDC adapter (`read_ddc()`), and through a custom
-> transport implementing `EdidReadBlocks` trait (`read_custom()`).
-> Additionally, `I2cAdapter::as_raw()` is made to `pub(create)` so
-> it can be passed to the C side.
->=20
-> This abstraction is needed by the DRM bridge abstractions added
-> in the following patches.
->=20
-> Signed-off-by: Albert Esteve <aesteve@redhat.com>
-> ---
->  rust/bindings/bindings_helper.h |  1 +
->  rust/kernel/drm/edid.rs         | 96 +++++++++++++++++++++++++++++++++++=
-++++++
->  rust/kernel/drm/mod.rs          |  1 +
->  rust/kernel/i2c.rs              |  2 +-
->  4 files changed, 99 insertions(+), 1 deletion(-)
->=20
-> diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_hel=
-per.h
-> index 82e0806059bc..6e3a3044b909 100644
-> --- a/rust/bindings/bindings_helper.h
-> +++ b/rust/bindings/bindings_helper.h
-> @@ -33,6 +33,7 @@
->  #include <drm/drm_connector.h>
->  #include <drm/drm_device.h>
->  #include <drm/drm_drv.h>
-> +#include <drm/drm_edid.h>
->  #include <drm/drm_encoder.h>
->  #include <drm/drm_file.h>
->  #include <drm/drm_gem.h>
-> diff --git a/rust/kernel/drm/edid.rs b/rust/kernel/drm/edid.rs
-> new file mode 100644
-> index 000000000000..d536f9d6a504
-> --- /dev/null
-> +++ b/rust/kernel/drm/edid.rs
-> @@ -0,0 +1,96 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +
-> +//! DRM EDID abstraction.
-> +//!
-> +//! C header: [`include/drm/drm_edid.h`](srctree/include/drm/drm_edid.h)
-> +
-> +use crate::{
-> +    bindings,
-> +    drm::connector::Connector,
-> +    error::Result,
-> +    ffi::{c_int, c_uint, c_void},
-> +    i2c,
-> +};
-> +use core::ptr::NonNull;
-> +
-> +/// Transport for reading EDID blocks, passed to [`Edid::read_custom`].
-> +pub trait EdidReadBlocks {
-> +    /// Reads `buf.len()` bytes from EDID `block` number `block` into `b=
-uf`.
-> +    fn read_block(&mut self, buf: &mut [u8], block: u32) -> Result;
-> +}
-> +
-> +/// An EDID (`struct drm_edid`)
-> +///
-> +/// # Invariants
-> +///
-> +/// The inner pointer is always a valid, non-null pointer to an owned
-> +/// `struct drm_edid`.
-> +pub struct Edid(NonNull<bindings::drm_edid>);
-> +
-> +impl Edid {
-> +    /// Creates an owned instance from a raw pointer returned by the C E=
-DID
-> +    /// API, taking over its ownership. Returns `None` if `ptr` is NULL.
-> +    pub(crate) fn from_raw_owned(ptr: *const bindings::drm_edid) -> Opti=
-on<Self> {
-> +        NonNull::new(ptr.cast_mut()).map(Self)
-> +    }
-> +
-> +    /// Read EDID using the given I2C adapter.
-> +    ///
-> +    /// The EDID may be overridden using debugfs override_edid or firmwa=
-re EDID,
-> +    /// in this priority order. Having either of them bypasses actual ED=
-ID reads.
-> +    pub fn read_ddc(connector: &Connector, ddc: &i2c::I2cAdapter) -> Opt=
-ion<Self> {
-> +        // SAFETY: `connector.as_raw()` and `ddc.as_raw()` are valid poi=
-nters
-> +        // by their type invariants. On success, ownership of the return=
-ed
-> +        // EDID is transferred to us; on failure, NULL is returned.
-> +        let ptr =3D unsafe { bindings::drm_edid_read_ddc(connector.as_ra=
-w(), ddc.as_raw()) };
-> +        Self::from_raw_owned(ptr)
-> +    }
-> +
-> +    /// When the I2C adapter connected to the DDC bus is hidden behind a=
- device that
-> +    /// exposes a different interface to read EDID blocks this function =
-can be used
-> +    /// to get EDID data using a custom block read function.
-> +    ///
-> +    /// As in the general case the DDC bus is accessible by the kernel a=
-t the I2C
-> +    /// level, drivers must make all reasonable efforts to expose it as =
-an I2C
-> +    /// adapter instead of abusing this function.
-> +    ///
-> +    /// The EDID may be overridden using debugfs override_edid or firmwa=
-re EDID,
-> +    /// in this priority order. Having either of them bypasses actual ED=
-ID reads.
-> +    pub fn read_custom<R: EdidReadBlocks>(connector: &Connector, reader:=
- &mut R) -> Option<Self> {
-> +        // SAFETY: `reader` is valid for the duration of the call.
-> +        // `drm_edid_read_custom()` invokes `read_block` synchronously a=
-nd
-> +        // does not retain the context. Ownership of the returned EDID is
-> +        // transferred to us on success.
-> +        let ptr =3D unsafe {
-> +            bindings::drm_edid_read_custom(
-> +                connector.as_raw(),
-> +                Some(read_block_trampoline::<R>),
-> +                reader as *mut R as *mut c_void,
-> +            )
-> +        };
-> +        Self::from_raw_owned(ptr)
-> +    }
+If not for the last two lines of your commit message I would not have
+guessed that you have been assisted by a LLM, so as far as I'm concerned
+this looks like an instance of using AI the correct way.
 
-An i2c read can fail, so Result would probably be a better choice than
-Option for both read functions?
+John's concerns about testing and potentially more involved
+contributions are very valid - we had quite a few folks sending
+LLM-written code that is indeed correct but completely misses the mark
+in another way, and this applies pressure on our very limited review
+bandwidth.
 
-> +}
-> +
-> +impl Drop for Edid {
-> +    fn drop(&mut self) {
-> +        // SAFETY: per the invariants, we own `self.0`.
-> +        unsafe { bindings::drm_edid_free(self.0.as_ptr()) };
-> +    }
-> +}
-> +
-> +unsafe extern "C" fn read_block_trampoline<R: EdidReadBlocks>(
-> +    ctx: *mut c_void,
-> +    buf: *mut u8,
-> +    block: c_uint,
-> +    len: usize,
-> +) -> c_int {
-> +    // SAFETY: `ctx` is the `&mut R` we passed in, valid for this synchr=
-onous
-> +    // call; `buf` is writable for `len` bytes per the C contract.
-> +    let reader =3D unsafe { &mut *(ctx as *mut R) };
-> +    let slice =3D unsafe { core::slice::from_raw_parts_mut(buf, len) };
-> +    match reader.read_block(slice, block) {
-> +        Ok(()) =3D> 0,
-> +        Err(e) =3D> e.to_errno(),
-> +    }
-> +}
-> diff --git a/rust/kernel/drm/mod.rs b/rust/kernel/drm/mod.rs
-> index 67d97915740b..954ae3c932f1 100644
-> --- a/rust/kernel/drm/mod.rs
-> +++ b/rust/kernel/drm/mod.rs
-> @@ -5,6 +5,7 @@
->  pub mod connector;
->  pub mod device;
->  pub mod driver;
-> +pub mod edid;
->  pub mod encoder;
->  pub mod file;
->  pub mod gem;
-> diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
-> index b4ff25c830fc..84bbbf71cd5d 100644
-> --- a/rust/kernel/i2c.rs
-> +++ b/rust/kernel/i2c.rs
-> @@ -379,7 +379,7 @@ pub struct I2cAdapter<Ctx: device::DeviceContext =3D =
-device::Normal>(
->  );
-> =20
->  impl<Ctx: device::DeviceContext> I2cAdapter<Ctx> {
-> -    fn as_raw(&self) -> *mut bindings::i2c_adapter {
-> +    pub(crate) fn as_raw(&self) -> *mut bindings::i2c_adapter {
->          self.0.get()
->      }
->  }
+But as Gary said this particular patch indeed looks like it can be
+assumed correct by virtue of just compiling. And it even happens to do
+something useful. :)
 
-This should probably be in its own patch
-
-Maxime
-
---lyhi4uzv6323eynb
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayJt+QAKCRAnX84Zoj2+
-dhiNAX9mQyOC0medVePQ1bPJERr/7dVjoJqgXuBBuUxJaO1lu8HjEBUBUK5afyef
-BtCMEKIBf2sVxmQej0eguOyZPYNBjRWole3DyoEDjBp6L6N5YmdooZXmYm3xd5u1
-c7og8d54Sw==
-=Mo53
------END PGP SIGNATURE-----
-
---lyhi4uzv6323eynb--
+I'll try to review (and test) the patch shortly, but after a quick skim
+this looks like something we want.
