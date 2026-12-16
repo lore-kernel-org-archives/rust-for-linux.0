@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364359;
-	b=rudl4MsmTzwYd9p1KLIzZGxHSLrpTy8TMDSrGfVNXjKd0RTRQjx/ILt/m5IQPnkTM2Lr
-	 f4Rum3FOAF2FDImuvBBCQc51z/d8j4s699yyzlxkup82F/hT+6LIyUxfbkkyI1WRLA2xo
-	 KEE/FKEFmrune4KGZTD+8MGNDx1gTjgCSkVFSss4rqpTGK/bSmtlKJ4xJHgnrnKn+ZyAa
-	 dd/Jb9zhMTxavQrQiOAy36Fv1x8JeOhYYZ4nGkj+l2h8Z0bAfF+0X8AI5vDowyOfqJixz
-	 TiTasSPYFXVO6l2muIVv1H337bjzEgHgAawA9jddUh1mDyLASypqLv+x/z1x4SQ+abQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364359;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=Xfq1tIeLeWvugwFSLy5iX4N7uQarG854nAzUnbD0ZCw=;
-	b=mqqTgxLUKgdX72vaOiO30wtjIjhLuHIo8I6F/WnJ2IcllsLJDiX4PqFOTS24PlBY42g/
-	 GkDbPw+64Zf7gYLwFq715oQRw6jwIsByGnaopolIvCAmfYjKdvJGDZSjydLa3iFUOK5jN
-	 DiKpYfoJlNBi6x6X09Y4SH3cri7rp0ug2GoohfRVAx0vsmI6fp7wzIzYyHIEMG0wZhNDC
-	 ruaoIFIUpfLJyjKnJN2nl3HWK6Lq/PDp34449VMPrmAe8dA/uDIL6jWwF7iVo9cTFXaN7
-	 keF0to5qZWvGUTRASgHhQNfRzge3WIpKYnCGWClMU7VoPHIWUPWCm4HdBOEYBrVoYGQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l+I3ZxKz;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4F1B606A31D;
-	Tue, 15 Dec 2026 19:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F1B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797379911;
+	b=ASW/DNd3fP21vvVk4RhsJkeoQ1x8TrsQWLKYtynoobTHZEhrJbG292GET4OenrweCbNf
+	 q5lYTw6DUtldEyRbVHc5OZNHTi34xumTvYAT7htu0qSOmYpaAZut02M7WpPNL+PYSSS4y
+	 Clg2o2RO6PPGqbuyAuvL0osUXayBRXJYaJjm1/h9kQpqEHbKX/S5YYPUtnmFcaY9VS9FP
+	 hdzxEhSw39vC3aCFcmmk2Sol+t9hE3gmIQdqbdKkGPlKT0+MgBUfOC4IakzDXwm0JKzBu
+	 s7aLIt09BimabBbo86CVzKqi5lsjJ5AEBNJzAMEMp75w0gWnAiAHNAIs4NP6UHzsOYA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379911;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=NwAi4CJMWdJOmFh7weuU4H6kEfYVFbwgo5DRrzI7SZ4=;
+	b=gINufyqny2tqwd58qD6gfkDLnpEf81cSoV3a7wXfq7BimIOTUcLH6/EjcX5uvenJ6Cfc
+	 Z3uRZGViU7kTKSjJDIHBxHp74qlf/CLBeNEZARh0CfTQN50XPUT7tNmkb1+7Ywza7iuLW
+	 Bc1I20dGgtYWdpzffLkX9EHAkLaJj63snzR/RcSTAel3/cIaqpMRDXiTHLqVQ0kHEw0Jg
+	 ge4sndYpH+iQgMNu0CbrFLHJdVKdsjBGSPrn8MJ6bOwfM43F1wZWYc3vwx+0tiGRlzaiV
+	 NU7nryR3+vAY8KN24tFzTY8MZ87DJPxZZEYlvwUbvfHTmfBG/U096NxAPxmjNrhlmSw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=M1W9m1Yw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45DEE606A31D;
+	Wed, 16 Dec 2026 00:11:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45DEE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l+I3ZxKz
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AF6A7143D;
-	Tue, 15 Dec 2026 11:52:33 -0800 (PST)
-Received: from arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D178C3F628;
-	Tue, 15 Dec 2026 11:52:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797364356; bh=3Jl0jCwswAUEBhg0oldabqbrPA9acdYLihtQ+s7YYhc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=l+I3ZxKzL1e/xBV5RaAV86ToWaYkk92OSKc8TAa+ne8z3PmPJhvPYdGBxqC02Eqoo
-	 zRcP1C18+7pL2qTwtmaTECY0NyCas5QgBsaMvMQ+QrcHgdVFsfRYPIYHL2HX6Gik4i
-	 +zDbw60oxTANwmJQvkczuXlTL4ZiJVQR1wZYZAT8=
-Date: Tue, 15 Dec 2026 20:52:22 +0100
-From: Beata Michalska <beata.michalska@arm.com>
-To: Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>
-Cc: rust-for-linux@vger.kernel.org, lossin@kernel.org, lyude@redhat.com,
-	ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
-	gary@garyguo.net, a.hindborg@kernel.org, aliceryhl@google.com,
-	tmgross@umich.edu, dakr@kernel.org, peterz@infradead.org,
-	mingo@redhat.com, will@kernel.org, longman@redhat.com,
-	felipe_life@live.com, daniel@sedlak.dev,
-	daniel.almeida@collabora.com, thomas.hellstrom@linux.intel.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v13 6/7] rust: ww_mutex: implement DynLockSet
-Message-ID: <ayGadm0kFde9rDvL@arm.com>
-References: <20261020153112.299745-1-work@onurozkan.dev>
- <20261020153112.299745-7-work@onurozkan.dev>
- <avTIMTuuFnxHhS74@arm.com>
- <20261112144158.278467-1-work@onurozkan.dev>
- <av7ur4dNCArFPTSY@arm.com>
- <20261211082319.61536-1-work@onurozkan.dev>
- <ayD8XE3adUO5G_4M@arm.com>
- <20261215084734.96629-1-work@onurozkan.dev>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=M1W9m1Yw
+ARC-Seal: i=1; a=rsa-sha256; t=1797379884; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=ZLd739M8JBm/9KUESD+CCBq7M/4rsvguwVEa37mgIkzTJEq2CS3Mmv+Z0XQE3ek6DT/cdMD6ecDVJbj9GZbdGZjlMjj/ms56Io4Lz+7w3WTIxmYlEh3NzDkbnf9Xqke5ul7A0zTJwS6z/7MM6FTcB4HCSNiRRvBXOzEuJhCeR5w=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797379884; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=NwAi4CJMWdJOmFh7weuU4H6kEfYVFbwgo5DRrzI7SZ4=; 
+	b=Q48lsJH6j8ug0/hnFf3TN/Oi788mdlzhtfx+y+LnVR4oLMQu3qaCMWLBYiTQZVgNZZmASSkeT4toLwYFRkyZGpUzayvTY4OKRK+dGmg2Lh5sGIv0oQmtHlm85HAPwi0r1S/Xsh/HsUYSSAH6iJSXmI1HMQreEcdzxtgfKE69CG4=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
+	dmarc=pass header.from=<deborah.brouwer@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=M1W9m1Yw062b6Vnmb5S40+F7AcNTmCPny6p3jk9Lxne5KOdtF1fWXF3YoRPgpZjjnXC/hAkx+dj11UMFRJ9SZNO12thdGlAOtbaTdeA+b+uBTCEPoz/HcDwJQZ0sMYtzvOE0Xluu8tqhYjSagqJ3prV2OH4wlS9OWy/MNOPnqnQ=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=NwAi4CJMWdJOmFh7weuU4H6kEfYVFbwgo5DRrzI7SZ4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797379883481305.7053297774904;
+	Tue, 15 Dec 2026 16:11:23 -0800 (PST)
+From: Deborah Brouwer <deborah.brouwer@collabora.com>
+Date: Tue, 15 Dec 2026 17:11:15 -0700
+Subject: [PATCH] drm/tyr: mark vm unusable for pgtable failures
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -72,266 +59,225 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215084734.96629-1-work@onurozkan.dev>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-b4-mark_unusable-v1-1-703dc8bc8c6b@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02OwQrCMBBEf6Xs2cAmrbHpr0iRbLrRoG01SYsi/
+ rtRL97mDbxhnpA4Bk7QVU+IvIYU5qmA3FTgTnY6sghDYVCotFRyK6gRo43nwzItydKFhUfrcFB
+ a1+igaNfIPty/k/v+x5FvS1nOvxLIJhZuHseQu8o20qDUg6dtScbUO4NkEIlVa8mwb1vSKBn+H
+ 3XV5w8WUeRHFGF2+ZKEl8geB0fe6m5toX+93jHUbofgAAAA
+X-Change-ID: 20261215-b4-mark_unusable-f0ac0d26630c
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Alvin Sun <alvin.sun@linux.dev>, 
+ Alvin Sun <sunke@kylinos.cn>, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8391;
+ i=deborah.brouwer@collabora.com; h=from:subject:message-id;
+ bh=12zUrxI5aDWB4kA2m0rK4LQHAtjrbWMj+jdtwaFEtAI=;
+ b=owGbwMvMwCVWuULzOU9c7WvG02pJDNmK1zU9bnCs3qNysDXmKHdqt+c9VYGj4WE2SnGSQWziM
+ z452Nl2lLIwiHExyIopspy1N+oRr3pvpDv/fzPMHFYmkCEMXJwCMJFj3IwM5xsmrq1kj99is2b3
+ 1Fv7tseo72R75LHtn7quJJejtjCHJyPDh2//GEI6X52f8j183tec1353P14wqni60tmy63k6c/s
+ HFgA=
+X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
+ fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
 
-On Tue, Dec 15, 2026 at 11:47:33AM +0300, Onur Özkan wrote:
-> On Tue, 15 Dec 2026 09:37:48 +0100
-> Beata Michalska <beata.michalska@arm.com> wrote:
-> 
-> > On Fri, Dec 11, 2026 at 11:23:17AM +0300, Onur Özkan wrote:
-> > > On Thu, 19 Nov 2026 13:42:23 +0100
-> > > Beata Michalska <beata.michalska@arm.com> wrote:
-> > > 
-> > > > Hi Onur,
-> > > > 
-> > > > Apologies for late reply, got wrapped up in other things.
-> > > > 
-> > > > On Thu, Nov 12, 2026 at 05:41:46PM +0300, Onur Özkan wrote:
-> > > > > On Wed, 11 Nov 2026 20:55:29 +0100
-> > > > > Beata Michalska <beata.michalska@arm.com> wrote:
-> > > > > 
-> > > > > > Hi Onur,
-> > > > > > 
-> > > > > > On Tue, Oct 20, 2026 at 06:29:42PM +0300, Onur Özkan wrote:
-> > > > > > > DynLockSet is a high-level and safe API built on top of ww_mutex
-> > > > > > > for dynamically discovered locks. It keeps acquired locks held,
-> > > > > > > handles repeated objects and provides access to their data.
-> > > > > > > 
-> > > > > > > When EDEADLK is hit it drops all held locks and waits for the
-> > > > > > > contended mutex. It then retries the given (by the user)
-> > > > > > > locking algorithm with that mutex held and the same acquire
-> > > > > > > context until it succeeds.
-> > > > > > > 
-> > > > > > > Signed-off-by: Onur Özkan <work@onurozkan.dev>
-> > > > > > > ---
-> > > > > > >  rust/kernel/sync/lock/ww_mutex.rs             |   4 +
-> > > > > > >  .../sync/lock/ww_mutex/acquire_ctx_backoff.rs | 138 ++++++-
-> > > > > > >  .../kernel/sync/lock/ww_mutex/dyn_lock_set.rs | 351 ++++++++++++++++++
-> > > > > > >  3 files changed, 489 insertions(+), 4 deletions(-)
-> > > > > > >  create mode 100644 rust/kernel/sync/lock/ww_mutex/dyn_lock_set.rs
-> > > > > > > 
-> > > > > > > diff --git a/rust/kernel/sync/lock/ww_mutex.rs b/rust/kernel/sync/lock/ww_mutex.rs
-> > > > > > > index 2249214959b1c..fea2603d1bd1f 100644
-> > > > > > > --- a/rust/kernel/sync/lock/ww_mutex.rs
-> > > > > > > +++ b/rust/kernel/sync/lock/ww_mutex.rs
-> > > > > > > @@ -7,6 +7,8 @@
-> > > > > > >  //! [`AcquireCtx`] to track ordering and ensure forward progress.
-> > > > > > >  //!
-> > > > > > >  //! [`ww_transaction`] provides automatic deadlock recovery for ordinary guards.
-> > > > > > > +//! Use [`DynLockSet::ww_transaction`] for dynamically discovered locks and
-> > > > > > > +//! separate acquisition and work callbacks.
-> > > > > > >  //!
-> > > > > > >  //! See srctree/Documentation/locking/ww-mutex-design.rst for more details.
-> > > > > > >  
-> > > > > > > @@ -28,10 +30,12 @@
-> > > > > > >      AcquireCtxBackoff, //
-> > > > > > >  };
-> > > > > > >  pub use class::Class;
-> > > > > > > +pub use dyn_lock_set::DynLockSet;
-> > > > > > >  
-> > > > > > >  mod acquire_ctx;
-> > > > > > >  mod acquire_ctx_backoff;
-> > > > > > >  mod class;
-> > > > > > > +mod dyn_lock_set;
-> > > > > > >  
-> > > > > > >  /// A wound-wait (ww) mutex that is powered with deadlock avoidance
-> > > > > 
-> > > > > [...]
-> > > > > 
-> > > > > > > +
-> > > > > > > +    /// Acquires a dynamic set, retrying on deadlock then runs `work` once.
-> > > > > > > +    ///
-> > > > > > > +    /// Each call releases existing locks and starts a new transaction. Retries keep
-> > > > > > > +    /// the same ticket. The set retains its allocation across retries and calls.
-> > > > > > > +    ///
-> > > > > > > +    /// `work` runs once after acquisition and must not acquire more locks. Its errors
-> > > > > > > +    /// are returned without retrying. All locks and pending backoff state are released
-> > > > > > > +    /// on return. The callbacks must not change the set's context or nest transactions
-> > > > > > > +    /// on that context.
-> > > > > > > +    ///
-> > > > > > > +    /// # Panics
-> > > > > > > +    ///
-> > > > > > > +    /// Panics if the context holds caller-owned locks outside this set at a transaction
-> > > > > > > +    /// boundary, including forgotten guards.
-> > > > > > > +    ///
-> > > > > > > +    /// # Examples
-> > > > > > > +    ///
-> > > > > > > +    /// ```
-> > > > > > > +    /// use kernel::{
-> > > > > > > +    ///     define_ww_class,
-> > > > > > > +    ///     prelude::*,
-> > > > > > > +    ///     sync::lock::ww_mutex::{
-> > > > > > > +    ///         AcquireCtx,
-> > > > > > > +    ///         AcquireCtxBackoff,
-> > > > > > > +    ///         DynLockSet,
-> > > > > > > +    ///         Mutex, //
-> > > > > > > +    ///     }, //
-> > > > > > > +    /// };
-> > > > > > > +    /// use pin_init::stack_pin_init;
-> > > > > > > +    ///
-> > > > > > > +    /// define_ww_class!(CLASS);
-> > > > > > > +    ///
-> > > > > > > +    /// stack_pin_init!(let first = Mutex::new(1, &CLASS));
-> > > > > > > +    /// stack_pin_init!(let second = Mutex::new(2, &CLASS));
-> > > > > > > +    ///
-> > > > > > > +    /// stack_pin_init!(let acquire_ctx = AcquireCtx::new(&CLASS));
-> > > > > > > +    /// let ctx = AcquireCtxBackoff::new(acquire_ctx.as_mut());
-> > > > > > > +    /// let mut set = DynLockSet::new(&ctx);
-> > > > > > > +    ///
-> > > > > > > +    /// set.ww_transaction(
-> > > > > > > +    ///     |set| {
-> > > > > > > +    ///         set.lock(&first)?;
-> > > > > > > +    ///
-> > > > > > > +    ///         if set.with_locked(&first, |value| *value > 0)? {
-> > > > > > > +    ///             set.lock(&second)?;
-> > > > > > > +    ///         }
-> > > > > > > +    ///
-> > > > > > > +    ///         Ok(())
-> > > > > > > +    ///     },
-> > > > > > > +    ///     |set| set.with_locked(&first, |value| *value += 1),
-> > > > > > > +    /// )?;
-> > > > > > > +    /// # Ok::<(), Error>(())
-> > > > > > > +    /// ```
-> > > > > > > +    pub fn ww_transaction<R>(
-> > > > > > > +        &mut self,
-> > > > > > > +        mut acquire: impl FnMut(&mut Self) -> Result,
-> > > > > > > +        work: impl FnOnce(&mut Self) -> Result<R>,
-> > > > > > > +    ) -> Result<R> {
-> > > > > > So I have been pondering a bit on that one, in a context of drm_exec and
-> > > > > > potentially having a Rust version of drm_gpuvm_exec_lock & co, and I'm having
-> > > > > > some doubts really. The `drm_exec` implementation, apart from locking and
-> > > > > > reserving fences, also plays with the `drm_gem_object` reference counting.
-> > > > > > The `drm_exec` pairs each tracked lock with a GEM reference and releases both
-> > > > > > during backoff or cleanup. Proposed implementation makes it rather cumbersome
-> > > > > > to drop the reference when unlocking the mutex on a rollback (or backoff in
-> > > > > > this series terminology). I assume that would require some sort of extension
-> > > > > > to the `DynLockSet` ? Or am I missing smth ?
-> > > > > > 
-> > > > > > ---
-> > > > > > BR
-> > > > > > Beata
-> > > > > 
-> > > > > Current API tracks the locks but leaves ownership of the objects to the caller
-> > > > > and, yes, we need some sort of extension on DynLockSet probably together with
-> > > > > AcqureCtx and its wrapper type.
-> > > > > 
-> > > > > Does current API limit your GPUVM use case? Could you share an example of the
-> > > > > flow you need? I would be happy to extend the API if that's needed.
-> > > > > 
-> > > > 
-> > > > So what I have been looking into, is locking selected BO's - which is where the
-> > > > `DynLockSet` comes into play. The tricky bit is when we need/should pair each
-> > > > lock taken with bumped reference count on the object itself, and drop that
-> > > > reference on releasing the lock. And as the first step is pretty
-> > > > straightforward, the second is the one that needs a bit of attention.
-> > > > That said, It has been suggested (credits for Gary) that we could simply
-> > > > bump the reference count before entering the retry loop, so we do not have to go
-> > > > back and forth on each retry.
-> > > > I still need to explore the viability of this approach but it looks like it is
-> > > > worth the shot.
-> > > > 
-> > > > ---
-> > > > BR
-> > > > Beata
-> > > 
-> > > Hi Beata,
-> > > 
-> > 
-> > Hi
-> > 
-> > Still in the prototyping phase, with progress largely governed by the
-> > availability of the rather finite resource that is time.
-> > 
-> > I'll share an update once there is something of technical substance to discuss.
-> > At this point, I don't anticipate needing any further changes to the ww_mutex
-> > implementation itself.
-> > 
-> > That said, one question has come up in the course of prototyping: is there
-> > a particular reason why DynLockSet does not support interruptible locking?
-> 
-> Earlier versions supported it, we decided to drop it because we didn't have a
-> usecase for it.
-> 
-> I would be happy to re-introduce it if you need that feature.
->
-I think that might be needed, after all.
-Bit surprised though that there was no usecase for that as, with dma_resv
-being the major user of ww_mutex, bunch of the drivers already rely on
-DRM_EXEC_INTERRUPTIBLE_WAIT.
-That said, I might have missed smth, in which case, I would gladly stand
-corrected.
+Currently the gpuvm_unique lock is released before a vm is marked as
+unusable due to map_bo_range() or unmap_range() returning an error.
+This could allow a race between threads with conflicting vm_bind
+commands.
 
+Furthermore, when a vm is marked as unusable, it is marked
+indiscriminately for all errors, even errors that are unrelated to
+the page table or the state of the vm.
 
---
-BR
-Beata
+Solve both of these issues by calling mark_unusable() within the
+existing mark_failed() function. Since mark_failed() is called while
+holding the gpuvm_unique lock, the race is eliminated. Since we no
+longer call mark_unusable for all VM_BIND errors, unrelated
+errors will no longer cause the vm to become unusable.
 
-> - Onur
-> 
-> > 
-> > ---
-> > Best Regards
-> > Beata
-> > > Is there any update regarding to the ww_mutex usage on GPUVM work?
-> > > 
-> > > - Onur
-> > > 
-> > > > > Thanks,
-> > > > > Onur
-> > > > > 
-> > > > > > 
-> > > > > > > +        let ctx = self.ctx;
-> > > > > > > +        self.clear();
-> > > > > > > +        ctx.restart();
-> > > > > > > +
-> > > > > > > +        let result = retry(ctx, || {
-> > > > > > > +            if let Some(guard) = self.ctx.take_contended_guard() {
-> > > > > > > +                self.add_guard(guard)?;
-> > > > > > > +            }
-> > > > > > > +
-> > > > > > > +            let result = acquire(self);
-> > > > > > > +            if result.is_err() {
-> > > > > > > +                self.clear();
-> > > > > > > +            }
-> > > > > > > +
-> > > > > > > +            result
-> > > > > > > +        });
-> > > > > > > +
-> > > > > > > +        let result = result.and_then(|()| work(self));
-> > > > > > > +
-> > > > > > > +        self.clear();
-> > > > > > > +        ctx.clear_backoff();
-> > > > > > > +        ctx.assert_no_locks_held();
-> > > > > > > +
-> > > > > > > +        result
-> > > > > > > +    }
-> > > > > > > +
-> > > > > 
-> > > > > [...]
-> > > > > 
-> > > > > > > +
-> > > > > > > +        assert_eq!(set.with_locked(&mutex, |v| *v), Err(EINVAL));
-> > > > > > > +
-> > > > > > > +        Ok(())
-> > > > > > > +    }
-> > > > > > > +
-> > > > > > > +    #[test]
-> > > > > > > +    fn test_class_mismatch() -> Result {
-> > > > > > > +        stack_pin_init!(let mutex = Mutex::new(5, &TEST_WOUND_WAIT_CLASS));
-> > > > > > > +        stack_pin_init!(let acquire_ctx = AcquireCtx::new(&TEST_WAIT_DIE_CLASS));
-> > > > > > > +        let ctx = AcquireCtxBackoff::new(acquire_ctx.as_mut());
-> > > > > > > +        let mut set = DynLockSet::new(&ctx);
-> > > > > > > +
-> > > > > > > +        assert_eq!(set.lock(&mutex), Err(EINVAL));
-> > > > > > > +        assert!(!mutex.is_locked());
-> > > > > > > +
-> > > > > > > +        Ok(())
-> > > > > > > +    }
-> > > > > > > +}
-> > > > > > > -- 
-> > > > > > > 2.51.2
-> > > > > > > 
-> > > > > > > 
+Link: https://sashiko.dev/#/patchset/20261215-tyr-ioctls-v8-0-d37cfdea70e6%40linux.dev?part=8
+Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+---
+This patch applies on top of v8 of Alvin Sun's VM and BO
+ioctl series[1] and addresses the VM failure handling issue
+identified by Sashiko[2].
+
+[1] https://lore.kernel.org/rust-for-linux/20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev/
+[2] https://sashiko.dev/#/patchset/20261215-tyr-ioctls-v8-0-d37cfdea70e6%40linux.dev?part=8
+---
+ drivers/gpu/drm/tyr/file.rs |  2 --
+ drivers/gpu/drm/tyr/vm.rs   | 33 ++++++++++++++++++---------------
+ 2 files changed, 18 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/gpu/drm/tyr/file.rs b/drivers/gpu/drm/tyr/file.rs
+index fc2e811e332a..6fcb96f43724 100644
+--- a/drivers/gpu/drm/tyr/file.rs
++++ b/drivers/gpu/drm/tyr/file.rs
+@@ -429,7 +429,6 @@ fn vm_bind_exec_op(vm: &Vm<'_, '_>, file: &TyrDrmFile, op: &VmBindOp) -> Result
+                 return Err(EINVAL);
+             }
+             vm.map_bo_range(&bo, op.bo_offset, op.size, op.va, map_flags)
+-                .inspect_err(|_| vm.mark_unusable())
+         }
+         Ok(VmBindOpType::Unmap) => {
+             // Unmap must not carry map-specific flags or BO references.
+@@ -444,7 +443,6 @@ fn vm_bind_exec_op(vm: &Vm<'_, '_>, file: &TyrDrmFile, op: &VmBindOp) -> Result
+                 return Err(EINVAL);
+             }
+             vm.unmap_range(op.va, op.size)
+-                .inspect_err(|_| vm.mark_unusable())
+         }
+         Err(_) => {
+             dev_dbg!(
+diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
+index b2f5c0ab5bf6..76b2a78b4978 100644
+--- a/drivers/gpu/drm/tyr/vm.rs
++++ b/drivers/gpu/drm/tyr/vm.rs
+@@ -376,6 +376,9 @@ enum PtOpType {
+ /// Memory Management Unit (MMU) state is properly managed and Translation
+ /// Lookaside Buffer (TLB) entries are flushed.
+ pub(crate) struct PtUpdateContext<'a, 'res> {
++    /// VM being updated.
++    vm: &'a Vm<'a, 'res>,
++
+     /// Device used for DMA-mapping GEM shmem SG tables.
+     dev: &'a Device<Bound>,
+ 
+@@ -405,7 +408,7 @@ impl<'a, 'res> PtUpdateContext<'a, 'res> {
+     /// The context will automatically flush the TLB and
+     /// complete the update when dropped.
+     fn new(
+-        dev: &'a Device<Bound>,
++        vm: &'a Vm<'a, 'res>,
+         pt: &'a IoPageTable<'res, ARM64LPAES1>,
+         mmu: &'a Mmu<'res>,
+         as_data: &'a VmAsData<'res>,
+@@ -416,7 +419,8 @@ fn new(
+         mmu.start_vm_update(as_data, &region)?;
+ 
+         Ok(Self {
+-            dev,
++            vm,
++            dev: vm.dev,
+             pt,
+             mmu,
+             as_data,
+@@ -491,8 +495,8 @@ pub(crate) struct GpuVmData<'a> {
+ 
+ impl<'a> GpuVmData<'a> {
+     /// Records the region potentially left out of sync with gpuvm
+-    /// after a failed page-table update.
+-    fn mark_failed(&mut self, region: &Range<u64>) {
++    /// after a failed page-table update and marks the VM unusable.
++    fn mark_failed(&mut self, context: &PtUpdateContext<'_, '_>, region: &Range<u64>) {
+         // Out of an abundance of caution, expand the affected region
+         // in case it was mapped as a block (i.e. a huge page).
+         let block = Alignment::new::<{ PT_MIN_BLOCK_SIZE }>();
+@@ -505,9 +509,8 @@ fn mark_failed(&mut self, region: &Range<u64>) {
+         } else {
+             span.start.min(region.start)..span.end.max(region.end)
+         };
+-        // TODO when vm bind is enabled:
+-        // 1) Turn the VM into a state where it can't be used.
+-        // 2) disable the hardware address space so that gpu can't access failed mapping
++        context.vm.mark_unusable();
++        // TODO: disable the hardware address space so that gpu can't access failed mapping
+     }
+ 
+     /// Unmaps `region` from the page table.
+@@ -526,7 +529,7 @@ fn unmap(&mut self, context: &PtUpdateContext<'_, '_>, region: Range<u64>) -> Re
+         self.unmap_in_sync(context, region.start..to_probe.start)
+             .and_then(|()| pt_unmap_mapped(context.dev, context.pt, to_probe.clone()))
+             .and_then(|()| self.unmap_in_sync(context, to_probe.end..region.end))
+-            .inspect_err(|_| self.mark_failed(&region))
++            .inspect_err(|_| self.mark_failed(context, &region))
+     }
+ 
+     /// Unmaps `region`, which lies outside `pt_out_of_sync` and so is fully mapped.
+@@ -535,7 +538,7 @@ fn unmap_in_sync(&mut self, context: &PtUpdateContext<'_, '_>, region: Range<u64
+             return Ok(());
+         }
+ 
+-        self.mark_failed(&region);
++        self.mark_failed(context, &region);
+         pt_unmap_mapped(context.dev, context.pt, region)
+     }
+ }
+@@ -734,7 +737,7 @@ fn exec_op<'b>(
+         match req.op_type {
+             VmOpType::Map(args) => {
+                 let mut pt_upd = PtUpdateContext::new(
+-                    self.dev,
++                    self,
+                     pt,
+                     self.mmu,
+                     &self.as_data,
+@@ -756,7 +759,7 @@ fn exec_op<'b>(
+             }
+             VmOpType::Unmap => {
+                 let mut pt_upd = PtUpdateContext::new(
+-                    self.dev,
++                    self,
+                     pt,
+                     self.mmu,
+                     &self.as_data,
+@@ -993,7 +996,7 @@ fn sm_step_map<'op>(
+                             start_iova..(start_iova + total_mapped),
+                         );
+                     }
+-                    self.mark_failed(&(start_iova..start_iova + op.length()));
++                    self.mark_failed(context, &(start_iova..start_iova + op.length()));
+                     return Err(e);
+                 }
+             };
+@@ -1007,7 +1010,7 @@ fn sm_step_map<'op>(
+ 
+             if total_mapped > 0 {
+                 if pt_unmap(context.dev, context.pt, start_iova..iova).is_err() {
+-                    self.mark_failed(&(start_iova..iova));
++                    self.mark_failed(context, &(start_iova..iova));
+                 }
+             }
+ 
+@@ -1132,7 +1135,7 @@ fn sm_step_remap<'op>(
+                 unmap_start - aligned_start,
+                 prot,
+             )
+-            .inspect_err(|_| self.mark_failed(&(region_start..region_end)))?;
++            .inspect_err(|_| self.mark_failed(context, &(region_start..region_end)))?;
+         }
+         if let Some(tail_paddr) = tail_paddr {
+             pt_map(
+@@ -1143,7 +1146,7 @@ fn sm_step_remap<'op>(
+                 aligned_end - unmap_end,
+                 prot,
+             )
+-            .inspect_err(|_| self.mark_failed(&(region_start..region_end)))?;
++            .inspect_err(|_| self.mark_failed(context, &(region_start..region_end)))?;
+         }
+ 
+         let (op_remapped, remap_ret) =
+
+---
+base-commit: a419016dfb5419993790b900be28ab9ef88b601e
+change-id: 20261215-b4-mark_unusable-f0ac0d26630c
+prerequisite-change-id: 20260901-tyr-ioctls-f10ef0dcbfa6:v8
+prerequisite-patch-id: 0216a8c640500ee20fed23d1e2d5fcd3d43b6651
+prerequisite-patch-id: 03cd46d569f47f4e2c36d853b184b23424eb9a2f
+prerequisite-patch-id: cd74805a71b0f1422a518e20c9201924700413f0
+prerequisite-patch-id: 14cfec4dce942eb954acae20dabf65f4885e4038
+prerequisite-patch-id: 172d7c6581cdd9b172d67b663d88f8a947586921
+prerequisite-patch-id: 2de2e573b3e959b1bbbbe1030eeb83d4144ff7ff
+prerequisite-patch-id: 2ce7d32e0d4cc1c656c349701c08d66fb1851a00
+prerequisite-patch-id: ce77bb3df5044a5766f2919d5e9e895ba1152f66
+prerequisite-patch-id: 277c4874d45795a3d348979e8bbfe6816a87e36d
+
+Best regards,
+-- 
+Deborah Brouwer <deborah.brouwer@collabora.com>
+
