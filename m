@@ -1,68 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417976;
-	b=GM/8DZsvtvAKtY5QJsRph/0mOcL7cT305jrypsE6eXw9fmK1r4sx8nb+nT2kos+qO1pV
-	 ijZHgDvDjo5+Jy/iBe8OJ9mDfh/pIEDanGjBE79iLA3DC1mo3X8Su0mCowDRnHRYpfI3S
-	 oh+h+LCHBZsnbXf2MRwh2BMo+VLK5bAEjpBvrDgn6t9rahIv2xTSBeRV4XY4jrAT83Vbl
-	 aaLOVOhZUJg7B32p2z4ACnHYbBpKE0g+ZiPdWn8mBcNE1+nHdasA7SK9/yDE2WyL8rk2P
-	 YLIPtOVgQ0jH7Bs+t9AouXOzB127xZIugGPUQ1WJxTqbCtCzmXrJxkMrkIGfMvJdJYw==
+	t=1797418474;
+	b=fUr3dHAdcJzUN2AidM/n1VqNGURqn67gI2sj91cSKll/ih0KeZR8Aj5NdbOfffkQ78Yq
+	 IULdDg9s8VYh/Zc2BtCi1ATqQIr6iG5ZguhlkD3W/Vhnwk7oE6W3f+la7jiMwCOq+LPRd
+	 9FEFbaKgX9yHlPK/n8VFrdfqNx8NC4VrEqWpfcx1wL+uiK/5tKDNqD8zS6N+2quIaNQlO
+	 XCNf40ZhbzUJvIzgXfgJ9j8iM0FeEKi9/TESCFzD2e8roFtuCWWlvG0xLq4NAvR2F9l0R
+	 zrpMRhjqkkHTOZLStorkk3tVL6nm07SVW0XNFFetsfCgPuSnRbg5jdMVRSYhE+0hRcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417976;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LC064u62a3Q5h4Y0Dsy6YsSaJcFl/EgW7kz8DmBLO3U=;
-	b=gl1JfMwGBPREwYOm9K4znod0h2cTu+GROY9qoqwEe2LsyPTb4PY8r5e29lhSY3zp5eBT
-	 K+Hz6izJxBZyPLae0V/e1q0odLzuda+N1ZjD1KBSYofsxs0T8liV3AelJd7ctf+5OfnO/
-	 I3P70i4rGzgNjN9jKgmyDU9Y/BFmf4uuKxXoIpGcQyYCQ9igx076sDLJO2mj8Mn0bxJKC
-	 SZ3JRlwq9IG4d6B/1UVx54lkRS6/bAa8x4AAXQklf54aAadKFQo4uQTFsxJXuUeMpdknh
-	 /zEsriKdeaFn08LrCyd3YaT4Ni+xd04rBLpV54itFaXwzKHT3OSnkbDeUy/WJUD0N6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418474;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=2OhUar2HG4gM2jsttsiC0ir8nmbvLqXEH7H77aXESNk=;
+	b=oAWQhQCN7ezFFI17opSiGfU12ZWLzYcL+KwbCtbfrxaB8jQhJNlqC66m8EjmJxvFi5Bo
+	 YJrhCayOLGUqLEx/WeJI5mRu2oL5QDAUG5DUJ71OW3d3nFzNjygQp7b7wzQt6dvKpX5qQ
+	 KVjL2lESa/1X1Le6qqPw89gCAWEm1iHjqcjljObtebpqpG4C9JW0FMLTEU6WSUM/YbW/F
+	 xXZW5WkfVRAghGTQ9MkH0svWt3OGrpYMU+D6gT3arv8Sn1nNwKjums6tCaiUjT3i+BggO
+	 twDc9qPzGElWENROlFirD4VnDOAyKK+8HwA3kjHAbOXYhYa8BntIwmnW01IsO7PkotQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=JrBDbhup;
-	arc=none smtp.remote-ip=140.207.15.114
-Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q05XGnKs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AB0606A321;
-	Wed, 16 Dec 2026 10:46:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4AB0606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3503A606A322
+	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 10:54:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=JrBDbhup
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797418080;
-	bh=LC064u62a3Q5h4Y0Dsy6YsSaJcFl/EgW7kz8DmBLO3U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=JrBDbhup57aQjmN2bptAah6cq0cCiemj2I7kqqfH2StEwetQ+SCWCVyRO18TWjGV0
-	 uNgKMa140TFmvSLM034+vXnHmBlx5QEPxsRXOuptTLiPXxw5ve8rwEq0uSuzMp3QCV
-	 tX8F0xX013uVJz171osOr0D/EaAUfFfL/gi8HcXIvGx/Ju7IuqaU37p/HTlLo9Lhht
-	 tW4ul68GdiNr+BsenrVM62I70rOmzwcybPvKKJebPfpcsxme4RMBGHXcqjezVmvN0N
-	 4kj/shQm32UzryFLziKPba6MhclezczQA7sj8p04gM0Tb7nqzcTmesOFyz0wgMT2V2
-	 Ot6c2lepgtFjg==
-Date: Wed, 16 Dec 2026 18:45:57 +0800
-From: Cunyuan Liu <cunyuan.liu@cixtech.com>
-To: Will Deacon <will@kernel.org>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com,
-	liviu.dudau@arm.com, robin.murphy@arm.com, joro@8bytes.org,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	gary.yang@cixtech.com, fugang.duan@cixtech.com,
-	daniel.almeida@collabora.com, aliceryhl@google.com,
-	p.zabel@pengutronix.de, daniel@fooishbar.org, akash.goel@arm.com,
-	karunika.choo@arm.com, lukas.zapolskas@arm.com,
-	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org, cix-kernel-upstream@cixtech.com,
-	robin.wang@cixtech.com
-Subject: Re: [PATCH v4 1/6] iommu/io-pgtable-arm: Support PBHA bits for
- AArch64 stage-1 PTEs
-Message-ID: <ayJr5cvD3BzQ_4cP@cix>
-References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
- <20261208094420.1363742-2-cunyuan.liu@cixtech.com>
- <ayAUI5iDhXGD_vRi@willie-the-truck>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q05XGnKs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2571F01566;
+	Wed, 16 Dec 2026 10:54:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797418474;
+	bh=2OhUar2HG4gM2jsttsiC0ir8nmbvLqXEH7H77aXESNk=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=Q05XGnKsGis8RTCO+hGufkgXpbzX3OAnY73VxoP985ANH0xjotLhYB6ON7CMgVWbb
+	 AjUSWvHXMy+p3vRybpJ4TengpgpdzevdgkBZF9kg7fvu6t7PVMA0+/DKA9+1Nekml+
+	 p7E/k1T/LMLNWfJEqq9WnE5v56L3kZn5eYmRupUji2dwMhYCmOtn1pzgasFaHoSsij
+	 BTDpOPKvBliRSJAwhr6DirJ6LnIAjhE97HbtrbMngbFPM1418zwy3mmk6tYYDhqNXf
+	 wZp0KYKQPzs6N0d3QxwGGM8xTcUv+eW1r/qS5Wj8sD2MiP6x8NVtp7jZphP/vPYfNp
+	 urWQ9LOER0uWQ==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 5191A198003A;
+	Wed, 16 Dec 2026 05:54:31 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 05:54:31 -0500
+X-ME-Sender: <xms:5G0ia04kmJ3G7r2WEzZQr76v4bhXQnf5yXyDQakejHX_qWSku4tTWA>
+    <xme:5G0iawtd3MGVmjcAQI-kbpEzV0Txqz-hrHQI2ZM97HnylKBgIWQU6QDB-q9pQI_pL
+    FD7GcpUI9b6MW45ttED6QwAP97IZZJBo2izYOufGXs4T1xUXPsrQwRV>
+X-ME-Proxy-Cause: dmFkZTELrpeymFlzRe19LfW39hyiGBYBpPSI3Q5sPvdMqCS6SxGxp86XjZ44Rd+GlpD5X3
+    SJG/mAFU/RndOF1oQHdDz3aFFhLSFSnrAJYPC8TGvKs9y3pyASRGGgAAMi9Avw+c9Dhsl7
+    8QsCuN7GCdaC6MD8DUY1yP8w7MccNYJyjcgvrT0pnvX/MV80gReX2oYbTCdHPPMEEKzb9f
+    r7k6AAOGrNVyEJLUX5mGdZe8fmWWxyWSaKkRoiecLwE/ZPnnUIVCMVl9Z+7+jcRrUoKcrq
+    IXgnmC0nE82yiIXMcIOcGEsx7f7oIwh/0NNTTYchQOAg6z4z1R8f4vo0fMrRfH8nyoxDaf
+    hSMwHU8+aIpQ/l52vIBVs6DysDxhMdApcTopunfMilHCCrg1V6wmZbyXVmvdXerdSGSGp2
+    sCZcV3q/455zbS0avBWNOT4vTwAq8cAvCtTKGXf9HxX7tuW1ctWSaqG4e9WbPqAo6E5w3q
+    HaYDqbdY2AezIUqFwoIxxnFwtrc89CRq3s2fNCfvcY+v+Fkul6jscdHrdh126GRsb7zeuP
+    6ZKbizSY8AlR0qBeDz8SElloVxzcb95dnl/RBmE17Wl1+oVZEbwzPdW4a1p2d86+CMwAmh
+    OY12iNIrsdm+DcGL2Y05OOzgrIRQUjESm9qCViynM35Do86fpNL76TWGDe+Q
+X-ME-Proxy: <xmx:520iaw38jOFf_8vXtW7gG1EpqcBa4bJ6R41c19h-hhFZ6I0pg8mIZA>
+    <xmx:520ia6gj3nDrd3-1zDMtbKzi9xaFiUA2c63lG391h4TAnaPi96kg1A>
+    <xmx:520ia58jqcVTgFy9szCLdJnepB8Id7uuP3bFUIGdysDxrBwMTOkghA>
+    <xmx:520ia-J3QwsT51DYQJYtXHWT5s3Cu1oAyYfdyaXTHAH4rLITJSrKtg>
+    <xmx:520ia2yHqkonvKGpLbcs_HV1E23Lb5ARYnSLyhjmlNOQvvEm1ctzWhkl>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 592D1F80096; Wed, 16 Dec 2026 05:54:28 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -72,49 +77,85 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayAUI5iDhXGD_vRi@willie-the-truck>
+X-ThreadId: Ac1UoOj68LKR
+Date: Wed, 16 Dec 2026 11:54:08 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Miguel Ojeda" <miguel.ojeda.sandonis@gmail.com>
+Cc: rust-for-linux@vger.kernel.org, linux-efi@vger.kernel.org,
+ "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ "Benno Lossin" <lossin@kernel.org>,
+ "Andreas Hindborg" <a.hindborg@kernel.org>,
+ "Alice Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>,
+ "Danilo Krummrich" <dakr@kernel.org>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>,
+ "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Message-Id: <8fb35e11-9456-4d54-98df-dde4dfe48df5@app.fastmail.com>
+In-Reply-To: 
+ <CANiq72mwRwpeDMNjC4z+n9sUvEznJ15U0-cauTyUm_exjDVeXQ@mail.gmail.com>
+References: <20261123171042.62348-2-ardb@kernel.org>
+ <CANiq72mwRwpeDMNjC4z+n9sUvEznJ15U0-cauTyUm_exjDVeXQ@mail.gmail.com>
+Subject: Re: [PATCH] rust: Omit visibility pragma when calling bindgen
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-14 16:06:59 +0000, Will Deacon wrote:
-> On Tue, Dec 08, 2026 at 05:44:15PM +0800, Cunyuan Liu wrote:
-> > ARMv8.2 AArch64 stage-1 page table entries provide a 4-bit Page-Based
-> > Hardware Attributes (PBHA) field in bits [62:59].
-> > 
-> > Mali CSF GPUs (drm/panthor) use ARM_64_LPAE_S1 page tables and can use
-> > PBHA together with GPU SYSC_PBHA_OVERRIDE registers to control the
-> > system-level cache (SLC) policy per mapping. On SoCs such as CIX Sky1,
-> > display and other bus masters cannot access the SLC, so GPU mappings of
-> > imported dma-bufs need to bypass the SLC while keeping GPU L2 caching
-> > enabled. Clearing IOMMU_CACHE would also disable GPU L2 caching, so
-> > PBHA is needed to override only the SLC policy.
-> > 
-> > Add IO_PGTABLE_QUIRK_ARM_PBHA for ARM_64_LPAE_S1 (rejecting it on
-> > ARM_32_LPAE_S1) and define IO_PGTABLE_ARM_PBHA() and
-> > IO_PGTABLE_ARM_PBHA_MASK in <linux/io-pgtable.h>. Reject non-zero PBHA
-> > bits in arm_lpae_map_pages() when IO_PGTABLE_QUIRK_ARM_PBHA is not set.
-> > Keep these definitions in <linux/io-pgtable.h> instead of
-> > <linux/iommu.h> because PBHA is an ARM-specific page table attribute
-> > used directly by io-pgtable users.
-> > 
-> > Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
-> > ---
-> >  drivers/iommu/io-pgtable-arm.c | 21 ++++++++++++++++++++-
-> >  include/linux/io-pgtable.h     | 13 +++++++++++++
-> >  2 files changed, 33 insertions(+), 1 deletion(-)
-> 
-> We can't really support PBHA, as we don't have a clue what the bits end
-> up doing and, even if we did, it would be an SoC-specific property that
-> would need to be described somehow by firmware.
-> 
-> Will
 
-Hi Will,
+On Mon, 14 Dec 2026, at 14:26, Miguel Ojeda wrote:
+> On Mon, Nov 23, 2026 at 6:11=E2=80=AFPM Ard Biesheuvel <ardb@kernel.or=
+g> wrote:
+>>
+>> bindgen is used to create Rust FFI definitions from Linux kernel
+>> headers, so that Rust code can call into C code.
+>>
+>> bindgen is a generic tool that is typically used on C library headers=
+ in
+>> user space, where hidden ELF symbols are never part of the public
+>> library API, and therefore ignored.
+>>
+>> The situation in the kernel is different: hidden visibility is used w=
+hen
+>> using PIC codegen, to force the compiler to omit GOT slots for
+>> references to symbols with global linkage (and to allow the "i" inline
+>> asm constraint to be used with global objects).
+>>
+>> So withhold the #pragma when __BINDGEN__ is defined, so that bindgen
+>> does not disregard the kernel's hidden symbols.
+>>
+>> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+>
+> Applied to `rust-next` -- thanks everyone!
+>
+>     [ Ard writes:
+>
+>         This is not currently an issue, but it results
+>         in very confusing errors when you do hit it, so best to have i=
+t in.
+>
+>           - Miguel ]
+>
+> By the way, `bindgen` only seems to skip functions (for C), not all
+> symbols. Not sure if we want that behavior upstream or not. It is also
+> not clear if that omission was intended upstream, and I was about to
+> open an issue about it, but there is one:
+>
+>   https://github.com/rust-lang/rust-bindgen/issues/3405
+>
+> What do you think?=20
 
-Thanks for the review. I will drop the io-pgtable-arm PBHA patch in v5.
-Instead, I will disable system-level cache allocation for CIX Sky1 inside
-the panthor driver(by configuring the GPU SYSC_ALLOC registers to NEVER_ALLOC
-for cix,sky1-mali), and drop the iommu recipients from v5.
+That may be an oversight. Symbols with hidden visibility are omitted
+from the dynamic symbol table, and so the loader will throw an error
+if you would ever try to refer to such a symbol.
 
-Best regards,
-Cunyuan
+There is one nasty corner case, though: ELF symbol preemption requires
+that when a program defines a symbol with the same name as the one in
+the library's API, the program's version must supersede the library's
+version, and the library must update all its internal references.
+
+If Rust is supposed to support that, exposing hidden data symbols could
+subtly break, because the [Rust] program would expect the preemption
+behavior, whereas the library will always refer to its own internal copy.
+
+
+
