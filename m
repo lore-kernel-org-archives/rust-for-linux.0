@@ -1,45 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426939;
-	b=y3d8iGjr68SuEVUn1NweZLNyhSjqHxmEWW1bwFlazSY36xJt3MZX2qr1Xc8a47OiK5A/
-	 qNH2uyAsvK7c4zeAQdERVx4Fw5DD6f6zv+H0B6If3OBWxcYt57yfIvwUi5oEOupjVcjKm
-	 E3pe5NlMbXRHDV0Y56qvWTwDf87X5MKNkLgP+DjLj0PIO0fH6JRNNJcbqhE2+RBjIWK11
-	 RwoahcZa+7ZFL8wUcDxUsu/qKBwVjBUuW5Jkcmvv+dt5TlCH7vsmMMad5XbUUi3bU3cAR
-	 V0ChdWpC4H8g9AQuwDQt+9qjOk4ZMna3E5wlCfcSnw9CaTdAOw7XgU8vFronyNNP+zQ==
+	t=1797429192;
+	b=cZKjWmK6WYl3/7k8p9YNVCOdCnqgwTY/xXd6JG2Ccl52BRRsqkPSI1b8tJNCoTFzdnHk
+	 z0H305cv3o+5uCe4WnliJjPCfleaPEXOBAgDMJAOW9wxG6g2jA2Ha2WcKijXNuHqGI8NJ
+	 J67gztP1/zwxfTd3HuChWjwvqtO+oj6HanOHwj7lFohkzyrmV+S1R64OUgT8p67JQKJm6
+	 /523Z8L8ffoeCDdkN9LFxVOvQ1+OMb+TpLQrSiDorCCEqboSI4NAZ3W4AtCm57Oc/118J
+	 aIoyvMG5tVrEDbdjc2JowEs3ygqdNnsR5fcpsM3jLL/PPwXaJzzy8S76/rSk3k2AgIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426939;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=krytKkj/fh88CAYdL7g2Ew0VLqVaQZYIcuk/CfFRrgc=;
-	b=g63n/kKG53Grv3td4EJDUWFdfSHztRG66icYkDBtRtfpgzohdbx3euigUfrrZvmPGGns
-	 C9vSlh/VU2d7NWIIRZxC4jWCJMXA6SlOjIe7pWehHuCzjxAY4H3tgULAmkZ8C21n5r1ce
-	 xIiY5gqNIdgLTmgDGtw4OU2mNc0cf+qAfoNmbK02fuZTxJMu7hwJXgogUfCEEvwWUdtxz
-	 SHZKVTTRowfTjFLhZyUEXD0Om8hOGRZO/jb/0vbPONaAGute0FjruPpINONSxWDB9ykLB
-	 2rJGFJUfje/2znTC3lqizmGm3QQlT2q94tGb3eRiY2Qvh5M3WBeoaXH6GE8TFhN4QXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429192;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=r4GrW6xbJiwqa+xBUUDCyIcsiqMxMmdS2WAGfySaois=;
+	b=qxTJwHxl5gh3/TIlShVBM5f4qQdoQoVl8UADRFSHINgF0o2L8gwraDDRinjaKRfsXntA
+	 lery/KEb9YVQiq0koK3nLEkjx916FHFbilsor4TjidxYgPrRj6u8pl2rKQBsDTvw6WOOA
+	 5vc0WW90l0ihTTeh9YlcyEqSXSpTQy9YwUSf1Uxc57BxKu6OPPwhzu0U9TLXVDAmTwz7G
+	 XJ821U01oDChkBrMmqjId+ylNLfYof4BN54K5BFDGMGG2zA4L27LM25o02DIWJV+O03FO
+	 YrEYWxJkbrVdh9NnVrffMaodjL67lFKDyd7ry2sq3zwmGZctNsBtLIONjg9Tgwj7Pzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGMGh506;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDFF606A31D;
-	Wed, 16 Dec 2026 13:15:39 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QjqeyBwu;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 929A2606A324
+	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 13:53:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 929A2606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGMGh506
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 315D41F0156C;
-	Wed, 16 Dec 2026 13:15:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426939;
-	bh=krytKkj/fh88CAYdL7g2Ew0VLqVaQZYIcuk/CfFRrgc=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=PGMGh506Fpd2+MU1QyqO0xZ0xVkuTWaSZNTU/YFiXzTog1ScSZEKgRDkFDYkMjrSc
-	 lfddyeIMDM22ijS2OwDYYL1kpHmOUlacmDdHW7P1q4IvZVYs2vXtExLvLZ1pxgvccA
-	 d8kcJuh69qAzx3wZJGPn7c0I8tiICw8FlwAlkIlYFKxEh0K+BuToOZlbBfRNCz/dNk
-	 T7E/Zsp4WYNst68E+vDj3EpTlhyOWYcv3fmSn0WnW4mSQCrEs4hxW82RcHSBTi56pQ
-	 MFw4ZbMuZj+EwXTcO2jxiz1FudJLQItObxKw6DjNkn2ftfv586XndOFE7xXGm46Oqy
-	 gewQ+kOfz7k2A==
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QjqeyBwu
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5300B169C
+	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 05:53:08 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id C000D3FA21
+	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 05:53:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797429191; bh=IIzersbEzNd94Uv738S4hwlX/1GhYSnLrwGjQy8cepk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=QjqeyBwu4Yh1O+3NigUqgl7f6GliTs7MRIJ3e5+ouZOi6MV1Wn/yS2tPtc+2mn10H
+	 cfNHKud9qtulWOu1Ch4KeIgUdq1rv0NwhbzS2nYgfG0peimNsEYlVcV2/vk15lL6qx
+	 /+yVkprTfx85LtbdfEzM9MWW4WImPrhitcKKSArk=
+Date: Wed, 16 Dec 2026 13:52:48 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Cunyuan Liu <cunyuan.liu@cixtech.com>
+Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
+	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
+	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
+	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
+	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
+Subject: Re: [PATCH v5 1/5] drm/panthor: Add optional external reset support
+Message-ID: <ayKXsKwgLwrOk8U9@e142607>
+References: <20261216123226.1848422-1-cunyuan.liu@cixtech.com>
+ <20261216123226.1848422-2-cunyuan.liu@cixtech.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -49,117 +67,101 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 5/5] rust: workqueue: add ScopedWork for non-'static
- work items
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Tejun Heo <tj@kernel.org>, Lai Jiangshan <jiangshanlai@gmail.com>, 
- Danilo Krummrich <dakr@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- John Hubbard <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- driver-core@lists.linux.dev
-In-Reply-To: <20261215-rust-workqueue-v6-5-9143688862d7@google.com>
-References: <20261215-rust-workqueue-v6-0-9143688862d7@google.com>
- <20261215-rust-workqueue-v6-5-9143688862d7@google.com>
-Date: Wed, 16 Dec 2026 14:12:39 +0100
-Message-Id: <179742675993.1459736.14654694143874705708.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3310; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=tgshEindcpxPgVElPWQ8edvHioZ+ONxEU71qGHsc6ls=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrIo59q9vc7H7c1rLKHyucETuPitdKFyLp3pNtn
- S6MSgMFGfaJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayKOfQAKCRD6UCkIqsW9
- 0EQuD/0atJslPnKYie+xTT/Q3QPiZlbUENZPSmgYv4MYdEBsYZjqErDgdF3nt3QmzzOJRD5Yc2u
- xiktcQa/EjWOzos4X2G3m4eWrxcI1oBRNGj3EFfS3bs+LBBJ5qwrNPyM66GUzWK1icduW6l/PlE
- 7lNrQhZwG/cTTAhKY48zsyhzq+g7qFbsuryHz7cmXMzb+GFW1ffd4z2jC7Y/BLRTSpLXPctZHeG
- 6fDpiE//n+fM0psku3fbk6n7EINR9eYfxaaR/XVVlTGCJE7g9kubNYc9ViEKdKXuqT45yE871PM
- bnGB0qmEv2aPfIxaoy47nrrp0HIWWWPXl6ya1YIsagTFlTaFtKC1L9A4pW7dv6SZpzYE1WMytwL
- 63qM75kk9CMTOtmFbYKDkvRK4Z1nxG4U/lxiiSMm5mjzzdCYGgJ46RqpMF3uVX4mogfhqJqj//9
- 5T/nLcVZYEeaLmOgyuWWg9dc9Syayml8vidi9j6PwhKJa7/E5XT8ItovdcdBbQp8Oj1wkCj0GuH
- KisvG8rwMxH02TukSd32ogsQQEdRJMBAPIJnC0ttgf60ZaN1IA9HBsjcpk7ZdCQAeR9kW/37PVw
- WqgYFEOkmjJhTGefyJ70zufWWEcGYutT/q/HlcjT6Yu5BFWsnQjIjBbokUMq/9Fpxpl/j+Oav5G
- YSG4ejweGMedneQ==
-X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
- fpr=3108C10F46872E248D1FB221376EB100563EF7A7
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261216123226.1848422-2-cunyuan.liu@cixtech.com>
 
-> Add ScopedWork<T>, a work item wrapper whose destructor calls
-> cancel_work_sync(), allowing T to carry non-'static lifetimes. Ownership
-> of the data is not transferred to the workqueue; instead, the
-> synchronous cancellation on drop guarantees the work function is not
-> running when the data is freed.
+On Wed, Dec 16, 2026 at 08:32:22PM +0800, Cunyuan Liu wrote:
+> The GPU on CIX Sky1 needs an external reset before the driver accesses
+> the hardware. Without this reset, the GPU hardware cannot be accessed
+> correctly.
 > 
-> The ScopedWork<T> abstraction must ensure that the non-reentrance
-> conditions documented in Documentation/core-api/workqueue.rst are
-> upheld, so that it can rely on cancel_work_sync() waiting for the work
-> to finish. This is done by tying each ScopedWork to a single workqueue.
-> There are a few ways to achieve that:
+> Acquire an optional exclusive reset for all platforms and apply it after
+> enabling the clocks on resume. Platforms without a reset keep working
+> through the reset framework NULL handling.
 > 
-> 1. Refcount OwnedQueue and don't run its destructor until all
->    ScopedWork<T> instances are gone. Not used because we require
->    elsewhere that destroy_workqueue() waits for all work items.
-> 2. Store a &Queue inside the ScopedWork<T>, and use it in enqueue(). Not
->    used because it adds a lifetime parameter to Scopedwork<T>.
+> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
 
-Type Scopedwork -> ScopedWork.
-
-> 3. Refcount OwnedQueue and wait for refcount to hit zero in
->    destroy_workqueue(). Inferior to approach 2 because most
->    ScopedWork<T> use-cases will store both in the same struct, so if
->    this approach works (i.e. doesn't deadlock), then approach 2 also
->    works without C-side changes.
-> 4. Store a *const Queue inside the ScopedWork<T>, and check it on
->    enqueue(). Has the disadvantage that you can pass the wrong &Queue to
->    enqueue(), but used in this patch to avoid the lifetime parameter
->    from appraoch 2.
-
-Typo appraoch -> approach.
-
-Could you elaborate why a closure based approach like used in HrTimer
-`start_scoped` does not work here?
-
-> [ ... 257 lines skipped ... ]
-> +impl<T: ScopedWorkItem> ScopedWork<T> {
-> +    /// Creates a pin-initializer for a new scoped work item bound to `queue`.
-> +    ///
-> +    /// Use [`new_scoped_work!`] to automatically provide the lock class key.
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// The caller must ensure that the destructor of the initialized `ScopedWork<T>` runs
-
-The first half of this requirement ("before the memory it lives in is reused")
-is already guaranteed by the pinning drop guarantee: ScopedWork is !Unpin and
-can only be created through a PinInit, so its memory cannot be reused without
-the destructor running. The only thing the caller has to promise is that the
-value is not leaked while T borrows something.
-
-So for `T: 'static` the constructor has no safety requirement at all, which the
-SAFETY comment in the new_scoped_work!() example already hints at ("`MyWork` is
-`'static`"). Can we offer a safe constructor for that case, for example `fn
-new_static(...) where T: static`. Or a separate macro arm, so that drivers that
-embed a `ScopedWork` with owned data next to their OwnedQueue do not need an
-unsafe block. Then we can narrow this safety section to the leak requirement.
-
-> [ ... 121 lines skipped ... ]
-> +#[pinned_drop]
-> +impl<T: ScopedWorkItem> PinnedDrop for ScopedWork<T> {
-
-cancel_work_sync() may sleep, so a ScopedWork must not be dropped in
-atomic context, including when it is embedded in a structure that is
-dropped under a spinlock.
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
 
 Best regards,
-Andreas
+Liviu
+
+> ---
+>  drivers/gpu/drm/panthor/panthor_device.c | 11 +++++++++++
+>  drivers/gpu/drm/panthor/panthor_device.h |  5 +++++
+>  2 files changed, 16 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_device.c b/drivers/gpu/drm/panthor/panthor_device.c
+> index 9687c59de350..3ae0acf95af0 100644
+> --- a/drivers/gpu/drm/panthor/panthor_device.c
+> +++ b/drivers/gpu/drm/panthor/panthor_device.c
+> @@ -229,6 +229,11 @@ int panthor_device_init(struct panthor_device *ptdev)
+>  		return ret;
+>  	}
+>  
+> +	ptdev->reset_control = devm_reset_control_get_optional_exclusive(ptdev->base.dev, NULL);
+> +	if (IS_ERR(ptdev->reset_control))
+> +		return dev_err_probe(ptdev->base.dev, PTR_ERR(ptdev->reset_control),
+> +				     "Failed to get GPU reset\n");
+> +
+>  	ret = panthor_devfreq_init(ptdev);
+>  	if (ret)
+>  		return ret;
+> @@ -511,6 +516,10 @@ int panthor_device_resume(struct device *dev)
+>  	if (ret)
+>  		goto err_disable_stacks_clk;
+>  
+> +	ret = reset_control_reset(ptdev->reset_control);
+> +	if (ret)
+> +		goto err_disable_coregroup_clk;
+> +
+>  	panthor_devfreq_resume(ptdev);
+>  
+>  	if (panthor_device_is_initialized(ptdev) &&
+> @@ -553,6 +562,8 @@ int panthor_device_resume(struct device *dev)
+>  
+>  err_suspend_devfreq:
+>  	panthor_devfreq_suspend(ptdev);
+> +
+> +err_disable_coregroup_clk:
+>  	clk_disable_unprepare(ptdev->clks.coregroup);
+>  
+>  err_disable_stacks_clk:
+> diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/panthor/panthor_device.h
+> index 31f9341b5aed..562606be9093 100644
+> --- a/drivers/gpu/drm/panthor/panthor_device.h
+> +++ b/drivers/gpu/drm/panthor/panthor_device.h
+> @@ -21,6 +21,8 @@
+>  
+>  #include "panthor_device_io.h"
+>  
+> +struct reset_control;
+> +
+>  struct panthor_csf;
+>  struct panthor_csf_ctx;
+>  struct panthor_device;
+> @@ -169,6 +171,9 @@ struct panthor_device {
+>  	/** @soc_data: Optional SoC data. */
+>  	const struct panthor_soc_data *soc_data;
+>  
+> +	/** @reset_control: Optional external GPU reset. */
+> +	struct reset_control *reset_control;
+> +
+>  	/** @phys_addr: Physical address of the iomem region. */
+>  	phys_addr_t phys_addr;
+>  
+> -- 
+> 2.53.0
+> 
 
 -- 
-Andreas Hindborg <a.hindborg@kernel.org>
-
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
