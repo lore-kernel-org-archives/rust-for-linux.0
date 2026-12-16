@@ -1,45 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458286;
-	b=tQchYFG7hhfkw00JYziG6ILSFrRk1gamFpIam3yJC/daTRVrlS2qft1wK2VFri/sNey5
-	 acBU4OR9rpHFQFmzNhY7S6x7LyIgxhUk2GnknA0D56ZdESqb6mxha3MS6onPUHxAPsmAH
-	 Zc6buUKkrhPsi+AQwQgiau/Fa7xTZsj1qBC8VR9/6wV679EiZ/+lxM7uJ40s9Lbgj4GmW
-	 ecAIU8Z5FdNxFjujTSuzsdXRr8XjAm6VohYXHZGI0Ky+lI3W5Db7nCmcU6h2NEWhf9QvU
-	 IzWXU9UMApGZNrO8RPuYIERwirInOFZbrPYupKT9jsqfta2YrmmqWKkIS1OllAS407A==
+	t=1797462040;
+	b=iqYU93+VG8h2U0goKzKizVQI9N4TpGorIiF46KxQOARW3L9/7bjZa1NOuxFIuRrXDq+d
+	 IVRWze/VgDxuRvpCDhyWm1BINL8qHNISfuOgNL/F2RpdEeHO44YWWSVidw/Sv1FjSZEjB
+	 wSlThkFynAkrrL5VNXT2Wuh4vJqdQ2K61tRARTQXaW8YH6hahjBSsMLt7bwbaFtaxQ1Cl
+	 7aU9YannRVWzqcO6Jxm6oJ7kmClis7DulE/bl+d81U6/N4maF4c3vqn8uzLcUhlm7LWMG
+	 V/z+wFuSSb3PbcBFfvIFozdNVD5+SAzCU1qH17S2bb7YHiWIm3QNZCHdlg7Sv3nvTnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458286;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
-	 In-Reply-To;
-	bh=G6ML7KReew4GNj3qds+d+nBAGoaFNFrilWm7TA+bFTo=;
-	b=WtuEJs/L0eBYMQ8lC97+rSe01Te8Ix26tXLnxxvIES19MZiC10qSsHhHSaXkVyciDhc4
-	 a3XDm2T8L5WxbddocTAur6c2CuTTdskKa/HP/QaAW4e3skVbe7d+y8OZIKFIjoEBqcI0X
-	 zrCW5fAlTbtieJixp6WwgLLDopJtPMDmjwcZRwmTobgSjNDCml2cVCN5ML3Qr7RxGyfmm
-	 VNb0qfT/js7j/LqlJn5c/5zhdG/isOV+RLNz7gx+DhQoYWwIYgk+MRQbY/lIid20F2dEV
-	 yzTCpsY9PykEch8lgUdmDDsi8yTO0m5NFP7M2llmVCGR3aI5hOxs78XjlZEwZSbLh7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462040;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=gAgXYEg4Bz4JV4rKVCUaMFEdLvJ9VKs7MLEdbyzngjg=;
+	b=2ctcwErhQKA05682MHm9VMuvOkHXXXobLJZcwQ/ZiPMQA8OMSr+BsWS59b7SQyUYiB1a
+	 BeaCs3t/5T0lsK8xg6CTCoOXJoQI+8fSMYoKoUnoLq1awG6CVnCoRcEUlh7/EZTkklnuY
+	 FlQBAr13EwEUUZ/s5k1wNnwzrvGsUSVvhdtRf50ZwXG5iGAjP5nFy5wwhKiu4my5cIN7I
+	 RmWz0BqY0yN56z/N+dJL1iHbHInSvR1+RzQ7VCF/E7tb8iBQ/DndbKj96z4vaZ8F1bt/8
+	 wudOQzJys96rHLBkXn2RGz6D162xoTd4E+QxoJrl8Up9Ywo4EnrUYnLNN4RFjHYhoJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqY6K887;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A99606A31D;
-	Wed, 16 Dec 2026 21:58:05 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GSCEUknt;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6604606A321
+	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 23:00:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6604606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqY6K887
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2CA61F01562;
-	Wed, 16 Dec 2026 21:57:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797458285;
-	bh=G6ML7KReew4GNj3qds+d+nBAGoaFNFrilWm7TA+bFTo=;
-	h=Date:Cc:To:From:Subject:References:In-Reply-To;
-	b=mqY6K887hRhh6z8JFyUSi+HKteD/za6PJOyZMXoedkISQNQGQ0XAOc+ksK6YkpwrM
-	 1xopRLr1sPvBG/QajVzuxH733qjBN5a0LWNOBrLAiUZQ+SgWORiEMEw+eA47Gb2rR9
-	 6yWqJhvFm6hG4sk4ICpT/upOnWAj1wJ6I//1S7Pmh1ykwO8uO68e2qkisntOONNEog
-	 fnsFYz7kB3UBVgra7E4RYtBI2UYkdZmyDO/vOKcEYoJ1cCO/3sz6qJ4r/oGMLSw8qh
-	 kyyu6Hl0gfTgEHeuTRwaKKn1bLBpFhMd3lGVNri3PcEToZIqrNjYTSs3GkO9bStHD6
-	 hrjJ0wsqgRyRg==
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GSCEUknt
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 904871476
+	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 15:00:36 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 083013F628
+	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 15:00:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797462039; bh=/PFRdIh8cHnNh2o0baU3EhFjC4lt5f1xR0J9JiyUhKQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=GSCEUkntweWZ/NTblLQLa/wz3/4NKKRbipQonBKr4KwaEvjMd6ZbgEjGusxycHKN2
+	 tfcjMN/Feje6wK5zs3ETXH2ii2+T7e1pTYEsmbqSn8SiKjKiuwfl1d8siyueQMflY6
+	 b6Dp0VhO6AE32SJdX1u+ygglbe1N7fknnYoop2Ww=
+Date: Wed, 16 Dec 2026 23:00:22 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Laura Nao <laura.nao@collabora.com>
+Cc: akash.goel@arm.com, aliceryhl@google.com, boris.brezillon@collabora.com,
+	chris.diamand@arm.com, daniel.almeida@collabora.com,
+	dri-devel@lists.freedesktop.org, florent.tomasin@arm.com,
+	karunika.choo@arm.com, linux-kernel@vger.kernel.org,
+	lukas.zapolskas@arm.com, rust-for-linux@vger.kernel.org,
+	steven.price@arm.com
+Subject: Re: [RFC PATCH 5/5] drm/panthor: Add support for FW2.0
+Message-ID: <ayMYBmVjxaKoVVBN@e142607>
+References: <20261211173508.259296-6-liviu.dudau@arm.com>
+ <20261216154800.86568-1-laura.nao@collabora.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -48,57 +63,289 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 22:57:55 +0100
-Message-Id: <DNMHS49P9L1X.24FRKECZKP438@kernel.org>
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-To: "Simon Song" <xinmengs@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v7 7/8] rust: pci: add StandardBarIndex and
- Device::from_raw()
-References: <20261215012447.2730289-1-xinmengs@nvidia.com>
- <20261215012447.2730289-8-xinmengs@nvidia.com>
- <DNMGANF4EAH5.17YNEI1ZWS6F5@kernel.org>
-In-Reply-To: <DNMGANF4EAH5.17YNEI1ZWS6F5@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261216154800.86568-1-laura.nao@collabora.com>
 
-On Wed Dec 16, 2026 at 9:48 PM CET, Danilo Krummrich wrote:
-> On Tue Dec 15, 2026 at 2:24 AM CET, Simon Song wrote:
->> +    /// Returns the index as an integer.
->> +    #[inline]
->> +    pub const fn as_u32(self) -> u32 {
->
-> I'd rather name this into_raw(). Also, most PCI functions use int instead=
- of
-> unsigned int I think.
+On Wed, Dec 16, 2026 at 04:48:00PM +0100, Laura Nao wrote:
+> Hi Liviu,
 
-I was looking at C functions, but I think this is for use with Rust APIs. I=
-n
-this case I'd use keep it as-is, but rename it to into_u32().
+Hi Laura,
 
-I think an unconstrained bar index could also be a new type BarIndex, and t=
-hen
-we could add a corresponding From impl, but this could be a separate follow=
--up
-and doesn't need to be a prerequisite of the two remaining patches of this
-series.
+> 
+> On 12/11/26 18:35, Liviu Dudau wrote:
+> > ...
+> > diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
+> > index 1528488f7a669..a94e1bb254e79 100644
+> > --- a/drivers/gpu/drm/panthor/panthor_fw.c
+> > +++ b/drivers/gpu/drm/panthor/panthor_fw.c
+> > ...
+> > +/**
+> > + * panthor_fw_alloc_ctx_syncbuf() - Allocate a context-specific sync buffer.
+> > + * @ptdev: Device
+> > + * @vm: VM for which the sync buffer is allocated.
+> > + * @size: size of the buffer.
+> > + *
+> > + * Newer GPU firmware uses a pool of sync blocks from where sync objects
+> > + * can be allocated. The blocks are of fixed sizes: each new block is
+> > + * double the size of the previous block, with block zero being the
+> > + * size of the FW page size.
+> > + *
+> > + * We use the drm_mm code to allocate addresses for sync buffers.
+> > + *
+> > + * Return: A valid pointer in case of success, an ERR_PTR() otherwise.
+> > + */
+> > +struct panthor_kernel_bo *
+> > +panthor_fw_alloc_ctx_syncbuf(struct panthor_device *ptdev,
+> > +			     struct panthor_vm *vm,
+> > +			     size_t size)
+> > +{
+> > +	struct panthor_fw_context *ctx;
+> > +	struct panthor_vm *fw_vm = panthor_fw_vm(ptdev);
+> > +	u32 block_size = panthor_fw_page_size(ptdev);
+> > +	u8 fw_type = panthor_fw_get_type(ptdev);
+> > +	struct panthor_kernel_bo *kbo = NULL;
+> > +	u32 ctx_id = panthor_vm_ctxid(vm);
+> > +	struct panthor_kernel_bo *buf;
+> > +	int ret, idx;
+> > +
+> > +	if (fw_type == 1) {
+> > +		buf = panthor_kernel_bo_create(ptdev, vm, size,
+> > +					       DRM_PANTHOR_BO_NO_MMAP,
+> > +					       DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC |
+> > +					       DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED,
+> > +					       false, PANTHOR_VM_KERNEL_AUTO_VA,
+> > +					       "Group sync objects");
+> > +		if (IS_ERR(buf))
+> > +			return buf;
+> > +
+> > +		ret = panthor_kernel_bo_vmap(buf);
+> > +		if (ret) {
+> > +			panthor_kernel_bo_destroy(buf);
+> > +			return ERR_PTR(ret);
+> > +		}
+> > +
+> > +		memset(buf->kmap, 0, size);
+> > +
+> > +		return buf;
+> > +	} else if (fw_type != 2)
+> > +		return ERR_PTR(-EINVAL);
+> > +
+> > +	ctx = panthor_fw_get_ctx_iface(ptdev, ctx_id);
+> > +	if (!ctx)
+> > +		return ERR_PTR(-EINVAL);
+> > +
+> > +	buf = kzalloc_obj(*buf);
+> > +	if (!buf)
+> > +		return ERR_PTR(-ENOMEM);
+> > +
+> > +	/* generate an offset for the sync buffer */
+> > +	mutex_lock(&ctx->sync_buf_lock);
+> > +	ret = drm_mm_insert_node_in_range(&ctx->sync_mm, &buf->va_node, size, 0, 0,
+> > +					  0, SZ_4G, DRM_MM_INSERT_LOW);
+> > +	mutex_unlock(&ctx->sync_buf_lock);
+> > +
+> > +	if (ret) {
+> > +		kfree(buf);
+> > +		drm_err(&ptdev->base, "Failed to alloc %lu address space: %d", size, ret);
+> > +		return ERR_PTR(ret);
+> > +	}
+> > +
+> > +	/* find in which bucket of sync buffers this node belongs */
+> > +	idx = get_syncbuf_idx(buf->va_node.start, block_size);
+> > +	if (idx < 0) {
+> > +		ret = idx;
+> > +		goto err_syncbuf_idx;
+> > +	}
+> > +
+> > +	kbo = ctx->sync_buffers[idx];
+> > +
+> > +	if (!kbo) {
+> > +		u32 buf_size = (1 << idx) * block_size;
+> > +		struct panthor_gem_object *bo;
+> > +
+> > +		kbo = panthor_kernel_bo_create(ptdev, fw_vm, buf_size,
+> > +					       DRM_PANTHOR_BO_NO_MMAP,
+> > +					       DRM_PANTHOR_VM_BIND_OP_MAP_NOEXEC |
+> > +					       DRM_PANTHOR_VM_BIND_OP_MAP_UNCACHED,
+> > +					       false, PANTHOR_VM_KERNEL_AUTO_VA,
+> > +					       "VM sync buffers");
+> > +		if (IS_ERR(kbo)) {
+> > +			panthor_fw_free_ctx_syncbuf(ptdev, vm, buf);
+> > +			return ERR_CAST(kbo);
+> > +		}
+> > +
+> > +		ret = panthor_kernel_bo_vmap(kbo);
+> > +		if (ret) {
+> > +			panthor_kernel_bo_destroy(kbo);
+> > +			goto err_syncbuf_idx;
+> > +		}
+> > +
+> > +		memset(kbo->kmap, 0, buf_size);
+> > +		bo = to_panthor_bo(kbo->obj);
+> > +		dma_sync_sgtable_for_device(ptdev->base.dev, bo->dmap.sgt, DMA_TO_DEVICE);
+> > +		ctx->sync_buffers[idx] = kbo;
+> > +
+> > +		if (fw_type == 2) {
+> > +			/* Update FW2.0 about the new blocks */
+> > +			struct panthor_fw_ctx_input_iface *ctx_input = ctx->bo->kmap;
+> > +
+> > +			ctx_input->sync_buf_n[idx] = panthor_kernel_bo_gpuva(kbo);
+> > +			ctx_input->sync_blk_count += (1 << idx);
+> > +		}
+> > +	}
+> > +
+> > +	buf->kmap = kbo->kmap + (buf->va_node.start - ((1UL << idx) - 1) * block_size);
+> > +	return buf;
+> > +
+> > +err_syncbuf_idx:
+> > +	panthor_fw_free_ctx_syncbuf(ptdev, vm, buf);
+> > +	return ERR_PTR(ret);
+> > +}
+> > +
+> 
+> On FWv2, panthor_fw_alloc_ctx_syncbuf() reserves a va_node from         
+> ctx->sync_mm. That range is backed by context sync buffers created in   
+> the FW VM and cached in ctx->sync_buffers[idx] (nothing is mapped on the 
+> group's VM). However, panthor_queue_get_syncwait_obj()  still looks the 
+> address up in the group's VM (panthor_vm_get_bo_for_va(group->vm,...)) 
+> so it doesn't return a BO. As a consequence,
+> panthor_queue_eval_syncwait() returns -EINVAL. sync_upd_work() will     
+> print a warning but it will still unblock the queue.                    
+>                                                                         
+> Running panthor_group is probably not enough to trigger this, as        
+> group_submit doesn't block on a SYNC_WAIT.
 
-Thanks,
-Danilo
+You are right! During the development I've mostly focused on the kernel
+side where I've made sure that syncobjs are used correctly and missed
+the problem with the syncwait call. I guess I need to special case
+that one as well.
+
+I agree group_submit is not enough for testing, I'm adding a panthor_sync
+igt test as well for my development environment.
+
+>                                                                         
+> We probably need a way to look the address up in ctx->sync_buffers for  
+> FWv2, keeping the user VM lookup for ordinary user BOs.
+
+Yes, in FWv2 all sync objects are now in the firmware address space (well,
+they are offsets, but still).
+
+> 
+> > ...
+> > diff --git a/drivers/gpu/drm/panthor/panthor_sched.c b/drivers/gpu/drm/panthor/panthor_sched.c
+> > index aa32820f97819..0d7abf33efbdf 100644
+> > --- a/drivers/gpu/drm/panthor/panthor_sched.c
+> > +++ b/drivers/gpu/drm/panthor/panthor_sched.c
+> > ...
+> > @@ -1979,8 +2192,28 @@ group_unbind_locked(struct panthor_group *group)
+> >  	if (cancel_work(&group->tiler_oom_work))
+> >  		group_put(group);
+> >  
+> > -	for (u32 i = 0; i < group->queue_count; i++)
+> > +	for (u32 i = 0; i < group->queue_count; i++) {
+> > +		struct panthor_queue *queue = group->queues[i];
+> > +
+> > +		if (fw_type == 2) {
+> > +			queue->insert = queue->iface.input->insert;
+> > +			queue->extract = queue->iface.output->extract;
+> > +			queue->iface.input = NULL;
+> > +			queue->iface.output = NULL;
+> > +		}
+> >  		group->queues[i]->doorbell_id = -1;
+> > +	}
+> > +
+> > +	if (fw_type == 2) {
+> > +		panthor_kernel_bo_destroy(group->protm_suspend_hw_buf);
+> > +		group->protm_suspend_hw_buf = NULL;
+> > +		panthor_kernel_bo_destroy(group->suspend_hw_buf);
+> > +		group->suspend_hw_buf = NULL;
+> > +	}
+> > +	panthor_kernel_bo_destroy(group->protm_suspend_buf);
+> > +	group->protm_suspend_buf = NULL;
+> > +	panthor_kernel_bo_destroy(group->suspend_buf);
+> > +	group->suspend_buf = NULL;
+> 
+> suspend_buf/protm_suspend_buf are now created on group bind and 
+> destroyed on group unbind, regardless of the FW version. I wonder if we 
+> should keep the previous behavior for FWv1 (allocate at group creation, 
+> destroy on group release). Otherwise, when the group is suspended and 
+> unbound, the group's state saved in the buffer is destroyed and on 
+> resume the FW restores from a newly allocated buffer. Am I missing 
+> something?
+
+No, you're not missing much. TBH, I've moved the code there during development
+as it was easier to manage the CTX_INPUT allocations, but I think I can move
+it back to group creation/destruction.
+
+> 
+> > ...  
+> >  int panthor_sched_init(struct panthor_device *ptdev)
+> >  {
+> > -	struct panthor_fw_global_iface *glb_iface = panthor_fw_get_glb_iface(ptdev);
+> > -	struct panthor_fw_csg_iface *csg_iface = panthor_fw_get_csg_iface(ptdev, 0);
+> > -	struct panthor_fw_cs_iface *cs_iface = panthor_fw_get_cs_iface(ptdev, 0, 0);
+> >  	struct panthor_scheduler *sched;
+> >  	u32 gpu_as_count, num_groups;
+> >  	int prio, ret;
+> > @@ -4102,10 +4375,11 @@ int panthor_sched_init(struct panthor_device *ptdev)
+> >  	if (!sched)
+> >  		return -ENOMEM;
+> >  
+> > -	/* The highest bit in JOB_INT_* is reserved for globabl IRQs. That
+> > -	 * leaves 31 bits for CSG IRQs, hence the MAX_CSGS clamp here.
+> > +	/* For now we clamp the maximum number of groups to MAX_CSGS, even
+> > +	 * if the firmware supports more groups, to keep backwards
+> > +	 * compatibility with user space.
+> >  	 */
+> > -	num_groups = min_t(u32, MAX_CSGS, glb_iface->control->group_num);
+> > +	num_groups = min_t(u32, MAX_CSGS, panthor_fw_get_num_groups(ptdev));
+> >
+> 
+> Wrt scheduling on FWv2, I wonder whether we could simplify things a bit.
+> If I understand correctly, FWv2 can handle many more groups at a time 
+> than FWv1 so it doesn't require the same tick logic. The implementation
+> here still limits the scheduler to 16 CSG slots/31 CSG interfaces and 
+> keeps the tick. Given FWv2's higher limit, would it make sense to raise 
+> these limits and simply fail group creation when slots run out? and 
+> reintroduce the tick logic later if more groups are needed.
+> Groups could then stay bound to a CSG for their whole lifetime (programmed
+> on creation/freed on destruction), and submission would just be writing 
+> the ring buffer and ringing the doorbell.
+
+Yes, once the dust settles we should increase the limits (or, my preference,
+remove them and just fail when we can't allocate slots on FWv1). It was
+easier for me to test with user space that had baked-in limits I did not
+violate, that's why I've kept it for now.
+
+> 
+> Other parts would need adjusting (e.g. suspend/resume, AS ID limit) and 
+> I may be missing other constraints, but this could give a simpler 
+> implementation that delegates scheduling to the FW.
+
+AS ID is still limited to 8.
+
+> [...]  Would this be 
+> feasible as a simpler first iteration?
+
+I'm not sure what you're referring to here.
+
+Best regards,
+Liviu
+
+> 
+> Best,
+> 
+> Laura
+
+-- 
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
