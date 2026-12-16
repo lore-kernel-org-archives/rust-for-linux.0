@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410705;
-	b=HHVfbzgOqbaTReZHvH2lvbjQwG4lEa0XMjg1hXtUtwHzVGKfc8Y/58wEwNWR087fPzIk
-	 QM5Zm2FZp17Ss2bIft0il7UGkicLkIsZ0rzmd97XOPQ7qqhaGQpMfTpXdTnB7uy3Izj9Z
-	 Qwze3eEer80K5xDlQslJlRqPUfPI/IYfoG86X4b3k8a8UdAYCs+x2XuPE/O5Ab8tFeq0D
-	 VTVAgGPvp+RStqWm5JpAi/xwmM1/Qm+Ai2bT7R7wcZHAQf/Eg329gqpj++IVS6qDhKwcS
-	 32YP7mRmF1XfGzLDFJ6KcHbzfGAYu+XQ4P2uyBxfnRrPDdFIZ/D/1eKPdmYTlXj4OAA==
+	t=1797410711;
+	b=gE8n4iK/mQdeG8x1hBW4ZaxI9mhxL2cPLmjVGV0K2ubeQiGQT7NFDh8YXuu+UjYiYvQ2
+	 4vIN4nBTIgjYiLgPaxgHLzBDMvD8h/RoDpgd78EzhJt77WU2m62ZZ7dFF7XpyjJnb+K3k
+	 LZzowU4k1goNEQ1YlzmrSKwuchx82L66PgHaRGZGclbGWk/DVT0OyssxQGZSJk79YL63Z
+	 NQJPDM3qFZ2nxbTIXWyU/5XP+bV9oUMXARUCGA1hfrUzS0eWNQ8JQXJx6rfmqHzZ8epro
+	 XnsbGOgOZAZJnUlnl2EJOyfh6O0SRKHCPbgfBrmT56w7eUYPHxd7RBsDI4ro4ZE8oyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410711;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:Date:Subject:
 	 MIME-Version:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Developer-Signature:X-Developer-Key:X-Scanned-By:
 	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=i4EnGFEw8MzAZs9xi5LwFy8RccsMFtanCIKUSVE09FM=;
-	b=hfVjOnDGfsxZdSQ2BPPgyP4NpXmkNElqMMZzmajCbJzZvQHD04HH/27dxT/Nov29M2kB
-	 1Lf47hJwKJlmR0E9yuqkOo8/LiK3cMo7ZxMkeeYA+NoHRpX0BuFmiMfacCYVi8JYaL/Hq
-	 eAQsE5wWmkt8V992qjEkkYNyvJNJlSQ+f3dkWO6t51EGyTSuQ7FWfjRWcRD6xOYRRy8Hi
-	 yieB1Tp9q8vO78RuyT/q8ORvhLy2FH5LAkb4xzsZRteOmGFOYS4posevBYFojXqLoGSH/
-	 izPmXMIrpUKyxX9JkkvZprdDQAIPsCxllwI+66M5apNcYf/cak+ZhjSQ0xHdfrvgjeg==
+	bh=nK+6qvXB7HqXwUkrOPTPAefTnU7PtcqSK+6/mlDzHbY=;
+	b=WoJaLA+y2/3sdnHtPqLailtTjB60xYK1O0uxSBe4d9bznWxbsyIGjDHjzeZFMjytRWc4
+	 +a+3zRKwr4JRdobr0SR7hIuP1Hm4fBOh85k3k741DvtXF8zEDX/F5SySFhFLi+I9g9/h0
+	 70e4BpC4MkDoUNE+stnriKJONGE8AErYc3jc8f8oEFpOXvyv8zbyzBqIrFBJv/xPbk1VJ
+	 LKxerG6DnVwHnaiGL/EBQIwYabKGLTR/XCJkY8HMMEaPZgzbBzP+Rc4S6PjsAsh1TEp/i
+	 gVmh8HTpPOPHKHy2cSsgQGyFo6y3WVzlfpUB92bhc5iGz8ffZ/5Djs2jGq0d5cZuPUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fP5NFe4d;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RLaaO9zY;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9170606A327
-	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 08:45:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9170606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42ABC606A321
+	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 08:45:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42ABC606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fP5NFe4d
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RLaaO9zY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797410704;
+	s=mimecast20190719; t=1797410710;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=i4EnGFEw8MzAZs9xi5LwFy8RccsMFtanCIKUSVE09FM=;
-	b=fP5NFe4djH8b6Kk7g1cbFg6xEYvjZUnqkL7RTeSnKMo4y1nEf4lDJC+dh397GsiNrfRS3H
-	kRUVhrEgyuhkfW47m4wnypWCP3oCP0oQgeT/bOsFaESdE7YA2+TdJDfPwPNySOi7FTJOE3
-	d3LWHRoWx3J5pAClky57r55u1vYQtLI=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+	bh=nK+6qvXB7HqXwUkrOPTPAefTnU7PtcqSK+6/mlDzHbY=;
+	b=RLaaO9zYEjdVTAnn1SWy7VY3QEgTBfqCobeIxryFNYoMYbv+i/HbebKb0rWjecwBjxFiqG
+	MiAr7S4z+MJvXndChhEtcvDkuxSRb92+JvEfIJcK+Gp0p4RPzQowBF7yGZ1z79jc9YFks7
+	N0HAiXHCtfRIkxpdyUSEO2M21GpwKSo=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-651-afXQJ0uzMreh4kaDPO5WZA-1; Wed,
- 16 Dec 2026 08:44:59 +0000
-X-MC-Unique: afXQJ0uzMreh4kaDPO5WZA-1
-X-Mimecast-MFC-AGG-ID: afXQJ0uzMreh4kaDPO5WZA_1797410697
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-94-kZnyuVO7PSq0a1Uc3k9xNg-1; Wed,
+ 16 Dec 2026 08:45:06 +0000
+X-MC-Unique: kZnyuVO7PSq0a1Uc3k9xNg-1
+X-Mimecast-MFC-AGG-ID: kZnyuVO7PSq0a1Uc3k9xNg_1797410703
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C0C5B1956044;
-	Wed, 16 Dec 2026 08:44:56 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 171B11956094;
+	Wed, 16 Dec 2026 08:45:03 +0000 (UTC)
 Received: from aesteve-thinkpadp1gen8.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 22F6B180034F;
-	Wed, 16 Dec 2026 08:44:50 +0000 (UTC)
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2DAF318004F9;
+	Wed, 16 Dec 2026 08:44:56 +0000 (UTC)
 From: Albert Esteve <aesteve@redhat.com>
-Date: Wed, 16 Dec 2026 09:44:22 +0100
-Subject: [PATCH 4/7] rust: drm: add EDID abstraction
+Date: Wed, 16 Dec 2026 09:44:23 +0100
+Subject: [PATCH 5/7] rust: drm: add bridge consumer abstractions
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -74,7 +74,7 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <20261216-drm_bridge_bindings-v1-4-6d6239c260c0@redhat.com>
+Message-Id: <20261216-drm_bridge_bindings-v1-5-6d6239c260c0@redhat.com>
 References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
 In-Reply-To: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -94,179 +94,276 @@ Cc: rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  Albert Esteve <aesteve@redhat.com>, mripard@kernel.org, 
  luca.ceresoli@bootlin.com
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410662; l=6065;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410662; l=9818;
  i=aesteve@redhat.com; s=20260827; h=from:subject:message-id;
- bh=nUd8EtVgFbfLHGMIXrXkxzC2xWOSXTDsohVW3oFd4/Y=;
- b=rqE9giELd3xD+U580ptvHJjyukPIR2x/7kISdeLF/XmKnLzxmPt3gqNiQqyM0e78mvu8DOL+v
- 4T2n/8u6XaJDkI3zJrRaFviNIxt2CDwAopbzZrefS3RgODGeySLM46a
+ bh=6rKE9MC2wGCoBA53NlPt9UOgR22shEV2ycqXAbkUZC4=;
+ b=dPO9ZkN+y3XnKyGjmFEfDlhL7/+2s8ipNVBbq/P2MBxNsgmc5lqccN1MelBPPQhGhw6yDsxAi
+ tNjTiFts0HkBxjXAyfzBR20FxotbsKowEPpj1y4dCTUbznABPsu7HcW
 X-Developer-Key: i=aesteve@redhat.com; a=ed25519;
  pk=zI2RBeZgocwYm3AkJW4CtjoJnKoDZrfBl1xe5Ed6h+U=
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-X-Mimecast-MFC-PROC-ID: L1rPm2xCTBshT150zOvPYVktqcv9V8v3T4zmFCvvjpU_1797410697
+X-Mimecast-MFC-PROC-ID: x3s3c-3EiMvuXjkzPELduY_zNy3Z4EVsU1PekfFJpR4_1797410703
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 
-Add a Rust abstraction for `struct drm_edid`, the kernel's
-wrapper around an EDID data blob.
+Add a Rust abstraction for the DRM bridge subsystem, covering
+the consumer side of the bridge API.
 
-The `Edid` owns the underlying `struct drm_edid` and releases it
-via `drm_edid_free()` in `Drop`. Reading EDID data is supported
-over an I2C DDC adapter (`read_ddc()`), and through a custom
-transport implementing `EdidReadBlocks` trait (`read_custom()`).
-Additionally, `I2cAdapter::as_raw()` is made to `pub(create)` so
-it can be passed to the C side.
+`Bridge` wraps a reference-counted `struct drm_bridge` and
+implements `AlwaysRefCounted`. It exposes consumer-side
+operations (attaching the bridge to an encoder chain,
+filling connector modes, and reading EDID data and notifying
+hot plug detection status) and provides the `from_of_node()`
+associated method for looking up a registered bridge by
+device tree node.
 
-This abstraction is needed by the DRM bridge abstractions added
-in the following patches.
+`AttachFlags` wraps `enum drm_bridge_attach_flags` and allows
+combining the flags passed to `attach()`.
+
+Since `of_drm_find_and_get_bridge()` is a static inline stub
+when `CONFIG_OF` is disabled, add a C helper so that it is
+always callable from Rust bindings.
+
+Following patches will handle the producer side.
 
 Signed-off-by: Albert Esteve <aesteve@redhat.com>
 ---
- rust/bindings/bindings_helper.h |  1 +
- rust/kernel/drm/edid.rs         | 96 +++++++++++++++++++++++++++++++++++++++++
- rust/kernel/drm/mod.rs          |  1 +
- rust/kernel/i2c.rs              |  2 +-
- 4 files changed, 99 insertions(+), 1 deletion(-)
+ rust/bindings/bindings_helper.h |   1 +
+ rust/helpers/drm.c              |   8 ++
+ rust/kernel/drm/bridge.rs       | 176 ++++++++++++++++++++++++++++++++++++++++
+ rust/kernel/drm/mod.rs          |   1 +
+ 4 files changed, 186 insertions(+)
 
 diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
-index 82e0806059bc..6e3a3044b909 100644
+index 6e3a3044b909..0713927dc020 100644
 --- a/rust/bindings/bindings_helper.h
 +++ b/rust/bindings/bindings_helper.h
-@@ -33,6 +33,7 @@
+@@ -30,6 +30,7 @@
+ 
+ #include <linux/acpi.h>
+ #include <linux/gpu_buddy.h>
++#include <drm/drm_bridge.h>
  #include <drm/drm_connector.h>
  #include <drm/drm_device.h>
  #include <drm/drm_drv.h>
-+#include <drm/drm_edid.h>
- #include <drm/drm_encoder.h>
- #include <drm/drm_file.h>
+diff --git a/rust/helpers/drm.c b/rust/helpers/drm.c
+index 65f3f22b0e1d..470ec3b00122 100644
+--- a/rust/helpers/drm.c
++++ b/rust/helpers/drm.c
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ 
++#include <drm/drm_bridge.h>
  #include <drm/drm_gem.h>
-diff --git a/rust/kernel/drm/edid.rs b/rust/kernel/drm/edid.rs
+ #include <drm/drm_gem_shmem_helper.h>
+ #include <drm/drm_vma_manager.h>
+@@ -75,4 +76,11 @@ rust_helper_drm_gem_shmem_object_mmap(struct drm_gem_object *obj, struct vm_area
+ }
+ 
+ #endif /* CONFIG_DRM_GEM_SHMEM_HELPER */
++
++__rust_helper struct drm_bridge *
++rust_helper_of_drm_find_and_get_bridge(struct device_node *np)
++{
++	return of_drm_find_and_get_bridge(np);
++}
++
+ #endif /* CONFIG_DRM */
+diff --git a/rust/kernel/drm/bridge.rs b/rust/kernel/drm/bridge.rs
 new file mode 100644
-index 000000000000..d536f9d6a504
+index 000000000000..0cbf9492c30e
 --- /dev/null
-+++ b/rust/kernel/drm/edid.rs
-@@ -0,0 +1,96 @@
++++ b/rust/kernel/drm/bridge.rs
+@@ -0,0 +1,176 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
-+//! DRM EDID abstraction.
++//! DRM bridge abstractions.
 +//!
-+//! C header: [`include/drm/drm_edid.h`](srctree/include/drm/drm_edid.h)
++//! C header: [`include/drm/drm_bridge.h`](srctree/include/drm/drm_bridge.h)
 +
 +use crate::{
 +    bindings,
-+    drm::connector::Connector,
-+    error::Result,
-+    ffi::{c_int, c_uint, c_void},
-+    i2c,
++    drm::{
++        connector::{Connector, ConnectorStatus},
++        edid::Edid,
++        encoder::Encoder,
++    },
++    error::to_result,
++    of,
++    prelude::*,
++    sync::aref::{ARef, AlwaysRefCounted},
++    types::Opaque,
 +};
-+use core::ptr::NonNull;
++use core::ops::BitOr;
++use core::ptr::{null_mut, NonNull};
 +
-+/// Transport for reading EDID blocks, passed to [`Edid::read_custom`].
-+pub trait EdidReadBlocks {
-+    /// Reads `buf.len()` bytes from EDID `block` number `block` into `buf`.
-+    fn read_block(&mut self, buf: &mut [u8], block: u32) -> Result;
++/// Flags for [`Bridge::attach`].
++#[derive(Clone, Copy)]
++pub struct AttachFlags(bindings::drm_bridge_attach_flags);
++
++impl AttachFlags {
++    /// When this flag is set the bridge shall not create a drm_connector.
++    pub const NO_CONNECTOR: Self =
++        Self(bindings::drm_bridge_attach_flags_DRM_BRIDGE_ATTACH_NO_CONNECTOR);
 +}
 +
-+/// An EDID (`struct drm_edid`)
++impl BitOr for AttachFlags {
++    type Output = Self;
++
++    fn bitor(self, rhs: Self) -> Self::Output {
++        Self(self.0 | rhs.0)
++    }
++}
++
++/// A DRM bridge object.
++///
++/// Wraps `struct drm_bridge`. Instances are reference-counted via `drm_bridge_get()` and
++/// `drm_bridge_put()`; use `ARef<Bridge>` to hold an owned reference.
 +///
 +/// # Invariants
 +///
-+/// The inner pointer is always a valid, non-null pointer to an owned
-+/// `struct drm_edid`.
-+pub struct Edid(NonNull<bindings::drm_edid>);
++/// The inner pointer is always a valid, non-null pointer to a `struct drm_bridge` with a
++/// positive reference count.
++#[repr(transparent)]
++pub struct Bridge(Opaque<bindings::drm_bridge>);
 +
-+impl Edid {
-+    /// Creates an owned instance from a raw pointer returned by the C EDID
-+    /// API, taking over its ownership. Returns `None` if `ptr` is NULL.
-+    pub(crate) fn from_raw_owned(ptr: *const bindings::drm_edid) -> Option<Self> {
-+        NonNull::new(ptr.cast_mut()).map(Self)
++impl Bridge {
++    /// Creates a reference from a raw pointer.
++    ///
++    /// # Safety
++    ///
++    /// `ptr` must be a valid, non-null `struct drm_bridge` pointer that remains
++    /// valid for the lifetime `'a`.
++    pub unsafe fn from_raw<'a>(ptr: *mut bindings::drm_bridge) -> &'a Self {
++        // SAFETY: Caller guarantees `ptr` is valid and lives for `'a`.
++        unsafe { &*ptr.cast() }
 +    }
 +
-+    /// Read EDID using the given I2C adapter.
-+    ///
-+    /// The EDID may be overridden using debugfs override_edid or firmware EDID,
-+    /// in this priority order. Having either of them bypasses actual EDID reads.
-+    pub fn read_ddc(connector: &Connector, ddc: &i2c::I2cAdapter) -> Option<Self> {
-+        // SAFETY: `connector.as_raw()` and `ddc.as_raw()` are valid pointers
-+        // by their type invariants. On success, ownership of the returned
-+        // EDID is transferred to us; on failure, NULL is returned.
-+        let ptr = unsafe { bindings::drm_edid_read_ddc(connector.as_raw(), ddc.as_raw()) };
-+        Self::from_raw_owned(ptr)
++    /// Returns the raw pointer to the underlying `struct drm_bridge`.
++    pub fn as_raw(&self) -> *mut bindings::drm_bridge {
++        self.0.get()
 +    }
 +
-+    /// When the I2C adapter connected to the DDC bus is hidden behind a device that
-+    /// exposes a different interface to read EDID blocks this function can be used
-+    /// to get EDID data using a custom block read function.
++    /// Called by a kms driver to link the bridge to an encoder's chain. The `previous`
++    /// argument specifies the previous bridge in the chain. If `None`, the bridge is
++    /// linked directly at the encoder's output. Otherwise it is linked at the
++    /// previous bridge's output.
 +    ///
-+    /// As in the general case the DDC bus is accessible by the kernel at the I2C
-+    /// level, drivers must make all reasonable efforts to expose it as an I2C
-+    /// adapter instead of abusing this function.
++    /// If non-`None`, the previous bridge must already be attached by a call to this
++    /// function.
 +    ///
-+    /// The EDID may be overridden using debugfs override_edid or firmware EDID,
-+    /// in this priority order. Having either of them bypasses actual EDID reads.
-+    pub fn read_custom<R: EdidReadBlocks>(connector: &Connector, reader: &mut R) -> Option<Self> {
-+        // SAFETY: `reader` is valid for the duration of the call.
-+        // `drm_edid_read_custom()` invokes `read_block` synchronously and
-+        // does not retain the context. Ownership of the returned EDID is
-+        // transferred to us on success.
-+        let ptr = unsafe {
-+            bindings::drm_edid_read_custom(
-+                connector.as_raw(),
-+                Some(read_block_trampoline::<R>),
-+                reader as *mut R as *mut c_void,
++    /// The bridge to be attached must have been previously added to the global
++    /// bridge list with `drm_bridge_add()`.
++    pub fn attach(
++        &self,
++        encoder: &Encoder,
++        previous: Option<&Bridge>,
++        flags: AttachFlags,
++    ) -> Result {
++        // SAFETY: `encoder.as_raw()`, `self.as_raw()` and the `previous` bridge
++        // (if any) are valid pointers by their type invariants. On success,
++        // `drm_bridge_attach()` takes its own reference on the attached bridge.
++        to_result(unsafe {
++            bindings::drm_bridge_attach(
++                encoder.as_raw(),
++                self.as_raw(),
++                previous.map_or(null_mut(), |p| p.as_raw()),
++                flags.0,
 +            )
-+        };
-+        Self::from_raw_owned(ptr)
++        })
++    }
++
++    /// Fill all modes currently valid for the sink into the connector.
++    ///
++    /// If the bridge supports output modes retrieval, as reported by the
++    /// DRM_BRIDGE_OP_MODES bridge ops flag, call &drm_bridge_funcs.get_modes to
++    /// fill the connector with all valid modes and return the number of modes
++    /// added. Otherwise return 0.
++    pub fn get_modes(&self, connector: &Connector) -> Result<i32> {
++        // SAFETY: `self.as_raw()` and `connector.as_raw()` are valid pointers
++        // by their type invariants. The C function returns the number of modes
++        // added, or a negative errno on failure.
++        let ret = unsafe { bindings::drm_bridge_get_modes(self.as_raw(), connector.as_raw()) };
++        if ret < 0 {
++            Err(Error::from_errno(ret))
++        } else {
++            Ok(ret)
++        }
++    }
++
++    /// Notify the bridge of a hot plug detection status change.
++    ///
++    /// Call &drm_bridge_funcs.hpd_notify with the given status, and the
++    /// previously registered hot plug detection callback, if any. This function
++    /// is meant to be called by bridge drivers, in case of a change in the
++    /// output status, and should only be used in combination with
++    /// DRM_BRIDGE_OP_HPD.
++    pub fn hpd_notify(&self, status: ConnectorStatus) {
++        // SAFETY: `self.as_raw()` is a valid pointer by the type invariants,
++        // and `status` maps to a valid `enum drm_connector_status` value.
++        unsafe { bindings::drm_bridge_hpd_notify(self.as_raw(), status as _) }
++    }
++
++    /// Read the EDID data of the connected display.
++    ///
++    /// If the bridge supports output EDID retrieval, as reported by the
++    /// DRM_BRIDGE_OP_EDID bridge ops flag, call &drm_bridge_funcs.edid_read to
++    /// get the EDID and return it. Otherwise return `None`.
++    ///
++    /// Ownership of the returned EDID is transferred to the caller; it is
++    /// released when the returned [`Edid`] is dropped.
++    pub fn edid_read(&self, connector: &Connector) -> Option<Edid> {
++        // SAFETY: `self.as_raw()` and `connector.as_raw()` are valid pointers
++        // by their type invariants. Ownership of the returned EDID is
++        // transferred to us; the caller frees it via `drm_edid_free()`.
++        let ptr = unsafe { bindings::drm_bridge_edid_read(self.as_raw(), connector.as_raw()) };
++        Edid::from_raw_owned(ptr)
++    }
++
++    /// Look up a bridge by device tree node.
++    ///
++    /// Returns the bridge registered for `node` with its reference count
++    /// incremented, or `ENODEV` if no bridge is registered for the node.
++    pub fn from_of_node(node: &of::Node) -> Result<ARef<Self>> {
++        // SAFETY: `node.as_raw()` is a valid `struct device_node` pointer by
++        // the type invariants. The function returns NULL when no bridge is
++        // registered for the node, and a bridge with an incremented
++        // reference count otherwise.
++        let ptr = unsafe { bindings::of_drm_find_and_get_bridge(node.as_raw().cast_mut()) };
++        if ptr.is_null() {
++            return Err(ENODEV);
++        }
++        // SAFETY: `ptr` is non-null and we own the reference count taken by
++        // the lookup; the new `ARef` takes it over.
++        Ok(unsafe { ARef::from_raw(NonNull::new_unchecked(ptr.cast())) })
 +    }
 +}
 +
-+impl Drop for Edid {
-+    fn drop(&mut self) {
-+        // SAFETY: per the invariants, we own `self.0`.
-+        unsafe { bindings::drm_edid_free(self.0.as_ptr()) };
++// SAFETY: By the type invariants, this type is always refcounted.
++unsafe impl AlwaysRefCounted for Bridge {
++    fn inc_ref(&self) {
++        // SAFETY: The type invariant guarantees the pointer is valid.
++        unsafe { bindings::drm_bridge_get(self.as_raw()) };
 +    }
-+}
 +
-+unsafe extern "C" fn read_block_trampoline<R: EdidReadBlocks>(
-+    ctx: *mut c_void,
-+    buf: *mut u8,
-+    block: c_uint,
-+    len: usize,
-+) -> c_int {
-+    // SAFETY: `ctx` is the `&mut R` we passed in, valid for this synchronous
-+    // call; `buf` is writable for `len` bytes per the C contract.
-+    let reader = unsafe { &mut *(ctx as *mut R) };
-+    let slice = unsafe { core::slice::from_raw_parts_mut(buf, len) };
-+    match reader.read_block(slice, block) {
-+        Ok(()) => 0,
-+        Err(e) => e.to_errno(),
++    unsafe fn dec_ref(obj: NonNull<Self>) {
++        // SAFETY: The existence of `obj` guarantees the refcount is positive.
++        unsafe { bindings::drm_bridge_put(obj.cast().as_ptr()) };
 +    }
 +}
 diff --git a/rust/kernel/drm/mod.rs b/rust/kernel/drm/mod.rs
-index 67d97915740b..954ae3c932f1 100644
+index 954ae3c932f1..58da59824eef 100644
 --- a/rust/kernel/drm/mod.rs
 +++ b/rust/kernel/drm/mod.rs
-@@ -5,6 +5,7 @@
+@@ -2,6 +2,7 @@
+ 
+ //! DRM subsystem abstractions.
+ 
++pub mod bridge;
  pub mod connector;
  pub mod device;
  pub mod driver;
-+pub mod edid;
- pub mod encoder;
- pub mod file;
- pub mod gem;
-diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
-index b4ff25c830fc..84bbbf71cd5d 100644
---- a/rust/kernel/i2c.rs
-+++ b/rust/kernel/i2c.rs
-@@ -379,7 +379,7 @@ pub struct I2cAdapter<Ctx: device::DeviceContext = device::Normal>(
- );
- 
- impl<Ctx: device::DeviceContext> I2cAdapter<Ctx> {
--    fn as_raw(&self) -> *mut bindings::i2c_adapter {
-+    pub(crate) fn as_raw(&self) -> *mut bindings::i2c_adapter {
-         self.0.get()
-     }
- }
 
 -- 
 2.55.0
