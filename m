@@ -1,101 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454127;
-	b=s2qskp59B7om3L4E6oXhbfGTNyV7izz6Zh6FS3i6zl6WykAGmoCIA8AACkLYiHiUEh9s
-	 hCCM6BEVzX6vaRAYYgSROtE+wuxFvgienK4ZKS+Z87n9XTYLCh4DF0eDSL1vA6kNkeOhw
-	 7+yY7rUHW9VcaT/5YWCyw8+53co3oQh8P322DqskEQYpPIgx/eL+YGPe0DYgN1RAgB9Wm
-	 eTfg6NZqRq+RV7eMoF+TRMrP3MQz6KZ7imdcxtndo3Ui8XbMU8ERNIvbFfWZoPfo587Rh
-	 J29xHhGpT15w2lHQkpnxHOpmwipY/27eBpZ0jB1Opu7DFl74bZwR3xGdUO24LktsX3A==
+	t=1797455713;
+	b=4FtcG2bgojhP8Rc6Dxxs0AKONiOoudjqDqFPsjxRmx2JQgQx8Z8qN53vbyEHxXPQPeF1
+	 OIhmBy+gNKgSSdBOMvYtZKArwNs+CgzOXlikUulNZWnZ2EjHqz8b3OsBRPOXh39JA5wTN
+	 ERl1gKE9wGAcn/nKgiKgfpnW8UhBznMGJUnpV5uSgcroy/ZBaqpSYHhRfbHE7Cjff4j7W
+	 OV/A9xeuJ2eWR4oyuR8bAcAbSji22RFpeQ55YlHkZWoG4vxrdAR9RK/GzUCUdtVXUIHcd
+	 6wWp/lNfNh2AIF8NRebwO3ieM8krPQkQ4jWGfFhBUJB89NiNIYczCJPeoMGKa/U+SeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454127;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8lfmtfdftO3N87Ntoph46o3NZnDMJKc8H3NIHXU43FU=;
-	b=f6hR0egl1P18qe/9hljNN3y1TGOuuexiyijTv/S7dxO9DcL+LXP3cuw0grViUqsNrs9j
-	 TW4drR+mZzAL49JYDmgVBk+F981LdCFzQyFIo581VQyeuOv4wFjOpFT6IloTP4SK5cKY1
-	 AVRpU1jqzE1kgQuaiE7NZjaxa63VusUIqyJxL01Tn+h+OXQZH0PFPMR/KdpT9Ec/vI2cV
-	 y8z0Hoc+DUzhjL8iy7akTr31fEGHKInfPJZQ9qEojvq4ZtxlWVD08e9AOzMo0OUB05RZ1
-	 OlhYL2udkuax+0qsXcT0NYPmLcZXo0AXKtdSTFjNvnfD4ZH0v2gP+QUY73/j+GBRg9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455713;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=pyEoV16Jjzxvfmb4ckOQSH4h86Z2HZ56DBwLFHAjsHY=;
+	b=hzdpcd/0EU+wBbx+IAonYaaewYaxFsBmPfqKoH392/UujSQkhxNERI0PQ77p79wUxj+N
+	 W6bF0KrHYMLSUB2CS0uO8LTy4KCirNJVISuBJhqf/iTZf3enBKQUjnqQGRikGnOWVNYI9
+	 iQNn6EjJtJnBkTdYwisfkjHy24iB0T/nhsYeNALfNQkU9YOoCrjmAk5PzmhJpB1Z/HXJ9
+	 j1kCjZWGMYu+UBpqAHqE5tK3oV4d+H1Kvm6c8XO3afZYtAJJnLxYPT9HQwziYnsjIf2tG
+	 AWm0Z0izaGTPC6aDz1+UmX5eA8zvBlkETI1NxUdsMNEVYOFFpfDMhEFoeFSgrC5OSzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6WMBkoK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C0C606A33C;
-	Wed, 16 Dec 2026 20:48:47 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l+kQJqYn;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99452606A33F
+	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 21:15:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99452606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6WMBkoK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A929A1F00936;
-	Wed, 16 Dec 2026 20:48:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454127;
-	bh=8lfmtfdftO3N87Ntoph46o3NZnDMJKc8H3NIHXU43FU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B6WMBkoKedLDL3xBaOAhrDk/BT3xeeWlbrxB+uBWplEjCU52A7KefaqcoGdbDXc9F
-	 E/cg4ddjKubBuKLwDvlFh/igoZmkiUO3gk+UsMvWWM/Ry37UzKWNdyD730HS2EuAtG
-	 5h5DitG34DB1T4I/ZOB9Rv+t3ulioCUQ0eXwBmOAoG71HUScVZH3yTuK9TWE+QYU8l
-	 MTYRWZ9lk1L4EvEm5WPWBoeiTbjq9VDlKtE+QWCSZjGIWRL2dtuDTiaJjMImjpaCq/
-	 CuBY0gt3ZZVz9PeDaGVrWlktPjk8MlWl27uKmWYMWp3tKCkEWzEQtVi5+dUXhDyE3A
-	 rdCc0iCGzptHg==
-From: Danilo Krummrich <dakr@kernel.org>
-To: Simon Song <xinmengs@nvidia.com>
-Cc: dakr@kernel.org,
-	acourbot@nvidia.com,
-	kvm@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	nova-gpu@lists.linux.dev,
-	linux-pci@vger.kernel.org,
-	alex@shazbot.org,
-	jgg@nvidia.com,
-	yishaih@nvidia.com,
-	skolothumtho@nvidia.com,
-	kevin.tian@intel.com,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	ojeda@kernel.org,
-	alex.gaynor@gmail.com,
-	boqun.feng@gmail.com,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	aliceryhl@google.com,
-	tmgross@umich.edu,
-	jhubbard@nvidia.com,
-	ecourtney@nvidia.com,
-	cjia@nvidia.com,
-	smitra@nvidia.com,
-	kjaju@nvidia.com,
-	alkumar@nvidia.com,
-	ankita@nvidia.com,
-	aniketa@nvidia.com,
-	kwankhede@nvidia.com,
-	targupta@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	zhiwang@kernel.org,
-	zhiw@nvidia.com,
-	boqun@kernel.org,
-	daniel.almeida@collabora.com,
-	tamird@kernel.org,
-	work@onurozkan.dev,
-	jgg@ziepe.ca,
-	bhelgaas@google.com,
-	kwilczynski@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	peter@colberg.org,
-	"Liam R . Howlett" <liam@infradead.org>,
-	linux-mm@kvack.org,
-	Lorenzo Stoakes <ljs@kernel.org>
-Subject: Re: (subset) [PATCH v7 0/8] Rust VFIO PCI support
-Date: Wed, 16 Dec 2026 21:48:29 +0100
-Message-ID: <20261216204829.3478065-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215012447.2730289-1-xinmengs@nvidia.com>
-References: <20261215012447.2730289-1-xinmengs@nvidia.com>
-X-Patch-Reply: applied
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l+kQJqYn
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5B09B1476
+	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 13:15:09 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id CDEC33F632
+	for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 13:15:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797455712; bh=/Xana0WRe5uUFagIYHqi0g4XXiByjCvTim3p2qGJiCk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=l+kQJqYniWhmltOkA+OKHDHRjFKtEwbHGqLoKnP4/yg2PLzLkZc1QphOj6GzjrUs6
+	 bhZ6i2ZGvcQIwgNFZJkOROoiCS+TGgIOTgcPjjybeXdlGdfxG6DPfIbtmDXjcUwoyf
+	 rPSBNutjUYjWB+Ior0u2xi8vdTQJSy3wNXW2YCXA=
+Date: Wed, 16 Dec 2026 21:14:50 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Cunyuan Liu <cunyuan.liu@cixtech.com>
+Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
+	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
+	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
+	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
+	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
+Subject: Re: [PATCH v5 4/5] drm/panthor: Add CIX Sky1 compatible
+Message-ID: <ayL_Snv46D5WCqrz@e142607>
+References: <20261216123226.1848422-1-cunyuan.liu@cixtech.com>
+ <20261216123226.1848422-5-cunyuan.liu@cixtech.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -105,32 +67,67 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261216123226.1848422-5-cunyuan.liu@cixtech.com>
 
-On Mon, 14 Dec 2026 17:24:35 -0800, Simon Song wrote:
-> [PATCH v7 0/8] Rust VFIO PCI support
+On Wed, Dec 16, 2026 at 08:32:25PM +0800, Cunyuan Liu wrote:
+> Add a match entry and SoC data for the Mali GPU on CIX Sky1 using the
+> cix,sky1-mali compatible string.
+> 
+> Set devfreq_disabled because Sky1 SCMI firmware performance levels also
+> encode shader-core counts and are not mapped to Panthor OPPs yet.
+> 
+> Set sysc_alloc_disabled because devices on the Sky1 MMHUB bus cannot
+> access the system-level cache, so GPU accesses must not allocate into
+> the system-level cache while keeping GPU L2 caching.
+> 
+> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
 
-Applied, thanks!
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
 
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+Best regards,
+Liviu
 
-[1/8] rust: uaccess: support bounded forward buffer traversal
-      commit: 46e8a25b00d0
-[2/8] rust: vfio: add common VFIO device handling
-      commit: 69f9d34f1a01
-[3/8] rust: mm: add VmaRef::size() and VmaRef::pgoff()
-      commit: 2bc4d09e9618
-[4/8] rust: pci: add a conversion from pci_ers_result_t to ErsResult
-      commit: 812ce4039cda
-[5/8] rust: pci: add checks on the driver bound to a device
-      commit: 497d9fdd1111
-[6/8] rust: vfio: add PCI variant driver abstractions
-      commit: d7144d6ba5ce
+> ---
+>  drivers/gpu/drm/panthor/panthor_drv.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+> index 94320799d5d7..882a7ec51d94 100644
+> --- a/drivers/gpu/drm/panthor/panthor_drv.c
+> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
+> @@ -1877,6 +1877,11 @@ static struct attribute *panthor_attrs[] = {
+>  
+>  ATTRIBUTE_GROUPS(panthor);
+>  
+> +static const struct panthor_soc_data soc_data_cix_sky1 = {
+> +	.devfreq_disabled = true,
+> +	.sysc_alloc_disabled = true,
+> +};
+> +
+>  static const struct panthor_soc_data soc_data_mediatek_mt8196 = {
+>  	.asn_hash_enable = true,
+>  	.asn_hash = { 0xb, 0xe, 0x0, },
+> @@ -1887,6 +1892,7 @@ static const struct panthor_soc_data soc_data_gen5_am = {
+>  };
+>  
+>  static const struct of_device_id dt_match[] = {
+> +	{ .compatible = "cix,sky1-mali", .data = &soc_data_cix_sky1, },
+>  	{ .compatible = "mediatek,mt8196-mali", .data = &soc_data_mediatek_mt8196, },
+>  	{ .compatible = "rockchip,rk3588-mali" },
+>  	{ .compatible = "arm,mali-valhall-csf" },
+> -- 
+> 2.53.0
+> 
 
-The patches will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patches are in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
+-- 
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
