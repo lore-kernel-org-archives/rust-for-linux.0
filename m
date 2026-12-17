@@ -1,103 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495602;
-	b=JX0vriwSpC3V0b+vkch9fP3X3jkbunhOyiU5V576k4x891zJkkRGWS6Th+tIyXG26jPM
-	 M+D8HpPV8gPscrBATnZLXkWPSIgL0rjRBkO89G07U02X7EOFw/1sv8ZBUy6YuI2P6yrZz
-	 ok8oLX6eSulFz2e8Av8s6rH5sUejavfztm/ZDgS1YHSg05bbZdZ0gcQA0fkigWgcqdRDJ
-	 byGSMUc+w/qEc4nBfFryzBegdtWp9DrJ1sG/X4PDyFy7s9VRBRBSNv/2o9XUdF6QmQITH
-	 Q+kyqEH5cLQ3IA7tjlWRO3Tp7R2aibjqhaMVGNVu8+lX9002SI8CJpIwlxN6Cs63bDA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495602;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797495877;
+	b=K0LYFBdbjfZMCXuWZQMH7yBLSU1ZzamHuZ1sIogQJvkwhsAMkRfrS5DI1NK7NX4ziaK6
+	 6MPYWgSPUtBbDeayxT8eU6qubSWSiGODVYnMVnMXiXRs56CPGW/Jugey/mvLLglpdbetg
+	 L4DQMM6dURpoDzFLlUWRX1bhXVWogkqO6KUxKKd3aYyZ72bKrNkwibu9OsIhVUBf8VuSo
+	 ElJW2l2YmzwedmYGU9F/D5cH+Yvzd/jjaDhRuuUq/D8G090w+S+QEXCC1GZUlN0DYre0u
+	 5xNrPI75gLD0lPP8Hsn2k4QIygI5rmIYORTt43YBcOz5PuKU0ye3vmHLjFy+NIawPcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495877;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OITs4VlcGzGjgyJ2s+CZiUNVRGMLsuZPh94VRQjAPm4=;
-	b=LqsjeEbKkPYlXY/G6Rik64tw8m19m7JR2nNfYnUZO9b/4/rSsm6LowT/QyJqbpoqhFwq
-	 YdgtPy/yaS1i5cr82I/NDN70V+lyaSiJOLFaoKkB0j6fVMXIHPVQHZs4LArj5uk5tuFxE
-	 DqBgPpmAVdPiK/DJOUq0N/LjnXnlUNkSlj5STFTGQtg8ZKAlQ26IWZfNmzEFgTg6mr2wA
-	 5GB2gZc7lrhH4k4Fpo6oddFBRaFOKZ7WvGBHKpYN7uCBwQngfOBAxIIShup2t1qkb9LYK
-	 yG7lYCs4gSDFw+DuMCuBjrvT7JfRYO1cFF4U7/r5ff/7tUlWpkUdBgsr0VCpowFeIlw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=byvyccWtSroyGgseY4Jjb63LsInuo1pyHIFy9O9qDxc=;
+	b=nHbLgFem3AWpAGDsxE49TOI4eSCbsD1F2TggXjAUuwW9mNYiLJHUcSMrTwkGgu95ugLq
+	 r+gZz8QEARWp6ulZVSbLwssJU/24R7jOPgcmZNHyNRIzCWSS6sRupgoeu/t9kDLaOzbXx
+	 7+JwUxfH77G6O5p42HRmFn6M12N+u4FSq0hbvx5Y9e3RxlzaZAn659pGYePiPggKi0kt4
+	 niSzwvQY6CQts6u/wPu+P14txaXuuk5n+NmKTUi0S0vU1DNHYtrY4nTIIlUjxGS/LWkkq
+	 n5fafy8EUzp7ztMLnyNG+K2lZgsuYOLMjNeuifrMkL+ouqICebuSVhsBnRN8nQPwvgw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hFsztap7;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xANvnS+b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2923A606A329
-	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 08:20:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2923A606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64DE4606A683
+	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 08:24:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64DE4606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hFsztap7
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso3308495e9.1
-        for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 00:20:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xANvnS+b
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3adfe7a31dfso493511fa.3
+        for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 00:24:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797495874; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fhJq3C6D4H2Lh6pk+9mwirNMdYzdkeKmoCzgqghyEN7OUh/KCJ57UL6VxKKlwC7hPq
+         HoD4v1X5WS9OBC87O9ULE3BpvwnuiDrFlori/nbNK03Y9mZNkDZi1hSeOYhuokM8L2ns
+         fUrB3rjuba/ScqimaYnnQZTY7j5BBUG465LQcNgY07Rf48xh647P7DgWKgULXrExgsJA
+         VJzTYKBVnbdIaqTpVnQ2GNVmCPr6CSx04ZjxqiW6tVUcN/vm+eq6q/+xCSNnA1w2M17r
+         mp0tfQ/Ds6ZxuGtOfHMN11/b/kFKnja2UzIiWH01ZczpUKQkH0xrSm86OpqZ7cPRFVMH
+         dU8g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=byvyccWtSroyGgseY4Jjb63LsInuo1pyHIFy9O9qDxc=;
+        fh=crKSzBDC2rCG4ciR94SLnbzKnStUMNuraFuV8u0EeqY=;
+        b=fS4zAkIz/V6w/S0HcPpj07Gy+ossLvRHLJWFuSqaqMCy0Q8XAhxfcoWaeAIMJE2B7b
+         O5L/Hqdr/4zq+vQmAVeRsWm7YJeNCBvgjRNnUtIKgDmQkoo0NYb7Zu8pvvulaFxQD+Re
+         HO+2vrDula+CGD0oErc5Vtdgr9ZpP/aBxxQbVidpf5vrSaTcZLa/bX/9hnWmy9cxG6wI
+         mVgwXRnhYjqJg2tKJgpOMB7NyHbZxM3mM21M36AGHaZbmzpDMMu1Fd7SiwoVXc0qlTVV
+         eHC09qK64L1BLYbwULo4kfBjkJlRRKBm7O+2xEYI3+1G3nzM7v1viKIBUpexA8LfpNcZ
+         DhXA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797495600; x=1798100400; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OITs4VlcGzGjgyJ2s+CZiUNVRGMLsuZPh94VRQjAPm4=;
-        b=hFsztap7Mh7kTSghr2CYbzvXv+PVTrboTbiTx1M6TTRf36w6sQeGnrI6cYIOgNh/Jr
-         a/tpze4ZUS6ptXZ5OPq4TGEJajU2JX0znt2oczR0QcTzauKc9BEG/FA1EN7kfOlXWf8s
-         hikhOxLyUFT0vzaeUEXfg0tCKB67WfUo1nIU8wM3LQGorN87GovncMvqex2QpoKOpBY9
-         fXsTI2BSDphj3kTWgNcnODVf/3oUYhPTiV6zsHGjt09AmKAqAS9CCf0Q7MK8l8wNiUx5
-         A0xfcweQidDyqvv6VWE/6VfxHHTCrONbkXAV7QGvR0dyVxvvXO2iTYgEReCKC+whCoPP
-         Pbzg==
+        d=gmail.com; s=20260707; t=1797495874; x=1798100674; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=byvyccWtSroyGgseY4Jjb63LsInuo1pyHIFy9O9qDxc=;
+        b=xANvnS+b95jqf+lz0PrriQPA7aYnomEAKcyCpKN26y7pTOWAuLAh6UYujiWmQq7wld
+         waRJEF9O9Y9UgiEpAToQeS/UpcnV3sOye1RqpUBtq5UDTbdB5Ph3JunrtQHBkIavV11c
+         rYPoawH3fbaTPDBnwK3TBUktZc214GrX4RumNknUh+nz/1uCXsUTyT9ShAfX0Mn5kUKo
+         TyYmCnJ6do81pGebWvsjmv9bNZX/QaG1668oDbJTEG2jfA156be0i072BVaQCEerIyf5
+         7Yzs8wE11se64HOqpyqRKhPbrmqikSL+KeVdaZmFJ105w3Cqbte5v3f/vh6mc8oS9x00
+         FWwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797495600; x=1798100400;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OITs4VlcGzGjgyJ2s+CZiUNVRGMLsuZPh94VRQjAPm4=;
-        b=rNczRRGlNe3x1bEDlhQpBJz6hh2HVnKIRTcs0mff6w1njo6d8xmc5LZrZh5onC6vHP
-         njGfyM1YwHpaemV8oYS0w+Ptnb+LS0BLhkWRXT7clOs2QtnniKN0EGiY6s9vS3M2od3q
-         CHceky94YmNbghZmEkU9KYac79X1AdzwSY4Csk8BG9A4m1tQJQ1WUqcwn7W6oiFmMjQv
-         UqWEO+Z5VHFeMjZ3OhFz4QHMIwYIYjGE1/umkRSwI/9XDZAKnbY+k4RCJ35TiwwOGthm
-         yc9L/72pbsJQvVGxelka733ToHDR5FoLQk3f1z+MfktlC8F00Ds9RF6xrD81XfONhdtn
-         XkDA==
-X-Forwarded-Encrypted: i=1; AL+hErEAPcSBxtB04c2uuqcETQHe+ObeH0sXNboTKtbYp/cVNvu/57VqIiFLpDcyMO/abHb4OjilaSP15ij8Pgg7iA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1L6WywI3Hqlf9Xw3WdDZs6MASjADjVKx/lKTLstIfboeaz/wZ
-	reMXmrFKCwLuWjNv0tWm6rMBbbNGJMMKJiYo9IuwSN7BDddr3z6BkKGJ
-X-Gm-Gg: AZFdTZd4NpJyj3mzn6pBCk/YftpljOBsOOFSn13yMOQsBUA+FqWyNZnVw4JPEGC3Dze
-	I4xHOo/nfApKlZKIr0Af6Xn5yubh5YPJzETpbMVDW3xa0d7afgmuy2U5cDHDylBBIHcLhMParqS
-	mMegtmU/kfeDAyh/DDIxesUFBxjAizmbNOr/e2POqFzmbUt3E23Eb51Dn/rtZ3uXFfIRAgO8iNR
-	Le8vCa8pZ3tpShtG7iG4Q7WppNQ1lsqLPUdUvih9bk2DSVVC6uaEpkbsddpwVTxPVldf9nB+bvN
-	4yemgBd/pu453Wa/yR0Z1HcJPkUUwP5NqOGD7yHdkf1hAsFnYRzfcfPGMDLNUvER50Pp8R1urUd
-	IzFAJ2y6WOW24Cou0SVsAywWvXqUXkQEPOlTYT0DVNXBGSNzWoonM4OZ0WMSM9cPuFDGl0JbSUj
-	WXt6SN1rFhWY8D3ydMD2CWq4iXyQm+owatyW2hakMPZYsEK6o8I6Rx5pmZ+xO1v2L8SKd0gEQUX
-	eORqD7b7AKpYU87EMmJxkh2ypwIYT0wNIhlnKmA/kwh+jKwOswAhdMETOfVFqY74Cjkh8sXHSij
-	vZscK+6fbagSF5f8wINJqHAHoy+3iL2wcXDIX6H8wlWlcfgZK2dt8i8s8VBjWOWuhSA=
-X-Received: by 2002:a05:600c:350e:b0:4bd:96bb:ce59 with SMTP id 5b1f17b1804b1-4bd9e124c57mr17733075e9.26.1797495600286;
-        Thu, 17 Dec 2026 00:20:00 -0800 (PST)
-Received: from DESKTOP-7KDDCQ4 ([46.2.218.134])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec982a2dcbsm215897f8f.57.2026.12.17.00.19.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 00:19:59 -0800 (PST)
-From: Kerem KIRMACI <kerem300yt@gmail.com>
-To: Igor Korotin <igor.korotin@linux.dev>,
-	Miguel Ojeda <ojeda@kernel.org>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] rust: i2c: mark trivial I2cClient and Registration wrappers as inline
-Date: Thu, 17 Dec 2026 11:19:54 +0300
-Message-ID: <20261217081954.312274-1-kerem300yt@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.1
+        d=1e100.net; s=20260707; t=1797495874; x=1798100674;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=byvyccWtSroyGgseY4Jjb63LsInuo1pyHIFy9O9qDxc=;
+        b=HPj7NkzP3e8qSfxRzFOJaKWsjHMx31ptQONddEJcZTB3+OM+2c/QqS049NklesIzJi
+         WUpzuLWXG++6dALOKvvZ+abtUkuTvLWOvbpUSIA1tRSoi4Y+ftzAUbYVzmBpHLZIRNx/
+         pxui8qgQLXK8EJWjIpIt6n6Ic7IzfJBm2C5c75kwyxQbTBlZs5jXIBOZK4nJFR+xAiOo
+         ewQX93QgoJ305iHs9DxsEs3KhQyi1RDfd6oERlQnv20oVpek/4WxuOI5YBf/0hhndomd
+         oEzXCWm2nttiRf1h2IzRnizd/sKFCqq/oM+5Sz2P/DPCWmsQVsGrXl+U1xQrlHhY+4os
+         79ow==
+X-Forwarded-Encrypted: i=1; AL+hErFx65K7ywuPOgnxaVJUY6d7pYEwfgUGbrimzvG0/WhPz+1UgTUxs0fcCCfeRSQfE18T38cPk+BC15X1yo4spw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG97yVOZOWCefLmbYnbrZNUKnMPBq4ogIgWPaLfKYBdkPVTFhUX
+	3JiP3B/toLtoy4iQgosk9R6dGW4VatAPaZ7jnS8Pb5jQ/uikxt7XD1vmHvkJ6Ro8yf/z2ZFESoJ
+	US/Ryw7VyddYCAxpJRGCoIHkCt7QFLLY=
+X-Gm-Gg: AZFdTZexSPTOVUDAgFfx9oFIE+rrAX/eKC+KQR+/pOzYMRzdz1BDclFgL8wawy6HISj
+	nZWyfsqxVZKMtEoceP4RC+ezI6v2uFAonHe4aoUKvZ4S4gzkwSyXb/JwD+E+3HEt9/T8OEpzfBy
+	OmjUAKcv6T+5DbIZjjAVomG5dw7Ncc23h+8MFsW0l+ZTq71pqlbIWuMm7u8PytM/jMrPVXXdg1s
+	L4qNNR8CZrEOLx+jfW9BZnfmmMn1gCW3flOX47/7xwMnno4do/yBfateXplPRuN7RIt02czcaEM
+	mnwZdgrpXNxea49wXMo2blkdclP0CeStTwxiov2Xle1Ya1Lme0P50gAB8ggAECbCU2G6fmywi1l
+	Q9i6F7dV0LrNJ9A7/8h1IdVaV17XRaU9lA4J+mmFp+ekF2H9P2LZ7AGAItpjbRE/bYd7S6CAQod
+	9X4ylovRJxjBOhHaJ0/VMLrb28TxaLcf2TTZndv++QipNH6y4b3vcKm26wK5D1ny0T+NuAtomXo
+	+q6SX0iaJpSdFRKk8EoQOQDzt4/kaLx7z62s/AVpzBi0HP4KZN7SHw1OjXEJytqJN2AtNY3ZqUz
+	jI1VhEz2SV2QpZqWMXo=
+X-Received: by 2002:a2e:bf07:0:b0:3b0:3bf2:dc4d with SMTP id
+ 38308e7fff4ca-3bb9ec6a0cemr1877281fa.0.1797495874336; Thu, 17 Dec 2026
+ 00:24:34 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -107,75 +107,45 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261216200806.1110049-1-gary@garyguo.net>
+In-Reply-To: <20261216200806.1110049-1-gary@garyguo.net>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Thu, 17 Dec 2026 09:24:22 +0100
+X-Gm-Features: Aa3M54q7NKPcFDjLU3dKJywA0HhKMmROkPYQ1YvFltAI9IFi3W-fjCBGIIEenMA
+Message-ID: <CANiq72kG8q6oqsS7ddx09OOAS7NRJ82a=8_g_J2jmiPXrQ_8OA@mail.gmail.com>
+Subject: Re: [PATCH] rust: doc: fix incorrect rustdoc indentation
+To: Gary Guo <gary@garyguo.net>
+Cc: Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Bjorn Helgaas <bhelgaas@google.com>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Johan Hovold <johan@kernel.org>, Michal Wilczynski <m.wilczynski@samsung.com>, 
+	Markus Probst <markus.probst@posteo.de>, rust-for-linux@vger.kernel.org, 
+	linux-pci@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-pwm@vger.kernel.org, linux-serial@vger.kernel.org, 
+	linux-usb@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When building the kernel with CONFIG_RUST=y using the kernel.org
-llvm-23.1.7-rust-1.100.1-x86_64 toolchain on x86_64, the following
-trivial wrapper symbols in rust/kernel/i2c.rs are emitted in
-rust/kernel.o:
+On Wed, Dec 16, 2026 at 9:08=E2=80=AFPM Gary Guo <gary@garyguo.net> wrote:
+>
+> Rustdoc strips shared common indentation from code blocks. These code
+> blocks have a "///```" instead of "/// ```", causing the common indentati=
+on
+> to be zero and thus the leading space of code block is not stripped. As a
+> result, the rendered docs have a spurious leading space. Fix it by adding
+> the missing space.
+>
+> Signed-off-by: Gary Guo <gary@garyguo.net>
 
-  - <I2cClient as AlwaysRefCounted>::inc_ref
-  - <I2cClient as AlwaysRefCounted>::dec_ref
-  - <Registration as Drop>::drop
+By the way, I requested a Clippy lint for this a while ago, so:
 
-These methods are thin wrappers around C functions (get_device,
-put_device, i2c_unregister_device), while the corresponding I2cAdapter
-AlwaysRefCounted methods in the same file are already marked as
-`#[inline]`.
+  Link: https://github.com/rust-lang/rust-clippy/issues/15023
 
-Mark them and `<I2cClient as AsRef<device::Device>>::as_ref` as
-`#[inline]` so callers invoke the underlying C functions directly
-without going through Rust wrapper trampolines.
-
-After applying this patch, none of the three wrapper symbols above are
-emitted in rust/kernel.o.
-
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://github.com/Rust-for-Linux/linux/issues/1145
-Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
----
-Tested on rust-next (2938a4ce7) with llvm-23.1.7-rust-1.100.1-x86_64:
-- rustfmt --check rust/kernel/i2c.rs: clean
-- make LLVM=1 CLIPPY=1 rust/kernel.o rust/doctests_kernel_generated.o: clean
-- nm --defined-only --demangle=rust rust/kernel.o: all 3 wrapper symbols removed
-
- rust/kernel/i2c.rs | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
-index b4ff25c83..a4684c8f9 100644
---- a/rust/kernel/i2c.rs
-+++ b/rust/kernel/i2c.rs
-@@ -493,11 +493,13 @@ unsafe impl<Ctx: device::DeviceContext> device::AsBusDevice<Ctx> for I2cClient<C
- 
- // SAFETY: Instances of `I2cClient` are always reference-counted.
- unsafe impl AlwaysRefCounted for I2cClient {
-+    #[inline]
-     fn inc_ref(&self) {
-         // SAFETY: The existence of a shared reference guarantees that the refcount is non-zero.
-         unsafe { bindings::get_device(self.as_ref().as_raw()) };
-     }
- 
-+    #[inline]
-     unsafe fn dec_ref(obj: NonNull<Self>) {
-         // SAFETY: The safety requirements guarantee that the refcount is non-zero.
-         unsafe { bindings::put_device(&raw mut (*obj.as_ref().as_raw()).dev) }
-@@ -505,6 +507,7 @@ unsafe fn dec_ref(obj: NonNull<Self>) {
- }
- 
- impl<Ctx: device::DeviceContext> AsRef<device::Device<Ctx>> for I2cClient<Ctx> {
-+    #[inline]
-     fn as_ref(&self) -> &device::Device<Ctx> {
-         let raw = self.as_raw();
-         // SAFETY: By the type invariant of `Self`, `self.as_raw()` is a pointer to a valid
-@@ -560,6 +563,7 @@ fn try_new(i2c_adapter: &I2cAdapter, i2c_board_info: &I2cBoardInfo) -> Result<Se
- }
- 
- impl Drop for Registration {
-+    #[inline]
-     fn drop(&mut self) {
-         // SAFETY: `Drop` is only called for a valid `Registration`, which by invariant
-         // always contains a non-null pointer to an `i2c_client`.
--- 
-2.53.0.windows.1
-
+Cheers,
+Miguel
