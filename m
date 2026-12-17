@@ -1,48 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486850;
-	b=WEtk7/VL0qCkVRTSN35JAM0MvxdzDJUF7XNZyoAiX6TMITfNM02KPuG2kVI2Xzqp1Byh
-	 PM3zU9yFe0jcbTE1rr3ZdqLxTl/ePAkVK2Y4NkiOwGMxgzOtveJVXuhnNpiH59fXWlA3i
-	 2JbLQVVEZIUF5/COVXSvCSHtGzU9D4/7tiyEX3Y6Ip+Ja+OA64Knr2aVshWMLK7FTGA2N
-	 AosFppZ3Hb0LePeLgic1W7LeMQGvIS+/GV66Q4d5WeP209A5vzpCVu5w/VXUDxQ/7jvUW
-	 N7b7DnsrWhQQ5whGB20LDCOlwipDylUvuUcBuWCRzu7yO8GKIpDVQNyH0IB4sf2DTCA==
+	t=1797493207;
+	b=ObcaBuFs/JkyWdgprKFBvCy1yb9A1JC523NAN5Enl/eIVEN9yHvtAlRvbawBXg+Egmhd
+	 4O8oXX6MEI47fTtcz/TcFS4bEWb09x2jQqJ27cuFWXFmZ8mcSjRfXIVkM0AFYIHfCCMU4
+	 jPCaxOTU337czmwizsPdhWnTPg+bZVpzmF0dRNDfcPkXXgF6ApOunz2eN0p8NTtHh6ado
+	 32piFZ3XkdsE0lecQXY1XV4iFNkrfzAYioRUxxY6hRb/54wAgFntAq1zh0ryLWbVU8c2S
+	 F818M6YJDF4AcQA++lRf8d20O8S82lTtL391MGO4mABLm18KKjzgR7WcAJs5PN62NAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486850;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=KBhDQ/tmpDvPBhzryEz66OyzdGhEP5slsxrJoH9Xm18=;
-	b=aXfHLNzUQYhyjJZYhu4buTRuG3maM1fO6Rt5Jwu18CGfqVzGBZcxGgB/4TPMBi/vExsc
-	 nRFaNIuAWKMDEV1voEeK2Fd3c1QY35WnmBUaXNOfMwjos3wD0OsA1RdjhWLsrv2Lt9G6m
-	 A0lj3fNdQ20p+beuoehFXd0Pc3rUO2M/BFHJkGg8kvC1Npeqq9L0jnEOzcsF6OyPIjwZi
-	 w/t7QlrFR1PC/ojQ36ZvAu0YUO+IWyVkFz4jEre1nc7Y+barDqHbBXXbWhiwukOgqpQv7
-	 G/R7MQusTxeTLXxap8UWQs61WckRdHkjExUUNC22EwTv/cT9PtYFjg9IZ1Kc5K92STw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493207;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
+	bh=MGWLYikB4duWtDTVgMbchhSInEf8trXff4OVedGdZ7g=;
+	b=ej44vVsfATV1UijsDJyTnnyXzGpxFnvV12GrSV7frQsp1EheWWmHAxaqrWF2MdLNcBcb
+	 UbOWjrPHSZrV3Sb58TNysi8Ir3osTSGsU513qgHpek9tQtLOUV81G8vcrHImT6YhcN0uo
+	 3oHGIdvozweJQaLMMnlSmcLytkQnYK/TKx/RbxJgmiSpo2Y6F7R6h8Vd+k9A+V9z+G4O3
+	 rMSKFh2Kdq07RH6mfG8hj9dESL60r+hPSA35QBQCMq1f2WWKRIzQ+g3Z50AK48RI9aAOi
+	 SlOQGwTaQNa7uSpyXElOaYTk06Vub4wnYCBXfwHXhIrOpnxFkIfIAJirzRalSseyauw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II7Z7290;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EPzd4f0M;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E4D606A31D;
-	Thu, 17 Dec 2026 05:54:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5481B606A31D
+	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 07:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5481B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II7Z7290
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D3B61F01567;
-	Thu, 17 Dec 2026 05:54:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486850;
-	bh=KBhDQ/tmpDvPBhzryEz66OyzdGhEP5slsxrJoH9Xm18=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=II7Z7290RstXWtN+zLvTgv3VTG4VuyLVbkDkFj3G5IIeMTE+8u575OGt4+H3rwYZ8
-	 G+noPqdD+metSxAOPZA5FcZ/9uOFunOqwo0YOZ+y7PxA1mcfXKJaBEk7uK/2ZBUgZK
-	 FLdGmNDtRasTnQHDPkYSw/mf6ydVBqyPNMdBezlAb3zc3uL1rq3xRi6iipLRQNwPxZ
-	 NCBmzXjI/OFAB4LmH2vqPk86yp86P46BFTkTHaSGxgO4wnfX6aSRUJfjNKYVvPxys2
-	 1E+QsJfFqs3ZtHyKUPBbPRnm7X6R2TpqwcLYGsGPCcS0Bdbwnv6hax+7MbkOLGyWWi
-	 j7aNF7XnBDc5w==
-From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:57 -0600
-Subject: [PATCH v3 14/14] drm/tyr: report the device type
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EPzd4f0M
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f402a5e13bso2760925ad.0
+        for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 23:40:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797493207; x=1798098007; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MGWLYikB4duWtDTVgMbchhSInEf8trXff4OVedGdZ7g=;
+        b=EPzd4f0MeJNR4TeglRUz0yJGFmJ7zN+wg5w1MiuyKrSV/J1+HIY2ONhCvWLKL1jyvI
+         vTzW1NSXj6DXLnnRd40UNrs5bg2LiA6KS/8yIfH6EhtFoa6+RmPK7n/nUr/kVEt3Dg6A
+         NVd/t58+ArZ/rTJBL+BeNN8iCBx4ODmxgPNIllunw8RXbGbmEFlVwJjiF4glYh+aRiZx
+         GetZl6kU494HRJecaN9TvYDYK9yYb3DkdoOorNEAFFHML7qQa3Aag6c3GEM0NZsIQaiU
+         7aA8TyQAiBy5U1yLTcxwtiaNstB1uyeJU6sDQG9SAAcidtZiiHT6wE5gSD8xRSh+ijl+
+         J0wA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797493207; x=1798098007;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MGWLYikB4duWtDTVgMbchhSInEf8trXff4OVedGdZ7g=;
+        b=t73RRxd8HyOLtwPxayJRvt3U1gP1Avv4xHKWpQqeu0S2TVHq8Yfq+eQabZDbCK380Q
+         +tnjox3MNg8HcefDHjXUMk+fVC2xgWfETTmEXzGNDz8QJLez1NBvCPuHvJbP3dfh4fgs
+         pF/oTpzk764MilO3op8/AsbczyYqjGzNsXm0ATSiBiTKSXpRHbkM4lI58Puj7Oic0cak
+         9/GW1KcaqN+ZN0ltwxaFIl4D73PzoCPhtyDr+TNEbxzH/OmxWQTWDqIU0iKpJaH7cPwS
+         89y96IyjBUycjsNJI/sDRcl55xd73kKvejv1yEh/8v6KoVsXuIsBldQD8lVlOah/0/+7
+         ddOA==
+X-Forwarded-Encrypted: i=1; AL+hErEBVm1SkrI8GN1KF6Zp08qzgIKeLuWe+7RgtD/im1aSjoJcxFzIPBQCoOIUiyJP5tSU0oilV9xZtWrTwJUfCg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFscmr3xngCYl5yCjWIubzPd0OAS9BwioyQv+2dJsmszdjsCvgD
+	JTFKAyP0hv0XoMFN7+2VpEvVqmjpazDhmoT9FEXDtQYbMsUGfQQi6+aD
+X-Gm-Gg: AZFdTZcqPHStfEKYMab2vMY9EJ8s7p2oNx+6R90cQo1TfPX+388KVhaElfP2v6PnnRv
+	+wtzTBseaLXA1OUapJDy1W4mSfHKNCdi3XQYT6NIOW6uJDYs77O7aR01bpYfBNWRTOOMNrmeh+t
+	BhgrNPvq7ogkq6wIDvOjFcfLBaU5Xo9DXJFhMPb6rld55fy4xMixuuzMu0bS1KwH4oSAW9fASSx
+	Y2+BaRGhi8QLo/lM2EEEmuXZqnYrjhchihgd6r2n1h3sVt+jh5IuPVGfkldHjbnX385SKQRzpCv
+	TGWK9SWLXxO10nAzG+NfOJOvZ+hXfhxbeaxr7Wk+tKgwoYxb9viFlMRciykqIC/mBfuDfRMu6f9
+	lUzyRkMJ5pPRTWjOLc0IgTpMKoFa1ysj570G14yhgDSDGuLanpwnjEUauwK/Np4U3wvYMc892MQ
+	13jca56nKJ1ARPbOHBZyU7F2d3+Crq+L5Fx88vsfZtTfq5VJe3VCYkwIIZrf2InExoG2vCJ2H8r
+	5CIJcjZ4m8loA5BS7d9O2zKJ4NiJsuiqEaKgw3j9V1Sii/bkA/4J4Sv8Tp9hqiKq/bQSS33vva5
+	y7+68DjIahdOd4y6b7zQ9IfnDIKAG3YqLkwrdNmjpyFjCG6/mL22I2bPZjDe87pu35A09emZd+I
+	2CZIBc3FZohklCSyPzilbYHdgCVfJ98UwDuemNpUgQmJ0SVhzCrueuJgtmXlm2EubaIxz
+X-Received: by 2002:a17:903:2b0d:b0:2ef:f656:2dc2 with SMTP id d9443c01a7336-2f548ed3c01mr12142105ad.31.1797493206442;
+        Wed, 16 Dec 2026 23:40:06 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56c2fsm73163855ad.31.2026.12.16.23.39.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 23:40:05 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Drew Fustini <fustini@kernel.org>,
+	Guo Ren <guoren@kernel.org>,
+	Fu Wei <wefu@redhat.com>,
+	Michal Wilczynski <m.wilczynski@samsung.com>,
+	=?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	Elle Rhumsaa <elle@weathered-steel.dev>
+Cc: linux-riscv@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 0/2] pwm: th1520: fix polarity handling and waveform rounding
+Date: Thu, 17 Dec 2026 15:39:43 +0800
+Message-ID: <20261217-batch4-work-v1-0-aace55174d80@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -53,73 +106,34 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-amd-staging-drm-next-v3-14-d86f404866f2@kernel.org>
-References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
-In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>, 
- Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
- Zack Rusin <zack.rusin@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
- Gurchetan Singh <gurchetansingh@chromium.org>, 
- Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, 
- Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
- Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>, 
- Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>, 
- Ian Forbes <ian.forbes@broadcom.com>, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org, virtualization@lists.linux.dev, 
- spice-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- nova-gpu@lists.linux.dev
-X-Mailer: b4 0.16.0
+X-Change-ID: 20261217-batch4-work-8b0ed732ed2d
+X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-Set the DRM device type via UnregisteredDevice::set_type() so that the
-generic dev_type sysfs attribute reports Tyr ARM Mali SoC GPUs as
-integrated.
+Track channels that have started so that subsequent writes preserve
+their output polarity, including when disabling them. Select polarity
+from rounded cycle counts so that an inverted request cannot produce
+an offset above the requested value.
 
-Signed-off-by: Mario Limonciello <superm1@kernel.org>
+The series applies to v7.4-rc5. Each intermediate commit was
+build-tested on x86_64 with COMPILE_TEST, LLVM=1 and CLIPPY=1 for
+rust/kernel.o and drivers/pwm/pwm_th1520.o. Source-derived host tests
+passed six-channel start, disable and restart cases and 1,333,208
+waveform conversion inputs. The final exported patch emails pass
+git am --whitespace=error on a clean base.
+
 ---
- drivers/gpu/drm/tyr/driver.rs | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Shengqiang Zeng (2):
+      pwm: th1520: preserve polarity after a channel has started
+      pwm: th1520: choose polarity from rounded cycle counts
 
-diff --git a/drivers/gpu/drm/tyr/driver.rs b/drivers/gpu/drm/tyr/driver.rs
-index c2b99d67369f5..73428935f7804 100644
---- a/drivers/gpu/drm/tyr/driver.rs
-+++ b/drivers/gpu/drm/tyr/driver.rs
-@@ -148,7 +148,8 @@ fn probe<'bound>(
-             // other threads of execution.
-             unsafe { pdev.dma_set_mask_and_coherent(DmaMask::try_new(pa_bits)?)? };
- 
--            let unreg_dev = drm::UnregisteredDevice::<TyrDrmDriver>::new(pdev, Ok(()))?;
-+            let mut unreg_dev = drm::UnregisteredDevice::<TyrDrmDriver>::new(pdev, Ok(()))?;
-+            unreg_dev.set_type(drm::DeviceType::Integrated);
- 
-             let mmu = Mmu::new(pdev.as_ref(), iomem.as_arc_borrow(), &gpu_info)?;
- 
+ drivers/pwm/pwm_th1520.rs | 62 ++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 53 insertions(+), 9 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261217-batch4-work-8b0ed732ed2d
 
--- 
-2.53.0
+Best regards,
+--  
+Shengqiang Zeng <poilandgginchi@gmail.com>
 
