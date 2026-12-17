@@ -1,145 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510395;
-	b=A0R30cyn4P0J6HAzE/Kf6XCWvij3DfAj1QchleWimvfiIlx9i+tBiZmYOPIGDvd3N8Hz
-	 Q7rZU98r4NrN+hm6dtiYr+l5jWFUVDnarbIQ0hByuirAdvwQ7GdlUuWdAiVeUd6Nrys5X
-	 4b2F72HHTj/DqoZNyZ21F6/7pejXE/E1ww30Yv9Q03fWcchO7zu/nm6rQX6oBaEy4cxNf
-	 kL3yzjX9UjoMI74L3NFH0tnsnQBjd3nw3hriSQZ+UGYwITixWha0H47PzEy6zPHh+QynQ
-	 +K5YD5HqDawyEsh42KDFLQg5RLR6XLAwaJoJ3pnyau7sRt+vD3JPFPX1m9bqg7kHl0g==
+	t=1797525984;
+	b=Vnlylte+QbyNYSy6czkQyznvKdvMPgUekUR6sx4mqDm1dYxRol+T5B7x5avnl1OtN+be
+	 yuZQ60gzzRFwTXKEmpoft93cZZKNVNim6De66FE+5RtC7F9fUDMi+ybzOaQ2AfJ/EkbzL
+	 Om9TDBhytZO58g8Qljy9fl2seI0w0yafOh+fZ5NK2EnyGWHPCV/VO+47swNpQef/+g2ym
+	 s2waY0QeiMuiZifSEzoW/wf8uiaM2n4uE6/QPX1sSPOj0sn4/lnVmCh5IwBVXQK4IWpBb
+	 +ZZZ7TVkOX4mMigORA/CX09reS4NJfrvZZbmEOIPdzSWm09mDjOlH8BCNCtR9ESCQcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525984;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/UKM9VwzFTjXoBLq2a8vSWUOGrVzo0mpSrz3Za8a65M=;
-	b=WYUxoE2P4jYwdr+jJCXHpBA3+SoWuuP1lG5psm4nfsWLw51Es7EyV8eAKeNdFcuik+Fk
-	 7ceLZsSYFPeGQng7MFnptkbrSPQxZa9cZN5VWvTQnzPzgvjw+p30bHodx6/Zivu5Ifl95
-	 KjkeMM18244esbVi2HpyEIKIp/YbmXWs23xv5bvg/90GqcmiMjAzmeQdQd7lCIyvETWEy
-	 vuyObMpo+cvZsAWIU4Pn+3nhR1+vRbxtvsNrucj6kXkleBIzkf5RSBc25SKEd+vFVfmfU
-	 tlTsUDzsY3mNEDzouKHSyigRXLS6BskinIZcAs0NjvTFyuTi4SxcNCREKmAioHnc2fg==
+	bh=Opz8P2d1dOZgb4vRoTcFT8QB0wyMxC0WZUITwqH8Usc=;
+	b=j/ZhpplrhICUxo6TZQhGfxuJ7K+tpTvCGCxSmwMc1dsz8IBRgYQAwlhDeFky//qRNlOk
+	 V4xFmhHfCcEx9ix3Xe6KXrHp/eZ+B5gBya9PqFX/trLqciZ4+Fhkvji8ZEuiQFTbmJGGT
+	 vKF9whZhxZU+XacENAFTecbWZAT1xjn3Hug8beX6vUW9bGSMPbydfPHFP+yLU9+nYkR+L
+	 Qxiy1tV6/D9HgUbtJhghFkH2hnRVDOLSSub6mA0nAXWaijI1t7ViChDXxf2Sr//7+Ob7Y
+	 3Z9xtSxeG0pyt5fMAq9wQx0yfaqp4zSKYgvCeIk1qFvAnhR/GRsutF8daQbbjY7a/RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=guYey5UY;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EDtyv6DC;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA180606A32D
-	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 12:26:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA180606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59F7B606A323
+	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 16:46:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59F7B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=guYey5UY
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso4738185e9.2
-        for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 04:26:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EDtyv6DC
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so7554945e9.3
+        for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 08:46:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797510393; x=1798115193; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/UKM9VwzFTjXoBLq2a8vSWUOGrVzo0mpSrz3Za8a65M=;
-        b=guYey5UYkRlc+gbVpFQxXIYsnWoJEqCkcB5wq40w6uaB2ivviOHduswdeoolnRevLT
-         3u8hdw68z6c5SsKc9sAmU1uQrcc547MvWZMHfAhYela3qDOjv1sq5tWQBqkbhjP6oQ4+
-         dPUfBiEIydxtbuQuhezhvIXETsSrv5qgZDCtWI+ZNIDfxMYGn2EM1iwf+VqgF7tzghpu
-         ILcM7pNHY20otLPl4FzDxAgzHinM1FHQCyebdH7iXbnkaltcJn4QFaekmlp3DtiX2YCX
-         7i8l9NspcXJ13rrXnRo2/LNOXzSP+ii21h2oRSlXofrS1T09gsbcqSDNCI7TlaD2vqp0
-         vjPw==
+        d=suse.com; s=google; t=1797525983; x=1798130783; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Opz8P2d1dOZgb4vRoTcFT8QB0wyMxC0WZUITwqH8Usc=;
+        b=EDtyv6DCT5aTQutvhHOhbTc1G57HS0a6/U4Ftgp7xkA1EuqWfZDnSi3T/b9uJX2FZy
+         q99VesrWandyA+9lHulgx68+8bNOt9+oFMY2BKRUOme3Dk0qjIsfHAiaDmfnD+s7bdkF
+         dFGxLgBzVJ0sNEmX6fQdZlhQk4q2oNkU8vhwJWRavcr+gtlAU5FeLSWbukoLqm/y3SZK
+         VuG/TpVmIC5z3GxeiiGJAUgRSeV9TKfLrHgn9vROnuOVOBYQS//Y/6VqK592nawUPOju
+         llNHKXvXTnECGM6+1uGcbvoVuaU+ggIU6Z7zzkNMeVUiFts+fkM02ftlkozJnP5V7aN9
+         jejg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797510393; x=1798115193;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/UKM9VwzFTjXoBLq2a8vSWUOGrVzo0mpSrz3Za8a65M=;
-        b=Dxx6ofM+Ci2v6iTVCHoV3ABZRLGLjebDhA+OKSJOkV+s9lw76ZgC+lbUl4HjdVo9V0
-         aII5toQmSmhwgN5nsmMWa9rUHHUNFR3hCHp0pCqyO3si8ivF5z29oMFLZG634H8qOy0n
-         3Q3pX6fuWBWou6aKc272Kc3aaY/U3W3iOzXWhNvh3EEhUNQeKJIedrNoCxrsof2qNema
-         zOswPdWTLvZTMZRAQRFGVI+2xc2A31UGQcoUIEzaeFxLqzKtiqWUTlpWMTuYZWKgyV8o
-         B446OmsrjjMi9mG+5ys+5DWPIYGt6QHZcF0OruPRPgAR4zsn1rwMT0ssaBUYW+7bGelM
-         bOVQ==
-X-Forwarded-Encrypted: i=1; AL+hErHQjRaFh+dVnX+K7lcqUdjf8igChfwciUOvpAttlrAxVhHzRSUX2oDAViSxoROLFn/h28ndV2C3mG2Vx0+nHw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTwfj7wMpEv9MuOV8rXf4qYqM4tyFcQYXkQfgAKdKnQfaCfywO
-	xmd1PlDEfmcQl7PFpxb3v3OAgsH6rhgKF2OozyjHWqfzVm+fDJsrRCwK
-X-Gm-Gg: AZFdTZdB0D8MYiW2Xtx7F10yybIf+DHO0BrIg7wPT4zxlrOutbmJhMp12rGcLzoofOB
-	RE2S3nuL3dxisr3SlXdmvSEXFVT4HtIBHybdJKFfqyyS9WTOE+WWRYpq91IFWHNKgVqvG0hQTsT
-	LQPR/K14UlLqTWksKb6ERG/jXGkUHIGVBO77O+uexD2bZ2H/qCayWXoIF1j0erZU1lND/vviLvx
-	r/cvjPaC+p6CrJumbxMSX/y5NR9ATrla4CbtE8WWCgAhwqWVg3dkxbi/U0uw2gWEG4zEvqtNRLj
-	SwmOzLYNYtyaxlSxdlVmGdzjgvCRCK1Jbs6bPIiBKtC5p2i5RIJ4c9US9Ej1sIKxIe3ZXRv8U95
-	H0JDWjN64VQBRtl5MnrlvgBbkBhKIYr9w6IZ4z34Os8TBdAqjycSwxmrr+RqRRQ1ggNetSQ15dn
-	ZjBTnVuI/++qabnff8PtU7oyneue3KsnbeAgdVdnVcoK/Yc/y1Xb6lLPw/bEMzDygVdf4EGwdO/
-	wSMue7CcdjtwPyq0QDkPQD/9pDzcL8pKSQVPy56TA95244fCIkeBaQ0HdaVwlDQYjZ+/Rw/Dgol
-	WqzYUAdEFRJWGfIwqJz7u/4fCUWh+r09V751IVCSFhDTr2MP00WIUg==
-X-Received: by 2002:a05:600c:384f:b0:4bb:6814:7391 with SMTP id 5b1f17b1804b1-4bd9e116e16mr32399125e9.25.1797510392944;
-        Thu, 17 Dec 2026 04:26:32 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5bf52882sm12613559f8f.32.2026.12.17.04.26.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:26:32 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Mario Limonciello <superm1@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jani Nikula <jani.nikula@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Lyude Paul <lyude@redhat.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Zack Rusin <zack.rusin@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	David Airlie <airlied@redhat.com>,
-	Gerd Hoffmann <kraxel@redhat.com>,
-	Dmitry Osipenko <dmitry.osipenko@collabora.com>,
-	Gurchetan Singh <gurchetansingh@chromium.org>,
-	Chia-I Wu <olvaffe@gmail.com>,
-	Louis Chauvet <louis.chauvet@bootlin.com>,
-	Haneen Mohammed <hamohammed.sa@gmail.com>,
-	Melissa Wen <melissa.srw@gmail.com>,
-	Min Ma <mamin506@gmail.com>,
-	Lizhi Hou <lizhi.hou@amd.com>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	Lijo Lazar <lijo.lazar@amd.com>,
-	Ian Forbes <ian.forbes@broadcom.com>,
-	linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	amd-gfx@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
-	nouveau@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
-	spice-devel@lists.freedesktop.org,
-	rust-for-linux@vger.kernel.org,
-	nova-gpu@lists.linux.dev
-Subject: Re: [PATCH v3 10/14] drm/vkms: report the device type
-Date: Thu, 17 Dec 2026 13:26:14 +0100
-Message-ID: <ayPU3gowgWOdwRrv@Oarora>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216-amd-staging-drm-next-v3-10-d86f404866f2@kernel.org>
-References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org> <20261216-amd-staging-drm-next-v3-10-d86f404866f2@kernel.org>
+        d=1e100.net; s=20260707; t=1797525983; x=1798130783;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Opz8P2d1dOZgb4vRoTcFT8QB0wyMxC0WZUITwqH8Usc=;
+        b=EIhXtCMP80Z1LxqTT75ur6p9pawx1t1Xpwr4JaAkxQ9wQY/eU2Wj1pAwEk7KaDF/lJ
+         Xvv4pCltkVjynEYMcNFVBexVgLhBv0zvQtQG90NzrPYjDrhlwEouUrerh1gDNlu0ZXrk
+         QPn9Y/bhzHkAYrN+s071sWAPSNKVVJi/vcZ0IXlq6eXxBrSgsL2sSBTfkhIhaxO4sk2u
+         zT1lV9pZDCxuzrv6Txi2EFVIAS6/oKipKyWmFB8EfW/3mMSU8JJwPxAuJN6LQgVlNJqO
+         rTOWUFxg11LtEEW4sykEDDlXpe47UtBT9dSRl/kNMCZanDLvQZYoDdvjNgWRB5qwe0lr
+         gYKg==
+X-Forwarded-Encrypted: i=1; AL+hErFvZ4tQ04BWuGfCYc7DegSiBRqBLRBeqZYyxmaiXrm5Wnak1htt0K6TesiYKgnBaN0NrGmG3ASrLuiry6PPCg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7/NMVqEZUFwNwLn+fK0SxbaEQChe+YkmWycGG0xK08BED3U1j
+	IyekJgGnPwVJI7LId1l/Ei2ILczQwIMCCN6c2e9GiOLth00kBQzMR9YiUdOffHfz4r4=
+X-Gm-Gg: AZFdTZe+Sdttd3KVJSrkpAicl3ydDmawHAnUQHsYJoOFR5xuvjGQZS4hyiYRsMBQKrJ
+	cAwR0pfD3Jn6b7xHS/sUWNJH625a0NA5NS4ewr27hmze8vbAJCyrAtU/oGgrEJuqG88nmBuzM0E
+	08rTCKJZJWnxjUFV3U3oXqLvy0nOzs5BhATeILoDOMz//9XYfdDYEICVmVJ0M6oKwMvqRIRhELc
+	4JSP+IZBFm5D4HlgzlmxSkHUDPDtByb2rmG+oBH1W8B7cG/BS4aqJVTLAs7N9aw/npBkqbjoNp8
+	o9iUNUwO+I5Vhxe6+NpSaecorv+r4dWTg9490drqi9C6pacrOuHio9gYqcxNK4mymDSlUiq4P0f
+	iAQ/n4C2Eyius9qTjVv2EO0kOz1HIKqHxXy2WbV2WQr7ELe+tJ26I03a79WZy0AbGm+NJBhX6EE
+	/k3lIJqL2epY/22N3k7UHpQRHLoJxngU9PYV93/aXOR3H4jnJisCr9T1qobN0Y9k2vOMf+AA0XP
+	9/FmUEqLQUU1IDWSpC9GhSRGwWOYBLNuGgYjGp7Ck8rbLVXwEB19yAj2RWgwV0yIdornG5AO21K
+	4c/JJ946U1bZO2S1FE/vLIVimzSibNxT0v6XOZI6lovXQaAw9SbjnhfxCQ3fJOfWcp2fwusdWHa
+	nc5MBoE4b0Us=
+X-Received: by 2002:a05:600c:621b:b0:4bd:8956:753a with SMTP id 5b1f17b1804b1-4bd9e0da903mr43475585e9.24.1797525982600;
+        Thu, 17 Dec 2026 08:46:22 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda36c6bb3sm1512125e9.1.2026.12.17.08.46.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 08:46:22 -0800 (PST)
+Message-ID: <63048bcb-ef0e-4145-8368-643e4ab6f281@suse.com>
+Date: Thu, 17 Dec 2026 17:46:21 +0100
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -149,35 +93,39 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/4] clean up EXPORT_SYMBOL_RUST_GPL
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: Giuliano Procida <gprocida@google.com>, Miguel Ojeda <ojeda@kernel.org>,
+ rust-for-linux@vger.kernel.org, Alice Ryhl <aliceryhl@google.com>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ linux-modules@vger.kernel.org, Luis Chamberlain <mcgrof@kernel.org>,
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>,
+ Aaron Tomlin <atomlin@atomlin.com>
+References: <20261112121512.1670347-1-gprocida@google.com>
+ <CANiq72k5Ooyoz=yMrXJdiMaS7x3yhenwYQY9L0-Ueu8pO1NwUg@mail.gmail.com>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <CANiq72k5Ooyoz=yMrXJdiMaS7x3yhenwYQY9L0-Ueu8pO1NwUg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 11:52:53PM -0600, Mario Limonciello wrote:
-> Set the DRM device type via drm_dev_set_type() so that the generic
-> dev_type sysfs attribute reports the device as virtual.
+On 12/14/26 3:51 PM, Miguel Ojeda wrote:
+> On Thu, Nov 12, 2026 at 1:15 PM Giuliano Procida <gprocida@google.com> wrote:
+>>
+>> This is a complete rework of the previous series to switch to assembly
+>> as suggested by Gary Guo <gary@garyguo.net> in a review comment.
 > 
-> Signed-off-by: Mario Limonciello <superm1@kernel.org>
-> ---
->  drivers/gpu/drm/vkms/vkms_drv.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
-> index f851cef4ffa68..56984725a4e5f 100644
-> --- a/drivers/gpu/drm/vkms/vkms_drv.c
-> +++ b/drivers/gpu/drm/vkms/vkms_drv.c
-> @@ -201,6 +201,8 @@ int vkms_create(struct vkms_config *config)
->  
->  	vkms_config_register_debugfs(vkms_device);
->  
-> +	drm_dev_set_type(&vkms_device->drm, DRM_DEV_TYPE_VIRTUAL);
-> +
->  	ret = drm_dev_register(&vkms_device->drm, 0);
->  	if (ret)
->  		goto out_devres;
-> 
-> -- 
-> 2.53.0
-> 
+> Luis, Petr, Daniel, Sami: should this one go through modules, or
+> should I pick it?
+Please take it through the Rust tree. The changes look ok to me.
 
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
+-- 
+Thanks,
+Petr
