@@ -1,100 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797503836;
-	b=db+tyhsHUykJE3GBy1PwtaSpOMrP1i0WD/rMUG0VVcKs6iIpcK6YWV2BWGoGYtEpDvO+
-	 aVGI7tQ/fknMWNbpsaQJBuvxQ3CCLvaru8eb3m24gw5ApCoYx2/QH55qOtxg30I2EmpO/
-	 nQooT9o6Pri7kL6qK3n1d4KvvNAeECcbrxAoBl6DLTweOn7z8aV7Q23wX7OQNRf+kJQnB
-	 KHlLg8rBthBJbChO/SIf26dd9FzTm9b6BLRQ0Edp0x7wqAhoVNTnagcWte1jhKYCJnJtL
-	 L+QIl/LHiIbbhcRbxNbMT3s4SXvxzKvdHqdiEpiWtdLGwH/Gt0sGtKJ6Qu8gZ5YL8wA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503836;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=KgdphhfOHEhDPzD5V/7TWDgF5Hld1OnM1d0ZScACYdU=;
-	b=su/Xpo45pRMbG0w7iaNG+j7ztZRjOcpTpbrUUmC/KiGWkjH5xrAGbt69RU8EPOqj0KmH
-	 Xskh37vcAlakBlUYgEKmhFw8hzcV729cDHYFCBIRylks8Ii20rVNdwF9eGDSCfqlSRXsQ
-	 jFZf4XbrX5CgvHCv7IfENvZoFwhyLIimk2gl8cddqJFMoC6bSQvBIKxa3zTPejuXJbokv
-	 FEGsw9cEDnZm7D8QjytgEsnF4P5Bf9iJ3vN2Ihw1Um2KHdx859E1GJGQ6xsBJsDHRMNA8
-	 OadKpguwZLRmTTUZ23amn9aRMrY2IdihVPGiS71yP0wu/IfuuELkUBOU9fbXA0/t/zg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+HwdyzJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4BE9606A32C
-	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 10:37:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4BE9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797505014;
+	b=W1EK31RsHs5i3+I61ytRTWYRgTdtNF6b5sv1KVM2UxOzLyLrJpURb7uYpT2LvAzSwoby
+	 +IKVk5/OXn4nXVvt0prvHMwlNOzcUlIgh+OyZppleTpZScYVlWHEOqxMycmp4i9JJxwqP
+	 rcEzxxc/NWTPOdGjaOOOcCffIzGdoqsmbiMXSO3NUN/iJ9mCFjR2dnNBgYJruqr/M0TB6
+	 esPomEtDBkiIPY9r4R6nhzkqPSQ4Kdg1gNrXdEFKBvm4QgGqhtK/QmsYy6IGN3tOBrevU
+	 +ujEKKvp/cQgH9asKDRUVIwT3RklMmlHNzayrn9p9t2gXRRtJ3lQyHfEPjk8HMRu6wg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505014;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Xn9dnY3Ty391Nxlq0qMIlaOPi4+JWTBsbpr3AcOEd5k=;
+	b=hUMS0lnCaXIu4SHCn2bH5baBIoRD2t34GW1egJnpjzFTVHRVP0Towfsavp+EJ/pIvtC2
+	 r2M/4QbmoMUOipIDHlCmepKmiy9RfHq+IvrGYP+Px8phngJ08xBNy68/9XzxgmRDt/iXp
+	 fAaJvliYh9ueskw8gDO3EWmgamOG69Ckd3BBd3Wz/3t3CC0Ttk0zKBcEGe/JTVDOKRXeS
+	 NTqMcH+zwfJn3r6eDoDWqY6YkmCbL6+VqEqewWNB506aPa7RdMYfVEbbs/PbXLaKpcReI
+	 BRPDxgv9pyL6pGOOJmVDUt2QZwcIxQnPZUYXSTWnNnsAf6p+Dgeq+9prWOb9sYTeiNA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d1P+wq7F;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2A604606A329;
+	Thu, 17 Dec 2026 10:56:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A604606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+HwdyzJ
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ec2361c706so281296f8f.3
-        for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 02:37:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797503834; cv=none;
-        d=google.com; s=arc-20260327;
-        b=D/HrYLwRt15kvKgBks6jfXxE1EVHm0Af4gxuXGLJaUBtMjHg+BaOSwSx6zXhbLVYjn
-         v6/6UiO0PJbfEXRZauIz/igzU9EdTVSD/kSjtBYWLw+hReBXWd8cM51ynAmfM7YWR751
-         K4e0YNh8Rk/qbngUcIBB1QN1cuGA4uiw//sFU+9oDeKd7F23Mi5M7T5pL62Cg+LolWL7
-         /wmdkA5JJEAxJ+INMIty1o6vDJpZSUWWISCFc5uFVlJGrT1OPOAJPUxPjMJaHy5CeOfi
-         n5xGaG3IH8rFyN60wNq+H88h+a8uzA2VhSREFmlFETwOEmlWtmcWYwYQl3l+8KyenqZ4
-         LBgQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=KgdphhfOHEhDPzD5V/7TWDgF5Hld1OnM1d0ZScACYdU=;
-        fh=WVwew9AWCShKc67ZkoF0BCoptHKRzOVn96Dq+sPm6KY=;
-        b=s/nfoEzsILvpf547xxCF+7v+kqQ01hXwr5DzpJQjnta3WmqH5XFE+VPPJY33u0c9FR
-         prDi6fzGbcTtzZpDumNnjFY26HUPWiZuAGdyjdV/RGhHCl/BwH62a2wOuibWViVXGEVf
-         hdANzL/fgPXtza2rE0C2CXd93euQOkjnbXu/wKtNOUVrsR86YIBX6PRpk1pEk56Kadeu
-         TPcMpORcvHfnehVcKIKSb0bN4h9IT3fh2cSZBe9sI5X3LLCT4BerEaEv8eDjOMwjnrOm
-         haerKfOcozMEBsbuiOJHnne1Eu9qcYEqc4OcSA6ZWzqlMAbE/aCfN+pONnljwLfNi1wn
-         1zVg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503834; x=1798108634; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KgdphhfOHEhDPzD5V/7TWDgF5Hld1OnM1d0ZScACYdU=;
-        b=Q+HwdyzJT//U0KjZDuSKUx+bIgONchx0rnNWw3tLZoKND7hu7UjkdUzwrxfmyfCT0s
-         Ey62WIo7LgrLqTlSdfpQDPBJWrI2AjKVH4IjQEENnoe0OqAzJLRrRM6Gs4/aVgc4M1Yq
-         EeYsYIjL2/WYiwCO0ImUuybYX+xYHTVIvn7Nf88m6wd0ldeEfOYGDwsLv/fYOBF7vru9
-         mjDHpxYAi8wG7KIJ9eFLS2XxG9XWJvEKAWyu4cJEjhkAlRZCkQTCfRtrDazP/NALyYGB
-         y7ha3Y9DCIGfkcOu5tszoJYpMaC2g+ON91beSzeMhCbfoqlnwMyWEtUqbeBTMBt56ktD
-         xb9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503834; x=1798108634;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KgdphhfOHEhDPzD5V/7TWDgF5Hld1OnM1d0ZScACYdU=;
-        b=DElEHWtmWNeWIJqnz2FDkHJS+Ns2KNcNlohq+54Gh/StywiwVhBBkRhUzayTaelGAB
-         H3oVdgRLKZ7ays+mbFGwcWk1dagUVxai1IA7L+dvqRjY29TIfP2hx+1B4hsqeC2QXKAO
-         hNKFWefacSaVSQbazVZ/+kxVuwXoU9r5ULcwrujclIFvE4owgceAmW36R/XsQqUMJKS6
-         X6j36mNRZugcWpYA/cEMaNjoysU6/PxZHR9pOemdnRfKkP/YNu9iwBjbgjmBctQwCDoA
-         P3kmQSWYcJanTLtUfvJRA/LFk9ZoTmu81Ck8QztVnGoLC1VU782rwJNdbzK8y9tFLVae
-         dhXA==
-X-Forwarded-Encrypted: i=1; AL+hErHncJv2ka7J5e3o2YICynRUO75vquEUVPM5UOQv5KWJJTG+B6a/Naw+N6QSQ1rLGqLzqJ4V3K/Mfndu1AiIrQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnt8pEK/lkwgwF+R2n7IcKmxqq5c7klqYnAq/luywsE7+hhjD3
-	CWGmwETmGKucbyTRVCzlI1Qq9kAI3SEnFLvxZqqnrhJD+SkTuYkqzc6neU+RbLH7cVwokoGyXoi
-	3KIDCxIEnFIGyHU1zJF9GbUWwzJPeLvU=
-X-Gm-Gg: AZFdTZeQ+gZEKCQwimRwa1UL+BekiN77NMXVOqrGEuXWaP07F1av+sEMHV7Izg1wMw4
-	wLzy4XxZh39zQFja3irhgzxpboT/EvMdaOgMeyKlkerqIp0LfXJaK78Fhk2Sc0jdg1h0lKuf7TT
-	G1tKYWI/bjPso3wB7EcU+/deIcVrcGzbnu5J22pPQlCgzSfUwZu2CnzI5aYLXO6MTiG8JYcwH/o
-	zuikrkw83iQgP0fug6D5TbwSfxQZhbjyigQ3KAGaptcKQbqGkjTNS+ulVm4q2Y4G9O7lKhrtxqZ
-	f/53AOuQ5k/tThweLAm8ZIHjFIXoFZxt1Yp2wLktLvkkDzKPsiTpBUteXbLXAuzhvpdRhWiTNw6
-	W7Zr6ukR5NI1GVwmaL8uVWceD8/o8W0BCQX/9czFPavq4Ny8U6rd+OYVNTflKJP1+sCxLhTg31U
-	4rFoqFUubs1vG73t6BrZlQ+YKmiyR0542gcs6smg==
-X-Received: by 2002:a5d:5e8b:0:b0:4e4:c9e4:a45d with SMTP id
- ffacd0b85a97d-4ec1d0dcc05mr2644662f8f.30.1797503833766; Thu, 17 Dec 2026
- 02:37:13 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d1P+wq7F
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 96AFB1476;
+	Thu, 17 Dec 2026 02:56:49 -0800 (PST)
+Received: from e143943.arm.com (unknown [10.57.22.59])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id A43663F871;
+	Thu, 17 Dec 2026 02:56:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797505012; bh=FgpqEs6bO0pjV0Ytr7f+4sH5vr5FENPntCzia95exU8=;
+	h=From:To:Cc:Subject:Date:From;
+	b=d1P+wq7Fu9uz+CM13D0m1hyGpp4QvePyHBLrRyf4YAEoUc0EsdnGUVfLu7N862rWp
+	 nTq4MuNYg4NBw3cSiY7YJqwKx4csPYrpssH0Ut+B5kzdi4+5DNrM9DIwa5dO1b2KNM
+	 VtgUblq5q+oeRTlPwKwOWdeincn/04UFc2GVtEmo=
+From: Beata Michalska <beata.michalska@arm.com>
+To: ojeda@kernel.org,
+	dakr@kernel.org,
+	gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	aliceryhl@google.com
+Cc: boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	tmgross@umich.edu,
+	daniel.almeida@collabora.com,
+	boris.brezillon@collabora.com,
+	work@onurozkan.dev,
+	samitolvanen@google.com,
+	acourbot@nvidia.com,
+	rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: [PATCH v7 0/3] Rust: add runtime PM support
+Date: Thu, 17 Dec 2026 11:55:42 +0100
+Message-ID: <20261217105624.3301134-1-beata.michalska@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -104,44 +75,152 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-batch4-work-v2-1-be7e35af9fe2@gmail.com> <179750270610.3443699.15453206292673068815.b4-review@b4>
-In-Reply-To: <179750270610.3443699.15453206292673068815.b4-review@b4>
-From: Poil Zero <poilandgginchi@gmail.com>
-Date: Thu, 17 Dec 2026 18:36:58 +0800
-X-Gm-Features: Aa3M54pnKb2REGScb0lPDAlhjPid8GyXIN9SmYj5lvGgJxNffwfoKQ2N36uRUqQ
-Message-ID: <CAGdLfDeUmBziKR=Xjxw7AV6RxGZRr0ZWJEMKYUTKw10F2+hrPA@mail.gmail.com>
-Subject: Re: [PATCH v2] rust: block: allow configuring DMA alignment in GenDiskBuilder
-To: Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Jens Axboe <axboe@kernel.dk>, Boqun Feng <boqun@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	Vitaly Wool <vitaly.wool@konsulko.se>, linux-block@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 11:18:26AM +0100, Andreas Hindborg wrote:
-> Please rate limit your re-submissions. Two versions in a few hours create
-> unnecessary noise on the list. Please allow people to have a look before you
-> resubmit.
+Hi All,
 
-Sorry for the quick turnaround and the extra noise. I'll allow more
-time for review before sending future revisions.
+This series adds initial Rust support for Linux runtime PM.
 
-> Please also carry over the contract from the comment on
-> `queue_limits.dma_alignment` in include/linux/blkdev.h: drivers that
-> set a mask below 511 must be prepared to handle individual bvecs that
-> are not a multiple of SECTOR_SIZE.
+The concept for Rust abstraction gets introduced in the first patch.
+It provides callback registration, PM callback dispatch through PMOps trait,
+scoped request helpers for common runtime PM operations and configuration
+helpers.
 
-Thanks for pointing this out. I'll document this requirement and the
-fact that the block layer may raise the mask, remove the comment in
-rnull, and address the other documentation and PAGE_SIZE comments
-in v3.
+The registration constructor currently supports platform devices;
+PCI support needs additional probe and unbind PM accounting.
 
-Thanks for the review!
+The abstraction intends to keep the request semantics aligned with
+the C runtime PM core.
 
-Shengqiang Zeng
+Second patch integrates dev_pm_ops into the Rust platform driver abstraction,
+enabling drivers to register PM callbacks with the core.
+
+The last in the series is provided for demonstrative purposes
+(not intended to be an actual merge material).
+
+
+---
+v7:
+- Reworked the PM request API to separate acquisition and release
+  semantics, replacing PM profiles with typed release operations.
+- Replaced ResumeScope, AwakeScope and RetainScope with ActiveScope,
+  RequestedScope and ReferencedScope/ActiveReferencedScope,
+  distinguishing synchronous resume from asynchronous resume requests.
+- Added DisabledScope for temporarily disabling runtime PM.
+- Made runtime PM activation a registration operation, with PMContext
+  available only after successful activation.
+- Simplified registration lifetime management by removing independently
+  managed enable/disable transitions and the associated SRCU
+  synchronization.
+- Derived the initial runtime PM state from the initial payload,
+  removing the need to specify the two independently.
+- Kept the C runtime PM flags internal to the abstraction.
+- Updated documentation and examples to reflect the revised API.
+
+v6:
+- Moved the runtime PM API from rust/kernel/pm.rs to rust/kernel/device/pm.rs
+- Reworked `Registration::new()` to initialize pinned registration data and
+  return a `PinInit`; replaced the cloned, Arc-backed `PMContext` with one
+  borrowed from the registration.
+- Replaced the single `'static` runtime payload type with separate active
+  and suspended payload types, plus registration data passed to callbacks
+- Tied PM request scopes to the registration lifetime instead of device's one
+- Added SRCU synchronization and intermediate enable/disable states so
+  registration teardown waits for those operations to finish.
+- Fixed `ResumeScope` and `AwakeScope` handling of `EINPROGRESS` for ASYNC
+  and NOWAIT requests; rejected NOWAIT in the synchronous closure helpers.
+- Changed enable ordering to apply PM configuration before marking the
+  initial device state. Reset autosuspend and ignore-children settings on
+  failure, disable and teardown.
+- Updated naming, comments and documentation for the revised API and according
+  to review suggestions.
+- Removed the zero-valued `Sync` mode in favor of `Mode::empty()`, renamed
+  `RuntimePMState::Resumed` to `Active`, and updated the PM ops type names.
+- Reworked the Tyr example to use pinned hardware, PM and DRM registration
+  data with explicit lifetime and drop ordering.
+
+v5:
+- Added doc comment for `rust_private`
+- Dropped the `RuntimePMState::Unknown` as that was no longer needed
+- Dropped masking the RPM mode in `ResumeScope::release_inner` as that is not
+  necessary and brings in only confusion
+- Fixed the behaviour of `AwakeScope::new` when the `Request::resume` returns
+  `EINPROGRESS`.
+- Note on `RetainScope`: the pairing of:
+  `Request::get_noresume` ->`Request::put_noidle`
+  is intentional to avoid mixing the expected behaviour of `Scope`s
+- Cleaned up all the CONFIG_PM guards
+- Switched the `PMPayload` to use `ManuallyDrop<>` instead of `Option<>`
+- Apply the `PMConfig` only after successfully marking the devices devices PM
+  state
+- Dropped `#[pin_data]` for `RegistrationData`
+- `Registration::new()` is now usafe to with the safety requirement that the
+  `Registration` cannot be mem::forgotten
+- Overall cleanup for attributes and formatting
+- The `platform::Driver` trait is now sized to enable making the DevPMOps an
+  associated constant.
+
+v4:
+- Simplified the PMOps/DevPMOps type model by making the bus adapter an
+  associated type of PMOps, so DevPMOps is now parameterized only by the
+  driver PM implementation type.
+- Added DevPMOpsRef to pass typed, adapter-scoped dev_pm_ops references through
+  bus registration code.
+- Made DevPMOps own the generated dev_pm_ops table and require a static
+  DevPMOps instance for Registration::new().
+- Made the runtime PM payload mandatory.
+- Replaced the PMContext enabled flag with an explicit Disabled/Enabled/Dead
+  state machine to prevent re-enabling through stale PMContext clones during
+  teardown.
+- Updated with_get() to reject NOWAIT profiles in addition to ASYNC profiles.
+- Changed AutoSuspendDelay to i32 to match the C runtime PM API.
+- Renamed RuntimePMState variants to Rust-style names.
+- Dropped the local EINPROGRESS error addition: already available
+- Updated the platform PM wiring and Tyr example to the new DevPMOpsRef/static
+  DevPMOps model.
+- Cleaned up comments, docs, and minor typos.
+
+v3:
+- Dropped macros in favour of plain encoding of the PM callbacks
+- Moved Mode to use kernel::impl_flags
+- Generated PM callbacks, the stored payload, and the device cast
+  are all monomorphized for the same (Adapter<T>, T) pair,
+  with the registration sealing the contract by validating installed dev_pm_ops
+- Platform PM wiring should be type-safe now
+- Tracking runtime enable/disable state
+- Few fixes for issues pointed out by Sami Tolvanen (samitolvanen@google.com),
+  like making the registration teardown respecting the CONFIG_PM settings or
+  fixing AwakeScope for async/no wait calls; Sami is also the person behind
+  adding get_if_active variant (much appreciated)
+- Changed base branch
+v2:
+- Moving away from the old PMContext<T, Dormant/Active> type-state design
+- Introducing an explicit Registration<'a, T> object.
+- PMContext now carries a lifetime and is derived from the registration
+- Callback data is no longer recovered through driver data
+- Simplified PMOps
+- Runtime payload handling change
+- Request helpers slightly extended
+
+
+Beata Michalska (3):
+  rust: add runtime PM support
+  rust: platform: wire runtime PM callbacks
+  drm/tyr: enable runtime PM
+
+ drivers/base/base.h             |    7 +
+ drivers/gpu/drm/tyr/driver.rs   |  214 +++--
+ drivers/gpu/drm/tyr/file.rs     |    4 +-
+ rust/bindings/bindings_helper.h |    1 +
+ rust/helpers/helpers.c          |    1 +
+ rust/helpers/pm_runtime.c       |  105 +++
+ rust/kernel/device.rs           |    1 +
+ rust/kernel/device/pm.rs        | 1355 +++++++++++++++++++++++++++++++
+ rust/kernel/platform.rs         |   31 +-
+ 9 files changed, 1665 insertions(+), 54 deletions(-)
+ create mode 100644 rust/helpers/pm_runtime.c
+ create mode 100644 rust/kernel/device/pm.rs
+
+-- 
+2.43.0
+
