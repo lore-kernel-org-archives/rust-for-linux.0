@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797496540;
-	b=BIATU51xB5YyjNcaVzJoZwc6Ly4qxwvJGInt10EEVOdyINxypyTsuN/xIX1IVrCoqNzA
-	 qtRUruSTK9n26cu/tdwgzuiMhO8z9nXRm1UNydNhSLoRJFMQ2CLHhBJLFsUM6h4pJAEfW
-	 gqaoU9ENwU2ZKH0YOscfSj/5SKK6QPlmEj7rL4ojmh/LhY0IRewiIhfhOqxNc8cg6yxW2
-	 IJzOtNToAeV1n32Qw2uUFXCWCGQJMmdcv3O9Qt3uGNPcPGu+J68ouepj2N+nZVhE8O+gs
-	 R/2E9pewVODEtd0Gdzs2IhdHb917B4XW0pHU5pUPzXZN1NR8/D9xIuXwG7zOJk6/8LA==
+	t=1797496550;
+	b=NB11EGGNRTBcUSe55M3oYv2rAwh1nAzVckTDLneN+ltaYtCDdZNb1KfJW+iWvEVMex2a
+	 7eG+ngQ9Ax8bEzjeyYkIwz088W7aH/LSy/OGFTvH8w7smqk9oGth818MbNdGZq1BfewQk
+	 wnN73IHiO5Qy6hht9cIWzX/MJGN2E9C+5G9+o1Rjb8doFa2bUatjOPcvSR534YOmUug/9
+	 iVdeuOgGmWMrk0Pf5Ztc8EmG14gH7tKfyJUlXspfJ6uB1lBDr40XoHKTSn0ydRzvOq/Cs
+	 9/4GoIZ89CO7Gt1E8JNk81ASGMae2UP9BQp6NZ1AVMwPwEpjSxHPcyW+v2Q543pTaTg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496550;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
@@ -25,61 +25,60 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VEjPW9GRQf/P9bidfdw1NTHnpApMTrOXMUnzUY3VQAQ=;
-	b=oALkIEjUro6NBcpV7veOFH/Ont4Eui4hWNHeJW1jqc2Qy4qAzn+iUIZF7kZBTradDsYa
-	 iw19ID20VzBXOVEBQfSVZQWkKMnrrso2EhlZES2EaWsZvnATg1yoB+cZxWVmyadM24Oh+
-	 JvfEJDdan7ne8b3PPBsA4RpoRDzYk/5BbJ1n2mvRglcgRLX9kFrGLfCxrBlOBxvgiVCwv
-	 nxdrXsjRVsRTZU6EKPmTrPP3vrNrAiTk7M0vHRe56h2z57JU01fqtCmExEge+GETwI+vK
-	 0LroS95As0ZYNmIyef0H7cmsxYVkOROIFjFzd6F7DE3UrzyTRxcP5zZEcf9Z6/etVRA==
+	bh=jWQZ1QAZfvNRoQwOwvM8MJ4/lPgFfco0giXPvSPNx0A=;
+	b=MH6AbkOxER6l5HLSthyy4HUYS9fQPY39fiDepzHjRxucdaXxuynGDRpQlUyKMPnXksaQ
+	 cWObZwRGd6Q4kRYjMtfZsgpe7KNtA+Zxza6nuUvcODMv8RbuhyrRu5JoZMYTl6WjPDPJw
+	 AfTiUbqzTzHKE9Yx0raZCt+Covhu3tqDYfWt3AYrepADSKSja95BRRIt+d0O+GSfubNoj
+	 LXM/vG2tp78bq0iNrVwANCYvSuPRl6LL+/CzLY92Jy67rrqg6DHJvEQ2oXHPqECwHgzzW
+	 DmreJxaGGlmNiJWCXiNQJ4/H42GUnz05ENRa9r7sGbuPe+FYre1GtUoAkqsDgqSAHiw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mYVGoryc;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Xi+NwFql;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.44
 Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013044.outbound.protection.outlook.com [40.107.201.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E24606A689;
-	Thu, 17 Dec 2026 08:35:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E24606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB20660A2604;
+	Thu, 17 Dec 2026 08:35:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB20660A2604
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mYVGoryc
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Xi+NwFql
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RVDf6uUqdZZbGbRMT58qgYq7Bpxowx5ZYfGROiCKAYNxQk+WFscfjNTE3VQ1HuC0jk16/gmRvX1+Tqumjrb+QAwDjKEpM7GPJZr7unvCjOoyjns52zKj2KOIntSW/CIGmDJiMbEvEVQOe1DM7///NlsoLCx3cbV9iOOVgHRthsjHODQNMbfAcmKpB0Bth9Lf/NBi5TtQ7je47iF+Fc3BVZcyqC+yneAzrDSiEdVBFgLCQ66Vyf1XB1UqG+iDMPuqiUXqq9kRXSUWzZvs/hVfbmsJPMyhvtijbKVulq/jZ2Ap5JoXbjUk5MbFbkGxsTtcTN26IyC+CqM8PL2XtM2j7g==
+ b=WGkr+uwFXUszIAnjJyxXQrstIhdaZrQ1hb6w88SOSis3Dd3BMbFJfdlMczrJWoJkHJwdj0gFFdmtCSF0WBHeyg3VfpcQEWsV3rAtaRq/MNddXdiIinPJliDDtP/90zoS3k+2xVHFhGc4V/XnRb/20/gC+d4stRs1CQ3YTyABdKccF5ptVuN/lNJ4WcjNAXnozf+6lMhHC7iJxhQs8BaSRDpqqkus9LbFJtegU7oa378SoppPKZcpZw3I+kAqqrAIWMCjEYFi60tLpWteaK4f0tZgN2XO17chLNPDPOzey8i1YyZs6/H/mWCkNxSXx3K6HsNe4IA+Cvv/yxa5p35wgw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VEjPW9GRQf/P9bidfdw1NTHnpApMTrOXMUnzUY3VQAQ=;
- b=PAgjssaSo8d4yY9i81vfqGTkgtmYffLwL10Mv+cf+kaWhkNgIHjQKK46DP+lw9FjNINq/W02+UGrZ7GYdjvE5tVP473dYhbZjbYgIUSwTXVptKrKZKSNi0xHzvVA0B3o8OpgDfoAmjRUonfPidBgcgrA3HSIVt+1XU+Qti+V5j3loH3rYsLLsZi/M+W0UO/AgIjP4v5I/mV+GIxCPY+zaOsEUTdGZ714nM9HLrIZ4z3G5sMcM9d5nXXve3K+8DmCMcOvb4dXFuyncpqRyjQxYAu98PueytDFo1mI0uS7qttI3yctl9CVqNP20lMrMyZ87vjTiZCPpu8qBajsgm30oA==
+ bh=jWQZ1QAZfvNRoQwOwvM8MJ4/lPgFfco0giXPvSPNx0A=;
+ b=FQeCC+1uiJe6m1iTmNf9nts5J3ApP9kbsfcktd0gXH6i9gYqQrt3PTmOw5qyRhpDI17W4iEKqpe8PkA/vIEsshSnD7VnRWdgqF2FEamXWoT7NDdZx5H93h6rw6rxvkqpFIHSfMbOVyDXtyDvUrySskAUyJpQWaxGNeF+ZtcGJZrv9CFuwgPzLfadhNGuvvPVfa35FYHTmOuCId4ryjgCX1BnBdAwlFxXfuj59Rp2JZLeZbee5d1wFVJ5DtYDYIlID3cBMUHihVdHOR39q8mgduSsF501BTEvlWrywFxZVpJ0UaWf0+yca9xIFwUNiTkKQcP4dWCyeaN6avT/cwHVhA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VEjPW9GRQf/P9bidfdw1NTHnpApMTrOXMUnzUY3VQAQ=;
- b=mYVGorycAUzLHy3M10yLIJxqtjt41cJKQzT6Vubu64TL0kCyI4r9ZP4dYWLWGXzD0YKvVPF53zViPNU0ymsHQnKF36D3w4prSH++6M/bcuTdepiviACBRwnNaRXMiHoXAmHMSciQJe6GCJ3Ao7Ss1xwIVm0JxY+qtIBWcDQk59yiM52sx7u7Kr2V4MjVZZOQ4NOeQLPCZQhsCcSsqxnlYthbHbdiep3yfdYIMKL3QEzCcLlrozADk1qhm36B/Cdmb04bjPqEmv/oPsicuAN1E4S1bbGTWaRF6gfwfLGhmzXG23jroVuTd+oSXCGVTBbyw3CRA/7dXJzueNrgF9//DQ==
+ bh=jWQZ1QAZfvNRoQwOwvM8MJ4/lPgFfco0giXPvSPNx0A=;
+ b=Xi+NwFqlHoNwsQ6cvUaDBSjZMYoewfXePkIoT1FlfMH6mJexmlXdTyuplD8uv99iM+fu238jUgxJq5lDBDpG8sZMWjrKNVAWGJtmn9Dqdlzo9XOzPzEurBCMfajqif1+p0Fj4rQE+l7Ked1QiEr9AjimIfnwqmWgk9nntBi45cPw8PoPJh12hWuAzPXsuCzv03bvoYUc+tHF/Z4dDE8XcgnGbV47Mli6VNhiUzy/3d9wGAP1PWB4Czwodkrct0iVus0KuTN5MFWoWYbIZn48KRIHaShXy+taf+MK7qFfvDj5/Ncix6eQIKvrxMd9IH2z6Yy+y0PVkj+KyliHkUfDCg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
  by SA1PR12MB7247.namprd12.prod.outlook.com (2603:10b6:806:2bb::6) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 08:35:15 +0000
+ 2026 08:35:18 +0000
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 08:35:14 +0000
+ 08:35:18 +0000
 From: Alexandre Courbot <acourbot@nvidia.com>
-Date: Thu, 17 Dec 2026 17:34:39 +0900
-Subject: [PATCH v4 13/18] gpu: nova-core: gsp: zero-initialize FMC boot
- parameter structs
+Date: Thu, 17 Dec 2026 17:34:40 +0900
+Subject: [PATCH v4 14/18] gpu: nova-core: firmware: add r000 GSP bindings
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-b4-r000-switch-v4-13-5bdb5cfe3d4a@nvidia.com>
+Message-Id: <20261217-b4-r000-switch-v4-14-5bdb5cfe3d4a@nvidia.com>
 References: <20261217-b4-r000-switch-v4-0-5bdb5cfe3d4a@nvidia.com>
 In-Reply-To: <20261217-b4-r000-switch-v4-0-5bdb5cfe3d4a@nvidia.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
@@ -99,8 +98,8 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Alexandre Courbot <acourbot@nvidia.com>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: TYWP286CA0019.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:262::6) To MW4PR12MB6873.namprd12.prod.outlook.com
+X-ClientProxiedBy: TY4P286CA0030.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:2b2::8) To MW4PR12MB6873.namprd12.prod.outlook.com
  (2603:10b6:303:20c::17)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
@@ -113,105 +112,493 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|SA1PR12MB7247:EE_
-X-MS-Office365-Filtering-Correlation-Id: a84b4d67-7008-4ec3-b2f9-08df5c18ac34
+X-MS-Office365-Filtering-Correlation-Id: 05adcd86-4aee-4757-2121-08df5c18ae2f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|10070799003|1800799024|376014|23010399003|366016|56012099006|11063799006|261009223027099003|921020|22082099003|18002099003|261102123227099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|10067099003;
+	BCL:0;ARA:13230040|7416014|10070799003|1800799024|376014|23010399003|366016|56012099006|5023799004|11063799006|261009223027099003|6133799003|3023799007|921020|22082099003|18002099003|260925021911599003|260925021311599003|260925022911599003|261102123227099003|261022115727099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	cGlbdyFgI5nGyq+PiM56aEd4fXvTBuRUiAgvyAYPVkIhdkJrFMXAtGd/4mOcV44ChmhJMCb/wlutDABqKJIsxaM+OX0mwYCegvI4nXmiMh2eNV4fWdeEuSB0nIH13GxkpbY/RcRRhPqxeoGwOipqUCyDCTBHj5zMRw+tXyUhpLwAcbKJATCbS8cgIDXsfYqvLCN2+mblacA7gVfHvCtiazmMYLvpbx1ckBhCI/v70HkOQ8+eqFCmuLrq5zeqd9k7YRY87aj8RADn9aO4//1GT3ZjB3q8yqDuloXhQvX6lhZUnt9FH5dOitgFx4VLigVefkjMTTh2ZmPs9oqe9OIzRBj6As0Xj7pt3ArgxDc8EIzPfExgS6gopML+GTN3b+5lFIkku86HFBXRYLGNM1aEb+rOVqFmjM0AsgyGaIHgK6QfC6a/cBBn87NKtTAzGhHcaxZryjk5A5FmaeoP7I2ctZUleXLCrBjHvaH2McP6SAWLkq72f9PJ4g+Ucb7+cK5tahjvpBOpvHnmz8JMiaZilxOgVRN7L7AWiBgOp6AyHRNW34+/XMyYrxfO+rH5k2fmnTFPCOl0aFDLooO0Ou+3olzNl3M0BtEyglMp13KBTtGNvrkKG5vg1B15KI0ESi5JyVH+oX7PWl6/Vn5h3M4kHGxIbS9uF3RzluLTm7ztXpHtwwOP2ZKRJblvcqLcYqB9DPcINnkdLUfXXi47pk1hKA==
+	OdJkov3ajXwPfy5+pyNS86SrrRQV2m54CLuLy0o04Z8xyE9KwPwoxLdO6J9DNPsLvf2NEpp05mqYQeomh3ZN6bXNgxAQgoB9BIC0BzSEZxEeMJJIvRm+TJY3I46DhAIIoN5SbkU28RtuKq1Uo2j4IqcjG7y/b4ZrxUfXFOvKhfHTgmvXHobYVngZyu9gVhcjWQMhqqcSMWdO3LmD9UyxfVI+ODnYFmA8HAnFo/QTkbpjq9Evu5q/T0ZkhZr3AhW/FS5IHVX2WRvjoNg9EmKIvDvN8k2lFDLM5lmo9w7Yqd8NCKJw9l9b3NL/RUYRvm0Z+9BecQeQfu5+53hGhGDMQ1fs39mtmOjInQXVg1YcnwQ/ZFUiUFBlK9FKX4DS6pegKDfiZKFyDjKzGGTXVTCyDSLq6895Gk1Xx6ppYdqS7bJoftZ3n62FlEKm1F4dPC6irzRWGYKkk3m1c++dp481FVJDQY2ozHLJVMMrbOXvt2P9n1S+wmKKKXwmVVoeOKCa3X7cv56W6WuX+s4M/i165ouhV/JfTQxvCNKC5mLDGUP3403ikjOmQr5LbParnIXjpGAFB/xJurgLDlGmcw99PI3NDh4HhSqielTAxqX8BULlIGf6znWldemNd2ApPnUexyaC/b8kiBCyDAA/m+dkUg+nEk7xkTCnwFnhXUS9DgSBGQ2LsSww2mM8e9AlM/DvlvW7RXHohNEDb1EAghekjA==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(10070799003)(1800799024)(376014)(23010399003)(366016)(56012099006)(11063799006)(261009223027099003)(921020)(22082099003)(18002099003)(261102123227099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(10070799003)(1800799024)(376014)(23010399003)(366016)(56012099006)(5023799004)(11063799006)(261009223027099003)(6133799003)(3023799007)(921020)(22082099003)(18002099003)(260925021911599003)(260925021311599003)(260925022911599003)(261102123227099003)(261022115727099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?blNLNXFqSU5aTkJDVWdwSkwxbDk4SjdSNmd2T0RVYWMrQ01manNoRE5qeEo0?=
- =?utf-8?B?cmM2SXh1NGZUODZ5VlM3aXlHMGZ4QVVzMllGQ3dZcGxyWkM4ZDBsdGdXc09l?=
- =?utf-8?B?NmtQMktEdWQ0Z3pBam0zNXdNN1ArS3lmTGdzYy9HWDJYOUFaTncySmFjcENp?=
- =?utf-8?B?ckV2NDhTNHpsQ3J6NEFUd2dJTmpZWmd5YXFPazgwSEgxVWpYZXNuenMrNGlk?=
- =?utf-8?B?c2NrRkYxOU1YeGtBcVlaM3dWNCtKS1BlV1BxY0xid3lnVWtnQnhsb3VaWEhl?=
- =?utf-8?B?RUNZRHRVYlF1c1NpajF5RkFKSC9BRVBtRUQvUXZ2TEZnQWlNK3RwcU9ZaThF?=
- =?utf-8?B?cVpLaSsvRFZReGROQ1IrS24ycmVVbTlHcG50eEQ2MkUrUUpOM2Z0MzRNZkN0?=
- =?utf-8?B?Y1JoSW1mMDhLekczZ3dPbGR1OHByRWUzNnJTYkE4NW4vTXFSTVRRMVFac0pY?=
- =?utf-8?B?a3pJYk9WUmlHQzBicEF4ZTZRalIzTzNqdDlzaFpSN3NiZWVwZGRQYVNhT0Jk?=
- =?utf-8?B?UUxLSk40QllZQ2diemM2NEtVTjRJS3hDd0lSTVNGeG0rdHNvVVVPajM4U0FI?=
- =?utf-8?B?QlZPY0UzdzZWZjBLSkd1ZHdUYUYvdS9YemhicVllSW9vbFRQRWlGM2VPOHZm?=
- =?utf-8?B?S0FrUktVUjJwVEU5RFJyMWExbjB0TVRsZExscWV5RGVJSzd6SGNmR1dWeCsv?=
- =?utf-8?B?UXZPNmlDbGxmdnRRaHAzMk5GUTVLejl3cWVKcjMvaVFtVHNIYUNxbU9GbXBL?=
- =?utf-8?B?aXFXQzVBdUJ6ek5Pb0JXaG0rR1VYTzFrZU5oUzJwaWg0MlJzS3YvbkJ6Mndo?=
- =?utf-8?B?WEU4MVk5d21TY0dwVnkxcDR0bFpMQU1VRW5sSHFpd3VEdys4V1duN3lUYjhu?=
- =?utf-8?B?enR5K0JIQzV6V2QyUWhuYkJPVndGUzUzbjV0ODhLbG5jT1kvbFZkdThWSEtM?=
- =?utf-8?B?Zy9OcTVMVEdzRUJkUmtQM2FhWWZsZXVEdTZLL3F1WitvOVErVjQ4YWtZNUZz?=
- =?utf-8?B?NFFiVmNOcmpGRWhwMnNDc2ZRWTRPNUxRQ3pjM2p2K0N3R3Axb0FxTW9VNU5R?=
- =?utf-8?B?WG5VOWpVN3ZUczFVZ08rL0QzTktUbGowQ1JncUVBM3VSMlFXRXROcjZ5NmtF?=
- =?utf-8?B?QzlYTE9naTE5UVRBajdvRlQ5QVRiMjBDWjU3dHBzc3dPZkVvZzFDTkJDbXo0?=
- =?utf-8?B?NytKZm1OQ2NVWVBUaTNYdmpsWUlqWUhvKzY0SlRtd3lWcEkweGpiS3EzRko1?=
- =?utf-8?B?d2E0OFY2SDNyVG16ZGxBcU1CdzZ6TElvTFNOQ3U2NXpWVVB6VS9lbnN4M3Nl?=
- =?utf-8?B?c1pWYmFlRHpFL1pOSTRMaXFSVkxPbkxoa2NnQ1NvaWVXUXBuVWpwdllmN0Zn?=
- =?utf-8?B?YlBLNjUzbWx5eXp3c2lPbmhKeUFDUFJTd1AwSnp0b0FGeDJLaERHU2l1aDZv?=
- =?utf-8?B?ZlRGMjdkYTQzSzBwV0J5NXZ2T25zRUIrN2lMdzlPZndLQWM4T2V2eFNmbVRm?=
- =?utf-8?B?ajNoSGMxRGVtZ2ZWMmtJaTd0ZnZpTXM0WTlSYTNWNTN6V1ZwTXVtbDh6bTd3?=
- =?utf-8?B?RW5adWtHbXVXUSsyVWV1M2hqNEtuT2l1WDNoZjdrbjJoWFBlUmNNbHJwT0Vw?=
- =?utf-8?B?Y3RHSHVxdW84MXNvajZsYWJSTXBzOFAwS0s3MkJNUkhIT0J4YTc0ZGczOTUw?=
- =?utf-8?B?bUxOS3dlWXdqQm9Qc2h1ZnlBbFRBZzlwbFcrTGtuSUp6T2QzZXV6RU84M0wr?=
- =?utf-8?B?ZnpnMGR2UGk4emo3QWNmRDZ6bVg4aTd2a0dVbTJCTE5DL3FJbU56c3dzb25O?=
- =?utf-8?B?YjhFc2xwYlZDQTY2VUQ4TDczUERmT2ppZGwyK3pWTjY4S0dKOXpKQmE3THdV?=
- =?utf-8?B?N3htRlpEU1hYU2ZWVEtRR3liaHZrb29hUGs1dWlLd1FLZnBBbENmbnU1bXpD?=
- =?utf-8?B?TTl4bDRvVDdMRTZKT3Fmd0IvRngvNk5aU0ZxQ25MV0FhKytvMTc4Y204RFZS?=
- =?utf-8?B?SDVzZk1heWtGVjJIeGhaTUs2UFBiUUtwRHBuVUU3bW5vbGJvNFc4TzhocUUx?=
- =?utf-8?B?MC8zS0Fqc1RoTlMzbUI0MHdWeXZYWmF1VkdsZEhzaHQ4bHdHVlZxQXhrZkJx?=
- =?utf-8?B?QzNWRkV1VTQzcmxBTWg3ZkN4a1ZweVFweVpvTUkwVFlrelltOTUvMlVxZUFz?=
- =?utf-8?B?dm9sSm9PajVKVWFaOU4ycmpqYzI2ZHg2QU1HY2VqRnFYS0pBd1Z3UlMzM2h5?=
- =?utf-8?B?RGZiVDRuY0JxMHh4MHVsU0xza1ROYlN1R3Q2cDJBeElwYnJDMmlJV09EQTJY?=
- =?utf-8?B?dFRvRFZCVG5oeHNYbUtQTjVjYWc3OENna2V3QTM4QUhCbGg4T3V1RCt6OEEv?=
- =?utf-8?Q?n+/hBRfE0o67YXb7z1BwJL5L5M0CUk4rLzXW4lNppACLr?=
-X-MS-Exchange-AntiSpam-MessageData-1: HEzE2zHx0FtUWA==
+	=?utf-8?B?YllFakdEbmNDaDdyRzlSNG11c1R1amYxTVovQzdQSXVsVEFMN29xQ1pQYm1i?=
+ =?utf-8?B?b1JXODRuek4wMjc3bHJNWUdtaXY0eVpvMVpIMVNvZmV4cjdIRkx0bjVmVElh?=
+ =?utf-8?B?Q1VHVUdOb1ZVdVJ1SXZXRXVIak1VdDJ6di9GMHZYWkVFMnFCWDhBb1dpaCtI?=
+ =?utf-8?B?TXZ1UXY2azhCYXRQTTE4azdlSkNFejdVck1ISnlDWTAvSnZHeklHc04vczNl?=
+ =?utf-8?B?L3FxbXN3aCsxWmN1QWxoVUt5UXlUTTQrTFpyOW1wa3UwdXI1djNhZU01NXJt?=
+ =?utf-8?B?bXJXNmV0ajRQLzJ1MndvcXpSekU0VTFmUCt6a3ZMU0o1REF6TzlrODhxR0FP?=
+ =?utf-8?B?eDVPMTBFZjVqVTBIdFZPYk0yL3VneGd6aTBnczkraGlHN3U0Y3cvZk5KTlZJ?=
+ =?utf-8?B?UzZ0dHgvQ1MzZEE3U3NBRmxtSGFsNytRYzRxbVR5K3BmNkRQUTU1RzJQR28y?=
+ =?utf-8?B?QTJxb3NpTVByTklNSG50Mk9XR2hNWEcxeno0Wk15eFNBYTF4MDNienJIbDVQ?=
+ =?utf-8?B?OUlMTS9ZYlU0UEUwKyt4WU1jUkJ0OU9IVDZsa1o2QnQxTWhvZEdGRSt6Y3Rv?=
+ =?utf-8?B?ZSsxc2ZhclIvdThyMzdqYVNZdm96U2VHaExBRmx4N3FRN0dXclRULzN2YTBT?=
+ =?utf-8?B?TjliM09WQWZOaE16V25MNEN1UXBRcFN0Qnc5QVZKNEd6SmRyempzMWVjNlNy?=
+ =?utf-8?B?N2F1NTNMbDdTODd0MXc1RndWS0NEeDZQbTBZN1pPZGNXaTZGUk5zOTRRa1VW?=
+ =?utf-8?B?cm1Ec1BDeThzS3RKUjMrMVVjZTV3Rm80a1hia1Z6RmgwR0UvV0JpOUpLRDVW?=
+ =?utf-8?B?WHlRMkl2eVBqVDB6ejFWUjlzbmNkMmZVNVhTOEZ1WWE5a3FQc2wwbVM4d2pF?=
+ =?utf-8?B?cWh1NVltK3pIdDRKdG5BUXBQR0U5aitzQU9USHEzSXN6N2RiQVIxWlN6cHF5?=
+ =?utf-8?B?VEZDTGRRMUlFSU9paC93QVFJSmFUTmI3STNlZjA3bXZ6YXBybytLd1RGUXVL?=
+ =?utf-8?B?WndhNUROZnZrVUo1alkyY3IwbnJ6dFREL3FrUkVMTHVoQ1IvaWdyRW5QZkF5?=
+ =?utf-8?B?SFJ6VnVGUHFEb3kxZnZoY2tLbW5BNVFBRTRackhmckN1SVNGbHBQNTZPY2Iy?=
+ =?utf-8?B?ZmRyTWxOUlFkbTFySkpEc2hwekF6V3M2d3BWWmthb3JPMmZyL3pKSzBnWllw?=
+ =?utf-8?B?RmZSQ0UxU2xSNk14eVJKS0tRNFNqVGVnalF3ZVZyZWpDd1ZqalY4ZzZONkl6?=
+ =?utf-8?B?Z1l0dE01M3JQQldWVE9KUEZ4d1hhWi9BdkUwZmgwOHBVR2JNYThTUUQyR25z?=
+ =?utf-8?B?OEp5S1UxdXJMeWdNaWZ1QUs5ZTN2SkFQaWhSMWZUYkFVQXpXenhSR2RkTGhY?=
+ =?utf-8?B?eUVBVXBZRHRESlM2SlpIL09HTlZZbWlORDBEbkJhbXduSGZkZ3FScHRMZmZ6?=
+ =?utf-8?B?ZUEvZkJUVVlHbmNoekVndVo3cFR5NTgzVnl2R3NYU0U0M21FbmtjZ1JVdFNT?=
+ =?utf-8?B?UWN5TzVhS1ZiTmJJQTE3Z29RaC9KK1lnc0pMN1lPOUVBODBET1BUWGlvbDZs?=
+ =?utf-8?B?RVphRjJjOElTckpDOHNXbVZxWjEzVkFOKzNOT09uT2RRR2p5SHlzdzdyajNl?=
+ =?utf-8?B?V1lqZmE4eTRPTmZ2UUNJc3RhMlhpcWJFQnh0YTNKNTVwcXkwZ2hYd0pBTmc4?=
+ =?utf-8?B?NUdpbEhuRVZKb014bWVjTUdYUlpSVGEyMzNjMjlKTVpPd2VtNDhyTDFhZ2Nh?=
+ =?utf-8?B?YVUrUzFPMkh0L0NPNmg5blp3SEpHQjFabTZUdWZVM2ZGRGxDb1lxUWhsOEZS?=
+ =?utf-8?B?bG1OcU5TL2tjNlhPZ1hUcVdNT1NZcnNoQkVHeU81UU1MTXlLSkNRK3M3NHph?=
+ =?utf-8?B?RVBpZXQvdExpMG0rU2w0eE1qSDRPS09EZldVcVcrNXBnY3JaVVRyZTJ3ZUQ1?=
+ =?utf-8?B?VVRXSTI2VGkrSDRIcmdKbUc1eGIvTFBUbmlET0dHcVEzVCtkYUR0UzFoTjcv?=
+ =?utf-8?B?N3ZNQ3M3ellKQTdMMVo4U2VXRGxqbUpIM0pabU5oRjZIUVZCaXFGcGpxSDJX?=
+ =?utf-8?B?Sk5XVHdORmt1WTErVGo0RWptY3hDVkJVeGk2SExvbkpoUFpBTFl3T3F1MjRW?=
+ =?utf-8?B?aUROZXZOclgwdlFFNmJtR1V4cXZjYmg4a2dyVzlLTTVETW1jUjVzQmNyUXpZ?=
+ =?utf-8?B?dWNhRDR6QkZYWjkwVzF5SzVHTDA3NjBYN0YyZE5hUWt1cXltWGx2WkRGS2gv?=
+ =?utf-8?B?K1JPVTNGZzFpaGFRRkJpNGlBR3k5VzV4bGc5Mm1aa3VNUms1R2VsYVFuandl?=
+ =?utf-8?B?dzhubzRNLytUd0gyWGVGb0dhWStXSnVsSG5wTG1QRndHVFRqM2p6UnRVSkpG?=
+ =?utf-8?Q?WDlB5Z4hGwB0MOhoTIAJFAe4H1i7RMDEcKqcWQ5vLTHT2?=
+X-MS-Exchange-AntiSpam-MessageData-1: lM8YzZY3BfjfsA==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a84b4d67-7008-4ec3-b2f9-08df5c18ac34
+X-MS-Exchange-CrossTenant-Network-Message-Id: 05adcd86-4aee-4757-2121-08df5c18ae2f
 X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:35:14.9153
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:35:18.2393
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6kfkjCis1zjwcf5T1Jq5gJU+uCPFmZwrAb0DNF7gZOwjTIzi3jFQeYf2tkAfaSn+Op4eCMSuiLgo1m22uypRfg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: /eIEgupudGdlGW5MTPNfXaSk19wi5PoBVP4ya6mYnVUQ73Y3MqZWdhh6c+B6opcmDF9ToLQc854TV82sJ+p9tw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7247
 
-Use Zeroable::init_zeroed() for the remaining fields of
-GspAcrBootGspRmParams and GspRmParams instead of naming bindgen padding
-fields, as the r000 bindings replace those padding fields with reserved
-and zero-defaulted fields.
+From: John Hubbard <jhubbard@nvidia.com>
 
-No functional change.
+Add the generated r000 GSP firmware bindings required to switch the
+driver from r570 to r000: heap parameters, RPC header and function/event
+codes, WPR metadata, LibOS memory region arguments, msgq TX header, GSP
+startup arguments and FMC boot parameters.
 
+Nothing uses these definitions until the switch to r000.
+
+Signed-off-by: John Hubbard <jhubbard@nvidia.com>
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
 ---
- drivers/gpu/nova-core/gsp/fw.rs | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs | 385 +++++++++++++++++++++++
+ 1 file changed, 385 insertions(+)
 
-diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
-index fe4e3e3d3283..08be50cd6eca 100644
---- a/drivers/gpu/nova-core/gsp/fw.rs
-+++ b/drivers/gpu/nova-core/gsp/fw.rs
-@@ -1263,7 +1263,7 @@ fn new(target: GspDmaTarget, wpr_meta_addr: u64) -> impl Init<Self> {
-             bIsGspRmBoot: 1,
-             wprCarveoutOffset: 0,
-             wprCarveoutSize: 0,
--            __bindgen_padding_0: Default::default(),
-+            ..Zeroable::init_zeroed()
-         });
- 
-         params
-@@ -1277,7 +1277,7 @@ fn new(target: GspDmaTarget, libos_addr: u64) -> impl Init<Self> {
-         let params = init!(Self {
-             target: target as u32,
-             bootArgsOffset: libos_addr,
--            __bindgen_padding_0: Default::default(),
-+            ..Zeroable::init_zeroed()
-         });
- 
-         params
+diff --git a/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs b/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
+index 959e397c26aa..2d25cc39b323 100644
+--- a/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
++++ b/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
+@@ -73,6 +73,23 @@ fn eq(&self, _other: &__BindgenUnionField<T>) -> bool {
+     }
+ }
+ impl<T> ::core::cmp::Eq for __BindgenUnionField<T> {}
++pub const NV2080_CTRL_GPU_SET_POWER_STATE_GPU_LEVEL_0: u32 = 0;
++pub const NV2080_CTRL_GPU_SET_POWER_STATE_GPU_LEVEL_3: u32 = 3;
++pub const NV2080_CTRL_GPU_SET_POWER_STATE_GPU_LEVEL_7: u32 = 7;
++pub const NV_VGPU_MSG_SIGNATURE_VALID: u32 = 1129337430;
++pub const GSP_FW_HEAP_PARAM_OS_SIZE_LIBOS2: u32 = 0;
++pub const GSP_FW_HEAP_PARAM_OS_SIZE_LIBOS3_BAREMETAL: u32 = 23068672;
++pub const GSP_FW_HEAP_PARAM_BASE_RM_SIZE_TU10X: u32 = 8388608;
++pub const GSP_FW_HEAP_PARAM_BASE_RM_SIZE_GH100: u32 = 18874368;
++pub const GSP_FW_HEAP_PARAM_SIZE_PER_GB: u32 = 98304;
++pub const GSP_FW_HEAP_PARAM_CLIENT_ALLOC_SIZE: u32 = 100663296;
++pub const GSP_FW_HEAP_SIZE_VGPU_DEFAULT: u32 = 609222656;
++pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS2_MIN_MB: u32 = 64;
++pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS2_MAX_MB: u32 = 256;
++pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS3_BAREMETAL_MIN_MB: u32 = 88;
++pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS3_BAREMETAL_MAX_MB: u32 = 280;
++pub const GSP_FW_WPR_META_REVISION: u32 = 1;
++pub const GSP_FW_WPR_META_MAGIC: i64 = -2577556379034558285;
+ pub type __u8 = ffi::c_uchar;
+ pub type __u16 = ffi::c_ushort;
+ pub type __u32 = ffi::c_uint;
+@@ -81,6 +98,277 @@ impl<T> ::core::cmp::Eq for __BindgenUnionField<T> {}
+ pub type u16_ = __u16;
+ pub type u32_ = __u32;
+ pub type u64_ = __u64;
++pub const NV_VGPU_MSG_FUNCTION_NOP: _bindgen_ty_2 = 0;
++pub const NV_VGPU_MSG_FUNCTION_SET_GUEST_SYSTEM_INFO: _bindgen_ty_2 = 1;
++pub const NV_VGPU_MSG_FUNCTION_ALLOC_ROOT: _bindgen_ty_2 = 2;
++pub const NV_VGPU_MSG_FUNCTION_ALLOC_DEVICE: _bindgen_ty_2 = 3;
++pub const NV_VGPU_MSG_FUNCTION_ALLOC_MEMORY: _bindgen_ty_2 = 4;
++pub const NV_VGPU_MSG_FUNCTION_ALLOC_CTX_DMA: _bindgen_ty_2 = 5;
++pub const NV_VGPU_MSG_FUNCTION_ALLOC_CHANNEL_DMA: _bindgen_ty_2 = 6;
++pub const NV_VGPU_MSG_FUNCTION_MAP_MEMORY: _bindgen_ty_2 = 7;
++pub const NV_VGPU_MSG_FUNCTION_BIND_CTX_DMA: _bindgen_ty_2 = 8;
++pub const NV_VGPU_MSG_FUNCTION_ALLOC_OBJECT: _bindgen_ty_2 = 9;
++pub const NV_VGPU_MSG_FUNCTION_FREE: _bindgen_ty_2 = 10;
++pub const NV_VGPU_MSG_FUNCTION_LOG: _bindgen_ty_2 = 11;
++pub const NV_VGPU_MSG_FUNCTION_UNLOADING_GUEST_DRIVER: _bindgen_ty_2 = 47;
++pub const NV_VGPU_MSG_FUNCTION_GET_STATIC_INFO: _bindgen_ty_2 = 51;
++pub const NV_VGPU_MSG_FUNCTION_GET_GSP_STATIC_INFO: _bindgen_ty_2 = 65;
++pub const NV_VGPU_MSG_FUNCTION_CONTINUATION_RECORD: _bindgen_ty_2 = 71;
++pub const NV_VGPU_MSG_FUNCTION_GSP_SET_SYSTEM_INFO: _bindgen_ty_2 = 72;
++pub const NV_VGPU_MSG_FUNCTION_SET_REGISTRY: _bindgen_ty_2 = 73;
++pub const NV_VGPU_MSG_FUNCTION_GSP_INIT_POST_OBJGPU: _bindgen_ty_2 = 74;
++pub const NV_VGPU_MSG_FUNCTION_GSP_RM_CONTROL: _bindgen_ty_2 = 76;
++pub type _bindgen_ty_2 = ffi::c_uint;
++pub const NV_VGPU_MSG_EVENT_GSP_INIT_DONE: _bindgen_ty_3 = 4097;
++pub const NV_VGPU_MSG_EVENT_POST_EVENT: _bindgen_ty_3 = 4099;
++pub const NV_VGPU_MSG_EVENT_RC_TRIGGERED: _bindgen_ty_3 = 4100;
++pub const NV_VGPU_MSG_EVENT_MMU_FAULT_QUEUED: _bindgen_ty_3 = 4101;
++pub const NV_VGPU_MSG_EVENT_OS_ERROR_LOG: _bindgen_ty_3 = 4102;
++pub const NV_VGPU_MSG_EVENT_UCODE_LIBOS_PRINT: _bindgen_ty_3 = 4108;
++pub const NV_VGPU_MSG_EVENT_GSP_LOCKDOWN_NOTICE: _bindgen_ty_3 = 4124;
++pub const NV_VGPU_MSG_EVENT_GSP_POST_NOCAT_RECORD: _bindgen_ty_3 = 4128;
++pub type _bindgen_ty_3 = ffi::c_uint;
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct MESSAGE_QUEUE_INIT_ARGUMENTS {
++    pub flags: u64_,
++    pub sharedMemPhysAddr: u64_,
++    pub cmdQueueOffset: u64_,
++    pub statQueueOffset: u64_,
++    pub queueElementHdrSize: u32_,
++    pub queueElementSizeMin: u32_,
++    pub queueElementSizeMax: u32_,
++    pub queueHeaderAlign: u32_,
++    pub queueElementAlign: u32_,
++    pub pageTableEntryCount: u32_,
++    pub reserved: [u8_; 8usize],
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GSP_SR_INIT_ARGUMENTS {
++    pub oldLevel: u32_,
++    pub flags: u32_,
++    pub reserved: [u8_; 8usize],
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GSP_ARGUMENTS_CACHED {
++    pub magic: u32_,
++    pub size: u16_,
++    pub reserved: [u8_; 2usize],
++    pub flags: u64_,
++    pub messageQueueInitArguments: MESSAGE_QUEUE_INIT_ARGUMENTS,
++    pub srInitArguments: GSP_SR_INIT_ARGUMENTS,
++    pub reserved2: [u8_; 4usize],
++    pub gpuInstance: u32_,
++    pub profilerArgs: GSP_ARGUMENTS_CACHED__bindgen_ty_1,
++    pub sysmemHeapArgs: GSP_ARGUMENTS_CACHED__bindgen_ty_2,
++    pub rmStateMonitorBufferArgs: GSP_ARGUMENTS_CACHED__bindgen_ty_3,
++    pub bindataArgs: GSP_ARGUMENTS_CACHED__bindgen_ty_4,
++    pub vbiosOverrideArgs: GSP_ARGUMENTS_CACHED__bindgen_ty_5,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GSP_ARGUMENTS_CACHED__bindgen_ty_1 {
++    pub pa: u64_,
++    pub size: u64_,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GSP_ARGUMENTS_CACHED__bindgen_ty_2 {
++    pub pa: u64_,
++    pub size: u64_,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GSP_ARGUMENTS_CACHED__bindgen_ty_3 {
++    pub pa: u64_,
++    pub size: u64_,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GSP_ARGUMENTS_CACHED__bindgen_ty_4 {
++    pub radix3: u64_,
++    pub size: u64_,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GSP_ARGUMENTS_CACHED__bindgen_ty_5 {
++    pub pa: u64_,
++    pub size: u64_,
++}
++#[repr(C)]
++#[derive(Copy, Clone, MaybeZeroable)]
++pub union rpc_message_rpc_union_field_v03_00 {
++    pub spare: u32_,
++    pub cpuRmGfid: u32_,
++}
++impl Default for rpc_message_rpc_union_field_v03_00 {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++pub type rpc_message_rpc_union_field_v = rpc_message_rpc_union_field_v03_00;
++#[repr(C)]
++#[derive(MaybeZeroable)]
++pub struct rpc_message_header_v03_00 {
++    pub header_version: u32_,
++    pub signature: u32_,
++    pub length: u32_,
++    pub function: u32_,
++    pub rpc_result: u32_,
++    pub rpc_result_private: u32_,
++    pub sequence: u32_,
++    pub u: rpc_message_rpc_union_field_v,
++    pub rpc_message_data: __IncompleteArrayField<u8_>,
++}
++impl Default for rpc_message_header_v03_00 {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++pub type rpc_message_header_v = rpc_message_header_v03_00;
++#[repr(C)]
++#[derive(Copy, Clone, MaybeZeroable)]
++pub struct GspFwWprMeta {
++    pub magic: u64_,
++    pub revision: u64_,
++    pub sysmemAddrOfRadix3Elf: u64_,
++    pub sizeOfRadix3Elf: u64_,
++    pub sysmemAddrOfBootloader: u64_,
++    pub sizeOfBootloader: u64_,
++    pub bootloaderCodeOffset: u64_,
++    pub bootloaderDataOffset: u64_,
++    pub bootloaderManifestOffset: u64_,
++    pub __bindgen_anon_1: GspFwWprMeta__bindgen_ty_1,
++    pub gspFwRsvdStart: u64_,
++    pub nonWprHeapOffset: u64_,
++    pub nonWprHeapSize: u64_,
++    pub gspFwWprStart: u64_,
++    pub gspFwHeapOffset: u64_,
++    pub gspFwHeapSize: u64_,
++    pub gspFwOffset: u64_,
++    pub bootBinOffset: u64_,
++    pub frtsOffset: u64_,
++    pub frtsSize: u64_,
++    pub gspFwWprEnd: u64_,
++    pub fbSize: u64_,
++    pub vgaWorkspaceOffset: u64_,
++    pub vgaWorkspaceSize: u64_,
++    pub bootCount: u64_,
++    pub __bindgen_anon_2: GspFwWprMeta__bindgen_ty_2,
++    pub gspFwHeapVfPartitionCount: u8_,
++    pub flags: u8_,
++    pub pagingConfig: u16_,
++    pub pmuReservedSize: u32_,
++    pub verified: u64_,
++}
++#[repr(C)]
++#[derive(Copy, Clone, MaybeZeroable)]
++pub union GspFwWprMeta__bindgen_ty_1 {
++    pub __bindgen_anon_1: GspFwWprMeta__bindgen_ty_1__bindgen_ty_1,
++    pub __bindgen_anon_2: GspFwWprMeta__bindgen_ty_1__bindgen_ty_2,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GspFwWprMeta__bindgen_ty_1__bindgen_ty_1 {
++    pub sysmemAddrOfSignature: u64_,
++    pub sizeOfSignature: u64_,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GspFwWprMeta__bindgen_ty_1__bindgen_ty_2 {
++    pub gspFwHeapFreeListWprOffset: u32_,
++    pub unused0: u32_,
++    pub unused1: u64_,
++}
++impl Default for GspFwWprMeta__bindgen_ty_1 {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++#[repr(C)]
++#[derive(Copy, Clone, MaybeZeroable)]
++pub union GspFwWprMeta__bindgen_ty_2 {
++    pub __bindgen_anon_1: GspFwWprMeta__bindgen_ty_2__bindgen_ty_1,
++    pub __bindgen_anon_2: GspFwWprMeta__bindgen_ty_2__bindgen_ty_2,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GspFwWprMeta__bindgen_ty_2__bindgen_ty_1 {
++    pub partitionRpcAddr: u64_,
++    pub partitionRpcRequestOffset: u16_,
++    pub partitionRpcReplyOffset: u16_,
++    pub elfCodeOffset: u32_,
++    pub elfDataOffset: u32_,
++    pub elfCodeSize: u32_,
++    pub elfDataSize: u32_,
++    pub lsUcodeVersion: u32_,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GspFwWprMeta__bindgen_ty_2__bindgen_ty_2 {
++    pub partitionRpcPadding: [u32_; 4usize],
++    pub sysmemAddrOfCrashReportQueue: u64_,
++    pub sizeOfCrashReportQueue: u32_,
++    pub lsUcodeVersionPadding: [u32_; 1usize],
++}
++impl Default for GspFwWprMeta__bindgen_ty_2 {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++impl Default for GspFwWprMeta {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++pub type LibosAddress = u64_;
++pub const LibosMemoryRegionKind_LIBOS_MEMORY_REGION_CONTIGUOUS: LibosMemoryRegionKind = 1;
++pub type LibosMemoryRegionKind = ffi::c_uint;
++pub const LibosMemoryRegionLoc_LIBOS_MEMORY_REGION_LOC_SYSMEM: LibosMemoryRegionLoc = 1;
++pub type LibosMemoryRegionLoc = ffi::c_uint;
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct LibosMemoryRegionInitArgument {
++    pub id8: LibosAddress,
++    pub pa: LibosAddress,
++    pub size: LibosAddress,
++    pub kind: u8_,
++    pub loc: u8_,
++    pub __bindgen_padding_0: [u8; 6usize],
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct msgqTxHeader {
++    pub versionMajor: u16_,
++    pub versionMinor: u16_,
++    pub size: u32_,
++    pub msgSize: u32_,
++    pub msgCount: u32_,
++    pub entryOff: u32_,
++    pub reserved: [u32_; 3usize],
++}
+ #[repr(C)]
+ #[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+ pub struct GSP_MSG_QUEUE_ENCRYPTION_TAG {
+@@ -205,3 +493,100 @@ fn default() -> Self {
+ pub const GMCAPI_COMMANDS_GMCAPI_CMD_MMU_FAULT_QUEUED: GMCAPI_COMMANDS = 262145;
+ pub const GMCAPI_COMMANDS_GMCAPI_CMD_INVALID: GMCAPI_COMMANDS = 4294967295;
+ pub type GMCAPI_COMMANDS = ffi::c_uint;
++pub const GSP_DMA_TARGET_GSP_DMA_TARGET_LOCAL_FB: GSP_DMA_TARGET = 0;
++pub const GSP_DMA_TARGET_GSP_DMA_TARGET_COHERENT_SYSTEM: GSP_DMA_TARGET = 1;
++pub const GSP_DMA_TARGET_GSP_DMA_TARGET_NONCOHERENT_SYSTEM: GSP_DMA_TARGET = 2;
++pub type GSP_DMA_TARGET = ffi::c_uint;
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GSP_FMC_INIT_PARAMS {
++    pub regkeys: u32_,
++    pub reserved: u32_,
++}
++#[repr(C)]
++#[derive(Debug, Copy, Clone, MaybeZeroable)]
++pub struct GSP_ACR_BOOT_GSP_RM_PARAMS {
++    pub target: GSP_DMA_TARGET,
++    pub gspRmDescSize: u32_,
++    pub gspRmDescOffset: u64_,
++    pub wprCarveoutOffset: u64_,
++    pub wprCarveoutSize: u32_,
++    pub bIsGspRmBoot: u8_,
++    pub bInstInSysMode: u8_,
++    pub bIcuEnabled: u8_,
++    pub bScrubCbcSr: u8_,
++}
++impl Default for GSP_ACR_BOOT_GSP_RM_PARAMS {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++#[repr(C)]
++#[derive(Debug, Copy, Clone, MaybeZeroable)]
++pub struct GSP_RM_PARAMS {
++    pub target: GSP_DMA_TARGET,
++    pub reserved: u32_,
++    pub bootArgsOffset: u64_,
++}
++impl Default for GSP_RM_PARAMS {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++#[repr(C)]
++#[derive(Debug, Copy, Clone, MaybeZeroable)]
++pub struct GSP_SPDM_PARAMS {
++    pub target: GSP_DMA_TARGET,
++    pub payloadBufferSize: u32_,
++    pub payloadBufferOffset: u64_,
++}
++impl Default for GSP_SPDM_PARAMS {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GSP_RM_MEM_PARAMS {
++    pub flushSysmemAddrValLo: u32_,
++    pub flushSysmemAddrValHi: u32_,
++}
++#[repr(C)]
++#[derive(Debug, Copy, Clone, MaybeZeroable)]
++pub struct GSP_FMC_BOOT_PARAMS {
++    pub magic: u32_,
++    pub size: u16_,
++    pub reserved0: u16_,
++    pub reserved1: [u64_; 3usize],
++    pub initParams: GSP_FMC_INIT_PARAMS,
++    pub reserved2: [u64_; 3usize],
++    pub bootGspRmParams: GSP_ACR_BOOT_GSP_RM_PARAMS,
++    pub reserved3: [u64_; 4usize],
++    pub gspRmParams: GSP_RM_PARAMS,
++    pub reserved4: [u64_; 2usize],
++    pub gspSpdmParams: GSP_SPDM_PARAMS,
++    pub reserved5: [u64_; 2usize],
++    pub gspRmMemParams: GSP_RM_MEM_PARAMS,
++    pub reserved6: [u64_; 7usize],
++}
++impl Default for GSP_FMC_BOOT_PARAMS {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
 
 -- 
 2.56.1
