@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493917;
-	b=aCp/6Q1KdrKl8JkyRF/ZSN705bVSHomrE2bNIMhyYlLYY+52w40DSRB586I4HM78ZvPE
-	 eOVgF5bnFZEpN3Ur7VAo+UlJyNPQRbd4pn/Qigx5M0GSmWzmJFk449SWa0PpuqmA5GCIi
-	 G2KAn/dkRINtI+F+fiJ95+PfyOZNIMKHQvHspGCOWw+Ztl0oQ49mXMC8EDgRVffsX2H5F
-	 ysCT8hB3gsLE56Rzkc9uzCC51EdVNIL/ItOHhE42QUA+a2hcTgMz+xjXSsqY8+5hFPMRA
-	 596NMHUs7OmGPl8ZMfwSlqRq5fB6J2VY65wXlhB1jN8zkbcCT42nEqkxgn1sEkn4hog==
+	t=1797493925;
+	b=3OThvimpvHt96Z3Xx0H6YIXcV4xyl2QK3Fzq9MoiNpgUPI6o4N29ehuuAkpJnGxd3/9r
+	 mgx1qT7R36B1QRRfANTCeo5uq5jxx+cfhQcUVZOZq8CjJsS5pGKtFablEqvvNzlGOgtRQ
+	 V8orYo4FxBrSjDHt8ltdXgj6gsXGU6ymdyEDfUvnIA7SPtSgduYbTyHdvDgNtx6Dapy5U
+	 rK1LWZhexRTjdHggSvqA1N9Wa+wqkXwwc9sLI7W1uF89bEs0aEtN1XmLJ1FnXHruRMQ7f
+	 Ssbs2CuZQZHIKx/8dvCfy2oR/1MBgRedQR/wjBqPbNgHN8XyV+LZuU1rcgMwAlZPi/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493925;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
-	bh=LptYUz+sFGJbI/Q/a8OZMVANF5LeExla0F178c7Wv8A=;
-	b=HblcVAtXWZZlZ8catwqQ4rNCleoXbNmZGKOi5G1Gpqq/5ma5sHY3vG+xRJLguf5epwGT
-	 /5JdFisT8c+z+irBZV1nMgkDauT3WrsMN1PIw9QGI6RuAMbf3P06vd9veIq+1hT0t7NUW
-	 O4xW1ZEKwB9bZaLJ9zCvEXJyIsFrAbS7GZBKcTeQdjXODTvsmavg448WiANYPoJR3JZJo
-	 eoMylg+RQoZ/KTGAg14VR2/sOpbfRmKg0yv0NCAGDOY+YmEhp434QasgEm4lXgzdNikwV
-	 eNW2DLMx+uoTYoUP7qTAp7r8Umse2Il6QoC0k9rfa2PKizAjSMLPpBAfia1WiWA+pwg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
+	bh=QQc2uJog29kxlaEmqxHHSxMtTdu0m5+eFYPmxE4booQ=;
+	b=YYCpwbNgyA+Bx4dCeWqa8ueystOxAhTsx8IKBy5RWJ0r6oLFld1vDPKBV0ApqXIycqdN
+	 aTTLuNOvwXEo31Yg1yn5DRw4RjKGOki8TqHsAm5pXyLtfmnwZGgjpYrqiodsVguVUCJbO
+	 kzmhMQy/36983FogkI2j68AnE9pYEkCgnHCP8q4g1jWhYOAMHQKse5i/PXXwShPWKOo65
+	 fdxd6s5Q+vd5Nnie8zqi5vH5MmcS2WHMUQslb3ijjSnYPeCxSqsP/YNvJxt2mqkZGelBk
+	 6u2h26C8meB3RqN6/v0ZLY7ceJLM52ljU5Pnfrz5/hsan+5cTBK1qSM+Lr2y3Xd9/Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CbNMiFHf;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QViNgqXz;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B80E3606A31D
-	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 07:51:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B80E3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D34606A32C
+	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 07:52:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D34606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CbNMiFHf
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8f0c6476ba5so328638b3a.2
-        for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 23:51:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QViNgqXz
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f0c6476ba5so328716b3a.2
+        for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 23:52:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797493915; x=1798098715; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LptYUz+sFGJbI/Q/a8OZMVANF5LeExla0F178c7Wv8A=;
-        b=CbNMiFHfuBGAP5tJ1e++YtlKIu9YCWIpMPQAX+VSDAyGlRu7Rdz3IWZ1EtujJATPzk
-         FuWkv9Yy1Lhc1uxfMkrLG37VrWN98XettsTt7EMX3D9sS9hOET+3AMb8C/jTVQk0f3pm
-         AFlCOMcSrTK9uIWg1vAVzqd/6EA0XVWHXRd2SFHVvsIgt/UQmV+pjtHrgwRxONu4jh3m
-         DtgJIjG6OAih+ptZjR6N4XS/5bKB6LvU0vHKshDbLzUFlWizqF5SecHRr8ty9PkA97ue
-         VHP7CpltU33H0pAogFan0XTP50WjwIf/OCWpdsTYG3KGowEa4jBV6D438R1UHagnIgvf
-         5h4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797493915; x=1798098715;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797493924; x=1798098724; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=LptYUz+sFGJbI/Q/a8OZMVANF5LeExla0F178c7Wv8A=;
-        b=atNpGjjevTmS0o3EEALsyFZ2XeVxAoPTn0qXVQhOU6ccNDVFMpzJ0i5gGdgQzcRDDu
-         dJ4SkQzC1Ez6blwK2X6K0ygSr7JnHtfxQqiqPrdFRFVf4ZIjeEHhJBLcYSnExFbWtM6t
-         CeOF88KbYBivHiZ25ZrGeMYkRRMnfMScJvCZYaDPli597mwL2PuVLiD4I6Gset5olJYD
-         MRgUFmDPZ8vFZ3NIKFFFYrPsH3IeSB05uS+4Eec46Ej480YIGvourTiz11CBw2+P+Adt
-         KLu6BMmsETwChYD0up94XCOS020/4JivgEOJbqYIACklHYEDKPPE0u5Zhja/yRMo++I9
-         8LUQ==
-X-Forwarded-Encrypted: i=1; AL+hErH/bDxmUNxU1XctdQqFJbS3HVNVl81/jVlDbuduN69mro+ojVFz2/+seUhS3KZTm4dlWeK1s1WB/p6MBRDT7g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVGVPWlJBDI/IUhmivUCKrHeMKB+/jUD3XCQYpX+OwR4Mt700k
-	GEc1Kc28LfS6J0/qrJtt5Cz47XMsynV400VqwpVAhtO2xQzIq1Dqkdmi
-X-Gm-Gg: AZFdTZcmlykMSbPssyKQuXpb+0mu6FyP14w7azxZjzRaicAsl8MKxz23CADw6eMccLW
-	SEDOdhUNNUIxhRDlVsFAjOnfo/br889x91Ylk2v9rIfj5dXWLNjx3ugoJ63qp8LVyX9taomV8tI
-	RLq6Zx5smASGG3vjcRzxex+h+r4MwP/GdOH3YL6pqpUcZXobXrbw4dE7lOg19kCnYrYgnwApmyH
-	Ux/6tu0rZbvDmEvulVSPddYSVY0wFWPYTEF5pVevxNIfVmjw4Aio9DzI7wHN5qSZRS5oEahmHFI
-	Pec2l8BgtXFHcFSevf2zF5VT2UPEQO2Zq9WmkMAO9H+UGQTJXBJbWfgBtEGGZR2mSf+pd3jncii
-	ZfJJlmiMNeCYQ6y2jYE6H/4/do6HuyUAVAnR5WYraLXxHr3+OLbgqjY0hkNwkXttf33B2hUgL+/
-	KfaPZxvrozGwx5AqbOriaFZYYrxsmbAklqnBOdxO3VcboZqA9gSHux20q9WoxURzA1mZ/zgR3es
-	mNqvZHQu1NIzW0Gy0jk16fwnjVEGaFDoFCg9TBaJbGqYp+8lo9xGlLnaQJRFT3EWOY6XcvD1ON+
-	En8isH1/g7eWE5HGf5rMwcX7Oz9WQGj7ZSIKEw/I22P6332mve/IU/dpoxFMjO5oYrkd2JX4LeW
-	S62Ki+woIoatPxEt4FeTzAFKnueUTW+jINn3VawpRbBinyTZB
-X-Received: by 2002:a05:6a00:a257:b0:8e0:5374:19a7 with SMTP id d2e1a72fcca58-8f210f22944mr762130b3a.13.1797493914803;
-        Wed, 16 Dec 2026 23:51:54 -0800 (PST)
+        bh=QQc2uJog29kxlaEmqxHHSxMtTdu0m5+eFYPmxE4booQ=;
+        b=QViNgqXz19Dhd5BVwVC/TP8au7CyjIsCGb0yUdvAamv5WRkMq9ISAb5Ehj7ye5OU7B
+         A+bHmmrY/viioUQs6uHrKL8XIJkNPuPY9Zq0Q8PRm6VvRkfy8mGnsoiQ3Orh54tiXT4d
+         jBklNxpCf/UEKU3E6w8vdn7+m3L20knNxM6sIF94e1dUhS6z67jrNsyAkkU7KLYa9uGr
+         VQ8/igbW19BeNXnElcePmXM0apTF4mCiSpCDzCxmY9rVfkbmnH8pJp7cpvCZJropbB+M
+         4igqIGMFZEcqOtCmJV9PXDen30GShTgFuLXMMWhymfV0hMrUVZVMz+6gq65vlVuqFJOu
+         g1tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797493924; x=1798098724;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QQc2uJog29kxlaEmqxHHSxMtTdu0m5+eFYPmxE4booQ=;
+        b=PTmG4WNWFPiFp9T2ut/ePDHA/3xFceqETSDUaHnuQl7L1KOc7/7qGDfy2DplBlCKdQ
+         tDI7NVszN6jdP8KQ1PzUp1dOBZConJtTW3ujzPzzIDnq2AbEAie2rEpd74AQl9WqW8Ez
+         +gI8r3vMhFObpNLlvXannpxCEdmoNLb99xPUOj18z60VE1seTURsb2M0Czsf60Xa3erF
+         KUp8grijuVVNXtgD2/Fct0pz9tP8jAGUZmonH78qef8qjKZBS/1ksM1ANJ5A7JtKN6fC
+         L/qTzn42yLx/FB742SfdHdpsPoMf6ptMyZn//28KrkjhZRVopmZyTth7DUgGrltS22wm
+         skAg==
+X-Forwarded-Encrypted: i=1; AL+hErEySTVSmSgmSrv07OJ2CSRV/3NhUZcFWQ7QZAjmfSnyhrcyS8d7e4eAYL/Vfsx4rsCMtG7S4hdcJ/a80WHAMw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFz5r1AAo/d1DXos+nYUbfFuYArkwQsftPI77b9Q4hpdLvMFcju
+	sd5fiU3oDxghCPdL6Oy7jpd8LyFUs/hy5MLKvLifCChc805tnpW5m3/n
+X-Gm-Gg: AZFdTZfda1NVww4HZDenw86vEl+OhwlYa4nCJ+/xggCY71K5OBXKEEo7WWez5IQJu+c
+	3fQF0SknG+nQUVoXiz/7BefYfrxj+IsUj9LzGz8vxlEkDnnvyx1yEEHj0nANtR7Fd90vz+Y5pSs
+	TRg5P1JFKUiDGNbRvQBuUk5X9cWVzydxl7JKjUCSoTLw1sVwA4+r07NowiwGMovGgWO0O+YsvkK
+	ZT/YF6S9Xsma+XXzkh1sSR4fMUt6OPgSd670jQcglFlaHTNw2X+2bNiiKBtV/bu4+rj8Bg8NW5M
+	QV8c2bAP4kvCMNeRj8sZ7EWI/VGcmbS544K7lubsxJ8xpsvUi0y0of7xFeoT6EsKKBiN+LtYmis
+	xA6Eknm3MWi+OrfhHGaDotP0ohu+WnReDEfox+GPL7C9X2kAouMhaz14f7nOxQAs2iNCXZj2Ax4
+	MW78/pzRdLnFiBZS6yVFiBeVNCfSHPFhK8PCBuRWfAMJ2DN7eFAQJXSj45c3rjezMbziydBpOO/
+	OvYOUSebY+J29yT6MeizFMSqZTjna4BSUCX1KM2KmBR2RwPBsWzk/6WeH+TxumklXNcuQAcqpPz
+	xHk8GJ6rD8S9Ufh9BqtPwDUoqMnSye5N4Vc85gpMfs7ooByMpx4BRJ/VWDeNQRoqUR1H/u9GIZz
+	FMAtTFc1TtyBSRuQm/pb0z/mwoUmR1s9oZEVYJYbS5dWHb5I=
+X-Received: by 2002:a05:6a00:2347:b0:8e2:b392:2e49 with SMTP id d2e1a72fcca58-8f210f2197dmr832685b3a.20.1797493923702;
+        Wed, 16 Dec 2026 23:52:03 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a59d407sm7380947b3a.46.2026.12.16.23.51.40
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a59d407sm7380947b3a.46.2026.12.16.23.51.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:51:54 -0800 (PST)
+        Wed, 16 Dec 2026 23:52:03 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
 To: Danilo Krummrich <dakr@kernel.org>,
 	Alice Ryhl <aliceryhl@google.com>,
@@ -101,12 +102,13 @@ To: Danilo Krummrich <dakr@kernel.org>,
 	Deborah Brouwer <deborah.brouwer@collabora.com>
 Cc: dri-devel@lists.freedesktop.org,
 	rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH 0/3] drm/tyr: configure DMA segments and synchronize firmware buffers
-Date: Thu, 17 Dec 2026 15:51:26 +0800
-Message-ID: <20261217-batch4-work-v1-0-03b589fbc5e2@gmail.com>
+	driver-core@lists.linux.dev
+Subject: [PATCH 1/3] drm/tyr: declare unlimited DMA max segment size
+Date: Thu, 17 Dec 2026 15:51:27 +0800
+Message-ID: <20261217-batch4-work-v1-1-03b589fbc5e2@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217-batch4-work-v1-0-03b589fbc5e2@gmail.com>
+References: <20261217-batch4-work-v1-0-03b589fbc5e2@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -117,39 +119,40 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261217-batch4-work-d702039ac7b1
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-Configure the DMA segment limit during probe, add scatterlist ownership
-synchronization wrappers, and use them while filling firmware sections.
-The firmware path transfers ownership to the CPU before writing section
-bytes and back to the device before starting the MCU, using the same
-bidirectional direction as the shmem DMA mapping.
+Tyr maps shmem scatter-gather tables into GPU virtual address spaces and
+has no hardware restriction on the size of a DMA segment. Set the maximum
+segment size to u32::MAX during probe, before any DMA allocation or
+mapping, as Panthor does.
 
-This series applies to v7.4-rc5. Patch 3 uses the API added by patch 2.
-Each intermediate commit was build-tested on x86_64 with COMPILE_TEST,
-LLVM=1 and CLIPPY=1 for rust/helpers/helpers.o, rust/kernel.o and
-drivers/gpu/drm/tyr/tyr.o. Compile checks accepted explicit unsafe calls
-and rejected calls from a safe context. The final exported patch emails
-pass git am --whitespace=error on a clean base.
+This avoids imposing the default 64 KiB segment limit on the driver's
+scatter-gather tables and permits contiguous pages to be represented by
+larger segments.
 
+Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
-Shengqiang Zeng (3):
-      drm/tyr: declare unlimited DMA max segment size
-      rust: scatterlist: add DMA ownership synchronization
-      drm/tyr: synchronize firmware sections for device after loading
+ drivers/gpu/drm/tyr/driver.rs | 5 +++++
+ 1 file changed, 5 insertions(+)
 
- drivers/gpu/drm/tyr/driver.rs |  5 +++++
- drivers/gpu/drm/tyr/fw.rs     | 15 ++++++++++++++-
- rust/helpers/dma.c            | 14 ++++++++++++++
- rust/kernel/scatterlist.rs    | 33 +++++++++++++++++++++++++++++++++
- 4 files changed, 66 insertions(+), 1 deletion(-)
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261217-batch4-work-d702039ac7b1
+diff --git a/drivers/gpu/drm/tyr/driver.rs b/drivers/gpu/drm/tyr/driver.rs
+index c2b99d67369f..65bcd3aa296f 100644
+--- a/drivers/gpu/drm/tyr/driver.rs
++++ b/drivers/gpu/drm/tyr/driver.rs
+@@ -143,6 +143,11 @@ fn probe<'bound>(
+             let pa_bits = MMU_FEATURES::from_raw(gpu_info.mmu_features)
+                 .pa_bits()
+                 .get();
++
++            // SAFETY: No concurrent DMA allocations or mappings can be made because
++            // the device is still being probed and is not used by other threads yet.
++            unsafe { pdev.dma_set_max_seg_size(u32::MAX) };
++
+             // SAFETY: No concurrent DMA allocations or mappings can be made because
+             // the device is still being probed and therefore isn't being used by
+             // other threads of execution.
 
-Best regards,
---  
-Shengqiang Zeng <poilandgginchi@gmail.com>
+-- 
+2.43.0
 
