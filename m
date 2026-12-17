@@ -1,105 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797479298;
-	b=sOpO8ovYMlQbZcksHLoNrRNs1YySXQF8FU/Yq1cuXLGDACMurEeQJJNTrYGAT1+B01iJ
-	 HAfH9hgM4NMW8ikDo2OUP+oBxv6GSV3yLh4pScB5155BBBMGRz+oOYtJpU0nbOyRvhGxZ
-	 N84fOxNhaCxYmv7s14ldbcSXY0y8UBqC3UqqVUirdNYdK5iQazVOH0dowLLnLIeuBZaTb
-	 YrD7yhvelrZQUKMXor1J+VXHx9xpDtoV+2CL/ZT3hVpPXL/Mwpv+kjsBmO3s0a41fjXb0
-	 DJYhSOHwfYuh9Mm4nuuC75RKmCzfdyB7ei2X2LMJCcO1Wn2/PJFd2E6NgVdJ8yycKCQ==
+	t=1797486787;
+	b=1pUqNi1OyR8He4fDCys/mfUFaVhbLeGPtY34A+Hru1irKERWqneMLuEVuWv/NAqJpQOh
+	 FerO42KF43x+3WWleySl2vAgBFrnRci5Zt4dNAxjiTWdNcjWvwoVsG7sigyF2/td/IpZx
+	 ciIZauZfGxHP/15eTNL9IlukgzQ2zsgESyPZ/6fyRwSv85EekfLYNxo1fKAkVCP+czoHz
+	 SD9GbMrF/2SOMg+0gzQqrXNPZdfVTyEjADVKL2GsAqTnyjXTZctpoyCgJYm+88MXtL6Xg
+	 I48oN3jyz5YFNVnkVvjPBqi8FaXmY0AxQUCfQqTUMhrmvkdDvABpXTcgnJ94+TrvzDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479298;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2zQi0AgttpEJp90gGdlKlUsyOSZiSi5BtTpU9+kT1rQ=;
-	b=SgCmZeWfDDncHY83jGZdyiPIhQT1ZgqCaE8UWlg+BPmm5BTqhfsiXcoqs1zApH//f9XC
-	 MIgxND0BZgaIeyPtufF2IaqGnFiPSyo4v6aH44eWheMPWZTXew6X8RzK0LYxU0dPfvrJa
-	 waa2mFT4EDYOsqEjbmPZNhQfjUKo08kSUeW6oci6qvpAj5xbAyvhA8dBP9gK6e+7oJUDf
-	 fZ17N2dUL8OHPv8kPATnmzpesG1NsLaF0BxtQ0t5PFhUSuOSBgJKCqojAohRyzblyFi9E
-	 m5NGI5Uey4i7eBTUYpvway4OiQrzlT4F+ldEqVkMBTbpEhUdDDuhJwp6MrwzUDZ0S9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486787;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=i+G7HnkVA0glO57wwHmki3ExCF4rjOjYyZYI8vPt8Ag=;
+	b=kF4K4PCL52nIqtcx0s+hlPwMTgnUYEzCSdzFWkBNLVBQnfikMCti5EJkvHjRpbTp2FBl
+	 0xrVLcDhndQBoVJaL2637adSD/t8nBJS+AGUu0GLvJaBdwWSEjMPiAVfwyb486sZRc9o7
+	 K7eCrIbHzIRBjLnjZ7DwlQRjRzP/E2UAi8xIB/e6QbgHD5hgm2rKcK4uwaGwbWLmq2X/5
+	 lSLKaokKVOXpV3uIGW5sgSuGDdG3TYJ76Zsi852WhWrxwHGhWkld0ywzmTpfJzB/ukzWM
+	 UdiN7o086yA6TUc/a8TpsoSxdUKBbZM6DLnii+Fvbo96PFlVzvNQLq2Vr3V6mN3XX4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DnX4/XJz";
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hlms58B6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE4B6606A31D
-	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 03:48:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE4B6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025DD606A32D;
+	Thu, 17 Dec 2026 05:53:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DnX4/XJz
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b9619b0d0bso164465a91.2
-        for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 19:48:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797479297; x=1798084097; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2zQi0AgttpEJp90gGdlKlUsyOSZiSi5BtTpU9+kT1rQ=;
-        b=DnX4/XJzIRiJg2i0e+49SwUBMPLBG9AZ9ibD4pGyvP0N0K/7ZndKo22B0b51id3D7a
-         3TGyKeAdOAxAQFRvCyZbOKXgoIq62P9L5tB7RRwnQhue+4jTbw4vHOaVzuUYFuX45BDe
-         M/U7GtNttHQJvCH8PiXuhINIyhRaD4nYliV81VXM0acnqC2r6wDfu1h8sv7ooPENNkZR
-         Uo1IT1cWG1oCare7dZ6rFk84bpzNQFREs//hOAUYww4a/AYer5ZQoY2sdCTmT9DnxoVr
-         PIQLGfzDyJqENGHX6gBTyv59HUtpoH+ufTHEzaRMWp5JFXLAKdrmNy20+mfuUhD5zww+
-         e9iw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797479297; x=1798084097;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2zQi0AgttpEJp90gGdlKlUsyOSZiSi5BtTpU9+kT1rQ=;
-        b=lz3Gnl2gUO/D/s5DTjwp+AKCT3rq6ZIBYYSqzITZZHXM4CClWhkHGpBuxqdnhhqq34
-         ncxkw69+elud39sE55D1Sd+JnHvab2Dt32y345mIff/8qf5uGxUrr3AJlPHK04VW26KI
-         /A3gS7m60ph5VCF5VhzMlTv3LT1K6mkvnIbgipykqEPSUvM5+/2y5L+FP7h2E2VCGfQi
-         hkxG5XOsyJtR+Mptk5AOgmmjZ2obxSEZkJKtqDfJIvv/qijHNJCgRarqrqiOMo0qYn/Z
-         itukaa7E6nqGRMzoSFr59ip+WxWeYFmTXoSxxTBVLVS1qefSBdhmFvyFtTaHZzDsEtFK
-         tPBQ==
-X-Forwarded-Encrypted: i=1; AL+hErHqToeXfmzYJvtHG0af9ZR2IXG7DLpWd2Xm56O55Ws0fSdsA2yVQCMWwTnE1GWxd3l3IBcsgr+BaxpTZoDCLQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2NEZdw9tCAalsgO8hWBwtp3nxqp2KENndd04SYWxvIl8HX/2y
-	Uwl5Uzzq2JPJyOLYogWAsxJCaQo8edd8F5m8Ze0PsA9l7nERAwa6xIi+
-X-Gm-Gg: AZFdTZcGUHv1VtIk0PopvdjHbf36HEKCm/WQP75pANr6W6Jk/E39Up0q8Cy8IUm+T1+
-	kIEBSARfCvmzb0ADkj5tCuYM7pKscbfydhmIaGzFbM3fUWu8JMOALPreFrVPR81lUQROd0YigyZ
-	J1VZqDzkGz+h5arzUgGUa7sm8IM0rhEKLek0amy6X37lqPyT0gUHDf+eoIzTuN8IaPfBUG+HA97
-	jkFAubZo42i5ne+diZJD9O+6N5CVy2Mo3HBugAmlsiAvXB21vJNMTsTAQk97bPgpC++aPp2M/9n
-	itPbFJ6wdFAWa4WemKV0O7qD5iLRA6zGLq3yj3V8R15BEVGemW+1NsRGGl+aCvTCIdLAIgAzjtW
-	8bQBsM/cP+VnE6nwnX8PyZNFXzyqSyje4rj1uGM47CqP7uh4IkDwWr+iB2wNoo2wnJJ3Ejze88P
-	iKE5SIwqCP3PBUaXWkcTDuKBqPbOOha219vYFBHF5oehMNVBcVhrJ8SrCyFStWI7xL5tPe4Ao4p
-	AXc/lNUOMGT041QZNVQTQdlvWR2MA+ySf+1+eIumTLM5bIQ355kzYrLnP9w2ezM4SBrOXbK1w2P
-	hfWVX3fYm3j6XQPlNijbOyZsfw7BTiHIiAfe3yOhC29SmT3Bl1fgdZlggicURr9FJfg0nIrA
-X-Received: by 2002:a17:90b:2fd0:b0:3b3:b417:607e with SMTP id 98e67ed59e1d1-3b96ffd7091mr400326a91.44.1797479297050;
-        Wed, 16 Dec 2026 19:48:17 -0800 (PST)
-Received: from aayush-windows.localdomain ([182.77.78.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b958b0cc91sm4813409a91.12.2026.12.16.19.48.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 19:48:16 -0800 (PST)
-From: Aayush Khanna <ayush25khanna@gmail.com>
-To: Alexandre Courbot <acourbot@nvidia.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	rust-for-linux@vger.kernel.org
-Cc: Aayush Khanna <ayush25khanna@gmail.com>,
-	Yury Norov <yury.norov@gmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] rust: num: Enforce bit-width invariants in Bounded::default
-Date: Thu, 17 Dec 2026 03:48:09 +0000
-Message-ID: <20261217034809.97544-1-ayush25khanna@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hlms58B6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897B01F0156D;
+	Thu, 17 Dec 2026 05:53:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797486786;
+	bh=i+G7HnkVA0glO57wwHmki3ExCF4rjOjYyZYI8vPt8Ag=;
+	h=From:Subject:Date:To:Cc;
+	b=Hlms58B64qjTydSgrXDTzurBkcSUJtpbg90cA+DPT27PdVmxQNNIjfhWJFQmmYppg
+	 AKk83Ouiozxd5YoGA5xgDkL4Ge3isHpPzCJgMap6nteyXrcQZbbnZL2/pmPLF+/Mfg
+	 n7bsmhxGwthwn8Ah9DTgWWLJdefagvn8YqZD6k7lLrglLF39j96yqu6YXMUvGtyfyV
+	 +HmQJaEuUl0OoOamMH8FN4AUk1KCdCGptV/U9j+fr4D8KUpjefkzvzr4Q4rNPwDC65
+	 NrRusJwF4mfl4j6FMAVNKI1uFjiB3v7K6iSPNUIqihWhCSKtYwfXhBn2w+fjjkMku+
+	 6V+j72uQ9m7XQ==
+From: Mario Limonciello <superm1@kernel.org>
+Subject: [PATCH v3 00/14] drm: add a generic dev_type sysfs attribute
+Date: Wed, 16 Dec 2026 23:52:43 -0600
+Message-Id: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -109,62 +53,183 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RhKsagr72FYlHaAMaGQthIM4
+ e4WPIDLl7z//gqBPFOAe7aCp5kDjy6BPGVgeu06QraJocgLJYr8inqwGKLu2HVo/YCOlogqFxc
+ tlTRVKSFNJ08tL0f2Wf84vJsXmbi3dqPnEEf/OX5nsXt/LmaBAo26tZVubFMK+Uja2YwD1Nu2f
+ QEmN3USyAAAAA==
+X-Change-ID: 20261208-amd-staging-drm-next-6015a363c743
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Zack Rusin <zack.rusin@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
+ Gurchetan Singh <gurchetansingh@chromium.org>, 
+ Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, 
+ Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
+ Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>, 
+ Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>, 
+ Ian Forbes <ian.forbes@broadcom.com>, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ nouveau@lists.freedesktop.org, virtualization@lists.linux.dev, 
+ spice-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ nova-gpu@lists.linux.dev
+X-Mailer: b4 0.16.0
 
-Bounded<T, N> requires N > 0 and N <= T::BITS. __new() enforces both,
-but the derived Default implementation sets the inner value directly
-and skips them. Safe code can therefore build invalid values like
-Bounded::<u8, 0>::default(), and dereferencing one can trigger an
-arithmetic overflow panic or break the type invariants.
+Userspace has no generic way to tell whether a DRM or accel device is
+integrated into the host SoC, discrete, or virtual.  This series adds a
+dev_type file on card, render, and accel nodes that reads "integrated",
+"discrete", or "virtual", and has amdgpu, i915, xe, radeon, nouveau,
+vmwgfx, virtio, qxl, vkms, amdxdna, nova, and tyr report it.
 
-Implement Default by calling __new() instead. Invalid bit widths are
-then rejected at build time. The default value of the backing integer
-is zero, which fits in any nonzero number of bits.
+The file is not present for drivers that don't set the type.
 
-Fixes: 01e345e82ec3 ("rust: num: add Bounded integer wrapping type")
-Reported-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Closes: https://github.com/Rust-for-Linux/linux/issues/1280
-Signed-off-by: Aayush Khanna <ayush25khanna@gmail.com>
+Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
-Thanks for the feedback. I addressed the comments by adding #[inline] to
-Default::default() and a Fixes tag, then reran checkpatch.pl --strict,
-rustfmt, the full x86_64 kernel build with the same Rust config, and the
-compile-time checks. All passed.
+Changes in v3:
+- Rename the sysfs attribute from gpu_type to dev_type (and enum
+  drm_gpu_type to drm_dev_type), expose it on accel nodes as well as
+  card and render nodes, and report it in amdxdna, as suggested by Lijo
+  Lazar.
+- Add an inline drm_dev_set_type() helper (and Rust drm::DeviceType /
+  UnregisteredDevice::set_type() bindings) and use it across C and Rust
+  drivers (including nova and tyr), as suggested by Matthew Brost and
+  Jani Nikula.
+- Add DRM_DEV_TYPE_VIRTUAL ("virtual") as requested by Ian Forbes, and
+  report it in vmwgfx, virtio, qxl, and vkms.
+- Clarify documentation to describe host SoC locality (integrated vs
+  discrete vs virtual).
+- Pick up Christian König's Reviewed-by on amdgpu and radeon, and
+  Acked-by on i915, xe, and nouveau (and Matthew Brost's Reviewed-by on
+  xe).
+- Link to v2: https://patch.msgid.link/20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com
 
 Changes in v2:
-- Add #[inline] to Default::default().
-- Add Fixes tag.
+- Replace the amdgpu-only apu file with a generic gpu_type file in the
+  DRM core, as suggested by Alex.
+- Report "integrated" or "discrete" from an enum, and hide the file
+  when the driver does not set it.
+- Convert i915, xe, radeon and nouveau as well as amdgpu.
+- Link to v1: https://patch.msgid.link/20261208-amd-staging-drm-next-v1-1-c69f7abdb413@amd.com
 
-v1: https://lore.kernel.org/rust-for-linux/20261217031838.48743-1-ayush25khanna@gmail.com/
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Christian König <christian.koenig@amd.com>
+To: Jani Nikula <jani.nikula@linux.intel.com>
+To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>
+To: Tvrtko Ursulin <tursulin@ursulin.net>
+To: Matthew Brost <matthew.brost@intel.com>
+To: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+To: Lyude Paul <lyude@redhat.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Zack Rusin <zack.rusin@broadcom.com>
+To: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+To: David Airlie <airlied@redhat.com>
+To: Gerd Hoffmann <kraxel@redhat.com>
+To: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+To: Gurchetan Singh <gurchetansingh@chromium.org>
+To: Chia-I Wu <olvaffe@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>
+To: Haneen Mohammed <hamohammed.sa@gmail.com>
+To: Melissa Wen <melissa.srw@gmail.com>
+To: Oarora Etimis <oaroraetimis@gmail.com>
+To: Min Ma <mamin506@gmail.com>
+To: Lizhi Hou <lizhi.hou@amd.com>
+To: Oded Gabbay <ogabbay@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>
+To: Boqun Feng <boqun@kernel.org>
+To: Gary Guo <gary@garyguo.net>
+To: Björn Roy Baron <bjorn3_gh@protonmail.com>
+To: Benno Lossin <lossin@kernel.org>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+To: Alice Ryhl <aliceryhl@google.com>
+To: Trevor Gross <tmgross@umich.edu>
+To: Daniel Almeida <daniel.almeida@collabora.com>
+To: Tamir Duberstein <tamird@kernel.org>
+To: Alexandre Courbot <acourbot@nvidia.com>
+To: Onur Özkan <work@onurozkan.dev>
+Cc: Lijo Lazar <lijo.lazar@amd.com>
+Cc: Ian Forbes <ian.forbes@broadcom.com>
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: amd-gfx@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org
+Cc: nouveau@lists.freedesktop.org
+Cc: virtualization@lists.linux.dev
+Cc: spice-devel@lists.freedesktop.org
+Cc: rust-for-linux@vger.kernel.org
+Cc: nova-gpu@lists.linux.dev
 
- rust/kernel/num/bounded.rs | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+---
+Mario Limonciello (14):
+      drm/sysfs: add a dev_type attribute
+      drm/amdgpu: report the device type
+      drm/i915: report the device type
+      drm/xe: report the device type
+      drm/radeon: report the device type
+      drm/nouveau: report the device type
+      drm/vmwgfx: report the device type
+      drm/virtio: report the device type
+      drm/qxl: report the device type
+      drm/vkms: report the device type
+      accel/amdxdna: report the device type
+      rust: drm: add DeviceType and UnregisteredDevice::set_type()
+      drm/nova: report the device type
+      drm/tyr: report the device type
 
-diff --git a/rust/kernel/num/bounded.rs b/rust/kernel/num/bounded.rs
-index eed1544c6..e175ffb26 100644
---- a/rust/kernel/num/bounded.rs
-+++ b/rust/kernel/num/bounded.rs
-@@ -239,9 +239,19 @@ fn fits_within<T: Integer>(value: T, num_bits: u32) -> bool {
- /// assert_eq!(v, None);
- /// ```
- #[repr(transparent)]
--#[derive(Clone, Copy, Debug, Default, Hash)]
-+#[derive(Clone, Copy, Debug, Hash)]
- pub struct Bounded<T: Integer, const N: u32>(T);
- 
-+impl<T: Integer + Default, const N: u32> Default for Bounded<T, N> {
-+    #[inline]
-+    fn default() -> Self {
-+        // SAFETY: `Integer` is sealed and only implemented for primitive integers,
-+        // whose default value is zero, which fits in any nonzero number of bits.
-+        // `__new` checks the bit width at build time.
-+        unsafe { Self::__new(T::default()) }
-+    }
-+}
-+
- /// Validating the value as a const expression cannot be done as a regular method, as the
- /// arithmetic operations we rely on to check the bounds are not const. Thus, implement
- /// [`Bounded::new`] using a macro.
--- 
-2.53.0
+ Documentation/ABI/testing/sysfs-class-drm | 11 ++++++++
+ drivers/accel/amdxdna/amdxdna_pci_drv.c   |  2 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c   |  3 ++
+ drivers/gpu/drm/drm_sysfs.c               | 46 +++++++++++++++++++++++++++++++
+ drivers/gpu/drm/i915/i915_driver.c        |  3 ++
+ drivers/gpu/drm/nouveau/nouveau_drm.c     | 10 +++++++
+ drivers/gpu/drm/nova/driver.rs            |  3 +-
+ drivers/gpu/drm/qxl/qxl_drv.c             |  2 ++
+ drivers/gpu/drm/radeon/radeon_drv.c       |  3 ++
+ drivers/gpu/drm/tyr/driver.rs             |  3 +-
+ drivers/gpu/drm/virtio/virtgpu_drv.c      |  2 ++
+ drivers/gpu/drm/vkms/vkms_drv.c           |  2 ++
+ drivers/gpu/drm/vmwgfx/vmwgfx_drv.c       |  2 ++
+ drivers/gpu/drm/xe/xe_device.c            |  3 ++
+ include/drm/drm_device.h                  | 42 ++++++++++++++++++++++++++++
+ rust/helpers/drm.c                        |  7 +++++
+ rust/kernel/drm/device.rs                 | 28 +++++++++++++++++++
+ rust/kernel/drm/mod.rs                    |  1 +
+ 18 files changed, 171 insertions(+), 2 deletions(-)
+---
+base-commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
+change-id: 20261208-amd-staging-drm-next-6015a363c743
+
+Best regards,
+--  
+Mario Limonciello <superm1@kernel.org>
 
