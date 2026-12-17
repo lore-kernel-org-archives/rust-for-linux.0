@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797496550;
-	b=NB11EGGNRTBcUSe55M3oYv2rAwh1nAzVckTDLneN+ltaYtCDdZNb1KfJW+iWvEVMex2a
-	 7eG+ngQ9Ax8bEzjeyYkIwz088W7aH/LSy/OGFTvH8w7smqk9oGth818MbNdGZq1BfewQk
-	 wnN73IHiO5Qy6hht9cIWzX/MJGN2E9C+5G9+o1Rjb8doFa2bUatjOPcvSR534YOmUug/9
-	 iVdeuOgGmWMrk0Pf5Ztc8EmG14gH7tKfyJUlXspfJ6uB1lBDr40XoHKTSn0ydRzvOq/Cs
-	 9/4GoIZ89CO7Gt1E8JNk81ASGMae2UP9BQp6NZ1AVMwPwEpjSxHPcyW+v2Q543pTaTg==
+	t=1797496563;
+	b=SNvDbtb27PunAP529EL2uTwSelo/jI4hauTGlhyO5ZzGoUXScDxoZbTI0eEixk7NyRlp
+	 lcf2ps8n3yXviSmOkom6fsEwshlvzUTnusELb4fdQoyHbvjxL+MMdccawg2HmMtqWkWqv
+	 MJkZmyCSqaHfKLM4RxfAAefK0yigOuiOcC7FnJGjn5c6xMmu+aw0qGJK5qMuPwVlAHedG
+	 0OU8l+hmz5ov5oQtRVl3cYTn6AskPfuLfRm634Kfw0XmD6XnCu9BS7bF9OP+x46htmhWB
+	 m5Td7SOLdonnErHfPkrg6kP/6x7s/DbdLEzs0yKeocENuk5teQ3f5O0ZtC1bQeA0HFw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496563;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
@@ -25,60 +25,60 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=jWQZ1QAZfvNRoQwOwvM8MJ4/lPgFfco0giXPvSPNx0A=;
-	b=MH6AbkOxER6l5HLSthyy4HUYS9fQPY39fiDepzHjRxucdaXxuynGDRpQlUyKMPnXksaQ
-	 cWObZwRGd6Q4kRYjMtfZsgpe7KNtA+Zxza6nuUvcODMv8RbuhyrRu5JoZMYTl6WjPDPJw
-	 AfTiUbqzTzHKE9Yx0raZCt+Covhu3tqDYfWt3AYrepADSKSja95BRRIt+d0O+GSfubNoj
-	 LXM/vG2tp78bq0iNrVwANCYvSuPRl6LL+/CzLY92Jy67rrqg6DHJvEQ2oXHPqECwHgzzW
-	 DmreJxaGGlmNiJWCXiNQJ4/H42GUnz05ENRa9r7sGbuPe+FYre1GtUoAkqsDgqSAHiw==
+	bh=QzdX7vrS5D0+eyhtOc4c1AoQdy8lwm6gmEJeoHoROHY=;
+	b=YoSV1UPpqOUA+vL6d97h15gEcZshHZS74Q8ZYOOEX2hjdh/NIDdi4VZVxe+m174NGU5b
+	 TOYh4qlaubMwe3NbYj0QFUoKPNlBEB5OrsNtP9RF2Us3OM8TYp0wWMhVlpnxtCP66LyHX
+	 2t+uyRfIZD9pmu1MjxZvYm03pK8sJhZUCZ227aMuUNJDxDSyLXM/RXVRx+1GNC0fNCsdH
+	 nC76uL2FBqQFViHiIZe8/6UijIOBL2K/FIR37B6Vxeqk/eKWp5wxgv8wJkgcAkBNjKkz1
+	 PY51dK59NStTDqNuFIBmvn8YX6Fizl8YBxXQ8X7ajD9OZweL3EU7KEtNSO4+3mF7X1w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Xi+NwFql;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=J4xA+0NR;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.44
 Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013044.outbound.protection.outlook.com [40.107.201.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB20660A2604;
-	Thu, 17 Dec 2026 08:35:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB20660A2604
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93D7606A6A3;
+	Thu, 17 Dec 2026 08:35:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B93D7606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Xi+NwFql
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=J4xA+0NR
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WGkr+uwFXUszIAnjJyxXQrstIhdaZrQ1hb6w88SOSis3Dd3BMbFJfdlMczrJWoJkHJwdj0gFFdmtCSF0WBHeyg3VfpcQEWsV3rAtaRq/MNddXdiIinPJliDDtP/90zoS3k+2xVHFhGc4V/XnRb/20/gC+d4stRs1CQ3YTyABdKccF5ptVuN/lNJ4WcjNAXnozf+6lMhHC7iJxhQs8BaSRDpqqkus9LbFJtegU7oa378SoppPKZcpZw3I+kAqqrAIWMCjEYFi60tLpWteaK4f0tZgN2XO17chLNPDPOzey8i1YyZs6/H/mWCkNxSXx3K6HsNe4IA+Cvv/yxa5p35wgw==
+ b=mJkg3sWy32GsDhbx63+MPxgZkWwrulwuUbukq9qj2Rt9EN0EiLsgRfvR2MSbiDGzx5+rqrV3LmZyIUXeccMGLfgvXGIn7MwajT3szHVHsozLrn9AEs28eGbmUjLH8XemcrTbI4Vk5yu0lMYqwXjcoaOvTJwH4OGFF8r06GQr6zq0z33csvfiY7H2mHAk2ii55ScnQDTpant9A6Tva8B+c8T0Acsh5ipVB2wyACDVAdx9SWKqdivsUmY/62QRmMRJB92wHtgkw8seBLP5i1873EVSuzAJad9+3rtXaLIBEt1dIAZROFhYJn/ABBh5ls+PTqxcpUTR14G3QPxQcHKGIA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jWQZ1QAZfvNRoQwOwvM8MJ4/lPgFfco0giXPvSPNx0A=;
- b=FQeCC+1uiJe6m1iTmNf9nts5J3ApP9kbsfcktd0gXH6i9gYqQrt3PTmOw5qyRhpDI17W4iEKqpe8PkA/vIEsshSnD7VnRWdgqF2FEamXWoT7NDdZx5H93h6rw6rxvkqpFIHSfMbOVyDXtyDvUrySskAUyJpQWaxGNeF+ZtcGJZrv9CFuwgPzLfadhNGuvvPVfa35FYHTmOuCId4ryjgCX1BnBdAwlFxXfuj59Rp2JZLeZbee5d1wFVJ5DtYDYIlID3cBMUHihVdHOR39q8mgduSsF501BTEvlWrywFxZVpJ0UaWf0+yca9xIFwUNiTkKQcP4dWCyeaN6avT/cwHVhA==
+ bh=QzdX7vrS5D0+eyhtOc4c1AoQdy8lwm6gmEJeoHoROHY=;
+ b=IbTfGLkAyz4J4kxXmu9xCWcVyH2ZDVqPExyIqeKeotPJ9mEZuqibg864vi8to7h+dJjFjq7VJkFUmCyTomTKXQUYzcY+ab06jWtmrU5JhN92SUMEc5apod+MiM2LIqKSvxc3Pq9hllgSxCVnHQ72yd0pLjG8oRf2PlQl4jG6+z62gHhdrS90GjiAOJZ65WKA2NpVWKZ7VlQo/qMMCSf1Z2L3i78Q5zlnY2DaER15MqFHhd0ATwy6+ZU1/wanrkPgRqFy3iEORI3O7octMYhfxdkfx102JCaeLPSGnI5lH0naEjcsTiaN2D69jijSiI/EisrYPjofaGPrHgJFLTJXlw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jWQZ1QAZfvNRoQwOwvM8MJ4/lPgFfco0giXPvSPNx0A=;
- b=Xi+NwFqlHoNwsQ6cvUaDBSjZMYoewfXePkIoT1FlfMH6mJexmlXdTyuplD8uv99iM+fu238jUgxJq5lDBDpG8sZMWjrKNVAWGJtmn9Dqdlzo9XOzPzEurBCMfajqif1+p0Fj4rQE+l7Ked1QiEr9AjimIfnwqmWgk9nntBi45cPw8PoPJh12hWuAzPXsuCzv03bvoYUc+tHF/Z4dDE8XcgnGbV47Mli6VNhiUzy/3d9wGAP1PWB4Czwodkrct0iVus0KuTN5MFWoWYbIZn48KRIHaShXy+taf+MK7qFfvDj5/Ncix6eQIKvrxMd9IH2z6Yy+y0PVkj+KyliHkUfDCg==
+ bh=QzdX7vrS5D0+eyhtOc4c1AoQdy8lwm6gmEJeoHoROHY=;
+ b=J4xA+0NR4vVvIie719wxnKRGIkJsh0Gc03eIwKcpDkbnfSC+vdWTPF8hiVmveJYKn4Bga/O07wFUlMdr976rOApqtnLs+UUlSwNF9fXh9AiSMATQvnw3GownEXloH17n06Ql2+ZHnNVke0/cTnerWOhfY11evWBnaJa3V1tWu7P76m5Z0VzLtaVP8K36M0S/0QNG3m1jsyjrozycEKPIOClbdlt5G5Z/LSnlsSu9jVrZVcQsxuJz7MiXfIpoC1B7i/QwW6Wf/uyLqi/QwjpXsIVoSIo/bSLXpsKdiCLj1sAWT4FFKBBPLsjfccsBIrTylAmGwr0q08cI5zv+nM2nww==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
  by SA1PR12MB7247.namprd12.prod.outlook.com (2603:10b6:806:2bb::6) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 08:35:18 +0000
+ 2026 08:35:26 +0000
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 08:35:18 +0000
+ 08:35:26 +0000
 From: Alexandre Courbot <acourbot@nvidia.com>
-Date: Thu, 17 Dec 2026 17:34:40 +0900
-Subject: [PATCH v4 14/18] gpu: nova-core: firmware: add r000 GSP bindings
+Date: Thu, 17 Dec 2026 17:34:41 +0900
+Subject: [PATCH v4 15/18] gpu: nova-core: switch to the r000 GSP firmware
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-b4-r000-switch-v4-14-5bdb5cfe3d4a@nvidia.com>
+Message-Id: <20261217-b4-r000-switch-v4-15-5bdb5cfe3d4a@nvidia.com>
 References: <20261217-b4-r000-switch-v4-0-5bdb5cfe3d4a@nvidia.com>
 In-Reply-To: <20261217-b4-r000-switch-v4-0-5bdb5cfe3d4a@nvidia.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
@@ -98,8 +98,8 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Alexandre Courbot <acourbot@nvidia.com>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: TY4P286CA0030.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:2b2::8) To MW4PR12MB6873.namprd12.prod.outlook.com
+X-ClientProxiedBy: TY4PR01CA0011.jpnprd01.prod.outlook.com
+ (2603:1096:405:26e::7) To MW4PR12MB6873.namprd12.prod.outlook.com
  (2603:10b6:303:20c::17)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
@@ -112,493 +112,1962 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|SA1PR12MB7247:EE_
-X-MS-Office365-Filtering-Correlation-Id: 05adcd86-4aee-4757-2121-08df5c18ae2f
+X-MS-Office365-Filtering-Correlation-Id: 29af5a0d-4bd1-4d20-c860-08df5c18b31b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|10070799003|1800799024|376014|23010399003|366016|56012099006|5023799004|11063799006|261009223027099003|6133799003|3023799007|921020|22082099003|18002099003|260925021911599003|260925021311599003|260925022911599003|261102123227099003|261022115727099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|10067099003;
+	BCL:0;ARA:13230040|7416014|10070799003|1800799024|376014|23010399003|366016|56012099006|5023799004|11063799006|261009223327099003|261009220027099003|261009223027099003|261009221727099003|261009221227099003|6133799003|3023799007|921020|22082099003|18002099003|261102123227099003|261022075727099003|261022113327099003|261022115727099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021135927099003|261021121427099003|261021123027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	OdJkov3ajXwPfy5+pyNS86SrrRQV2m54CLuLy0o04Z8xyE9KwPwoxLdO6J9DNPsLvf2NEpp05mqYQeomh3ZN6bXNgxAQgoB9BIC0BzSEZxEeMJJIvRm+TJY3I46DhAIIoN5SbkU28RtuKq1Uo2j4IqcjG7y/b4ZrxUfXFOvKhfHTgmvXHobYVngZyu9gVhcjWQMhqqcSMWdO3LmD9UyxfVI+ODnYFmA8HAnFo/QTkbpjq9Evu5q/T0ZkhZr3AhW/FS5IHVX2WRvjoNg9EmKIvDvN8k2lFDLM5lmo9w7Yqd8NCKJw9l9b3NL/RUYRvm0Z+9BecQeQfu5+53hGhGDMQ1fs39mtmOjInQXVg1YcnwQ/ZFUiUFBlK9FKX4DS6pegKDfiZKFyDjKzGGTXVTCyDSLq6895Gk1Xx6ppYdqS7bJoftZ3n62FlEKm1F4dPC6irzRWGYKkk3m1c++dp481FVJDQY2ozHLJVMMrbOXvt2P9n1S+wmKKKXwmVVoeOKCa3X7cv56W6WuX+s4M/i165ouhV/JfTQxvCNKC5mLDGUP3403ikjOmQr5LbParnIXjpGAFB/xJurgLDlGmcw99PI3NDh4HhSqielTAxqX8BULlIGf6znWldemNd2ApPnUexyaC/b8kiBCyDAA/m+dkUg+nEk7xkTCnwFnhXUS9DgSBGQ2LsSww2mM8e9AlM/DvlvW7RXHohNEDb1EAghekjA==
+	TyzHMmtTgSO6vmZKtYqdNSs5Iv6c6BDGbTrqH49BMBNmjsU9/+EKO1TY4s2fatS7lh5luCZ7Sj2WUhscvnWUAR09/aGnzsemNUb4MXoqIaL05w7Vu4DLH48Wc2sXbrmFpMfGsOiXHUwSNPsieFhRqT86X76qnLOeo5SXdBf50/3gRLHmxmSDT9gEoMOD3cdbISFipx6594qqsW/sKbPZjubyPtJLP0AaWchil+srtl76HsFezq4BD8L7V/3QpHLlyJXLoygkwDnja64cYpjJaaUeh0Ujk6aeiqhPFmMCrw42o4nRLvdgtDS8oM9w6pYEhZj/jlu3mNQ3dryDKFu9L8oWj1779QP09SlcbyZFEizwJlir7349Qt3fhp+MivkhMyot8c24y1M4+yhnLZiTtDhmc0cfp3kB+MGoVJc35dqsLmkxE0BY2tDucOdRzo5GMT4bzMWeijNZ+laFlIOu5V0OR0nlAzTxr20X1ewCmpFsw5Tcez00WngGL78H08YXwuieHQ1h3KXDBXP2d447S+FjObqoaaPNrfN+DawSjwW7vSnqrdRGZmu4EIenDLuYITi+RS4u/4dpPn9opjtcXN2pXn3/gGcMnNlVtNW939Sz2fMFVdgfVDQVcWibaGbG1huQRRs6FA6esTn6R5KuNOX6yf+sxlIzMa5vl5p5+4yP1XdAM0hpABf6gqhuHpWf7KecjYG1yR18ANEH7KH0xg==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(10070799003)(1800799024)(376014)(23010399003)(366016)(56012099006)(5023799004)(11063799006)(261009223027099003)(6133799003)(3023799007)(921020)(22082099003)(18002099003)(260925021911599003)(260925021311599003)(260925022911599003)(261102123227099003)(261022115727099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(10070799003)(1800799024)(376014)(23010399003)(366016)(56012099006)(5023799004)(11063799006)(261009223327099003)(261009220027099003)(261009223027099003)(261009221727099003)(261009221227099003)(6133799003)(3023799007)(921020)(22082099003)(18002099003)(261102123227099003)(261022075727099003)(261022113327099003)(261022115727099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021135927099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?YllFakdEbmNDaDdyRzlSNG11c1R1amYxTVovQzdQSXVsVEFMN29xQ1pQYm1i?=
- =?utf-8?B?b1JXODRuek4wMjc3bHJNWUdtaXY0eVpvMVpIMVNvZmV4cjdIRkx0bjVmVElh?=
- =?utf-8?B?Q1VHVUdOb1ZVdVJ1SXZXRXVIak1VdDJ6di9GMHZYWkVFMnFCWDhBb1dpaCtI?=
- =?utf-8?B?TXZ1UXY2azhCYXRQTTE4azdlSkNFejdVck1ISnlDWTAvSnZHeklHc04vczNl?=
- =?utf-8?B?L3FxbXN3aCsxWmN1QWxoVUt5UXlUTTQrTFpyOW1wa3UwdXI1djNhZU01NXJt?=
- =?utf-8?B?bXJXNmV0ajRQLzJ1MndvcXpSekU0VTFmUCt6a3ZMU0o1REF6TzlrODhxR0FP?=
- =?utf-8?B?eDVPMTBFZjVqVTBIdFZPYk0yL3VneGd6aTBnczkraGlHN3U0Y3cvZk5KTlZJ?=
- =?utf-8?B?UzZ0dHgvQ1MzZEE3U3NBRmxtSGFsNytRYzRxbVR5K3BmNkRQUTU1RzJQR28y?=
- =?utf-8?B?QTJxb3NpTVByTklNSG50Mk9XR2hNWEcxeno0Wk15eFNBYTF4MDNienJIbDVQ?=
- =?utf-8?B?OUlMTS9ZYlU0UEUwKyt4WU1jUkJ0OU9IVDZsa1o2QnQxTWhvZEdGRSt6Y3Rv?=
- =?utf-8?B?ZSsxc2ZhclIvdThyMzdqYVNZdm96U2VHaExBRmx4N3FRN0dXclRULzN2YTBT?=
- =?utf-8?B?TjliM09WQWZOaE16V25MNEN1UXBRcFN0Qnc5QVZKNEd6SmRyempzMWVjNlNy?=
- =?utf-8?B?N2F1NTNMbDdTODd0MXc1RndWS0NEeDZQbTBZN1pPZGNXaTZGUk5zOTRRa1VW?=
- =?utf-8?B?cm1Ec1BDeThzS3RKUjMrMVVjZTV3Rm80a1hia1Z6RmgwR0UvV0JpOUpLRDVW?=
- =?utf-8?B?WHlRMkl2eVBqVDB6ejFWUjlzbmNkMmZVNVhTOEZ1WWE5a3FQc2wwbVM4d2pF?=
- =?utf-8?B?cWh1NVltK3pIdDRKdG5BUXBQR0U5aitzQU9USHEzSXN6N2RiQVIxWlN6cHF5?=
- =?utf-8?B?VEZDTGRRMUlFSU9paC93QVFJSmFUTmI3STNlZjA3bXZ6YXBybytLd1RGUXVL?=
- =?utf-8?B?WndhNUROZnZrVUo1alkyY3IwbnJ6dFREL3FrUkVMTHVoQ1IvaWdyRW5QZkF5?=
- =?utf-8?B?SFJ6VnVGUHFEb3kxZnZoY2tLbW5BNVFBRTRackhmckN1SVNGbHBQNTZPY2Iy?=
- =?utf-8?B?ZmRyTWxOUlFkbTFySkpEc2hwekF6V3M2d3BWWmthb3JPMmZyL3pKSzBnWllw?=
- =?utf-8?B?RmZSQ0UxU2xSNk14eVJKS0tRNFNqVGVnalF3ZVZyZWpDd1ZqalY4ZzZONkl6?=
- =?utf-8?B?Z1l0dE01M3JQQldWVE9KUEZ4d1hhWi9BdkUwZmgwOHBVR2JNYThTUUQyR25z?=
- =?utf-8?B?OEp5S1UxdXJMeWdNaWZ1QUs5ZTN2SkFQaWhSMWZUYkFVQXpXenhSR2RkTGhY?=
- =?utf-8?B?eUVBVXBZRHRESlM2SlpIL09HTlZZbWlORDBEbkJhbXduSGZkZ3FScHRMZmZ6?=
- =?utf-8?B?ZUEvZkJUVVlHbmNoekVndVo3cFR5NTgzVnl2R3NYU0U0M21FbmtjZ1JVdFNT?=
- =?utf-8?B?UWN5TzVhS1ZiTmJJQTE3Z29RaC9KK1lnc0pMN1lPOUVBODBET1BUWGlvbDZs?=
- =?utf-8?B?RVphRjJjOElTckpDOHNXbVZxWjEzVkFOKzNOT09uT2RRR2p5SHlzdzdyajNl?=
- =?utf-8?B?V1lqZmE4eTRPTmZ2UUNJc3RhMlhpcWJFQnh0YTNKNTVwcXkwZ2hYd0pBTmc4?=
- =?utf-8?B?NUdpbEhuRVZKb014bWVjTUdYUlpSVGEyMzNjMjlKTVpPd2VtNDhyTDFhZ2Nh?=
- =?utf-8?B?YVUrUzFPMkh0L0NPNmg5blp3SEpHQjFabTZUdWZVM2ZGRGxDb1lxUWhsOEZS?=
- =?utf-8?B?bG1OcU5TL2tjNlhPZ1hUcVdNT1NZcnNoQkVHeU81UU1MTXlLSkNRK3M3NHph?=
- =?utf-8?B?RVBpZXQvdExpMG0rU2w0eE1qSDRPS09EZldVcVcrNXBnY3JaVVRyZTJ3ZUQ1?=
- =?utf-8?B?VVRXSTI2VGkrSDRIcmdKbUc1eGIvTFBUbmlET0dHcVEzVCtkYUR0UzFoTjcv?=
- =?utf-8?B?N3ZNQ3M3ellKQTdMMVo4U2VXRGxqbUpIM0pabU5oRjZIUVZCaXFGcGpxSDJX?=
- =?utf-8?B?Sk5XVHdORmt1WTErVGo0RWptY3hDVkJVeGk2SExvbkpoUFpBTFl3T3F1MjRW?=
- =?utf-8?B?aUROZXZOclgwdlFFNmJtR1V4cXZjYmg4a2dyVzlLTTVETW1jUjVzQmNyUXpZ?=
- =?utf-8?B?dWNhRDR6QkZYWjkwVzF5SzVHTDA3NjBYN0YyZE5hUWt1cXltWGx2WkRGS2gv?=
- =?utf-8?B?K1JPVTNGZzFpaGFRRkJpNGlBR3k5VzV4bGc5Mm1aa3VNUms1R2VsYVFuandl?=
- =?utf-8?B?dzhubzRNLytUd0gyWGVGb0dhWStXSnVsSG5wTG1QRndHVFRqM2p6UnRVSkpG?=
- =?utf-8?Q?WDlB5Z4hGwB0MOhoTIAJFAe4H1i7RMDEcKqcWQ5vLTHT2?=
-X-MS-Exchange-AntiSpam-MessageData-1: lM8YzZY3BfjfsA==
+	=?utf-8?B?Q1k1RWZ4RExMY0o1Z1VtZzhkNmFsZ095UitFbHhncU9kVENYb2FIYkNCc2o0?=
+ =?utf-8?B?RngwNDg0Rk14Y0VjOUNLeE95REltYmVYSG9TRW11MmNHV0ZMYkU3NXByWUgz?=
+ =?utf-8?B?SXVnOVFqM0gxeCtOQkRicm42ckVLY211QjdpRVQyUFc3d2l4QUlHbkowYURs?=
+ =?utf-8?B?U1FxN1ZOaTM2VUFxdm1MV2hPQkFmTE5vWkhHdExwWWw1aXJJb0tEOG5GS2FX?=
+ =?utf-8?B?Q0JOR2NvR1lFSURPWmwvMjEzdkF3dXdsWjAveXpoMk5RdG1TZWFvRityaDJI?=
+ =?utf-8?B?dWR5VjhBc3FtaDgydzc5MTd4Q3BjKzUwOU5uMHluaFIvblplTzRkdy9NM05n?=
+ =?utf-8?B?L3lBWkFzdVF2TTFsbWhqYmpDcTBLN1NkMUZoenJINU5BYkszeHdrMm40aGw5?=
+ =?utf-8?B?UkhGWXAvSUt1RUF3enNPdTB4WmVyMWJMUWtYRHg1R1NZU0VBMHhFekdQODZm?=
+ =?utf-8?B?a3dvUGVoYnY2cVRDT3VMMUsrOThUcE0yYytSaHVsNStyQVZLL3UrL0dXdHJo?=
+ =?utf-8?B?d3ZDcjltK25QRVR1OFhZL0F3NHBadnBYQzJpaWozdWJuRzBNaEViQWdSZ2p6?=
+ =?utf-8?B?NWNBSnBvc2JOT1FkN0x2djVqRSt5UzlLVlpsQVhPTVFyMFZDYnArK0drMFNo?=
+ =?utf-8?B?WEVmd0FZOFVyb1FDUUxBdHVVM0NWR1U1Yk9wUk9QbFdDR2Rzc3dGbDlmRUFs?=
+ =?utf-8?B?bElBTklabXdvQ3FZWmlKZlp1MVZUTG5MN0VId2E5VHRGdGpoVDFCa1U0VVYr?=
+ =?utf-8?B?aU5XWUZOZWRDZkViQkRyTnBYMlRNcml1cUZjTjdVSmZnUlRIdjc0a1VOczdo?=
+ =?utf-8?B?Y3l3Y2dRam9ubFA5MSswbHVadnZJbG5jYWpnakpEUzNWUlpyL2V3R2szSTVC?=
+ =?utf-8?B?STlUMXdoazBmZGFhVmpFR3dxbm1LYjZ3bDFsMXFlSnh5WHZKTHNRZUhETm5E?=
+ =?utf-8?B?UFA2WkZuZkE5dnk2NGRpZkx5R0VoR2ZOK3dVZnIrTExSSk5tQVRvbkg3YWN3?=
+ =?utf-8?B?RmRaeE1lc0ZwRXkvWHVxSWZWb3dQdjdWVTB6MnV0Zk0xeEFtelJmSHlLays2?=
+ =?utf-8?B?eERtSWhkN1lyejVQY0VQWG9GdmNHZjBrMFZIcFNCVTlaYWlkWVd1VXVuVTF2?=
+ =?utf-8?B?T09EZkZkMGYvQ2Zxa21JNFlXT3lFOFJIdXFiOWFOL01GUFNtbjhNenY5YWhj?=
+ =?utf-8?B?VGRBMnVYL3hRUlQxQTdoMlZMejVLNGx5ZnJWNHkyU3lFbTJ3OWR2NUtGT1Qr?=
+ =?utf-8?B?SlBXQUJzb3BGVUZJNGVXY2psdjJqczlOWEE3M2FkUmh1bnNqSHlMQk5yZFZU?=
+ =?utf-8?B?VW1yYXZ4R3Z2ekZtQ2VPQ3hNMUZDSDNud2pBbTN4VWFKbFdHRUdobzVYWlZ3?=
+ =?utf-8?B?aXQwak5sYkJkZjUxd1VlQ202cEJVMU5aL1F4Zk1KTzZtMTJpeHRRb3RnWi9n?=
+ =?utf-8?B?aGl5MVlnUmxXSkV1TVRTNmVUQjUvRjhQUWJhd0lGMkRQMVNjQTMvcFhvU0Iz?=
+ =?utf-8?B?ei9vSXJCRXNraTJzemZyM3dBc1prZ1VDQXRna21ZRzB6UWNwaVNIUXJVRUlU?=
+ =?utf-8?B?T1g4MnNsN0xKVWRXWGxKY1laYXE4MlBuT0VmZUVldkNXTUkwUlBjbmFPQUZ3?=
+ =?utf-8?B?SUtyK3RXek1pUVZLRndOMlZtRGVmRDR0QmRka0kvaHVwMEIzWHVPQUFCaFo0?=
+ =?utf-8?B?RWpXTS91Ly9DOGFuejhCUzNmbjJIaUxZbHIxSHVIZFZQakVCcGREcHVSZEpy?=
+ =?utf-8?B?SG53TzQzNG9zcEpNMFB0RHVuVlNmT0tqRC9rR3FSZ0sxOTFKbW1QNG95LzVl?=
+ =?utf-8?B?N3ZneVJQdTRGMDljcXp3R0todVRIa2NmcmF6MzlIaHJ5cEZlMG9lY1hUWUlo?=
+ =?utf-8?B?SUZBWU1aZmNvN2diVFlwbE8xUFllZ1RLY2doTnRQS2pPZytFcklVeFVvWThP?=
+ =?utf-8?B?b2ZUdnRjejFMOGlKQmxyTXZkclNOR3dxT01tUm5NRFRUS0gxZEtpdEFNVFdn?=
+ =?utf-8?B?bHlSa1AwOFh4TCtCZVByaHI1UHcrd3pLVWN1WWg5Z3VBK09HZEYwY25kK3dq?=
+ =?utf-8?B?cU1qTzJEeURuanBVbFZIcmFQODU4T0NWbXRrQ2VnYm81YlNDT0psWVFXRDA1?=
+ =?utf-8?B?cUMvNUVRaHlmSm1EaTJRaXd1WXFiVUhDWG9CbHRncVBRTURIdUR5YlQzcll1?=
+ =?utf-8?B?OHpqZnNHa3ZiZ3JjdUhsd3NIZ3Z4UTdBMmVvMmRLSzcyRmVhRFZNbVpJdjkz?=
+ =?utf-8?B?L3pNZHVwNHFNbExBbHR1TXhxWVpFbXQxNHBKSmF4Z3hFMXRjUnN6dk44RGc5?=
+ =?utf-8?B?NHdZUDdKTFNCblpicm5mRGZqcFJSbENveTh1NzB0SnQ1TnRobThNRWtjZW9S?=
+ =?utf-8?Q?Eod/fbCKxps5F3DAZyGZ86itHMs6lrsvRs0uetICgCGbo?=
+X-MS-Exchange-AntiSpam-MessageData-1: dSBh6T9UqdX2bg==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 05adcd86-4aee-4757-2121-08df5c18ae2f
+X-MS-Exchange-CrossTenant-Network-Message-Id: 29af5a0d-4bd1-4d20-c860-08df5c18b31b
 X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:35:18.2393
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:35:26.6933
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /eIEgupudGdlGW5MTPNfXaSk19wi5PoBVP4ya6mYnVUQ73Y3MqZWdhh6c+B6opcmDF9ToLQc854TV82sJ+p9tw==
+X-MS-Exchange-CrossTenant-UserPrincipalName: UZecFz+Qg15fCopPzWNdouBndwxjVQHEAJd0qvYfhq8Fb9Bc4pVG/KUZ2El6/OzMO66m6ct9ul853acSlG0qKw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7247
 
 From: John Hubbard <jhubbard@nvidia.com>
 
-Add the generated r000 GSP firmware bindings required to switch the
-driver from r570 to r000: heap parameters, RPC header and function/event
-codes, WPR metadata, LibOS memory region arguments, msgq TX header, GSP
-startup arguments and FMC boot parameters.
+The r000 GSP firmware is not compatible with the r570 firmware that
+nova-core boots:
 
-Nothing uses these definitions until the switch to r000.
+* Every queue element opens with the r000 queue element header, and the
+  queue pointers are in BAR0 registers, where r570 keeps them in shared
+  memory.
+
+* The GSP_INIT and GSP_SUSPEND commands replace the four RPC commands
+  that the r570 boot and shutdown paths send, and the reply to GSP_INIT
+  replaces the init-done event.
+
+* Load-and-execute GMC events replace the command sequences that the
+  r570 GSP-RM sends for the GSP sequencer to run.
+
+* GSP-RM requires two more buffers at boot: the ucodes image and the
+  state monitor buffer.
+
+The driver loads one firmware, so a driver that handles some of these
+differences and not the others boots neither firmware.
+
+Switch the bindings, the message queue, the boot sequence and the
+shutdown path to r000 together. Mark the post-boot HAL hook and r570 RPC
+commands module as dead code until follow-up patches delete them.
+
+Keep the RPC send and reply paths, and mark them as dead code. The
+driver sends no RPC command, but the r000 GSP-RM still accepts RPC
+commands once it is up.
 
 Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+[acourbot: deslop and split.]
+[acourbot: zero the driver's queue pointer registers on cmdq construction.]
+[acourbot: do not drop unread GSP messages when the ring is full.]
+Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
 ---
- drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs | 385 +++++++++++++++++++++++
- 1 file changed, 385 insertions(+)
+ Documentation/gpu/nova/core/falcon.rst             |   2 +-
+ Documentation/gpu/nova/core/interrupts.rst         |  30 +-
+ drivers/gpu/nova-core/firmware.rs                  |   5 +-
+ drivers/gpu/nova-core/firmware/ucodes.rs           |   1 -
+ drivers/gpu/nova-core/fsp.rs                       |   3 +-
+ drivers/gpu/nova-core/gpu.rs                       |   2 +
+ drivers/gpu/nova-core/gsp.rs                       |  10 +-
+ drivers/gpu/nova-core/gsp/boot.rs                  |  52 ++-
+ drivers/gpu/nova-core/gsp/cmdq.rs                  | 385 +++++++++++----------
+ drivers/gpu/nova-core/gsp/cmdq/gmc.rs              |  23 +-
+ drivers/gpu/nova-core/gsp/cmdq/rpc.rs              |  42 ++-
+ drivers/gpu/nova-core/gsp/cmdq/rpc/continuation.rs |  10 +-
+ drivers/gpu/nova-core/gsp/commands.rs              |   6 +-
+ drivers/gpu/nova-core/gsp/fw.rs                    | 299 +++++++---------
+ drivers/gpu/nova-core/gsp/fw/commands.rs           |   2 +-
+ drivers/gpu/nova-core/gsp/hal.rs                   |   1 +
+ drivers/gpu/nova-core/gsp/hal/tu102.rs             |   1 +
+ drivers/gpu/nova-core/gsp/load_exec.rs             |   1 -
+ drivers/gpu/nova-core/timer.rs                     |   1 -
+ 19 files changed, 427 insertions(+), 449 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs b/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
-index 959e397c26aa..2d25cc39b323 100644
---- a/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
-+++ b/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
-@@ -73,6 +73,23 @@ fn eq(&self, _other: &__BindgenUnionField<T>) -> bool {
+diff --git a/Documentation/gpu/nova/core/falcon.rst b/Documentation/gpu/nova/core/falcon.rst
+index 33137082eb6c..c48984dcc482 100644
+--- a/Documentation/gpu/nova/core/falcon.rst
++++ b/Documentation/gpu/nova/core/falcon.rst
+@@ -85,7 +85,7 @@ On an Ampere GPU, for example, the boot verification flow is:
+      component to load the SEC2-RTOS ucode onto the SEC2. The CPU cannot load
+      LS code, and GSP-RM must run in LS mode. To overcome this, the GSP is
+      temporarily made to run HS ucode (which is itself loaded by the CPU via
+-     the nova-core driver using a "GSP-provided sequencer") which then loads
++     the nova-core driver on a "load-and-execute" event) which then loads
+      the SEC2-RTOS ucode onto the SEC2 in LS mode. The GSP then resumes
+      running its own GSP-RM LS ucode.
+ 
+diff --git a/Documentation/gpu/nova/core/interrupts.rst b/Documentation/gpu/nova/core/interrupts.rst
+index 13a087b960c0..27fa21f4b10f 100644
+--- a/Documentation/gpu/nova/core/interrupts.rst
++++ b/Documentation/gpu/nova/core/interrupts.rst
+@@ -448,10 +448,10 @@ thread to drain the queue::
+ A halt and a posted message can be pending together, so the top half services
+ every cause that the status reports.
+ 
+-A drain fails when a message's framing or checksum is bad (see "Draining the
+-GSP-to-CPU queue"). The message stays at the queue head, so every later drain
+-would fail the same way, and the IRQ thread disables vector 155 and logs the
+-failure, which leaves the queue unserviced until the device is reset.
++A drain fails when a message's framing is bad (see "Draining the GSP-to-CPU
++queue"). The message stays at the queue head, so every later drain would fail
++the same way, and the IRQ thread disables vector 155 and logs the failure,
++which leaves the queue unserviced until the device is reset.
+ 
+ The handler, the self-test, and the rest of the driver read BAR0 through one
+ shared mapping. nova-core unregisters an interrupt handler when the device
+@@ -566,8 +566,9 @@ unloads the GSP.
+ Draining the GSP-to-CPU queue
+ -----------------------------
+ 
+-The queue carries command replies and unsolicited events, and a message's
+-function code says which it is.
++The queue carries RPC and GMC messages, selected by the element header's NVDM
++type. For RPC messages, a message's function code says whether it is a command
++reply or an unsolicited event:
+ 
+ * A function code that matches the awaited reply: the message is decoded and
+   returned to the caller that sent the command.
+@@ -578,17 +579,16 @@ function code says which it is.
+   receive trace at debug level already records every message's arrival with
+   its sequence number, function code, and length.
+ 
+-The sequence number takes no part in the match, because the GSP does not echo
+-the command's sequence number on every reply. On r570 the reply to
+-``UnloadingGuestDriver`` carries sequence 0.
++GMC replies match on command ID and sequence number, and GMC events arriving
++during a wait go to the caller's handler; unclaimed replies and unknown command
++IDs are logged at warning level, and other GMC events are dropped.
+ 
+-The read pointer advances past every message that passes framing and checksum
+-validation, whether it matched or was an event.
++The RPC sequence number takes no part in the match.
+ 
+-A message's length is inside the region that the checksum covers, so once the
+-framing or the checksum fails there is no trustworthy length with which to skip
+-the message. Such a message stays at the queue head, and every later receive
+-fails on it with ``EIO`` until the device is reset.
++The read pointer advances past every valid element, whether it matched or was
++an event. An element that fails framing or message-header validation, or
++carries an unsupported NVDM type, stays at the queue head and every later
++receive fails with ``EIO`` until the device is reset.
+ 
+ The polling path and the IRQ thread both read the queue under the command-queue
+ mutex. Replies and events share one queue and one read pointer, so one lock is
+diff --git a/drivers/gpu/nova-core/firmware.rs b/drivers/gpu/nova-core/firmware.rs
+index 9b32fecec8ca..fce7dbff4cf4 100644
+--- a/drivers/gpu/nova-core/firmware.rs
++++ b/drivers/gpu/nova-core/firmware.rs
+@@ -300,7 +300,10 @@ const fn make_entry_chipset(self, chipset: gpu::Chipset) -> Self {
+         let mut this = self
+             .make_entry_file(name, "gsp_bootloader.tlv")
+             .make_entry_file(name, "gsp.tlv")
+-            .make_entry_file(name, "gsp.bin");
++            .make_entry_file(name, "gsp.bin")
++            .make_entry_file(name, "ucodes.tlv")
++            // Usual name of the image; the actual one is read from the metadata's FILE tag.
++            .make_entry_file(name, "ucodes.bin");
+ 
+         // Add the firmware files specific to the GSP boot method of `chipset`.
+         let boot_files = boot_firmware_files(chipset);
+diff --git a/drivers/gpu/nova-core/firmware/ucodes.rs b/drivers/gpu/nova-core/firmware/ucodes.rs
+index 95e1c20b5c13..7e5b6d7d59e6 100644
+--- a/drivers/gpu/nova-core/firmware/ucodes.rs
++++ b/drivers/gpu/nova-core/firmware/ucodes.rs
+@@ -27,7 +27,6 @@ pub(crate) struct UcodesImage<'a> {
+     radix3: Pin<KBox<Radix3<'a>>>,
+ }
+ 
+-#[expect(dead_code)]
+ impl<'a> UcodesImage<'a> {
+     /// Loads the ucodes image named in the `ucodes` metadata file, and maps it for `dev`.
+     ///
+diff --git a/drivers/gpu/nova-core/fsp.rs b/drivers/gpu/nova-core/fsp.rs
+index ea08cd58346f..f4581eaca36f 100644
+--- a/drivers/gpu/nova-core/fsp.rs
++++ b/drivers/gpu/nova-core/fsp.rs
+@@ -256,10 +256,9 @@ impl FspCotMessage {
+     fn frts_vidmem_offset(hal: &dyn hal::FspHal, fb_info: &FbSizes) -> Result<u64> {
+         let mut offset = hal.fb_end_reserved_size();
+ 
+-        // As per OpenRM's `kfspPrepareBootCommands_GH100`.
+         if fb_info.pmu_reserved_size != 0 {
+             offset = (offset + u64::from(fb_info.pmu_reserved_size))
+-                // The 2 MiB alignment is r570-specific.
++                // Must be aligned to WPR granularity (128 KiB); 2 MiB satisfies that.
+                 .align_up(Alignment::SZ_2M)
+                 .ok_or(EINVAL)?;
+         }
+diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
+index 0184c43b67f5..19bcb58dd0f8 100644
+--- a/drivers/gpu/nova-core/gpu.rs
++++ b/drivers/gpu/nova-core/gpu.rs
+@@ -438,6 +438,7 @@ fn drop(self: Pin<&mut Self>) {
+                     gsp_falcon: &*this.gsp_falcon,
+                     sec2_falcon: &*this.sec2_falcon,
+                     fsp: this.fsp.as_mut(),
++                    timer: &*this.timer,
+                     vgpu: &*this.vgpu,
+                 },
+                 bundle,
+@@ -511,6 +512,7 @@ pub(crate) fn new<'a>(
+                     gsp_falcon,
+                     sec2_falcon,
+                     fsp: fsp.as_mut(),
++                    timer,
+                     vgpu,
+                 })?,
+             }),
+diff --git a/drivers/gpu/nova-core/gsp.rs b/drivers/gpu/nova-core/gsp.rs
+index 9896003ae833..b96f1ffeac5a 100644
+--- a/drivers/gpu/nova-core/gsp.rs
++++ b/drivers/gpu/nova-core/gsp.rs
+@@ -51,6 +51,7 @@
+         cmdq::Cmdq,
+         fw::GspArgumentsPadded, //
+     },
++    timer::TimerState,
+     vgpu::VgpuManager, //
+ };
+ 
+@@ -70,6 +71,7 @@ pub(crate) struct GspBootContext<'ctx, 'gpu> {
+     pub(crate) gsp_falcon: &'ctx Falcon<'gpu, GspFalcon>,
+     pub(crate) sec2_falcon: &'ctx Falcon<'gpu, Sec2Falcon>,
+     pub(crate) fsp: Option<&'ctx mut Fsp<'gpu>>,
++    pub(crate) timer: &'ctx TimerState,
+     pub(crate) vgpu: &'ctx VgpuManager,
+ }
+ 
+@@ -164,8 +166,12 @@ pub(crate) fn new(
+             // kgspSetupLibosInitArgs_IMPL (creates pLibosInitArgs[] array)
+             Ok(try_pin_init!(Self {
+                 cmdq <- Cmdq::new(dev, bar),
+-                rmargs: Coherent::init(dev, GFP_KERNEL, GspArgumentsPadded::new(&cmdq))?,
+                 rm_state_monitor: Coherent::zeroed(dev, GFP_KERNEL)?,
++                rmargs: Coherent::init(
++                    dev,
++                    GFP_KERNEL,
++                    GspArgumentsPadded::new(&cmdq, rm_state_monitor),
++                )?,
+                 libos: {
+                     let mut libos = LibosWriter::new(dev)?;
+                     log_buffers.init_arguments(&mut libos)?;
+@@ -185,6 +191,6 @@ pub(crate) fn new(
+ pub(crate) struct BootResult<'a> {
+     /// The unload bundle for [`Gsp::unload`], if one could be built.
+     pub(crate) unload_bundle: Option<UnloadBundle<'a>>,
+-    /// The static GPU configuration as reported by GSP-RM.
++    /// The static GPU configuration, as decoded from the `GSP_INIT` reply.
+     pub(crate) static_info: commands::GspStaticInfo,
+ }
+diff --git a/drivers/gpu/nova-core/gsp/boot.rs b/drivers/gpu/nova-core/gsp/boot.rs
+index 910a653b581d..411449afbede 100644
+--- a/drivers/gpu/nova-core/gsp/boot.rs
++++ b/drivers/gpu/nova-core/gsp/boot.rs
+@@ -13,13 +13,20 @@
+         gsp::Gsp,
+         Falcon, //
+     },
+-    firmware::gsp::GspFirmware,
++    firmware::{
++        gsp::GspFirmware,
++        ucodes::UcodesImage, //
++    },
+     gsp::{
+         cmdq::Cmdq,
+         commands::{
+-            self,
++            gmc::{
++                GspInit,
++                GspSuspend, //
++            },
+             PowerStateLevel, //
+         },
++        fw::GspArgumentsPadded, //
+     },
+ };
+ 
+@@ -44,14 +51,10 @@ pub(crate) fn boot(
+ 
+         let gsp_fw = KBox::pin_init(GspFirmware::new(dev, chipset), GFP_KERNEL)?;
+ 
+-        self.cmdq
+-            .send_rpc_command_no_wait(commands::rpc::SetSystemInfo::new(
+-                pdev,
+-                chipset,
+-                ctx.vgpu.state(),
+-            ))?;
+-        self.cmdq
+-            .send_rpc_command_no_wait(commands::rpc::SetRegistry::new(ctx.vgpu.state())?)?;
++        // GSP-RM only needs the ucodes image while it starts up, so the image can be freed when the
++        // boot sequence returns.
++        let ucodes = UcodesImage::new(dev, chipset)?;
++        GspArgumentsPadded::set_ucodes(&self.rmargs, &ucodes);
+ 
+         // Perform the chipset-specific boot sequence, and retrieve the unload bundle.
+         let unload_bundle = hal.boot(&self, &mut ctx, &gsp_fw)?.or_else(|| {
+@@ -82,14 +85,27 @@ pub(crate) fn boot(
+ 
+         dev_dbg!(pdev, "RISC-V active? {}\n", gsp_falcon.is_riscv_active(),);
+ 
+-        hal.post_boot(&self, ctx, &gsp_fw)?;
+-
+-        // Wait until GSP is fully initialized.
+-        commands::rpc::wait_gsp_init_done(&self.cmdq)?;
+-
++        // GSP-RM replies to `GSP_INIT` once it has fully started, and may send load-and-execute
++        // events before that.
++        let libos_dma_address = self.libos.dma_address();
++        let bootloader_app_version = gsp_fw.bootloader.app_version;
+         let static_info = self
+             .cmdq
+-            .send_rpc_command(commands::rpc::GetGspStaticInfo)?;
++            .send_gmc_command(
++                GspInit::new(
++                    pdev,
++                    chipset,
++                    ctx.timer.sys_timer_offset_ns,
++                    ctx.vgpu.state(),
++                )?,
++                |event| {
++                    ctx.handle_load_exec_event(libos_dma_address, bootloader_app_version, event)
++                },
++            )?
++            .map_err(|status| {
++                dev_err!(dev, "GSP_INIT failed with status {:#x}\n", status);
++                EIO
++            })?;
+ 
+         Ok(super::BootResult {
+             unload_bundle: unload_guard.dismiss().1,
+@@ -103,8 +119,8 @@ fn shutdown_gsp(
+         gsp_falcon: &Falcon<'_, Gsp>,
+         mode: PowerStateLevel,
+     ) -> Result {
+-        // Command to shut the GSP down.
+-        cmdq.send_rpc_command(commands::rpc::UnloadingGuestDriver::new(mode))?;
++        // Command to shut the GSP down. GSP-RM does not answer it.
++        cmdq.send_gmc_command_no_wait(GspSuspend::new(mode))?;
+ 
+         let mut drain_result = Ok(());
+ 
+diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
+index a2358f7224af..8d2b29f0e2c0 100644
+--- a/drivers/gpu/nova-core/gsp/cmdq.rs
++++ b/drivers/gpu/nova-core/gsp/cmdq.rs
+@@ -1,12 +1,12 @@
+ // SPDX-License-Identifier: GPL-2.0
+ // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ 
+-// The transport header of the r570 firmware carries no message type, so nothing can produce or
+-// consume a GMC message before the switch to r000. Until then the module is built as dead code.
+-#[expect(dead_code)]
+ pub(super) mod gmc;
++#[expect(dead_code)]
+ pub(super) mod rpc;
+ 
++use core::cell::Cell;
++
+ use kernel::{
+     device,
+     dma::{
+@@ -25,10 +25,8 @@
+     prelude::*,
+     sync::{
+         barrier::{
+-            dma_mb,
+-            Full,
+-            Read,
+-            Write, //
++            mb,
++            Full, //
+         },
+         Mutex, //
+     },
+@@ -45,38 +43,43 @@
+ 
+ use pin_init::pin_init_scope;
+ 
++use zerocopy::FromBytes as _;
++
+ use crate::{
+     driver::Bar0,
+     gsp::{
+         fw::{
+-            GspMsgElement,
+-            MsgqRxHeader,
+             MsgqTxHeader,
++            QueueElementHeader,
+             GSP_MSG_QUEUE_ELEMENT_SIZE_MAX, //
+         },
+         PteArray,
+         GSP_PAGE_SHIFT,
+         GSP_PAGE_SIZE, //
+     },
+-    sbuffer::SBufferIter, //
++    mctp::NvdmType,
+ };
+ 
+ use super::regs;
+ 
+ /// Marker type representing the absence of a reply for a command. Commands using this as their
+-/// reply type are sent using [`Cmdq::send_rpc_command_no_wait`].
++/// reply type are sent using [`Cmdq::send_gmc_command_no_wait`] or
++/// [`Cmdq::send_rpc_command_no_wait`].
+ pub(crate) struct NoReply;
+ 
+ /// Trait implemented by types that can be sent as a single command queue element.
+ ///
+-/// The command queue allocates `size()` bytes after the `GspMsgElement` header and calls `write()`
+-/// to fill them.
++/// The command queue allocates `size()` bytes after the [`QueueElementHeader`] and calls `write()`
++/// to fill them with the message header and the message.
+ trait CommandElement {
+-    /// Size in bytes of the element, not including the `GspMsgElement` header.
++    /// NVDM type of the message, set in the [`QueueElementHeader`].
++    const NVDM_TYPE: NvdmType;
++
++    /// Size in bytes of the element, not including the [`QueueElementHeader`].
+     fn size(&self) -> usize;
+ 
+-    /// Writes the contents of the command into `dst`. `dev` is the queue's device (to be used for
+-    /// logging), `seq` is the sequence number of the element.
++    /// Writes the message header and the contents of the command into `dst`. `dev` is the queue's
++    /// device (to be used for logging), `seq` is the sequence number of the element.
+     fn write(&self, dev: &device::Device, seq: u32, dst: &mut GspCommand<'_>) -> Result;
+ }
+ 
+@@ -106,17 +109,13 @@ struct MsgqData {
+ ///
+ /// Contains the data for a message queue, that either the driver or GSP writes to.
+ ///
+-/// Note that while the write pointer of `tx` corresponds to the `msgq` of the same instance, the
+-/// read pointer of `rx` actually refers to the `Msgq` owned by the other side.
+-/// This design ensures that only the driver or GSP ever writes to a given instance of this struct.
++/// The queue pointers are in BAR0 registers, so `tx` only contains the queue's geometry.
+ #[repr(C)]
+ // There is no struct defined for this in the open-gpu-kernel-source headers.
+ // Instead it is defined by code in `GspMsgQueuesInit()`.
+ struct Msgq {
+-    /// Header for sending messages, including the write pointer.
++    /// The msgq TX header, which describes the queue to the GSP.
+     tx: MsgqTxHeader,
+-    /// Header for receiving messages, including the read pointer.
+-    rx: MsgqRxHeader,
+     /// The message queue proper.
+     msgq: MsgqData,
+ }
+@@ -126,15 +125,11 @@ struct Msgq {
+ struct GspMem {
+     /// Self-mapping page table entries.
+     ptes: PteArray<{ Self::PTE_ARRAY_SIZE }>,
+-    /// CPU queue: the driver writes commands here, and the GSP reads them. It also contains the
+-    /// write and read pointers that the CPU updates. This means that the read pointer here is an
+-    /// index into the GSP queue.
++    /// CPU queue: the driver writes commands here, and the GSP reads them.
+     ///
+     /// This member is read-only for the GSP.
+     cpuq: Msgq,
+-    /// GSP queue: the GSP writes messages here, and the driver reads them. It also contains the
+-    /// write and read pointers that the GSP updates. This means that the read pointer here is an
+-    /// index into the CPU queue.
++    /// GSP queue: the GSP writes messages here, and the driver reads them.
+     ///
+     /// This member is read-only for the driver.
+     gspq: Msgq,
+@@ -152,22 +147,33 @@ unsafe impl AsBytes for GspMem {}
+ // that is not a problem because they are not used outside the kernel.
+ unsafe impl FromBytes for GspMem {}
+ 
+-/// Wrapper around [`GspMem`] to share it with the GPU using a [`Coherent`].
++/// Shared GSP queue memory and BAR0 pointer state.
+ ///
+-/// This provides the low-level functionality to communicate with the GSP, including allocation of
+-/// queue space to write messages to and management of read/write pointers.
++/// Queue pointers are monotonic `u32` element counters (empty when equal, full when differing by
++/// [`MSGQ_NUM_PAGES`]):
+ ///
+-/// This is shared with the GSP, with clear ownership rules regarding the command queues:
++/// * The driver is allowed to write the slots of `cpuq` between [`Self::cpu_write_ptr`] and
++///   [`Self::gsp_read_ptr`] (i.e. the slice returned by [`Self::driver_write_area`]).
++/// * The driver is allowed to read the slots of `gspq` between [`Self::cpu_read_ptr`] and
++///   [`Self::gsp_write_ptr`] (i.e. the slice returned by [`Self::driver_read_area`]).
+ ///
+-/// * The driver owns (i.e. can write to) the part of the CPU message queue between the CPU write
+-///   pointer and the GSP read pointer. This region is returned by [`Self::driver_write_area`].
+-/// * The driver owns (i.e. can read from) the part of the GSP message queue between the CPU read
+-///   pointer and the GSP write pointer. This region is returned by [`Self::driver_read_area`].
++/// Resetting the GSP falcon while GSP-RM is suspended (e.g. during a load-and-execute event)
++/// zeroes the BAR0 pointer registers without resetting GSP-RM's counters in memory: once resumed,
++/// GSP-RM continues from its pre-reset counts. The driver therefore tracks its own counters
++/// locally and caches the last valid GSP counts to fall back to while the registers read zero.
+ struct DmaGspMem<'a> {
+     /// The queues, mapped for the GSP.
+     mem: Coherent<'a, GspMem>,
+-    /// MMIO mapping of PCI BAR0, for the doorbell register.
++    /// MMIO mapping of PCI BAR0, for the queue pointer registers.
+     bar: Bar0<'a>,
++    /// Number of elements written to `cpuq`, published via [`regs::NV_PGSP_QUEUE_HEAD`].
++    cpu_write_ptr: u32,
++    /// Number of elements consumed from `gspq`, published via [`regs::NV_PGSP_MSGQ_TAIL`].
++    cpu_read_ptr: u32,
++    /// Last valid [`regs::NV_PGSP_QUEUE_TAIL`] read.
++    last_gsp_read_ptr: Cell<u32>,
++    /// Last valid [`regs::NV_PGSP_MSGQ_HEAD`] read.
++    last_gsp_write_ptr: Cell<u32>,
+ }
+ 
+ impl<'a> DmaGspMem<'a> {
+@@ -175,12 +181,22 @@ impl<'a> DmaGspMem<'a> {
+     fn new(dev: &'a device::Device<device::Bound>, bar: Bar0<'a>) -> Result<Self> {
+         let mut gsp_mem = CoherentBox::<'_, GspMem>::zeroed(dev, GFP_KERNEL)?;
+         gsp_mem.cpuq.tx = MsgqTxHeader::new();
+-        gsp_mem.cpuq.rx = MsgqRxHeader::new();
+ 
+         let gsp_mem: Coherent<'_, _> = gsp_mem.into();
+         PteArray::init(io_project!(gsp_mem, .ptes), gsp_mem.dma_address())?;
+ 
+-        Ok(Self { mem: gsp_mem, bar })
++        // Zero the driver's queue pointer registers to match `cpu_write_ptr` and `cpu_read_ptr`.
++        bar.write(Array::at(0), regs::NV_PGSP_QUEUE_HEAD::zeroed());
++        bar.write(Array::at(0), regs::NV_PGSP_MSGQ_TAIL::zeroed());
++
++        Ok(Self {
++            mem: gsp_mem,
++            bar,
++            cpu_write_ptr: 0,
++            cpu_read_ptr: 0,
++            last_gsp_read_ptr: Cell::new(0),
++            last_gsp_write_ptr: Cell::new(0),
++        })
+     }
+ 
+     /// Returns the region of the CPU message queue that the driver is currently allowed to write
+@@ -190,12 +206,11 @@ fn new(dev: &'a device::Device<device::Bound>, bar: Bar0<'a>) -> Result<Self> {
+     /// that case the second slice will have a non-zero length.
+     fn driver_write_area(&mut self) -> (&mut [[u8; GSP_PAGE_SIZE]], &mut [[u8; GSP_PAGE_SIZE]]) {
+         let avail = usize::from_safe_cast(self.cpuq_free_slots());
+-        let w_slot = usize::from_safe_cast(self.cpu_write_ptr());
++        let w_slot = usize::from_safe_cast(self.cpu_write_ptr % MSGQ_NUM_PAGES);
+ 
+         // Number of slots from `w_slot` to the end of the ring, capped by `avail`.
+         //
+-        // `w_slot` is below `MSGQ_NUM_PAGES` per the invariant of `cpu_write_ptr`, so the
+-        // subtraction cannot underflow.
++        // `w_slot` is below `MSGQ_NUM_PAGES` so the subtraction cannot underflow.
+         let after_len = avail.min(cv!(MSGQ_NUM_PAGES => usize) - w_slot);
+         // Remaining slots from the beginning of the ring (0 unless we wrap).
+         //
+@@ -206,28 +221,24 @@ fn new(dev: &'a device::Device<device::Bound>, bar: Bar0<'a>) -> Result<Self> {
+         // PANIC: `w_slot + after_len` is at most `MSGQ_NUM_PAGES` by construction of
+         // `after_len`.
+         let after = io_project!(self.mem, .cpuq.msgq.data[panic: w_slot..w_slot + after_len]);
+-        // PANIC: `before_len` is at most `avail`, which is below `MSGQ_NUM_PAGES`.
++        // PANIC: `before_len` is at most `avail`, which is at most `MSGQ_NUM_PAGES`.
+         let before = io_project!(self.mem, .cpuq.msgq.data[panic: ..before_len]);
+ 
+         // SAFETY:
+         // - Both regions are within the `avail` entries starting at `w_slot` that the driver owns,
+         //   meaning the GSP won't touch them until the write pointer is advanced.
+         // - There are no other references possible as `self` is mutably borrowed.
+-        // - The regions do not overlap: `avail` is at most `MSGQ_NUM_PAGES - 1`, so `before_len` is
+-        //   strictly less than `w_slot` whenever it is non-zero.
++        // - The regions do not overlap: `avail` is at most `MSGQ_NUM_PAGES`, so `before_len` is
++        //   at most `w_slot`.
+         unsafe { (after.as_mut(), before.as_mut()) }
+     }
+ 
+     /// Returns the number of slots of the CPU message queue that the driver is currently allowed
+-    /// to write to.
++    /// to write to: the ring size minus the elements that the GSP has not consumed yet.
+     fn cpuq_free_slots(&self) -> u32 {
+-        let tx = self.cpu_write_ptr();
+-        let rx = self.gsp_read_ptr();
++        let used = self.cpu_write_ptr.wrapping_sub(self.gsp_read_ptr());
+ 
+-        // `rx` and `tx` are both in `0..MSGQ_NUM_PAGES` per the invariants of `gsp_read_ptr` and
+-        // `cpu_write_ptr`. The minimum value case is where `rx == 0` and `tx == MSGQ_NUM_PAGES -
+-        // 1`, which gives `0 + MSGQ_NUM_PAGES - (MSGQ_NUM_PAGES - 1) - 1 == 0`.
+-        (rx + MSGQ_NUM_PAGES - tx - 1) % MSGQ_NUM_PAGES
++        MSGQ_NUM_PAGES.saturating_sub(used)
+     }
+ 
+     /// Returns the size of the region of the CPU message queue that the driver is currently allowed
+@@ -237,14 +248,9 @@ fn driver_write_area_size(&self) -> usize {
+     }
+ 
+     /// Returns the number of slots of the GSP message queue that the driver is currently allowed
+-    /// to read from.
++    /// to read from: the elements that the GSP has posted and the driver has not consumed yet.
+     fn gspq_readable_slots(&self) -> u32 {
+-        let tx = self.gsp_write_ptr();
+-        let rx = self.cpu_read_ptr();
+-
+-        // `rx` and `tx` are both in `0..MSGQ_NUM_PAGES` per the invariants of `gsp_write_ptr` and
+-        // `cpu_read_ptr`, so the subtraction cannot underflow.
+-        (tx + MSGQ_NUM_PAGES - rx) % MSGQ_NUM_PAGES
++        self.gsp_write_ptr().wrapping_sub(self.cpu_read_ptr)
+     }
+ 
+     /// Returns the region of the GSP message queue that the driver is currently allowed to read
+@@ -254,12 +260,11 @@ fn gspq_readable_slots(&self) -> u32 {
+     /// that case the second slice will have a non-zero length.
+     fn driver_read_area(&self) -> (&[[u8; GSP_PAGE_SIZE]], &[[u8; GSP_PAGE_SIZE]]) {
+         let avail = usize::from_safe_cast(self.gspq_readable_slots());
+-        let r_slot = usize::from_safe_cast(self.cpu_read_ptr());
++        let r_slot = usize::from_safe_cast(self.cpu_read_ptr % MSGQ_NUM_PAGES);
+ 
+         // Number of slots from `r_slot` to the end of the ring, capped by `avail`.
+         //
+-        // `r_slot` is below `MSGQ_NUM_PAGES` per the invariant of `cpu_read_ptr`, so the
+-        // subtraction cannot underflow.
++        // `r_slot` is below `MSGQ_NUM_PAGES` so the subtraction cannot underflow.
+         let after_len = avail.min(cv!(MSGQ_NUM_PAGES => usize) - r_slot);
+         // Remaining slots from the beginning of the ring (0 unless we wrap).
+         //
+@@ -270,7 +275,7 @@ fn gspq_readable_slots(&self) -> u32 {
+         // PANIC: `r_slot + after_len` is at most `MSGQ_NUM_PAGES` by construction of
+         // `after_len`.
+         let after = io_project!(self.mem, .gspq.msgq.data[panic: r_slot..r_slot + after_len]);
+-        // PANIC: `before_len` is at most `avail`, which is below `MSGQ_NUM_PAGES`.
++        // PANIC: `before_len` is at most `avail`, which is at most `MSGQ_NUM_PAGES`.
+         let before = io_project!(self.mem, .gspq.msgq.data[panic: ..before_len]);
+ 
+         // SAFETY:
+@@ -291,12 +296,14 @@ fn gspq_readable_slots(&self) -> u32 {
+     /// - `ETIMEDOUT` if space does not become available within the timeout.
+     /// - `EIO` if the command header is not properly aligned.
+     fn allocate_command(&mut self, size: usize, timeout: Delta) -> Result<GspCommand<'_>> {
+-        if size_of::<GspMsgElement>() + size > GSP_MSG_QUEUE_ELEMENT_SIZE_MAX {
++        let message_size = size_of::<QueueElementHeader>() + size;
++
++        if message_size > GSP_MSG_QUEUE_ELEMENT_SIZE_MAX {
+             return Err(EMSGSIZE);
+         }
+         read_poll_timeout(
+             || Ok(self.driver_write_area_size()),
+-            |available_bytes| *available_bytes >= size_of::<GspMsgElement>() + size,
++            |available_bytes| *available_bytes >= message_size,
+             Delta::from_micros(1),
+             timeout,
+         )?;
+@@ -308,8 +315,15 @@ fn allocate_command(&mut self, size: usize, timeout: Delta) -> Result<GspCommand
+             (slice_1.as_flattened_mut(), slice_2.as_flattened_mut())
+         };
+ 
+-        // Extract area for the `GspMsgElement`.
+-        let (header, slice_1) = GspMsgElement::from_bytes_mut_prefix(slice_1).ok_or(EIO)?;
++        // Ensure that the write area hasn't shrunk between the calls to `driver_write_area_size`
++        // and `driver_write_area`. This would only happen in case of a GSP bug or the GPU falling
++        // off the bus.
++        if message_size > slice_1.len() + slice_2.len() {
++            return Err(EIO);
++        }
++
++        // Extract area for the `QueueElementHeader`.
++        let (header, slice_1) = QueueElementHeader::mut_from_prefix(slice_1).map_err(|_| EIO)?;
+ 
+         // Create the contents area.
+         let (slice_1, slice_2) = if slice_1.len() > size {
+@@ -327,76 +341,73 @@ fn allocate_command(&mut self, size: usize, timeout: Delta) -> Result<GspCommand
+         })
+     }
+ 
+-    // Returns the index of the memory page the GSP will write the next message to.
+-    //
+-    // # Invariants
+-    //
+-    // - The returned value is within `0..MSGQ_NUM_PAGES`.
++    /// Returns the GSP's count of posted messages.
+     fn gsp_write_ptr(&self) -> u32 {
+-        let ptr = MsgqTxHeader::write_ptr(io_project!(self.mem, .gspq.tx)) % MSGQ_NUM_PAGES;
++        // ORDERING: `readl` ends in a read barrier, which orders this read before the data reads
++        // that follow it.
++        let ptr = u32::from(self.bar.read(regs::NV_PGSP_MSGQ_HEAD::at(0)).val());
+ 
+-        // ORDERING: LOAD->LOAD ordering needed to order `gsp_write_ptr` read before data read.
+-        dma_mb(Read);
++        // Ignore out-of-range reads (e.g. a register zeroed while GSP-RM is suspended).
++        if ptr.wrapping_sub(self.cpu_read_ptr) > MSGQ_NUM_PAGES {
++            return self.last_gsp_write_ptr.get();
++        }
+ 
++        self.last_gsp_write_ptr.set(ptr);
+         ptr
+     }
+ 
+-    // Returns the index of the memory page the GSP will read the next command from.
+-    //
+-    // # Invariants
+-    //
+-    // - The returned value is within `0..MSGQ_NUM_PAGES`.
++    /// Returns the GSP's count of consumed commands.
+     fn gsp_read_ptr(&self) -> u32 {
+-        let ptr = MsgqRxHeader::read_ptr(io_project!(self.mem, .gspq.rx)) % MSGQ_NUM_PAGES;
++        let ptr = u32::from(self.bar.read(regs::NV_PGSP_QUEUE_TAIL::at(0)).address());
+ 
+-        // ORDERING: LOAD->STORE ordering needed to order `gsp_read_ptr` read before data write.
+-        dma_mb(Full);
++        // ORDERING: the data writes that follow must not pass this read. `readl` orders only the
++        // reads that follow it, so the writes need a full barrier.
++        mb(Full);
+ 
++        // Ignore out-of-range reads (e.g. a register zeroed while GSP-RM is suspended). If `last`
++        // made `cpuq` look full when the register reset to 0, GSP-RM has already drained `cpuq`
++        // before suspending, so advance to `cpu_write_ptr` to avoid deadlocking the next send.
++        if self.cpu_write_ptr.wrapping_sub(ptr) > MSGQ_NUM_PAGES {
++            let last = self.last_gsp_read_ptr.get();
++            let ptr = if ptr == 0 && self.cpu_write_ptr.wrapping_sub(last) == MSGQ_NUM_PAGES {
++                self.cpu_write_ptr
++            } else {
++                last
++            };
++            self.last_gsp_read_ptr.set(ptr);
++
++            return ptr;
++        }
++
++        self.last_gsp_read_ptr.set(ptr);
+         ptr
+     }
+ 
+-    // Returns the index of the memory page the CPU can read the next message from.
+-    //
+-    // # Invariants
+-    //
+-    // - The returned value is within `0..MSGQ_NUM_PAGES`.
+-    fn cpu_read_ptr(&self) -> u32 {
+-        MsgqRxHeader::read_ptr(io_project!(self.mem, .cpuq.rx)) % MSGQ_NUM_PAGES
+-    }
+-
+-    // Informs the GSP that it can send `elem_count` new pages into the message queue.
++    /// Releases `elem_count` more elements of the message queue to the GSP.
+     fn advance_cpu_read_ptr(&mut self, elem_count: u32) {
+-        // ORDERING: LOAD->STORE ordering needed to order `cpu_read_ptr` write after data read.
+-        dma_mb(Full);
++        self.cpu_read_ptr = self.cpu_read_ptr.wrapping_add(elem_count);
+ 
+-        let rx = io_project!(self.mem, .cpuq.rx);
+-        let rptr = MsgqRxHeader::read_ptr(rx).wrapping_add(elem_count) % MSGQ_NUM_PAGES;
+-        MsgqRxHeader::set_read_ptr(rx, rptr)
+-    }
++        // ORDERING: the data reads must complete before this write releases the slots to the GSP.
++        // `writel` orders only the writes before it, so the reads need a full barrier.
++        mb(Full);
+ 
+-    // Returns the index of the memory page the CPU can write the next command to.
+-    //
+-    // # Invariants
+-    //
+-    // - The returned value is within `0..MSGQ_NUM_PAGES`.
+-    fn cpu_write_ptr(&self) -> u32 {
+-        MsgqTxHeader::write_ptr(io_project!(self.mem, .cpuq.tx)) % MSGQ_NUM_PAGES
+-    }
+-
+-    // Publishes `elem_count` more pages of the command queue to the GSP and rings the doorbell.
+-    fn advance_cpu_write_ptr(&mut self, elem_count: u32) {
+-        // ORDERING: STORE->STORE ordering needed to order `cpu_write_ptr` write after data write.
+-        dma_mb(Write);
+-
+-        let tx = io_project!(self.mem, .cpuq.tx);
+-        let wptr = MsgqTxHeader::write_ptr(tx).wrapping_add(elem_count) % MSGQ_NUM_PAGES;
+-        MsgqTxHeader::set_write_ptr(tx, wptr);
+-
+-        // A write to the head register interrupts the GSP. The pointer itself is in the
+-        // shared-memory header, so the value written does not matter.
+         self.bar.write(
+             Array::at(0),
+-            regs::NV_PGSP_QUEUE_HEAD::zeroed().with_address(0u32),
++            regs::NV_PGSP_MSGQ_TAIL::zeroed().with_val(self.cpu_read_ptr),
++        );
++    }
++
++    /// Publishes `elem_count` more elements of the command queue to the GSP.
++    ///
++    /// Writing [`regs::NV_PGSP_QUEUE_HEAD`] also interrupts the GSP.
++    fn advance_cpu_write_ptr(&mut self, elem_count: u32) {
++        self.cpu_write_ptr = self.cpu_write_ptr.wrapping_add(elem_count);
++
++        // ORDERING: `writel` begins with a write barrier, which orders the data writes before this
++        // register write.
++        self.bar.write(
++            Array::at(0),
++            regs::NV_PGSP_QUEUE_HEAD::zeroed().with_address(self.cpu_write_ptr),
+         );
      }
  }
- impl<T> ::core::cmp::Eq for __BindgenUnionField<T> {}
-+pub const NV2080_CTRL_GPU_SET_POWER_STATE_GPU_LEVEL_0: u32 = 0;
-+pub const NV2080_CTRL_GPU_SET_POWER_STATE_GPU_LEVEL_3: u32 = 3;
-+pub const NV2080_CTRL_GPU_SET_POWER_STATE_GPU_LEVEL_7: u32 = 7;
-+pub const NV_VGPU_MSG_SIGNATURE_VALID: u32 = 1129337430;
-+pub const GSP_FW_HEAP_PARAM_OS_SIZE_LIBOS2: u32 = 0;
-+pub const GSP_FW_HEAP_PARAM_OS_SIZE_LIBOS3_BAREMETAL: u32 = 23068672;
-+pub const GSP_FW_HEAP_PARAM_BASE_RM_SIZE_TU10X: u32 = 8388608;
-+pub const GSP_FW_HEAP_PARAM_BASE_RM_SIZE_GH100: u32 = 18874368;
-+pub const GSP_FW_HEAP_PARAM_SIZE_PER_GB: u32 = 98304;
-+pub const GSP_FW_HEAP_PARAM_CLIENT_ALLOC_SIZE: u32 = 100663296;
-+pub const GSP_FW_HEAP_SIZE_VGPU_DEFAULT: u32 = 609222656;
-+pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS2_MIN_MB: u32 = 64;
-+pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS2_MAX_MB: u32 = 256;
-+pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS3_BAREMETAL_MIN_MB: u32 = 88;
-+pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS3_BAREMETAL_MAX_MB: u32 = 280;
-+pub const GSP_FW_WPR_META_REVISION: u32 = 1;
-+pub const GSP_FW_WPR_META_MAGIC: i64 = -2577556379034558285;
- pub type __u8 = ffi::c_uchar;
- pub type __u16 = ffi::c_ushort;
- pub type __u32 = ffi::c_uint;
-@@ -81,6 +98,277 @@ impl<T> ::core::cmp::Eq for __BindgenUnionField<T> {}
- pub type u16_ = __u16;
- pub type u32_ = __u32;
- pub type u64_ = __u64;
-+pub const NV_VGPU_MSG_FUNCTION_NOP: _bindgen_ty_2 = 0;
-+pub const NV_VGPU_MSG_FUNCTION_SET_GUEST_SYSTEM_INFO: _bindgen_ty_2 = 1;
-+pub const NV_VGPU_MSG_FUNCTION_ALLOC_ROOT: _bindgen_ty_2 = 2;
-+pub const NV_VGPU_MSG_FUNCTION_ALLOC_DEVICE: _bindgen_ty_2 = 3;
-+pub const NV_VGPU_MSG_FUNCTION_ALLOC_MEMORY: _bindgen_ty_2 = 4;
-+pub const NV_VGPU_MSG_FUNCTION_ALLOC_CTX_DMA: _bindgen_ty_2 = 5;
-+pub const NV_VGPU_MSG_FUNCTION_ALLOC_CHANNEL_DMA: _bindgen_ty_2 = 6;
-+pub const NV_VGPU_MSG_FUNCTION_MAP_MEMORY: _bindgen_ty_2 = 7;
-+pub const NV_VGPU_MSG_FUNCTION_BIND_CTX_DMA: _bindgen_ty_2 = 8;
-+pub const NV_VGPU_MSG_FUNCTION_ALLOC_OBJECT: _bindgen_ty_2 = 9;
-+pub const NV_VGPU_MSG_FUNCTION_FREE: _bindgen_ty_2 = 10;
-+pub const NV_VGPU_MSG_FUNCTION_LOG: _bindgen_ty_2 = 11;
-+pub const NV_VGPU_MSG_FUNCTION_UNLOADING_GUEST_DRIVER: _bindgen_ty_2 = 47;
-+pub const NV_VGPU_MSG_FUNCTION_GET_STATIC_INFO: _bindgen_ty_2 = 51;
-+pub const NV_VGPU_MSG_FUNCTION_GET_GSP_STATIC_INFO: _bindgen_ty_2 = 65;
-+pub const NV_VGPU_MSG_FUNCTION_CONTINUATION_RECORD: _bindgen_ty_2 = 71;
-+pub const NV_VGPU_MSG_FUNCTION_GSP_SET_SYSTEM_INFO: _bindgen_ty_2 = 72;
-+pub const NV_VGPU_MSG_FUNCTION_SET_REGISTRY: _bindgen_ty_2 = 73;
-+pub const NV_VGPU_MSG_FUNCTION_GSP_INIT_POST_OBJGPU: _bindgen_ty_2 = 74;
-+pub const NV_VGPU_MSG_FUNCTION_GSP_RM_CONTROL: _bindgen_ty_2 = 76;
-+pub type _bindgen_ty_2 = ffi::c_uint;
-+pub const NV_VGPU_MSG_EVENT_GSP_INIT_DONE: _bindgen_ty_3 = 4097;
-+pub const NV_VGPU_MSG_EVENT_POST_EVENT: _bindgen_ty_3 = 4099;
-+pub const NV_VGPU_MSG_EVENT_RC_TRIGGERED: _bindgen_ty_3 = 4100;
-+pub const NV_VGPU_MSG_EVENT_MMU_FAULT_QUEUED: _bindgen_ty_3 = 4101;
-+pub const NV_VGPU_MSG_EVENT_OS_ERROR_LOG: _bindgen_ty_3 = 4102;
-+pub const NV_VGPU_MSG_EVENT_UCODE_LIBOS_PRINT: _bindgen_ty_3 = 4108;
-+pub const NV_VGPU_MSG_EVENT_GSP_LOCKDOWN_NOTICE: _bindgen_ty_3 = 4124;
-+pub const NV_VGPU_MSG_EVENT_GSP_POST_NOCAT_RECORD: _bindgen_ty_3 = 4128;
-+pub type _bindgen_ty_3 = ffi::c_uint;
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct MESSAGE_QUEUE_INIT_ARGUMENTS {
-+    pub flags: u64_,
-+    pub sharedMemPhysAddr: u64_,
-+    pub cmdQueueOffset: u64_,
-+    pub statQueueOffset: u64_,
-+    pub queueElementHdrSize: u32_,
-+    pub queueElementSizeMin: u32_,
-+    pub queueElementSizeMax: u32_,
-+    pub queueHeaderAlign: u32_,
-+    pub queueElementAlign: u32_,
-+    pub pageTableEntryCount: u32_,
-+    pub reserved: [u8_; 8usize],
-+}
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct GSP_SR_INIT_ARGUMENTS {
-+    pub oldLevel: u32_,
-+    pub flags: u32_,
-+    pub reserved: [u8_; 8usize],
-+}
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct GSP_ARGUMENTS_CACHED {
-+    pub magic: u32_,
-+    pub size: u16_,
-+    pub reserved: [u8_; 2usize],
-+    pub flags: u64_,
-+    pub messageQueueInitArguments: MESSAGE_QUEUE_INIT_ARGUMENTS,
-+    pub srInitArguments: GSP_SR_INIT_ARGUMENTS,
-+    pub reserved2: [u8_; 4usize],
-+    pub gpuInstance: u32_,
-+    pub profilerArgs: GSP_ARGUMENTS_CACHED__bindgen_ty_1,
-+    pub sysmemHeapArgs: GSP_ARGUMENTS_CACHED__bindgen_ty_2,
-+    pub rmStateMonitorBufferArgs: GSP_ARGUMENTS_CACHED__bindgen_ty_3,
-+    pub bindataArgs: GSP_ARGUMENTS_CACHED__bindgen_ty_4,
-+    pub vbiosOverrideArgs: GSP_ARGUMENTS_CACHED__bindgen_ty_5,
-+}
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct GSP_ARGUMENTS_CACHED__bindgen_ty_1 {
-+    pub pa: u64_,
-+    pub size: u64_,
-+}
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct GSP_ARGUMENTS_CACHED__bindgen_ty_2 {
-+    pub pa: u64_,
-+    pub size: u64_,
-+}
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct GSP_ARGUMENTS_CACHED__bindgen_ty_3 {
-+    pub pa: u64_,
-+    pub size: u64_,
-+}
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct GSP_ARGUMENTS_CACHED__bindgen_ty_4 {
-+    pub radix3: u64_,
-+    pub size: u64_,
-+}
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct GSP_ARGUMENTS_CACHED__bindgen_ty_5 {
-+    pub pa: u64_,
-+    pub size: u64_,
-+}
-+#[repr(C)]
-+#[derive(Copy, Clone, MaybeZeroable)]
-+pub union rpc_message_rpc_union_field_v03_00 {
-+    pub spare: u32_,
-+    pub cpuRmGfid: u32_,
-+}
-+impl Default for rpc_message_rpc_union_field_v03_00 {
-+    fn default() -> Self {
-+        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
-+        unsafe {
-+            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
-+            s.assume_init()
-+        }
+@@ -405,10 +416,10 @@ fn advance_cpu_write_ptr(&mut self, elem_count: u32) {
+ ///
+ /// This is the type returned by [`DmaGspMem::allocate_command`].
+ struct GspCommand<'a> {
+-    // Writable reference to the header of the command.
+-    header: &'a mut GspMsgElement,
+-    // Writable slices to the contents of the command. The second slice is zero unless the command
+-    // loops over the command queue.
++    // Writable reference to the queue element header of the command.
++    header: &'a mut QueueElementHeader,
++    // Writable slices to the contents of the command: the message header and the message. The
++    // second slice is zero unless the command loops over the command queue.
+     contents: (&'a mut [u8], &'a mut [u8]),
+ }
+ 
+@@ -416,10 +427,11 @@ struct GspCommand<'a> {
+ ///
+ /// This is the type returned by [`CmdqInner::wait_for_msg`].
+ struct GspMessage<'a> {
+-    // Reference to the header of the message.
+-    header: &'a GspMsgElement,
+-    // Slices to the contents of the message. The second slice is empty unless the message loops
+-    // over the message queue.
++    // Reference to the queue element header of the message.
++    header: &'a QueueElementHeader,
++    // Slices to the contents of the message: the message header and the message, trimmed to the
++    // length given in the queue element header. The second slice is empty unless the message
++    // loops over the message queue.
+     contents: (&'a [u8], &'a [u8]),
+ }
+ 
+@@ -428,10 +440,6 @@ enum GspParsedMessage<'a> {
+     /// A [RPC message](rpc::RpcMessage).
+     Rpc(rpc::RpcMessage<'a>),
+     /// A [GMC message](gmc::GmcMessage).
+-    //
+-    // The transport header of the r570 firmware carries no message type, so this variant cannot
+-    // be constructed before the switch to r000.
+-    #[expect(dead_code)]
+     Gmc(gmc::GmcMessage<'a>),
+ }
+ 
+@@ -473,9 +481,6 @@ impl<'cmdq> Cmdq<'cmdq> {
+     /// Total size of a queue, headers included.
+     pub(super) const MSGQ_SIZE: usize = size_of::<Msgq>();
+ 
+-    /// Offset of the RX header of a queue from its TX header.
+-    pub(super) const MSGQ_RX_HDR_OFFSET: usize = core::mem::offset_of!(Msgq, rx);
+-
+     /// Offset of the ring buffer of a queue from its TX header.
+     pub(super) const MSGQ_ENTRY_OFFSET: usize = core::mem::offset_of!(Msgq, msgq);
+ 
+@@ -519,19 +524,6 @@ fn with_inner_locked<R>(&self, f: impl FnOnce(&mut CmdqInner<'_>) -> R) -> R {
+         self.with_inner(|inner| f(&mut inner.lock()))
+     }
+ 
+-    /// Computes the checksum for the message pointed to by `it`.
+-    ///
+-    /// A message is made of several parts, so `it` is an iterator over byte slices representing
+-    /// these parts.
+-    fn calculate_checksum<T: Iterator<Item = u8>>(it: T) -> u32 {
+-        let sum64 = it
+-            .enumerate()
+-            .map(|(idx, byte)| (((idx % 8) * 8) as u32, byte))
+-            .fold(0, |acc, (rol, byte)| acc ^ u64::from(byte).rotate_left(rol));
+-
+-        ((sum64 >> 32) as u32) ^ (sum64 as u32)
+-    }
+-
+     /// Logs and consumes every message the GSP has already posted, and returns without waiting for
+     /// more.
+     ///
+@@ -541,7 +533,7 @@ fn calculate_checksum<T: Iterator<Item = u8>>(it: T) -> u32 {
+     ///
+     /// # Errors
+     ///
+-    /// `EIO` if a message fails framing or checksum validation.
++    /// `EIO` if a message fails framing validation.
+     pub(crate) fn drain(&self) -> Result {
+         self.with_inner_locked(|inner| inner.drain())
+     }
+@@ -579,24 +571,16 @@ fn send_command_element<E: CommandElement>(&mut self, command: E) -> Result<u32>
+             .gsp_mem
+             .allocate_command(size_in_bytes, Self::ALLOCATE_TIMEOUT)?;
+ 
+-        // Fill the header.
+-        let msg_element_init = GspMsgElement::init(seq, size_in_bytes);
++        // Fill the queue element header.
++        let header_init = QueueElementHeader::init(E::NVDM_TYPE, size_in_bytes);
+         // SAFETY: `dst.header` is a valid reference, and is not touched if the initializer fails.
+         unsafe {
+-            pin_init::raw_try_init(core::ptr::from_mut(dst.header), msg_element_init)?;
++            pin_init::raw_try_init(core::ptr::from_mut(dst.header), header_init)?;
+         }
+ 
+-        // Write the message payload.
++        // Write the message header and payload.
+         command.write(self.dev, seq, &mut dst)?;
+ 
+-        // Compute checksum now that the whole message is ready.
+-        dst.header
+-            .set_checksum(Cmdq::calculate_checksum(SBufferIter::new_reader([
+-                dst.header.as_bytes(),
+-                dst.contents.0,
+-                dst.contents.1,
+-            ])));
+-
+         // All set - update the write pointer and inform the GSP of the new command.
+         let elem_count = dst.header.element_count();
+         self.seq = self.seq.wrapping_add(1);
+@@ -607,19 +591,19 @@ fn send_command_element<E: CommandElement>(&mut self, command: E) -> Result<u32>
+ 
+     /// Wait for a message to become available on the message queue.
+     ///
+-    /// This works purely at the transport layer and does not interpret or validate the message
+-    /// beyond the advertised length in its [`GspMsgElement`].
++    /// This works purely at the transport layer: the [`QueueElementHeader`] is validated and the
++    /// contents trimmed to the length it gives, but the message header is not interpreted.
+     ///
+     /// This method returns:
+     ///
+-    /// - A reference to the [`GspMsgElement`] of the message,
++    /// - A reference to the [`QueueElementHeader`] of the message,
+     /// - Two byte slices with the contents of the message. The second slice is empty unless the
+     ///   message loops across the message queue.
+     ///
+     /// # Errors
+     ///
+     /// - `ETIMEDOUT` if `timeout` has elapsed before any message becomes available.
+-    /// - `EIO` if a message fails framing or checksum validation.
++    /// - `EIO` if a message fails framing validation.
+     fn wait_for_msg(&self, timeout: Delta) -> Result<GspMessage<'_>> {
+         // Wait for a message to arrive from the GSP.
+         let (slice_1, slice_2) = if timeout == Delta::ZERO {
+@@ -642,23 +626,34 @@ fn wait_for_msg(&self, timeout: Delta) -> Result<GspMessage<'_>> {
+         }
+         .map(|(slice_1, slice_2)| (slice_1.as_flattened(), slice_2.as_flattened()))?;
+ 
+-        // Extract the `GspMsgElement`.
+-        let (header, slice_1) = GspMsgElement::from_bytes_prefix(slice_1).ok_or(EIO)?;
++        // Bytes the GSP has published so far.
++        let readable_len = slice_1.len() + slice_2.len();
+ 
+-        // Validate checksum after truncating the message to its exact length.
+-        if Cmdq::calculate_checksum(
+-            SBufferIter::new_reader([header.as_bytes(), slice_1, slice_2])
+-                .take(header.msg_length()),
+-        ) != 0
+-        {
+-            dev_err!(&self.dev, "GSP receive: bad checksum\n");
++        // Extract the `QueueElementHeader`.
++        let (header, slice_1) = QueueElementHeader::ref_from_prefix(slice_1).map_err(|_| EIO)?;
++
++        header.validate().inspect_err(|_| {
++            dev_err!(&self.dev, "GSP receive: bad queue element header\n");
++        })?;
++
++        if header.element_len() > readable_len {
++            dev_err!(
++                &self.dev,
++                "GSP receive: element larger than the readable area\n"
++            );
+             return Err(EIO);
+         }
+ 
+-        Ok(GspMessage {
+-            header,
+-            contents: (slice_1, slice_2),
+-        })
++        // Trim the message slices to the length given in the queue element header.
++        let contents =
++            trim_message_slice((slice_1, slice_2), header.message_len()).inspect_err(|_| {
++                dev_err!(
++                    &self.dev,
++                    "GSP receive: read area shorter than the message\n"
++                );
++            })?;
++
++        Ok(GspMessage { header, contents })
+     }
+ 
+     /// Wait for the next element on the message queue, pass it to `f`, advance the read pointer
+@@ -669,8 +664,8 @@ fn wait_for_msg(&self, timeout: Delta) -> Result<GspMessage<'_>> {
+     /// # Errors
+     ///
+     /// - `ETIMEDOUT` if `timeout` has elapsed before any message becomes available.
+-    /// - `EIO` if a message fails framing or checksum validation. In this case, the read pointer
+-    ///   does not advance and the queue is stalled. This is a fatal error.
++    /// - `EIO` if a message fails framing validation or has an unsupported NVDM type. In this
++    ///   case, the read pointer does not advance and the queue is stalled. This is a fatal error.
+     ///
+     /// If an error is returned, then `f` has not been called.
+     ///
+@@ -682,14 +677,25 @@ fn consume_element<R>(
+         f: impl FnOnce(GspParsedMessage<'_>) -> R,
+     ) -> Result<R> {
+         let message = self.wait_for_msg(timeout)?;
+-        let elem_count = u32::try_from(message.header.msg_length().div_ceil(GSP_PAGE_SIZE))
+-            .map_err(|_| {
+-                dev_err!(&self.dev, "GSP receive: message length overflow\n");
+-                EIO
+-            })?;
++        let elem_count = message.header.element_count();
+ 
+-        // RPC is the only type of message supported for now.
+-        let message = GspParsedMessage::Rpc(rpc::RpcMessage::parse(self.dev, message)?);
++        // Parse the message header according to the NVDM type.
++        let message = match message.header.nvdm_type() {
++            Ok(NvdmType::RmRpc) => {
++                GspParsedMessage::Rpc(rpc::RpcMessage::parse(self.dev, message)?)
++            }
++            Ok(NvdmType::GmcApi) => {
++                GspParsedMessage::Gmc(gmc::GmcMessage::parse(self.dev, message)?)
++            }
++            nvdm_type => {
++                dev_err!(
++                    &self.dev,
++                    "GSP receive: unexpected NVDM type {:?}\n",
++                    nvdm_type
++                );
++                return Err(EIO);
++            }
++        };
+ 
+         let res = f(message);
+ 
+@@ -712,7 +718,7 @@ fn consume_element<R>(
+     ///
+     /// - `ETIMEDOUT` if no message satisfying `f` arrives before the deadline, however many other
+     ///   messages arrive while waiting.
+-    /// - `EIO` if a message fails framing or checksum validation.
++    /// - `EIO` if a message fails framing validation.
+     /// - Any error returned by `f`.
+     fn await_msg_with<R>(
+         &mut self,
+@@ -735,8 +741,7 @@ fn await_msg_with<R>(
+     ///
+     /// # Errors
+     ///
+-    /// `EIO` if a message fails framing or checksum validation, or if a message's page count
+-    /// overflows a `u32`.
++    /// `EIO` if a message fails framing validation.
+     fn drain(&mut self) -> Result {
+         loop {
+             match self.consume_element(Delta::ZERO, |message| message.log(self.dev)) {
+diff --git a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
+index fe02773b1cd6..ef1684ad0271 100644
+--- a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
++++ b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
+@@ -29,17 +29,18 @@
+         fw::{
+             GmcApiHeader,
+             GmcCommandId,
+-            GspMsgElement,
++            QueueElementHeader,
+             GSP_MSG_QUEUE_ELEMENT_SIZE_MAX, //
+         },
+         GSP_PAGE_SIZE,
+     },
+-    sbuffer::SBufferIter,
++    mctp::NvdmType,
++    sbuffer::SBufferIter, //
+ };
+ 
+ /// Maximum size in bytes of a GMC message payload.
+ pub(crate) const GMC_MAX_PAYLOAD_SIZE: usize =
+-    GSP_MSG_QUEUE_ELEMENT_SIZE_MAX - size_of::<GspMsgElement>() - size_of::<GmcApiHeader>();
++    GSP_MSG_QUEUE_ELEMENT_SIZE_MAX - size_of::<QueueElementHeader>() - size_of::<GmcApiHeader>();
+ 
+ /// Trait implemented by types representing a GMC command to send to the GSP.
+ ///
+@@ -120,6 +121,8 @@ impl<C> CommandElement for GmcCommandElement<C>
+     C: CommandToGsp,
+     Error: From<C::InitError>,
+ {
++    const NVDM_TYPE: NvdmType = NvdmType::GmcApi;
++
+     fn size(&self) -> usize {
+         size_of::<GmcApiHeader>() + self.0.size()
+     }
+@@ -128,14 +131,14 @@ fn write(&self, dev: &device::Device, seq: u32, dst: &mut GspCommand<'_>) -> Res
+         // Ensure that the command and its headers are not larger than one page, which is part of
+         // the GMC API contract.
+         const_assert!(
+-            size_of::<GspMsgElement>() + size_of::<GmcApiHeader>() + size_of::<C::Command>()
++            size_of::<QueueElementHeader>() + size_of::<GmcApiHeader>() + size_of::<C::Command>()
+                 <= GSP_PAGE_SIZE
+         );
+ 
+         let command = &self.0;
+         let payload_size = command.size();
+         // Extract the areas for the GMC API header and the command itself. Per the `const_assert!`
+-        // above, the GSP message header, the GMC API header and the command header together are
++        // above, the queue element header, the GMC API header and the command header together are
+         // guaranteed to fit entirely into a single page, so it's ok to only look at
+         // `dst.contents.0` here.
+         let (header, contents) = GmcApiHeader::from_bytes_mut_prefix(dst.contents.0).ok_or(EIO)?;
+@@ -214,14 +217,16 @@ impl<'a> GmcMessage<'a> {
+     /// - `EIO` if the element is shorter than the GMC API header, or than the payload length
+     ///   advertised by the GMC API header.
+     pub(super) fn parse(dev: &device::Device, element: GspMessage<'a>) -> Result<GmcMessage<'a>> {
+-        static_assert!(size_of::<GspMsgElement>() + size_of::<GmcApiHeader>() <= GSP_PAGE_SIZE);
++        static_assert!(
++            size_of::<QueueElementHeader>() + size_of::<GmcApiHeader>() <= GSP_PAGE_SIZE
++        );
+ 
+         let GspMessage {
+             contents: (slice_1, slice_2),
+             ..
+         } = element;
+ 
+-        // Per the `static_assert!` above, the GSP message header and the GMC API header together
++        // Per the `static_assert!` above, the queue element header and the GMC API header together
+         // are guaranteed to fit entirely into a single page, so it's ok to only look at `slice_1`
+         // here.
+         let (gmc_header, slice_1) = GmcApiHeader::from_bytes_prefix(slice_1).ok_or(EIO)?;
+@@ -309,7 +314,7 @@ impl Cmdq<'_> {
+     ///   arrive while waiting.
+     /// - `EIO` if the variable payload requested by the command has not been entirely
+     ///   written to by its [`CommandToGsp::init_variable_payload`] method, or if a message fails
+-    ///   framing or checksum validation.
++    ///   framing validation.
+     ///
+     /// Error codes returned by the command and reply initializers, and by `on_event`, are
+     /// propagated as-is.
+@@ -384,7 +389,7 @@ fn send_gmc_command<C>(&mut self, command: C) -> Result<u32>
+     ///
+     /// - `ETIMEDOUT` if the reply does not arrive before the deadline, however many other messages
+     ///   arrive while waiting.
+-    /// - `EIO` if a message fails framing or checksum validation.
++    /// - `EIO` if a message fails framing validation.
+     ///
+     /// Error codes returned by [`MessageFromGsp::read`] and by `on_event` are propagated as-is.
+     fn await_gmc_reply<C: CommandToGsp>(
+diff --git a/drivers/gpu/nova-core/gsp/cmdq/rpc.rs b/drivers/gpu/nova-core/gsp/cmdq/rpc.rs
+index 9ce3be7c4c03..ffe8b950c1d9 100644
+--- a/drivers/gpu/nova-core/gsp/cmdq/rpc.rs
++++ b/drivers/gpu/nova-core/gsp/cmdq/rpc.rs
+@@ -27,7 +27,8 @@
+             RpcMessageHeader, //
+         },
+     },
+-    sbuffer::SBufferIter,
++    mctp::NvdmType,
++    sbuffer::SBufferIter, //
+ };
+ 
+ use super::{
+@@ -93,8 +94,8 @@ fn init_variable_payload(
+         Ok(())
+     }
+ 
+-    /// Total size of the command (including its variable-length payload) without the
+-    /// [`GspMsgElement`] header.
++    /// Total size of the command (including its variable-length payload) without the queue element
++    /// and RPC headers.
+     fn size(&self) -> usize {
+         size_of::<Self::Command>() + self.variable_payload_len()
+     }
+@@ -111,25 +112,25 @@ impl<M> CommandElement for RpcCommandElement<M>
+     M: CommandToGsp,
+     Error: From<M::InitError>,
+ {
++    const NVDM_TYPE: NvdmType = NvdmType::RmRpc;
++
+     fn size(&self) -> usize {
+-        self.0.size()
++        size_of::<RpcMessageHeader>() + self.0.size()
+     }
+ 
+     fn write(&self, dev: &device::Device, seq: u32, dst: &mut GspCommand<'_>) -> Result {
+         let command = &self.0;
+         let size_in_bytes = command.size();
+-        // Extract area for the command itself. The GSP message header and the command header
+-        // together are guaranteed to fit entirely into a single page, so it's ok to only look
+-        // at `dst.contents.0` here.
+-        let (cmd, payload_1) = M::Command::from_bytes_mut_prefix(dst.contents.0).ok_or(EIO)?;
++        // Extract the areas for the RPC header and the command itself. The queue element header,
++        // the RPC header and the command header together are guaranteed to fit entirely into a
++        // single page, so it's ok to only look at `dst.contents.0` here.
++        let (rpc_header, contents) =
++            RpcMessageHeader::from_bytes_mut_prefix(dst.contents.0).ok_or(EIO)?;
++        let (cmd, payload_1) = M::Command::from_bytes_mut_prefix(contents).ok_or(EIO)?;
+         let rpc_header_init = RpcMessageHeader::init(size_in_bytes, M::FUNCTION);
+-        // SAFETY: `dst.header.rpc_header_mut()` is a valid reference, and is not touched if the
+-        // initializer fails.
++        // SAFETY: `rpc_header` is a valid reference, and is not touched if the initializer fails.
+         unsafe {
+-            pin_init::raw_try_init(
+-                core::ptr::from_mut(dst.header.rpc_header_mut()),
+-                rpc_header_init,
+-            )?;
++            pin_init::raw_try_init(core::ptr::from_mut(rpc_header), rpc_header_init)?;
+         }
+         // SAFETY: `cmd` is a valid reference, and is not touched if the initializer fails.
+         unsafe {
+@@ -196,14 +197,17 @@ impl<'a> RpcMessage<'a> {
+     ///
+     /// # Errors
+     ///
+-    /// - `EIO` if the element is shorter than the payload length advertised by the RPC header.
++    /// - `EIO` if the element is shorter than the RPC header, or than the payload length
++    ///   advertised by the RPC header.
+     pub(super) fn parse(dev: &device::Device, element: GspMessage<'a>) -> Result<RpcMessage<'a>> {
+         let GspMessage {
+-            header,
+             contents: (slice_1, slice_2),
++            ..
+         } = element;
+ 
+-        let rpc_header = header.rpc_header();
++        // The queue element header and the RPC header together are guaranteed to fit entirely
++        // into a single page, so it's ok to only look at `slice_1` here.
++        let (rpc_header, slice_1) = RpcMessageHeader::from_bytes_prefix(slice_1).ok_or(EIO)?;
+         let payload_length = rpc_header.rpc_length();
+ 
+         dev_dbg!(
+@@ -307,7 +311,7 @@ pub(crate) fn send_rpc_command_no_wait<M>(&self, command: M) -> Result
+     ///
+     /// - `ETIMEDOUT` if the event does not arrive within [`Self::RECEIVE_TIMEOUT`] of the call,
+     ///   however many other events arrive while waiting.
+-    /// - `EIO` if a message fails framing or checksum validation.
++    /// - `EIO` if a message fails framing validation.
+     ///
+     /// Error codes returned by [`MessageFromGsp::read`] are propagated as-is.
+     pub(crate) fn await_rpc_msg<M: MessageFromGsp>(&self) -> Result<M>
+@@ -361,7 +365,7 @@ fn send_rpc_command<M>(&mut self, command: M) -> Result
+     ///
+     /// - `ETIMEDOUT` if no message of type `M` arrives before the deadline, however many other
+     ///   messages arrive while waiting.
+-    /// - `EIO` if a message fails framing or checksum validation.
++    /// - `EIO` if a message fails framing validation.
+     ///
+     /// Error codes returned by [`MessageFromGsp::read`] are propagated as-is.
+     fn await_rpc_msg<M: MessageFromGsp>(&mut self) -> Result<M>
+diff --git a/drivers/gpu/nova-core/gsp/cmdq/rpc/continuation.rs b/drivers/gpu/nova-core/gsp/cmdq/rpc/continuation.rs
+index 9ef19f28de97..c4e169429969 100644
+--- a/drivers/gpu/nova-core/gsp/cmdq/rpc/continuation.rs
++++ b/drivers/gpu/nova-core/gsp/cmdq/rpc/continuation.rs
+@@ -13,15 +13,19 @@
+ 
+ use crate::{
+     gsp::fw::{
+-        GspMsgElement,
+         MsgFunction,
++        QueueElementHeader,
++        RpcMessageHeader,
+         GSP_MSG_QUEUE_ELEMENT_SIZE_MAX, //
+     },
+     sbuffer::SBufferIter,
+ };
+ 
+-/// Maximum command size that fits in a single queue element.
+-const MAX_CMD_SIZE: usize = GSP_MSG_QUEUE_ELEMENT_SIZE_MAX - size_of::<GspMsgElement>();
++/// Maximum command size that fits in a single queue element, after the queue element header and
++/// the RPC header.
++const MAX_CMD_SIZE: usize = GSP_MSG_QUEUE_ELEMENT_SIZE_MAX
++    - size_of::<QueueElementHeader>()
++    - size_of::<RpcMessageHeader>();
+ 
+ /// Acts as an iterator over the continuation records for a split command.
+ pub(super) struct ContinuationRecords {
+diff --git a/drivers/gpu/nova-core/gsp/commands.rs b/drivers/gpu/nova-core/gsp/commands.rs
+index 4ffcb4133e02..df920e3d8322 100644
+--- a/drivers/gpu/nova-core/gsp/commands.rs
++++ b/drivers/gpu/nova-core/gsp/commands.rs
+@@ -1,9 +1,8 @@
+ // SPDX-License-Identifier: GPL-2.0
+ // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ 
+-// The r570 firmware does not use GMC.
+-#[expect(dead_code)]
+ pub(crate) mod gmc;
++#[expect(dead_code)]
+ pub(crate) mod rpc;
+ 
+ use core::{
+@@ -16,8 +15,7 @@
+ 
+ pub(crate) use crate::gsp::fw::commands::PowerStateLevel;
+ 
+-/// The static GPU configuration, which GSP-RM reports in reply to
+-/// [`GetGspStaticInfo`](rpc::GetGspStaticInfo).
++/// The static GPU configuration, which GSP-RM reports in reply to [`GspInit`](gmc::GspInit).
+ pub struct GspStaticInfo {
+     gpu_name: [u8; Self::MAX_GPU_NAME_LEN],
+     gpu_short_name: [u8; Self::MAX_GPU_NAME_LEN],
+diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
+index 08be50cd6eca..22f3dddf6401 100644
+--- a/drivers/gpu/nova-core/gsp/fw.rs
++++ b/drivers/gpu/nova-core/gsp/fw.rs
+@@ -6,20 +6,14 @@
+ mod r570_144;
+ 
+ // Alias to avoid repeating the version number with every use.
+-use r570_144 as bindings;
++use r000_00 as bindings;
+ 
+ use core::ops::Range;
+ 
+ use kernel::{
+     bitfield,
+-    dma::{
+-        Coherent,
+-        CoherentView, //
+-    },
+-    io::{
+-        io_read,
+-        io_write, //
+-    },
++    dma::Coherent,
++    io::io_write,
+     num::casts::{
+         FromSafeCast,
+         IntoSafeCast, //
+@@ -48,7 +42,10 @@
+         FbRanges,
+         FbSizes, //
+     },
+-    firmware::gsp::GspFirmware,
++    firmware::{
++        gsp::GspFirmware,
++        ucodes::UcodesImage, //
++    },
+     gpu::{
+         Architecture,
+         Chipset, //
+@@ -58,7 +55,8 @@
+             Cmdq,
+             MSGQ_NUM_PAGES, //
+         },
+-        GSP_PAGE_SIZE,
++        GSP_PAGE_SHIFT,
++        GSP_PAGE_SIZE, //
+     },
+     mctp::{
+         MctpHeader,
+@@ -104,7 +102,7 @@ fn client_alloc_size() -> u64 {
+     fn management_overhead(fb_size: u64) -> Result<u64> {
+         let fb_size_gb = fb_size.div_ceil(u64::SZ_1G);
+ 
+-        u64::from(bindings::GSP_FW_HEAP_PARAM_SIZE_PER_GB_FB)
++        u64::from(bindings::GSP_FW_HEAP_PARAM_SIZE_PER_GB)
+             .checked_mul(fb_size_gb)
+             .ok_or(EINVAL)?
+             .align_up(GSP_HEAP_ALIGNMENT)
+@@ -306,7 +304,7 @@ pub(crate) enum MsgFunction {
+     GspInitDone = bindings::NV_VGPU_MSG_EVENT_GSP_INIT_DONE,
+     GspLockdownNotice = bindings::NV_VGPU_MSG_EVENT_GSP_LOCKDOWN_NOTICE,
+     GspPostNoCat = bindings::NV_VGPU_MSG_EVENT_GSP_POST_NOCAT_RECORD,
+-    GspRunCpuSequencer = bindings::NV_VGPU_MSG_EVENT_GSP_RUN_CPU_SEQUENCER,
++    GspRunCpuSequencer = r570_144::NV_VGPU_MSG_EVENT_GSP_RUN_CPU_SEQUENCER,
+     MmuFaultQueued = bindings::NV_VGPU_MSG_EVENT_MMU_FAULT_QUEUED,
+     OsErrorLog = bindings::NV_VGPU_MSG_EVENT_OS_ERROR_LOG,
+     PostEvent = bindings::NV_VGPU_MSG_EVENT_POST_EVENT,
+@@ -353,7 +351,7 @@ fn try_from(value: u32) -> Result<MsgFunction> {
+             bindings::NV_VGPU_MSG_EVENT_GSP_INIT_DONE => Ok(MsgFunction::GspInitDone),
+             bindings::NV_VGPU_MSG_EVENT_GSP_LOCKDOWN_NOTICE => Ok(MsgFunction::GspLockdownNotice),
+             bindings::NV_VGPU_MSG_EVENT_GSP_POST_NOCAT_RECORD => Ok(MsgFunction::GspPostNoCat),
+-            bindings::NV_VGPU_MSG_EVENT_GSP_RUN_CPU_SEQUENCER => {
++            r570_144::NV_VGPU_MSG_EVENT_GSP_RUN_CPU_SEQUENCER => {
+                 Ok(MsgFunction::GspRunCpuSequencer)
+             }
+             bindings::NV_VGPU_MSG_EVENT_MMU_FAULT_QUEUED => Ok(MsgFunction::MmuFaultQueued),
+@@ -378,19 +376,19 @@ fn from(value: MsgFunction) -> Self {
+ #[repr(u32)]
+ pub(crate) enum SeqBufOpcode {
+     // Core operation opcodes
+-    CoreReset = bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESET,
+-    CoreResume = bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESUME,
+-    CoreStart = bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_START,
+-    CoreWaitForHalt = bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_WAIT_FOR_HALT,
++    CoreReset = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESET,
++    CoreResume = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESUME,
++    CoreStart = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_START,
++    CoreWaitForHalt = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_WAIT_FOR_HALT,
+ 
+     // Delay opcode
+-    DelayUs = bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_DELAY_US,
++    DelayUs = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_DELAY_US,
+ 
+     // Register operation opcodes
+-    RegModify = bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_MODIFY,
+-    RegPoll = bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_POLL,
+-    RegStore = bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_STORE,
+-    RegWrite = bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_WRITE,
++    RegModify = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_MODIFY,
++    RegPoll = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_POLL,
++    RegStore = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_STORE,
++    RegWrite = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_WRITE,
+ }
+ 
+ impl TryFrom<u32> for SeqBufOpcode {
+@@ -398,25 +396,25 @@ impl TryFrom<u32> for SeqBufOpcode {
+ 
+     fn try_from(value: u32) -> Result<SeqBufOpcode> {
+         match value {
+-            bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESET => {
++            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESET => {
+                 Ok(SeqBufOpcode::CoreReset)
+             }
+-            bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESUME => {
++            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESUME => {
+                 Ok(SeqBufOpcode::CoreResume)
+             }
+-            bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_START => {
++            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_START => {
+                 Ok(SeqBufOpcode::CoreStart)
+             }
+-            bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_WAIT_FOR_HALT => {
++            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_WAIT_FOR_HALT => {
+                 Ok(SeqBufOpcode::CoreWaitForHalt)
+             }
+-            bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_DELAY_US => Ok(SeqBufOpcode::DelayUs),
+-            bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_MODIFY => {
++            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_DELAY_US => Ok(SeqBufOpcode::DelayUs),
++            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_MODIFY => {
+                 Ok(SeqBufOpcode::RegModify)
+             }
+-            bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_POLL => Ok(SeqBufOpcode::RegPoll),
+-            bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_STORE => Ok(SeqBufOpcode::RegStore),
+-            bindings::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_WRITE => Ok(SeqBufOpcode::RegWrite),
++            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_POLL => Ok(SeqBufOpcode::RegPoll),
++            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_STORE => Ok(SeqBufOpcode::RegStore),
++            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_WRITE => Ok(SeqBufOpcode::RegWrite),
+             _ => Err(EINVAL),
+         }
+     }
+@@ -432,7 +430,7 @@ fn from(value: SeqBufOpcode) -> Self {
+ /// Wrapper for GSP sequencer register write payload.
+ #[repr(transparent)]
+ #[derive(Copy, Clone, Debug)]
+-pub(crate) struct RegWritePayload(bindings::GSP_SEQ_BUF_PAYLOAD_REG_WRITE);
++pub(crate) struct RegWritePayload(r570_144::GSP_SEQ_BUF_PAYLOAD_REG_WRITE);
+ 
+ impl RegWritePayload {
+     /// Returns the register address.
+@@ -455,7 +453,7 @@ unsafe impl AsBytes for RegWritePayload {}
+ /// Wrapper for GSP sequencer register modify payload.
+ #[repr(transparent)]
+ #[derive(Copy, Clone, Debug)]
+-pub(crate) struct RegModifyPayload(bindings::GSP_SEQ_BUF_PAYLOAD_REG_MODIFY);
++pub(crate) struct RegModifyPayload(r570_144::GSP_SEQ_BUF_PAYLOAD_REG_MODIFY);
+ 
+ impl RegModifyPayload {
+     /// Returns the register address.
+@@ -483,7 +481,7 @@ unsafe impl AsBytes for RegModifyPayload {}
+ /// Wrapper for GSP sequencer register poll payload.
+ #[repr(transparent)]
+ #[derive(Copy, Clone, Debug)]
+-pub(crate) struct RegPollPayload(bindings::GSP_SEQ_BUF_PAYLOAD_REG_POLL);
++pub(crate) struct RegPollPayload(r570_144::GSP_SEQ_BUF_PAYLOAD_REG_POLL);
+ 
+ impl RegPollPayload {
+     /// Returns the register address.
+@@ -516,7 +514,7 @@ unsafe impl AsBytes for RegPollPayload {}
+ /// Wrapper for GSP sequencer delay payload.
+ #[repr(transparent)]
+ #[derive(Copy, Clone, Debug)]
+-pub(crate) struct DelayUsPayload(bindings::GSP_SEQ_BUF_PAYLOAD_DELAY_US);
++pub(crate) struct DelayUsPayload(r570_144::GSP_SEQ_BUF_PAYLOAD_DELAY_US);
+ 
+ impl DelayUsPayload {
+     /// Returns the delay value in microseconds.
+@@ -534,7 +532,7 @@ unsafe impl AsBytes for DelayUsPayload {}
+ /// Wrapper for GSP sequencer register store payload.
+ #[repr(transparent)]
+ #[derive(Copy, Clone, Debug)]
+-pub(crate) struct RegStorePayload(bindings::GSP_SEQ_BUF_PAYLOAD_REG_STORE);
++pub(crate) struct RegStorePayload(r570_144::GSP_SEQ_BUF_PAYLOAD_REG_STORE);
+ 
+ impl RegStorePayload {
+     /// Returns the register address.
+@@ -557,7 +555,7 @@ unsafe impl AsBytes for RegStorePayload {}
+ 
+ /// Wrapper for GSP sequencer buffer command.
+ #[repr(transparent)]
+-pub(crate) struct SequencerBufferCmd(bindings::GSP_SEQUENCER_BUFFER_CMD);
++pub(crate) struct SequencerBufferCmd(r570_144::GSP_SEQUENCER_BUFFER_CMD);
+ 
+ impl SequencerBufferCmd {
+     /// Returns the opcode as a `SeqBufOpcode` enum, or error if invalid.
+@@ -629,7 +627,7 @@ unsafe impl AsBytes for SequencerBufferCmd {}
+ 
+ /// Wrapper for GSP run CPU sequencer RPC.
+ #[repr(transparent)]
+-pub(crate) struct RunCpuSequencer(bindings::rpc_run_cpu_sequencer_v17_00);
++pub(crate) struct RunCpuSequencer(r570_144::rpc_run_cpu_sequencer_v17_00);
+ 
+ impl RunCpuSequencer {
+     /// Returns the command index.
+@@ -701,7 +699,14 @@ fn id8(name: &str) -> u64 {
+     }
+ }
+ 
+-/// TX header for setting up a message queue with the GSP.
++/// Major msgq version that the driver uses.
++const MSGQ_VERSION_MAJOR: u16 = 2;
++/// Minor msgq version that the driver uses.
++const MSGQ_VERSION_MINOR: u16 = 0;
++
++/// The msgq TX header, containing the msgq version and geometry of a queue.
++///
++/// The queue pointers are in BAR0 registers and not in this header.
+ #[repr(transparent)]
+ pub(crate) struct MsgqTxHeader(bindings::msgqTxHeader);
+ 
+@@ -709,56 +714,20 @@ impl MsgqTxHeader {
+     /// Create a new TX queue header, describing the queue layout defined by [`Cmdq`].
+     pub(crate) fn new() -> Self {
+         Self(bindings::msgqTxHeader {
+-            version: 0,
++            versionMajor: MSGQ_VERSION_MAJOR,
++            versionMinor: MSGQ_VERSION_MINOR,
+             size: cv!(Cmdq::MSGQ_SIZE),
+             msgSize: cv!(Cmdq::MSG_SIZE),
+             msgCount: MSGQ_NUM_PAGES,
+-            writePtr: 0,
+-            flags: 1,
+-            rxHdrOff: cv!(Cmdq::MSGQ_RX_HDR_OFFSET),
+             entryOff: cv!(Cmdq::MSGQ_ENTRY_OFFSET),
++            reserved: [0; 3],
+         })
+     }
+-
+-    /// Returns the value of the write pointer for this queue.
+-    pub(crate) fn write_ptr(this: CoherentView<'_, Self>) -> u32 {
+-        io_read!(this, .0.writePtr)
+-    }
+-
+-    /// Sets the value of the write pointer for this queue.
+-    pub(crate) fn set_write_ptr(this: CoherentView<'_, Self>, val: u32) {
+-        io_write!(this, .0.writePtr, val)
+-    }
+ }
+ 
+ // SAFETY: Padding is explicit and does not contain uninitialized data.
+ unsafe impl AsBytes for MsgqTxHeader {}
+ 
+-/// RX header for setting up a message queue with the GSP.
+-#[repr(transparent)]
+-pub(crate) struct MsgqRxHeader(bindings::msgqRxHeader);
+-
+-/// Header for the message RX queue.
+-impl MsgqRxHeader {
+-    /// Creates a new RX queue header.
+-    pub(crate) fn new() -> Self {
+-        Self(Default::default())
+-    }
+-
+-    /// Returns the value of the read pointer for this queue.
+-    pub(crate) fn read_ptr(this: CoherentView<'_, Self>) -> u32 {
+-        io_read!(this, .0.readPtr)
+-    }
+-
+-    /// Sets the value of the read pointer for this queue.
+-    pub(crate) fn set_read_ptr(this: CoherentView<'_, Self>, val: u32) {
+-        io_write!(this, .0.readPtr, val)
+-    }
+-}
+-
+-// SAFETY: Padding is explicit and does not contain uninitialized data.
+-unsafe impl AsBytes for MsgqRxHeader {}
+-
+ bitfield! {
+     struct MsgHeaderVersion(u32) {
+         31:24 major;
+@@ -777,86 +746,9 @@ fn new() -> Self {
+     }
+ }
+ 
+-/// GSP Message Element.
+-///
+-/// This is essentially a message header expected to be followed by the message data.
+-#[repr(transparent)]
+-pub(crate) struct GspMsgElement {
+-    inner: bindings::GSP_MSG_QUEUE_ELEMENT,
+-}
+-
+-impl GspMsgElement {
+-    /// Creates a new message element.
+-    ///
+-    /// The RPC header is left initialized to zero and must be initialized separately using e.g.
+-    /// [`Self::rpc_header_mut`].
+-    ///
+-    /// # Arguments
+-    ///
+-    /// * `sequence` - Sequence number of the message.
+-    /// * `cmd_size` - Size of the command (not including the message element), in bytes.
+-    pub(crate) fn init(sequence: u32, cmd_size: usize) -> impl Init<Self, Error> {
+-        type InnerGspMsgElement = bindings::GSP_MSG_QUEUE_ELEMENT;
+-        let init_inner = try_init!(InnerGspMsgElement {
+-            seqNum: sequence,
+-            elemCount: size_of::<Self>()
+-                .checked_add(cmd_size)
+-                .ok_or(EOVERFLOW)?
+-                .div_ceil(GSP_PAGE_SIZE)
+-                .try_into()
+-                .map_err(|_| EOVERFLOW)?,
+-            ..Zeroable::init_zeroed()
+-        });
+-
+-        try_init!(GspMsgElement {
+-            inner <- init_inner,
+-        })
+-    }
+-
+-    /// Sets the checksum of this message.
+-    ///
+-    /// Since the header is also part of the checksum, this is usually called after the whole
+-    /// message has been written to the shared memory area.
+-    pub(crate) fn set_checksum(&mut self, checksum: u32) {
+-        self.inner.checkSum = checksum;
+-    }
+-
+-    /// Returns a reference to the RPC header within the message element.
+-    pub(crate) fn rpc_header(&self) -> &RpcMessageHeader {
+-        // SAFETY: `RpcMessageHeader` is a transparent wrapper for the type of `inner.rpc`.
+-        unsafe { core::mem::transmute(&self.inner.rpc) }
+-    }
+-
+-    /// Returns a mutable reference to the RPC header within the message element.
+-    pub(crate) fn rpc_header_mut(&mut self) -> &mut RpcMessageHeader {
+-        // SAFETY: `RpcMessageHeader` is a transparent wrapper for the type of `inner.rpc`.
+-        unsafe { core::mem::transmute(&mut self.inner.rpc) }
+-    }
+-
+-    /// Returns the total length of the message, message and RPC headers included.
+-    pub(crate) fn msg_length(&self) -> usize {
+-        // Note: this is transport-layer code accessing message-layer data, which is only ok here
+-        // because RPC is the only kind of message we handle, and its header can (with a stretch) be
+-        // considered part of the transport header.
+-        size_of::<Self>() + self.rpc_header().rpc_length()
+-    }
+-
+-    /// Returns the number of slots (i.e. memory pages) used by this message.
+-    pub(crate) fn element_count(&self) -> u32 {
+-        self.inner.elemCount
+-    }
+-}
+-
+-// SAFETY: Padding is explicit and does not contain uninitialized data.
+-unsafe impl AsBytes for GspMsgElement {}
+-
+-// SAFETY: This struct only contains integer types for which all bit patterns
+-// are valid.
+-unsafe impl FromBytes for GspMsgElement {}
+-
+ /// RPC Message Header.
+ ///
+-/// The header of a RPC message, wrapped inside a [`GspMsgElement`].
++/// Follows the [`QueueElementHeader`] in RPC messages.
+ #[repr(transparent)]
+ pub(crate) struct RpcMessageHeader {
+     inner: bindings::rpc_message_header_v,
+@@ -907,6 +799,13 @@ pub(crate) fn function(&self) -> Result<MsgFunction, u32> {
+     }
+ }
+ 
++// SAFETY: This struct only contains integer types, including inside its union, and a zero-sized
++// array. It has no padding.
++unsafe impl AsBytes for RpcMessageHeader {}
++
++// SAFETY: This struct only contains integer types for which all bit patterns are valid.
++unsafe impl FromBytes for RpcMessageHeader {}
++
+ /// Header opening every element of the r000 GSP queues.
+ ///
+ /// A queue element is laid out as follows:
+@@ -956,30 +855,30 @@ pub(crate) struct QueueElementHeader {
+ 
+     assert!(
+         offset_of!(QueueElementHeader, mctp_magic)
+-            == offset_of!(r000_00::GSP_MSG_QUEUE_ELEMENT, mctpMagic)
++            == offset_of!(bindings::GSP_MSG_QUEUE_ELEMENT, mctpMagic)
+     );
+     assert!(
+         offset_of!(QueueElementHeader, mctp_payload_size)
+-            == offset_of!(r000_00::GSP_MSG_QUEUE_ELEMENT, mctpPayloadSize)
++            == offset_of!(bindings::GSP_MSG_QUEUE_ELEMENT, mctpPayloadSize)
+     );
+     assert!(
+         offset_of!(QueueElementHeader, mctp_header)
+-            == offset_of!(r000_00::GSP_MSG_QUEUE_ELEMENT, mctpHeader)
++            == offset_of!(bindings::GSP_MSG_QUEUE_ELEMENT, mctpHeader)
+     );
+     assert!(
+         offset_of!(QueueElementHeader, nvdm_header)
+-            == offset_of!(r000_00::GSP_MSG_QUEUE_ELEMENT, nvdmHeader)
++            == offset_of!(bindings::GSP_MSG_QUEUE_ELEMENT, nvdmHeader)
+     );
+ 
+     /// The `noEncryption` member of the union of `GSP_MSG_QUEUE_ELEMENT`, which holds the two
+     /// trailing fields of [`QueueElementHeader`].
+-    type QueueElementNoEncryption = r000_00::GSP_MSG_QUEUE_ELEMENT__bindgen_ty_1__bindgen_ty_2;
++    type QueueElementNoEncryption = bindings::GSP_MSG_QUEUE_ELEMENT__bindgen_ty_1__bindgen_ty_2;
+ 
+     // Offsets of fields under [`QueueElementNoEncryption`] within `GSP_MSG_QUEUE_ELEMENT`.
+ 
+     const QUEUE_ELEMENT_NO_ENCRYPTION_OFFSET: usize =
+-        offset_of!(r000_00::GSP_MSG_QUEUE_ELEMENT, __bindgen_anon_1)
+-            + offset_of!(r000_00::GSP_MSG_QUEUE_ELEMENT__bindgen_ty_1, noEncryption);
++        offset_of!(bindings::GSP_MSG_QUEUE_ELEMENT, __bindgen_anon_1)
++            + offset_of!(bindings::GSP_MSG_QUEUE_ELEMENT__bindgen_ty_1, noEncryption);
+ 
+     assert!(
+         offset_of!(QueueElementHeader, nvdm_payload_size)
+@@ -999,7 +898,6 @@ pub(crate) struct QueueElementHeader {
+     );
+ };
+ 
+-#[expect(dead_code)]
+ impl QueueElementHeader {
+     /// First word of every r000 queue element: `"MCTP"` in ASCII.
+     const MCTP_MAGIC: u32 = 0x4D43_5450;
+@@ -1077,11 +975,11 @@ pub(crate) fn validate(&self) -> Result {
+     #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+     #[repr(u32)]
+     pub(crate) enum GmcCommandId with TryFrom<Bounded<u32, 24>> {
+-        GspInit = r000_00::GMCAPI_COMMANDS_GMCAPI_CMD_GSP_INIT,
+-        ExecGenericBootloader = r000_00::GMCAPI_COMMANDS_GMCAPI_CMD_EXEC_GENERIC_BOOTLOADER,
+-        ExecHsBinary = r000_00::GMCAPI_COMMANDS_GMCAPI_CMD_EXEC_HS_BINARY,
+-        GspSuspend = r000_00::GMCAPI_COMMANDS_GMCAPI_CMD_GSP_SUSPEND,
+-        MmuFaultQueued = r000_00::GMCAPI_COMMANDS_GMCAPI_CMD_MMU_FAULT_QUEUED,
++        GspInit = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_GSP_INIT,
++        ExecGenericBootloader = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_EXEC_GENERIC_BOOTLOADER,
++        ExecHsBinary = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_EXEC_HS_BINARY,
++        GspSuspend = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_GSP_SUSPEND,
++        MmuFaultQueued = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_MMU_FAULT_QUEUED,
+     }
+ }
+ 
+@@ -1101,11 +999,9 @@ pub(crate) struct GmcCommandWord(u32) {
+ /// command.
+ #[repr(transparent)]
+ pub(crate) struct GmcApiHeader {
+-    inner: r000_00::GMCAPI_HEADER,
++    inner: bindings::GMCAPI_HEADER,
+ }
+ 
+-// Using `allow` instead of `expect` here due to rust-lang/rust#154377.
+-#[allow(dead_code)]
+ impl GmcApiHeader {
+     /// Creates the header of a request for `command`, sent with sequence number `sequence` and
+     /// followed by `payload_size` bytes of payload.
+@@ -1122,12 +1018,12 @@ pub(crate) fn init(
+         payload_size: usize,
+         max_reply_size: u32,
+     ) -> impl Init<Self, Error> {
+-        let init_inner = try_init!(r000_00::GMCAPI_HEADER {
++        let init_inner = try_init!(bindings::GMCAPI_HEADER {
+             command: GmcCommandWord::zeroed().with_id(command).into(),
+             size: payload_size.try_into().map_err(|_| EOVERFLOW)?,
+             sequence,
+-            __bindgen_anon_1: r000_00::GMCAPI_HEADER__bindgen_ty_1 {
+-                request: r000_00::GMCAPI_HEADER__bindgen_ty_1__bindgen_ty_1 {
++            __bindgen_anon_1: bindings::GMCAPI_HEADER__bindgen_ty_1 {
++                request: bindings::GMCAPI_HEADER__bindgen_ty_1__bindgen_ty_1 {
+                     max_response_size: max_reply_size,
+                 },
+             },
+@@ -1177,6 +1073,12 @@ unsafe impl AsBytes for GmcApiHeader {}
+ // SAFETY: This struct only contains integer types for which all bit patterns are valid.
+ unsafe impl FromBytes for GmcApiHeader {}
+ 
++/// First word of `GSP_ARGUMENTS_CACHED`: `"GSP "` in ASCII.
++const GSP_ARGUMENTS_MAGIC_VALUE: u32 = 0x2050_5347;
++
++/// Flag that requests GSP-RM to place its stack in DMEM.
++const GSP_ARGUMENTS_FLAG_STACK_IN_DMEM: u64 = 0x02;
++
+ /// Arguments for GSP startup.
+ #[repr(transparent)]
+ #[derive(Zeroable)]
+@@ -1185,11 +1087,21 @@ pub(crate) struct GspArgumentsCached {
+ }
+ 
+ impl GspArgumentsCached {
+-    /// Creates the arguments for starting the GSP up using `cmdq` as its command queue.
+-    pub(crate) fn new<'a, 'b>(cmdq: &'a Cmdq<'b>) -> impl Init<Self> + use<'a, 'b> {
++    /// Creates the arguments for starting the GSP, with `cmdq` as its command queue and
++    /// `state_monitor` as the buffer in which GSP-RM reports its own state.
++    pub(crate) fn new<'a, 'b>(
++        cmdq: &'a Cmdq<'b>,
++        state_monitor: &'a Coherent<'b, [u8; GSP_PAGE_SIZE]>,
++    ) -> impl Init<Self> + use<'a, 'b> {
+         let init_inner = init!(bindings::GSP_ARGUMENTS_CACHED {
++            magic: GSP_ARGUMENTS_MAGIC_VALUE,
++            size: cv!(size_of::<bindings::GSP_ARGUMENTS_CACHED>()),
++            flags: GSP_ARGUMENTS_FLAG_STACK_IN_DMEM,
+             messageQueueInitArguments <- MessageQueueInitArguments::new(cmdq),
+-            bDmemStack: 1,
++            rmStateMonitorBufferArgs: bindings::GSP_ARGUMENTS_CACHED__bindgen_ty_3 {
++                pa: state_monitor.dma_address(),
++                size: u64::from_safe_cast(state_monitor.size()),
++            },
+             ..Zeroable::init_zeroed()
+         });
+ 
+@@ -1213,12 +1125,23 @@ pub(crate) struct GspArgumentsPadded {
+ }
+ 
+ impl GspArgumentsPadded {
+-    pub(crate) fn new<'a, 'b>(cmdq: &'a Cmdq<'b>) -> impl Init<Self> + use<'a, 'b> {
++    pub(crate) fn new<'a, 'b>(
++        cmdq: &'a Cmdq<'b>,
++        state_monitor: &'a Coherent<'b, [u8; GSP_PAGE_SIZE]>,
++    ) -> impl Init<Self> + use<'a, 'b> {
+         init!(GspArgumentsPadded {
+-            inner <- GspArgumentsCached::new(cmdq),
++            inner <- GspArgumentsCached::new(cmdq, state_monitor),
+             ..Zeroable::init_zeroed()
+         })
+     }
++
++    /// Records where `ucodes` is mapped.
++    ///
++    /// GSP-RM reads the arguments once, when it starts, so a write after that point has no effect.
++    pub(crate) fn set_ucodes(this: &Coherent<'_, Self>, ucodes: &UcodesImage<'_>) {
++        io_write!(this, .inner.inner.bindataArgs.radix3, ucodes.radix3_dma_address());
++        io_write!(this, .inner.inner.bindataArgs.size, u64::from_safe_cast(ucodes.size()));
 +    }
-+}
-+pub type rpc_message_rpc_union_field_v = rpc_message_rpc_union_field_v03_00;
-+#[repr(C)]
-+#[derive(MaybeZeroable)]
-+pub struct rpc_message_header_v03_00 {
-+    pub header_version: u32_,
-+    pub signature: u32_,
-+    pub length: u32_,
-+    pub function: u32_,
-+    pub rpc_result: u32_,
-+    pub rpc_result_private: u32_,
-+    pub sequence: u32_,
-+    pub u: rpc_message_rpc_union_field_v,
-+    pub rpc_message_data: __IncompleteArrayField<u8_>,
-+}
-+impl Default for rpc_message_header_v03_00 {
-+    fn default() -> Self {
-+        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
-+        unsafe {
-+            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
-+            s.assume_init()
-+        }
-+    }
-+}
-+pub type rpc_message_header_v = rpc_message_header_v03_00;
-+#[repr(C)]
-+#[derive(Copy, Clone, MaybeZeroable)]
-+pub struct GspFwWprMeta {
-+    pub magic: u64_,
-+    pub revision: u64_,
-+    pub sysmemAddrOfRadix3Elf: u64_,
-+    pub sizeOfRadix3Elf: u64_,
-+    pub sysmemAddrOfBootloader: u64_,
-+    pub sizeOfBootloader: u64_,
-+    pub bootloaderCodeOffset: u64_,
-+    pub bootloaderDataOffset: u64_,
-+    pub bootloaderManifestOffset: u64_,
-+    pub __bindgen_anon_1: GspFwWprMeta__bindgen_ty_1,
-+    pub gspFwRsvdStart: u64_,
-+    pub nonWprHeapOffset: u64_,
-+    pub nonWprHeapSize: u64_,
-+    pub gspFwWprStart: u64_,
-+    pub gspFwHeapOffset: u64_,
-+    pub gspFwHeapSize: u64_,
-+    pub gspFwOffset: u64_,
-+    pub bootBinOffset: u64_,
-+    pub frtsOffset: u64_,
-+    pub frtsSize: u64_,
-+    pub gspFwWprEnd: u64_,
-+    pub fbSize: u64_,
-+    pub vgaWorkspaceOffset: u64_,
-+    pub vgaWorkspaceSize: u64_,
-+    pub bootCount: u64_,
-+    pub __bindgen_anon_2: GspFwWprMeta__bindgen_ty_2,
-+    pub gspFwHeapVfPartitionCount: u8_,
-+    pub flags: u8_,
-+    pub pagingConfig: u16_,
-+    pub pmuReservedSize: u32_,
-+    pub verified: u64_,
-+}
-+#[repr(C)]
-+#[derive(Copy, Clone, MaybeZeroable)]
-+pub union GspFwWprMeta__bindgen_ty_1 {
-+    pub __bindgen_anon_1: GspFwWprMeta__bindgen_ty_1__bindgen_ty_1,
-+    pub __bindgen_anon_2: GspFwWprMeta__bindgen_ty_1__bindgen_ty_2,
-+}
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct GspFwWprMeta__bindgen_ty_1__bindgen_ty_1 {
-+    pub sysmemAddrOfSignature: u64_,
-+    pub sizeOfSignature: u64_,
-+}
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct GspFwWprMeta__bindgen_ty_1__bindgen_ty_2 {
-+    pub gspFwHeapFreeListWprOffset: u32_,
-+    pub unused0: u32_,
-+    pub unused1: u64_,
-+}
-+impl Default for GspFwWprMeta__bindgen_ty_1 {
-+    fn default() -> Self {
-+        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
-+        unsafe {
-+            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
-+            s.assume_init()
-+        }
-+    }
-+}
-+#[repr(C)]
-+#[derive(Copy, Clone, MaybeZeroable)]
-+pub union GspFwWprMeta__bindgen_ty_2 {
-+    pub __bindgen_anon_1: GspFwWprMeta__bindgen_ty_2__bindgen_ty_1,
-+    pub __bindgen_anon_2: GspFwWprMeta__bindgen_ty_2__bindgen_ty_2,
-+}
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct GspFwWprMeta__bindgen_ty_2__bindgen_ty_1 {
-+    pub partitionRpcAddr: u64_,
-+    pub partitionRpcRequestOffset: u16_,
-+    pub partitionRpcReplyOffset: u16_,
-+    pub elfCodeOffset: u32_,
-+    pub elfDataOffset: u32_,
-+    pub elfCodeSize: u32_,
-+    pub elfDataSize: u32_,
-+    pub lsUcodeVersion: u32_,
-+}
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct GspFwWprMeta__bindgen_ty_2__bindgen_ty_2 {
-+    pub partitionRpcPadding: [u32_; 4usize],
-+    pub sysmemAddrOfCrashReportQueue: u64_,
-+    pub sizeOfCrashReportQueue: u32_,
-+    pub lsUcodeVersionPadding: [u32_; 1usize],
-+}
-+impl Default for GspFwWprMeta__bindgen_ty_2 {
-+    fn default() -> Self {
-+        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
-+        unsafe {
-+            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
-+            s.assume_init()
-+        }
-+    }
-+}
-+impl Default for GspFwWprMeta {
-+    fn default() -> Self {
-+        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
-+        unsafe {
-+            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
-+            s.assume_init()
-+        }
-+    }
-+}
-+pub type LibosAddress = u64_;
-+pub const LibosMemoryRegionKind_LIBOS_MEMORY_REGION_CONTIGUOUS: LibosMemoryRegionKind = 1;
-+pub type LibosMemoryRegionKind = ffi::c_uint;
-+pub const LibosMemoryRegionLoc_LIBOS_MEMORY_REGION_LOC_SYSMEM: LibosMemoryRegionLoc = 1;
-+pub type LibosMemoryRegionLoc = ffi::c_uint;
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct LibosMemoryRegionInitArgument {
-+    pub id8: LibosAddress,
-+    pub pa: LibosAddress,
-+    pub size: LibosAddress,
-+    pub kind: u8_,
-+    pub loc: u8_,
-+    pub __bindgen_padding_0: [u8; 6usize],
-+}
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct msgqTxHeader {
-+    pub versionMajor: u16_,
-+    pub versionMinor: u16_,
-+    pub size: u32_,
-+    pub msgSize: u32_,
-+    pub msgCount: u32_,
-+    pub entryOff: u32_,
-+    pub reserved: [u32_; 3usize],
-+}
- #[repr(C)]
- #[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
- pub struct GSP_MSG_QUEUE_ENCRYPTION_TAG {
-@@ -205,3 +493,100 @@ fn default() -> Self {
- pub const GMCAPI_COMMANDS_GMCAPI_CMD_MMU_FAULT_QUEUED: GMCAPI_COMMANDS = 262145;
- pub const GMCAPI_COMMANDS_GMCAPI_CMD_INVALID: GMCAPI_COMMANDS = 4294967295;
- pub type GMCAPI_COMMANDS = ffi::c_uint;
-+pub const GSP_DMA_TARGET_GSP_DMA_TARGET_LOCAL_FB: GSP_DMA_TARGET = 0;
-+pub const GSP_DMA_TARGET_GSP_DMA_TARGET_COHERENT_SYSTEM: GSP_DMA_TARGET = 1;
-+pub const GSP_DMA_TARGET_GSP_DMA_TARGET_NONCOHERENT_SYSTEM: GSP_DMA_TARGET = 2;
-+pub type GSP_DMA_TARGET = ffi::c_uint;
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct GSP_FMC_INIT_PARAMS {
-+    pub regkeys: u32_,
-+    pub reserved: u32_,
-+}
-+#[repr(C)]
-+#[derive(Debug, Copy, Clone, MaybeZeroable)]
-+pub struct GSP_ACR_BOOT_GSP_RM_PARAMS {
-+    pub target: GSP_DMA_TARGET,
-+    pub gspRmDescSize: u32_,
-+    pub gspRmDescOffset: u64_,
-+    pub wprCarveoutOffset: u64_,
-+    pub wprCarveoutSize: u32_,
-+    pub bIsGspRmBoot: u8_,
-+    pub bInstInSysMode: u8_,
-+    pub bIcuEnabled: u8_,
-+    pub bScrubCbcSr: u8_,
-+}
-+impl Default for GSP_ACR_BOOT_GSP_RM_PARAMS {
-+    fn default() -> Self {
-+        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
-+        unsafe {
-+            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
-+            s.assume_init()
-+        }
-+    }
-+}
-+#[repr(C)]
-+#[derive(Debug, Copy, Clone, MaybeZeroable)]
-+pub struct GSP_RM_PARAMS {
-+    pub target: GSP_DMA_TARGET,
-+    pub reserved: u32_,
-+    pub bootArgsOffset: u64_,
-+}
-+impl Default for GSP_RM_PARAMS {
-+    fn default() -> Self {
-+        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
-+        unsafe {
-+            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
-+            s.assume_init()
-+        }
-+    }
-+}
-+#[repr(C)]
-+#[derive(Debug, Copy, Clone, MaybeZeroable)]
-+pub struct GSP_SPDM_PARAMS {
-+    pub target: GSP_DMA_TARGET,
-+    pub payloadBufferSize: u32_,
-+    pub payloadBufferOffset: u64_,
-+}
-+impl Default for GSP_SPDM_PARAMS {
-+    fn default() -> Self {
-+        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
-+        unsafe {
-+            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
-+            s.assume_init()
-+        }
-+    }
-+}
-+#[repr(C)]
-+#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
-+pub struct GSP_RM_MEM_PARAMS {
-+    pub flushSysmemAddrValLo: u32_,
-+    pub flushSysmemAddrValHi: u32_,
-+}
-+#[repr(C)]
-+#[derive(Debug, Copy, Clone, MaybeZeroable)]
-+pub struct GSP_FMC_BOOT_PARAMS {
-+    pub magic: u32_,
-+    pub size: u16_,
-+    pub reserved0: u16_,
-+    pub reserved1: [u64_; 3usize],
-+    pub initParams: GSP_FMC_INIT_PARAMS,
-+    pub reserved2: [u64_; 3usize],
-+    pub bootGspRmParams: GSP_ACR_BOOT_GSP_RM_PARAMS,
-+    pub reserved3: [u64_; 4usize],
-+    pub gspRmParams: GSP_RM_PARAMS,
-+    pub reserved4: [u64_; 2usize],
-+    pub gspSpdmParams: GSP_SPDM_PARAMS,
-+    pub reserved5: [u64_; 2usize],
-+    pub gspRmMemParams: GSP_RM_MEM_PARAMS,
-+    pub reserved6: [u64_; 7usize],
-+}
-+impl Default for GSP_FMC_BOOT_PARAMS {
-+    fn default() -> Self {
-+        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
-+        unsafe {
-+            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
-+            s.assume_init()
-+        }
-+    }
-+}
+ }
+ 
+ // SAFETY: Padding is explicit and will not contain uninitialized data.
+@@ -1239,6 +1162,15 @@ fn new<'a, 'b>(cmdq: &'a Cmdq<'b>) -> impl Init<Self> + use<'a, 'b> {
+             pageTableEntryCount: cv!(Cmdq::NUM_PTES),
+             cmdQueueOffset: u64::from_safe_cast(Cmdq::CMDQ_OFFSET),
+             statQueueOffset: u64::from_safe_cast(Cmdq::STATQ_OFFSET),
++
++            queueElementHdrSize: cv!(size_of::<QueueElementHeader>()),
++            queueElementSizeMin: cv!(GSP_PAGE_SIZE),
++            queueElementSizeMax: cv!(GSP_MSG_QUEUE_ELEMENT_SIZE_MAX),
++
++            // Both alignments are log2 values, which GSP-RM applies as `1 << n`.
++            queueHeaderAlign: 4,
++            queueElementAlign: cv!(GSP_PAGE_SHIFT),
++
+             ..Zeroable::init_zeroed()
+         })
+     }
+@@ -1286,6 +1218,9 @@ fn new(target: GspDmaTarget, libos_addr: u64) -> impl Init<Self> {
+ 
+ pub(crate) type GspFmcBootParams = bindings::GSP_FMC_BOOT_PARAMS;
+ 
++/// Magic value opening the ABI-stable `GSP_FMC_BOOT_PARAMS` header: `"FMC "` in ASCII.
++const GSP_FMC_BOOT_PARAMS_MAGIC: u32 = 0x2043_4d46;
++
+ // SAFETY: Padding is explicit and will not contain uninitialized data.
+ unsafe impl AsBytes for GspFmcBootParams {}
+ // SAFETY: This struct only contains integer types for which all bit patterns are valid.
+@@ -1294,6 +1229,8 @@ unsafe impl FromBytes for GspFmcBootParams {}
+ impl GspFmcBootParams {
+     pub(crate) fn new(wpr_meta_addr: u64, libos_addr: u64) -> impl Init<Self> {
+         let init = init!(Self {
++            magic: GSP_FMC_BOOT_PARAMS_MAGIC,
++            size: cv!(size_of::<Self>()),
+             // Blackwell FSP obtains WPR info from other sources, so
+             // wprCarveoutOffset and wprCarveoutSize are left zero.
+             bootGspRmParams <- GspAcrBootGspRmParams::new(GspDmaTarget::CoherentSystem,
+diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-core/gsp/fw/commands.rs
+index 33002a8566bb..725b61471862 100644
+--- a/drivers/gpu/nova-core/gsp/fw/commands.rs
++++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+@@ -40,7 +40,7 @@
+     vgpu::VgpuState, //
+ };
+ 
+-use super::bindings;
++use super::r570_144 as bindings;
+ 
+ /// Payload of the `GspSetSystemInfo` command.
+ #[repr(transparent)]
+diff --git a/drivers/gpu/nova-core/gsp/hal.rs b/drivers/gpu/nova-core/gsp/hal.rs
+index a0117d6d16a2..caf249f37445 100644
+--- a/drivers/gpu/nova-core/gsp/hal.rs
++++ b/drivers/gpu/nova-core/gsp/hal.rs
+@@ -46,6 +46,7 @@ fn boot<'gpu>(
+     ///
+     /// This method is called by the GSP boot code after the GSP is confirmed to be running, and
+     /// after the initialization commands have been pushed onto its queue.
++    #[expect(dead_code)]
+     fn post_boot(
+         &self,
+         _gsp: &Gsp<'_>,
+diff --git a/drivers/gpu/nova-core/gsp/hal/tu102.rs b/drivers/gpu/nova-core/gsp/hal/tu102.rs
+index 2c95d178b020..1bc577b2d6a4 100644
+--- a/drivers/gpu/nova-core/gsp/hal/tu102.rs
++++ b/drivers/gpu/nova-core/gsp/hal/tu102.rs
+@@ -314,6 +314,7 @@ fn boot<'gpu>(
+         Ok(unload_guard.dismiss())
+     }
+ 
++    #[allow(dead_code)]
+     fn post_boot(
+         &self,
+         gsp: &Gsp<'_>,
+diff --git a/drivers/gpu/nova-core/gsp/load_exec.rs b/drivers/gpu/nova-core/gsp/load_exec.rs
+index a32b13c361ad..7d379eb13e02 100644
+--- a/drivers/gpu/nova-core/gsp/load_exec.rs
++++ b/drivers/gpu/nova-core/gsp/load_exec.rs
+@@ -137,7 +137,6 @@ impl GspBootContext<'_, '_> {
+     ///
+     /// Errors from the handlers and from the resume of GSP-RM are propagated
+     /// as-is.
+-    #[expect(dead_code)]
+     pub(super) fn handle_load_exec_event(
+         &self,
+         libos_dma_address: DmaAddress,
+diff --git a/drivers/gpu/nova-core/timer.rs b/drivers/gpu/nova-core/timer.rs
+index ea751a9578d0..87af14d73175 100644
+--- a/drivers/gpu/nova-core/timer.rs
++++ b/drivers/gpu/nova-core/timer.rs
+@@ -21,7 +21,6 @@
+ pub(crate) struct TimerState {
+     /// This value is to be passed to GspInit SYS_TIMER_OFFSET_NS
+     /// It is considered an opaque value, passed from timer hal to GSP.
+-    #[expect(dead_code)]
+     pub(crate) sys_timer_offset_ns: u64,
+ }
+ 
 
 -- 
 2.56.1
