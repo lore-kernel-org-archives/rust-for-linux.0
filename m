@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493925;
-	b=3OThvimpvHt96Z3Xx0H6YIXcV4xyl2QK3Fzq9MoiNpgUPI6o4N29ehuuAkpJnGxd3/9r
-	 mgx1qT7R36B1QRRfANTCeo5uq5jxx+cfhQcUVZOZq8CjJsS5pGKtFablEqvvNzlGOgtRQ
-	 V8orYo4FxBrSjDHt8ltdXgj6gsXGU6ymdyEDfUvnIA7SPtSgduYbTyHdvDgNtx6Dapy5U
-	 rK1LWZhexRTjdHggSvqA1N9Wa+wqkXwwc9sLI7W1uF89bEs0aEtN1XmLJ1FnXHruRMQ7f
-	 Ssbs2CuZQZHIKx/8dvCfy2oR/1MBgRedQR/wjBqPbNgHN8XyV+LZuU1rcgMwAlZPi/w==
+	t=1797493935;
+	b=e6yKS2vwBlOu5k/J4Gn44Tn/7WnYSbDDE2jMBpyw7wH3BqClJ+7OZt9J651e3fKf/FWO
+	 u6FdgaL6ZxbHduR2m1FYKVNu1IpnPj1FaC8AbV30b6dtDKJuWKpfX6JGzNErgye5XfeZP
+	 7GE1OwoqLkwgbbCHtJJ/RGoPJOOv7LQ0Ygkn9hNr8jayOOQpNPNDHmY2a9Bb3XSwLCr2G
+	 bbFoC61jKWVFKZM88vQL0dYoNQYmo1bQo7LfqGhsESZCBCzWnNLIbmmbJCVlR1yseyCFs
+	 fI4TXAZUJzGimjR09MIknJizscsy8tx6Dt0g0bvA9aRmo5U+J89eiAUPnl0eusuqkpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493935;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
-	bh=QQc2uJog29kxlaEmqxHHSxMtTdu0m5+eFYPmxE4booQ=;
-	b=YYCpwbNgyA+Bx4dCeWqa8ueystOxAhTsx8IKBy5RWJ0r6oLFld1vDPKBV0ApqXIycqdN
-	 aTTLuNOvwXEo31Yg1yn5DRw4RjKGOki8TqHsAm5pXyLtfmnwZGgjpYrqiodsVguVUCJbO
-	 kzmhMQy/36983FogkI2j68AnE9pYEkCgnHCP8q4g1jWhYOAMHQKse5i/PXXwShPWKOo65
-	 fdxd6s5Q+vd5Nnie8zqi5vH5MmcS2WHMUQslb3ijjSnYPeCxSqsP/YNvJxt2mqkZGelBk
-	 6u2h26C8meB3RqN6/v0ZLY7ceJLM52ljU5Pnfrz5/hsan+5cTBK1qSM+Lr2y3Xd9/Qg==
+	bh=Ke6PwZKPriGKTAc56qkNZdpzZ3OB2WZE0AhOlodI+d4=;
+	b=HvdOpCxUQ9pprpS/TJ/iUUPiXWgk84mEWboAMhkYpjqbHVHXUkcOZLHMkn50eE9whY8+
+	 fkykKrYrQg+5qiPiQ9Ukhck6QqMYq8plFQtWWmxfqugYsYJb2MuUDBXr115Rqst/n1C4C
+	 OC2DnoSm3t+/VE4PvIVCl7grIcUt5Dl6QT/DcRCEXUoAC+wPpE8Nj9+LV4H6VdigieiWt
+	 GE092ufiM0hxn7TGBrqI2HVDzuySBpvR9kBOIKlXN/4wfpHbGyF/j5WL0qS1Fb7kdq5ev
+	 N4SUoSQaAF9HB50SNrUqCpID2tCqHS4ftWHG7q7CvSCNLPL4G+D8HklbngWQylEBCaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QViNgqXz;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kSq4ULzo;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D34606A32C
-	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 07:52:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D34606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FF71606A31D
+	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 07:52:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FF71606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QViNgqXz
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f0c6476ba5so328716b3a.2
-        for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 23:52:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kSq4ULzo
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8dfe501002eso308431b3a.0
+        for <rust-for-linux@vger.kernel.org>; Wed, 16 Dec 2026 23:52:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797493924; x=1798098724; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797493934; x=1798098734; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=QQc2uJog29kxlaEmqxHHSxMtTdu0m5+eFYPmxE4booQ=;
-        b=QViNgqXz19Dhd5BVwVC/TP8au7CyjIsCGb0yUdvAamv5WRkMq9ISAb5Ehj7ye5OU7B
-         A+bHmmrY/viioUQs6uHrKL8XIJkNPuPY9Zq0Q8PRm6VvRkfy8mGnsoiQ3Orh54tiXT4d
-         jBklNxpCf/UEKU3E6w8vdn7+m3L20knNxM6sIF94e1dUhS6z67jrNsyAkkU7KLYa9uGr
-         VQ8/igbW19BeNXnElcePmXM0apTF4mCiSpCDzCxmY9rVfkbmnH8pJp7cpvCZJropbB+M
-         4igqIGMFZEcqOtCmJV9PXDen30GShTgFuLXMMWhymfV0hMrUVZVMz+6gq65vlVuqFJOu
-         g1tw==
+        bh=Ke6PwZKPriGKTAc56qkNZdpzZ3OB2WZE0AhOlodI+d4=;
+        b=kSq4ULzoMQIltAmOa4kM2HuWWPqQUexNC1SyjjKZX9CKP9O3jam9pd9Hm+WXb1pt7p
+         nQBtigdqGAdDbA7fTKw/OJEd/O2tzUSiAom6ERj/i/vHfsYnOmX87arP5ZEtcsWEJz83
+         Y2nwxiOBTeeGtXKGPWLCQVqJK7gwaQ5Nk0VF0buSI+yn5Pj+lGmSr8hRpZksKZ7DAGiB
+         D70yDs07BJ99IxYqfXBPqNZ4SHj4kjmICULWX10ylnbDNzFyBqSjMoY+Q27SNq40dwI4
+         xTalxOGLaORStVxzg5/48kxbJxb0taVFecuyVjigF3lHJ2MfYX9TreOz6PCSxssEj/t6
+         LXng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797493924; x=1798098724;
+        d=1e100.net; s=20260707; t=1797493934; x=1798098734;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QQc2uJog29kxlaEmqxHHSxMtTdu0m5+eFYPmxE4booQ=;
-        b=PTmG4WNWFPiFp9T2ut/ePDHA/3xFceqETSDUaHnuQl7L1KOc7/7qGDfy2DplBlCKdQ
-         tDI7NVszN6jdP8KQ1PzUp1dOBZConJtTW3ujzPzzIDnq2AbEAie2rEpd74AQl9WqW8Ez
-         +gI8r3vMhFObpNLlvXannpxCEdmoNLb99xPUOj18z60VE1seTURsb2M0Czsf60Xa3erF
-         KUp8grijuVVNXtgD2/Fct0pz9tP8jAGUZmonH78qef8qjKZBS/1ksM1ANJ5A7JtKN6fC
-         L/qTzn42yLx/FB742SfdHdpsPoMf6ptMyZn//28KrkjhZRVopmZyTth7DUgGrltS22wm
-         skAg==
-X-Forwarded-Encrypted: i=1; AL+hErEySTVSmSgmSrv07OJ2CSRV/3NhUZcFWQ7QZAjmfSnyhrcyS8d7e4eAYL/Vfsx4rsCMtG7S4hdcJ/a80WHAMw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFz5r1AAo/d1DXos+nYUbfFuYArkwQsftPI77b9Q4hpdLvMFcju
-	sd5fiU3oDxghCPdL6Oy7jpd8LyFUs/hy5MLKvLifCChc805tnpW5m3/n
-X-Gm-Gg: AZFdTZfda1NVww4HZDenw86vEl+OhwlYa4nCJ+/xggCY71K5OBXKEEo7WWez5IQJu+c
-	3fQF0SknG+nQUVoXiz/7BefYfrxj+IsUj9LzGz8vxlEkDnnvyx1yEEHj0nANtR7Fd90vz+Y5pSs
-	TRg5P1JFKUiDGNbRvQBuUk5X9cWVzydxl7JKjUCSoTLw1sVwA4+r07NowiwGMovGgWO0O+YsvkK
-	ZT/YF6S9Xsma+XXzkh1sSR4fMUt6OPgSd670jQcglFlaHTNw2X+2bNiiKBtV/bu4+rj8Bg8NW5M
-	QV8c2bAP4kvCMNeRj8sZ7EWI/VGcmbS544K7lubsxJ8xpsvUi0y0of7xFeoT6EsKKBiN+LtYmis
-	xA6Eknm3MWi+OrfhHGaDotP0ohu+WnReDEfox+GPL7C9X2kAouMhaz14f7nOxQAs2iNCXZj2Ax4
-	MW78/pzRdLnFiBZS6yVFiBeVNCfSHPFhK8PCBuRWfAMJ2DN7eFAQJXSj45c3rjezMbziydBpOO/
-	OvYOUSebY+J29yT6MeizFMSqZTjna4BSUCX1KM2KmBR2RwPBsWzk/6WeH+TxumklXNcuQAcqpPz
-	xHk8GJ6rD8S9Ufh9BqtPwDUoqMnSye5N4Vc85gpMfs7ooByMpx4BRJ/VWDeNQRoqUR1H/u9GIZz
-	FMAtTFc1TtyBSRuQm/pb0z/mwoUmR1s9oZEVYJYbS5dWHb5I=
-X-Received: by 2002:a05:6a00:2347:b0:8e2:b392:2e49 with SMTP id d2e1a72fcca58-8f210f2197dmr832685b3a.20.1797493923702;
-        Wed, 16 Dec 2026 23:52:03 -0800 (PST)
+        bh=Ke6PwZKPriGKTAc56qkNZdpzZ3OB2WZE0AhOlodI+d4=;
+        b=U14MPMedr/P0P0A4RDWWqcZxS+lCumIUBp4IwKT9194W+ljK6gkpmZHxz6+Qa09KFV
+         m03OIxpTMHVUyJEie4zPfTUiD8mdy4wnEGa9DSOelS4n0zcPIjznnjE3mBwskgFOJgDF
+         NosyrKCZf+dKTGI/P8As95YT8FOarQG3lkL7awjSE0/wv7lWLTeO7NC7X5usS2fj+Ivp
+         /nwXIpOTlyrfiOLMvnUZetp0KBBE4lyPMCrzJ7LAIl5d/lDU00WVUoWIMJ07KzOhEq3d
+         pMYYMYfYPp6B8t+sNC4xtczTTYX1t0ZkfIhQebBbDlstEb3aftG2qqNTs3k3aePpmUia
+         VKOQ==
+X-Forwarded-Encrypted: i=1; AL+hErHaH4dpWP8iwOB3rAXSBbbKxZZkv1OXK7vdMDVLjedR4md+yEwcJG9VDldhmNrOG9Gi7ak1xTmWcrqpRSEBKA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHM7jPcdULFpMwkHbc7xD2DYbYsD7FM85S/mMtZ3yFvD11RBg07
+	U3+x7W82fZQOOP8FuXwTQ0lSPb1bl2IAXvv0cxT3PntkGOpMIukyuWJA
+X-Gm-Gg: AZFdTZcmKxvTSNmpTVGNv3e1x3e0o992/qfxbVAPHPyXYtbIrBqox41F1AWoujTmROy
+	0LV0IOzrZuQI6HLJnvwRPldi+n0serDh2MbnED9L/6ndXmBZjPjAFAAFwhFWEfU2clg4r0YxVVV
+	5vAcScUxflbzN3qEOj3AUoEBBNKkrn6j0Veg/fmohdDSk7ODdXsTmYJr0emoAfduaTrnWRgOCEk
+	QnuLgoWjsAQso+hRAjfgp7eunjyxzE0GnZ5lSSvHnEPva8n/9xmzOSbtaVGV+lsPiycZRCY+YHJ
+	5LcMhwhuH78jeU855f/jXsIYAV02/8QM43wb+Sv6X0ugqPywGh9ERAecWIWhJDViUHzI0AHq8P5
+	EWcKJvHNnx2sM7n7IK4izkNDpxTN2Aby6TWJmhDONmrsiiFb1BbftK0sLFljfefknQWFRZzI2sO
+	klBS36Ue1/1tRepX87/COIYvYiK7ZDtqpZl5BWLK3dfd7hdlWMg/OKwrnpAK8Mw4YYVfht7aAu5
+	E67H7tv1xfP86ZGu64pb8Hm3+VDLxH6jiLYnKa/yOQVcj8VvzzwQjWQC4Yefj1j+UT21420Mbzf
+	OVojiEEky8Y7qA+l851YQOhu3xW/Rod+EnM2UbQR44bW7z4weMk1iEzwJQFJBjnxxv6hhytSMmg
+	WHueXBkmm5yuHH2Ckl+XLHFBqEy5Ez2jblEpPKMnTz2uXGE4=
+X-Received: by 2002:a05:6a00:2342:b0:8e7:3a0:a7ff with SMTP id d2e1a72fcca58-8f2120c5c31mr817017b3a.35.1797493933524;
+        Wed, 16 Dec 2026 23:52:13 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a59d407sm7380947b3a.46.2026.12.16.23.51.55
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a59d407sm7380947b3a.46.2026.12.16.23.52.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:52:03 -0800 (PST)
+        Wed, 16 Dec 2026 23:52:13 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
 To: Danilo Krummrich <dakr@kernel.org>,
 	Alice Ryhl <aliceryhl@google.com>,
@@ -103,9 +103,9 @@ To: Danilo Krummrich <dakr@kernel.org>,
 Cc: dri-devel@lists.freedesktop.org,
 	rust-for-linux@vger.kernel.org,
 	driver-core@lists.linux.dev
-Subject: [PATCH 1/3] drm/tyr: declare unlimited DMA max segment size
-Date: Thu, 17 Dec 2026 15:51:27 +0800
-Message-ID: <20261217-batch4-work-v1-1-03b589fbc5e2@gmail.com>
+Subject: [PATCH 2/3] rust: scatterlist: add DMA ownership synchronization
+Date: Thu, 17 Dec 2026 15:51:28 +0800
+Message-ID: <20261217-batch4-work-v1-2-03b589fbc5e2@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217-batch4-work-v1-0-03b589fbc5e2@gmail.com>
 References: <20261217-batch4-work-v1-0-03b589fbc5e2@gmail.com>
@@ -122,36 +122,86 @@ Content-Type: text/plain; charset="utf-8"
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-Tyr maps shmem scatter-gather tables into GPU virtual address spaces and
-has no hardware restriction on the size of a DMA segment. Set the maximum
-segment size to u32::MAX during probe, before any DMA allocation or
-mapping, as Panthor does.
+Add unsafe wrappers for dma_sync_sgtable_for_cpu() and
+dma_sync_sgtable_for_device(). A borrowed SGTable does not retain the
+mapping device or direction, so callers must establish the mapping and
+ownership requirements.
 
-This avoids imposing the default 64 KiB segment limit on the driver's
-scatter-gather tables and permits contiguous pages to be represented by
-larger segments.
+Use the DMA API through C helpers so that configuration handling and DMA
+debugging remain in the common DMA implementation.
 
 Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
- drivers/gpu/drm/tyr/driver.rs | 5 +++++
- 1 file changed, 5 insertions(+)
+ rust/helpers/dma.c         | 14 ++++++++++++++
+ rust/kernel/scatterlist.rs | 33 +++++++++++++++++++++++++++++++++
+ 2 files changed, 47 insertions(+)
 
-diff --git a/drivers/gpu/drm/tyr/driver.rs b/drivers/gpu/drm/tyr/driver.rs
-index c2b99d67369f..65bcd3aa296f 100644
---- a/drivers/gpu/drm/tyr/driver.rs
-+++ b/drivers/gpu/drm/tyr/driver.rs
-@@ -143,6 +143,11 @@ fn probe<'bound>(
-             let pa_bits = MMU_FEATURES::from_raw(gpu_info.mmu_features)
-                 .pa_bits()
-                 .get();
+diff --git a/rust/helpers/dma.c b/rust/helpers/dma.c
+index ff8f24dae9df..a574fa6fd6a8 100644
+--- a/rust/helpers/dma.c
++++ b/rust/helpers/dma.c
+@@ -54,3 +54,17 @@ __rust_helper unsigned int rust_helper_dma_get_max_seg_size(struct device *dev)
+ {
+ 	return dma_get_max_seg_size(dev);
+ }
 +
-+            // SAFETY: No concurrent DMA allocations or mappings can be made because
-+            // the device is still being probed and is not used by other threads yet.
-+            unsafe { pdev.dma_set_max_seg_size(u32::MAX) };
++__rust_helper void rust_helper_dma_sync_sgtable_for_cpu(struct device *dev,
++							struct sg_table *sgt,
++							enum dma_data_direction dir)
++{
++	dma_sync_sgtable_for_cpu(dev, sgt, dir);
++}
 +
-             // SAFETY: No concurrent DMA allocations or mappings can be made because
-             // the device is still being probed and therefore isn't being used by
-             // other threads of execution.
++__rust_helper void rust_helper_dma_sync_sgtable_for_device(struct device *dev,
++							   struct sg_table *sgt,
++							   enum dma_data_direction dir)
++{
++	dma_sync_sgtable_for_device(dev, sgt, dir);
++}
+diff --git a/rust/kernel/scatterlist.rs b/rust/kernel/scatterlist.rs
+index 3a5250f85000..a95ebc75640c 100644
+--- a/rust/kernel/scatterlist.rs
++++ b/rust/kernel/scatterlist.rs
+@@ -152,6 +152,39 @@ fn as_raw(&self) -> *mut bindings::sg_table {
+         self.inner.0.get()
+     }
+ 
++    /// Synchronizes the DMA-mapped buffer for CPU access.
++    ///
++    /// Before the device accesses the buffer again, call [`Self::sync_for_device`].
++    ///
++    /// # Safety
++    ///
++    /// The table must have a live DMA mapping for `dev`, with the same direction `dir`.
++    /// `dir` must not be [`dma::DataDirection::None`].
++    /// The device must have finished accessing the buffer, and the caller must ensure that
++    /// neither the device nor other CPU users access it during the ownership transfer.
++    pub unsafe fn sync_for_cpu(&self, dev: &Device<Bound>, dir: dma::DataDirection) {
++        // SAFETY: The caller guarantees that the mapping, device, direction and access
++        // ownership satisfy the requirements of `dma_sync_sgtable_for_cpu()`.
++        unsafe { bindings::dma_sync_sgtable_for_cpu(dev.as_raw(), self.as_raw(), dir.into()) };
++    }
++
++    /// Synchronizes the DMA-mapped buffer for device access.
++    ///
++    /// Call this after CPU access and before the device accesses the buffer. Before accessing
++    /// the buffer from the CPU again, call [`Self::sync_for_cpu`] or unmap it.
++    ///
++    /// # Safety
++    ///
++    /// The table must have a live DMA mapping for `dev`, with the same direction `dir`.
++    /// `dir` must not be [`dma::DataDirection::None`].
++    /// All CPU accesses to the buffer must have finished, and the caller must ensure that
++    /// neither the device nor other CPU users access it during the ownership transfer.
++    pub unsafe fn sync_for_device(&self, dev: &Device<Bound>, dir: dma::DataDirection) {
++        // SAFETY: The caller guarantees that the mapping, device, direction and access
++        // ownership satisfy the requirements of `dma_sync_sgtable_for_device()`.
++        unsafe { bindings::dma_sync_sgtable_for_device(dev.as_raw(), self.as_raw(), dir.into()) };
++    }
++
+     /// Returns an [`SGTableIter`] bound to the lifetime of `self`.
+     pub fn iter(&self) -> SGTableIter<'_> {
+         // SAFETY: `self.as_raw()` is a valid pointer to a `struct sg_table`.
 
 -- 
 2.43.0
