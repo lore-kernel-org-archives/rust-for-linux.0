@@ -1,123 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497081;
-	b=VdtRYCjtvcdx/juJ7mFLqbKluhXOCaSQs+PGUirRDyHG5u5jlIO77ZsaIOrvzwMqxLj1
-	 kJKf3QjQn4RQgqCPYKQHFX6dB+4ZZPqedGzUnuPBfM4PoYKj1S/t+aYHe8YPoR6BSTAZs
-	 aqfogQLilPjCwtxNexJwPfTb6AAk1eYBxdV477b499ieCQ3cUuouCPL7yIZRYr8Y7W/Vc
-	 enWvHIeYjL1VnOxaEUHgVbpZusUrqDKCTYqccX+NikcUXD8Kqki443bH/5aajwaQAG8rh
-	 AQk+enZWFkRhX5+t2PC6zAxpy0qiVUKL0h6J+EYn0UNRXOj+ppmaKbJBdFESJ9juvWQ==
+	t=1797499919;
+	b=3YbefLjEONJ7d/AIgSKE5zdz1uCLipOVMZYWtxKtuVp+YD3pNeRmSlV8RYLN2felluF5
+	 M2kl1oGYw6P/uolJiLphVjM9eoy2mQkH6sLlRRWgenrvcdc6DihFTJmfE9z1qZdfay7Vo
+	 e0845N4zF5GT/e1rvn/1EHBmUT0BqA0MTxjRylVSCK/kyMEl6k/Eky0ReZGcNsQTT81gU
+	 CqWqCzDOo9jnw4/AnlUiyTot4EUDa8b7i4TIGXoEuCuv239KXz2nTIUMeol8pN8FwObOE
+	 Y281f9qvqYoQX65R7RoZenNGD5GeAqypi5WMJ0RzdWKjfSZ5UzgCSIJWJ4GYvc5cyGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497081;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP;
-	bh=mmZwX+bSPx2yMzfwUrZ6cRkVfYpf/c0OsmwlbeeSE78=;
-	b=moYn44ZW7Q3HFHvdedVM1vLFxNV/pjTTsSjQWWZTZtSHnRGDMcFit+NtL9/OJj7/1fMg
-	 rkYrfjQkKGR1L6DPxElzKznyPow37Tgd6cxmcXkb3njL5GmIDoDmAmVrwX4dlCoTUAxsC
-	 Dy6g0ngHUe+wqqLadwiBjr5FTOSg6S6fJHDiFI3Lru2IyyoDmSumXfy80AEk80xJizecG
-	 yBPXhYuUWKwINGKLH8l7+vc+LusInhq416eY2+QJpqTIad3Oa+KdZ9i/z9zgQ8FTPZ1va
-	 zsruM175EfpVWxtEXMb6e5ZvQz8nRwzrG9Tr8vtn5OkwL5HgHRoevh+7Rst1Vnzvalw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499919;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
+	bh=ULyLu6D0FFzhJY5LFBbO+AkBW6ESmANGwz1NE8W8qXk=;
+	b=gPAvo81WhxtyN92wiIRzQSpwfCqJnXznRzsyShEsuQ853yCcrkWHlzenKjexVrVOiYCA
+	 Ds8UG4uijmLYwWsDVtyHAOgYwTWfeuZNG9joEWTeZZES4kHlpfovx3ytQewZDtLc5i7aJ
+	 chy4sazjZZfodvqGqQIV5R5hDJm0JHzJnaA2jwQDVQR2BzCWxyo2scCKJ6qyts1J0jfLP
+	 YwJb/YoiAtFiZyGO1Md0mxBIWWnZ1DGd/L5uxVC0ZS6KIR0fvwAUgW13H7/EizePbtKEs
+	 4nPbkjMD1IdkEYf7dnVsdQ42Uip83U22x0RPFHuF9uIPXisVLPTh2gWTb7CzruCYh9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=XEeXQ2vI;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="s/8J/Fhl";
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFEE606A691
-	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 08:44:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CFEE606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45CF6606A329
+	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 09:31:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45CF6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=XEeXQ2vI
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 06D1B240106
-	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 09:44:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1797497074;
-	bh=mmZwX+bSPx2yMzfwUrZ6cRkVfYpf/c0OsmwlbeeSE78=;
-	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP:From;
-	b=XEeXQ2vI+RNqZAiVDATVeILr8ftCek3zNDjhtmyzf6EZUPDik5y7PL5FX/wel34H5
-	 ycHJMEzdldOmoKdwQAJEclY0QuYza16p8wSBQX1N1K6waxsH5aEIoWotYKar1M6hcg
-	 hI2f2tjkueqIKN6b0ysPfZxgRmxNkhMPJSdiVYkzuFGhsRd7IYVBIh83p+D8KqAztc
-	 7phv1l+m33UXC3fYoCOqa8eQd3NIT3RpfsIZ4n2iYTOaU543+tX7Q9MOtnwCDSP3A5
-	 LxWnYQYQQLnxiPPM7BIziSRHhKF/L9KHYZ+unuNE7bgcMDkUL7VF4LQ9yWKeRcuI4g
-	 N+bkYcQmZl9uw==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jqkqK4pfsz9rxL;
-	Thu, 17 Dec 2026 09:44:29 +0100 (CET)
-Message-ID: <30618f5ecb404a25c7aacd7843561d653667145a.camel@posteo.de>
-Subject: Re: [PATCH] rust: doc: fix incorrect rustdoc indentation
-From: Markus Probst <markus.probst@posteo.de>
-To: Gary Guo <gary@garyguo.net>, Igor Korotin <igor.korotin@linux.dev>, 
- Danilo Krummrich	 <dakr@kernel.org>, Daniel Almeida
- <daniel.almeida@collabora.com>, Miguel Ojeda	 <ojeda@kernel.org>, Boqun
- Feng <boqun@kernel.org>, =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas
- Hindborg	 <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross	 <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot	 <acourbot@nvidia.com>, Onur =?ISO-8859-1?Q?=D6zkan?=
- <work@onurozkan.dev>,  Bjorn Helgaas <bhelgaas@google.com>, Krzysztof
- =?UTF-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Johan Hovold	 <johan@kernel.org>, Michal Wilczynski
- <m.wilczynski@samsung.com>
-Cc: rust-for-linux@vger.kernel.org, linux-pci@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-pwm@vger.kernel.org, 
-	linux-serial@vger.kernel.org, linux-usb@vger.kernel.org
-Date: Thu, 17 Dec 2026 08:44:32 +0000
-In-Reply-To: <20261216200806.1110049-1-gary@garyguo.net>
-References: <20261216200806.1110049-1-gary@garyguo.net>
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
- keydata=mQINBGiDvXgBEADAXUceKafpl46S35UmDh2wRvvx+UfZbcTjeQOlSwKP7YVJ4JOZrVs93
- qReNLkOWguIqPBxR9blQ4nyYrqSCV+MMw/3ifyXIm6Pw2YRUDg+WTEOjTixRCoWDgUj1nOsvJ9tVA
- m76Ww+/pAnepVRafMID0rqEfD9oGv1YrfpeFJhyE2zUw3SyyNLIKWD6QeLRhKQRbSnsXhGLFBXCqt
- 9k5JARhgQof9zvztcCVlT5KVvuyfC4H+HzeGmu9201BVyihJwKdcKPq+n/aY5FUVxNTgtI9f8wIbm
- fAjaoT1pjXSp+dszakA98fhONM98pOq723o/1ZGMZukyXFfsDGtA3BB79HoopHKujLGWAGskzClwT
- jRQxBqxh/U/lL1pc+0xPWikTNCmtziCOvv0KA0arDOMQlyFvImzX6oGVgE4ksKQYbMZ3Ikw6L1Rv1
- J+FvN0aNwOKgL2ztBRYscUGcQvA0Zo1fGCAn/BLEJvQYShWKeKqjyncVGoXFsz2AcuFKe1pwETSsN
- 6OZncjy32e4ktgs07cWBfx0v62b8md36jau+B6RVnnodaA8++oXl3FRwiEW8XfXWIjy4umIv93tb8
- 8ekYsfOfWkTSewZYXGoqe4RtK80ulMHb/dh2FZQIFyRdN4HOmB4FYO5sEYFr9YjHLmDkrUgNodJCX
- CeMe4BO4iaxUQARAQABtCdNYXJrdXMgUHJvYnN0IDxtYXJrdXMucHJvYnN0QHBvc3Rlby5kZT6JAl
- QEEwEIAD4CGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AWIQSCdBjE9KxY53IwxHM0dh/4561
- D0gUCaIZ9HQIZAQAKCRA0dh/4561D0pKmD/92zsCfbD+SrvBpNWtbit7J9wFBNr9qSFFm2n/65qen
- NNWKDrCzDsjRbALMHSO8nigMWzjofbVjj8Nf7SDcdapRjrMCnidS0DuW3pZBo6W0sZqV/fLx+AzgQ
- 7PAr6jtBbUoKW/GCGHLLtb6Hv+zjL17KGVO0DdQeoHEXMa48mJh8rS7VlUzVtpbxsWbb1wRZJTD88
- ALDOLTWGqMbCTFDKFfGcqBLdUT13vx706Q29wrDiogmQhLGYKc6fQzpHhCLNhHTl8ZVLuKVY3wTT+
- f9TzW1BDzFTAe3ZXsKhrzF+ud7vr6ff9p1Zl+Nujz94EDYHi/5Yrtp//+N/ZjDGDmqZOEA86/Gybu
- 6XE/v4S85ls0cAe37WTqsMCJjVRMP52r7Y1AuOONJDe3sIsDge++XFhwfGPbZwBnwd4gEVcdrKhnO
- ntuP9TvBMFWeTvtLqlWJUt7n8f/ELCcGoO5acai1iZ59GC81GLl2izObOLNjyv3G6hia/w50Mw9MU
- dAdZQ2MxM6k+x4L5XeysdcR/2AydVLtu2LGFOrKyEe0M9XmlE6OvziWXvVVwomvTN3LaNUmaINhr7
- pHTFwDiZCSWKnwnvD2+jA1trKq1xKUQY1uGW9XgSj98pKyixHWoeEpydr+alSTB43c3m0351/9rYT
- TTi4KSk73wtapPKtaoIR3rOFHLQXbWFya3VzLnByb2JzdEBwb3N0ZW8uZGWJAlEEEwEIADsWIQSCd
- BjE9KxY53IwxHM0dh/4561D0gUCaIO9eAIbAwULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgAAKCR
- A0dh/4561D0oHZEACEmk5Ng9+OXoVxJJ+c9slBI2lYxyBO84qkWjoJ/0GpwoHk1IpyL+i+kF1Bb7y
- Hx9Tiz8ENYX7xIPTZzS8hXs1ksuo76FQUyD6onA/69xZIrYZ0NSA5HUo62qzzMSZL7od5e12R6OPR
- lR0PIuc4ecOGCEq3BLRPfZSYrL54tiase8HubXsvb6EBQ8jPI8ZUlr96ZqFEwrQZF/3ihyV6LILLk
- geExgwlTzo5Wv3piOXPTITBuzuFhBJqEnT25q2j8OumGQ+ri8oVeAzx24g1kc11pwpR0sowfa5MvZ
- WrrBcaIL7uJfR/ig7FyGnTQ1nS3btf3p0v8A3fc4eUu/K2No3l2huJp3+LHhCmpmeykOhSB63Mj3s
- 3Q87LD0HE0HBkTEMwp+sD97ZRpO67H5shzJRanUaDTb/mREfzpJmRT1uuec0X2zItL7a6itgMJvYI
- KG29aJLX3fTzzVzFGPgzVZYEdhu4y53p0qEGrrC1JtKR6DRPE1hb/OdWOkjmJ75+PPLD9U5IuRd6y
- sHJWsEBR1F0wkMPkEofWsvMYJzWXx/rvTWO8N4D6HigTgBXAXNgbc3IHpHlkvKoBJptv6DRVRtIrz
- 0G0cfBY0Sm7he4N2IYDWWdGnPBZ3rlLSdj5EiBU2YWgIgtLrb8ZNJ3ZlhYluGnBJDGRqy2jC9s1jY
- 66sLA9rQZMHhJTzMyIDwweGlvMzJAcG9zdGVvLmV1PokCbQQTAQgAVxYhBIJ0GMT0rFjncjDEczR2
- H/jnrUPSBQJpa71VGxSAAAAAAAQADm1hbnUyLDIuNSsxLjExLDIsMgIbAwULCQgHAgIiAgYVCgkIC
- wIEFgIDAQIeBwIXgAAKCRA0dh/4561D0gKJD/9uOQKYlsDoQX65Gd0LiMT0C+5vXgr3VI0PHDOwcv
- 51fJ3A1vNyPZRFPGrz8+mDEXUQOF/INfnz5Tu1QHwf+iYcWcTGAN/FHgVR6ET6VBNU2hJaKhu+Ggo
- kjYyJTOvyX+3yNRUfSny0GjTjIPuPTErjqmHF+BtjXslpgwqnNMznf3lRIuUjRORupos6p3k1DndE
- 5vzUTmXSvMyXyOD2KhBl/kL76k0bHYyAQytZPag12pltrtFbA/r2phDGN2si8PooDT99bSTJjaM45
- MTAAHbHKJfvgfK41bNFD5mMtpWpL195XRtS0Nrxdg3PaYBxN5gtTG0RyZfpYRlkdEhm+jj/8RxuSG
- i/qdhRdbiI7K2IELWeQVHSNDi9JabR/UzlR4NSnhfAjRIVlRM+eFbUl8XwxwVrAkojF5IraH2qRvg
- VCmuFsHUW07FUlrDrzpjXsD73cKppoFGDCdDR0BHJepXbFLS9+AqkT+guRJlnCTg2p+TQtnbwPgKp
- Vj98JixovCl99zRYTsL2bRNU5+q8iET65VMJ1ydyNanvLd5vI/NqDkXhlXLsGmdaDTtu4R21PkToX
- dQNGrZ91M9nlIBKw8Y7c7xZ4098qX2b8JX/CxD+gC1r4C8vuA3GkhFLx+KlkON7LyiJPkrePp6Qky
- jfGillcaQOqFZ3WwVqyzG1BUfTow==
-Content-Type: multipart/signed; micalg="pgp-sha256";
-	protocol="application/pgp-signature"; boundary="=-L+ldKwRuvSakw/FtCXAZ"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s/8J/Fhl
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f53bb01f69so3411745ad.0
+        for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 01:31:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797499917; x=1798104717; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ULyLu6D0FFzhJY5LFBbO+AkBW6ESmANGwz1NE8W8qXk=;
+        b=s/8J/FhlAd/54enFDQlEXxqTSN2BS+q3ALOj+3qkC+RpW4wnhmkVDc0yk31ST/LaVG
+         ISjwtGkwL4+gA/npaOTjyIjlY0ZOZujrPD1pZZ2rWfxQQ3pgDGZmeg01rDgHAclUYV9K
+         rM9eDHyGZ8jtC3LwxoC2a8mbeJzl+2liGSBIKcBRfNjuASuYpIdYOXnq7iGg+Eie+ly3
+         K0dFSNVkZ3KF+mvrRNqj5EZ7v0vsIxaqQgZCLsX9uxhp9lYOFx4jHMcMmn36agQRo+4E
+         kdUlYqm5XBYWARKHgDVn0zYLwrl8P64H3ABgHdl+nGBwv5tlBdVkr2lCrHu1tEluaxzW
+         UdYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797499917; x=1798104717;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ULyLu6D0FFzhJY5LFBbO+AkBW6ESmANGwz1NE8W8qXk=;
+        b=d0XB8mMa5eDRjWzpJzKKGlXDpY1qzm18QR/qy+bfuZKmRL3WQshDxghUlHOV5RJT1J
+         MNgdAFI+DmKt9tqjATruxIqoF5xBuTJ2gxpDkGgRQN7y8/p9UoXGcggRMSOiGcePw2bC
+         xj255oYldmU7NpARYsjPWlkHDGXkwwzOVJwigfHb5mPYQrz9f9iGTPwkyiGWp4w/fE5t
+         IBqMwaLf8HIno/f/zfpKTjIWUWw2JgaNwEKqFqR5kSYjnKS9Bd93REeb0Hmi2hjDsVN4
+         ZYQpLuwRlsfinwL/f+IqQgLHu68p+dTJsbp+Jo9QpAuOqg1nJLF1P1II71E7/foQA1vH
+         sh0w==
+X-Forwarded-Encrypted: i=1; AL+hErEZnERipIEB+5sTP0eGIF4Ecq+OTsPXXJH8Ze7n8uEQwYItoprDHt73s7HgxE6TCjnUOwDNqwGBZjJmmm7MPg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGH/jhTRXrGYEe/7nd05iBXFTxgphVXcgvFvF4km77MkSC4gUN0
+	DDtB6DiX5+NfpL8AiyJoZvDGl009mMcYiZ05b87ah1JuOyGWLx3uvMui
+X-Gm-Gg: AZFdTZe72er0wFtuspyIIl7YG+MMuoo/UsuJgplyXkIUgo6ZZWUmjR++B0zenQ46SfY
+	EQtHf2ymftskzJLBegIIJWjkjL7iw8XOsQCZ/GKz9akkH/40H07BDSdqW5TE4jN5hYQZjG8O0sJ
+	O9VwGfFDKy0Pf8ayDpkf5NdBEfa62N6KKpYrJKwASru1t4adFkD4Dnv5CPhqRCoSuMFor0eN14z
+	XXjkslzI/dltY7HaCODOdG+u/obnsgMn1XPR9yHKzj4y0XaxlZxnR6m+KrDe6aCpFAmu4BXPmXe
+	MIQrcH7++MjudXLEZGdEyocQN2v6qG+cc3RmHnu0TTsF3rFQ8NxuYjCrLX6UiIa6oV0k32ngoAP
+	jVSSZsXTnMUNK/vnnNb7Z+MdVNVMpPxQJaA64gJM+loXyLBjeMa5XAftoL/zDgexegVoHWUnHME
+	nB5EJeKClrhlrGaO7MxjXaCtXFmBQRTIBlMHPuBOrXHxJ5d0H1F+2P3RuMuJR7tsarpp/UVBerV
+	cMEalL/L8lJ4BatantGVvSXh3oNj65VdB3sI7HR05juSrm5osoCeXR/Wm8ndplFPlElQ3Zda4Yy
+	hXFtLf0T1C+MkEmtgh5ae2UdkTm2siwR0aiBiHbee/9yyBNgF7H+oakaYheBYWLu7WO1+OU9tdF
+	5pPRJZwdI4JflvmOcC9zs7J1N9+URwbqYWuZeI3rdicMjjgk=
+X-Received: by 2002:a17:902:e889:b0:2f0:a8b5:431d with SMTP id d9443c01a7336-2f548a007d0mr13883035ad.21.1797499916843;
+        Thu, 17 Dec 2026 01:31:56 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5332fc90bsm31823015ad.21.2026.12.17.01.31.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 01:31:55 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Michal Wilczynski <m.wilczynski@samsung.com>,
+	=?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Drew Fustini <fustini@kernel.org>,
+	Guo Ren <guoren@kernel.org>,
+	Fu Wei <wefu@redhat.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	Elle Rhumsaa <elle@weathered-steel.dev>,
+	linux-riscv@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 0/2] pwm: th1520: fix polarity handling and waveform rounding
+Date: Thu, 17 Dec 2026 17:31:36 +0800
+Message-ID: <20261217-batch4-work-v2-0-41a94471a302@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -127,66 +105,46 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261217-batch4-work-8b0ed732ed2d
+X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
+Keep each started channel's latched polarity consistent between waveform
+rounding and register writes. Handle constant levels and disable without
+changing that polarity, and recognize retained configuration at probe.
+Choose a new channel's initial polarity from the rounded cycle counts.
 
---=-L+ldKwRuvSakw/FtCXAZ
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+The series applies to v7.4-rc5. Each intermediate commit was build-tested
+on x86_64 with COMPILE_TEST, LLVM=1 and CLIPPY=1 for rust/kernel.o and
+drivers/pwm/pwm_th1520.o. Source-derived host tests cover six-channel
+constant levels, disable and restart, nonaligned inverse waveforms,
+rebind state and 1,098,240 rounding inputs. Three negative controls detect
+regressions in polarity selection, disable writes and constant levels.
+The exported patch emails pass git am --whitespace=error on a clean base.
 
-On Wed, 2026-12-16 at 20:08 +0000, Gary Guo wrote:
-> Rustdoc strips shared common indentation from code blocks. These code
-> blocks have a "///```" instead of "/// ```", causing the common indentati=
-on
-> to be zero and thus the leading space of code block is not stripped. As a
-> result, the rendered docs have a spurious leading space. Fix it by adding
-> the missing space.
->=20
-> Signed-off-by: Gary Guo <gary@garyguo.net>
-> ---
-> I leave this as a single commit as they look like copy-pasted from a
-> single place, and trivial enough to be taken via rust tree or
-> driver-core tree. I can split this up if people prefer.
-> ---
->  rust/kernel/i2c.rs      | 4 ++--
->  rust/kernel/pci.rs      | 8 ++++----
->  rust/kernel/platform.rs | 4 ++--
->  rust/kernel/pwm.rs      | 4 ++--
->  rust/kernel/serdev.rs   | 4 ++--
->  rust/kernel/usb.rs      | 4 ++--
->  6 files changed, 14 insertions(+), 14 deletions(-)
+Changes in v2:
+- Honor the latched polarity during waveform rounding, including constant
+  levels, and report unavoidable offset rounding up.
+- Track logical enable state independently of the first-phase register.
+- Keep START out of disable updates and seed rebind state from retained
+  channel configuration.
+- Exclude full-duty and saturated counts from initial inverted selection.
 
-Reviewed-by: Markus Probst <markus.probst@posteo.de>
+v1: https://lore.kernel.org/all/20261217-batch4-work-v1-0-aace55174d80@gmail.com/
 
-Also, thanks to this patch I discovered the incorrect use of "# use" on
-the `serdev::Driver` example [1]. I will later send a patch to address
-that.
+---
+Shengqiang Zeng (2):
+      pwm: th1520: preserve latched polarity when rounding waveforms
+      pwm: th1520: choose polarity from rounded cycle counts
 
-Thanks
-- Markus Probst
+ drivers/pwm/pwm_th1520.rs | 114 +++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 92 insertions(+), 22 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261217-batch4-work-8b0ed732ed2d
 
-[1] https://rust.docs.kernel.org/kernel/serdev/trait.Driver.html
+Best regards,
+--  
+Shengqiang Zeng <poilandgginchi@gmail.com>
 
---=-L+ldKwRuvSakw/FtCXAZ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsjoOYbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPS9MsP/0SpqaUrKT0LtHfLMto0
-YMKASSnrov2v5fvFFZNIQTA+oWpE8gjxXjWMxXIk45Dv6KJwSN3gwKIycXgw3a73
-FdQqA6EKMbfDgzZhKEJ9I8UGWI3ZmIGmBM+JWStiUn4GnZqADTcMnG3j9nAcAFML
-JvkyTZndJW9WZB3/OG/ypYbL0puwcwBjeInpPPd9ISyUYS1s/GXh+jaO5cYELiz+
-V28d54RUiGMndKRudWmTK7n3bTgoX4yOkpvp8rnAH8cte6dv3pRVvkPUHXvq1E6G
-wQUrsjaOsiWnOVoFIerGR/1baVBbdCjc9EQAXI5pC4C/7zxazwpfUgzKYd+ezdns
-JrDQ2KKRcHdauIxDiqsvI1nmG0M2Qnl3/iUH41S0B24dc9HFP/0u1sj8NiW87KfR
-iYRuWh+xmawZ5gUoMaxf8HcbhyhqRs0DsMLleeUG8B3+tvZRODqMIBMCvol8WizK
-OzpK4a9T+lieKX/kXAKdHF0hRGO3DKkWi3jdUrAaV+MvafKVVdnTGZ2GSPRm/Wj6
-El9T9TkKPxsGqj8l/lHa95f11oiLfNo5fdkm7c3JtKTI5e2X1itoyly6LtCEfUKT
-+3XBIikHsR4kizeXzSGK9k14IPTKa1IM2KKpRFPxpDnaLnU+Yjor9aANmBDyNLRV
-qUl8HwLrGE9u6YOiVxliFv5x
-=1Ep1
------END PGP SIGNATURE-----
-
---=-L+ldKwRuvSakw/FtCXAZ--
