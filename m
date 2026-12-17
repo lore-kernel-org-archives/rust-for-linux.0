@@ -1,122 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533646;
-	b=BVEz7HVUVzZU/wyRxuA5tbmVub090uUxu0IQQ0/I+JItIOGglzpjjoJOzCNXv3K/Pbkn
-	 lQ2YUwOIuI4o+qBYLkiWaN2QIRi7sFeophc6JpGJ4we7qoPk//kNarPpjnsuo8LiBE/mw
-	 lSrRm5UM8H3cZ+g5dzp7aiv1r8cWjaEJgx3NgcpxWN5SrPjmShTGc8sIq5pmyLY5pd/L0
-	 T1v41frTVTcF5xca47nSTehVZr8QU8oDgB6JLR0hk+d2gfNzkE9MdiOQujAy5pUDm8M36
-	 qr1pSZPs3yMkRHQ02tALeGeprNKSbinFnENzXj4cvUALeLbgM8HTBDnJz3827Bv/3bA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533646;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=+mCMksT1HOgcQ67ivGKu83y/bQpCU8YSxAKFf9wOOrI=;
-	b=noXlZWiIXaMf6db7YfIYOMtJ2yP7dT0PFfJpgeMPLzY4yGVU/Q8KHRilq+SPa4460F3f
-	 zvNMS4FyHuPtlBxubY3Yj/PWOc8E1NldSwR6cMAanr4jnBmBmBUgbprq+qMZ2DO196Gdv
-	 zngQL55qJoSyU4Y/nSYoI2sCXQVd3R9/yGEDFr4cLdYSjFN+pdhLVIzIDBE/DAZGtpYXZ
-	 0mEymy++zDl/WArFF6lW+58vhQPL7X1gONE/G4OYZNNZsiKzmjJqu84SgXO24xugbqZlg
-	 +a+l5/rcImzr6ovzBb6gTXFXTRdotI+bN7hEWQMI9k8XsIk5OArcin+wGzbivfv6lZg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=R6xseebU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.14
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010014.outbound.protection.outlook.com [52.101.85.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797533940;
+	b=zGy96QCf0rJSSo4V02+jOuYIWu1X5i2ri2nFgGwIZl5T/P/tgLMpdmSQiEI49EVf67iJ
+	 iPcASyZrrE4S+CctapGMhCj57J+CDklpPwcjtxPDAA7l6vlTxujteMTEeoh2K9Fm2HtiQ
+	 G1c6dtwKCpK5ErYSm04pOr8djpa8ES6dlcDqbYMkWF0EgQHAGS/pDqVtv/2O6VckQkk8w
+	 3j4tF870TkudMWk4Y4o9CrZoyAHJspS5Y754x5Z4dfiPgviTTYAxR95ETwPtfo6mjZJQP
+	 BtsNp1+xetWKTGXn3RYJUAuaJEUdtUovGmZ073/HXn9AluSCmj8ozQ5YR6/Yp6/cR6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533940;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=SpFBV2twe/B9dpauOgXPEC4ouYoklXCo5X3Fg5rDO6A=;
+	b=CjoGseJsi/GJCII7Sr7zJvQBcXnKFqZ4l5BIdW0tVmcDco7A4eqkhSVZ1U3Sm3fFwsm0
+	 JiZB/8e/TGr7KDWKKAOi6rsChPgojpcA8J8OKwfAhGotYTu5+gvcxDofh6BmKzE0ENwjv
+	 ZSJJJbBYDLPUO8CkqNVq0ARuCzToYncyqyzYTtL4KJEd6lfA4oiLqY2oFQ1+nvgHx9nFi
+	 2KEzTvV1n8EVnqxDMBDU95+HNRrgaH7gyghbLJQM2qel6/KR30kxkKJyhPVkgqmIRwSvi
+	 1o32LDn7q4xMvhK/eD55ClLYFdX2QcgEAMz8fBJHazo41JrXe5nky4Gvsm06EZGYHeA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eohYoPgd;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF95606A331;
-	Thu, 17 Dec 2026 18:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BF95606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7546606A6A1
+	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 18:58:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7546606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=R6xseebU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f4l7IXPK6C2DgPJ1avqcDl04fBLBTtgm/7b18JHmIvqArnFUeKngPCEjpIdi31ILbm4RVKSnkT2z5cNR61/xdx1ZF/0KhltywCE6uLmGDgyToBf8haiOUGwSv+Kwqn6/HrxJUC8fy5ao6FCNPwtISe+ZYZXOQcZo6hi9buNPjwYCzXZrkbD3NzgWFWaY1QvUiJh1slRFeOBvydyRhPTldGARmkLVr9Uz0ZgyXQ7XVnu+x2eDV3rvAb0IGuxasbXHNfklUt5xsESnhqkDe4P3dxQjoMP2hvVVchbDcHP8iuMeCcgO+iQsiJnkyF6QK+J7o6hXTEAjfO9KzjvFZZDl8w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+mCMksT1HOgcQ67ivGKu83y/bQpCU8YSxAKFf9wOOrI=;
- b=rx961NY/SxNcO8pNMK/R6OqEJxjshOxIApRP21crWNva2z0j3gsZmaaslmJxBVT4hdw38Yojk5q5dFUaMjKP84LklVRrzNN/YMvOjzS5nUP7rxphMjpK+c0GFqOjBLyre6h5m0S505HBNdsKevPzQdlr5t9GboEW9IKXrqg6+Kd5suAaytI1z0i7Tm8KWF/dDFBJDti6pe4n6AgFwsIrTTL8r4RBNpeWHXJoR13ArtFEBHnnE9xQ2IMYME41BlHCN9IqXL+lbbztlAEvmqdXurNcjiQDlmUdCKtw1EG6KoOQhkDojgJO0YxCJn1VBXnctvpSRCzg7EXjASs3af8xRw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+mCMksT1HOgcQ67ivGKu83y/bQpCU8YSxAKFf9wOOrI=;
- b=R6xseebUt2t7kqLxAS+xb8TsBVc32Lr6Pxb/MNQCvSsP6v5dkbbKwGzzUBgWbSK+MJQKPc9EmOqlH7Dj/LosP37y6I2/5R47EI8NVYu74JqctKk3HgKcx609CVacCLOf5O4xXBDmiUeNp72hB7NqWuycNKIgAe99DWZ3tO8pLVAVOusXDANTttCRXSCAdIS3trAebiidAuETH3WASHCHeoxpZtYD1xmqvPlTPht7ukdYBKMMpcurgPdASc6WkkeM4xZ1L5zuQthM7cvilcZuRcPQI7PoQd+Fq+km1TE3Dmqsu13xPI1G7VEyBLHy9hRvXf7fbdzpJbyGlG+IxyXuDQ==
-Received: from CH0PR03CA0391.namprd03.prod.outlook.com (2603:10b6:610:11b::10)
- by CH9PR12MB388294.namprd12.prod.outlook.com (2603:10b6:610:313::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 18:53:56 +0000
-Received: from CH2PEPF00016D4E.namprd02.prod.outlook.com
- (2603:10b6:610:11b:cafe::30) by CH0PR03CA0391.outlook.office365.com
- (2603:10b6:610:11b::10) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 18:53:55 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- CH2PEPF00016D4E.mail.protection.outlook.com (10.167.244.123) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:53:55 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 10:53:25 -0800
-Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 10:53:10 -0800
-From: Alok Kumar <alkumar@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
-	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v8 32/32] gpu: nova-core: mm: keep BAR1 self-test page tables alive
-Date: Fri, 18 Dec 2026 00:14:40 +0530
-Message-ID: <dfa13f7b6acc81ec2088c3beded4ee2ea9bd0536.1797530386.git.alkumar@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
-References: <cover.1797530386.git.alkumar@nvidia.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eohYoPgd
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so4245ad.1
+        for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 10:58:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797533939; x=1798138739; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SpFBV2twe/B9dpauOgXPEC4ouYoklXCo5X3Fg5rDO6A=;
+        b=eohYoPgdkK5NNAMXWwhoCTdLvu3eLXCHZTDmhvYt9oMEZIoaoWmyjN6VOcaSiF5f4e
+         zXtCLtF9nLaNXy9V8PkIGanO3sIgboIqqc39f9wKSQtwYhAbCbAhGxXFOVpyiBjSG5aD
+         viAIxV+xwDnLUXulJPq75BlpJ9hv64upsjkTeZ/tlPQZNdCIJi9X/L3PQtn+MSuAx/ha
+         Iz+hFDDRRpoyMQrGMhIm8bHTWlYyAGvEx8T+sAUungST5TKL5Em6F3IqcY76q9rTxS+0
+         XvjXG5R5vCHU/cACkW0wjzwS5ZZC2w/FntiXi/VouKgfyHzPx+wvTcQ04XYnRUxMnlSh
+         AkOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533939; x=1798138739;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SpFBV2twe/B9dpauOgXPEC4ouYoklXCo5X3Fg5rDO6A=;
+        b=2kDbmHHuRzRMKpC/iG9HQFM8NQEJdl/lxXpG+y1+UBWwvIQEZlCrs0CokVgmVWp5Nf
+         dZ2zLo3MkzskjB9nNdQPqleCe7zyaF4GdWfGm73vglAxOSiW0hgsc19xckfBJ2QYpdmo
+         PsaH1620DYNGn0xEqoDCnp2eaeTMUuPSdz7JufN4BIbseha6ysXtDLY/g6p/+7bPSyww
+         I+B46WoaESFhMT8dc4nUT+LnZW5IUfyGquw32Ghej8FQHEtl9vQ5YB+RKN2P3dJznKAK
+         0XlEtpxWfUG3kWPKxfzL1aUi3IA+UgtQTzN1mc8nbMOzF6hqsU0LTsruZCf0Eic6eV4O
+         vNdg==
+X-Forwarded-Encrypted: i=1; AL+hErEviTmc8mNAO02aMEDFXuo/x0+Ld4VrPbwsYhRhgx/z3TlVkKWuHP5G0VmngjFWZvZ5Qk+OmP/5xSD3qSCdcQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYUI7M9GJ5K8swxUvbQ1e4dIYEnccFcWz1Rj+BNX7IRRjsNbs2
+	deblDDKItQYjddkjIh88bzSbeiTBj65uxA8ZYNBj+6bJXJUDhDBxTqGmyW1WyXpWew==
+X-Gm-Gg: AZFdTZdOTEQd8Bl+JcqNLHbOxRMNYPKEF3UG9M7r8zL3iF7Uupwb87ICzwmjDIFPXLn
+	Uu304OEqKjNpWK3zCzmWSKP/BHdS81xs9aQhT1GWAJ+wx7sYDgrUaQWrb/FZW2zW++VeCJRA5XI
+	9DWaMOpglJ+UTad89c2IekaS8KAMZHkwing16DBFMtdBopkShimEBGjxJmmeXyUds/02BtnTWlN
+	JsTHfyF5SbF92/MNzlzv9RhhcLZcobMwx5JRr4SHkdDY6RzsvKW1rPV8WvN0aL1Os4JUsxgJ4wW
+	n7ZYFzR8jlz/wh7fdB2mu0521Hw7wuF8S0Kbe7ipVBwjQ2I0NvbkZuWtF+50jRETJVzPJcaOSp7
+	V1mX+H4CkibrPApp9gA9totvHMDiaPGccgPbRjYpMmwleSUbKKx/UPA2ihRn9r3DMftGeNB4ib/
+	GG53CbgCsGgoa8SACH0sLTDwwsKCos5Mp+UwTtGaRz181h1Jdt39U1KG2xR620aDHFq1hZtNb9A
+	ip1bEmF6xpCGaFlnq3wwZ7T5g1pgvDzzqKI36PcuYnbiej/SYslq+baFZvGyxf5d3Gtj8UVBobi
+	8GeN78xzULaM1SqkeUd9R2ILl4Mt55Dk3IXSWuiLd8uU5D9PAx6qjbHsSsFrlkcEE5JXXPzSSWS
+	/pvoeIaG8oXnKeXZjoTnIRIWoPDscabNZabuRUOWf7BnV2PVybXfjK9LggB5qDk3N7YEILgLP2D
+	4595i7nW4mQlOv08Hl0399HGFYhDKoTXGyAOlGmqFVX9f/88mhKI4ns9fopv9bh85U9+n2mYgzW
+	yBdIziXC1Gu0WhCOpz4QrM8r7Zx22vbrsDtBmgb
+X-Received: by 2002:a17:902:db0a:b0:2e6:1735:f645 with SMTP id d9443c01a7336-2f568b792cbmr81785ad.4.1797533938473;
+        Thu, 17 Dec 2026 10:58:58 -0800 (PST)
+Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d78dfsm17991028a91.5.2026.12.17.10.58.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:58:57 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:58:54 +0000
+From: Carlos Llamas <cmllamas@google.com>
+To: Shengqiang Zeng <poilandgginchi@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>,
+	Wedson Almeida Filho <wedsonaf@gmail.com>,
+	Matt Gilbride <mattgilbride@google.com>,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
+Message-ID: <ayQw7rksMt1TIcNl@google.com>
+References: <20261217-binder-batch3-2-functional-v1-20261212-v2-0-3508f53cb975@gmail.com>
+ <20261217-binder-batch3-2-functional-v1-20261212-v2-1-3508f53cb975@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -126,77 +118,35 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF00016D4E:EE_|CH9PR12MB388294:EE_
-X-MS-Office365-Filtering-Correlation-Id: 65ff14a5-9a05-446a-18a2-08df5c6f1a21
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|82310400026|23010399003|1800799024|36860700016|22082099003|18002099003|261021121427099003|10067099003|261102123227099003|261009223027099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261021123027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	NzO5jXcBhQXTtxKJHK4YjrLEHYgbnV3B5Z1in9ZH7jIc1Jwz2kTtQ45WOWDOyXa6o5N+CnCuwVaG3AT8sxlrDW+gzQdd2P/3VKGuqxgzZYPvd28EAo0ESddbtri2UDn6+lvfV2qhFKq4bBcmFWU1WrihezsTHJuXZVt6KeR97F2LEOo8cXuvriOPJvBtZmzKYWHligAIhv22xl7AJ1tNqOwQLJD+GQNtE5sn2iuubaNxaDBZ7h42DJLAyZL9YCYf56xsGGfoj0BYQZDEertcs4OX6K/aDqxXHR9NSDbL7WFhO2dE5iw8FrRGD23Rz7fuaE+x4qYjvMV39v8M/zuyBay83+N0dsSpoTwD6F2hiZ+tHt37avhGE4g7uRgO3Lp7T5v8so5QgbgJZU7vT2OjFfvAzSuv1MmQ+uMvvYGAJvr7Ki5tHkEbp99yWPFhwldI074eDk5eXfInRb3rdAXk1GbWxs5QyExm8cOFPGVYjGdBDYOV2WKt1RHsyCGkiq2m2KCO8J9t+Lq0Fq650Sm2UNqcrbZArGSuw/Rh1OBxuSgZjj9XCrY8HDxT9MFcK6Gzk7bhFIRuDQ9xXslb4M8TNBoO3i75kN3efPkF8LTpa5GmVMtxx1p7AaAZD9rnkcYHG8VGjZnEZYM1JDvrcopVMoho5MWS9TlUGUwxm37yb74R69mEhQj2nVjcwwkrEBfVIgy4aP26n6tikEs+L7CmJg==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(23010399003)(1800799024)(36860700016)(22082099003)(18002099003)(261021121427099003)(10067099003)(261102123227099003)(261009223027099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021123027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	sNhgWVSTFBwrTbKHu/jeMEfxaKrNN+vKOvFqahussw7Axam6XzmRXb3+mSxiKe7EazfZd7lMIMTy6Caf5NzxpYQ4zWtVRLPW+ZJDFVo2zXk6JjAclVvrW+q+lc0IoAVoRlarN2RR6bI0ujjrxtYyAdhSZEgUxbI3qU10GQij47kPkpf4gLdrXjn3rpTsuhT0plsLmmEV4BCWmFrQZ3UVPC+0qf9bhD42yM1Up44X9LtLZcP+ZopmZWFFLogw+Xl0BJXRiUfv6lR0x9KjwVdMZUPzvdt0ixWH6aFfQLJe555cMEwWLJim7Et3PKC0hLAslXe72t5vXTPvs6Le18emNEmxhD6nn9Psal/E9y0kj0HnEWZt89//IoXcIK4NemGCY+FurNdXFVAzgQypMOcMUAlJk/7Y+663/en26EOfWRXILtQl7QAqGLSzzvzrU89d
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:53:55.8320
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 65ff14a5-9a05-446a-18a2-08df5c6f1a21
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH2PEPF00016D4E.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR12MB388294
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-binder-batch3-2-functional-v1-20261212-v2-1-3508f53cb975@gmail.com>
 
-From: Zhi Wang <zhiw@nvidia.com>
+On Thu, Dec 17, 2026 at 10:20:13AM +0800, Shengqiang Zeng wrote:
+> Rust Binder registers its filesystem as "binder", but sets s_magic to
+> RUST_BINDERFS_SUPER_MAGIC (0x6c6f6f71). The UAPI magic for binderfs is
+> BINDERFS_SUPER_MAGIC (0x6c6f6f70), which the C implementation used.
+> Consequently, statfs() and fstatfs() return an unexpected f_type for a
+> Rust binderfs mount, so userspace checking BINDERFS_SUPER_MAGIC cannot
+> recognize it.
+> 
+> Use BINDERFS_SUPER_MAGIC for s_magic and remove the private definition.
+> The source already includes linux/magic.h.
+> 
+> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+> ---
 
-Tests 1-3 of the BAR1 self-test create a temporary Vmm on the live BAR1
-page directory. Dropping it releases its page-table pages while parent
-PDEs still point to those pages. Reusing a freed page for another leaf
-table can make disjoint BAR mappings alias: unmapping one vGPU then
-invalidates its sibling's mapping.
+I don't recall the reason for a separate RUST_BINDERFS_SUPER_MAGIC.
+However, you are right that it might be problematic w.r.t. the uapi
+header definition and I agree with your fix too.
 
-Use the supplied persistent BarUser's Vmm for Tests 1-3 so the installed
-page tables remain owned until GPU teardown. Test 4 already uses the
-supplied BarUser.
+I was trying to figure out if we would run into any issues by
+backporting this to stable branches where both the C and Rust versions
+of binderfs exist. However, upstream makes these two mutualy exclusive
+anyway so no problems that I can see.
 
-Fixes: d669686f8170 ("gpu: nova-core: mm: Add BAR1 memory management self-tests")
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Signed-off-by: Alok Kumar <alkumar@nvidia.com>
----
- drivers/gpu/nova-core/mm/bar_user.rs | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+LGTM,
 
-diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core/mm/bar_user.rs
-index f4d857ed5832..ac849442d950 100644
---- a/drivers/gpu/nova-core/mm/bar_user.rs
-+++ b/drivers/gpu/nova-core/mm/bar_user.rs
-@@ -374,8 +374,8 @@ pub(crate) fn run_self_test(
-     let test_vram = VramAddress::from_raw(test_vram_offset);
-     let test_pfn = Pfn::from(test_vram);
- 
--    // Create a VMM of size 64K to track virtual memory mappings.
--    let mut vmm = Vmm::new(pdb_addr, chipset.mmu_version(), SZ_64K.into_safe_cast())?;
-+    // Page tables installed in the live BAR1 PDB must keep their owner until GPU teardown.
-+    let mut vmm = bar_user.vmm.lock();
- 
-     // Create a test mapping.
-     let mapped = vmm.map_pages(mm, &[test_pfn], None, true)?;
-@@ -538,7 +538,7 @@ pub(crate) fn run_self_test(
-         test3_passed = false;
-     }
- 
--    // Release Tests 1-3's Vmm before Test 4 uses the GPU's BarUser on the same PDB.
-+    // Release the lock before `BarUser::map()` acquires it again.
-     drop(vmm);
- 
-     // Test 4: Exercise `BarUser::map()` end-to-end.
+Acked-by: Carlos Llamas <cmllamas@google.com>
