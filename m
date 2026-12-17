@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500024;
-	b=CVwRMl+d2shHN/29+uc/eyyFXmHjZmkBfoCgRCS81LT1OK+ynWEtPH0ewdzPTB5e21/I
-	 wJC9iiylfzd+YVM50vASl5wtYl8kd+DhI2IAS7k9bjVxpwXIjT61GZw1yYRT4nUw12hXX
-	 wkeszYvKfi9Ee9lXyZzXp7vu02lB0v4uqoP6C0Cwd2DvKrFC81yQ0sZc41HvlsfuFKV+C
-	 MZ2VflPvP+mHNAhfOg4tx9/ZpuRLYy6NEvdlAWXLJRLvXg2UWsgalSl/HAllBaeN9LlOu
-	 uZyg//mju1RlsVUcxA0k5UR9LSI47bnL4etH1WIsCvaG0ocipLEs2WTFi/Z1GhjHViA==
+	t=1797500034;
+	b=J36pF1SjQI3qZW3YnWk51RJdv5NTcVuo/vOMe8lK75WUD+0+le5lfPMP48bvRBvL9rOb
+	 A8QjfsxdYcsFYribvKGBF6uB+x+l9XbkzU/yRaIvrgeftYYFtQr8jEw6BoD6j6WvwQ5ls
+	 eIk+/CyeKquaYXeJ3soX1vwW6pcXaCO58v+EQEBa8q8timUFXn/x5qt/12nCyevlbcewg
+	 wLD404JMpx0nWkspPLdQxBVfFcn6jhRRE2WAUbtGq4gjaXWQ98jYh66YiR5/uoB3sQi7w
+	 bHHMMm5RaOYsgSWkJ7TVu3NMmrdBErHZD3sfT8Ir19O2NtJKFi+iQE71tqXCqqwvHdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500034;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
-	bh=kPYTKdW/X+HcarbrMz6XFhz8+Yl9lcL7HlORceV91fQ=;
-	b=Pdep9mBC8z8hiKOa1N0SzlV4Bsz4xufQrX3raRyq2K4uGauJrHsm0A+ANL5PFO54HHxz
-	 hLAcaa+SDbLId6gW7F7wZ3WellF1ltXNXH1+5jz2eSX8Xh+nD1p97iDpup1OYNuNSYbaa
-	 tDLhfsySzT+frneL6FIq3zwMBYOKpYafNyNvo4cvWleRnJQZAsh4MJ6FwYolkggmb2OSu
-	 q9kIP4r34oP67PZH/5/WIsV25hAnXyX4jjEc3/iW5JkrsV/5tKti9nZ8Agm/Y6xL/So64
-	 eAUwWPcIU2XrRsv00RZhI502RN2LAxKZkBpDPihU8qr/YbhN6qjsp7xLGiBuDSHxBDg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
+	bh=QQc2uJog29kxlaEmqxHHSxMtTdu0m5+eFYPmxE4booQ=;
+	b=Qgig4tsqY+TTb7EFYKcelacWYIsmKkUG6avv8T910N49gjnxozIfwtY37RnOOiKrxYbo
+	 iJ5C8DaZSzg6HgihNCD+3KuubsWZp9et3AmFUPnLCaPd9nui7majoq7krO8qwf7FgcCWk
+	 6i3ltiEqZAbHJZ7FatSQzV7SLKjxkSpClH/LVp1ynG3vqGrfWthQ5QJiAJsEhHo0oiYPL
+	 4zhLa6CcaInsTJdNEFkjiaoAzY6SNjk38GATuEbYhMjd0/RzzSZF3CLmkeRctaMnEQnRS
+	 zM0IYVO9vstEeaK04G9x5Fv9a1VDYd0j6rJi2QpD+jxsqXoCRHCAFylYEi5YJsFD9kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vthgTfJz;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FwL4Z2gl;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF35606A680
-	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 09:33:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CF35606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0DAE606A329
+	for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 09:33:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0DAE606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vthgTfJz
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e07f81c279so458107b3a.1
-        for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 01:33:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FwL4Z2gl
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8dfd7870927so295442b3a.1
+        for <rust-for-linux@vger.kernel.org>; Thu, 17 Dec 2026 01:33:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797500022; x=1798104822; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kPYTKdW/X+HcarbrMz6XFhz8+Yl9lcL7HlORceV91fQ=;
-        b=vthgTfJzSRJqDt1MUXjFeIMF6eZeZhkZHr/aCkHzXvDYxgIAquFNuukdPiXpAjL/Is
-         YqlzwIklU2E5wyEq1qP0koiUMk+acnVYV0G2D2dH+9uPzPjTCEson3SePIaxVXU7wYba
-         ylZIVkCZq98k49bEDacur1IxODUZ4SZKuD641KTFweIbRy64yNjSIcP/1a5meYIq0xMM
-         CJ0+CivVf77g+e24pLmDuYR8as2YkUBH3sL4LSNpfT47D3sVCUvMMczU3uEVQ4VVDyqS
-         QbS4VxFI1qRyaDwd23vgxatIrIP7Mm6qlFbMtSfwmXKUDgswBe9N78kUXDuzp5d9z2u0
-         cTrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797500022; x=1798104822;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797500033; x=1798104833; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=kPYTKdW/X+HcarbrMz6XFhz8+Yl9lcL7HlORceV91fQ=;
-        b=ZF3EYCX/J5tI+Qugkkw7a2yXNgkuvLnfCJdXA7I+a5q6ltajGIhQhyDKB4y5IsZTou
-         dYUKB45n6ySrMDFNV6i9evzJMiu5IvzRoApzK8BPej2uuWeTHI482A8DqDG4MakPxR7m
-         eSU/avEvHzSOzyS0+QGEApKKrcarDu2PNLRZhuyk7ncpFLqbwFaoST3XLG7CeGiPLcjE
-         bQ2VC8wvaoiMykxe7MKrBDPmj9IyqXYCOjmiM7DZpEw0/cC5utx44nv9NP5TZAndE9KX
-         ZzdbqiZurvgLe2rjLKDqYTWdPEpen4Ghe+pUHf4Z0nF55A5cdJwXVNpv8n8Am85b1EA9
-         bH7Q==
-X-Forwarded-Encrypted: i=1; AL+hErGb4U8BWwOQi8Bro1RXG7/vwFcC2T8+JM+K4gzzx+mJ10yIxYTTDry7aRgDzYIIRlViZTKJo4OV22vE+gcR1Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGlNjDEKth9tHLxeWQtwsFokw8bvuBQqOhKLj4EbQyhVsucaxw
-	zFgVJfnrWjHolrCvvYrZUGNNUcEJLPc60RMJMkL3C0+U2XaDqeOmpOSB
-X-Gm-Gg: AZFdTZe3hBkLDOOHEsHleAwTbr5kYM1s4yh8Qc2tOy5352y/bb1AcBDK6ZY/oTzzoC3
-	gC2c4b7Av63Kbt33jxfyYg/5b9prfEBKuVw+e/SDBg/p+G8USbjq+BQ7aT6SxxLEUZm38ysVCzp
-	eD2oRE1MgjlWD1I/11pmnArt9qOQbzdq194dQUCw2KPSOm8TV6GlhmKVC7X5z94Mvc0OorFWTqI
-	QTZUe81rf19eQVv9BQ88HDbmJRpv60kQ+qIlMtJrVLsTKAsoTWh6Rghf8kVipBMwPBi9I7kWKCr
-	8/PLyPvg//fsEs50zHauNwg9ZWEuqJ27uHJlfBeJWriPX75488lO7T0TLVu/6A696USE6FkiiKY
-	RJacyLgL4tU/weGJlr49HAt573V4HszIJZo8wdvO6y9X8mgPiWNDJ2/s2k79j/vSXkd5TjKAn8F
-	RJeROTpVOT4dD2YJOoKfa4V/iTLNVx6GEztD1bxQOuQJ/Jsgxbp5o8/R5TKn80beXak5mSCZg6L
-	Mok09LXbb9tJiaKFBX1In+LgLQVixMi2n0Chc26u2/c5BPO54qolHSWqLXTBTwkBf8EsFx6/8HM
-	TyZlYd9/MekPU9Qn/dq5RSA+Z/11inky/KHT6bwpjTssQULU1Mfdo33kQ+OxI7Gee7zbvlBHdwh
-	enPYWXAkW0eEJ9fuJUCydEMCYjc6BCB1bd8vJdtgSyhGmUl8vxHQBoehLFCyMMh9WnsbY
-X-Received: by 2002:a05:6a00:2ea3:b0:8bd:281a:5cb0 with SMTP id d2e1a72fcca58-8f20f861ad3mr1003882b3a.6.1797500022257;
-        Thu, 17 Dec 2026 01:33:42 -0800 (PST)
+        bh=QQc2uJog29kxlaEmqxHHSxMtTdu0m5+eFYPmxE4booQ=;
+        b=FwL4Z2glZtxvumzDz21vFD9QljA5Hm4n9bRfVVM2JYwj1/rTY0dHpQWNH2BvpoX7Rz
+         iCqA2HNclYsCzuHsuYj7HgnTMOmpOae/jLP4szf1Ie3dINddOgiJInZ2pE1DkGyLL72Q
+         BvRYc7YWBp03mUGdoA5BTwZ4MhQOJO6FgkfYHF9/GKxM43SDba8LZGxhcOKDGIBlzxnM
+         Gple3LTXyJQ1NWpv/KqdP1Xc6cX8jEFJkPPdDbqLheBlzXWdhBTclfMctBla9cRvFDQF
+         M92tp7XKy80a2/ORdpOvon5dcxhmIzdwht5T0RuLIQEnuJB+qWLNecy+t1WQgYCA0LeY
+         niKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797500033; x=1798104833;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QQc2uJog29kxlaEmqxHHSxMtTdu0m5+eFYPmxE4booQ=;
+        b=hDxfEGw4seIUKneI65XvYq/tbjkzEZs2LYu19rw/D6iqZdL1BhaKTYTtAHCTQUZILA
+         tBk+GzCu9DsCKRjI6Nvc8pgaeufIk2k/N7LrdC0c6xOesdp+wfWRR34zzhH5T3dM4pkx
+         LeF8x80BV86mgguKDezabSVd9bTIDO8U+SbM13dt7s8QHjbU+dV/SY0oMM/LyLztOZcg
+         VOn5fn1jUepVHdkJZF718i0OKrRqEd75Ngs7stKT/8BX8pp3Rk6h2PsxeVl3tB49Wkeb
+         Dty6cMAzViFn5NnzHh+FsFGSs/y091CacpnPpNqTzgpDVILwqm1xljlYhTVNTI0d/F53
+         wUvw==
+X-Forwarded-Encrypted: i=1; AL+hErF0zT7dHS/Xp0fVoGfE7Cia3PPYyGxwQ12A+r0YhWDB+J4Sw5WPem1cWQNL3QVjbP+QLNlrTY1W9yKoonV0yw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgB90IePolIVhLh0TKpfv6PhTUVLW22wdhDqPD1dPWQWMpj2Td
+	AlsMZR+hbfEWEji3e6uM5MxMFPYvI2CdF0AxB0IgTZZCa8dpwOQKVniS
+X-Gm-Gg: AZFdTZfNLWktiDIy82RW5KuYKqnDcuA46iDwNtjon8k8qclkr37BpbB5NyuQuddLe4G
+	xnp7S1MsPRZEIHDW8Aj5TtjEGgiul4kxnMNJUjKwqizu+vjnEn1PrlOZKKbnaHpychcxmLa+vvT
+	5G4cSJppYq352xUlElkbICkXo5cIBGrSS0/vDeZUwg4+5+45uV8+TN51gqgG/R0FSBN9zOnqHmX
+	H19F+Vz/kXEtFA09PBJUlh/Ql3kEnQaACUEdxcN7PGI9CJUMrGNGJ+TOgl78d0YodPZkPHBN2CA
+	1hWw2J3LOe+QIXgTKrAPQw42Ze0prxo2e95/WILzWVq+NBNAAkCthN7l3W5u5orJwznSP2fnl2Q
+	simlpFyD8AELWDNRX8HfvEJCI5G/nns2HYIMUv8AY2p1gRuqUDwbFa8JrefR8C+VxX9wUO57fjz
+	GiQ/xjdU//TWEMAQWYtlFWqMudcR0xZI367i4Ah5DMf/NHPzritkEaDBi1PSiTNsrdx4cHC+Xew
+	kHpXnxD6zMDcN5F6lSWrx/fGCRI0VUHE0pBSgHSOyph9YAs02mRSUToJB0oW0MvqaMEuRj1dNhg
+	XLsDPa1/6rhWOZzkwCb9y63mZhy9H//rIYLETUet7qmDG/vBIFoIYueUmY+0sLZf2RmeXyOHZlx
+	WI8jL7niTHGM4TBR/QH44/qQBbYlTMQYWOyhbvFt8KFThYhs=
+X-Received: by 2002:a05:6a00:94e7:b0:8e2:7fbd:c11d with SMTP id d2e1a72fcca58-8f211bdd9b4mr1005702b3a.25.1797500032912;
+        Thu, 17 Dec 2026 01:33:52 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1b5ac1sm7486742b3a.42.2026.12.17.01.33.15
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1b5ac1sm7486742b3a.42.2026.12.17.01.33.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:33:41 -0800 (PST)
+        Thu, 17 Dec 2026 01:33:52 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
 To: Danilo Krummrich <dakr@kernel.org>,
 	Alice Ryhl <aliceryhl@google.com>,
@@ -101,12 +102,13 @@ Cc: David Airlie <airlied@gmail.com>,
 	Deborah Brouwer <deborah.brouwer@collabora.com>,
 	dri-devel@lists.freedesktop.org,
 	rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH v2 0/3] drm/tyr: configure DMA segments and synchronize firmware buffers
-Date: Thu, 17 Dec 2026 17:33:04 +0800
-Message-ID: <20261217-batch4-work-v2-0-f1f3d101d82d@gmail.com>
+	driver-core@lists.linux.dev
+Subject: [PATCH v2 1/3] drm/tyr: declare unlimited DMA max segment size
+Date: Thu, 17 Dec 2026 17:33:05 +0800
+Message-ID: <20261217-batch4-work-v2-1-f1f3d101d82d@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217-batch4-work-v2-0-f1f3d101d82d@gmail.com>
+References: <20261217-batch4-work-v2-0-f1f3d101d82d@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -117,49 +119,40 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261217-batch4-work-d702039ac7b1
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-Configure the DMA segment limit, provide scatterlist synchronization
-wrappers, and transfer firmware buffer ownership around CPU writes.
-Kernel-owned firmware buffers use cacheable mappings so those writes
-remain consistent with SWIOTLB bounce copies through the linear mapping.
+Tyr maps shmem scatter-gather tables into GPU virtual address spaces and
+has no hardware restriction on the size of a DMA segment. Set the maximum
+segment size to u32::MAX during probe, before any DMA allocation or
+mapping, as Panthor does.
 
-The series applies to v7.4-rc5. Patch 3 uses the API added by patch 2.
-Each intermediate commit was build-tested on x86_64 with COMPILE_TEST,
-LLVM=1 and CLIPPY=1 for rust/helpers/helpers.o, rust/kernel.o and
-drivers/gpu/drm/tyr/tyr.o. A source-derived host model preserves firmware
-bytes across bounce synchronization and detects the former WC alias.
-Compile checks accepted explicit unsafe calls and rejected calls from a
-safe context. The exported patch emails pass git am --whitespace=error
-on a clean base.
+This avoids imposing the default 64 KiB segment limit on the driver's
+scatter-gather tables and permits contiguous pages to be represented by
+larger segments.
 
-Changes in v2:
-- Mark both scatterlist synchronization wrappers inline.
-- Map kernel-owned firmware buffers cacheable so CPU initialization and
-  SWIOTLB bounce copies use compatible mappings.
-- Keep the DMA segment configuration unchanged.
-
-v1: https://lore.kernel.org/all/20261217-batch4-work-v1-0-03b589fbc5e2@gmail.com/
-
+Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
-Shengqiang Zeng (3):
-      drm/tyr: declare unlimited DMA max segment size
-      rust: scatterlist: add DMA ownership synchronization
-      drm/tyr: synchronize firmware sections for device after loading
+ drivers/gpu/drm/tyr/driver.rs | 5 +++++
+ 1 file changed, 5 insertions(+)
 
- drivers/gpu/drm/tyr/driver.rs |  5 +++++
- drivers/gpu/drm/tyr/fw.rs     | 15 ++++++++++++++-
- drivers/gpu/drm/tyr/gem.rs    |  3 ++-
- rust/helpers/dma.c            | 14 ++++++++++++++
- rust/kernel/scatterlist.rs    | 35 +++++++++++++++++++++++++++++++++++
- 5 files changed, 70 insertions(+), 2 deletions(-)
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261217-batch4-work-d702039ac7b1
+diff --git a/drivers/gpu/drm/tyr/driver.rs b/drivers/gpu/drm/tyr/driver.rs
+index c2b99d67369f..65bcd3aa296f 100644
+--- a/drivers/gpu/drm/tyr/driver.rs
++++ b/drivers/gpu/drm/tyr/driver.rs
+@@ -143,6 +143,11 @@ fn probe<'bound>(
+             let pa_bits = MMU_FEATURES::from_raw(gpu_info.mmu_features)
+                 .pa_bits()
+                 .get();
++
++            // SAFETY: No concurrent DMA allocations or mappings can be made because
++            // the device is still being probed and is not used by other threads yet.
++            unsafe { pdev.dma_set_max_seg_size(u32::MAX) };
++
+             // SAFETY: No concurrent DMA allocations or mappings can be made because
+             // the device is still being probed and therefore isn't being used by
+             // other threads of execution.
 
-Best regards,
---  
-Shengqiang Zeng <poilandgginchi@gmail.com>
+-- 
+2.43.0
 
