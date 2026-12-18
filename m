@@ -1,62 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598463;
-	b=0Rd5+uPkOKTbYQrBKnBVPJ9R5G9iQVzjMSaXRalLSiBM8t54C2J8EXO1qYxXwqADTNZD
-	 x3kl1yfQW8uTIj32ubL4Hpf6Mgi3fKREfVk/hk5628Xz71sCB+d+wdop/pjuhdEaZiI29
-	 olgXJZvTlAyNWsAXEOZAlpp16ckQ4/R7FzAK+wV9LCwT6xx+YyrrLKAcnMa6yVHZWidBx
-	 HTFrSNWeuR+tJBuzHssHRZZr5OygWcEnTT2vALtlnIUqMdXfvMbKJ/2owTJxUTWjv9EgG
-	 Yd2OEjRRycM/9lILlTyi0TF6bVHYO8S1W4NPZQfBFIpVa+J7J8dOQmjBNM1tDq+Kbhw==
+	t=1797605170;
+	b=eosKGYOgULxKicjsn0smE8UGyJ1ZW3dMhNiaBJju1QmINfzS3nsDNhOSh/3hdAqzBhpa
+	 5oDh09/elFcs39AcLYs2vDa0rvOsoHcENy4yMaiSIp0o2SHoMbwbq8W12TULnTtjxbv9j
+	 RpdesuoYxQOlBZgndrH/83AXt+D42N35HcTk6kYQyjd9n7CYz2wUPV05VF8y2HxhEfFKo
+	 eAgj1KUIvE8MIwx15h/q0nBdaTJ2ZiSHC7NYb54i0FLd4cKWd2QO7GjfmYZE+KW6kIbKC
+	 pqltonZRf68LD7minTG9Hva7ajKABxTLEMDG7cK/3SG2U2+THU3E/aI5J7bgul7ZJLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598463;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=KN2DMbCYnYrs6ClC/K+2k/AqFN65/qiL6E9tyYPaADg=;
-	b=jl88FvYeA0e/d2zEfklDbYHJTyA/E6neeGQ6d2pB45ATPrbC0eOybQy8K9e/cG8lOdMq
-	 DB6ot6/7lSddLizbOUQBGRrJzs3/+AdcgN548AvVdaadWYrNI5ppnRMn6A7UJH75iYABx
-	 /ZNY6Iyovbt1AqMUgJVdaGDMsiBhqRW1KY/RxRYdn8fxCHAnkUv63ZO4zhJIjSxQLhx+S
-	 WaVkQLv9B69H+yI/T2pqHkIYSZ7Z2EqJb2zprGr26q30IdQfAyMhCymSH8+bRW0Jl0uQC
-	 CccQzCQ7duDoYMGFUO6FgOyArdhxvI2T7SaM7OLCLe/21F0hWpg8WstKOF28MhaRd6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605170;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=rouYofr84AB++RTf5NUWRG8zRJgwJB8zehBESoc4/JM=;
+	b=dJUDXXyLLv7HBAe84jpvK56nKnFV5lcqFsvb5D8wf7THcyk1chHmoMUkDWzdX3xMXIKw
+	 jm9o//xQf/IDqC+2POLHZ6sZEQE5uXUIBQmjg5xS6JIXnxQgPrtEC657KP57YsuOPwDHE
+	 LF8RG0D7jK65fnCCLBWe58JMR4/3ffOUiHEKjWUaf2mPTOM+LI3UKobYtcjp0p4s3n8qJ
+	 AaoSWQv8H6uYvP5vfLJzMictQ1mSquLHTLvEt1xiMVZ97pETnrkwGWWbw+c7Ylw+UDskm
+	 MVaZ/6wskw0uboqySFIpD8t8B41vtdOdL16jWoJext/QzonkWfp5X4YiOKiMTic/HrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="qv/r4BTf";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA29B606A6AC
-	for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 12:54:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA29B606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsVoz4tL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2E0A8606A331;
+	Fri, 18 Dec 2026 14:46:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qv/r4BTf
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A505E1AED
-	for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 04:54:19 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 254F33F99C
-	for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 04:54:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797598462; bh=hn1AQ7UlBozQ3gdo4vLHreat7Me/V84HsWjzD/xPn+4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=qv/r4BTf9lkD/ADlGuWzeIwNP6/lUQZK9oDnJxc9JxiResvz7LXHDY0g4D1KDA7B0
-	 L9lniI5YgkUJfcK45P1EE72+ExTLpA4lI+85hVzhxAhxG8G0MvuuS88ZSJ5Zb1p3CQ
-	 Q1jdfg51plf9TF/T+tNel/M62pP6op5RJoOHF57M=
-Date: Fri, 18 Dec 2026 12:53:59 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
-	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
-	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
-	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
-	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
-Subject: Re: [PATCH v6 0/5] Add initial Mali GPU support for CIX Sky1
-Message-ID: <ayUs546xRPkxUBbM@e142607>
-References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsVoz4tL
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 627361F000DB;
+	Fri, 18 Dec 2026 14:46:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797605169;
+	bh=rouYofr84AB++RTf5NUWRG8zRJgwJB8zehBESoc4/JM=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=RsVoz4tLAj2W5D51hJOeKj/F7kfVhGZGwVc8gOLluoVF8vrw0lZPGLBLSIC1IdQzg
+	 s2swrobTUBstiDhjI6XbB0KSrw+Mto/Y87AveJB0QZQLBzllnPmycRPnfAU5OZ8TxW
+	 JMSslz9BONdTFQ8hIMd8jSkSUJ7CYn3UZF8sMHc0RI8V4cHaRUR/L/SpmMe0xdbANW
+	 icvsqp9k4o2P393vK6My6dak7T13hJsKv8cnBQ0uYTwRiD7zpL1AbeVwfRvgM4O6OY
+	 VDI/Lw3qGHS9U6XMZGyQccvQ43d9i/4EgLrIXTjjz7DgEgVdZzoYjoqfh1zIBt/uXW
+	 t3uRLBHmEzFNQ==
+From: Nicolas Schier <nsc@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>, Miguel Ojeda <ojeda@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ patches@lists.linux.dev
+In-Reply-To: <20261217223219.51177-1-ojeda@kernel.org>
+References: <20261217223219.51177-1-ojeda@kernel.org>
+Subject: Re: [PATCH] kbuild: add Bash completion for more Rust targets and
+ `CLIPPY`
+Message-Id: <179760515714.2554496.17005870167781341860.b4-ty@b4>
+Date: Fri, 18 Dec 2026 15:45:57 +0100
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -66,146 +69,46 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-96b3f
+X-Developer-Signature: v=1; a=openpgp-sha256; l=742; i=nsc@kernel.org;
+ s=20250924; h=from:subject:message-id;
+ bh=EKX6OuDs4+yIrgCarqersu6+/oe4BBiOXxgUYIMBVFo=;
+ b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrJUcmW4YCnLi9yu1yUKXJnxZ6wVhJrj8f15H2A
+ YWlEDPsJmqJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCayVHJgAKCRAHUgpwFiYS
+ aY3fEADMNpRuJ7pnRF0oeWWfo1EymyNiI69DgS3fOswzh5R1B+H0EUzrOraBv5X8TygxpwnUa8q
+ xlnOXRjUsiK9ov1WCc0j4amEawrAW0NZQZvhSW4syI74SxsIa2SxUhfnhALl/QIFbVDVAVGMUvF
+ RxslJVyiWl8KqF82oEthWPMoJXk/DOH04k9FPyEzROoop1zu7n3SXkUmffCPLhy58Qqg2Qlpewf
+ ur3Gkei2XWvzbkJYb1+nu0ZeV6b2qXm8RPs8hYsigFRMlGQJvm4IJ5nQZlfnjksPzoPwEnl77It
+ bTbzNDcgE0/LARM01m4AbAmRVJxROXVZ1hcv12oxLP7GmU69PzX1/d5wDTJ2gB/RC0VQNJohL91
+ KvT8Kffb1NObvozHJZ3Iwsgu/fAH1MJIzm8dP5IFnQzDS+FHKlF3/i0F27mn5bqDcO7LnaoYuwv
+ rnY7dTCGqbkn8+ZdnMW9HojJabhKC43Un6WA40SxclCVRn5yD7KYl5XUQDVCeMGdnvpmmTe9eav
+ 8EDtINaZurjTOEGKU2YUon/SCcOxlvbo3z8lYfBKtXLoOziabP+jwSBdHs+nDtw64qqvZMJgKCD
+ uJblxHUrE/sw8xp73lX6X719vShIF8Dn5ldeosLT6TxPuBtgOOO2Bns7U7ilpFbpnUMDZLWV3FM
+ lF7/Ke2s0aUJmJQ==
+X-Developer-Key: i=nsc@kernel.org; a=openpgp;
+ fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
 
-On Fri, Dec 18, 2026 at 07:32:40PM +0800, Cunyuan Liu wrote:
-> This series adds initial support for the Mali GPU on CIX Sky1 and
-> enables it on the Radxa Orion O6 board.
-> 
-> The series is based on drm-misc-next (commit 215a33db8347).
-> 
-> The GPU requires an external reset before the driver accesses the
-> hardware. Add optional reset support to Panthor to perform this
-> reset after enabling clocks in panthor_device_resume().
-> 
-> This initial version keeps the PM firmware default clock settings and
-> disables devfreq via struct panthor_soc_data. It does not read firmware
-> OPPs or request a performance level. The clocks remain provided by
-> SCMI. On the tested board, the core clock is 1000 MHz. No devfreq
-> governor or GPU cooling device is registered in this configuration.
-> 
-> On Sky1, devices on the MMHUB bus (such as the display controller)
-> cannot access the system-level cache (SLC). Without special handling,
-> GPU display output is corrupted. Following Will Deacon's feedback on v4,
-> drop the io-pgtable-arm PBHA patch and instead disable system-level
-> cache allocation inside Panthor for Sky1:
->   - Add sysc_never_alloc to struct panthor_soc_data and enable it
->     for cix,sky1-mali.
->   - Program all SYSC_ALLOC registers to NEVER_ALLOC before L2 power-on
->     in panthor_gpu_l2_power_on(), keeping GPU L2 caching enabled while
->     avoiding SLC allocation.
-> 
-> With the arm,sysc-alloc property removed from DT, the Sky1 binding
-> patch matches v2 again and Conor Dooley's Acked-by is restored.
-> 
-> The series contains five patches:
-> [1/5] drm/panthor: Add optional external reset support
-> [2/5] drm/panthor: Support disabling system cache allocation
-> [3/5] dt-bindings: gpu: Add CIX Sky1 Mali support
-> [4/5] drm/panthor: Add CIX Sky1 compatible
-> [5/5] arm64: dts: cix: Add GPU support for Sky1 Orion O6
+On Thu, 17 Dec 2026 23:32:19 +0100, Miguel Ojeda wrote:
+> kbuild: add Bash completion for more Rust targets and `CLIPPY`
 
-Pushed the whole series to drm-misc-next.
+Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
+
+[1/1] kbuild: add Bash completion for more Rust targets and `CLIPPY`
+      https://git.kernel.org/kbuild/c/0efe9519
+
+Please look out for regression or issue reports or other follow up
+comments, as they may result in the patch/series getting dropped,
+reverted or modified (e.g. trailers).
+
+Patches applied to the kbuild-next-unstable branch are accepted pending
+wider testing in linux-next and any post-commit review; they will
+generally be moved to the kbuild-next branch in about a week if no
+issues are found.
 
 Best regards,
-Liviu
-
-> 
-> Tested on Radxa Orion O6:
->   - Driver probe and offscreen rendering with pixel readback
->   - SYSC_ALLOC register readback (0x22222222 across SYSC_ALLOC0..7)
->   - kmscube and glmark2 at 1080p (using local Komeda display support)
->   - Runtime suspend and resume (including post-resume SYSC_ALLOC check)
-> 
-> Changes in v6:
->   - Address Liviu Dudau's review comments on patch 2/5:
->     - Rename sysc_alloc_disabled to sysc_never_alloc and sync patch 4/5.
->     - Move GPU_SYSC_ALLOC_COUNT before GPU_SYSC_ALLOC(n) and drop extra
->       spacing after #define.
->     - Drop drm_err_once() and <drm/drm_print.h> from panthor_hw.h.
->   - Collect Reviewed-by tags from Liviu Dudau on patches 1, 2 and 4.
-> 
-> Changes in v5:
->   - Drop the io-pgtable-arm PBHA patch and PBHA PTE tagging following
->     Will Deacon's feedback on v4.
->   - Configure all SYSC_ALLOC registers to NEVER_ALLOC before L2
->     power-on when sysc_alloc_disabled is set in struct panthor_soc_data
->     (enabled for cix,sky1-mali).
->   - Apply the optional external reset on every panthor_device_resume()
->     instead of only during initial probe, so the GPU recovers cleanly
->     across system suspend/resume.
-> 
-> Changes in v4:
->   - Rebase onto drm-misc-next and use devfreq_disabled in
->     panthor_soc_data instead of the v3 no-OPP fallback patch.
->   - Drop the arm,sysc-alloc DT binding and SYSC_ALLOC policy register
->     support.
->   - Add PBHA support to io-pgtable-arm and bypass the SLC for imported
->     dma-bufs on Sky1 via SYSC_PBHA_OVERRIDE3 and PBHA=15.
->   - Restore the v2 Sky1 dt-bindings patch and Conor Dooley's Acked-by.
-> 
-> Changes in v3:
->   - Split optional reset, no-OPP operation and system-cache support into
->     separate patches, as suggested by Liviu Dudau.
->   - Move system-cache policies to DT and use separate read/write values,
->     as suggested by Liviu Dudau and Daniel Stone.
->   - Drop Conor Dooley's Acked-by because the Sky1 binding added
->     arm,sysc-alloc.
-> 
-> Changes in v2:
->   - Use devm_reset_control_get_optional_exclusive() unconditionally,
->     remove the redundant NULL check before reset_control_reset(), and
->     drop needs_external_reset, as suggested by Philipp Zabel.
->   - Add Conor Dooley's Acked-by to the then-unchanged binding patch.
-> 
-> Link to v5:
-> https://lore.kernel.org/all/20261216123226.1848422-1-cunyuan.liu@cixtech.com/
-> Link to v4:
-> https://lore.kernel.org/all/20261208094420.1363742-1-cunyuan.liu@cixtech.com/
-> Link to v3:
-> https://lore.kernel.org/all/20261119123850.2994625-1-cunyuan.liu@cixtech.com/
-> Link to v2:
-> https://lore.kernel.org/all/20261109120902.125242-1-cunyuan.liu@cixtech.com/
-> Link to v1:
-> https://lore.kernel.org/all/20261106104735.1651267-1-cunyuan.liu@cixtech.com/
-> 
-> 
-> Best regards,
-> Cunyuan
-> 
-> Cunyuan Liu (5):
->   drm/panthor: Add optional external reset support
->   drm/panthor: Support disabling system cache allocation
->   dt-bindings: gpu: Add CIX Sky1 Mali support
->   drm/panthor: Add CIX Sky1 compatible
->   arm64: dts: cix: Add GPU support for Sky1 Orion O6
-> 
->  .../bindings/gpu/arm,mali-valhall-csf.yaml    | 51 +++++++++++++++++++
->  arch/arm64/boot/dts/cix/sky1-orion-o6.dts     |  4 ++
->  arch/arm64/boot/dts/cix/sky1.dtsi             | 16 ++++++
->  drivers/gpu/drm/panthor/panthor_device.c      | 11 ++++
->  drivers/gpu/drm/panthor/panthor_device.h      | 11 ++++
->  drivers/gpu/drm/panthor/panthor_drv.c         |  6 +++
->  drivers/gpu/drm/panthor/panthor_gpu.c         | 15 ++++++
->  drivers/gpu/drm/panthor/panthor_gpu_regs.h    | 12 +++++
->  drivers/gpu/drm/panthor/panthor_hw.h          | 23 +++++++++
->  9 files changed, 149 insertions(+)
-> 
-> 
-> base-commit: 215a33db83473a5e9826301b7648084d1568092d
-> -- 
-> 2.53.0
-> 
-
 -- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+Nicolas
+
+
