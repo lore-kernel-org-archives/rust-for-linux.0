@@ -1,45 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572426;
-	b=ynYE23aeVi3xQIkYTuoBH/s6ebV1DPQNVoaJT/vLq8Hi0z1iDJfxYLkL71/t00W/fThi
-	 qfn/f3NOqhKHZ7wXWG1KGTRHJpRJYdTSN/7tLc/Wf+8EGkDKQFTNPqlfjiPLq07E2Mmk5
-	 clxOFvV+ZlmipoHi7LZ/bKyTxFBXu8srT/31zD8+7FYtds+VHsSofVAKey2NiYn1AMa0g
-	 4/cetbnVW2X0X0adP5UrgLnjEm9QgzPHX0qu242nbB7r6rDjc4nDvDf1RUsU+AqAQPV0t
-	 hhdeP2NzU6bJrPemlgCL4KQqTzIZti5QziHU1C7c3aLkok+bcm9dRCHLTDRXCvlx5UA==
+	t=1797576553;
+	b=tR5nHVikfEspd2scekATouxBUUX44k8EX1r7IpwnCQYSdcHAqPzQ+OTUK4GqlxrHg4Ga
+	 0ocHcblMyDEQXkFmWWBTaQOI1cnHDK3ZUgN4n19bk+n07U2F2+Kj5Np7umh6SUMrHw1OS
+	 F/7fRzR7/QJO5MzCpWLZvGBzghZRg2rYShl7gJjIUceup4TCgC8AUDegVJ4c3QUkFSaKw
+	 FNBOohfiELzS53KLAsVWMogNQkLkiBZkjy8ZF+gE2Z9pEsMiXs/uxAyws4tUc9bBsRa4c
+	 S+hn6bD5lC4p9X+oGptNrvGlYbh2/GmYzJWI0lqy7qrcydLdbK1peR875MHrjQBJUgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572426;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6MbAzCA2RnC6mAgFbzG8XUmWIA6QzFR7rKP1enmG5lg=;
-	b=ag5DfBtModifXOWpBJwlBHXKti2m7NiGLQ4YcnjMF1jZAxEh/GybgQcxaTDM8jYBWt2s
-	 dcLHiu4r60ZX5+xamQROWHu4Wyd9DXv5iaBWZSSLVnweTRgPIJpAiq1XTHu55kPUr8Ssm
-	 NrvJIGLCdabfQFRb762tLzDB/gVNgVOa4KHQCOnH9Ay42iGEKjQ5g8acY7ViStYK4d9gp
-	 tNteFBhVCvol4YfoR99IIMTsoeefPir1k2O1gfLuhbfrjyBi7FdevmF9/RXdh8PgFT0iN
-	 JB24dQJ/VoY/CW+uuYFPDho5JP9XtvNlHSlJ9J9FPlme0ZMtxnN9KKn4mxoDy1J+rog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576553;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2x4qWxheX2rqoMbXDbJ8P2/i7AFaKTGq3X49T6LJXN4=;
+	b=yjU5P4+gkoOtNYnSZ+qDdj+Nu49OiADH9OmUvxeuw89jrXfcrBQTIwqs/eFIAI5CgQ25
+	 tgp42M8GbPj0/QOszCkAQD0zA3ENzR8qd3iciPVMjDFuCCLtlRgXAHo890XxK7/QZ/cDs
+	 YnouSsA13puSKA/n8ShEWm599MoXHr0G3SDLcUR2dCsOQ2zvQU/lBOgwuVavyolUClSK3
+	 Beazb0fzgusaKn8w6YIX+hsN3bL39SCHfAA79sTExYCoeITyIymiCFaFVH+bcSK95DeZ3
+	 Z48QxCJqhtH8GBRxL4cgguCxTg+X99PGW0ham30Q+Q7uceNUF6p5HwtlX6HTcn/ZO+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+99sW5L;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f0Ws3rIX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB47606A31D;
-	Fri, 18 Dec 2026 05:40:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F212D606A32D;
+	Fri, 18 Dec 2026 06:49:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+99sW5L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4032B1F000D9;
-	Fri, 18 Dec 2026 05:40:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797572425;
-	bh=6MbAzCA2RnC6mAgFbzG8XUmWIA6QzFR7rKP1enmG5lg=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=L+99sW5LkwnvBIzOJlkUv7Tw88s9P4j21esPAk3IcXTL/q0BdMI71E/malkdZrgXk
-	 m4BHn6vAulBueW+iN4mWNgD6bFn6fOinsuo9WaneCxT4xPO+avi7FrOUKtxn+fiwaW
-	 BzijmdIlw0iM/2QFoHcdfF8bGI3z1ZjgtOIxVo63meIWdmhx+YhJmUprkBfJh+LOG/
-	 CzNYu3asIM3tIdVN4MM0cTKH/uGzw5bV52DyO3xFuYqpvA+xEDMVGAs0nRpzYutwvL
-	 6b3N+cSeojxvWrbyKOMSd7scHfooAEB0MSteCQOfQS5x1Vg3xxLIbCOf9pTlnS2ia+
-	 uwUh60oiQ9HqA==
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f0Ws3rIX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD1461F000D9;
+	Fri, 18 Dec 2026 06:49:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797576552;
+	bh=2x4qWxheX2rqoMbXDbJ8P2/i7AFaKTGq3X49T6LJXN4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=f0Ws3rIXMLBeXaewjEKwqmC3sYe+sjvxBoCVn+dN5RmVRvyyou2gJdRFnCSu0YvPg
+	 +7W6N2L6RK1utFkyBi1OgnGbAGnhdlZCTWyeQIcOrAlSfdMVZUrrHHuLOgFXu6Nxow
+	 URtpnaKzEYfuP1gkccLydt/IcQyji3eJB438aRwc=
+Date: Fri, 18 Dec 2026 07:49:08 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Carlos Llamas <cmllamas@google.com>
+Cc: Shengqiang Zeng <poilandgginchi@gmail.com>,
+	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>,
+	Wedson Almeida Filho <wedsonaf@gmail.com>,
+	Matt Gilbride <mattgilbride@google.com>,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/4] rust_binder: align userspace ABI identifiers and
+ error codes
+Message-ID: <2026121856-landed-rubbing-0f34@gregkh>
+References: <20261217-binder-batch3-2-functional-v1-20261212-v2-0-3508f53cb975@gmail.com>
+ <ayRpm13gXXt7GPmk@google.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -49,56 +73,24 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] kbuild: add Bash completion for more Rust targets and
- `CLIPPY`
-From: Nathan Chancellor <nathan@kernel.org>
-To: Miguel Ojeda <ojeda@kernel.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
- linux-kbuild@vger.kernel.org, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- patches@lists.linux.dev
-In-Reply-To: <20261217223219.51177-1-ojeda@kernel.org>
-References: <20261217223219.51177-1-ojeda@kernel.org>
-Date: Thu, 17 Dec 2026 22:40:17 -0700
-Message-Id: <179757241785.2882854.4472647640818740763.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=647; i=nathan@kernel.org;
- h=from:subject:message-id; bh=AP2JECiqPdUun4dHq33xynxRsQbnfulmC2l5Gonk6Sw=;
- b=owGbwMvMwCUmm602sfCA1DTG02pJDNkqx508j27lav5tHezMsIGRzeXyqsDElUpJ6mG3NdaXH
- As8cF+po5SFQYyLQVZMkaX6sepxQ8M5ZxlvnJoEM4eVCWQIAxenAEwk0p/hf6gKc9Mq1+SydSXB
- Hzb2yb/QE27iq+58r/TtYEn7j5WeXxkZzp+KK3x2dWMnp3o9T+pyl7vKV1VVhSrZNjgd1w2pitF
- nBgA=
-X-Developer-Key: i=nathan@kernel.org; a=openpgp;
- fpr=2437CB76E544CB6AB3D9DFD399739260CB6CB716
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayRpm13gXXt7GPmk@google.com>
 
-On 2026-12-17 23:32 +0100, Miguel Ojeda wrote:
-> Add `rustdoc`, `rusttest` and `rust-analyzer` to the Bash completion
-> script so that `make rust<TAB><TAB>` lists all six named Rust targets
-> shown by `make help`.
+On Thu, Dec 17, 2026 at 11:00:43PM +0000, Carlos Llamas wrote:
+> On Thu, Dec 17, 2026 at 10:20:12AM +0800, Shengqiang Zeng wrote:
+> > These four commits align userspace-visible identifiers and error codes
+> > with the existing Binder interfaces and corresponding C implementation.
+> > 
+> > Patch 1 makes binderfs report the BINDERFS_SUPER_MAGIC UAPI value.
+> > Patch 2 maps copy failures in three ioctls to EINVAL, retaining later
+> > validation errors from set_as_manager().
 > 
-> Also complete `CLIPPY=` like `KBUILD_CLIPPY=`. The script already
-> completes the value of both variables to `1`.
-> 
-> Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+> Greg, could you drop Patch 2 and apply the rest? Or is a clean v3 respin
+> without the patch prefered?
 
-Acked-by: Nathan Chancellor <nathan@kernel.org>
+Clean respin please.
 
-If you want to take it via Rust. If you want us to take it via Kbuild,
-we can (if Nicolas is not picking up 7.5 material anymore, I'll grab it
-for 7.6 when 7.5-rc1 is out).
+thanks,
 
--- 
-Cheers,
-Nathan
-
+greg k-h
