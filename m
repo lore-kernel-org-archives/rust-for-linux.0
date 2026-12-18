@@ -1,64 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590774;
-	b=177zARRiIQf+aYgGfdYns2dZ/xLgeC1jMwcfXf2WvBi98I8s3NPUE3Uv87/lkFfedlLG
-	 w98QdLCEkSg8SwD5MLqKPADgUCkOzYeq5bIEEw+QNA5NLcKkKc4LWaeYiqw3OCEb1AA5i
-	 o2PhGfgCU9twirMiLfxis8ZRVK0eYfCMO90OfZ1uhPMqvqKWj1UyuyS291O1q7uirMg/D
-	 dtIqyJb0BNhjCDmGCUgoUQd7e9/3afavU1xfwZfM2Ou2enzQD3OhO2bJQtry/L/rlJEfj
-	 BLbdxvb4exi8uCHlFCYKufJ36u9a0pdY43o7J8zfLq+ehMHsRQOSSGd0iCKOGRZ5Z3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590774;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xHpK0k/+25FxVI1d99DwP2IQ4lB1YfyeG4aHLnrsvn4=;
-	b=nAzQ49QQU3qsVJQCRUGsPrY+rMCpbdYTNgE1rzi1SVJJspsNjAv64cCDNiObyvSXXUTz
-	 7/oLzJUwwf+2w81f7zr4Io2HMAtoT25L/0PmejdarBD0Q5bYltDYryTS54A1RHnG8FtM0
-	 6zsqTjOMKUbaCeNoBSaXxwR2L2FvIOK98Pia0zOmrNEWbSmZ8N7DjO+AG6ubaydurpBj4
-	 X5G5sitRTabs5SggJ15f+ttb6ve4+vyZFA/P4kGxhOXEaiIyfc3ZRYtJYB88qGFkGhQIf
-	 qVJPRK84S2ETuiY66+Jv6spSZoevfHG89lCCSWv7ukA0uaKrwbPdCJX5pGv22CJJzLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5kbR+c3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797591322;
+	b=b6AERetKHKcVb4yY8OIZzL/rukZZu1DtIgrze0YEWEcrzTYNtXIORnc42kGdxeajl7oK
+	 sCUMq5cTdOihNjXvFGQ3BkiFvR9eSTXKUDzkyPplnmNhIoWqRCr1aibmL1/EgWzoWUEk8
+	 TGMTxFAdff+MsfEoMQA06ZdLA6YWuOQqhDffI8FUhznSpTpne8Wmwf91n4EzXanisBwkt
+	 y2bWaZGrLEPSI11u/UzagxEQqNGo8BcVc2f1is5QeccVaJyUj+3Lty1MAlVEwmlwPF/g5
+	 g5qOZATrVssgFakhfS495JgVw42iBI4cdatf0y62ievobQ+HKbMkGyVWwQrwW+JEVXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591322;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=SJAF7pv7TwpXBR2rmdSayCBHJi/lGES+7J4PH2oGSGQ=;
+	b=xMKJwjsgwWzbhu+M+7QKFrK974kkWOz/udVUlWqq3X5GMD3G70BOHBNXdNJfBBdTk3/v
+	 mGqLdU9QKO0xoKhOYR9mGlUv24KltGOFHLOB+/EeKXN5NWJAqhes1cEM9XnBj+2Xh47z4
+	 9TnWVK74MBrtm4LTHDUsVtsV1ooGXXOj1VquHAsXncpGnUWxc+ke6VNVLHmHuVF0hjvIS
+	 Q2lxKfitmCESL54yX7KQdkUftQa0f2q4ZKJAYDoZICjBH1EDShdrH7gtUpkbYNB4i/Ql8
+	 aro5dhJt/StTie5I4rt4kVa9kGxgjeTiibJE0myRqXCLFcOLRUhdk8DJ3/3dQ8HG+6g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JlSH5yo9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F78C606A32D;
-	Fri, 18 Dec 2026 10:46:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0101B606A32F
+	for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 10:55:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0101B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5kbR+c3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C301F000D9;
-	Fri, 18 Dec 2026 10:46:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797590774;
-	bh=xHpK0k/+25FxVI1d99DwP2IQ4lB1YfyeG4aHLnrsvn4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R5kbR+c36GE7seBQaLMQW5sg322gK/9hzauxEBzGsvXOvmLi1iTVMU4ki2B9lQDFD
-	 KutLk2Gp1Tn3BtIkrE4ABnxyggs+PUXyzZ+XehPc1ErLy9z8ZtdKvYeVA366DHn16/
-	 PEoBm7aCMFqRVW6Ry4GEJ4KcLf325MC3PMLHxwprXPP/RAmkdax6PNHH2hsFdxGWIE
-	 o5qDRDgnYC3C+wbQcamuCzSL1HFk3akhLUYm4HanR0O09hc9/gw+w7oRSK/N0gcgGK
-	 7okODoABfggcXeBCHcmeYDWX3Ag6IpGw7Q4wgv8lOj3G1JIu1u4f5C5uhV7ronAPnh
-	 lU9yqWWbsUcxw==
-Date: Fri, 18 Dec 2026 11:46:11 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Albert Esteve <aesteve@redhat.com>, Miguel Ojeda <ojeda@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Rob Herring <robh@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Igor Korotin <igor.korotin@linux.dev>, 
-	rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, luca.ceresoli@bootlin.com
-Subject: Re: [PATCH 6/7] rust: drm: add bridge producer abstractions
-Message-ID: <ayUMyhqLgQRsNnEu@houat>
-References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
- <20261216-drm_bridge_bindings-v1-6-6d6239c260c0@redhat.com>
- <ayJZZTkXJJR-2kD1@houat>
- <DNM8W4HR1LD5.2ZMJL2C7XTJGH@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JlSH5yo9
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so12994205e9.2
+        for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 02:55:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797591320; cv=none;
+        d=google.com; s=arc-20260327;
+        b=V1nfIuAksg2GNViQwOzQwkb2rywvE9PHNDr9ntV8rs3AHLyIMLteQLfaAsQhe63rkM
+         qh8i+jmmk3iaw6pdEP1PcJpa3tkIiuYhSjMrUt1kXLV63kL5kk7F/x6HDNLf58N2l3wB
+         7kkdmZeN5iITVmZi4krGPwcns0XTnvcNLV1uF5zGHh28GTzeQY49fUl7Kw5h+hF2H5Gj
+         Ut/k5fkv+WbuieAdiRsJwnJ4wCACjG3k5PaW0YTEb+R8FIrZX4eEhG4QyLOXTNo8mGop
+         XgGf7DgqiMrgM7TJKazhJ2XVlBM6NnpxHpaCrP9dvv7O8tBm8cRNsnNZq5sylD8IYEBh
+         6g6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=SJAF7pv7TwpXBR2rmdSayCBHJi/lGES+7J4PH2oGSGQ=;
+        fh=G8LCyibaomI8czTXVQ897N/Pkq0qNRY6j+bvy/juS4c=;
+        b=EhoQK6h+GO6LDE1u28lo6jlvM3kA1aOe4uwNabKSG/QDX+2s5dvcUbB+p0PeAuCs9f
+         HCxRR19pTGtujsn7UPBwvIlqK2Nv1ZA2uFY+oFIFZbauiGWbatJZVnPpDed4XA6mGcki
+         zs8jFcAZkTGeMOGO2ZrykTKJg3jYzJ7qZobMUQU04s7Kf9NqGlAC9G/oxjXIfaIAtvUL
+         OnRx4LSH89U14ZtF4oeXX9YYygjprg9Uhqw523Z3sNKHJK7de6CqzngIxwh9fk5Dw5Ah
+         LnzcPqDfLmle6bdamCeJrRshqA+6IBcMtpAHSsDlsnOl+T9F2hIEgburZm5Vjm7cSqVK
+         RN5A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797591320; x=1798196120; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SJAF7pv7TwpXBR2rmdSayCBHJi/lGES+7J4PH2oGSGQ=;
+        b=JlSH5yo9YlHrunXtove0xx+btylV4OZZlg/cBkRoOaRXBHCxtlWrNP5x7+l7ngSuRb
+         efUgrE7k4YsRhcF+ACU0VEF2c1/9Sy29PYiaKQYr4W/lvVSNVcEWwHc5dvvOYunY2S4U
+         H4DEM8j8r58qINA6AxcskCNf5miyuxsIL3ZsNKN1+eIii53uW2qnebZQ9ri16fv2GP4Z
+         o1c+7nnr+M+PmFC9dVmySk3zOKSWK9S59Srv93sB/KpY4rA+bRKXr3DAybpkaGmdDcOu
+         kIcsPmNgaOAZL0icdCDMppfOrBYQyBwmGxeIAgG8em45PVCjeBRUAOUfQNrdbiNJ3ou6
+         3RGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797591320; x=1798196120;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=SJAF7pv7TwpXBR2rmdSayCBHJi/lGES+7J4PH2oGSGQ=;
+        b=HRAsoXzSPLz6Q0Ol5spbpKXdMflD5as50fywQqISJvVdbJfWhEQjMo2hg86q1vFIgC
+         YZ4bBt9PWFWoX+ZZzbCRx5e5RRqgEamUCRl/mSHJrPtUfmnLbMQk3ZDF/dnEAQqjtEAU
+         tehLoW0879gyC4blZC5Xr5cQVv6uLb1krWZAghbW0GjKQ2yMBXao+JctCjSnkhaEcB5k
+         4WKCSnno7KoWGnkpP3hyK7oHeLcRe0ScKp0NmFRpKBBCtIZCww0UHwgBZ/kQAdJ+gRzK
+         tGTXbBo9UaNBcHcGOEPEwqUCU6s39Gb7/qJ8TkYoouWELqeD4c7SVpPmEomFLIJUDbxK
+         af+g==
+X-Forwarded-Encrypted: i=1; AL+hErFEvo3gcMS1YF/Al4mJ8vnldgeuHTr8/qPHtp5REx9fDcfECkzKT0+vDSy9/OX5i1xA93hRfWIciN0zWIovdw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFR9bmYbehKAQF6jwS0bHWk4zwSA7pC5HKdGdg1tKgH7rELP/C4
+	YLcQV1eZ9ptMWCDVI3VgvYkK6cieJ+tIaHkBv7HICB1kIdE3idnvYm0+mgN5S4wxpDcK36ptO/B
+	BZ8UDWyDMAq4SYlsNGAtszYyii8OlI6Y=
+X-Gm-Gg: AZFdTZeAufS5eo13cWXl2BNnetynGVM6Yqg/tlW8J/slRSUM17fyrVkboN8ZcJ7wx76
+	WjCZwIIyiNi75tUxam0nYbBVfmTwDCHJ7987ynm39lRLygkHAj17ghxpJ+JTh74xDkM0wKBU+xR
+	kg9INmMpfBTMD8dKHIlckc3L5KHhLQ0lq1tWgTLFjTdZ1MvXBBNuwr+rDxxV1Tv0AzSQSwqgkup
+	Oervqg8cAocPP10vhEhXI7PgiJ6T6L0P48ryHxKQaAhAqiNCPfKx4Zkihm4qzdHcLnNtBWaFUWZ
+	eAoAMphVo5VpZEu86r8GMwF9ije/V0I333oWrPzoC+7lWm1Ol8tXP5Q4T+bF/Bwt1ponip+GLna
+	XzEfnCTUxPh2WZH1u7JrC4vkfSNs4m9/LCK7wLIzbblT1Qa6Lfe25hUbUbzWg3EGOMBMyNaPjFf
+	9zesXpsXTkwM9Zg8fijjE=
+X-Received: by 2002:a05:600c:8b27:b0:4bd:a3dd:189c with SMTP id
+ 5b1f17b1804b1-4bda3dd1b21mr38459165e9.7.1797591320026; Fri, 18 Dec 2026
+ 02:55:20 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -68,133 +104,34 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="hlxwaesiqnugskwx"
-Content-Disposition: inline
-In-Reply-To: <DNM8W4HR1LD5.2ZMJL2C7XTJGH@kernel.org>
+References: <20261204145156.2564382-1-poilandgginchi@gmail.com> <179758821666.3884985.13618926476705991402.b4-review@b4>
+In-Reply-To: <179758821666.3884985.13618926476705991402.b4-review@b4>
+From: Poil Zero <poilandgginchi@gmail.com>
+Date: Fri, 18 Dec 2026 18:55:06 +0800
+X-Gm-Features: Aa3M54rmq_7X_lsDSP4fdtkJGe6tPbPIV3W2ZzCYfFCtm_V-zEtgddO85u6xboI
+Message-ID: <CAGdLfDcfM-qOm_GpRxUWQJ_UxNqoiJAEvQ6k71QiSeLFATeYMA@mail.gmail.com>
+Subject: Re: [PATCH v3] rnull: reject device size overflow
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Jens Axboe <axboe@kernel.dk>, Boqun Feng <boqun@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Asahi Lina <lina+kernel@asahilina.net>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Zhi Wang <zhiw@nvidia.com>, 
+	Joel Fernandes <joelagnelf@nvidia.com>, Carlos Llamas <cmllamas@google.com>, 
+	Yingjie Wang <x-professor@outlook.com>, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On Fri, Dec 18, 2026 at 11:03:36AM +0100, Andreas Hindborg wrote:
+> You may even want to split it out to a separate patch: "block: move
+> BLK_DEV_MAX_SECTORS to blkdev.h", with a short commit message on why
+> the macro has to be public (the Rust abstraction needs it).
 
---hlxwaesiqnugskwx
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 6/7] rust: drm: add bridge producer abstractions
-MIME-Version: 1.0
+Thanks for the review, Andreas! I'll split out the macro move and
+address your other comments. I may need a little time to prepare
+and test v4.
 
-On Wed, Dec 16, 2026 at 03:59:59PM +0100, Danilo Krummrich wrote:
-> On Wed Dec 16, 2026 at 10:55 AM CET, Maxime Ripard wrote:
-> >>  impl Bridge {
-> >> +    /// Allocates and initialises a new bridge, together with its dri=
-ver
-> >> +    /// data.
-> >> +    ///
-> >> +    /// The bridge is allocated with `devm_drm_bridge_alloc()` semant=
-ics: the
-> >> +    /// initial reference count is dropped when `dev` is unbound, and=
- `T` is
-> >> +    /// dropped at that point too. Use [`Registration::register`] to =
-add the
-> >> +    /// bridge to the global bridge registry.
-> >> +    pub fn new<T: BridgeFuncs>(dev: &Device, data: T, type_: Connecto=
-rType) -> Result<ARef<Self>> {
-> >> +        // SAFETY: `dev` is valid by its type invariants;
-> >> +        // `BridgeFuncsVTable::build()` returns a valid, static
-> >> +        // `drm_bridge_funcs` pointer.
-> >> +        let container =3D from_err_ptr(unsafe {
-> >> +            bindings::__devm_drm_bridge_alloc(
-> >> +                dev.as_raw(),
-> >> +                core::mem::size_of::<BridgeContainer<T>>(),
-> >> +                offset_of!(BridgeContainer<T>, bridge),
-> >> +                BridgeFuncsVTable::<T>::build(),
-> >> +            )
-> >> +        })? as *mut BridgeContainer<T>;
-> >> +
-> >> +        // SAFETY: `container` is a valid pointer to the block alloca=
-ted by
-> >> +        // `__devm_drm_bridge_alloc`, whose `data` field has not been
-> >> +        // initialised yet.
-> >> +        unsafe {
-> >> +            core::ptr::write(
-> >> +                core::ptr::addr_of_mut!((*container).data),
-> >> +                ManuallyDrop::new(data),
-> >> +            );
-> >> +        };
-> >> +
-> >> +        // SAFETY:
-> >> +        // - `dev.as_raw()` is a pointer to a valid and bound device.
-> >> +        // - `container.cast()` is a valid pointer to the initialised
-> >> +        //   `BridgeContainer<T>`.
-> >> +        to_result(unsafe {
-> >> +            // `devm_add_action_or_reset` calls `drop_bridge_data` on=
- failure,
-> >> +            // so `data` is dropped even if this registration fails.
-> >> +            // Registering after `__devm_drm_bridge_alloc` ensures de=
-vres LIFO
-> >> +            // order: `drop_bridge_data` runs before the initial brid=
-ge
-> >> +            // reference is dropped, and thus before the container is=
- freed.
-> >> +            bindings::devm_add_action_or_reset(
-> >> +                dev.as_raw(),
-> >> +                Some(drop_bridge_data::<T>),
-> >> +                container.cast(),
-> >> +            )
-> >> +        })?;
-> >
-> > I don't think that's correct. In their data, bridges might have two
-> > different types of data: the ones used related to their underlying
-> > device (clock, interrupts, etc.), and the ones to make the DRM driver
-> > work (things like mutexes, workqueues, timers, connectors possibly,
-> > etc.)
-> >
-> > The two kinds have different lifetimes. The device ones indeed need to
-> > be dropped when the device goes away and their access gated by
-> > drm_bridge_enter()/_exit(). But all the "framework" ones need to remain
-> > there and be dropped only when the last refcount to the bridge is
-> > dropped.
->=20
-> Yes, there's two lifetimes that need to be decoupled. The lifetime of the=
- core
-> data structure and the lifetime of the associated private data of the dri=
-ver.
->=20
-> The core code should take care of this by synchronizing core callbacks th=
-at
-> provide access to the associated driver's private data, such that they ca=
-n't
-> reach the driver anymore after the bridge is removed.
-
-I know we discussed it a couple of times already, but still not really
-sure how it could work in practice. Let's assume the worst (I think?)
-case where the bridge is removed while a commit is happening.
-
-You're after the ioctl has been made, so gating any driver access there
-wouldn't prevent it. And yet, since the commit is in flight we might
-still do some things at the driver level that are important, like
-sending the vblank event.
-
-drm_bridge_enter is pretty new, so I don't think its usage reflects what
-drivers need for now, but if we consider drm_dev_enter/_exit instead we
-have things like:
-https://elixir.bootlin.com/linux/v7.3.6/source/drivers/gpu/drm/amd/amdgpu/a=
-mdgpu_gem.c#L130
-
-However, that's true that the vast majority of drivers just don't bother
-and abort everything when drm_dev_enter() fails, so maybe it will be
-good enough for now.
-
-Maxime
-
---hlxwaesiqnugskwx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayUO7gAKCRAnX84Zoj2+
-dj0BAYCT9QgNB4v21YsK9astcftCLhuPDQuRbm5bJbI6xYzZXXVQHaMt0gkvVVxK
-8Pnenh8BgPxrAUL4vuoHve+3gYAbozwfdNOcBap8tYTMjziItgf11L5Ei1fzZq4a
-Hnd+3HZ2sQ==
-=CUjn
------END PGP SIGNATURE-----
-
---hlxwaesiqnugskwx--
+Shengqiang Zeng
