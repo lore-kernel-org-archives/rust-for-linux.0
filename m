@@ -1,80 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581287;
-	b=U9a3wWYECDf9xznhDA0osN7OokhqgwKkUBYNyS0jFFpo/FuVAsHBJfz7ybGfhjter+C5
-	 AnNf9E/7f2k+cdbAESJHfCrBNT8iGoWZ++SZdfhkhi1TQXWUy7+DXsNXMYualYFquanga
-	 d0Bh6F0xJRNXa9E90NCNQCAxLWEg/dB2Y3byF9V1XLOungX3bxsHq7ueAhhuLsxRum3x3
-	 ZfsH8pnu79BnTmiZQ5vP7aBEIiCAByPr0FArWWRy3jLVnS9YLpZt/M2eCwgB2zwZIHMLQ
-	 HU8+uBzaWUqU6MI6MNKCTxC7ySyGbl7ZAF29Jw35da0H8S6KseHk7ICYtX+sBmt0Tig==
+	t=1797582613;
+	b=d9/+K8sMc/zoxlwjAgrlLnZIt3OYzwuIz3WEUx5z20EZyE+IDR+Sk3exmwYO+57OYsQJ
+	 kF3/xHJ/XRQYK0AuxYscQo9AYFFb7wP2brXRU5DOM5z3uyuZJxGS/mDbD4jrZ6lDfR7vF
+	 K/uvn6dlBtZhklcr3lvDmOudhZxWJg88eoyMwqcgwlREyE77unoPcRdKR9P6MV12mqJLY
+	 7EHoetI6q8jY7gY+YyQCFkcC//gN+JyMffXWOME0/L2KWtCxncUonYq+dj5tLJVKVJv/e
+	 uEo78sAAT5jx9wk5xU3t0MP8+/+ofOa+py/kB+2d0wAsTu8j4/G8SZJDagZNreX4WJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581287;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0vzvQeCTPb2JH22SfO+wd4I/X0Hh0khQp/kagmzV1zc=;
-	b=d07FXEcM094g7TGGSWOtsUg+hXTEAxVWMMW1ygexTdUOjGA34cRVtky38CD/PRmaCo71
-	 FnjEzBuikTXVleh8RxgB3NHaoZB+R8uNb0KQbJagGcBsnUJ+aH5PnO5MYbpku5ufXiGEw
-	 0D12ISGxFmRAXzlJNu6dnit6AW9GiLUfj7dfcCXug/w+yUydz/3mhv/fBa1D85fCZWNmE
-	 nElotvpRIlzwZLY+5Td6QlFTbSvph/hpQ5OVpGVLolUOO/QXav7iPMzM6NdHWSE5SpcHE
-	 Euc3cR5ZpvmFmkLamv5XcS6rIgA7U9MJllzp05YRiVymFehTxcPjXfkQfsh08VycrWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582613;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
+	bh=j70WuBSjkBFOse/6PfQC0cIuOw6NZ5ZB3C7/iNbCVtI=;
+	b=sp70JYtRdJCeOOVcrCZ+9n8utlh0pzWnp1y5wPgWOuoyaZnJseA86SusA3zi1y8o9F8T
+	 9ke+2HSlLuWoSmnkA3r9w6zMBlW+5JknSTUFAXbHA/UYqS0E0wTOA8CnMnlJbXWUPnRcH
+	 216dSpxWK1dIPixCwhCHATmMhkgc4GWKT2Cv3AnF9Osy8s9mZhiyGcBH03AHjGHrrZjEk
+	 hIHo2Iu27Ybvrjm4I/SZj91M6QnwoeZGaOY5dnT4KFYjLVEuLY9R6JBYtAOyf6Opmrd7q
+	 zkalvp1G7U4YmSpzAylWrsViKbtND1Y3JM7uZ8kxu/MY2HLs+6NbSCLlBFmhIU9tqKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=vGAfXE9S;
-	arc=none smtp.remote-ip=203.205.221.202
-Received: from out203-205-221-202.mail.qq.com (out203-205-221-202.mail.qq.com [203.205.221.202])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nhLYGlKv;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B6E606A32D;
-	Fri, 18 Dec 2026 08:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2B6E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95760606A339
+	for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 08:30:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95760606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=vGAfXE9S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797581283; bh=0vzvQeCTPb2JH22SfO+wd4I/X0Hh0khQp/kagmzV1zc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vGAfXE9SNqp0vK3twzv+qKN6cyI35g8+1UKOKN0gyqC7E2437TLDbBRD4p39/lPpY
-	 8iQXS99mDgIyrG3ke/HYDIs6teBMnshHU3ljT825ySG7WpcAy0xN9GjZsfp0dpFhbI
-	 GkikNl6bCYzRlN/QT8PMITAQcRz20wRHmXJuSRRA=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 20035C30; Fri, 18 Dec 2026 16:08:00 +0800
-X-QQ-mid: xmsmtpt1797581280t2a7rbx9z
-Message-ID: <tencent_946C7722DB5D453A97C5465EBA8903974205@qq.com>
-X-QQ-XMAILINFO: OIJV+wUmQOUA9yg1BCisIOsjWxfKyqUFoUhqtuWNnkag43MLA82HL/7Yt3CGhK
-	 MU4AVE+m4dVpsgqIVSKgfYnPNWVcQa+hWOCgj9vwNu7BiPr78gUlpZ5IyDmZotrk7/O1duIc1cjh
-	 APGj6DF8QrJ626zu3Mz58yGuXEHz7Ra9kziukD+g+jGdWZkUA4SujB6zvU9ITTWKUfTGb6ddSY6j
-	 mfif0cQ6VNh4tsVkJKdA2a5/ON3tD90pRslxy2dfRqeMCij4PrRysc5gu5++dUcTo2mBGoPewuzQ
-	 S/Uk+eJwbmL1VcKGm1ZjAibLaNJaHyyEW4pxRxcR5XA7/ynu0mn9Cl/6GYa52Fp7y8EHqb3PC4Kz
-	 4OtBLhODqf2sa8U0fnCVsukc9WULcRpTr8SWoddgpsyEwK6yVysgnB+kZ+iEeoNg/UHsxNzWnIM8
-	 tAddNRfnRgBfmo/4a5bxzcELbZ5uhK9k0VXnwt0aE2ED4xk9Zmk2S2jeDIAiKitzKuZkY8rwtUvF
-	 9ckNt9J9Os/6dS1BFzUHDG6jwMOHDrgzgvemzFIPfFvuqcqMfSviej89xoW+39/LBlCfN3nZ3Flv
-	 caFLdLdNjbFNO3OFryVkJweVBMj1h93Nomv6x2mezNIUxL8F3DFKIQd75JurkQonJJ4efAY0kGTz
-	 nNTdBsx93d2UzGLNilzGiLeGM89WsKGluvXAnCcc/6FY7bP0qoc6Tppae8rCNv+Z0/RIs6KlB8+4
-	 V9NLKZWpHv2gpHfBQdfg/pztkIZLkFdYzJLRv1T+VDm+OCy0V0y35tNZSlc71Z3y+GRhHGJnGNRI
-	 ANfRU1h7vC+C4qXcMx9G0Qk3cIQxHAX9E3HKZt8nqevizrju5K/ktms8Tp+dgRQZdo2CXGWiIHPl
-	 fy1TQE0YYcFLnBVnBRDt1WNtqEmb8PVHzBX+P7uJ1NIIygPkVi2v5G03J8IgqFRE7J4wypWB/SEG
-	 kijBepPAl1Z2McDyaCEV6tALZfRTbulGixpqLCicihev5lFaKw6lvcN4ys05olMn0H+2UbOdFL6u
-	 pP8yY2kZHPOHOcmer2SWZRAOYtuc75h/hLyuO+M6V1U0GkpHntNpUu+BJh2lcc72gKYJkarJHy1M
-	 cRPlXi7wY2TpvU1TYiutIJloLWTA==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Shuai Liu <847807867@qq.com>
-To: Kerem KIRMACI <kerem300yt@gmail.com>
-Cc: Igor Korotin <igor.korotin@linux.dev>,
-	Miguel Ojeda <ojeda@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nhLYGlKv
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so786461a91.0
+        for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 00:30:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797582612; x=1798187412; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=j70WuBSjkBFOse/6PfQC0cIuOw6NZ5ZB3C7/iNbCVtI=;
+        b=nhLYGlKvHasuO/vDcHCxumo2QZ6gri7ganNx6sFTCKXacvgk7o2P3uR09og6Dqlrmb
+         zOWRq3AIPoW4gfcLfHVJNsCD+YrZoJh2re8m0EGSojY1J9UhdzIq7btyp+wniJyBGK6o
+         RcsnL8Ff8MGQcAiL+Bb0MfmA3d1tb1TEuz7r+2xvZ3HylDGli1vWBiCgypyJHgRW0eAY
+         ZwSqUOj1OCJy+nZoR2cLKnb1S9AIYxhpiAY7He/HmevJN0+OE9qpUeC53gfxT7rnIdcn
+         1gENYQFWE2OeWlKcQ4GCKsxt6Bu0J+5HMhIjqOuGd6L7H2nVWGtYtLJ4kM35REVJa9A4
+         EnZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797582612; x=1798187412;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=j70WuBSjkBFOse/6PfQC0cIuOw6NZ5ZB3C7/iNbCVtI=;
+        b=NUcfxGxqy9mS/pE1e+JF/CIAsWG75nXxToYTCdZn++ZiFpITwrVDgKvXbHLl7dyQRW
+         9JockU8FnB8Pf9AbzC8fCB1308vpdktaoh78OWJSJWGwxipBekD6jG+MCHLXZaEAnmT6
+         MCv20G6b1c3zXiIyMQxFphILD77+XlmW5tycX1xd+zHeAOtfq8iJf2vHRfUumEyYWG49
+         jGfbEsD9e+HND3bPjEj5lpgsG4nofPes3WJfoR/cP5wtj2SqPcBEkVhqQBApRTZX7ANF
+         /AXs5YA1AqBG8Rujp97HK78ZJJVhrg/bHFUsRKUZebM41gEkElhMxNMosF1CRTdPJGX9
+         3jdg==
+X-Forwarded-Encrypted: i=1; AL+hErEDs7eKdBCv3MmkfyYtusiXVjYpxqu8Bs9Vw+t6OQSuk2ZL0aqYkDA1vxpeBbqjtUU0c+bzsGcL7D51QYpwdA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEoeWQwuAqcF7LtJG7p6gGEmJ861QFsJx/w4rcoX3KnQy3ZCn0
+	1gHQehdXGJwLy1f4YeOZ5ULGfrESVlbhN5X8+l0tqfsKczMVkfuHUTMi
+X-Gm-Gg: AZFdTZdmIyiNBRFv4nCV1CLYrgcOCv+FAm6/9cj9xixSVWCA05Fv5m6Ov5EJZ+W3ehE
+	rb8X/HPxvA1TzENKx6t7z0ZJPRYLaOgrTC4VHUOxVoOhK/5LTkhQ8ignZi1jsWcNfPJY96CLcaX
+	DonyHMXBuoIntY3vAIMVFsGAhvNI1ujpgTbrDLcYwfdFktmb0ZeGhsLMvgAtTIqIk3gBQquhTtK
+	ee/vGF7LgNvFPLMrUHraid+p9a3RS4kePjZaZ0la3Q7ODVk5djg+WLtFLPE+XQ8GHoBYPMbHgEY
+	F7l6KGVNbi8ebRv0xEWhsJTN9HLN6n49w/CKvLDoyM/XYftsn2NZjaMl//a6us9GhIic2rCv2Q0
+	FtJ90wqQPZXmRnEoBST3bdza7VVeDD31OHLXAEPyUGITkAnhNWBJwpIBIyA6dPvLo2s3pK6JrLo
+	H78pTGvZrNz2w2Q7F1NgpaMu88TPZP7BI3Cjza2mrzRGP3yLJbmohJOZBagXgU6+cELLqYQ4TFk
+	erHRxTXHpoqSz+S6GjbJlE6JeJb2r6eoUJ+o49nt8Wxj0JdDEMCxRxvdrg5BMJYYggDwoeWVugk
+	ilSKMKIZVVBqkbsy8WzYGx34XwtBTYPzr52jdvHuTa+qrTgWFZLlCAfTsRCy43583RMfchr1FgN
+	0w2GErgY6reCq49MJpnkSeMpcEuImWff5drbNh7qKQJdO+uw=
+X-Received: by 2002:a17:90b:2811:b0:3a8:495b:d64b with SMTP id 98e67ed59e1d1-3b96f59cbaemr3361896a91.4.1797582611624;
+        Fri, 18 Dec 2026 00:30:11 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d7715sm20085767a91.3.2026.12.18.00.29.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 00:30:11 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Carlos Llamas <cmllamas@google.com>,
 	Alice Ryhl <aliceryhl@google.com>,
-	rust-for-linux@vger.kernel.org,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>,
+	Wedson Almeida Filho <wedsonaf@gmail.com>
+Cc: Matt Gilbride <mattgilbride@google.com>,
 	linux-kernel@vger.kernel.org,
-	847807867@qq.com
-Subject: Re: [PATCH] rust: i2c: mark trivial I2cClient and Registration wrappers as inline
-Date: Fri, 18 Dec 2026 16:08:00 +0800
-X-OQ-MSGID: <20261218080800.177509-1-847807867@qq.com>
+	rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 0/3] rust_binder: correct binderfs magic and transaction input errors
+Date: Fri, 18 Dec 2026 16:29:33 +0800
+Message-ID: <20261218-binder-batch3-2-functional-v1-20261212-v3-0-512a2b726c6b@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217081954.312274-1-kerem300yt@gmail.com>
-References: <20261217081954.312274-1-kerem300yt@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -84,28 +117,52 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261212-binder-batch3-2-functional-v1-20261212-85b8130c7a78
+X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-Hi Kerem,
+These three patches correct the binderfs filesystem identifier and
+invalid transaction input errors in Rust Binder.
 
-Verified the three symbol-backed hunks (inc_ref/dec_ref/drop) apply
-cleanly and are consistent with the I2cAdapter impls above. Two
-comments:
+Patch 1 uses the UAPI BINDERFS_SUPER_MAGIC value for binderfs.
+Patch 2 returns EINVAL when the transaction-size sum overflows.
+Patch 3 returns EPROTO for transaction-stack protocol violations,
+which are visible through BINDER_GET_EXTENDED_ERROR.
 
-1. `#[inline]` on `AsRef::as_ref` is a no-op for symbol emission: the
-impl is generic over `Ctx`, so the body is already available to
-downstream crates via rmeta and no standalone symbol is emitted
-regardless -- it also doesn't appear in your nm list. I'd either drop
-that hunk or justify it explicitly as consistency-only.
+This series applies to v7.4-rc5.
 
-2. The same wrappers in platform.rs, auxiliary.rs, usb.rs, pci.rs,
-serdev.rs, device.rs, task.rs etc. are still non-#[inline]; might be
-worth tracking in issue #1145 so the sweep doesn't stall here.
+Build-tested the three-patch series on x86_64 with LLVM=1 and CLIPPY=1
+for rust/helpers/helpers.o, rust/kernel.o and drivers/android/binder/.
+Seven source-derived host tests pass transaction-size boundary and
+transaction-stack error cases. A source check confirms that binderfs
+uses the UAPI magic value. The exported patch emails pass
+git am --whitespace=error on a clean base.
 
-With hunk 3 (as_ref) resolved, feel free to add:
+Changes in v3:
+- Drop the ioctl copy-error conversion patch and retain EFAULT (Carlos).
+- Add Carlos Llamas's Acked-by to the three remaining patches.
+- Respin the series as three patches against v7.4-rc5 (Greg).
+- Rebuild and retest the revised series.
 
-Reviewed-by: Shuai Liu <847807867@qq.com>
+v2: https://lore.kernel.org/all/20261217-binder-batch3-2-functional-v1-20261212-v2-0-3508f53cb975@gmail.com/
+v1: https://lore.kernel.org/all/20261212-binder-batch3-2-functional-v1-20261212-v1-0-e9727a54c222@gmail.com/
+
+---
+Shengqiang Zeng (3):
+      rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
+      rust_binder: return EINVAL for overflowing transaction sizes
+      rust_binder: report EPROTO for transaction-stack protocol errors
+
+ drivers/android/binder/rust_binder_internal.h |  2 --
+ drivers/android/binder/rust_binderfs.c        |  2 +-
+ drivers/android/binder/thread.rs              | 12 ++++++------
+ 3 files changed, 7 insertions(+), 9 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261212-binder-batch3-2-functional-v1-20261212-85b8130c7a78
 
 Best regards,
-Shuai Liu
+--  
+Shengqiang Zeng <poilandgginchi@gmail.com>
 
