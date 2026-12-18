@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.65
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.61
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797616954;
-	b=eY0zsF7Io4LtgBM3zh/iXFZPJUTb3woqoDiOlBbrhPMoT/F7HDzolr4KrEuI3IUgTaFb
-	 cwSXLY5zCnPu2YXe5w20rAnvfvLq0tv06vkOsueGjWWWI7ODoPy+iD+FqvViKHS/N5w0U
-	 FdPC2u8VchUbTQhXn3I8HHiDgHGrr4LiEPQcTvxFj3m50cRX/okITE+So0F0jMcstMhvH
-	 PKtZkAnKvdSRWEGhuBDbzRMs2/Y4HvkA1U0l2cuGN+zi+7gzxnUaFCO2FGtO8XVbCLnRL
-	 vK9d/fXcpMhcMtBiYaPYEqohlslflROtTCxpYpgj4i8SY3xHaz9QaMV5GhKdxpdvLgw==
+	t=1797616960;
+	b=Zb3mi3uf9pNpW0T2XOcPXW/TjZQ3VIFpHIRPotYcZu6gsxmHDwRDBOaSBld99/3LdYJ2
+	 hkopr5Hd1EO5XE7ROIjhucTaG+oRltDsbCwpFZJifQDOJtUk6WbTYNiDUqNw3eGD8DtKp
+	 fyTEAu+Lk4e0fZwHSOLnOeANfVjcvJAakgl0ucN/6HNRQ7OB1IHZ8BF4R9Hxf40gAk6vF
+	 Py1YoXDBgpusj+/0iGv6SAWMEKDYhpfRqleOWpPg0nfG6S0xhZ3yGMfc8MIbzTQgK4NKM
+	 PGPpG9eP6wXossYhfyf4vhU5iQGv9XdGa04/yjFiyh/1n2hdF+NcRrIf6OXxR9L47vQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616960;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=R4nnezGBFNbiokhZkRVmE9CBTQ5fy2SprqT/szB9jl8=;
-	b=D6IB88o8nNLRElhEDV1mb+DAB+UJSiFT7srTtaSJJItBAchj2kTNUSOTPdkuwTFVL81+
-	 NQw70Us2iq4tLDiu7EUKmHBkMyNbPQpm3QLM72UGTc+efsZrqu6/3Fk8yYWC0uxdmXctd
-	 X3Mvm4w+s9QJrzHUTnZo2722+NVFZ9red7pcLaSzXs6cbcdwER2LtW5sGF4z00KmJdImS
-	 s+L5K46iK1ZxBIUVCOecs8KWi4eedjKSDMUZQe5+HRQkePoB+UoYIzfaK4J81QfsdmmoQ
-	 ++QhbE/MRBuFxD923lYGyXJ7rhbahNUOnQEb9cYyy93OpJYB62LOH9rJMQxYPAaL4Rg==
+	bh=kmbRlzutLSZvg2G4pImz9/5yigfLP8qU7l/3m1iYy/o=;
+	b=ToChiuogevD8nN0nFBYpY1X7UklsxQlUpl4tpdgbnEid4i9Xlle1Jv7KoWLu05fi/Mr3
+	 I5nWm1XZpxwwM/ETks7WqyJRXr4b6xXjcoyHN7d40ZIvXliEIVhP5UDf748e342XvF0Xf
+	 SXgWOxmf57xncPeOz7K+KPQVfnoFhxJfPNLtYazY1gynywU9ugJ4whtaDgFdS3H7yLnun
+	 mM2WME3/t41FqAoXKJSGqzRCLAJ2Vu5bPWXvIT68/eO9c4PTUFiUVolni4oPmlQuzU3w4
+	 ZgTlOtvK5hmzCMfgL+s+0iVILqVVjzTW+gBdgzTFVkLAMhAJrAAws74T2ujGkMqQaXw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AzADIdKQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.65
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010065.outbound.protection.outlook.com [40.93.198.65])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="Mk8TrOZ/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.61
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010061.outbound.protection.outlook.com [52.101.85.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FBE8606A32D;
-	Fri, 18 Dec 2026 18:02:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FBE8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CC0606A696;
+	Fri, 18 Dec 2026 18:02:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5CC0606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AzADIdKQ
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Mk8TrOZ/
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sdamlljiYG9svoOaJ2dB8PM6FPvxYC1WFiL9g9iPR3wKS2C4J01rVoy5/Uk1FPn15xATXz17pp7ASp0mDyfNW5DBmiFF7yDaRtIExxfj5ay20x49zlyuFqVG+s+2Pv1au+8aqfPYT2Th1dsDf4f5Cm3Yxs2ONsaFXnqXTKGr5kYjFSrm3SKl9lvE6qoY40QMkQ2vU18ghOH2975bS2H/xQhmPZR6CNZae8C4jrR4dL4J370cMCfnEYUNLNnSk9T8d6W7o6qC3ASs+k/rR8oun8CgNMg/XaJNTHSmiII6bLp4pLxseN1teriYqEeMVdJmBA/YlCpfTPck9uawT88Oqw==
+ b=xhj3YRWiPk2xodvrZGZWTXW9wKUDTDGlanpwueCwGXtmbolUfyIMKv1BtNwVt1BiBzI4ywYZEcqvCI20UW1aE0i5AW2lrbPBZgpWvVfhMNpqf53Ik11tqSQ88rvV+9BfOyunGMKQagZ8nCCrCPIWTem015J9YmQuYuYXfsVwx09WJjtSW0WtBCdvzzJprqm/5xxKEgUsi04mFtoWk1FjFZAlqbypTmjlwzStyshDk1vw7urnicetBdcWHq3tFqeEt1sdJu9TbYtbDCiJbizQLLut2yH7q3OceWlGwpW0GYUx0Js47o8yC6pY22x3W0Pk9nWpJKVBqElZaNwIg6v1KA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=R4nnezGBFNbiokhZkRVmE9CBTQ5fy2SprqT/szB9jl8=;
- b=ljoX+eICpictM+3RkbAqY2n9r7lcNhX+ROfCf+orcaWBI7aqWEMmUQnoE/VgzupW/EFF7htvNqpWyBa+/D8YogQSJXkZ6ZZBAxVVvbCK6AiiA+RPDgsaCSKU2kVkQSIfN2mz4TOvFE0HrwoXQ7NcDUCsYrTNiYAUJc3h/r8g9Ql2Lfk4x57Vcui3VgSUcZaUX4exfebsaVDfpXCC6t//UThXA3yjIeIQif7sGVHhISOyTf4oovh9oUrwAXut669gNFN5N4yVQHFErjQJShrGHL91tC/FMXt6bSruHdsgJjQc2cphpLWF3tYZb61PKkzScgC9CT8Tab/9Z/2e7Ma5PA==
+ bh=kmbRlzutLSZvg2G4pImz9/5yigfLP8qU7l/3m1iYy/o=;
+ b=MCM2tbzM/21t3luKTRtdkMoKRpAHvYEz5PybIDa3j0NhUwt7SX5CsfJsq2iZc8NVKMnBJMjBlT6S/19RsoZUHd9tk3gc15LhsQXtmOGVBoRjoN/7Ne58UVGYSCg9wx9UMMT9zBNqKydfLxeQNDNyR4j5OLALpJznj+pBqx5vS+KUVHiAKm7G2pO7Ym7rddRoHL1NYpeCJvfJoHppndoT7tUEn5+2WSVHG8LDHIIy9KrcbmxAnsnh+jzqDg6EzAypm8hIQCNqQNNq7FFLSOiK5P/1bLoIskZlN3q/Ww4eyG/Cs34iHdbo+sArEreAnh1eTg4zVFbbIxJ3ISrkTbBoXA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=R4nnezGBFNbiokhZkRVmE9CBTQ5fy2SprqT/szB9jl8=;
- b=AzADIdKQrqdmgG7C7mtLRR6FLACwRU9ER6IylFAHYQ0fEzB47NTxQkxdEgGK785wOT/72azegMGRNMuUHHgZ7yOPi460j0OGxvPOCCo5cwr8hd0n3tJrfaEPvRekLmGcB9XATF6go/7S2DXRdwoGUyfFn693h0P28oDRGnbR7BUUhVb2tJ+dAoKG9JfUpEpLSK7uym0h2riSauXyHrpl7YsT7fAjBFflqFc3K1ktnSUB8BRZ6VZodAAmTcKLe2hWOhkxvw+DwOqQxdSW2bwL+2Uh4JRNgKudYNidvYQxWbPwsxCwHp67Dh8BwUCb9e/uUhQJNWuV5ox/Y8U/HgMyww==
-Received: from DS3P221CA0001.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:45e::6) by
- SA1PR12MB8143.namprd12.prod.outlook.com (2603:10b6:806:333::10) with
+ bh=kmbRlzutLSZvg2G4pImz9/5yigfLP8qU7l/3m1iYy/o=;
+ b=Mk8TrOZ/oytQLRLfvn5/tMxbC2CbRn5pFx2AByuyIQ/jOZ3+jMg0rCJStJRSDPgPAHCEOTiXvt40Ymwunn48tnXgL7xy0QLXvfYFemvqXaCtg12JLxzEUG7pxsPNF1kuPW5WpbeRX6V9lmsIqj8cqZF3g22IWW3a0n2rNctZT/qoUGhYT4ud7p5/L6kYuEBqGAMqRxm2Z+ZNUZJHkqZIN7oi3lQ8JCau/vDMWhY0O8Leg8lZB14mR6My8b2rUOOqrRkg4a/zvuMuzbq9yWtYa8IggTLEa9v+WZ9BfwHQ9sF8O1crUZR0Mb2NPiNQfJqxZ7SijPiYDe9qDblp4BT0Dw==
+Received: from DS1P221CA0003.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:451::12) by
+ PH7PR12MB5831.namprd12.prod.outlook.com (2603:10b6:510:1d6::13) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 18:02:27 +0000
-Received: from DS2PEPF00006E25.namprd05.prod.outlook.com
- (2603:10b6:8:45e:cafe::ad) by DS3P221CA0001.outlook.office365.com
- (2603:10b6:8:45e::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 18:02:33 +0000
+Received: from DS2PEPF00006E22.namprd05.prod.outlook.com
+ (2603:10b6:8:451:cafe::a7) by DS1P221CA0003.outlook.office365.com
+ (2603:10b6:8:451::12) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 18 Dec 2026 18:02:27 +0000
+ 18 Dec 2026 18:02:31 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,22 +81,22 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.161 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.161) by
- DS2PEPF00006E25.mail.protection.outlook.com (10.167.23.218) with Microsoft
+ DS2PEPF00006E22.mail.protection.outlook.com (10.167.23.215) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 18:02:27 +0000
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 18:02:31 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 18 Dec
- 2026 10:01:58 -0800
+ 2026 10:02:02 -0800
 Received: from xinmengs-dev-vm-linux.nvidia.com (10.126.230.37) by
  rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 10:01:55 -0800
+ 15.2.2562.58; Fri, 18 Dec 2026 10:02:00 -0800
 From: Simon Song <xinmengs@nvidia.com>
 To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
 	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
 	<linux-pci@vger.kernel.org>
-CC: Simon Song <xinmengs@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
+CC: Zhi Wang <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
 	<yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
 	<airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
 	<alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
@@ -105,15 +105,15 @@ CC: Simon Song <xinmengs@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
 	<ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
 	<kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
 	<aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
+	<daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+	<jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+	<dri-devel@lists.freedesktop.org>, <peter@colberg.org>,
+	<xinmengs@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
 	<linux-mm@kvack.org>, Lorenzo Stoakes <ljs@kernel.org>
-Subject: [PATCH v6 1/4] rust: pci: add StandardBarIndex
-Date: Fri, 18 Dec 2026 10:01:32 -0800
-Message-ID: <20261218180138.3970518-2-xinmengs@nvidia.com>
+Subject: [PATCH v6 3/4] gpu: nova-core: publish typed SR-IOV PF APIs
+Date: Fri, 18 Dec 2026 10:01:34 -0800
+Message-ID: <20261218180138.3970518-4-xinmengs@nvidia.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261218180138.3970518-1-xinmengs@nvidia.com>
 References: <20261218180138.3970518-1-xinmengs@nvidia.com>
@@ -132,97 +132,266 @@ X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF00006E25:EE_|SA1PR12MB8143:EE_
-X-MS-Office365-Filtering-Correlation-Id: befc8600-7c0d-4709-5597-08df5d3113bf
+X-MS-TrafficTypeDiagnostic: DS2PEPF00006E22:EE_|PH7PR12MB5831:EE_
+X-MS-Office365-Filtering-Correlation-Id: 952ba7f3-68cc-433d-1a6e-08df5d311644
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|82310400026|376014|7416014|23010399003|11063799006|56012099006|22082099003|18002099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|10067099003;
+	BCL:0;ARA:13230040|82310400026|376014|7416014|1800799024|23010399003|36860700016|11063799006|56012099006|6133799003|18002099003|22082099003|261021121427099003|261022113327099003|261026121527099003|261022105027099003|261026140227099003|261021123027099003|261028144727099003|261102123227099003|261009223027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	7ZH4Kmd606wyyB/qCUiymFgkKYbblxkjDT3N47OHtzV6469RDVuDN6tfMijEAsO/ZP+LtSdriSkYFmSPpYCyflKhDVx3/V+weqiuyOELZ+DYvmRoCV0ieHbP90uEQESKLBw5HV30+MF2P/C2O+lqC5xdeOe2grflx41QWUidPgiW9W4fX4agC0tZsiyx6pv2ksM8rb+jyIuweN7zGae2dMBKjiXM1MTQHI0gG6C+gDxSof8tmpsDwS+IHaVBZt0CY2R9mXlPyXGFsD8MPlLwzHLVyORDf+jsDAdxsPvF9e+oZsLrFV9Mvatw0P6egr1EQ7rzzq3YeGs5dblOCNkX9xafhRQn5+GXVBjvOCuRrgM1Qc0FAXyhOxeXbWdTC27e8wJNMORPavTkxRA38Jn7quq538z95D741k3tuW5PnW0ne4NC07iSd/YkX4CuHaZ27DhngxbOCfZzQ/ILqVXNYgH0aEcf/U4M+W1s7jthQysPLXNajE7IlRnn50aqOR458bnQVGqU6Pbr5N1e+Pe5R3JUNRIjz47GpEZ9uo4qHegvayRgbHsMV3J4kOFQdVJZbDPDqDhNtDXsjiHgzghfh+PTSo5jokyTdlgqUD4G95a1r/Vnv4HzRjaBIFkOpCTwkm0NvXIyJGTP1uvAL0yDKLqWh1k6/9Utvb9jtVTNQS83rP0ftE1qtgyDDEBmlc/bHSpfwxKAS3WWE8z7olXxAQ==
+	D5mJLF9Lk4HivE9Y+yYfbh4JFBkPiNU1Ncu2vvk0RyBKnuAwKVhUtRs/ouG/w1/hNnxQdDQHup2DnP41AP1/jdyCSKbGXXVQEgFgvQ+hTfkgspGiKuMmOivh9vtxsfN6A7Ea0dXhGWDcF4HIqF9xhlt1PzEGEMgyrvL/8vEDzWMkeH0CgOFlXykv5RHf0mPPDwfGFjFNIyi6vx8paNalZ2x/iK6V5gC3l55ng3e3Az8f3m/l/8+FV3nb2Qvdny9liG+zHD67fS186GuUa7/aNmrTfC+hKhpIR57LgBIwmUqmuvluGDbWkB6bLz/386FwR3VPnjQW7+GRCoy/byB6zEBcTqJc3oFR2No27Csvj5yKqKlKNFqvuCvc8N17opGVeIdjcboH0HpXmHEWhaDThA+F5Wpfp5jXUy5NIfxpeMg9HK0HbzuYqzMWfB0XBKB/gYttLQvtRCxUkAjkB9UxQJKoNGchfug6l+jApSOVCFNpRwp0riij2konszs9JAdwIuFkMdth4GGXp7eJKBh/oDr20c8gMUqIl/Baq/a1PANzTlMZadf1xkQMo7PC6fazGfAmvnF42aR22o5F2SNOR/AUrzILQysKe1JTdxHL7ZRwc0Kq4vTKWjGkFC3mGutMLppCb83ohOA7wN5iHI5nsAQFcTCwetj/AQxICFLe7oI3NJ72TlitkFEe8z8S8VEAZkCfqxx00fTxhjMrO0XfbQ==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(82310400026)(376014)(7416014)(23010399003)(11063799006)(56012099006)(22082099003)(18002099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(7416014)(1800799024)(23010399003)(36860700016)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(261021121427099003)(261022113327099003)(261026121527099003)(261022105027099003)(261026140227099003)(261021123027099003)(261028144727099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	VKbqtB+9KHbGzC/lf8WYpLPhQ6HbNQVmUygx6dIf0vI5YPB1NIqjF0MfFMPx+0+xcM3FKb7GdQ6o1HPI22qAnKootMUxgHunZYvoOfjUpVIeis3eo9+v7cD5e3/V2iW5/tYFVdRid0oB1C8DPW5yCEVpRLrPHZes4LYnjNFNk1E20qyNl8nJBKyUFvpbt4DLgoJgDLQReyl+gbBhhEZlH0kHGVkmSh2cOa9VZS/k6Ax8LkmwKZ/sELYc8G9YHLvAM3vMa7hXI215dvv7lfqEkea70Pq4lXq4n/60w3yvfw/wz3BfYWfKT3t5xqd+ooeAeaoA2FLVPm5JnwTtdKhm4C2yPQhyXdNYKYlDp/KyEEZmEwRt3GsPXW6X6tWnOj0IryYKB7kZj8S0s1ffx2do3tpOoXKpAcA250Ns2z+DJXO43cv5f3GCpLC+vmMHKi8Y
+	PkSFqU6y0pdJYoFTlwyey1D88IucpVQ9kWg75VngwhIqxf1IyyHKqgZLuV5KcFMcePqdBbCR8/l/o1Z50Yeli1ffWR6z47PL8HOgPR4Y51icjeLa/x9w/tza5T+6nCUTvOtX1F8HYC3HktnBcsyxbHOZfcrAIJSeL9Om2EQ5LgXhR4cS4yDIGEEtRVyj6rMO+oIjbtyYxeRVHE6fyWF4FlmQ1Jple9538wQ+Ip/nde2bh6ol9Gpe2JM6zGeEWiqJBvfycWTvG3D/4Fl9V1XacA2CdvN6CLNKM6yeZ2sHDC2BPbP32/tmSWUipKmizpnr3CWfn8C/zNC5D039U69ZmEpXg7jX1OU2XT+lteIUjC/lYpSptylJPZRZYNFLTgqxY/9Ux8fTrdRyOyKPXWCTITad/hUYfSgHriXXS6orLguZ9rl10nG/IdzB/rhTWWdb
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 18:02:27.5006
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 18:02:31.7255
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: befc8600-7c0d-4709-5597-08df5d3113bf
+X-MS-Exchange-CrossTenant-Network-Message-Id: 952ba7f3-68cc-433d-1a6e-08df5d311644
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	DS2PEPF00006E25.namprd05.prod.outlook.com
+	DS2PEPF00006E22.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8143
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5831
 
-The Rust VFIO PCI abstraction needs a checked type for standard BAR
-indices in its BAR length callback.
+From: Zhi Wang <zhiw@nvidia.com>
 
-Add StandardBarIndex for indices below PCI_STD_NUM_BARS.
+A VF driver cannot create, reset or close the vGPU of its VF itself,
+because only nova-core, the driver of the PF, owns the firmware
+interface.
 
-Suggested-by: Danilo Krummrich <dakr@kernel.org>
+Publish these operations to VF drivers as typed SR-IOV PF data, and
+enable and disable the VFs through the SR-IOV callbacks. Refuse to
+enable VFs when the PF booted without vGPU mode, because the firmware
+has not set them up.
+
+Signed-off-by: Zhi Wang <zhiw@nvidia.com>
 Signed-off-by: Simon Song <xinmengs@nvidia.com>
 ---
- rust/kernel/pci.rs    |  3 ++-
- rust/kernel/pci/io.rs | 29 +++++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+), 1 deletion(-)
+ drivers/gpu/nova-core/driver.rs        | 38 +++++++++++-
+ drivers/gpu/nova-core/nova_core.rs     |  3 +-
+ drivers/gpu/nova-core/vgpu.rs          |  1 -
+ drivers/gpu/nova-core/vgpu/vgpu_api.rs | 83 +++++++++++++++++++++++++-
+ 4 files changed, 119 insertions(+), 6 deletions(-)
 
-diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-index 0938f03146b5..b086f1254c2b 100644
---- a/rust/kernel/pci.rs
-+++ b/rust/kernel/pci.rs
-@@ -59,7 +59,8 @@
-     ConfigSpaceSize,
-     DevresBar,
-     Extended,
--    Normal, //
-+    Normal,
-+    StandardBarIndex, //
- };
- pub use self::iov::{
-     SriovDisable,
-diff --git a/rust/kernel/pci/io.rs b/rust/kernel/pci/io.rs
-index 953e16735c6e..3acac112ae52 100644
---- a/rust/kernel/pci/io.rs
-+++ b/rust/kernel/pci/io.rs
-@@ -158,6 +158,35 @@ fn as_view(self) -> ConfigSpace<'a, T> {
-     }
- }
+diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
+index bc32f7c48fd6..c17e76192f1c 100644
+--- a/drivers/gpu/nova-core/driver.rs
++++ b/drivers/gpu/nova-core/driver.rs
+@@ -21,7 +21,8 @@
  
-+/// The index of one of the standard BARs of a PCI device.
-+///
-+/// # Invariants
-+///
-+/// The index is less than `PCI_STD_NUM_BARS`.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub struct StandardBarIndex(u32);
+ use crate::{
+     api::NovaCoreApi,
+-    gpu::Gpu, //
++    gpu::Gpu,
++    vgpu::vgpu_api::NovaCoreVfApi, //
+ };
+ 
+ /// Counter for generating unique auxiliary device IDs.
+@@ -32,6 +33,10 @@ pub(crate) struct NovaCore<'bound> {
+     #[allow(clippy::type_complexity)]
+     #[uses('gpu: invariant)]
+     _reg: auxiliary::Registration<'gpu, ForLt!(NovaCoreApi<'_>)>,
++    #[allow(clippy::type_complexity)]
++    #[pin]
++    #[uses('gpu: invariant)]
++    _vf_registration: pci::VfRegistration<'gpu, ForLt!(NovaCoreVfApi<'_>)>,
+     #[pin]
+     #[uses('bar1)]
+     pub(crate) gpu: Gpu<'bar>,
+@@ -130,6 +135,10 @@ fn probe<'bound>(
+             },
+ 
+             _: {
++                if pdev.is_virtfn() {
++                    return Err(ENODEV);
++                }
 +
-+impl StandardBarIndex {
-+    /// Creates a standard BAR index.
-+    ///
-+    /// Returns [`EINVAL`] if `index` is at least `PCI_STD_NUM_BARS`.
-+    #[inline]
-+    pub const fn new(index: u32) -> Result<Self> {
-+        if index >= bindings::PCI_STD_NUM_BARS {
-+            return Err(EINVAL);
+                 pdev.enable_device_mem()?;
+                 pdev.set_master();
+             },
+@@ -164,6 +173,12 @@ fn probe<'bound>(
+                 Ok(())
+             }),
+ 
++            // SAFETY: The registration is stored in `NovaCore`, this driver's bus device
++            // private data.
++            _vf_registration <- unsafe {
++                pci::VfRegistration::new(pdev, NovaCoreVfApi::new(pdev, gpu))
++            },
++
+             // SAFETY: `NovaCore` is dropped when the device is unbound; i.e. `mem::forget()` is
+             // never called on it.
+             _reg: unsafe {
+@@ -180,4 +195,25 @@ fn probe<'bound>(
+             },
+         })
+     }
++
++    fn sriov_enable<'a>(
++        _dev: &'a pci::Device<Core<'_>>,
++        this: Pin<&Self::Data<'a>>,
++        token: pci::SriovEnable<'a>,
++    ) -> Result<pci::SriovEnabled<'a>> {
++        // Without vGPU mode, the firmware has not set up the VFs.
++        if this.gpu().vgpu_manager().is_none() {
++            return Err(ENODEV);
 +        }
-+
-+        // INVARIANT: `index` was checked above.
-+        Ok(Self(index))
++        token.enable_all()
 +    }
 +
-+    /// Returns the index as an integer.
-+    #[inline]
-+    pub const fn into_u32(self) -> u32 {
-+        self.0
++    fn sriov_disable<'a>(
++        _dev: &'a pci::Device<Core<'_>>,
++        _this: Pin<&Self::Data<'a>>,
++        token: pci::SriovDisable<'a>,
++    ) -> Result {
++        token.disable();
++        Ok(())
++    }
+ }
+diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/nova_core.rs
+index 4c82eb86aa9f..b8bcea468f1d 100644
+--- a/drivers/gpu/nova-core/nova_core.rs
++++ b/drivers/gpu/nova-core/nova_core.rs
+@@ -35,9 +35,10 @@
+ 
+ use debugfs::DebugfsData;
+ 
+-#[cfg(CONFIG_PCI_IOV)]
+ pub use vgpu::vgpu_api::{
+     NovaCoreVfApi,
++    NovaCoreVfApiHandle,
++    VgpuInstance,
+     VgpuTypeInfo, //
+ };
+ 
+diff --git a/drivers/gpu/nova-core/vgpu.rs b/drivers/gpu/nova-core/vgpu.rs
+index 21f218299f98..da02c93a8142 100644
+--- a/drivers/gpu/nova-core/vgpu.rs
++++ b/drivers/gpu/nova-core/vgpu.rs
+@@ -42,7 +42,6 @@
+ mod hal;
+ mod instance;
+ mod scrubber;
+-#[cfg_attr(not(CONFIG_PCI_IOV), expect(dead_code, unreachable_pub))]
+ pub(crate) mod vgpu_api;
+ mod vram;
+ 
+diff --git a/drivers/gpu/nova-core/vgpu/vgpu_api.rs b/drivers/gpu/nova-core/vgpu/vgpu_api.rs
+index af88407178fa..c0ac264f899f 100644
+--- a/drivers/gpu/nova-core/vgpu/vgpu_api.rs
++++ b/drivers/gpu/nova-core/vgpu/vgpu_api.rs
+@@ -8,7 +8,8 @@
+ use kernel::{
+     device,
+     pci,
+-    prelude::*, //
++    prelude::*,
++    types::ForLt, //
+ };
+ 
+ use crate::{
+@@ -59,8 +60,12 @@ pub struct NovaCoreVfApi<'gpu> {
+ }
+ 
+ impl<'gpu> NovaCoreVfApi<'gpu> {
+-    #[expect(dead_code)]
+-    pub(crate) fn new(gpu: &'gpu Gpu<'gpu>, pdev: &'gpu pci::Device<device::Bound>) -> Self {
++    /// Creates the PF services that VF drivers access through the VF registration.
++    pub(crate) fn new<'res: 'gpu>(
++        pdev: &'gpu pci::Device<device::Bound>,
++        gpu: Pin<&'gpu Gpu<'res>>,
++    ) -> Self {
++        let gpu = gpu.get_ref();
+         Self {
+             pdev,
+             cmdq: gpu.cmdq(),
+@@ -81,6 +86,19 @@ fn gfid(&self, gfid: u32) -> Result<Gfid> {
+ }
+ 
+ impl NovaCoreVfApi<'_> {
++    /// Obtains the enabled PF services for a bound VF.
++    pub fn handle(vf: &pci::Device<device::Bound>) -> Result<NovaCoreVfApiHandle<'_>> {
++        let handle = NovaCoreVfApiHandle { vf };
++        handle.with(|api| {
++            if api.is_available() {
++                Ok(())
++            } else {
++                Err(ENODEV)
++            }
++        })?;
++        Ok(handle)
++    }
++
+     /// Creates and boots an instance for a one-based VF ID.
+     ///
+     /// `sbdf` encodes the VF address as `(segment << 16) | (bus << 8) | devfn`.
+@@ -151,3 +169,62 @@ pub fn reset_instance(&self, gfid: u32) -> Result {
+         Ok(())
+     }
+ }
++
++/// Access to PF services for the lifetime of a VF driver binding.
++///
++/// The PF's registration keeps these services available until VF removal
++/// completes and is dropped before the GPU resources they borrow.
++pub struct NovaCoreVfApiHandle<'vf> {
++    vf: &'vf pci::Device<device::Bound>,
++}
++
++impl<'vf> NovaCoreVfApiHandle<'vf> {
++    /// Borrows the typed PF services for a single operation.
++    fn with<R>(
++        &self,
++        f: impl for<'borrow, 'data> FnOnce(Pin<&'borrow NovaCoreVfApi<'data>>) -> Result<R>,
++    ) -> Result<R> {
++        self.vf
++            .vf_registration_data_with::<ForLt!(NovaCoreVfApi<'_>), _>(f)?
++    }
++
++    /// Creates and boots an instance that closes when dropped.
++    ///
++    /// The arguments have the same meaning as in [`NovaCoreVfApi::open_instance`].
++    pub fn open(&self, gfid: u32, dbdf: u32, vm_pid: u32) -> Result<VgpuInstance<'vf>> {
++        let type_info = self.with(|api| api.open_instance(gfid, dbdf, vm_pid))?;
++        Ok(VgpuInstance {
++            api: Self { vf: self.vf },
++            gfid,
++            type_info,
++        })
++    }
++
++    /// Resets an active instance and scrubs its guest VRAM.
++    pub fn reset(&self, gfid: u32) -> Result {
++        self.with(|api| api.reset_instance(gfid))
 +    }
 +}
 +
- /// A PCI BAR to perform I/O-Operations on.
- ///
- /// I/O backend assumes that the device is little-endian and will automatically
++/// An active instance whose teardown runs while its VF driver remains bound.
++///
++/// Dropping this guard may sleep while firmware teardown completes.
++pub struct VgpuInstance<'vf> {
++    api: NovaCoreVfApiHandle<'vf>,
++    gfid: u32,
++    type_info: VgpuTypeInfo,
++}
++
++impl VgpuInstance<'_> {
++    /// Returns the assigned PCI IDs and BAR1 aperture size.
++    #[inline]
++    pub fn type_info(&self) -> &VgpuTypeInfo {
++        &self.type_info
++    }
++}
++
++impl Drop for VgpuInstance<'_> {
++    fn drop(&mut self) {
++        let _ = self.api.with(|api| api.close_instance(self.gfid));
++    }
++}
 -- 
 2.43.7
 
