@@ -1,100 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797591322;
-	b=b6AERetKHKcVb4yY8OIZzL/rukZZu1DtIgrze0YEWEcrzTYNtXIORnc42kGdxeajl7oK
-	 sCUMq5cTdOihNjXvFGQ3BkiFvR9eSTXKUDzkyPplnmNhIoWqRCr1aibmL1/EgWzoWUEk8
-	 TGMTxFAdff+MsfEoMQA06ZdLA6YWuOQqhDffI8FUhznSpTpne8Wmwf91n4EzXanisBwkt
-	 y2bWaZGrLEPSI11u/UzagxEQqNGo8BcVc2f1is5QeccVaJyUj+3Lty1MAlVEwmlwPF/g5
-	 g5qOZATrVssgFakhfS495JgVw42iBI4cdatf0y62ievobQ+HKbMkGyVWwQrwW+JEVXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591322;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797593190;
+	b=OlM9AUseCbPQFv3bbsJTdxhdMEblvKqpY0UQeUOL3ryX//EC+cwcVpdLM0fykDr2kMQz
+	 nPxo9cBVRcSYmhmPk02SMlou/CuxyGxb/puGOXBbMKCS0Rg1tlkwFS/iqjrfiS/m2A5qZ
+	 CARuHz2ku1HXrl4gx3lKp7G4A+FIO8y7wSEj1X+NMVg5DbEwBydFZO8ZG5dqyf+zUdcep
+	 /5+AM+dz4BiTKKfDf+GWqqC1ZLHrA+CxnfV/d5ui/sLJ27oOqGuxHdApCfQEoIajeRsHw
+	 iW0av2VfD7H8uhs6NVeDZn1IOwsCT5loB4f46I/nSw5pvW+aAGF74ZWwv8kkOb83i7Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593190;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=SJAF7pv7TwpXBR2rmdSayCBHJi/lGES+7J4PH2oGSGQ=;
-	b=xMKJwjsgwWzbhu+M+7QKFrK974kkWOz/udVUlWqq3X5GMD3G70BOHBNXdNJfBBdTk3/v
-	 mGqLdU9QKO0xoKhOYR9mGlUv24KltGOFHLOB+/EeKXN5NWJAqhes1cEM9XnBj+2Xh47z4
-	 9TnWVK74MBrtm4LTHDUsVtsV1ooGXXOj1VquHAsXncpGnUWxc+ke6VNVLHmHuVF0hjvIS
-	 Q2lxKfitmCESL54yX7KQdkUftQa0f2q4ZKJAYDoZICjBH1EDShdrH7gtUpkbYNB4i/Ql8
-	 aro5dhJt/StTie5I4rt4kVa9kGxgjeTiibJE0myRqXCLFcOLRUhdk8DJ3/3dQ8HG+6g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ijRDiaFLtPJBccNVv0mb0GoC648RN2d006RP5CZnzPA=;
+	b=QvQ93jfswqMfygMbWSToxEazm1ox4mTkIedoSeuooDKnbn4BzC0FgVVZo22fYHpQjpJ0
+	 7UCWInIj3O32PVEb8EPXKUuCu16N1UMiSHxfxBQOBjnLa9U+JnBfjZNeZk0dialeRVOnA
+	 5P3REjUuwPRI90T7GLDzPOAVN5XOliFDx4SnX0FtAt8oomdQNl22sMWHcfh5FZv3NdijN
+	 zuhrYzXMB7bo3jXnqqtIM72sgKgpjJqI6svRCdkZl/yJuErznY4EMBLIzzVIglkFL9tau
+	 2FLbWjRjoev26pHKElfpknuHJ+u6thPNhBykb2lsikkq/W4qTngCr0A+RZYR8s29HnA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JlSH5yo9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQTChI7B;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0101B606A32F
-	for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 10:55:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0101B606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99442606A32D
+	for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 11:26:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99442606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JlSH5yo9
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so12994205e9.2
-        for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 02:55:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797591320; cv=none;
-        d=google.com; s=arc-20260327;
-        b=V1nfIuAksg2GNViQwOzQwkb2rywvE9PHNDr9ntV8rs3AHLyIMLteQLfaAsQhe63rkM
-         qh8i+jmmk3iaw6pdEP1PcJpa3tkIiuYhSjMrUt1kXLV63kL5kk7F/x6HDNLf58N2l3wB
-         7kkdmZeN5iITVmZi4krGPwcns0XTnvcNLV1uF5zGHh28GTzeQY49fUl7Kw5h+hF2H5Gj
-         Ut/k5fkv+WbuieAdiRsJwnJ4wCACjG3k5PaW0YTEb+R8FIrZX4eEhG4QyLOXTNo8mGop
-         XgGf7DgqiMrgM7TJKazhJ2XVlBM6NnpxHpaCrP9dvv7O8tBm8cRNsnNZq5sylD8IYEBh
-         6g6w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=SJAF7pv7TwpXBR2rmdSayCBHJi/lGES+7J4PH2oGSGQ=;
-        fh=G8LCyibaomI8czTXVQ897N/Pkq0qNRY6j+bvy/juS4c=;
-        b=EhoQK6h+GO6LDE1u28lo6jlvM3kA1aOe4uwNabKSG/QDX+2s5dvcUbB+p0PeAuCs9f
-         HCxRR19pTGtujsn7UPBwvIlqK2Nv1ZA2uFY+oFIFZbauiGWbatJZVnPpDed4XA6mGcki
-         zs8jFcAZkTGeMOGO2ZrykTKJg3jYzJ7qZobMUQU04s7Kf9NqGlAC9G/oxjXIfaIAtvUL
-         OnRx4LSH89U14ZtF4oeXX9YYygjprg9Uhqw523Z3sNKHJK7de6CqzngIxwh9fk5Dw5Ah
-         LnzcPqDfLmle6bdamCeJrRshqA+6IBcMtpAHSsDlsnOl+T9F2hIEgburZm5Vjm7cSqVK
-         RN5A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQTChI7B
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a2a394335so2327779eec.1
+        for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 03:26:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797591320; x=1798196120; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SJAF7pv7TwpXBR2rmdSayCBHJi/lGES+7J4PH2oGSGQ=;
-        b=JlSH5yo9YlHrunXtove0xx+btylV4OZZlg/cBkRoOaRXBHCxtlWrNP5x7+l7ngSuRb
-         efUgrE7k4YsRhcF+ACU0VEF2c1/9Sy29PYiaKQYr4W/lvVSNVcEWwHc5dvvOYunY2S4U
-         H4DEM8j8r58qINA6AxcskCNf5miyuxsIL3ZsNKN1+eIii53uW2qnebZQ9ri16fv2GP4Z
-         o1c+7nnr+M+PmFC9dVmySk3zOKSWK9S59Srv93sB/KpY4rA+bRKXr3DAybpkaGmdDcOu
-         kIcsPmNgaOAZL0icdCDMppfOrBYQyBwmGxeIAgG8em45PVCjeBRUAOUfQNrdbiNJ3ou6
-         3RGA==
+        d=gmail.com; s=20260707; t=1797593189; x=1798197989; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ijRDiaFLtPJBccNVv0mb0GoC648RN2d006RP5CZnzPA=;
+        b=KQTChI7BqqYdvZXEBTrhSO4g38GSVEM0yJNJDQLIKX3ozFFN4YOb3cjQAMDZTbjzOR
+         tDZFcaUkKEAHT8NrN2xp1SBNCDZ5BSvvCPD4o1XlRQI3dkwsRe1IRPnLzSRcLB4RmJfY
+         tIwN5TFzuFVtY/S8vTN8Czci37xdnCWLMktoM35O4JsIWngRCjPG9ZBO4Bxl5icY/l0q
+         mPH2QBPkEYo2E1aIDD1eFE7d4zUP/RBAI6ZHxdYD6M/lS74WhL68pcoInJ3jGFfrBfxx
+         2fScxXtrlgejDXtS2AGee2ikjAWmSdeAnONePxMp8HemReZbaxQOLIlOeLaTrk+On0Re
+         lKKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797591320; x=1798196120;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SJAF7pv7TwpXBR2rmdSayCBHJi/lGES+7J4PH2oGSGQ=;
-        b=HRAsoXzSPLz6Q0Ol5spbpKXdMflD5as50fywQqISJvVdbJfWhEQjMo2hg86q1vFIgC
-         YZ4bBt9PWFWoX+ZZzbCRx5e5RRqgEamUCRl/mSHJrPtUfmnLbMQk3ZDF/dnEAQqjtEAU
-         tehLoW0879gyC4blZC5Xr5cQVv6uLb1krWZAghbW0GjKQ2yMBXao+JctCjSnkhaEcB5k
-         4WKCSnno7KoWGnkpP3hyK7oHeLcRe0ScKp0NmFRpKBBCtIZCww0UHwgBZ/kQAdJ+gRzK
-         tGTXbBo9UaNBcHcGOEPEwqUCU6s39Gb7/qJ8TkYoouWELqeD4c7SVpPmEomFLIJUDbxK
-         af+g==
-X-Forwarded-Encrypted: i=1; AL+hErFEvo3gcMS1YF/Al4mJ8vnldgeuHTr8/qPHtp5REx9fDcfECkzKT0+vDSy9/OX5i1xA93hRfWIciN0zWIovdw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFR9bmYbehKAQF6jwS0bHWk4zwSA7pC5HKdGdg1tKgH7rELP/C4
-	YLcQV1eZ9ptMWCDVI3VgvYkK6cieJ+tIaHkBv7HICB1kIdE3idnvYm0+mgN5S4wxpDcK36ptO/B
-	BZ8UDWyDMAq4SYlsNGAtszYyii8OlI6Y=
-X-Gm-Gg: AZFdTZeAufS5eo13cWXl2BNnetynGVM6Yqg/tlW8J/slRSUM17fyrVkboN8ZcJ7wx76
-	WjCZwIIyiNi75tUxam0nYbBVfmTwDCHJ7987ynm39lRLygkHAj17ghxpJ+JTh74xDkM0wKBU+xR
-	kg9INmMpfBTMD8dKHIlckc3L5KHhLQ0lq1tWgTLFjTdZ1MvXBBNuwr+rDxxV1Tv0AzSQSwqgkup
-	Oervqg8cAocPP10vhEhXI7PgiJ6T6L0P48ryHxKQaAhAqiNCPfKx4Zkihm4qzdHcLnNtBWaFUWZ
-	eAoAMphVo5VpZEu86r8GMwF9ije/V0I333oWrPzoC+7lWm1Ol8tXP5Q4T+bF/Bwt1ponip+GLna
-	XzEfnCTUxPh2WZH1u7JrC4vkfSNs4m9/LCK7wLIzbblT1Qa6Lfe25hUbUbzWg3EGOMBMyNaPjFf
-	9zesXpsXTkwM9Zg8fijjE=
-X-Received: by 2002:a05:600c:8b27:b0:4bd:a3dd:189c with SMTP id
- 5b1f17b1804b1-4bda3dd1b21mr38459165e9.7.1797591320026; Fri, 18 Dec 2026
- 02:55:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797593189; x=1798197989;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ijRDiaFLtPJBccNVv0mb0GoC648RN2d006RP5CZnzPA=;
+        b=KNYYURA7rcLmlibH7Zfdc94BUnpS+Xb0iByPL6Boz/Eg0pnCESn0rs8aS997jJ5H/a
+         AH05AJUxIaT3+swQZgwyAJ0GX/moiXIK5JKCrFutcl36gryW0leG0EXt+vTPljzPpyww
+         3warEUecjQJseBqJhO/lrOEi4KlAapRccIn0hJfaS6HRmp417Nf+S4Qvo/5sclF9GZaj
+         egE4UnuNo/XzcKrP67pb6j15HLZsxiiRN+xFDQbV44FqmpwhzyKZMpOcVmc1RCVlVZ+f
+         hDeUsQqbbTsZpC7LUsxg8q9PRHlLWxd6cf1bBWnPUCyOqaGDqGim2K5C2pui5KG/NAAM
+         aLyA==
+X-Forwarded-Encrypted: i=1; AL+hErFmbJmJib6bXlAIXcAn1W2EdenMHN/o9GgWMulFjJpWj5Myvb5b/6B0i9Lpavr7u3vRLL+KVf8Lv8HyDjORUw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7dbzG9JcP0xOAfj0gsZJiHNUz/3UHt4w5p5vAb8bcwjytQ/sy
+	zyVgM6c/9dJYHSHxqkNSd2mmZv/nDeSPKUYpoj9dwMUpStoY8IxKm5KB
+X-Gm-Gg: AZFdTZdpYJKhd/M2Kg5+FZg8G/sb1RlTY5PRQ150In4lSryBUgL+zn0HhfcD/1VWHpA
+	+MmZSQt4BaJMNts/veCUbel9oUNQuaBe2qoFnlGMXB9dM20yBQE+NNgjuZCknr3V31vs4LiPtcL
+	wosx0Yfxq45UBwvUHTNyC5PPDcDf1VtfDiKlx4hBzzLsTt7UqStUqEaTeD5wp+uIfG3sqHZwgRE
+	a4HCnxRkJieigULrJ37wIJ+WYqz1j9JRbkQeSJnwZD48vyHjzlu1nSLbtBR1q9p9nLbTwaaF3IF
+	0xj1Zy5QCin45wASU8cZvSKSZo6c+zxnpKjTXFzGvx3WFjmU4D4t1pL4hYu9WIW2iQxqC6XDb5E
+	Xo0CQ4WY/xISRzC0sbnqXt09k6BJHjEmhrbdlN/IPhyvgMfZWX0h/D/GHT3qbVSqeX6hAHriuB6
+	jzvZoPyZjhaAWIILP3eTxqLOMVDp9nUdfWXRKUlHAWsPAu3LtfbnqjgdJa99lTMfQB+V+heyJdB
+	yTauZLEH0jV3Xxy3r5UhZSl0b0kraz5aX2kMd215JABPIhL1XrFcubihbEtSjVU5WrFNLZ1pm6J
+	Xh1C0EgR49CoiUWVJnIVm5APADDpBul5oYJ4FWCCCM3JC2j0R9TwPe4udZyRyYVSJF5GoU5gNvk
+	1+dT/Hg8Qaxk=
+X-Received: by 2002:a05:7300:6d15:b0:386:5adb:ac25 with SMTP id 5a478bee46e88-38a726168f2mr6433130eec.22.1797593188453;
+        Fri, 18 Dec 2026 03:26:28 -0800 (PST)
+Received: from localhost.localdomain ([2001:5a8:68e:7200:f589:bf99:10c:9259])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5e9da03bsm19326499eec.3.2026.12.18.03.26.27
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 03:26:27 -0800 (PST)
+From: Kyle Stanfield <kylesonfon@gmail.com>
+To: Will Deacon <will@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	rust-for-linux@vger.kernel.org
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Gary Guo <gary@garyguo.net>,
+	Lyude Paul <lyude@redhat.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	linux-kernel@vger.kernel.org,
+	Kyle Stanfield <kylesonfon@gmail.com>
+Subject: [PATCH] rust: sync: refcount: add documentation examples
+Date: Fri, 18 Dec 2026 03:26:04 -0800
+Message-ID: <20261218112604.73974-1-kylesonfon@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -104,34 +112,78 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204145156.2564382-1-poilandgginchi@gmail.com> <179758821666.3884985.13618926476705991402.b4-review@b4>
-In-Reply-To: <179758821666.3884985.13618926476705991402.b4-review@b4>
-From: Poil Zero <poilandgginchi@gmail.com>
-Date: Fri, 18 Dec 2026 18:55:06 +0800
-X-Gm-Features: Aa3M54rmq_7X_lsDSP4fdtkJGe6tPbPIV3W2ZzCYfFCtm_V-zEtgddO85u6xboI
-Message-ID: <CAGdLfDcfM-qOm_GpRxUWQJ_UxNqoiJAEvQ6k71QiSeLFATeYMA@mail.gmail.com>
-Subject: Re: [PATCH v3] rnull: reject device size overflow
-To: Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Jens Axboe <axboe@kernel.dk>, Boqun Feng <boqun@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Asahi Lina <lina+kernel@asahilina.net>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Zhi Wang <zhiw@nvidia.com>, 
-	Joel Fernandes <joelagnelf@nvidia.com>, Carlos Llamas <cmllamas@google.com>, 
-	Yingjie Wang <x-professor@outlook.com>, linux-block@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 11:03:36AM +0100, Andreas Hindborg wrote:
-> You may even want to split it out to a separate patch: "block: move
-> BLK_DEV_MAX_SECTORS to blkdev.h", with a short commit message on why
-> the macro has to be public (the Rust abstraction needs it).
+Refcount had no examples; add doctests covering all 6 public
+methods: new, inc, dec, dec_and_test, as_atomic, and set.
 
-Thanks for the review, Andreas! I'll split out the macro move and
-address your other comments. I may need a little time to prepare
-and test v4.
+Verified all 3 doctests pass with CONFIG_RUST_KERNEL_DOCTESTS=y,
+CLIPPY=1, and rustdoc.
 
-Shengqiang Zeng
+Signed-off-by: Kyle Stanfield <kylesonfon@gmail.com>
+---
+ rust/kernel/sync/refcount.rs | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+
+diff --git a/rust/kernel/sync/refcount.rs b/rust/kernel/sync/refcount.rs
+index 23a5d201f..f059b07e0 100644
+--- a/rust/kernel/sync/refcount.rs
++++ b/rust/kernel/sync/refcount.rs
+@@ -18,6 +18,20 @@
+ /// [`include/linux/refcount.h`](srctree/include/linux/refcount.h).
+ ///
+ /// Wraps the kernel's C `refcount_t`.
++///
++/// # Examples
++///
++/// ```
++/// use kernel::sync::Refcount;
++///
++/// let value = Refcount::new(1);
++/// value.inc();
++/// value.inc();
++///
++/// value.dec();
++/// assert!(!value.dec_and_test());
++/// assert!(value.dec_and_test());
++/// ```
+ #[repr(transparent)]
+ pub struct Refcount(Opaque<bindings::refcount_t>);
+ 
+@@ -43,6 +57,16 @@ fn as_ptr(&self) -> *mut bindings::refcount_t {
+     /// NOTE: Usage of this function is discouraged as it can circumvent the protections offered by
+     /// `refcount.h`. If there is no way to achieve the result using APIs in `refcount.h`, then
+     /// this function can be used. Otherwise consider adding a binding for the required API.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// use kernel::sync::{atomic::Relaxed, Refcount};
++    ///
++    /// let value = Refcount::new(1);
++    /// value.inc();
++    /// assert_eq!(value.as_atomic().load(Relaxed), 2);
++    /// ```
+     #[inline]
+     pub fn as_atomic(&self) -> &Atomic<i32> {
+         let ptr = self.0.get().cast();
+@@ -53,6 +77,16 @@ pub fn as_atomic(&self) -> &Atomic<i32> {
+     }
+ 
+     /// Set a refcount's value.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// use kernel::sync::Refcount;
++    ///
++    /// let value = Refcount::new(0);
++    /// value.set(1);
++    /// assert!(value.dec_and_test());
++    /// ```
+     #[inline]
+     pub fn set(&self, value: i32) {
+         // SAFETY: `self.as_ptr()` is valid.
+-- 
+2.54.0 (Apple Git-157)
+
