@@ -1,78 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797623908;
-	b=jvnj++QWDLqaLLQhnQwNNKgVC8wXuQ9PzLEAsQkhhd1fEH9LjoHoT+KkJqE4buh7QGbJ
-	 BYlLGeL4tpuuJ1mi8etMyVAZkWNsB3wrjtjw/exUXKFX/yDf4TSpHK6JL5j6Z8h6dGAOA
-	 1tgIQJa72zcMpp4eR+c/MUTJx503Z5nCHad9AhPtc4DfCKEU3vwt4m0w23qDobCrolS5v
-	 TUm876d/mM+hgNwxKV2B6NM1IlReOnFpbWv6o0mhBIkWvwcDeovWU/bghIfT9VnQbN0eU
-	 jjEGmUeom0pCGiDP1TSQ/aaxn6Yxn5/Qf/CUR/XZrLsb+4hSAh7h6m/mygYb8lYUDZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623908;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1Z+vTq3AcreP5e0DP0tBMg5Yk/he17N3sTVHTyiIKN4=;
-	b=a9wIvoYm2nAOw6dhoGAeD1D4L2cZ4gKc1n5xp8dYpKed1Oy+aQt9z3tpFst6Pd2eY9X/
-	 5K5V9jJhZpw5bDaDuXw9SURT79IgHjFjkcceXQX9P6wQyOM5R7wc10I+B1G6u0WALMOr7
-	 Snqn/jNV01n+pNXvmx/vnaX2204uMLgBYg4RDSbvbsR9xQ0HokydhJoRd77O896fiX+Ho
-	 uNMThKvRLmY5IYiNw6q9vN0oTjR6hTvt6MsmU7K5Ds4fTKBapdGJ+R08An3d7NP5x/UCj
-	 deRTloYKI+a3PG7OTp/irSuzi5sRK2HWHqbaWvXyg5FlTgkK3URD87huPun/n9uKsGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dgKw0Do/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797628061;
+	b=cRebd+sGNWhI2jx6+kKXso/OM7G/ju5M/Y9Ba6V77WuMCAvzQvJRr8zncE2s4XBSt+86
+	 zG+xb+ZdPyIBp/CM9HpGT3IMvKR0+W+Ko6blRzBebekbcQ7T5oSVu8bvW7afLvv09qhgr
+	 6MJxoqJSYIz0nmis7f3fyHMTVjl+NPYeHmcfrzhxe0VQt8l2K/AiiHsJDleFrPRuiTgbu
+	 1R77YKPUP8sWTs8S9A5MbbhrHi3e3WlOWXI8KKhF6rtXXWaH0/4pH2YVOF4uvP1zgeZC0
+	 LLAJ7P24ehyJFv4pX4JomdKkymx3dLVYJBGxchxhXsWQNXsOySEG5H8oKAqOA2cT9mQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628061;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Debian-User;
+	bh=apRJg5iioj5BDz9/XnUvVIUdf4qDt7FHqFEf9NscCPk=;
+	b=TMPEUmP6i7ncyFkaJoJzg3KZqtDJTeuFWB8zJ4vQ4yMKhdAFyVkm2otSPDvwxn204gQy
+	 oMV51oswbpnRDmEtTBsLXnL8ttZwzastkFIKyoLiemmFrENrPhWbeNiWhFZCIu7V2RUDM
+	 NCaKyKV2s3/X7W+4dtxJvzL/3/TizgBPtbDqE07/cyPUogu1bT4UB1JULXveQjOpMFMZH
+	 WWvMALsYT0l9LwsrCbsn67/mnsiOZrUH/WJyzSVeZWat/mtkm+HEky01u0vTXgmvVjRz2
+	 Lu9ucMbW80LLRmDOtTWsxcwRm3rIw3V3mrQ/nhNBYI2GUXEyCsBsBbVVjvkzfUrBF2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b="Qzi/KfrI";
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F80F606A334;
-	Fri, 18 Dec 2026 19:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5253606A32D;
+	Fri, 18 Dec 2026 21:07:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5253606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgKw0Do/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797623907;
-	b=Z1kwYQXGg/TJALSYkqz4SJasxE8aDBfyPFxcyV1529mhVA7fYEQ1Rvk1diP1bsvz/aPv
-	 Pt63NZPwVzSgI/S2QH8d2PFA5otPTxf9+YEIBieHXvknxJ23S7XYmYGvB3RpWgaapBX16
-	 1YbZOI5t3cMwPaK7rgKgkcNWeiQWzY3qYay6nA1Fb4iWzoEslabw9PfLPmoAPEZqCz2MD
-	 HZ5PZK+quL2I32aycrqC1VvF65aVtd7VC/2+PZqI5IJKE4g/XMYhkC0QDBK8a5l8Pu3q9
-	 J6YpXyr3eUBlG1s/KSma38kd9aXC4aHwcoqaaakoqgDUC+La8lbosGGRaB8HuCo5kJg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797623907;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1Z+vTq3AcreP5e0DP0tBMg5Yk/he17N3sTVHTyiIKN4=;
-	b=XWXYABt9Q8cveIPVDSLBl3HYI6RSm2o6cUmHHRO26mBWcYWDXRckOukY2970fhYkMvbK
-	 V4PlOfgJnNJVS7XulWYx2of6L4QNK5hrE4dAajCATdr9/biBdBpvyJGhCUlqlmqSPbeM6
-	 mCIY4q6Xri3ow+egf2avga5xjXy7w9MLuTHHL5ktfri3kiyXrkum05U+B2U0DCfq9ABCN
-	 sFN6YU4KwYIGzu8Gpmo5KsAiCPDH5vcrGIAIUY+b92oZ0hbRImbNT1AYplRitdIE9fyUa
-	 mQk1T4nNSXO9CVKJPw7RHRnP2UX+tcp5gzgykSbx8hs9CEi13g7F7n0LayZhPmLhm0w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2B0D61F000D9;
-	Fri, 18 Dec 2026 19:58:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623907;
-	bh=1Z+vTq3AcreP5e0DP0tBMg5Yk/he17N3sTVHTyiIKN4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dgKw0Do/qJ7d57VLFqAAv0wlHmV9Xg6LSJ+EAKG8/Lh3s66d1H7yoFDw83gefWeRA
-	 WqY0ePpSDJ/cNn3aZ3AjhoHKO42fRX+YFARgA2vesrDzTrCNWDRoMI+7pysD0CcB5V
-	 HaMEp84A0uUvDN1z48RkfWUCdR/FI4J4YETNeATj4ujB+eVanYjthTbDCaR0h3fWZK
-	 vOzA7LrClq74grrjF/JV6nIFiwChlNMnIHq2OHrx6bsMjiFRKg13Doj8sIrPZAZVqf
-	 Iiiulzc0EL2IGGshtrsrGftLkO4ysK/QjpLsSFmIIcbsUedc0+zqnRltTOriTb2pA5
-	 wzAG5e2KKlgdg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B03C8554B6;
-	Fri, 18 Dec 2026 19:58:26 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 20:58:22 +0100
-Subject: [PATCH] gpu: nova-core: mm: prepare one path per leaf page table
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=Qzi/KfrI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=apRJg5iioj5BDz9/XnUvVIUdf4qDt7FHqFEf9NscCPk=; b=Qzi/KfrICvOG1JQfej/NeAOrrX
+	dghYAomtjvr6uQmazDg4aFOlxs8CrBb/QNeDRaqGhuWpRhOad8Jn7AhwVdyyQdLR1Do+fUlbBKemQ
+	1SHBwGIUEbADVILJ+LrJBL1ikyC9bAhjHLBemiz/YLDqDcrfaor6qpY4S2ZiumVj93uIHwgRNULe9
+	v2UDqNEwUcQPW42aCqqr+38QiSEn1qt9JUHvXr3nu6+vGt/VuybayzHXQ6nQZXG3/NgeQZilicbKW
+	OINRVnThTL4jr9vC233zGkVetevZmd1ARE21TDs14kv1Mn+CX89ZB/4bZLaxeOPHXLKJAGBDOESb8
+	Ym/LyZdw==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <leitao@debian.org>)
+	id 1xefAw-000mZp-1q;
+	Fri, 18 Dec 2026 21:07:38 +0000
+Date: Fri, 18 Dec 2026 13:07:34 -0800
+From: Breno Leitao <leitao@debian.org>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+Subject: Re: [GIT PULL] Rust configfs changes for v7.5-rc1
+Message-ID: <ayWf70WYhXdU6nej@gmail.com>
+References: <20261211133049.a86d4abb085df167@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -82,119 +65,20 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-perf-nova-pt-prepare-v1-1-9802a38b1cc1@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAF2QJWsC/zWMwQqDMBBEf0X23KUmB6v9ldLDJllrCo1hE0UQ/
- 92kpbd5w8zbIbF4TnBvdhBeffJzKKAuDdiJwovRu8KgW90prXqMLCOGeSWMGaNwJGG8GTU4arn
- r3QDlWvrRb1/t4/njtJg321xddWEoMRqhYKdaOfmgLClf/wEDbxmO4wRFdA6/oQAAAA==
-X-Change-ID: 20261218-perf-nova-pt-prepare-7b19da0e68d9
-To: Danilo Krummrich <dakr@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>
-Cc: Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Gary Guo <gary@garyguo.net>, 
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797623906; l=3956;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=gOtwaqyi1BvbyyoKi0ykiVOR7z/++vJkX/1TOaNJoBA=;
- b=F7J2AOv9ueu7TI09Wa/arobnwKS5tnnN3ss3tyCyvNx7+PvuwoZXktOQeSTemzU5XF6kBC3eT
- gVVrKClJnpODW8yUTZ+9Q0doNBrKvSHFcUbAaST0Pp0bNOB1zD/l0GX
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211133049.a86d4abb085df167@kernel.org>
+X-Debian-User: leitao
 
-From: Peder Bergan <peder.bergan@gmail.com>
+On Fri, Dec 11, 2026 at 01:30:49PM +0100, Andreas Hindborg wrote:
+> Hi Breno,
+> 
+> Please pull these changes for the Rust configfs abstractions for
+> v7.5-rc1. There is one fix, marked for stable, and an update of the
+> 'CONFIGFS [RUST]' entry in MAINTAINERS. I moved the tree to a dedicated
+> repository, which is also where this pull request is fetched from.
 
-Preparing a mapping walks the page directory hierarchy for each
-virtual page. Each walk takes the PRAMIN lock and reads the directory
-entries, even when the previous page used the same path.
-
-All PTEs in a leaf table share the same directory entries. Prepare
-the path for the first page in the range and advance to the next
-leaf boundary after each call. This also covers ranges that start
-partway through a table.
-
-For the 16 KiB block in the BAR1 self-test, mapping within one leaf
-reduces calls to ensure_single_pte_path() from four to one (75%).
-For a 2 MiB mapping aligned to a leaf boundary, the count drops from
-512 to one (99.8%). Missing directories still trigger retries within
-each call.
-
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
----
-I built nova-core with and without CONFIG_NOVA_CORE_SELFTESTS and
-compared the old and new traversal loops in a standalone Rust test.
-I haven't tested this on hardware.
-
-OpenAI Codex assisted with coding and testing.
----
- drivers/gpu/nova-core/mm/pagetable/map.rs | 17 ++++++++++-------
- drivers/gpu/nova-core/mm/vmm.rs           |  4 ++--
- 2 files changed, 12 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/gpu/nova-core/mm/pagetable/map.rs b/drivers/gpu/nova-core/mm/pagetable/map.rs
-index 3a2a96ab40b8cb..b3a1ad2f310b7a 100644
---- a/drivers/gpu/nova-core/mm/pagetable/map.rs
-+++ b/drivers/gpu/nova-core/mm/pagetable/map.rs
-@@ -160,8 +160,7 @@ fn ensure_single_pte_path(
- 
-     /// Prepare page table resources for mapping `num_pages` pages starting at `vfn_start`.
-     ///
--    /// Reserves capacity in `page_table_allocs`, then walks the hierarchy
--    /// per-VFN to prepare pages for all missing PDEs.
-+    /// Reserves capacity in `page_table_allocs`, then prepares pages for missing PDEs.
-     pub(super) fn prepare_map(
-         &self,
-         mm: &GpuMm<'_>,
-@@ -175,11 +174,15 @@ pub(super) fn prepare_map(
-         let pt_upper_bound = M::pt_pages_upper_bound(num_pages);
-         page_table_allocs.reserve(pt_upper_bound, GFP_KERNEL)?;
- 
--        // Walk the hierarchy per-VFN to prepare pages for all missing PDEs.
--        for i in 0..num_pages {
--            let i_u64: u64 = i.into_safe_cast();
--            let vfn = Vfn::new(vfn_start.raw() + i_u64);
--            self.ensure_single_pte_path(mm, vfn, pt_pages)?;
-+        // All PTEs in a leaf table share the same PDEs. Walk once per table,
-+        // accounting for a range that starts partway through the first one.
-+        let entries: u64 = M::entries_per_page(M::PTE_LEVEL).into_safe_cast();
-+        let num_pages: u64 = num_pages.into_safe_cast();
-+        let mut vfn = vfn_start.raw();
-+        let end = vfn + num_pages;
-+        while vfn < end {
-+            self.ensure_single_pte_path(mm, Vfn::new(vfn), pt_pages)?;
-+            vfn += entries - vfn % entries;
-         }
-         Ok(())
-     }
-diff --git a/drivers/gpu/nova-core/mm/vmm.rs b/drivers/gpu/nova-core/mm/vmm.rs
-index 16f4ee54f3a357..2bedc7173ad8fd 100644
---- a/drivers/gpu/nova-core/mm/vmm.rs
-+++ b/drivers/gpu/nova-core/mm/vmm.rs
-@@ -214,8 +214,8 @@ pub(super) fn read_mapping(&self, mm: &GpuMm<'_>, vfn: Vfn) -> Result<Option<Pfn
- 
-     /// Prepare resources for mapping `num_pages` pages.
-     ///
--    /// Allocates a contiguous VA range, then walks the hierarchy per-VFN to prepare pages
--    /// for all missing PDEs. Returns a [`PreparedMapping`] with the VA allocation.
-+    /// Allocates a contiguous VA range, then prepares the page tables covering it.
-+    /// Returns a [`PreparedMapping`] with the VA allocation.
-     ///
-     /// If `va_range` is not `None`, the VA range is constrained to the given range. Safe
-     /// to call outside the fence signalling critical path.
-
----
-base-commit: 4c6c8016103647fb3e65f99e79c089ada317940a
-change-id: 20261218-perf-nova-pt-prepare-7b19da0e68d9
-
-Best regards,
---  
-Peder Bergan <peder.bergan@gmail.com>
+Pulled into configfs-next, thanks. It is part of my configfs pull
+request to Linus for 7.5.
 
 
