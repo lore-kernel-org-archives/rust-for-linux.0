@@ -1,69 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588387;
-	b=Q8P0/Bxa/wOCu2pCKooWQBFtOLSHu0xqlESl5yeKxbU8upNovRwhQ7/yV7H/DjtCi/NU
-	 +i2EOVhOjnrwwmJc2A5KQ6IXitVOuxKgfMdJYvlmM09cOCnu/NTb4Fn7vzFmljym1fyvu
-	 GXYCsF1vRsatpF+JwDcNEqWzlJaPUDaXibEBZsH6yokGmOGy95YNS84ygDjaAgiI//szo
-	 cxDU7VNQBr4sL9bwnBpzYB4hNDyZRTwE/bs/e802zQ2o7ETHCM3tQOScBVWp99nA+S53r
-	 24rY6ZjDeblWxv45L8XktaC/WVxwpN6jg9BZijNykfjMRg9LctGTPREMyxP7wDBnFSw==
+	t=1797588553;
+	b=0ujt++JGT99GFYu70hVWtG7kuS7AnooLdz2LJyyXF0rEiybx9d2aRAUYBFA5710vjUdq
+	 wEeFBCPoLUb88nL4A2WzuQu1g6ylJaeY7P2EmQoXLuKKnc2zlwvFIC/5FaGeJ9VDZIbCu
+	 jIiCj0qxOIOdD75bdPA17i2G7Ccbh0Rg/w0kVDg1L1rNQC3B3jsg5bEuQVAKTuwxvMlml
+	 YJc6ytoTOcVjhS7/sotbWQbSLMg0Lmd5c8J8chwXN/tZRH1TwgsJ0zAfuka5sSHqTWd+V
+	 uel9gg8XW0TDQi82oSQ4JkylR06rMyiI1M+KuqMshKEFnqTyMW7oKiwMh30qNbBPrHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588387;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=yCLWyrmGYIHHPCof6WV8kaNAn3ZCLldnM5kpNAYZgGY=;
-	b=yUjz8wjspTkX+Qh4/i0kkjNF1vqm8XJC2nmsUHAkpU/JBmH8TLJXpkxCammIYgQxpo74
-	 5PQshQYeCHkTPOSDv6RAolnCpqH18ZMq+h7UQeXGVqNdRahiianeDqSPlmbepbO0SxnZg
-	 XXlYGB/nHmlxqu3k1c6C2wNyI5+f3Q0mER2GV4qoH8QOV2TS66K1UbjXklaKU+dHB13WE
-	 HYOi/ZxO0z1b27n7ggavGsYiNAElooK8qYApLSx6cqDkgWEvQGiiQJGAyzkLWpIvkPuWh
-	 JKozK+Ags1e5+JUtcj/x0gzG6goHvpkfxsnLyc4HSCRfJHxY4LTF20VgU8yv0jJYwxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588553;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
+	bh=9Fm+avDdbHpW7Et0I/Fhy3PWIP/3p1jZqS2O5DcGo6U=;
+	b=uNvc5DGn6GiIixgWFmoOYNViPj+eKEfBIKeByzEUaYORNWVofe057eTLo0DppZIKIc/9
+	 jQfVIf8rtw7118GsxeawyN1MAHuAFkBurkG4U14XFsV6ACan7LbAyFqsWl4IknD+QrLfv
+	 rAkuNI2+t/Qy/50aaCHPcdkWpIWerU9zFmioWqyN6jC5Lrlp1CNypUyU+Y8Fx/UYYpgK2
+	 E5vnTK0Lfs4PvKhLptFeq9FER/32tMkl0clRSLrYbwvBTHJpLqGPr0FCAW0HxuJYPlcuO
+	 TwIiB8ooMs1F2ZSpvmlvxI+xi41bbXt3vXa6JvTrkuU4X1h2PhhPrBlGoiwXhXoyrYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bcv6mR3g;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mwvKdBYZ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C41E1606A331;
-	Fri, 18 Dec 2026 10:06:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3327606A336;
+	Fri, 18 Dec 2026 10:09:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3327606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bcv6mR3g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 683561F00AEF;
-	Fri, 18 Dec 2026 10:06:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797588387;
-	bh=yCLWyrmGYIHHPCof6WV8kaNAn3ZCLldnM5kpNAYZgGY=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Bcv6mR3gSLhs896KS23BPZZWBX+65AO01EFQaD1Ko2u7ffJgQxEfUw0MIMiQwpM30
-	 geU5SPRCMcBp9LY4FvyqBGrnh8pkdOt4bvHlD0qQB+muQLHbQjPAArXQ1fnW657uTK
-	 KNA3WpIDdYbk4MqX9wdwhKK1MU5ULZUZ/IWfpOAo2IIyjUz1qUKnMW4BSN6GvYXrHF
-	 u11Q2nLRDJ80IhR4rb23pjPiMsGfRaAg06XJaka6G6oeWSxy1cM5eeEinqxpxHCPY3
-	 Z2g8pNDqB6hYgvTkz62YAYgmSMNMUvcdrZT/UMUD0E0MwpiJzaO5UPnsKXHPf992cq
-	 hnnaJC8mJ0/sw==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Kyle Stanfield <kylesonfon@gmail.com>, FUJITA Tomonori
- <fujita.tomonori@gmail.com>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Miguel
- Ojeda <ojeda@kernel.org>, netdev@vger.kernel.org,
- rust-for-linux@vger.kernel.org
-Cc: Andrew Lunn <andrew@lunn.ch>, Trevor Gross <tmgross@umich.edu>, Willem
- de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Boqun
- Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6r?=
- =?utf-8?Q?n?= Roy Baron
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Alice
- Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, Daniel
- Almeida <daniel.almeida@collabora.com>, Tamir Duberstein
- <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Onur
- =?utf-8?Q?=C3=96zkan?=
- <work@onurozkan.dev>, linux-kernel@vger.kernel.org, Kyle Stanfield
- <kylesonfon@gmail.com>
-Subject: Re: [PATCH net-next v2] rust: net: phy: mark trivial C wrappers as
- inline
-In-Reply-To: <20261218003816.72696-1-kylesonfon@gmail.com>
-References: <4H4FXIcd8ntAIPBQxWfMIFJ8N5S0kaeVg77RUTVwr3t0hCNZbfHY4JagiY1lWEdpaOKyw3eCBSANs6mxczvNEQ==@protonmail.internalid>
- <20261218003816.72696-1-kylesonfon@gmail.com>
-Date: Fri, 18 Dec 2026 11:06:13 +0100
-Message-ID: <87cxqyoqcq.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mwvKdBYZ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 2969C4E41A14;
+	Fri, 18 Dec 2026 10:09:10 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DF69C6054E;
+	Fri, 18 Dec 2026 10:09:09 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5154D103C10BC;
+	Fri, 18 Dec 2026 11:09:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797588548; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=9Fm+avDdbHpW7Et0I/Fhy3PWIP/3p1jZqS2O5DcGo6U=;
+	b=mwvKdBYZ4e5BamAoonbyUGEkbIMmKHYSAkp/MyOl4wKDNUWyUblnIjmGa7NBGcl015M7rt
+	ZbBY3qIuem+PaTksC5pU7/tfMEG2NEN1749yQQQ8Ktm5J5VlcPaOg4jkTB2v5+n45OcOKA
+	xVey0CdRh4MvXhMpSebCKUKGZw7HZk4BnptmxhHz/0Gi4CLCGVBMbKGJA5eIQis4yk7Lzr
+	7tfY/QlKQ2VMua8nBXj94aQH/W679Bk7PWHdpFffNzYr2yz6IfTtnnBKiCnHD9GE7CTfNh
+	PHUvbBI+4RcqbTAEc/G7VD8JLsRhy1onY7vt2fjgpz8jl5DAroDNc8djhfeZXg==
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -73,64 +59,86 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 5/7] rust: drm: add bridge consumer abstractions
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Albert Esteve <aesteve@redhat.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Igor Korotin <igor.korotin@linux.dev>, rust-for-linux@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, mripard@kernel.org, 
+ luca.ceresoli@bootlin.com
+In-Reply-To: <20261216-drm_bridge_bindings-v1-5-6d6239c260c0@redhat.com>
+References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+ <20261216-drm_bridge_bindings-v1-5-6d6239c260c0@redhat.com>
+Date: Fri, 18 Dec 2026 11:08:56 +0100
+Message-Id: <179758853675.846452.16436137284901992024.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-"Kyle Stanfield" <kylesonfon@gmail.com> writes:
+Hello Albert,
 
-> When building with CONFIG_RUST_PHYLIB_ABSTRACTIONS=y, the following
-> trivial C wrapper functions in phy.rs and phy/reg.rs are emitted in
-> vmlinux:
+> Add a Rust abstraction for the DRM bridge subsystem, covering
+> the consumer side of the bridge API.
 >
->   T <kernel::net::phy::Device>::read_paged
->   T <kernel::net::phy::Device>::resolve_aneg_linkmode
->   T <kernel::net::phy::Device>::genphy_soft_reset
->   T <kernel::net::phy::Device>::init_hw
->   T <kernel::net::phy::Device>::start_aneg
->   T <kernel::net::phy::Device>::genphy_resume
->   T <kernel::net::phy::Device>::genphy_suspend
->   T <kernel::net::phy::Device>::genphy_update_link
->   T <kernel::net::phy::Device>::genphy_read_lpa
->   T <kernel::net::phy::Device>::genphy_read_abilities
->   T <kernel::net::phy::Registration as core::ops::drop::Drop>::drop
->   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read
->   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::write
->   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read_status
->   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read
->   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::write
->   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read_status
+> `Bridge` wraps a reference-counted `struct drm_bridge` and
+> implements `AlwaysRefCounted`. It exposes consumer-side
+> operations (attaching the bridge to an encoder chain,
+> filling connector modes, and reading EDID data and notifying
+> hot plug detection status) and provides the `from_of_node()`
+> associated method for looking up a registered bridge by
+> device tree node.
 >
-> These methods are simple wrappers around C phylib / mdiobus functions.
-> Mark them #[inline] so callers invoke the C function directly.
+> `AttachFlags` wraps `enum drm_bridge_attach_flags` and allows
+> combining the flags passed to `attach()`.
 >
-> In Rust, each crate is a separate compilation unit. When compiling
-> a crate, rustc generates metadata (`.rmeta` files) describing
-> the crate's public interface for downstream crates.
+> Since `of_drm_find_and_get_bridge()` is a static inline stub
+> when `CONFIG_OF` is disabled, add a C helper so that it is
+> always callable from Rust bindings.
 >
-> Without `#[inline]`, non-generic functions are compiled into
-> standalone symbols in vmlinux in case a downstream crate
-> calls them without inlining. Marking them `#[inline]` places
-> their function bodies in the crate metadata, so callers in
-> other crates can inline them directly during compilation,
-> without involving the linker or emitting wrapper symbols in
-> vmlinux.
+> Following patches will handle the producer side.
 >
-> For C readers, Rust's `#[inline]` here is analogous to
-> defining a `static inline` wrapper in a header file instead
-> of a `.c` file with a forward declaration.
->
-> After this change, none of these symbols are emitted when running
-> `nm vmlinux | grep ' _R' | rustfilt | grep 'net::phy'`.
->
-> Suggested-by: Alice Ryhl <aliceryhl@google.com>
-> Link: https://github.com/Rust-for-Linux/linux/issues/1145
-> Signed-off-by: Kyle Stanfield <kylesonfon@gmail.com>
+> Signed-off-by: Albert Esteve <aesteve@redhat.com>
 
+...
 
-Reviewed-by: Andreas Hindborg <a.hindborg@kernel.org>
+> +/// Flags for [`Bridge::attach`].
+> +#[derive(Clone, Copy)]
+> +pub struct AttachFlags(bindings::drm_bridge_attach_flags);
+> +
+> +impl AttachFlags {
+> +    /// When this flag is set the bridge shall not create a drm_connector.
+> +    pub const NO_CONNECTOR: Self =
+> +        Self(bindings::drm_bridge_attach_flags_DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+> +}
 
+Just a wild thought here...
 
-Best regards,
-Andreas Hindborg
+Maintaining the non-DRM_BRIDGE_ATTACH_NO_CONNECTOR variant is annoying, and
+getting rid of it is a painful work. So I wonder whether the bridge rust
+side addition would be an opportunity to enforce
+DRM_BRIDGE_ATTACH_NO_CONNECTOR for all bridges using rust.
 
+That would be an incentive to migrate drivers to a
+DRM_BRIDGE_ATTACH_NO_CONNECTOR-only implementation (or a disincentive to
+write rust bridge drivers?).
 
+Luca
+
+-- 
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
