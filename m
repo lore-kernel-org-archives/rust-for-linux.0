@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797580965;
-	b=dLwwWzkvWdMBuHqDAOeTdedgQyTs+c8ivwhkxheM7+GUxIj3nZS3CDx+vOu6p6ouc7Xp
-	 hPZtrileiLNZV9KRH/pbpouJIg2hQP9vmLJbvPfpi76eXSpVmoKw+PW4kCevw79Oybcbo
-	 Zx30YsprM1jzA2s2yEF3/ybzULmgvi0+d/o1jFQml5avryba/ykx4v3B0N5kJ4ykZWCVZ
-	 QQXxdOIWzDE2Lq4DPGwfG0anSNP5jRRyXFW5DJk84fxmXJaby00lJ+6+UXJvnxD8KsPQO
-	 3DN3DykjQiYuxb44QHC+cXLJw52nR03Nja5RnEgRNo4ZsLDOvx+lf1O/Iii2YIozXwQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580965;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=DooOFti9n7w42L2Z4Bqm33lMhb2ZHI+NMhYR2gwDxZg=;
-	b=BKSVT+zbg1UeGhzr5exEHQlH7StyfJY1NA84pKQFJhj9rkZS9K6reVOrqz4f0hk4GDbj
-	 1v8wU/tx8gw3Wqd0SKY608Is6v4DO0HEFdaz92Mc4kFDMvYYvKl87NsTX6K1OaWONldNQ
-	 R8KM7dUCl5gPB8sfAg/nurcDtmL2hzGs/RBUK0Xj5WwnSkMEspihZjCa9MOz2kUmDCrCl
-	 YcxRUFc5RREOQfz3paRZ99ffnX/6YdUfmhOjJ6gDb5sD0fQtEVXJmUdQGAFOnj4Psxe7m
-	 LSe3fzc7mez0Z3Kr6jCwWfQFSfLCaPjHScqiaktqLMP0Vyvbr3mUgi8xzyAv2s2Jwvw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YavJU2Os;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.202
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797581287;
+	b=U9a3wWYECDf9xznhDA0osN7OokhqgwKkUBYNyS0jFFpo/FuVAsHBJfz7ybGfhjter+C5
+	 AnNf9E/7f2k+cdbAESJHfCrBNT8iGoWZ++SZdfhkhi1TQXWUy7+DXsNXMYualYFquanga
+	 d0Bh6F0xJRNXa9E90NCNQCAxLWEg/dB2Y3byF9V1XLOungX3bxsHq7ueAhhuLsxRum3x3
+	 ZfsH8pnu79BnTmiZQ5vP7aBEIiCAByPr0FArWWRy3jLVnS9YLpZt/M2eCwgB2zwZIHMLQ
+	 HU8+uBzaWUqU6MI6MNKCTxC7ySyGbl7ZAF29Jw35da0H8S6KseHk7ICYtX+sBmt0Tig==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581287;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0vzvQeCTPb2JH22SfO+wd4I/X0Hh0khQp/kagmzV1zc=;
+	b=d07FXEcM094g7TGGSWOtsUg+hXTEAxVWMMW1ygexTdUOjGA34cRVtky38CD/PRmaCo71
+	 FnjEzBuikTXVleh8RxgB3NHaoZB+R8uNb0KQbJagGcBsnUJ+aH5PnO5MYbpku5ufXiGEw
+	 0D12ISGxFmRAXzlJNu6dnit6AW9GiLUfj7dfcCXug/w+yUydz/3mhv/fBa1D85fCZWNmE
+	 nElotvpRIlzwZLY+5Td6QlFTbSvph/hpQ5OVpGVLolUOO/QXav7iPMzM6NdHWSE5SpcHE
+	 Euc3cR5ZpvmFmkLamv5XcS6rIgA7U9MJllzp05YRiVymFehTxcPjXfkQfsh08VycrWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=vGAfXE9S;
+	arc=none smtp.remote-ip=203.205.221.202
+Received: from out203-205-221-202.mail.qq.com (out203-205-221-202.mail.qq.com [203.205.221.202])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F01606A331
-	for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 08:02:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72F01606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B6E606A32D;
+	Fri, 18 Dec 2026 08:08:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2B6E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YavJU2Os
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a13bd8d7so1024055e87.0
-        for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 00:02:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797580963; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IGZMoczxHu/JgA/RUq/vdme5iwk8wblsB9+3taCsNowuN2Tp3CfmudyuDe8DKsTyO7
-         cLEiDeOM4iGR1BYPDJcm1dEc7WZaIRWJeniFZ4kTTEjdK+UTNXvu+kB+rQEtyo/4akAk
-         X8X0T/gZs4ad+7Fj7gHaYSC5NEWwyNpZN+B4vfQa0Y+57bKprLiBt59R1J+d8QbQKgrY
-         tZTYksACwNPABNcIKrnQZdR3TXlVE6nZWYlGTCTws1JCXvXvJsDcCER3LoXqp1jA1Wvk
-         z2zqwAUlUEbr+HTEQWD8mCRnzVtg01VJy6zBxGs3Pp+JDTqsdkUEkL+5cGfQ2hPfZFp8
-         +xFQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=DooOFti9n7w42L2Z4Bqm33lMhb2ZHI+NMhYR2gwDxZg=;
-        fh=TOlTvBI5hGyqQRZTlWqysyQT0hk54lpQ4TG162Zpv6w=;
-        b=NRqBPE9N2dDGrO6CO8EhbIUhZ4xGXyQnS4GXadoEU35FzLbR1JyaoAQ0wF1hf0fWp1
-         taoQ9LK2aEQ1KfPeCOxSnLmphu3REjszB7eoofP58CkvtsYtFoWnezYWCBsCfznEBZk/
-         LsJfiADWeJq27SZh0UWxLzpoAo1PwBQRCrOe+gDkR+ZKEflbXTC55kNZRa8Fl+z3PPSF
-         aI2AyMKILM93SY+QPQ5L6N8N8sQgV6N+efwfCDlhBI7tGwnWl3Na5AsZlCVuNcAl3udo
-         /9CkLaWQdh+WOf+af/YQG5l77Cwj4/3+l3YkI4diAzon4GQGHhfFl7x5pLuERCpEOaE9
-         KkHg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797580963; x=1798185763; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DooOFti9n7w42L2Z4Bqm33lMhb2ZHI+NMhYR2gwDxZg=;
-        b=YavJU2OsRw8MfipaB4b35DP60TrypmTeTacMhDtJWweH5L7Z0y55MpTdOQZtppzx3I
-         2Z1HPKZ3nLwnyDKAThCxZwmf6gPd7lcokzZw0LVhOdFzOXXR0oVfeSY3qg3wWfLZqT0v
-         NyhjgC9odZ5jf4OqZC1LUNX7xI6uacg1nT+vvAAvvNvUOZlUZWLTxu73+ASFzrRn4s2C
-         3TEGarNGnvtvLi1gNxFRSjeHH+eUhkx5AT8RdA+khINh5pL2ksqMmmb7T9skH31BNAXe
-         IL1EKnu1TGOAsN1evWPIb+h8XTPM8SZXoMN9Vpa5IWRJiyimRljLHPoMPoqhPAGrRIlF
-         9XRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797580963; x=1798185763;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=DooOFti9n7w42L2Z4Bqm33lMhb2ZHI+NMhYR2gwDxZg=;
-        b=OxM5bSiI8N85Iq88Y5lk2cyT9TWdU85R4C96j7gw7yEsQ7Po+iWl6iSp5KZLocFZJ1
-         zvw0d2p+YrB/WhJ9E3bq7EzCApHaqrMl/7aU3S4/9Clf1bf1nEyZ9uYF7UBEzWJ64uZ/
-         oTzKxFBRkfHYcpnWLNKYslrMpFfnfDhEOd0NOzXCCRXHlOwGWQsvRSUQJkOSvt/am5OL
-         e/ydfa3vy8qISEhZCbqNDprtNNHCg6It2GKJq/D9gDejBErT4sKjJq/nwEhHgT1x5Hto
-         9yS8sGd1FcqrwBLvp830iUyws3HRTkXvBn7EuOiMaV3oxIi9cDLn7OpX2r7MotQZdtR5
-         /1TQ==
-X-Forwarded-Encrypted: i=1; AL+hErEu+OZ/oWM09LbRhaGkcfrpSAEZrjqLB3kLYtmHaQaZA5CSCf/AIeyCi4i2pjoKfN6XmhQE2oGmP3i+aFka9w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVaMt9a2IcxcOvfXl5X2VpL3L4YoRjBa3WQDyxTLlUJ+uG363R
-	pPjC18IosIR5OqWCaxfFAD0iCnViDvdV6bI9nisk8iz6GJGfJDHO0fYeQC5cZpdjG+k0Tfxvv72
-	bCOaarNBE7qg55v6ZZTRSBHrVuGOUvA4=
-X-Gm-Gg: AZFdTZemK04ocmKitD1agEcU6FoHAcf/W0IZj7pD1KssGVl5BuuRRDG/1kgJ8bIlsSj
-	6vQ8WGCwKljyQAVGlmxW1obQ1nSyA6O/LbHUWNo8Tna14by5dz3wxbfmOeiYB1fP8dUv7awDRW0
-	7uQ3pYe8irecG6fSopktU2/tx2mqr4M/+sa1y0U8tf2kpYeXG4k45ZNzP8H47L/cGmwMuFCi/Bb
-	5MLdkX+zQOBs8UHXGmn/IMvBT0iDCtafC18TMXCsUnJ1PWJeenSMOe/YeAfj1PV4g+lxYE7NvHB
-	js8qVYdiEdNOnfx4bdkkcpjLBYhzJrqw8C9mKCDxnMvh+U0ffG+FrYj1P8PniCADT3y9PHvH/wE
-	x12CgCaqUDQEZhDkqmnLTtGAmBv2Fz3Mxlqj7ETfB7JRgK21+BSZJSbNRA+hDyDeOMKNPL7hjxk
-	xxlAGShoFQi9bEzn3WB4kfNrP6STVdUQkcsQ5MIQ==
-X-Received: by 2002:a05:6512:3e1d:b0:5c3:35fb:5679 with SMTP id
- 2adb3069b0e04-5c55af13b52mr1475075e87.37.1797580963109; Fri, 18 Dec 2026
- 00:02:43 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=vGAfXE9S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797581283; bh=0vzvQeCTPb2JH22SfO+wd4I/X0Hh0khQp/kagmzV1zc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=vGAfXE9SNqp0vK3twzv+qKN6cyI35g8+1UKOKN0gyqC7E2437TLDbBRD4p39/lPpY
+	 8iQXS99mDgIyrG3ke/HYDIs6teBMnshHU3ljT825ySG7WpcAy0xN9GjZsfp0dpFhbI
+	 GkikNl6bCYzRlN/QT8PMITAQcRz20wRHmXJuSRRA=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 20035C30; Fri, 18 Dec 2026 16:08:00 +0800
+X-QQ-mid: xmsmtpt1797581280t2a7rbx9z
+Message-ID: <tencent_946C7722DB5D453A97C5465EBA8903974205@qq.com>
+X-QQ-XMAILINFO: OIJV+wUmQOUA9yg1BCisIOsjWxfKyqUFoUhqtuWNnkag43MLA82HL/7Yt3CGhK
+	 MU4AVE+m4dVpsgqIVSKgfYnPNWVcQa+hWOCgj9vwNu7BiPr78gUlpZ5IyDmZotrk7/O1duIc1cjh
+	 APGj6DF8QrJ626zu3Mz58yGuXEHz7Ra9kziukD+g+jGdWZkUA4SujB6zvU9ITTWKUfTGb6ddSY6j
+	 mfif0cQ6VNh4tsVkJKdA2a5/ON3tD90pRslxy2dfRqeMCij4PrRysc5gu5++dUcTo2mBGoPewuzQ
+	 S/Uk+eJwbmL1VcKGm1ZjAibLaNJaHyyEW4pxRxcR5XA7/ynu0mn9Cl/6GYa52Fp7y8EHqb3PC4Kz
+	 4OtBLhODqf2sa8U0fnCVsukc9WULcRpTr8SWoddgpsyEwK6yVysgnB+kZ+iEeoNg/UHsxNzWnIM8
+	 tAddNRfnRgBfmo/4a5bxzcELbZ5uhK9k0VXnwt0aE2ED4xk9Zmk2S2jeDIAiKitzKuZkY8rwtUvF
+	 9ckNt9J9Os/6dS1BFzUHDG6jwMOHDrgzgvemzFIPfFvuqcqMfSviej89xoW+39/LBlCfN3nZ3Flv
+	 caFLdLdNjbFNO3OFryVkJweVBMj1h93Nomv6x2mezNIUxL8F3DFKIQd75JurkQonJJ4efAY0kGTz
+	 nNTdBsx93d2UzGLNilzGiLeGM89WsKGluvXAnCcc/6FY7bP0qoc6Tppae8rCNv+Z0/RIs6KlB8+4
+	 V9NLKZWpHv2gpHfBQdfg/pztkIZLkFdYzJLRv1T+VDm+OCy0V0y35tNZSlc71Z3y+GRhHGJnGNRI
+	 ANfRU1h7vC+C4qXcMx9G0Qk3cIQxHAX9E3HKZt8nqevizrju5K/ktms8Tp+dgRQZdo2CXGWiIHPl
+	 fy1TQE0YYcFLnBVnBRDt1WNtqEmb8PVHzBX+P7uJ1NIIygPkVi2v5G03J8IgqFRE7J4wypWB/SEG
+	 kijBepPAl1Z2McDyaCEV6tALZfRTbulGixpqLCicihev5lFaKw6lvcN4ys05olMn0H+2UbOdFL6u
+	 pP8yY2kZHPOHOcmer2SWZRAOYtuc75h/hLyuO+M6V1U0GkpHntNpUu+BJh2lcc72gKYJkarJHy1M
+	 cRPlXi7wY2TpvU1TYiutIJloLWTA==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Shuai Liu <847807867@qq.com>
+To: Kerem KIRMACI <kerem300yt@gmail.com>
+Cc: Igor Korotin <igor.korotin@linux.dev>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	847807867@qq.com
+Subject: Re: [PATCH] rust: i2c: mark trivial I2cClient and Registration wrappers as inline
+Date: Fri, 18 Dec 2026 16:08:00 +0800
+X-OQ-MSGID: <20261218080800.177509-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217081954.312274-1-kerem300yt@gmail.com>
+References: <20261217081954.312274-1-kerem300yt@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -104,35 +84,28 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-binder-batch3-2-functional-v1-20261212-v2-0-3508f53cb975@gmail.com>
- <ayRpm13gXXt7GPmk@google.com> <2026121856-landed-rubbing-0f34@gregkh> <CAGdLfDck6686sAXzTn=3WDFQx04VdQy=yVB9zEH41cAYafTn6w@mail.gmail.com>
-In-Reply-To: <CAGdLfDck6686sAXzTn=3WDFQx04VdQy=yVB9zEH41cAYafTn6w@mail.gmail.com>
-From: Poil Zero <poilandgginchi@gmail.com>
-Date: Fri, 18 Dec 2026 16:02:20 +0800
-X-Gm-Features: Aa3M54q2gHpFdv5M5qRLrUpsUzQ6pWKVo-c7SB4JzWMqe42OTddyOr2lzyZ8tJw
-Message-ID: <CAGdLfDdN6Pv3minZ4=xJ3gzGsBqvs+nD4xBan=JLC=hwqMiuQw@mail.gmail.com>
-Subject: Re: [PATCH v2 0/4] rust_binder: align userspace ABI identifiers and
- error codes
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: Carlos Llamas <cmllamas@google.com>, =?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
-	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Paul Moore <paul@paul-moore.com>, Wedson Almeida Filho <wedsonaf@gmail.com>, 
-	Matt Gilbride <mattgilbride@google.com>, linux-kernel@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 07:49:08AM +0100, Greg KH wrote:
-> Clean respin please.
+Hi Kerem,
 
-I agree with Carlos that EFAULT is the right error for failed user
-copies. I'll drop patch 2 and send the other three as v3 with his
-Acked-by.
+Verified the three symbol-backed hunks (inc_ref/dec_ref/drop) apply
+cleanly and are consistent with the I2cAdapter impls above. Two
+comments:
 
-Thanks,
-Shengqiang Zeng
+1. `#[inline]` on `AsRef::as_ref` is a no-op for symbol emission: the
+impl is generic over `Ctx`, so the body is already available to
+downstream crates via rmeta and no standalone symbol is emitted
+regardless -- it also doesn't appear in your nm list. I'd either drop
+that hunk or justify it explicitly as consistency-only.
+
+2. The same wrappers in platform.rs, auxiliary.rs, usb.rs, pci.rs,
+serdev.rs, device.rs, task.rs etc. are still non-#[inline]; might be
+worth tracking in issue #1145 so the sweep doesn't stall here.
+
+With hunk 3 (as_ref) resolved, feel free to add:
+
+Reviewed-by: Shuai Liu <847807867@qq.com>
+
+Best regards,
+Shuai Liu
+
