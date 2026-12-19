@@ -1,103 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797678482;
-	b=EeJaD+YDja7OWd+4B0cjfcL9vTGwiQ5/pCb9u+/8y5rb/uTX2+ig+ONM4Aa6hwXbD//X
-	 zqi77opLnhVUh0X11VE7Y1pdqv2w13lWBnGwrQ5Ck0OYONnfBx7iLp/VXIDPcwzqzUGzW
-	 iRVfsgavIkXUAI6HEv3RLrMD7+IN2OyXyyN/P23tJLV3w9SSr/nuw1Dyzn2NkQopQ8fHK
-	 P3FkMe6zGTPJPbTmV3aE5/XWSmzwKqRKVAKqGCmTrAPN+z5XZpo04v18nJuo66ZNdG6ht
-	 Q5wMxAB6NmWJGIaKoPoEIXZRbVIVU30q6+HdjkWGU10NXkDEw+UW83KOqjrHWPTtLjw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797678482;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ViiOPB619+0CNi2iISNApj8sdB6Kls9eDiaYYWw1wq4=;
-	b=DV1A7ocAMlXbaK/oRH06QsmE65rMILy/yUIVziO2QeuxtvmYEJT2sBnqeFS271gN2St9
-	 NS0huyU9SLkAwm67POzxb1iUNfx2+EZJPD00Cg6FaOYItg+3j8+VaREwShyvXdmjoV9pW
-	 yKclrA6C1k6Eoky2wmmVCbJDcwrzIIg9WLXRDr1MAEu8fKEpuWyWHW/t+kbs3UPGyZBjM
-	 WSij85Io5/N1Y2bpIczHmhoYmv8xQWZSt7h0QvP/uigGj0qE+2JLEwk8x4kNB/5KFwTAu
-	 drAvxFaiKXKIJmZtauX2EN1f41dIQa/6WjML5Tldn2pKQywd1CRB23BDIxS5JvGCXQw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W22A2wKL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797687449;
+	b=Ol0+AlLKDeVYqEhD0N5aKSsR9PT8ntJviTFIlfq90GUx88KPTEDke7dB/ouP7xTAel8/
+	 gMH7NxXqf5Me1aRWGMl9SZOrHSTGwgXCMdr/sA1tobPfZuEstU7nYX+vzhPCm1kxy/y2U
+	 0nENLLzPziwirDJeeLG4pCWQfKplQD5J+bmkln1rvQD5YhK17qJmmywIOhIvx3+3sb7MA
+	 E5mONopnculzO3MOclk3F1qe7KgDMQWTBun/e/Ax0Cg2W//PxyYIyGw0vNykhmFBa4+Uo
+	 b0iFM4mQyDuVDdFwuoFcQj15TXYRZbOedvqt5D+aZ1ZhLHYJd+3ymdpymFEUvU8OLaA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687449;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kCqpZgjSIEbC1iFMmCnc59BUDoeF5zCzF+xgF3+4DRI=;
+	b=vUHTPNfpFPcnJ/sEw+WefLu1lW0JSJONZoaV7C95WVqfeZ7x1UhM6NSaK8F1ehdq4GJw
+	 8f+0COUJCGI/OaaBxBnOuZ3OtAnURM2k7nPzhoEqqnfnkTd3sw2afNnY4Fl3MeoFCSg5q
+	 3znff7jmipeZM905fkMOXS4Ey7dck3wqBHN/pdD5zM2rBcbPR1PMWPmGdJOu/mWkauGUW
+	 yGbPkHshpO1gnxqi7W6oMUfdSA0K+DRmBpZNaOMlaxxbMOqGpZfaJguEY5H+zG0vZeIAa
+	 cbgIs4UlKsJbtK3DL9JoERnQ2I4POewTtGOFB+OwY947UU9d4Y7i1j/HPaMmjckH8XQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQ9W1ria;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A6C606A332
-	for <rust-for-linux@vger.kernel.org>; Sat, 19 Dec 2026 11:08:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29A6C606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE441606A32F;
+	Sat, 19 Dec 2026 13:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W22A2wKL
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c56dbc6da9so107786e87.3
-        for <rust-for-linux@vger.kernel.org>; Sat, 19 Dec 2026 03:08:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797678480; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KxmQvb1VasI1LN55KWV6y+dovOUbPRjI9oD3pVo3QaIgNIJbLDFxw4glPF7TjHg0BR
-         Qiz2n4CiPZDX9lNRVjqvFrIpLduIAmRKXFwbVBFqIAAEfiPosqwKm+Z085XZLz6jhv9f
-         VcTPpz9w/Dg6I9Y73eRIeCaAANWvKXOrzqhjDkCQ6sopOhfHdxyh31B105zIdyjdG2bs
-         c6cmp33ySKxN5Vw9XktdqmMfXzWRaTF03AKluZZcdlCbx02TVpaKwjqoMNd4sjjkFXNK
-         96+mdM3bAJ4vHwi26ZmZeDwvReLkE6cvz+9VU2PwGsj/Itq5RZTKeyM7T7ZVO9dED8zD
-         fiFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ViiOPB619+0CNi2iISNApj8sdB6Kls9eDiaYYWw1wq4=;
-        fh=sQD/IlOLefx5BY1TfXIpM89DmtgrmpzErW7P6lfWNQk=;
-        b=e6U9Arl94FK3OpOdwa7nBzif4ZJcskqCO8PTFyK98sNFF04HvEehO0ywKeCvnGrqR8
-         OvJmpK1Ofkoch4GlxBPh5qmB0p7icaqU4YBzYmVL08rXuHPgtaVLbIEOqnc4/pJRRpNJ
-         Mr6OuY9DV7loneCuf0TUcpdYN7tM2jLwzHgaPk1cX3RSO2dRCvhzruTMyk/fN8rFIy17
-         2V5OoONVtioKzZr+tlGDozgzYQVYPY0NBRR7F2PHIEGPvQ6DkHc6gHCvrl1SQYICrpMs
-         OUVnq2HCW1YebLNCq5D9k0u/8lrPMWr3WWvE/r2skLGBCY+AuyJ9nPs3+2+tKyQ3bJwh
-         kyEQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797678480; x=1798283280; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ViiOPB619+0CNi2iISNApj8sdB6Kls9eDiaYYWw1wq4=;
-        b=W22A2wKL7IpBHdoA55Nqces+gIxUJqbiJp+EYIOuGVy2KwZD1OFBvX0BfuJlU+Y92k
-         p9qmMN28xjc0ac12bhWHQfM/3rBF+670H7l3xDIiEfV/TWoFcWajVb0axFWKoqTLUka7
-         Dgc/PFcxMHnqz1z4W7uXHoS8+M8rQkWUJGcJWLHT3g8vad4qen8kmY1Y4qoD9v2lW34G
-         LRbPXLx4EnccEW3rIQoC8k+GM8CsL/n6ueTs09otF0riUXZpxv+is0kipA0hNkDqR4Wg
-         13E9QeHOZDdjVjedtc85RB5by6E7emydwSb11xAfQzjkrgEYNqbtPOoMnqHx/fMWQcuQ
-         ZGeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797678480; x=1798283280;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ViiOPB619+0CNi2iISNApj8sdB6Kls9eDiaYYWw1wq4=;
-        b=ZjpDJogjNQU/68t7mVDBJQwzdh+AaWaUajWljp5koyAnTHh3+g2VXMXoA2e9DIsFvk
-         xSmft/4x+d9opRkW/jVhL1jLxg1+tNCilOXtubcQ8XpaXxZapdpzTst9AijGROTokcuF
-         S22dTM+33F+GunHZVrrqClpYJ1trEKcy7WZi8fb+ZzVKkLfr9L+gNHglDA0T4LrMrTMl
-         kZPZhfSwOJmk6wk+kAJy433bKbdDlCWJwlL9umQmY8NvRHm7NVCQ/qLKphzrNNg8wR17
-         OxFSiWdDGsGrS8HofEyIq1Gn0npibUzUZ3YLNBzAIIDoV5FZ0qfaqaJsgZSAXaHzJ18Z
-         UaBQ==
-X-Forwarded-Encrypted: i=1; AL+hErEDH7edeqwLir+yMEGHxT/5TGkv6rH3GeqcU3H2ubmz73ar20jPNyeJJrNrZRCsy5xp/NJo5zjq1YwuayXBxw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFp+vaHSjXX10p2PxjW3F7Y94yARFSaLdQkdua4WU5sLlsc3to8
-	X086Reure9v9mUnE0rbi+/MIClAa54WrHRXzLZBVvY979L4raRrt7V/aC6JBHFRQEiv919taUIe
-	am6Y+TsVHkogtNO/nXmNdO7I14BGNb7I=
-X-Gm-Gg: AZFdTZdiYnkhdcqmhLGtkr5gVDo6pfT8/jwrS8R866lpJiDXXFA70RuSuxWYvrp+UoX
-	STr9lYh1Ny4RM9EksTTo/CnKsqDpQtyMqipd7ZlXxyuEKQNDqtOqdKU26IvmY0XXd4dJ9uxNm2X
-	f0WpYOv9M8MlfYIQAw4LHrwN3areIqUDVuUOOtOTorqumNNNL/dKmrOFasCVmO1g9cebG1dM2Ob
-	i11vmYyzmTXWVJq/ujDuR8pdL6Zb+QPtIPeezON05NOL8IKP3s8yywWt4kGdqE8I0G0N/Xgr54P
-	p0Dsdb8PWXSkz6t4MIxvznQdaPKpMYTK8jHRFnow4OGzRO4RHZggdikq6bazoK3L0GQNU2rKDrp
-	FwmIRxF6oEoEU8ZnTOtaUVvHlBZ6JaWchCxy2RZpweZAiTxxMDbpeOS5n4P2XnfH3BzKBJsMYg1
-	Y7Id8h2NxnpYcuqNyeRtNn0c51zITNjisxQpmjNgisL2bowsmV7ZnMyW8NWZA3Sz0Q7wpKOl/ta
-	0YTThlqCMr1m7EZrO0sQqLbQmdJWHKg2Wzc+sqKV0T3cJ8Uz+lGrw3zmP9BqTUjnxkDf30K9od3
-	aXb2IrSCd966Pn50Doc=
-X-Received: by 2002:a05:6512:220e:b0:5c1:57ce:d4b4 with SMTP id
- 2adb3069b0e04-5c5808df110mr329998e87.2.1797678480018; Sat, 19 Dec 2026
- 03:08:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQ9W1ria
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CABB61F000D9;
+	Sat, 19 Dec 2026 13:37:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797687448;
+	bh=kCqpZgjSIEbC1iFMmCnc59BUDoeF5zCzF+xgF3+4DRI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=hQ9W1riambQ3JcA0/e8aZV3g51/JJPyLZOoVWUeE3Hu90DVIJnHBc4U2aoTdQcDkp
+	 AQ86ySf9OruVWmvyJ9tFQny3VoWmQXqTbYlDbBTr1HJEcceDUfgqh3FS9XnJ/KEa3r
+	 JYYBpJBXbpYLSDFUKF8GwlUt/xUAK9upHvHfzNMZjRE6T+vjqNzz/0OhjGZ3vnYtuh
+	 KY5QaC995zF72d03INMzFCssMohsc0s+YbawSr6UR4X5i0BMYbkPYvCVupUErjZIJg
+	 obc98PnJbTtg22WHdQbbv5xedOymMJz56nXAiyYH4TzHDjkumDgwwi/v6qT51RPUT1
+	 sL9gkkwSERIGQ==
+Date: Sat, 19 Dec 2026 14:37:23 +0100
+From: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>
+Cc: corbet@lwn.net, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ mchehab@kernel.org, Randy Dunlap <rdunlap@infradead.org>,
+ patches@lists.linux.dev, rust-for-linux@vger.kernel.org,
+ skhan@linuxfoundation.org
+Subject: Re: [PATCH v3 08/13] docs: maintainers_include: add a filtering
+ javascript
+Message-ID: <20261219143723.1b5d49f6@foz.lan>
+In-Reply-To: <20261218231904.92344-1-ojeda@kernel.org>
+References: <6f87c233351595358fddba11d42171be464f0a65.1778309595.git.mchehab+huawei@kernel.org>
+	<20261218231904.92344-1-ojeda@kernel.org>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -107,54 +63,154 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJF0BdEZmTchOTsEpCeV9T5rh-THy3asRCyHv=Y5jJ-B6B4XBA@mail.gmail.com>
-In-Reply-To: <CAJF0BdEZmTchOTsEpCeV9T5rh-THy3asRCyHv=Y5jJ-B6B4XBA@mail.gmail.com>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Sat, 19 Dec 2026 12:07:48 +0100
-X-Gm-Features: Aa3M54pM8kkIlH85s38W04QaSFv41GDOR9tOKNPLUMQx5__c0Ad2DoZoTWU0T_U
-Message-ID: <CANiq72=5qMr=q4vs=sjN_Xg6rwgr4sY2e=RXQG50htpLESJSDw@mail.gmail.com>
-Subject: Re: [PATCH] rust: alloc: align zero-sized allocations to Allocator::MIN_ALIGN
-To: Nicolas Ceron <nicocerond@gmail.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 19, 2026 at 6:06=E2=80=AFAM Nicolas Ceron <nicocerond@gmail.com=
-> wrote:
->
-> Fixes: 1b1a946dc2b5 ("rust: alloc: specify the minimum alignment of
-> each allocator")
-> Closes: https://github.com/Rust-for-Linux/linux/issues/1277
+On Sat, 19 Dec 2026 00:19:04 +0100
+Miguel Ojeda <ojeda@kernel.org> wrote:
 
-When fixing an issue reported by someone else in public, please add a
-Reported-by tag if possible:
+> On Sat, 09 May 2026 08:56:41 +0200 Mauro Carvalho Chehab <mchehab+huawei@kernel.org> wrote:
 
-  https://docs.kernel.org/process/submitting-patches.html#using-reported-by=
--tested-by-reviewed-by-suggested-by-and-fixes
+Why are you replying today to a patch wrote back in May? You should probably
+just send this as a separate patch mentioning the previous commit.
 
-e.g.
+> >
+> > -            output += "\n" + name + "\n"
+> > -            output += "~" * len(name) + "\n"
+> > -
+> > +            output += f"  * - {name}\n"  
+> 
+> The entries used to be sections, and thus each of them had an anchor,
+> which were quite useful to point people to a particular entry, e.g.:
+> 
+>   https://docs.kernel.org/process/maintainers.html#rust
+> 
+> Was there a reason to drop them, or could we add them back? I used them
+> in e.g. https://rust-for-linux.com
+> 
+> My LLM proposes the patch below, which seems reasonable, but I don't
+> know if there are other constraints here or e.g. if this hurts the other
+> rendering formats.
 
-  Reported-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Please ask it to generate a spartan concise description... Otherwise
+I'll need to ask my LLM to read it ;-)
 
-Also please consider if this would need Cc: stable as well.
+Otherwise, adding a reference for each maintainer's entry makes sense to
+me. It used to be like that, so if this is now broken, it is likely a
+regression, so a fixes tag may make sense.
 
-By the way, the patch seems to be wrapped -- I recommend using `git
-send-email` or `b4` for sending the patches to avoid those issues.
+> 
+> Thanks!
+> 
+> Cheers,
+> Miguel
+> 
+> -- >8 --  
+> From: Miguel Ojeda <ojeda@kernel.org>
+> Date: Fri, 18 Dec 2026 16:23:08 +0000
+> Subject: [RFC PATCH] docs: maintainers_include: restore the anchors of the
+>  entries
+> 
+> Before commit 11bb115dd5b0 ("docs: maintainers_include: add a filtering
+> javascript"), each entry of the `MAINTAINERS` file was rendered as a
+> section, and thus one could link to a particular entry, for instance:
+> 
+>     https://docs.kernel.org/process/maintainers.html#rust
+> 
+> Since that commit, each entry is rendered as a row of a table instead.
+> Rows do not get an ID, and thus those links do not lead to their entry
+> anymore.
+> 
+> Thus restore the anchors by making the name of each entry an implicit
+> hyperlink target, like the ones that section titles generate, through
+> a small role. This way, the IDs are generated in the same way they
+> were: applying this change on top of that commit gives every one of its
+> 3258 entries the same ID it had before it (in a `SPHINXDIRS=process`
+> build).
+> 
+> For instance, the name of the entry above is now rendered as:
+> 
+>     <td><p><span id="rust">RUST</span></p></td>
+> 
+> Implicit targets are used rather than explicit ones (e.g. inline
+> internal targets, which would not need a role) since Sphinx registers
+> the explicit ones as labels for the entire documentation, i.e. the
+> names of the entries would be mixed with the labels that `:ref:` uses.
+> For instance, `switchdev` and `vga_switcheroo` are labels elsewhere
+> already.
+> 
+> The node is a generic inline one rather than a `target` one, since the
+> latter adds a label per entry to the LaTeX output and makes the text
+> builder of Sphinx drop the names. This way, the generated LaTeX and
+> Texinfo files are the same as before.
+> 
+> Finally, backslashes and backquotes in the names are escaped, since
+> otherwise a backquote could end the role early and a backslash could
+> escape its closing delimiter.
+> 
+> Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+> ---
+> The link that was shown when hovering over the title of an entry was
+> also useful to notice and copy the URLs, but this does not add it.
+> 
+>  Documentation/sphinx/maintainers_include.py | 17 +++++++++++++++--
+>  1 file changed, 15 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/sphinx/maintainers_include.py b/Documentation/sphinx/maintainers_include.py
+> index 7ffe19b5ed58..336032192d38 100755
+> --- a/Documentation/sphinx/maintainers_include.py
+> +++ b/Documentation/sphinx/maintainers_include.py
+> @@ -19,7 +19,7 @@ import re
+> 
+>  from glob import glob
+> 
+> -from docutils import statemachine
+> +from docutils import nodes, statemachine, utils
+>  from docutils.parsers.rst.directives.misc import Include
+> 
+>  #
+> @@ -265,6 +265,17 @@ class MaintainersParser:
+>          self.field_prev = field
+> 
+> 
+> +def subsystem_role(name, rawtext, text, lineno, inliner, options=None, content=None):
+> +    """Make a subsystem name an implicit hyperlink target, to give it an ID"""
+> +    # pylint: disable=R0913, R0917, W0613
+> +
+> +    node = nodes.inline(rawtext, text)
+> +    node["names"].append(nodes.fully_normalize_name(utils.unescape(text)))
+> +    inliner.document.note_implicit_target(node)
+> +
+> +    return [node], []
+> +
+> +
+>  class MaintainersInclude(Include):
+>      """MaintainersInclude (``maintainers-include``) directive"""
+> 
+> @@ -290,7 +301,8 @@ class MaintainersInclude(Include):
+> 
+>          for name in entries:
+>              fields = maint_parser.maint_entries[name]
+> -            output += f"  * - {name}\n"
+> +            escaped = name.replace("\\", "\\\\").replace("`", "\\`")
+> +            output += f"  * - :maintainers-subsystem:`{escaped}`\n"
+>              tag = "-"
+>              for field, lines in fields.items():
+>                  field_name = maint_parser.fields.get(field, field)
+> @@ -408,6 +420,7 @@ def setup(app):
+> 
+>      app.add_directive("maintainers-include", MaintainersInclude)
+>      app.add_directive("maintainers-profile-toc", MaintainersProfile)
+> +    app.add_role("maintainers-subsystem", subsystem_role)
+> 
+>      app.connect("html-page-context", add_filter_script)
+> 
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> --
+> 2.56.1
 
-Finally, please use `git format-patch --base` to specify the base when
-you create the patch.
 
-Thanks!
 
-Cheers,
-Miguel
+Thanks,
+Mauro
