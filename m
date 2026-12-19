@@ -1,21 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.65.109.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797718854;
-	b=vwUzFGHcIak9IgHCoDsWiwdZWHfZGrlr0TRE2ihIB1UYN3CV3d6Ej01TjoXaGTFH6EoI
-	 ShzqVX91scn1Sep7cfPRIh1/YDBbJQZP2uc5/bSBMcw6Fj+/ZGbhN6INMVBsO/51q8HOE
-	 C7RlXSw1HcAFIDxuFN1snsq8r/KylGqZlvoN6PpBbVOmHm7nXbz5WT9Uv0YeHM876tzeV
-	 cCkEkdUHuZoFiOCbrpCFhU6/YmeRytfWFd7EQHuOjtChDCC2NJrKJs7Zvf+GafYc/4D/L
-	 b56GVH4Z+hSQXKKGYXJBPGusZyb+riaaOnD4OzZ6b8CrgECRAUJpblEHKJIAJiGGq6A==
+	b=AnsdpChD2yESOFQfcy7uF5r1ZQZ1A5Z5BNfQEEEIa0B8QFHLjhYCgy7g5i1DrutRXRGV
+	 6zb3UuzpLpX2628FI37BlqhUXpr4D5ycO8eS+kYFJ/g5F4TDep1OrNacnfNwsxfW6qtv2
+	 ISrlxPppGCYohDWbhHGAP3t4VhQwqMmOOSixoDTq5jN6MWb1sFLEyEUQCKdgvEhQNr37U
+	 RycQgcPXfeyzP0TImksI9BV/sIA+Bk1GY8KNnGyFhZSxHUjddh7+BBI3xkxrkn0u2uJRL
+	 sKnMQ9l6AfUaDOgChuxaMFIR6rl/JEOTZ+uSNZS92OlAhfeZ8jWnqapDI79cCFLs25A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797718854;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WJcEz/CqwXWhN+A2aAi2LouyMIny502fO2Ewm7lb5xE=;
-	b=pv6mtLH+6XImkCP8rQd8+nq1yK2v9yqg26Ssr9ic4ysTUVWrv5AZ1n5eiRoXO1aArvhh
-	 UYyKSviQYB+C6PFT7OT49Gz3kzxJtFoctNDdButt1LFXXsF09NyM0AsPnCR4yf2nMEooL
-	 MKYVFzoBkaQbir6mtGrI2MqoxV8w6Nb1SFWvKFJOTBtCLykLkfzSh9XFAo04R+xvYqZOj
-	 KmTIP8SxnSRSyVDqtUCMCQEyhMJQ6ppiosTEnDkBRxdDQLx3VFY/yotUNR9zwnjlbJzXU
-	 XemQtsZBgFQUOD/vCDCbB9WRENflnGDxxiV1JNU5NbjIZMP9OdfFuRIDHDDYPfE4cRg==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/f+TA4Sa9ZhP7PsmxvZX58vcvx9XTARMHeH+x7ItcTA=;
+	b=nHhLVyHdu/yeT3m+JJvC8J8hYuz98AKhTKTZrKmaWWXzD9toRx5VsQ/dE1hghlcdSqK8
+	 qe7rK07LxHWg6iVHIipQUCWHwvu6EK7hO+j3XJhXPA537HIwoxlesUVryqpLTZxyZhPhT
+	 ZkjhxkOY5snQC8OQ9oEv4We6SI8QLlzvIzy/rSaCIG9POXXhGH4m86VrBATNhJ79QNUSb
+	 JIgsATKQAKxdgn595plkvoQ19fiA4IAO9iHHC8u/+cVf3Kl8j7YkzlxGfT/Y92kCjp5WJ
+	 scQZrxUOMIXklyDtFMWLyznFr87MLlGuoFFTu3Ff8Ccx366Y4u7+EVU85xCoumDqLiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=linkmauve.fr;
 	spf=pass smtp.mailfrom=linkmauve.fr;
@@ -24,13 +25,13 @@ Received: from linkmauve.fr (linkmauve.fr [82.65.109.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E576606A332;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E65F606A334;
 	Sat, 19 Dec 2026 22:20:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E576606A332
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E65F606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linkmauve.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linkmauve.fr
 Received: by linkmauve.fr (Postfix, from userid 1000)
-	id F0D3E72DB7C6; Sat, 19 Dec 2026 23:20:43 +0100 (CET)
+	id D67ED72DB7C9; Sat, 19 Dec 2026 23:20:44 +0100 (CET)
 From: Link Mauve <linkmauve@linkmauve.fr>
 To: Srinivas Kandagatla <srini@kernel.org>
 Cc: Link Mauve <linkmauve@linkmauve.fr>,
@@ -80,10 +81,12 @@ Cc: Link Mauve <linkmauve@linkmauve.fr>,
 	linux-arm-msm@vger.kernel.org,
 	linux-stm32@st-md-mailman.stormreply.com,
 	rust-for-linux@vger.kernel.org
-Subject: [PATCH v8 0/3] nvmem: migrate to const void * in reg_write
-Date: Sat, 19 Dec 2026 23:20:35 +0100
-Message-ID: <20261219222040.1846187-1-linkmauve@linkmauve.fr>
+Subject: [PATCH v8 1/3] firmware: meson: pass a const buffer to meson_sm_call_write()
+Date: Sat, 19 Dec 2026 23:20:36 +0100
+Message-ID: <20261219222040.1846187-2-linkmauve@linkmauve.fr>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261219222040.1846187-1-linkmauve@linkmauve.fr>
+References: <20261219222040.1846187-1-linkmauve@linkmauve.fr>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -96,118 +99,65 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This callback used to take a mutable void * for no reason, which causes
-the compiler to be unaware that the val buffer should never be modified
-by the callback.
+This was found while introducing the new nvmem-provider reg_write_const
+callback in meson_sm_call_write()’s only user, in meson-efuse.
 
-This was found while drafting the nvmem-provider Rust abstraction.
+Signed-off-by: Link Mauve <linkmauve@linkmauve.fr>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+---
+ drivers/firmware/meson/meson_sm.c       | 2 +-
+ drivers/nvmem/meson-efuse.c             | 4 ++--
+ include/linux/firmware/meson/meson_sm.h | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-Thanks to the guidance of Andy Shevchenko, this now introduces a new
-callback and deprecates the existing one, with the goal of renaming the
-new one into the old one once no user remains in the kernel.
-
-Changes since v7:
-- Link to v7:
-  https://lore.kernel.org/rust-for-linux/20261012195213.875403-1-linkmauve@linkmauve.fr/T/
-- Rebase on top of linux-next 20261218, which had a few changes in
-  core.c, as well as in the imx-ocotp-scu and sprd-efuse drivers,
-  hopefully in time for 7.5 this time.
-
-Changes since v6:
-- Link to v6:
-  https://lore.kernel.org/rust-for-linux/20260920111000.2404131-1-linkmauve@linkmauve.fr/T/
-- Rebase on top of linux-next 20261012, which had a few changes in
-  core.c.
-- Drop the fourth patch, the COMPILE_TEST fix, since it was unreviewed
-  and can go into its own series.
-- Fix a potential bug found by a bot, in the reported name of the
-  dev_warn().
-- Add the collected Reviewed-by tag.
-
-Changes since v5:
-- Link to v5:
-  https://lore.kernel.org/rust-for-linux/20260804135940.2378737-1-linkmauve@linkmauve.fr/T/
-- Add a dev_warn() when registering a nvmem driver with a deprecated
-  reg_write callback.
-- Add a fourth patch enabling COMPILE_TEST on three more nvmem drivers,
-  which forgot to depend on that config.
-- Remove a few unneeded (void *) and (const void *) casts in core.c.
-
-Changes since v4:
-- Link to v4:
-  https://lore.kernel.org/rust-for-linux/20260726131724.15299-1-linkmauve@linkmauve.fr/T/
-- Rebase on top of linux-next 20260803, the previous series didn’t apply
-  any more due to changes in core.c.
-- Also convert the at24, at25, eeprom_93xx46 and m24lr drivers to the
-  new reg_write_const callback, these were missed because they got moved
-  to the nvmem directory in linux-next between v3 and v4.
-
-Changes since v3:
-- Link to v3:
-  https://lore.kernel.org/rust-for-linux/20260716142415.28718-1-linkmauve@linkmauve.fr/T/
-- Drop Apple SPMI patch, which had already been independently included
-  in linux-next as 7089170e1df160f5f8fb395bc5aa2e2697b4e896.
-- Reword the cover letter’s subject.
-- Reorder the meson firmware patch before the other ones, so that every
-  commit is always working correctly.
-
-Changes since v2:
-- Link to v2:
-  https://lore.kernel.org/rust-for-linux/aljAqBNVXV1aVJqx@luna/T/
-- Rebase on top of linux-next/master.
-- Fix logic error which made all devices read-only.
-- Remove a blanket cast of function pointers to void * in
-  apple-spmi-nvmem (patch 3).
-- Also fix constness of write buffer in firmware: meson, which is used
-  exclusively by meson-efuse (patch 4).
-- Re-review all changes to make sure the passed types are more correct
-  than they were before.
-- Actually test with COMPILE_TEST, which I forgot to enable before…
-
-Changes since v1:
-- Link to v1:
-  https://lore.kernel.org/rust-for-linux/20260715175229.24672-1-linkmauve@linkmauve.fr/
-- Removed all changes to other subsystems than nvmem.
-- Added a new reg_write_const callback instead of changing the exisitng
-  reg_write.
-- Deprecated the existing reg_write callback, it will get removed once
-  all users in the kernel will be done migrating to the new one.
-
-Link Mauve (3):
-  firmware: meson: pass a const buffer to meson_sm_call_write()
-  nvmem: core: deprecate reg_write callback with reg_write_const
-  nvmem: make all reg_write callbacks take const void *
-
- drivers/firmware/meson/meson_sm.c       |  2 +-
- drivers/nvmem/apple-spmi-nvmem.c        |  4 ++--
- drivers/nvmem/at24.c                    |  6 +++---
- drivers/nvmem/at25.c                    |  4 ++--
- drivers/nvmem/bcm-ocotp.c               |  8 ++++----
- drivers/nvmem/core.c                    | 24 ++++++++++++++++--------
- drivers/nvmem/eeprom_93xx46.c           |  6 +++---
- drivers/nvmem/imx-ocotp-scu.c           |  6 +++---
- drivers/nvmem/imx-ocotp.c               |  6 +++---
- drivers/nvmem/internals.h               |  1 +
- drivers/nvmem/lan9662-otpc.c            |  6 +++---
- drivers/nvmem/lpc18xx_eeprom.c          |  6 +++---
- drivers/nvmem/m24lr.c                   |  4 ++--
- drivers/nvmem/max77759-nvmem.c          |  4 ++--
- drivers/nvmem/meson-efuse.c             |  8 ++++----
- drivers/nvmem/qcom-spmi-sdam.c          |  6 +++---
- drivers/nvmem/qfprom.c                  |  6 +++---
- drivers/nvmem/rave-sp-eeprom.c          |  6 +++---
- drivers/nvmem/snvs_lpgpr.c              |  4 ++--
- drivers/nvmem/sprd-efuse.c              |  4 ++--
- drivers/nvmem/stm32-bsec-optee-ta.c     |  2 +-
- drivers/nvmem/stm32-bsec-optee-ta.h     |  4 ++--
- drivers/nvmem/stm32-romem.c             | 10 +++++-----
- drivers/nvmem/zynqmp_nvmem.c            |  6 +++---
- include/linux/firmware/meson/meson_sm.h |  2 +-
- include/linux/nvmem-provider.h          |  6 +++++-
- 26 files changed, 82 insertions(+), 69 deletions(-)
-
-
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+diff --git a/drivers/firmware/meson/meson_sm.c b/drivers/firmware/meson/meson_sm.c
+index 36ef089f7146..2c73a22ca2af 100644
+--- a/drivers/firmware/meson/meson_sm.c
++++ b/drivers/firmware/meson/meson_sm.c
+@@ -197,7 +197,7 @@ EXPORT_SYMBOL(meson_sm_call_read);
+  *
+  * Return:	size of sent data on success, a negative value on error
+  */
+-int meson_sm_call_write(struct meson_sm_firmware *fw, void *buffer,
++int meson_sm_call_write(struct meson_sm_firmware *fw, const void *buffer,
+ 			unsigned int size, unsigned int cmd_index, u32 arg0,
+ 			u32 arg1, u32 arg2, u32 arg3, u32 arg4)
+ {
+diff --git a/drivers/nvmem/meson-efuse.c b/drivers/nvmem/meson-efuse.c
+index c4e457c5ccc0..5da72651ee05 100644
+--- a/drivers/nvmem/meson-efuse.c
++++ b/drivers/nvmem/meson-efuse.c
+@@ -20,7 +20,7 @@ static int meson_efuse_read(void *context, unsigned int offset,
+ 	struct meson_sm_firmware *fw = context;
+ 	int ret;
+ 
+-	ret = meson_sm_call_read(fw, (u8 *)val, bytes, SM_EFUSE_READ, offset,
++	ret = meson_sm_call_read(fw, val, bytes, SM_EFUSE_READ, offset,
+ 				 bytes, 0, 0, 0);
+ 	if (ret < 0)
+ 		return ret;
+@@ -36,7 +36,7 @@ static int meson_efuse_write(void *context, unsigned int offset,
+ 	struct meson_sm_firmware *fw = context;
+ 	int ret;
+ 
+-	ret = meson_sm_call_write(fw, (u8 *)val, bytes, SM_EFUSE_WRITE, offset,
++	ret = meson_sm_call_write(fw, val, bytes, SM_EFUSE_WRITE, offset,
+ 				  bytes, 0, 0, 0);
+ 	if (ret < 0)
+ 		return ret;
+diff --git a/include/linux/firmware/meson/meson_sm.h b/include/linux/firmware/meson/meson_sm.h
+index 3b90b49d0552..e7fb8b8561ed 100644
+--- a/include/linux/firmware/meson/meson_sm.h
++++ b/include/linux/firmware/meson/meson_sm.h
+@@ -22,7 +22,7 @@ struct meson_sm_firmware;
+ 
+ int meson_sm_call(struct meson_sm_firmware *fw, unsigned int cmd_index,
+ 		  s32 *ret, u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
+-int meson_sm_call_write(struct meson_sm_firmware *fw, void *buffer,
++int meson_sm_call_write(struct meson_sm_firmware *fw, const void *buffer,
+ 			unsigned int b_size, unsigned int cmd_index, u32 arg0,
+ 			u32 arg1, u32 arg2, u32 arg3, u32 arg4);
+ int meson_sm_call_read(struct meson_sm_firmware *fw, void *buffer,
 -- 
 2.56.1
 
