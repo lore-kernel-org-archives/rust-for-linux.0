@@ -1,60 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797635955;
-	b=F9r8qDDC8XQGyNngsp6sMmMBMcnNQhMlcGUfE7QWy5T6MT7jf1HeQB5W+ZhFWFwk+w3R
-	 vcLON05GeMykiEcZ6DtX5PvdHx61NUTgF1sFMsQgKrTv0q7YKbWiYtOS7U68kzzXkUOpF
-	 U3H6v5TSkSrgvCgxZ1EgkPFCrtYasYDkiLvcViIOS9rjTWyZG8aEoYLsvnqv6oE2FD3NE
-	 +hDYsSkdfkHza3jC9aCXp0+AiS2JfrVlQJmNSr8LfdcxTeZxctszQcZGoxi7NU9d3n135
-	 SJp61kvcB57I/eGw/UvzboOwx62AJSaGVMTAmG9jPtJS9Keo1V70spDsJoZvg87KpTw==
+	t=1797639611;
+	b=r7TDA1qIjCWOHnM90xYdYVJLrX3RJNRRis8wQerJoiwWDw+B+dWgZ3T4vuui63DcpUG8
+	 G9gW2Z5HpMsrEaO7WcmY9Xjpkz5ARxWFlQhIIQvFDEG0fqKez2YERcjVAM8Np2yZho9IJ
+	 1GCRCisXCAMGM0jaIbjM6HGhRxrJofBBTemQ7jynh9UuGcco1R7tzMzBsr7mlz4XGn/Vc
+	 sHgWD+hjR/ZecHFhLj0ru1bN7l4XT/V4nyYYd+/42PckgdexTbQyoV8v6ADfaCJjraMkV
+	 XLb7RZCYyGMc04zBuMGKnWyUsRisasKH2hiDrnb3NTZJrryhhofEYwn5byVl3SFZhgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635955;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LQizDUgz8fAYKvpcVr4RejLS/bkPsoE2duac6jZVR/U=;
-	b=1GH2isc3vKAKZyqhOP5i95bqnbexTbzp4Zq7h9VMWv6BxamyMegzZWkiDPZIFyT8YM9s
-	 0lUh26QzgHBEyOrsp5XfBeN0UWGR84Gmyi7BEuDU37E4Xftb50Rew4xWqRhtaG/s7+8AO
-	 TefQeKGAc4J4XV99rhFAbDTBhc/S3Hx+ZiUpy6ZcXpA9zff3pVN2AgR0eIeVx6MEwN9Q8
-	 l7WRKb/Q4tzJY9ob+4pMqpnKwF410+iXghSPSgVJxrtGXoEPeeBIVSLfLCUBjYBCnp6PU
-	 T39nB7387geqOAGr06kFhMTIfVs3MS3nt4KtztUh1QGfQe4ytFV4DK9XynkqFLC2j6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797639611;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=N0hhtZ+N/19Xd8mQaa8Scl26oh03QYzSjOg8dqkwyOQ=;
+	b=0eBr1PR8li8SSYisXwMgHBjlCJKkcpSSOF3iLR0PPuTuyN50wx0d0ObC+jTKpZPB7PBZ
+	 iZucXIWIKweCD+uG2fLiL3JPwq8oNI6msi5u+R0UvixeGbqJg7dz9pCDWgbdJfh6JvSIM
+	 Elu2Suu9xmFKIlU8QWvBTAQ4ncCBGVIzhuvnjFI1t8x5UefNtCyDt39A4DbJAtOBaVU29
+	 VxguPlrouydrxTbV69D9UtAiDpDEl/6SBA1uURlWD30t/K76Ee04pC0U8OQslVokAxjBc
+	 m5YNzPcCwvfB2BUd8e8huKozk+bVn/PwC1FDHkya/sRsK6Klo7XWtCiD5T3Ok/JNsRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PqeomR9s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3JcAaFx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56562606A32D;
-	Fri, 18 Dec 2026 23:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCE8606A339;
+	Sat, 19 Dec 2026 00:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PqeomR9s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DF8C1F000DB;
-	Fri, 18 Dec 2026 23:19:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3JcAaFx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F27D61F000D9;
+	Sat, 19 Dec 2026 00:20:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635955;
-	bh=LQizDUgz8fAYKvpcVr4RejLS/bkPsoE2duac6jZVR/U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PqeomR9scVIKVCwV4vwEPAhV7Dvsb4ScBAtSAUtMkju6DyIlrpnQryQnsIzNEwXDI
-	 2AZXEi7VLAuc7ajvpL7TOQ1A9ItqNXJqO76IRds1zdy0RHX/uiNvZ6yBoY/iT08jqq
-	 K4SLVkPDly8D62E+Jl5DJPE2FUuwRSXSGtN0fU/O99/MXYdpDR2E3UUfB8y6c0lAsK
-	 awCDDl7xl6EEblQMiPhRigQQ/08c6FGC5eXpIfJhbXGc7jxJ8ZkJc39bNVmPlR9TFK
-	 2YOfgmBPPGCGU3vomUp5rfhvE0eU7uJOx5YcdR8Afl1jwOKdguowikpf/Moyfiur49
-	 vvhp6DEnO6o1w==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: mchehab+huawei@kernel.org
-Cc: corbet@lwn.net,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mchehab@kernel.org,
-	Randy Dunlap <rdunlap@infradead.org>,
-	patches@lists.linux.dev,
-	rust-for-linux@vger.kernel.org,
-	skhan@linuxfoundation.org,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: Re: [PATCH v3 08/13] docs: maintainers_include: add a filtering javascript
-Date: Sat, 19 Dec 2026 00:19:04 +0100
-Message-ID: <20261218231904.92344-1-ojeda@kernel.org>
-In-Reply-To: <6f87c233351595358fddba11d42171be464f0a65.1778309595.git.mchehab+huawei@kernel.org>
-References: <6f87c233351595358fddba11d42171be464f0a65.1778309595.git.mchehab+huawei@kernel.org>
+	s=k20260515; t=1797639611;
+	bh=N0hhtZ+N/19Xd8mQaa8Scl26oh03QYzSjOg8dqkwyOQ=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=T3JcAaFxSZ+6fTm0m4DU5ytwQj4hCjsUPJpJ81TiWtQGpPPvpGf4WA2ACqk9eDH3q
+	 TTqgjEaK6/LTcVWEI7S5W7auSWPk5fOaIx2ho5EMEzty4FOHIvl7w8/NBQMsuB+YK9
+	 Sx95lQ43MXY7h4jgmVUwHYteLcH1muYqJ8/VYjzb/zOVYRzd2mgimdJUfh6HbMD8kl
+	 eWeyivGNAypENI4TBX3y/NCICJC2fTTtAn4sDAjcDE636utyFFiQo1jg/L3xiwJTer
+	 8L+D2Cu9lYdWlM/u9GBQ4egt4hFwUJJZLEmzHqPFfrpDbTjroFj+GSDMSPigvl/YoS
+	 mOnxJsItfW5JQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D0939301A8;
+	Sat, 19 Dec 2026 00:20:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -65,132 +54,49 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v6 0/2] rust: net: phy: pass &Device to callbacks
+ without exclusive access
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179763960974.2052940.5548338637710480836.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 00:20:09 +0000
+References: <20261210-exp-phy-rs-maybelocked-v6-0-9906ef758ec7@gmail.com>
+In-Reply-To: <20261210-exp-phy-rs-maybelocked-v6-0-9906ef758ec7@gmail.com>
+To: SeungJong Ha <engineer.jjhama@gmail.com>
+Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
+ bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
+ aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com,
+ tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, andrew@lunn.ch,
+ hkallweit1@gmail.com, linux@armlinux.org.uk, netdev@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
 
-On Sat, 09 May 2026 08:56:41 +0200 Mauro Carvalho Chehab <mchehab+huawei@kernel.org> wrote:
->
-> -            output += "\n" + name + "\n"
-> -            output += "~" * len(name) + "\n"
-> -
-> +            output += f"  * - {name}\n"
+Hello:
 
-The entries used to be sections, and thus each of them had an anchor,
-which were quite useful to point people to a particular entry, e.g.:
+This series was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-  https://docs.kernel.org/process/maintainers.html#rust
+On Thu, 10 Dec 2026 16:10:20 +0900 you wrote:
+> The Rust PHY abstraction gives every driver callback a `&mut Device` and
+> says that PHYLIB holds `phy_device->lock`, but phy_suspend() calls
+> `suspend` without it, also right after the state machine drops the
+> lock, and read_mmd and write_mmd run with the MDIO bus lock held
+> instead. This was found while auditing the SAFETY comments of Rust
+> abstractions against their C callers, and confirmed with Clang's
+> context analysis [1].
+> 
+> [...]
 
-Was there a reason to drop them, or could we add them back? I used them
-in e.g. https://rust-for-linux.com
+Here is the summary with links:
+  - [net-next,v6,1/2] rust: net: phy: make &mut Device mean exclusive access
+    https://git.kernel.org/netdev/net-next/c/5d3d444eade1
+  - [net-next,v6,2/2] rust: net: phy: pass &Device to suspend, read_mmd and write_mmd
+    https://git.kernel.org/netdev/net-next/c/313b4355b27f
 
-My LLM proposes the patch below, which seems reasonable, but I don't
-know if there are other constraints here or e.g. if this hurts the other
-rendering formats.
-
-Thanks!
-
-Cheers,
-Miguel
-
--- >8 --
-From: Miguel Ojeda <ojeda@kernel.org>
-Date: Fri, 18 Dec 2026 16:23:08 +0000
-Subject: [RFC PATCH] docs: maintainers_include: restore the anchors of the
- entries
-
-Before commit 11bb115dd5b0 ("docs: maintainers_include: add a filtering
-javascript"), each entry of the `MAINTAINERS` file was rendered as a
-section, and thus one could link to a particular entry, for instance:
-
-    https://docs.kernel.org/process/maintainers.html#rust
-
-Since that commit, each entry is rendered as a row of a table instead.
-Rows do not get an ID, and thus those links do not lead to their entry
-anymore.
-
-Thus restore the anchors by making the name of each entry an implicit
-hyperlink target, like the ones that section titles generate, through
-a small role. This way, the IDs are generated in the same way they
-were: applying this change on top of that commit gives every one of its
-3258 entries the same ID it had before it (in a `SPHINXDIRS=process`
-build).
-
-For instance, the name of the entry above is now rendered as:
-
-    <td><p><span id="rust">RUST</span></p></td>
-
-Implicit targets are used rather than explicit ones (e.g. inline
-internal targets, which would not need a role) since Sphinx registers
-the explicit ones as labels for the entire documentation, i.e. the
-names of the entries would be mixed with the labels that `:ref:` uses.
-For instance, `switchdev` and `vga_switcheroo` are labels elsewhere
-already.
-
-The node is a generic inline one rather than a `target` one, since the
-latter adds a label per entry to the LaTeX output and makes the text
-builder of Sphinx drop the names. This way, the generated LaTeX and
-Texinfo files are the same as before.
-
-Finally, backslashes and backquotes in the names are escaped, since
-otherwise a backquote could end the role early and a backslash could
-escape its closing delimiter.
-
-Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
----
-The link that was shown when hovering over the title of an entry was
-also useful to notice and copy the URLs, but this does not add it.
-
- Documentation/sphinx/maintainers_include.py | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
-
-diff --git a/Documentation/sphinx/maintainers_include.py b/Documentation/sphinx/maintainers_include.py
-index 7ffe19b5ed58..336032192d38 100755
---- a/Documentation/sphinx/maintainers_include.py
-+++ b/Documentation/sphinx/maintainers_include.py
-@@ -19,7 +19,7 @@ import re
-
- from glob import glob
-
--from docutils import statemachine
-+from docutils import nodes, statemachine, utils
- from docutils.parsers.rst.directives.misc import Include
-
- #
-@@ -265,6 +265,17 @@ class MaintainersParser:
-         self.field_prev = field
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
-+def subsystem_role(name, rawtext, text, lineno, inliner, options=None, content=None):
-+    """Make a subsystem name an implicit hyperlink target, to give it an ID"""
-+    # pylint: disable=R0913, R0917, W0613
-+
-+    node = nodes.inline(rawtext, text)
-+    node["names"].append(nodes.fully_normalize_name(utils.unescape(text)))
-+    inliner.document.note_implicit_target(node)
-+
-+    return [node], []
-+
-+
- class MaintainersInclude(Include):
-     """MaintainersInclude (``maintainers-include``) directive"""
-
-@@ -290,7 +301,8 @@ class MaintainersInclude(Include):
-
-         for name in entries:
-             fields = maint_parser.maint_entries[name]
--            output += f"  * - {name}\n"
-+            escaped = name.replace("\\", "\\\\").replace("`", "\\`")
-+            output += f"  * - :maintainers-subsystem:`{escaped}`\n"
-             tag = "-"
-             for field, lines in fields.items():
-                 field_name = maint_parser.fields.get(field, field)
-@@ -408,6 +420,7 @@ def setup(app):
-
-     app.add_directive("maintainers-include", MaintainersInclude)
-     app.add_directive("maintainers-profile-toc", MaintainersProfile)
-+    app.add_role("maintainers-subsystem", subsystem_role)
-
-     app.connect("html-page-context", add_filter_script)
-
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
---
-2.56.1
