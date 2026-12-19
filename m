@@ -1,100 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.6
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797653297;
-	b=ywGrTGSq5deo69aTjx5aqV7TXarwZmBBsPg5lU0PumXuk5gjWrRQh+cHy4S3bGYN71gg
-	 nnemTNNyU4frUpOODbwuM7UBJo/6lr20waBQQddlXHuCC+HHjE1QBSX3eDhWp/uDuEbSh
-	 UFcf/w8FD3QY0jno66sxLjbYOo6tYCGz5aHt0wQB3dHactfcbOyEeMr/T1jmt98sdCOhS
-	 x41yqfIwSr554X4GBXdanYW3mwkZEF8LDlZMHrZA1335ppxcNBejyH9EOB29tJYZTk56a
-	 pXH+PSsh4qO6/Lvo50V/HfNpewjKPN83AmIhAjuc00yBqY29410Ofeb5DIosChqd9Xg==
+	t=1797656775;
+	b=egWR66jaYmkC4KWIKSoxaMqYBkq3yknTln9mgcU4druKzune8qD0V+Y+jviIe1a+2HVM
+	 JougE/XAh3ETw6LlvU6raervncyk5Ev8VMej49n+wGSIdDEwQyzWSJMi2T/pYZwC0DXv5
+	 VnEo7qKSgfduVcnZkdhaRNCy/qaJlzhZSRVJqEI1of5VOoZQqRVNUmP7kTCiIO/Lz3GIu
+	 uzCkWdjFbCfb85VERP0kLxfcxGi6c/g2XG6ebDwJ8zFo36FhzxKKibIIqn+zVMw/35ZeL
+	 r9aeDfk/NH5c30bEM1C5/yzaDxVNdyQ468Ikxth6sl711Q/DheAYKzceAnjqjuFMraQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797653297;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ExnUNvXwAE+/5kKw04xEYf1CzEd/KuHjb7/YSnn9C20=;
-	b=sDKTW5T2oR8F+VdlAKrXFBoXFi1fo8bsL5Banw0A0PSgUN7VYmryIUVjHGOcf4cqT9We
-	 3fb5gIg1Qy/LQ5sflXMA5+Twp9cAYPfcKTEAFJLTGL7mnWtC8hAo1jJGItnsyhE3HtCMR
-	 rx+MoE0RNbrHp6iV2T7dyeS3MAhY4amOVXiRQfRV0Buv7EqbHMVmqKehr2SxMQgmdfS9v
-	 xJNe7vca3Xc2yHJOTDPmk7e30i9kWR8m1KqNZ9oOgYQRZgrzNaP1lUMIEsl5s0n4o6bNz
-	 gT8yWjiyETQCnRR3Wo1oR3SCyGxVRCZWgPYj+dudCl7gjXjN0ZBHm+K25akWI1RLV5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797656775;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=Xh7wtnoePAH32Vxk4h6IBWqe+MATfDPEnqqxxhXkr8M=;
+	b=Z59Mr9FG8xQN38DPTbBPwtzhzLHMwVhkM418/Z/l04F5IoXw6YWz1PlZUIde15wKmUFT
+	 lU25h1f+AEUYIQ9cxdc6WY4oGerLGkixSuQoGTKtZJAcgiTPa5FXqppCX1JU/KhmL2vIA
+	 ExAomM61YR6+1UHEnV8aNzbH9NiQg49iqb8o3boxDzINX2q5uj2f4MsAK/3c7jS72In5T
+	 1q4ID2C8k6h0W988UsZKfVvyVSloZTfMc+G1Fl4UJCNZ4iqRYDQwW9JfydODPoaxnI9Re
+	 cDHWB16oVYa5bgIM/oi107j/5xeqht1J/cz7Q7qoaBEmQhme8TMcYjVvgMm/XA2JvxA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=orga8i54;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.6
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013006.outbound.protection.outlook.com [40.93.201.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JnZB1d2m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041AB606A32D;
-	Sat, 19 Dec 2026 04:08:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 041AB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 536A5606A32D
+	for <rust-for-linux@vger.kernel.org>; Sat, 19 Dec 2026 05:06:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 536A5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=orga8i54
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DZAUXkGky4EJRYHAMlVZvsowsXVSgBxcQ/n4SMGAW21HX5Y05t67ZUIdx2WzCUF+9wcsz8QHfUJ5fvMosSBkflkwUNk8Ti9kDePcxdfWOtdmE5TAHmuFyE9yTeZUpo1AKX1ax6FrJk595Ra8ch+h9WRSM/bp0J6yo/IuLWeruFlj0TZsahewMqihAdHAtDi803zYd2HdYC8iRQabvrNpRpCKq3T0Bob/xETZjawh3yn+dT49f2dam+pLwsloByjWRSrP9rsAxWFjC3E3TDdzrV9utL/nO1sgvx5VrmQL4LeJF3fQqCviBPFuXECBLnap8oJXUKXlgdWfnTpYhSLCVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ExnUNvXwAE+/5kKw04xEYf1CzEd/KuHjb7/YSnn9C20=;
- b=uS2QPruQDwKvq8IaTifh41ZRUrzc3tYaq9bFjsML+50q+OS8huJOckHWgabB/o7mYrU8PbGxAz65aLuwQkpoJPwnLEKJBDYgNeciI7gIaghynFgv/R/uLxLB3HyPgoihqAjIs/EululR25nfSE0AvxtxwDkVswtPhQDosrQ0DRb9mj3REBAexympiUbZZyBjkmeTd5XrqE3+I7g2tQ+C4bunr/C3eny2UEebRcGjWkxNrkDfO62lY6gXR7UmrcBXx/oGYPLJPpAGfTKJhQFc9Ac1Tpo4I8RkG4nkw65UlhgyBnKgS6l5QX1ah8ced4oe53Sf6Dms0cdZvwioiUbMTQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ExnUNvXwAE+/5kKw04xEYf1CzEd/KuHjb7/YSnn9C20=;
- b=orga8i54scIfh2qPeYejgcHQowhY13M9arE3on23XnHFwGabuVL3Hx5an4tyUiTDZLWrPcTqK4bOzCMro0VQZpuHkXl09kUl3RC+BYxfF96PBC0GRmu++mhqr3ZLyBz4DAUW1/mO4vPowlnQLw2Ly2oUiRrJSVUiSsdHjg8rjkhPQgq2JPoV2VUpKAmHZTyH8LGabrmglI1BfMucaUThXfgvvemLTxYveI29HHbi67DAkK+yJbfnYxUaPemWIlg4lNIu6XPYSsovpa0jVx7tg4DLiYxtTg8KJyqbykKSH9R/aP0E10EE/joEcLfB4lFj/s30Pz/m33vdW5FD1GnbLQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
- by CH1PR12MB9574.namprd12.prod.outlook.com (2603:10b6:610:2ae::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Sat, 19 Dec
- 2026 04:08:12 +0000
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0709.014; Sat, 19 Dec 2026
- 04:08:12 +0000
-Message-ID: <58eaca47-4fa1-4cd8-a0fe-995676f63bf9@nvidia.com>
-Date: Fri, 18 Dec 2026 20:08:11 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 8/8] gpu: nova-core: gsp: boot: ignore events that are
- not load-and-execute
-To: Alexandre Courbot <acourbot@nvidia.com>,
- Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Benno Lossin <lossin@kernel.org>, Gary Guo <gary@garyguo.net>
-Cc: Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
- Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-References: <20261218-r000-followups-v2-0-208594460e07@nvidia.com>
- <20261218-r000-followups-v2-8-208594460e07@nvidia.com>
-Content-Language: en-US
-From: John Hubbard <jhubbard@nvidia.com>
-In-Reply-To: <20261218-r000-followups-v2-8-208594460e07@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: BY5PR13CA0026.namprd13.prod.outlook.com
- (2603:10b6:a03:180::42) To SA1PR12MB5614.namprd12.prod.outlook.com
- (2603:10b6:806:228::7)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JnZB1d2m
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b5c0d8a835so25047767b3.2
+        for <rust-for-linux@vger.kernel.org>; Fri, 18 Dec 2026 21:06:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797656774; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RCFh6CoeGADp1kI9TTRHgl6LSz4oXAOPoEbXeF1WzhAuXS9M/JBrBF4o2Nhu5BUYaX
+         D48FIU6br3mOPBUgH5d+BjBf1+QlaWs8Chtc8S54MY400WD4rs+eL5mKDGqDNpP1PUxT
+         nC0NX+lT+GG5ttwLw8C8rs76TvOO7WZBuOrQYvOzp559Rj3Lv2AeLozsn6f54RELo3d7
+         BrHFuwejIwofQfZcbLjtbRTWU6tplAA1TolMkUqacP5T+lpe9rf/Q+zrTCJqKRZrVwJk
+         9hJUfC1rQX6Zp95jNy067AYI3lxRpUou+8PwutLVApdRbv8zRudFYcJBVvAUyIW1LS1q
+         hCyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=Xh7wtnoePAH32Vxk4h6IBWqe+MATfDPEnqqxxhXkr8M=;
+        fh=iXPDqsbMR4ThEN5wFhzpiS1GM6OwFj4+d3BC1WbzW8I=;
+        b=OfYFVYp1I4J36btXnWVOM1cKcP3P52IwpKFnVHAaZYsAhCd+/Qe1Du0491SnxL4Nec
+         oW43ABs8NeN9dnohmZf+cpHj3QhHyGNTHjqwnojR/D8l8Da2FMsgBbpgBuqi4fYYc6Z6
+         +vZ4hg3pI/o9BURAKAzep4YcfH1nq4cazsyUTtjm9QMKfBRGFzQWxUpcxIzzy3fRHrCQ
+         x2n7liUxeD8unQlI8FrSQiXYDvgi8qkEid3zqCDDJp6du65kUCosyd2WuUne6M0MVBZd
+         SML7I+34ebAMsqWpggqqBhIFdHdrQX4mpJXGtiiYJsbwebVewniGg6j64fQcOM9gKa87
+         BixQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797656774; x=1798261574; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Xh7wtnoePAH32Vxk4h6IBWqe+MATfDPEnqqxxhXkr8M=;
+        b=JnZB1d2mwPKgyQW4GkZgiolmtNxouyQASxDtidAfg0MYM2y51tjtc0ZwA76wi+3ap+
+         64dybOeCIezA8UgIXIj8AePvNRf3HouJB7oKTrkkkvlBDgNLeBHIKbBOv+pv9bwxnI+4
+         obLkjt5EK3FntWA+FH7zA1Smz77n6cvJCa7aqYG+oXcPKj13UYJPnsqqho9D22mqDCuV
+         8tWnD6Yfa/tbpqtw3Q8Mszwmw+ql6gN37ltX9BVlPYOvKwrGizisGZM67RzmSWP8MwO0
+         Hb4gPkWNmJ1EsUf1sGB1BaA//b/AtmaI/5RdV1nc9ZWe9ML2Z0y75EgqHlfGdFHsLKxi
+         CztA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797656774; x=1798261574;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Xh7wtnoePAH32Vxk4h6IBWqe+MATfDPEnqqxxhXkr8M=;
+        b=UQymh36eiMqkLgqoPvAGm+gbAVX/hSfnrdFnMaXCZlrTuBTFJxZgbc6ooJOYGsHKpI
+         nap6LFHoLY6ivYtRElSKVPz3xOZV7QqInyrfl1GLQz5/S3Tb6U6pgdHmMp//my6we9JX
+         c0PcJoicuBXBwUtERPP7JMvwTY4mmX3ZsXlXo4vVI4m7ZAtVGG64tYUjosTYUJ3eeDGC
+         0VKBD90vfNuNlXN5EUnAuiyED1QSXP4171VkIIkuXMhfKEjNHfoGX1ltMgMO0MaPbSog
+         ehokPdOxbkDeBDJfgUyDFojXAQTeTCVyZzG5sLl3Q9jeTxM5Z8lPtz3aKtW2gU1VgugY
+         fuXA==
+X-Forwarded-Encrypted: i=1; AL+hErELkXEX6GbLUK3+a2obk7qxAcQPLytUJOscQadO8PwpVAh/8Z7LYbKcKbT0X178L/ZrEigBlVmfoWAvq9crBw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGowZLMo6FdQBHfs+faEtlAXdVz7f5LfF1gGyxe6bSMiCVy6vw5
+	O+DFe+3rugA+HwIXXSHlpqDIjMNDnuYky7G5CslWGuS99QsryN81Nbt0PrxtK9xnHF/m7gfs2HF
+	sgKrQFOGbxdocP2nUIC9BvjWzUcfSZHQ=
+X-Gm-Gg: AZFdTZde+iq4Vl0C7OI80/4vUhY5heoMHs991WWb2chY9RACVr1VbM4jo6BnjryCAky
+	7d27IundSTe0HJ0xfTv/tJWUqEDkMN9/P8FJ/bHT9vMoD4IZ3PJn6QBu/M7dKjxIHRy1ymuWMlv
+	7dlxvbO4aD/ujfQB192tNLk1BCoeCmAO5jq8Ax1KE/jU1BF4v7vgHjS0wE92RTxzqZ52ftvXL1T
+	yhM1UqkeGYl2Om6TgEkNgTbKiBC5zBGHsDioPuC8dKUqPD8xsoH4ldQmLHZr0q3J7Gk8V9MTHy9
+	YITWeTaHIn1kQkb1ljZpvEMYK17aUtReoP9wCnVoe+4DGl1KCxPerNUxzJuJVggGrLPW9J5qyY1
+	tuj2UmuMwmP/Te7CGm8ffSWT9WEX63A1qllOm0TwHtrHdNxnBktbrkFqhJ3DdybftdGKV5vIb8K
+	lRkG36qDA1E1SskV2zlVfkRJw6TRiYmoGfvrl1k+TMQJmQ37dD5uW9/QG/Ym9wsVzwUutFy53BI
+	x9AxjEmlbd+rYg7OtskS/llpzfQWZVBrZEmc6YCp+fA5SvwTcBxfrj/NvY=
+X-Received: by 2002:a05:690e:4848:b0:67d:c309:5416 with SMTP id
+ 956f58d0204a3-681d9fa3795mr121271d50.105.1797656774125; Fri, 18 Dec 2026
+ 21:06:14 -0800 (PST)
+Received: from 228094395460 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 19 Dec 2026 06:06:13 +0100
+Received: from 228094395460 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 19 Dec 2026 06:06:12 +0100
+From: Nicolas Ceron <nicocerond@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -104,156 +108,370 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|CH1PR12MB9574:EE_
-X-MS-Office365-Filtering-Correlation-Id: 16795bea-921a-45b1-2c39-08df5d85b318
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|56012099006|4143699003|11063799006|6133799003|261009223027099003|3023799007|18002099003|22082099003|261026140227099003|261102123227099003|261022105027099003|261028144727099003|261021123027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	b8b9gj5ARgHCnFZ31a27lPFCdljBABXeYYSSvN4Tj8M9cXntwHNcJIn2HrzpUWpsPR7lrAijMwv1bX0R/dhxWCHCFzim3/Bdb6nTWLMg/Gx1LXQgtV3N8NhCWWiaLiY3gMpcE0yAf7hSvP6AQFkGmi+dynnBwKtoMQc1+V8fZK3nvQcHkpXu0yfe+zwFq01UV8nQdwKmCszjIP4fBcruBjgH2mQlxVvlIi4otq0RtEQ/xgoJUp+mR7nfuiHuSPLig9P7bfTzfU96sO+F+O6zTs5I/3XGoS+G4BjlMMKrpM6dnk5CoKwzNsdixO6ugo7CCLM8I7KM/M4LYXKplrm3JWOXwyYWpMufUIFuPiNpyMlQvZAMHRSMuXfYOpX3NOxiNVhMJsy/Re3U8lPmYf1VDGBWShlmgepADuuBVD0JDbVQMTom1lTUUvB8/00mNF/0/edboO7DVdgKvkBbxXK5grpgVSmcr64eywvnUewqa3goSpzZryC4cBBeg7RP3siqGauBB9HOjY31NTp4zbpFweK2cO4AwKD6gq6OHpsxZDoA7A/rb9bbZUgOYLt0exb1kkK+h9iqBWwOcfeTFjWjHtao7ibUEK5amJhVLtlYVqlzJriOQb/Lt/mZ6GJS22SrerAGd+k7+HQneKTSXA/N2L8Tz+Gpi3alty5gs9D2rm8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(56012099006)(4143699003)(11063799006)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(261026140227099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UFVKZHIwQnRpU3lwQWtmTU1CdUJsMThHbVd2RFNtd1Z4VUIrNzBJcE92cXpj?=
- =?utf-8?B?NFhVQklicjU0ZUxrQjB2bHZGc0ZoSlpLTXd4NHo2Q3NVS0RQVXJmeXJxRS9n?=
- =?utf-8?B?UDdWWVlRTEpmQnIzaXd4amRDZG15ZnZSNklqcG9Zcm1MdUNrYTIzbHVyWFVl?=
- =?utf-8?B?S0I4Zkp5TmJlTmZaSWs3dmVYLyttTTM4TmVqT3AvSU5ReVpUQllHenk5dE5F?=
- =?utf-8?B?aTBlamdja2NWWlptWElCRE5sZmJUTTZZYlM5anozQ2Q4M25SaGp2Q1g1VVlK?=
- =?utf-8?B?YkxvQ3M2UXh1UFRDbDZ2c2l2bW5vaWFRK1ZZeDBUaW1VcEJTQmxtQlBjME9G?=
- =?utf-8?B?bVhyUFlMUzNPQVpwb2U3ampNUFpzWElGV2J5K0dNbGZBOVdEVFhXRHFoaDNG?=
- =?utf-8?B?QmdMcXNtUHVNYnNvaC94SFVvKzlqclZVVlR6YTBZQVhRbW5oSmdUbUFLSEli?=
- =?utf-8?B?VmhqYW9TMXhFUlZlTk9KL2gyUTNYUmUyTlc4Vk9EbmhBZk5FUndlRUpRbTJD?=
- =?utf-8?B?N21RcTFNbjhWSEJhTDN4YS9UekZRdEpOOEpnbTg2QUg5cnBBdjJBZWJOdVJ5?=
- =?utf-8?B?N2xGL1ZLSmtYVmlQU1hPRFBQQzF5Y3NZd21xeVYzMENHSXlpRDdqWTRDSU9Q?=
- =?utf-8?B?ZDJwRy9pUW4vNnVuWUxrdFF4dklDZEhMK1BUUHpETEFvNXVFOWgwYnNhTXdC?=
- =?utf-8?B?eGQ1TXAwdVF1STA4OStQRVBDY0duUCtzVWthYTg1cjhDTFR2WmZhSWpoZGkz?=
- =?utf-8?B?NUtjdVFxelhaVWNpaXJFeXNZdy9VV1B6RTFsR1FRRTVxUnFkcSs3SlhvRUh4?=
- =?utf-8?B?WSt5MGtZbEVuMHpMSExZK1V3cVVVWTBXaHJRcFRSTXJzQXhwNzZKaU5vV3hU?=
- =?utf-8?B?SFJYN3ZQUCtOUTA1ZmxLYkF2OEJ4UVZVKzlGSCtCamNjTCs4RU9TUFJFYU5J?=
- =?utf-8?B?OENVcXRrbzFORTJsRExrWEw5T2NwaXFIMkxtekJPbWRSc1JLTmU4R0tGTlUy?=
- =?utf-8?B?a2JHdGRyY3ZTdzdyWDd4YmdCelpvNSsvcXUrRTBHRVdXNGFjZ1ZWNFZXYWVm?=
- =?utf-8?B?TG1VNktxSEtlYjRFanNsU3B3TjZTckw1b3p4M2J2RUZHM0IzSnlWcDR3dlBB?=
- =?utf-8?B?YXBwU1ZKTFZrM2c4cUNSRDFjcDNqNDl4OUhaZHZ0OG5paDhEemNERHBJKzd2?=
- =?utf-8?B?UHFFbzQ2N0ZCMm1QMjBld1gxZldWS3VNTzVTL0x3YnYzYVhBaEhJclppdGFZ?=
- =?utf-8?B?TEJqSHlvN1N4RWoxL0I1K2FWd0ZzNmFuMVpkZlV0dis0YW9KZ2JLRkR5SWFw?=
- =?utf-8?B?KzRCVGFUWE0yTFBFeHA1Z3FnU0lvdlI0cWE4bG9vdDFzZWxPQlZpWGVOMXVw?=
- =?utf-8?B?dlZjbkxsNWpKRUtjZEFHNGlUSHlLQUdWLzdSd2JRRjhoS21wbkY0bUlCRFlI?=
- =?utf-8?B?TUxJOHJ1MWtQY2REMWJGVkVWYmxRKzdkUTlqNlg2OE9CRUlrRkoxYWF6YlJT?=
- =?utf-8?B?cG9LUWlIWXhzYVFsNlJjNm5icVJkeG1uUHB6aDUwZTIrMVNIRTNEeEJ1bnVq?=
- =?utf-8?B?RDRaUVQ0L3Q2T09wYXdSZFhWVFpxL0FLSmV0VTc4a0FnSEdrbGM4VWltZC8r?=
- =?utf-8?B?NFQyQTU0NE83VVRHbWNuY3huaTJZdUVzSDRqWkFZNzU2Q3RqaWJyN05VYU5K?=
- =?utf-8?B?aVB2VjViaDFQcWVvM3BiQmxRakg5Z2M2eEJhZnFrK3U4TndXVnQrcjFwTnVz?=
- =?utf-8?B?UlFiRU5mUkw0MERsWHBmRFZkWEI3UW9LR05ianpDdTRUQ2EvVmJndSttMi9s?=
- =?utf-8?B?bkl0Q296U0Q5UWRPNE1VdC9xRGhTa0x0TkxJemVtNnQ3ZmlmdjA0bWVWclhh?=
- =?utf-8?B?cDdGM2lQMUIweHpLcko2WHdIY2NOZnp5R2lvejNMa3A5dE02NmN3UllMd1JC?=
- =?utf-8?B?S0ZDNEl2TGsxRllZRTVBdUgxbnJLYWp6aVJTUXlvQjRpK1VneDhRZjYyNDVK?=
- =?utf-8?B?VktpdldlWFp1WFAvSVU5T2hPVGdwcllIUkxqb1JNdmNOVmNYL002M3FMMVl2?=
- =?utf-8?B?TjFBcm1nenlVbzJlL3k3OWZUYlVBbG5GUUNCOUVRZjkyQ1dlT05FT2VFendu?=
- =?utf-8?B?aExPVkk0Y0R4TlN0YkdmZXliNzNnN0ppN0FyNjJkbk92N2dScXNLd1o3MXV0?=
- =?utf-8?B?K0NBSkdDVWNEa1BOMlZwMytWbGt3eDhBSVg2Y3dpZ2FVT1VZWXNuYUF3MStk?=
- =?utf-8?B?eGxTSEUxMzZGbzVzeit0MHlFVG4yaTRFTTJrTmxIbHVjQjc3SnVIRExLcVJr?=
- =?utf-8?B?KzR3dEQ5OHhweHdzcFhockhodVBUbTBXTUlTOHdDWXZqYXZUTkhDdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 16795bea-921a-45b1-2c39-08df5d85b318
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 04:08:12.7941
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: SqfnKruTGsan/cLLjayHH3TK0Y9E/5bF7UkJnfH6qGDY4JLyejKKlkbB08yQYGd2vLuh+1WPm127iS3xBsIRJQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PR12MB9574
+Date: Sat, 19 Dec 2026 06:06:13 +0100
+X-Gm-Features: Aa3M54rvYpObfQZOgikC2sBCgXq_8y1sHnNj_7xj2ijO0GoHOY_DIGE-R1sf1uA
+Message-ID: <CAJF0BdEZmTchOTsEpCeV9T5rh-THy3asRCyHv=Y5jJ-B6B4XBA@mail.gmail.com>
+Subject: [PATCH] rust: alloc: align zero-sized allocations to Allocator::MIN_ALIGN
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/18/26 4:37 AM, Alexandre Courbot wrote:
-> Every GMC event received while waiting for the GSP_INIT reply currently
-> goes to the load-and-execute dispatcher, which rejects anything else
-> with EINVAL. An unrelated event thus fails the boot, where OpenRM
-> carries on.
-> 
-> Make the dispatcher ignore unrelated events, and log them instead by
-> unconditionally calling `log` on all incoming GMC events. A failing
-> load-and-execute handler remains fatal, as it leaves the GSP halted.
-> 
-> Fixes: f22436b834a7 ("gpu: nova-core: switch to the r000 GSP firmware")
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
->  drivers/gpu/nova-core/gsp/cmdq/gmc.rs  |  3 ++-
->  drivers/gpu/nova-core/gsp/load_exec.rs | 13 ++++++-------
->  2 files changed, 8 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-> index d38cd1af751e..c0945652a7d7 100644
-> --- a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-> +++ b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-> @@ -440,8 +440,9 @@ fn await_gmc_reply<C: CommandToGsp>(
->                      );
->                      return Ok(None);
->                  }
-> -                // Regular event, pass to handler.
-> +                // Regular event, log (if unknown) and pass to handler.
+From: Nicolas Ceron <nicocerond@gmail.com>
 
-I think you can just revert the above change to the comment, and let
-the code say it (what is happening with logging) instead. And it
-avoids the confusing "log (if unknown)" part, that way.
+Currently, `ReallocFunc::call()` handles zero-sized allocations by
+returning `dangling_from_layout(layout)`, which constructs a dangling
+pointer using only `layout.align()`. For a boxed zero-sized type such
+as `KBox<()>` (or `VBox<()>`, `KVBox<()>`), this yields pointer `0x1`,
+violating both `Allocator::MIN_ALIGN` and `ForeignOwnable::FOREIGN_ALIGN`
+(which is `max(align_of::<T>(), A::MIN_ALIGN)`).
 
-Anyway,
+In particular, storing a `KBox<()>` in an `XArray` triggers a debug
+assertion or corrupts the entry because `XArray` relies on the low
+alignment bits promised by `FOREIGN_ALIGN`.
 
-Reviewed-by: John Hubbard <jhubbard@nvidia.com>
+Fix this by making `dangling_from_layout<A: Allocator>()` align dangling
+pointers to `max(layout.align(), A::MIN_ALIGN)` using
+`core::ptr::without_provenance_mut()`, and passing the allocator type
+from `ReallocFunc::call<A: Allocator>()`.
 
+Also update `Box::pin_slice()` to initialize its backing `Vec` with a
+dangling pointer aligned to `max(align_of::<T>(), A::MIN_ALIGN)` when
+`len == 0 || size_of::<T>() == 0`, preserving both the `Box` alignment
+invariant and address stability for pinned ZSTs. Update the safety and
+guarantee documentation on `Allocator` and `Box`, and add a KUnit test
+covering ZST alignment across `KBox`, `VBox`, `KVBox`, `Pin<KBox<()>>`,
+over-aligned ZSTs, `KBox::pin_slice()`, and `XArray<KBox<()>>`.
 
-thanks,
+Fixes: 1b1a946dc2b5 ("rust: alloc: specify the minimum alignment of
+each allocator")
+Closes: https://github.com/Rust-for-Linux/linux/issues/1277
+Suggested-by: Alice Ryhl <aliceryhl@google.com>
+Signed-off-by: Nicolas Ceron <nicocerond@gmail.com>
+---
+Based on Rust-for-Linux/linux alloc-next (0af3f653e155).
+Tested with arm64 KUnit (rust_allocator, rust_kvec,
+rust_doctests_kernel: 386/386 passed), rustdoc, rustfmt, and
+checkpatch.pl --strict.
+
+ rust/kernel/alloc.rs           | 16 ++++----
+ rust/kernel/alloc/allocator.rs | 69 ++++++++++++++++++++++++++++++----
+ rust/kernel/alloc/kbox.rs      | 39 ++++++++++++-------
+ 3 files changed, 96 insertions(+), 28 deletions(-)
+
+diff --git a/rust/kernel/alloc.rs b/rust/kernel/alloc.rs
+index 3e149165d..4fbc1bda8 100644
+--- a/rust/kernel/alloc.rs
++++ b/rust/kernel/alloc.rs
+@@ -181,8 +181,9 @@ pub unsafe trait Allocator {
+     ///
+     /// # Guarantees
+     ///
+-    /// Any pointer allocated by this allocator is guaranteed to be
+aligned to `MIN_ALIGN` even if
+-    /// the requested layout has a smaller alignment.
++    /// - `MIN_ALIGN` is a power of two.
++    /// - Any pointer allocated by this allocator, including for
+zero-sized layouts, is guaranteed
++    ///   to be aligned to `MIN_ALIGN` even if the requested layout
+has a smaller alignment.
+     const MIN_ALIGN: usize;
+
+     /// Allocate memory based on `layout`, `flags` and `nid`.
+@@ -197,7 +198,7 @@ pub unsafe trait Allocator {
+     /// When the return value is `Ok(ptr)`, then `ptr` is
+     /// - valid for reads and writes for `layout.size()` bytes, until
+it is passed to
+     ///   [`Allocator::free`] or [`Allocator::realloc`],
+-    /// - aligned to `layout.align()`,
++    /// - aligned to `max(layout.align(), Self::MIN_ALIGN)`,
+     ///
+     /// Additionally, `Flags` are honored as documented in
+     /// <https://docs.kernel.org/core-api/mm-api.html#mm-api-gfp-flags>.
+@@ -280,10 +281,11 @@ unsafe fn free(ptr: NonNull<u8>, layout: Layout) {
+     }
+ }
+
+-/// Returns a properly aligned dangling pointer from the given `layout`.
+-pub(crate) fn dangling_from_layout(layout: Layout) -> NonNull<u8> {
+-    let ptr = layout.align() as *mut u8;
++/// Returns a properly aligned dangling pointer from the given
+`layout` for allocator `A`.
++pub(crate) fn dangling_from_layout<A: Allocator>(layout: Layout) ->
+NonNull<u8> {
++    let align = core::cmp::max(layout.align(), A::MIN_ALIGN);
++    let ptr = core::ptr::without_provenance_mut(align);
+
+-    // SAFETY: `layout.align()` (and hence `ptr`) is guaranteed to be non-zero.
++    // SAFETY: `layout.align()` (and hence `align` and `ptr`) is
+guaranteed to be non-zero.
+     unsafe { NonNull::new_unchecked(ptr) }
+ }
+diff --git a/rust/kernel/alloc/allocator.rs b/rust/kernel/alloc/allocator.rs
+index cd4203f27..eaa4f01d1 100644
+--- a/rust/kernel/alloc/allocator.rs
++++ b/rust/kernel/alloc/allocator.rs
+@@ -88,11 +88,12 @@ impl ReallocFunc {
+     ///
+     /// # Guarantees
+     ///
+-    /// This method has the same guarantees as `Allocator::realloc`.
+Additionally
++    /// This method has the same guarantees as [`Allocator::realloc`]
+for allocator `A`.
++    /// Additionally:
+     /// - it accepts any pointer to a valid memory allocation
+allocated by this function.
+     /// - memory allocated by this function remains valid until it is
+passed to this function.
+     #[inline]
+-    unsafe fn call(
++    unsafe fn call<A: Allocator>(
+         &self,
+         ptr: Option<NonNull<u8>>,
+         layout: Layout,
+@@ -126,7 +127,7 @@ unsafe fn call(
+         };
+
+         let ptr = if size == 0 {
+-            crate::alloc::dangling_from_layout(layout)
++            crate::alloc::dangling_from_layout::<A>(layout)
+         } else {
+             NonNull::new(raw_ptr).ok_or(AllocError)?
+         };
+@@ -164,7 +165,7 @@ unsafe fn realloc(
+         let layout = Kmalloc::aligned_layout(layout);
+
+         // SAFETY: `ReallocFunc::call` has the same safety
+requirements as `Allocator::realloc`.
+-        unsafe { ReallocFunc::KREALLOC.call(ptr, layout, old_layout,
+flags, nid) }
++        unsafe { ReallocFunc::KREALLOC.call::<Self>(ptr, layout,
+old_layout, flags, nid) }
+     }
+ }
+
+@@ -236,7 +237,7 @@ unsafe fn realloc(
+     ) -> Result<NonNull<[u8]>, AllocError> {
+         // SAFETY: If not `None`, `ptr` is guaranteed to point to
+valid memory, which was previously
+         // allocated with this `Allocator`.
+-        unsafe { ReallocFunc::VREALLOC.call(ptr, layout, old_layout,
+flags, nid) }
++        unsafe { ReallocFunc::VREALLOC.call::<Self>(ptr, layout,
+old_layout, flags, nid) }
+     }
+ }
+
+@@ -261,7 +262,7 @@ unsafe fn realloc(
+
+         // SAFETY: If not `None`, `ptr` is guaranteed to point to
+valid memory, which was previously
+         // allocated with this `Allocator`.
+-        unsafe { ReallocFunc::KVREALLOC.call(ptr, layout, old_layout,
+flags, nid) }
++        unsafe { ReallocFunc::KVREALLOC.call::<Self>(ptr, layout,
+old_layout, flags, nid) }
+     }
+ }
+
+@@ -269,8 +270,18 @@ unsafe fn realloc(
+ #[macros::kunit_tests(rust_allocator)]
+ mod tests {
+     use super::*;
+-    use core::mem::MaybeUninit;
+-    use kernel::prelude::*;
++    use core::{
++        mem::MaybeUninit,
++        pin::Pin, //
++    };
++    use kernel::{
++        prelude::*,
++        types::ForeignOwnable,
++        xarray::{
++            AllocKind,
++            XArray, //
++        }, //
++    };
+
+     #[test]
+     fn test_alignment() -> Result {
+@@ -320,4 +331,46 @@ fn is_aligned_to(&self, align: usize) -> bool {
+
+         Ok(())
+     }
++
++    #[test]
++    fn test_zst_alignment() -> Result {
++        #[repr(align(8192))]
++        struct LargeAlignZst;
++
++        fn check_foreign_align<T: ForeignOwnable>(value: T) {
++            let ptr = value.into_foreign();
++            assert_eq!(ptr as usize % T::FOREIGN_ALIGN, 0);
++
++            // SAFETY: `ptr` was returned by `into_foreign` above and
+has not been reclaimed.
++            unsafe { drop(T::from_foreign(ptr)) };
++        }
++
++        check_foreign_align(KBox::new((), GFP_KERNEL)?);
++        check_foreign_align(VBox::new((), GFP_KERNEL)?);
++        check_foreign_align(KVBox::new((), GFP_KERNEL)?);
++
++        let pinned: Pin<KBox<()>> = KBox::new((), GFP_KERNEL)?.into();
++        check_foreign_align(pinned);
++
++        check_foreign_align(KBox::new(LargeAlignZst, GFP_KERNEL)?);
++        check_foreign_align(VBox::new(LargeAlignZst, GFP_KERNEL)?);
++        check_foreign_align(KVBox::new(LargeAlignZst, GFP_KERNEL)?);
++
++        let empty_slice: Pin<KBox<[u8]>> =
++            KBox::pin_slice::<_, _, Error, _>(|_i| Ok::<u8,
+Error>(0), 0, GFP_KERNEL)?;
++        assert_eq!(empty_slice.as_ptr() as usize % Kmalloc::MIN_ALIGN, 0);
++
++        let zst_slice: Pin<KBox<[()]>> =
++            KBox::pin_slice::<_, _, Error, _>(|_i| Ok::<(),
+Error>(()), 4, GFP_KERNEL)?;
++        assert_eq!(zst_slice.as_ptr() as usize % Kmalloc::MIN_ALIGN, 0);
++
++        let xa =
+KBox::pin_init(XArray::<KBox<()>>::new(AllocKind::Alloc1),
+GFP_KERNEL)?;
++        let mut guard = xa.lock();
++        assert!(guard
++            .store(0, KBox::new((), GFP_KERNEL)?, GFP_KERNEL)
++            .is_ok());
++        assert!(guard.get(0).is_some());
++
++        Ok(())
++    }
+ }
+diff --git a/rust/kernel/alloc/kbox.rs b/rust/kernel/alloc/kbox.rs
+index 2c929eb1c..389125590 100644
+--- a/rust/kernel/alloc/kbox.rs
++++ b/rust/kernel/alloc/kbox.rs
+@@ -97,8 +97,8 @@
+ ///
+ /// # Invariants
+ ///
+-/// `self.0` is always properly aligned and either points to memory
+allocated with `A` or, for
+-/// zero-sized types, is a dangling, well aligned pointer.
++/// `self.0` is always aligned to `A::MIN_ALIGN` as well as `T`, and
+either points to memory
++/// allocated with `A` or, for zero-sized values, is a dangling pointer.
+ #[repr(transparent)]
+ #[derive(core::marker::CoercePointee)]
+ pub struct Box<#[pointee] T: ?Sized, A: Allocator>(NonNull<T>, PhantomData<A>);
+@@ -172,7 +172,8 @@ impl<T, A> Box<T, A>
+     /// aligned for and holds a valid `T`. The caller passes
+ownership of the allocation to the
+     /// `Box`.
+     ///
+-    /// For ZSTs, `raw` must be a dangling, well aligned pointer.
++    /// For ZSTs and empty slices, `raw` must be a dangling pointer
+aligned to both `T` and
++    /// `A::MIN_ALIGN`.
+     #[inline]
+     pub const unsafe fn from_raw(raw: *mut T) -> Self {
+         // INVARIANT: Validity of `raw` is guaranteed by the safety
+preconditions of this function.
+@@ -274,8 +275,9 @@ pub fn new_uninit(flags: Flags) ->
+Result<Box<MaybeUninit<T>, A>, AllocError> {
+         let layout = Layout::new::<MaybeUninit<T>>();
+         let ptr = A::alloc(layout, flags, NumaNode::NO_NODE)?;
+
+-        // INVARIANT: `ptr` is either a dangling pointer or points to
+memory allocated with `A`,
+-        // which is sufficient in size and alignment for storing a `T`.
++        // INVARIANT: By the guarantees of `A::alloc`, `ptr` is
+aligned to `A::MIN_ALIGN` as well
++        // as `T`, and is either a dangling pointer or points to
+memory allocated with `A` of
++        // sufficient size.
+         Ok(Box(ptr.cast(), PhantomData))
+     }
+
+@@ -366,7 +368,16 @@ pub fn pin_slice<Func, Item, E, E2>(
+         E: From<AllocError>,
+         E: From<E2>,
+     {
+-        let mut buffer = super::Vec::<T, A>::with_capacity(len, flags)?;
++        let mut buffer = if len == 0 || core::mem::size_of::<T>() == 0 {
++            let ptr = super::dangling_from_layout::<A>(Layout::new::<T>())
++                .cast()
++                .as_ptr();
++            // SAFETY: For `len == 0` or zero-sized types, `ptr` is a
+dangling, well-aligned
++            // pointer and `length` and `capacity` are zero.
++            unsafe { super::Vec::<T, A>::from_raw_parts(ptr, 0, 0) }
++        } else {
++            super::Vec::<T, A>::with_capacity(len, flags)?
++        };
+         for i in 0..len {
+             let ptr = buffer.spare_capacity_mut().as_mut_ptr().cast();
+             // SAFETY:
+@@ -377,7 +388,7 @@ pub fn pin_slice<Func, Item, E, E2>(
+
+             // SAFETY:
+             // - `i + 1 <= len`, hence we don't exceed the capacity,
+due to the call to
+-            //   `with_capacity()` above.
++            //   `with_capacity()` above (or `usize::MAX` capacity
+for zero-sized types).
+             // - The new value at index buffer.len() + 1 is the only
+element being added here, and
+             //   it has been initialized above by `raw_try_init(ptr, i)`.
+             unsafe { buffer.inc_len(1) };
+@@ -386,8 +397,10 @@ pub fn pin_slice<Func, Item, E, E2>(
+         let (ptr, _, _) = buffer.into_raw_parts();
+         let slice = core::ptr::slice_from_raw_parts_mut(ptr, len);
+
+-        // SAFETY: `slice` points to an allocation allocated with `A`
+(`buffer`) and holds a valid
+-        // `[T]`.
++        // SAFETY:
++        // - For non-empty slices of non-ZSTs, `slice` points to an
+allocation allocated with `A`
++        //   (`buffer`) and holds a valid `[T]`.
++        // - Otherwise, `slice` is a dangling pointer aligned to both
+`T` and `A::MIN_ALIGN`.
+         Ok(Pin::from(unsafe { Box::from_raw(slice) }))
+     }
+
+@@ -503,8 +516,8 @@ fn try_init<E>(init: impl Init<T, E>, flags:
+Flags) -> Result<Self, E>
+     }
+ }
+
+-// SAFETY: The pointer returned by `into_foreign` comes from a well aligned
+-// pointer to `T` allocated by `A`.
++// SAFETY: By the type invariant of `Box`, the pointer returned by
+`into_foreign` is always
++// aligned to `max(align_of::<T>(), A::MIN_ALIGN) == Self::FOREIGN_ALIGN`.
+ unsafe impl<T, A> ForeignOwnable for Box<T, A>
+ where
+     A: Allocator,
+@@ -548,8 +561,8 @@ unsafe fn borrow_mut<'a>(ptr: *mut c_void) -> &'a mut T {
+     }
+ }
+
+-// SAFETY: The pointer returned by `into_foreign` comes from a well aligned
+-// pointer to `T` allocated by `A`.
++// SAFETY: By the type invariant of `Box`, the pointer returned by
+`into_foreign` is always
++// aligned to `max(align_of::<T>(), A::MIN_ALIGN) == Self::FOREIGN_ALIGN`.
+ unsafe impl<T, A> ForeignOwnable for Pin<Box<T, A>>
+ where
+     A: Allocator,
 -- 
-John Hubbard
-
->                  None => {
-> +                    gmc_message.log(dev);
->                      on_event(&gmc_message)?;
->                      return Ok(None);
->                  }
-> diff --git a/drivers/gpu/nova-core/gsp/load_exec.rs b/drivers/gpu/nova-core/gsp/load_exec.rs
-> index 624f314af8f2..1ac6b415e35a 100644
-> --- a/drivers/gpu/nova-core/gsp/load_exec.rs
-> +++ b/drivers/gpu/nova-core/gsp/load_exec.rs
-> @@ -120,17 +120,18 @@ fn resume_gsp_rm(
->  }
->  
->  impl GspBootContext<'_, '_> {
-> -    /// Runs the handler of the load-and-execute event `event`.
-> +    /// Runs the handler of `event` if it is a load-and-execute event.
->      ///
->      /// The command ID of `event` selects the handler, and the payload of `event`
->      /// holds the parameters of that handler. Each handler is followed by
->      /// [`resume_gsp_rm`], which receives `libos_dma_address` and
->      /// `bootloader_app_version`.
->      ///
-> +    /// Returns `Ok(())` if `event` is not a load-and-execute event.
-> +    ///
->      /// # Errors
->      ///
-> -    /// - `EINVAL` if the command ID of `event` is not that of a load-and-execute
-> -    ///   event, or if the payload of `event` is shorter than the parameters of
-> +    /// - `EINVAL` if the payload of `event` is shorter than the parameters of
->      ///   the handler.
->      /// - `EIO` if the binary did not start or reported a non-zero status in
->      ///   `MAILBOX0`.
-> @@ -159,10 +160,8 @@ pub(super) fn handle_load_exec_event(
->                  HsBinaryParams::read(&mut payload)
->                      .and_then(|params| self.handle_hs_binary(&params)),
->              ),
-> -            _ => {
-> -                dev_err!(dev, "Not a load-and-execute event: {:?}\n", command);
-> -                return Err(EINVAL);
-> -            }
-> +            // Unhandled event; just keep going.
-> +            _ => return Ok(()),
->          };
->  
->          result
-> 
-
-
-
+2.47.3
