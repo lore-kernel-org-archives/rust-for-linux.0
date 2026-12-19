@@ -1,113 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.65.109.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797718436;
-	b=IA34cARbD92eNspMF8EWcYpQnmafU+5q659Ad3AxVWI6/fLBGfFD+HooyF7yQhEsz3ag
-	 X5Nt3KT30ood9ps+oTyKva9LdvRe32vr1T2XGoflOVIquil4urlYrbNOtSATKIO89lBnP
-	 zK/FveNQpzzdyarRkQNWwPuGSG9P5DoZzTr2i6Heccc27wEe/L8w3jBFCgAIw36W/8wXr
-	 /13ZrO03RePgwjSQWo/YcS7oXPuN0ESctXF9ytP3yEqfapp+J2XWpWswwnimtwM/Wsuv+
-	 ovHfMRU4J3BJumNuFoQzEFBrQKOoRloh/3KapClFTlhoi1SqzuXmj8DAuWMqaEwwb3Q==
+	t=1797718854;
+	b=vwUzFGHcIak9IgHCoDsWiwdZWHfZGrlr0TRE2ihIB1UYN3CV3d6Ej01TjoXaGTFH6EoI
+	 ShzqVX91scn1Sep7cfPRIh1/YDBbJQZP2uc5/bSBMcw6Fj+/ZGbhN6INMVBsO/51q8HOE
+	 C7RlXSw1HcAFIDxuFN1snsq8r/KylGqZlvoN6PpBbVOmHm7nXbz5WT9Uv0YeHM876tzeV
+	 cCkEkdUHuZoFiOCbrpCFhU6/YmeRytfWFd7EQHuOjtChDCC2NJrKJs7Zvf+GafYc/4D/L
+	 b56GVH4Z+hSQXKKGYXJBPGusZyb+riaaOnD4OzZ6b8CrgECRAUJpblEHKJIAJiGGq6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797718436;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sbMt071qnEX9408X0shV1ZtsjPfx6eU2RTDdS6fQbJI=;
-	b=tpWZvKpK6FY+IeQlAid+g1rYD6wx4GZpMYqgDcvX1hznkld8/ryWcowOTZJ3MOpDeDcr
-	 eh6ZGJVjGSBVRcH7AT54tp2TJg2HeTqu+bygyb10Xbp6BWzWBee8piwpu7YI6uMaLB5vd
-	 OdBw7jVHF6alopRO6E4W18rEmeYZMxjx8ikrjwEbfzvn4KGavfSAzBHKn2d5d8IbBBgwu
-	 NrKi3NGcmdxJua27T2FRkswcYiCnxaFY51vRkqMJ00fPm1U31kXZxcVMUeo4lpj2Olg1Y
-	 4fAQMyg1XWbI/jW2s3A5SVDwpOhQwre+T9t6Y0u63Wp4/B6+3yI1DjxdGmMkOU7fJ2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797718854;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=WJcEz/CqwXWhN+A2aAi2LouyMIny502fO2Ewm7lb5xE=;
+	b=pv6mtLH+6XImkCP8rQd8+nq1yK2v9yqg26Ssr9ic4ysTUVWrv5AZ1n5eiRoXO1aArvhh
+	 UYyKSviQYB+C6PFT7OT49Gz3kzxJtFoctNDdButt1LFXXsF09NyM0AsPnCR4yf2nMEooL
+	 MKYVFzoBkaQbir6mtGrI2MqoxV8w6Nb1SFWvKFJOTBtCLykLkfzSh9XFAo04R+xvYqZOj
+	 KmTIP8SxnSRSyVDqtUCMCQEyhMJQ6ppiosTEnDkBRxdDQLx3VFY/yotUNR9zwnjlbJzXU
+	 XemQtsZBgFQUOD/vCDCbB9WRENflnGDxxiV1JNU5NbjIZMP9OdfFuRIDHDDYPfE4cRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CzwzBbaz;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=linkmauve.fr;
+	spf=pass smtp.mailfrom=linkmauve.fr;
+	arc=none smtp.remote-ip=82.65.109.163
+Received: from linkmauve.fr (linkmauve.fr [82.65.109.163])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCF6606A332
-	for <rust-for-linux@vger.kernel.org>; Sat, 19 Dec 2026 22:13:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFCF6606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CzwzBbaz
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a43c0b706so5047736eec.0
-        for <rust-for-linux@vger.kernel.org>; Sat, 19 Dec 2026 14:13:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797718435; x=1798323235; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sbMt071qnEX9408X0shV1ZtsjPfx6eU2RTDdS6fQbJI=;
-        b=CzwzBbazzuShacuLmc4IWCDsW7BKfal/pdIqrEOqmkvRHMwRgKYFCaCYWUC1OEHsb7
-         OMDnSF7P/gzilfAiIoK018UTmQ1LK0FIbObCQiE95wNKIV1oP+5JQGnS+NiD/qC4rk1I
-         Az1+IEpNoc0V4P/KsUhuEfm5TUAFxucavcKnAd1BcZK+uzNwp6/zEwCMbVfSpGMI76Pr
-         z7BnKEGFDYQ14nnBsee+KJKjXWg2ur5AYT+Tt5rIvnVuFbsWEiKTfUqq1shkM47fkguW
-         DLzh6SnOm1iZi3xq+WtaG7P7rIBXRfjSi0t3aM51QB2dgIuOkCU4qhpc3BU/fxVOkZDn
-         US4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797718435; x=1798323235;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sbMt071qnEX9408X0shV1ZtsjPfx6eU2RTDdS6fQbJI=;
-        b=JsCn6GOhpvGZtlGp4D3lhy/tUoqpQJL0lnA2l3t68jQDYUz97G2lkJY/p8+BJIJgIY
-         yVqU0ZQ7hPCrwhQLjXYtt29/Q219R56/QcLTyMKCrqVGAzfnpm3tdqEezvWMIOYUcgvs
-         sT62AspSFHsV7QQfdTnMRqfbiHLnqQdB7bCI8pciMDDMovr91OlRt4jCM5V685m5yVe+
-         GnAGlYKIZaE/7Ra+R9cEwdlvvpeov5bvXAV5s/ktZzaxrFeKK3cgkUmVqIUr7dXg4nDX
-         xn5qvrBqlb6rMSsaUudrhvdMMuodCbJk83iUbzmailrnKTSOgAYoe04u+Hc+1OaAxab5
-         PL2Q==
-X-Forwarded-Encrypted: i=1; AL+hErEfEYZOXtA39deRpR4+w3q2JWKMYVo7B5tYnTbsItEHjrfeR1hvJ9uO05TCMlSQjisu8klxI93/qQEvmLepcw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDSdaXCO+wnSl5tJdEr1luIU0N70ki61YHLjTYwxWLtQKouXLt
-	usirfgLUJ277dHzlH8Ns4o0LmEW/pL0xD6/CsSbWEGfxpLM97JVZXSiL
-X-Gm-Gg: AZFdTZcRxDiycAk4biACaMQSN5jXiBXE1M40hR7MdN06ppStpU/VMwqxiClka5GN6rM
-	lu9uyAS4N0Ege14p5rnfEMjV/w2uFrtZCVK795pod1HLgw8HLwmOV/TKmhT+kEQPPfyODdg2SdB
-	EROdsrhjmQB8hbujDQIxzsL5xv5mQTxXFF1SuvQE+RkRy9+2hPOCRyinMJvMxJPOhiNg/CPB4yr
-	1TXs3SGhxaSGfJ2yUVdBQIXXpXaEiHeLwUj/WPrrdtePJhltN6dp338KY2VQ8JsNEz+tT2LdanY
-	bG53mbWct4zMi7OcVqVWXDnZoDJLriCue1FTa5/eWt3gWX72JIATvGDrmJ0yoqkPTBG+iw2jfRj
-	iixb7zEWhrJ9VYK84E2hBdDSeNhNBlqOZwLTsZa/sG9vqCS5qL6dRPQrchekBVgbi/1aYronk1l
-	yh+0Dfar1ttMbfuCOzAcYpYGtupwloDvxs4cIvYRkBJotub6dnLG9xVbmoYH2RBnIQ098/UZDPZ
-	04IV7K+zJCh98LYkpfj9b5idacEAa1FSC0CQVrJGfXrqkXOPMHXvdFzeEGA0OlfYojaNw+EPOzq
-	YAD/BjzT7fdgQKTtb8ZDgehkvZx8mXLzQXeBoXeVslIS2uyZuBLAgLdoSObYYYN4CwUhYfLSEMt
-	b2mC72gBntcg9eg==
-X-Received: by 2002:a05:7300:5410:b0:387:4952:474c with SMTP id 5a478bee46e88-38a9a330797mr4107779eec.21.1797718434501;
-        Sat, 19 Dec 2026 14:13:54 -0800 (PST)
-Received: from localhost.localdomain ([2601:645:4500:6ea:f966:5e20:bdec:729b])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm9763527eec.13.2026.12.19.14.13.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 14:13:54 -0800 (PST)
-From: Kyle Stanfield <kylesonfon@gmail.com>
-To: FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E576606A332;
+	Sat, 19 Dec 2026 22:20:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E576606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linkmauve.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linkmauve.fr
+Received: by linkmauve.fr (Postfix, from userid 1000)
+	id F0D3E72DB7C6; Sat, 19 Dec 2026 23:20:43 +0100 (CET)
+From: Link Mauve <linkmauve@linkmauve.fr>
+To: Srinivas Kandagatla <srini@kernel.org>
+Cc: Link Mauve <linkmauve@linkmauve.fr>,
+	Sasha Finkelstein <k@chaosmail.tech>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Vladimir Zapolskiy <vz@mleia.com>,
+	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
+	Orson Zhai <orsonzhai@gmail.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Chunyan Zhang <zhang.lyra@gmail.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Kalyani Akula <kalyani.akula@amd.com>,
+	Michal Simek <michal.simek@amd.com>,
 	Miguel Ojeda <ojeda@kernel.org>,
-	netdev@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Cc: Andrew Lunn <andrew@lunn.ch>,
-	Trevor Gross <tmgross@umich.edu>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
 	Boqun Feng <boqun@kernel.org>,
 	Gary Guo <gary@garyguo.net>,
 	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
 	Benno Lossin <lossin@kernel.org>,
 	Andreas Hindborg <a.hindborg@kernel.org>,
 	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
 	Danilo Krummrich <dakr@kernel.org>,
 	Daniel Almeida <daniel.almeida@collabora.com>,
 	Tamir Duberstein <tamird@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
 	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	Johan Hovold <johan@kernel.org>,
+	Ronald Claveau <linux-kernel-dev@aliel.fr>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Kyle Stanfield <kylesonfon@gmail.com>
-Subject: [PATCH net-next v3] rust: net: phy: mark trivial C wrappers as inline
-Date: Sat, 19 Dec 2026 14:13:29 -0800
-Message-ID: <20261219221329.9943-1-kylesonfon@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	asahi@lists.linux.dev,
+	imx@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	rust-for-linux@vger.kernel.org
+Subject: [PATCH v8 0/3] nvmem: migrate to const void * in reg_write
+Date: Sat, 19 Dec 2026 23:20:35 +0100
+Message-ID: <20261219222040.1846187-1-linkmauve@linkmauve.fr>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -117,219 +93,121 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building with CONFIG_RUST_PHYLIB_ABSTRACTIONS=y, the following
-trivial C wrapper functions in phy.rs and phy/reg.rs are emitted in
-vmlinux:
+This callback used to take a mutable void * for no reason, which causes
+the compiler to be unaware that the val buffer should never be modified
+by the callback.
 
-  T <kernel::net::phy::Device>::read_paged
-  T <kernel::net::phy::Device>::resolve_aneg_linkmode
-  T <kernel::net::phy::Device>::genphy_soft_reset
-  T <kernel::net::phy::Device>::init_hw
-  T <kernel::net::phy::Device>::start_aneg
-  T <kernel::net::phy::Device>::genphy_resume
-  T <kernel::net::phy::Device>::genphy_suspend
-  T <kernel::net::phy::Device>::genphy_update_link
-  T <kernel::net::phy::Device>::genphy_read_lpa
-  T <kernel::net::phy::Device>::genphy_read_abilities
-  T <kernel::net::phy::Registration as core::ops::drop::Drop>::drop
-  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read
-  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::write
-  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read_status
-  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read
-  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::write
-  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read_status
+This was found while drafting the nvmem-provider Rust abstraction.
 
-These methods are simple wrappers around C phylib / mdiobus functions.
-Mark them #[inline] so callers invoke the C function directly.
+Thanks to the guidance of Andy Shevchenko, this now introduces a new
+callback and deprecates the existing one, with the goal of renaming the
+new one into the old one once no user remains in the kernel.
 
-In Rust, each crate is a separate compilation unit. When compiling
-a crate, rustc generates metadata (`.rmeta` files) describing
-the crate's public interface for downstream crates.
+Changes since v7:
+- Link to v7:
+  https://lore.kernel.org/rust-for-linux/20261012195213.875403-1-linkmauve@linkmauve.fr/T/
+- Rebase on top of linux-next 20261218, which had a few changes in
+  core.c, as well as in the imx-ocotp-scu and sprd-efuse drivers,
+  hopefully in time for 7.5 this time.
 
-Without `#[inline]`, non-generic functions are compiled into
-standalone symbols in vmlinux in case a downstream crate
-calls them without inlining. Marking them `#[inline]` places
-their function bodies in the crate metadata, so callers in
-other crates can inline them directly during compilation,
-without involving the linker or emitting wrapper symbols in
-vmlinux.
+Changes since v6:
+- Link to v6:
+  https://lore.kernel.org/rust-for-linux/20260920111000.2404131-1-linkmauve@linkmauve.fr/T/
+- Rebase on top of linux-next 20261012, which had a few changes in
+  core.c.
+- Drop the fourth patch, the COMPILE_TEST fix, since it was unreviewed
+  and can go into its own series.
+- Fix a potential bug found by a bot, in the reported name of the
+  dev_warn().
+- Add the collected Reviewed-by tag.
 
-For C readers, Rust's `#[inline]` here is analogous to
-defining a `static inline` wrapper in a header file instead
-of a `.c` file with a forward declaration.
+Changes since v5:
+- Link to v5:
+  https://lore.kernel.org/rust-for-linux/20260804135940.2378737-1-linkmauve@linkmauve.fr/T/
+- Add a dev_warn() when registering a nvmem driver with a deprecated
+  reg_write callback.
+- Add a fourth patch enabling COMPILE_TEST on three more nvmem drivers,
+  which forgot to depend on that config.
+- Remove a few unneeded (void *) and (const void *) casts in core.c.
 
-After this change, none of these symbols are emitted when running
-`nm vmlinux | grep ' _R' | rustfilt | grep 'net::phy'`.
+Changes since v4:
+- Link to v4:
+  https://lore.kernel.org/rust-for-linux/20260726131724.15299-1-linkmauve@linkmauve.fr/T/
+- Rebase on top of linux-next 20260803, the previous series didn’t apply
+  any more due to changes in core.c.
+- Also convert the at24, at25, eeprom_93xx46 and m24lr drivers to the
+  new reg_write_const callback, these were missed because they got moved
+  to the nvmem directory in linux-next between v3 and v4.
 
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://github.com/Rust-for-Linux/linux/issues/1145
-Signed-off-by: Kyle Stanfield <kylesonfon@gmail.com>
-Reviewed-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Reviewed-by: Andreas Hindborg <a.hindborg@kernel.org>
----
-Changes in v3:
-- Rebase onto net-next/main (resolve conflict with `genphy_suspend` and
-  `read_paged` safety updates).
-- Add Reviewed-by tags from FUJITA Tomonori, Andrew Lunn, and Andreas Hindborg.
-- Link to v2: https://lore.kernel.org/netdev/20261218003816.72696-1-kylesonfon@gmail.com/
+Changes since v3:
+- Link to v3:
+  https://lore.kernel.org/rust-for-linux/20260716142415.28718-1-linkmauve@linkmauve.fr/T/
+- Drop Apple SPMI patch, which had already been independently included
+  in linux-next as 7089170e1df160f5f8fb395bc5aa2e2697b4e896.
+- Reword the cover letter’s subject.
+- Reorder the meson firmware patch before the other ones, so that every
+  commit is always working correctly.
 
-Changes in v2:
-- Clarify in the commit message how Rust's `#[inline]` compares to a
-  C `static inline` header definition, as suggested by Andrew Lunn.
-  Thanks to Andrew, Alice, and Miguel for the review and explanation.
-- Link to v1: https://lore.kernel.org/netdev/20261213001621.353-1-kylesonfon@gmail.com/
+Changes since v2:
+- Link to v2:
+  https://lore.kernel.org/rust-for-linux/aljAqBNVXV1aVJqx@luna/T/
+- Rebase on top of linux-next/master.
+- Fix logic error which made all devices read-only.
+- Remove a blanket cast of function pointers to void * in
+  apple-spmi-nvmem (patch 3).
+- Also fix constness of write buffer in firmware: meson, which is used
+  exclusively by meson-efuse (patch 4).
+- Re-review all changes to make sure the passed types are more correct
+  than they were before.
+- Actually test with COMPILE_TEST, which I forgot to enable before…
 
- rust/kernel/net/phy.rs     | 11 +++++++++++
- rust/kernel/net/phy/reg.rs |  6 ++++++
- 2 files changed, 17 insertions(+)
+Changes since v1:
+- Link to v1:
+  https://lore.kernel.org/rust-for-linux/20260715175229.24672-1-linkmauve@linkmauve.fr/
+- Removed all changes to other subsystems than nvmem.
+- Added a new reg_write_const callback instead of changing the exisitng
+  reg_write.
+- Deprecated the existing reg_write callback, it will get removed once
+  all users in the kernel will be done migrating to the new one.
 
-diff --git a/rust/kernel/net/phy.rs b/rust/kernel/net/phy.rs
-index 445321a04..428686fc0 100644
---- a/rust/kernel/net/phy.rs
-+++ b/rust/kernel/net/phy.rs
-@@ -214,6 +214,7 @@ pub fn write<R: reg::Register>(&mut self, reg: R, val: u16) -> Result {
-     }
- 
-     /// Reads a paged register.
-+    #[inline]
-     pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object, and `phydev->drv` to a valid
-@@ -224,6 +225,7 @@ pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
-     }
- 
-     /// Resolves the advertisements into PHY settings.
-+    #[inline]
-     pub fn resolve_aneg_linkmode(&mut self) {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -232,6 +234,7 @@ pub fn resolve_aneg_linkmode(&mut self) {
-     }
- 
-     /// Executes software reset the PHY via `BMCR_RESET` bit.
-+    #[inline]
-     pub fn genphy_soft_reset(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -240,6 +243,7 @@ pub fn genphy_soft_reset(&mut self) -> Result {
-     }
- 
-     /// Initializes the PHY.
-+    #[inline]
-     pub fn init_hw(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -248,6 +252,7 @@ pub fn init_hw(&mut self) -> Result {
-     }
- 
-     /// Starts auto-negotiation.
-+    #[inline]
-     pub fn start_aneg(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -256,6 +261,7 @@ pub fn start_aneg(&mut self) -> Result {
-     }
- 
-     /// Resumes the PHY via `BMCR_PDOWN` bit.
-+    #[inline]
-     pub fn genphy_resume(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -264,6 +270,7 @@ pub fn genphy_resume(&mut self) -> Result {
-     }
- 
-     /// Suspends the PHY via `BMCR_PDOWN` bit.
-+    #[inline]
-     pub fn genphy_suspend(&self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`. The C
-@@ -277,6 +284,7 @@ pub fn genphy_read_status<R: reg::Register>(&mut self) -> Result<u16> {
-     }
- 
-     /// Updates the link status.
-+    #[inline]
-     pub fn genphy_update_link(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -285,6 +293,7 @@ pub fn genphy_update_link(&mut self) -> Result {
-     }
- 
-     /// Reads link partner ability.
-+    #[inline]
-     pub fn genphy_read_lpa(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -293,6 +302,7 @@ pub fn genphy_read_lpa(&mut self) -> Result {
-     }
- 
-     /// Reads PHY abilities.
-+    #[inline]
-     pub fn genphy_read_abilities(&mut self) -> Result {
-         let phydev = self.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -695,6 +705,7 @@ pub fn register(
- }
- 
- impl Drop for Registration {
-+    #[inline]
-     fn drop(&mut self) {
-         // SAFETY: The type invariants guarantee that `self.drivers` is valid.
-         // So it's just an FFI call.
-diff --git a/rust/kernel/net/phy/reg.rs b/rust/kernel/net/phy/reg.rs
-index 80e22c264..2469e05a8 100644
---- a/rust/kernel/net/phy/reg.rs
-+++ b/rust/kernel/net/phy/reg.rs
-@@ -104,6 +104,7 @@ pub const fn vendor_specific<const N: u8>() -> Self {
- impl private::Sealed for C22 {}
- 
- impl Register for C22 {
-+    #[inline]
-     fn read(&self, dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -116,6 +117,7 @@ fn read(&self, dev: &mut Device) -> Result<u16> {
-         Ok(ret as u16)
-     }
- 
-+    #[inline]
-     fn write(&self, dev: &mut Device, val: u16) -> Result {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -126,6 +128,7 @@ fn write(&self, dev: &mut Device, val: u16) -> Result {
-         })
-     }
- 
-+    #[inline]
-     fn read_status(dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
-@@ -196,6 +199,7 @@ pub fn new(devad: Mmd, regnum: u16) -> Self {
- impl private::Sealed for C45 {}
- 
- impl Register for C45 {
-+    #[inline]
-     fn read(&self, dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -206,6 +210,7 @@ fn read(&self, dev: &mut Device) -> Result<u16> {
-         Ok(ret as u16)
-     }
- 
-+    #[inline]
-     fn write(&self, dev: &mut Device, val: u16) -> Result {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
-@@ -215,6 +220,7 @@ fn write(&self, dev: &mut Device, val: u16) -> Result {
-         })
-     }
- 
-+    #[inline]
-     fn read_status(dev: &mut Device) -> Result<u16> {
-         let phydev = dev.0.get();
-         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+Link Mauve (3):
+  firmware: meson: pass a const buffer to meson_sm_call_write()
+  nvmem: core: deprecate reg_write callback with reg_write_const
+  nvmem: make all reg_write callbacks take const void *
+
+ drivers/firmware/meson/meson_sm.c       |  2 +-
+ drivers/nvmem/apple-spmi-nvmem.c        |  4 ++--
+ drivers/nvmem/at24.c                    |  6 +++---
+ drivers/nvmem/at25.c                    |  4 ++--
+ drivers/nvmem/bcm-ocotp.c               |  8 ++++----
+ drivers/nvmem/core.c                    | 24 ++++++++++++++++--------
+ drivers/nvmem/eeprom_93xx46.c           |  6 +++---
+ drivers/nvmem/imx-ocotp-scu.c           |  6 +++---
+ drivers/nvmem/imx-ocotp.c               |  6 +++---
+ drivers/nvmem/internals.h               |  1 +
+ drivers/nvmem/lan9662-otpc.c            |  6 +++---
+ drivers/nvmem/lpc18xx_eeprom.c          |  6 +++---
+ drivers/nvmem/m24lr.c                   |  4 ++--
+ drivers/nvmem/max77759-nvmem.c          |  4 ++--
+ drivers/nvmem/meson-efuse.c             |  8 ++++----
+ drivers/nvmem/qcom-spmi-sdam.c          |  6 +++---
+ drivers/nvmem/qfprom.c                  |  6 +++---
+ drivers/nvmem/rave-sp-eeprom.c          |  6 +++---
+ drivers/nvmem/snvs_lpgpr.c              |  4 ++--
+ drivers/nvmem/sprd-efuse.c              |  4 ++--
+ drivers/nvmem/stm32-bsec-optee-ta.c     |  2 +-
+ drivers/nvmem/stm32-bsec-optee-ta.h     |  4 ++--
+ drivers/nvmem/stm32-romem.c             | 10 +++++-----
+ drivers/nvmem/zynqmp_nvmem.c            |  6 +++---
+ include/linux/firmware/meson/meson_sm.h |  2 +-
+ include/linux/nvmem-provider.h          |  6 +++++-
+ 26 files changed, 82 insertions(+), 69 deletions(-)
+
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
 -- 
-2.54.0 (Apple Git-157)
+2.56.1
 
