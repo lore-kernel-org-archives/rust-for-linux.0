@@ -1,49 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787221;
-	b=qvqT8i1AL9mlm2LE6NfXNLC8f5fOu1yrXXIGxyBQszz1sEIWHnqYr5nJa8Wq24Llyb1E
-	 QMv7txBL6tQBKcqfd4SkWWyiZ5pVWznrw9XEuFU1XqLrYS/i0PxwGF746SpemIka2yg3e
-	 x26fiyKRXy/JqhH8jIWZcO1mXEcFedcoHffZgXXZhREc5pLlvI6mr/kXlrMN9GCwCEbfR
-	 /VTEIslmeQGsQEo4eX3kPnTd65O12uOBotIoe/wJpB+sRgSgSB19huRqEFTmQJF56qD28
-	 m2qhwVLvmTfGSZ1aQzYe23qBY5V3cgrW9S2xsaUxCYk70b6qOhAMAjUv44xRW8HQUWw==
+	t=1797788497;
+	b=BsCErXtC4Kx38K80kinNRz8gGTXN9yMCG/mwCW9vpUJkvwSfJcvYrlc0yqu3OkhEj5uV
+	 vJo9AsX7JYOGfEOfVq4LJjt8dSF7PQyq3EwrJ0lFY5a/cCFBa57TvmtNK07UVjuaLZav6
+	 VThc6MLKphqU2r/6tJ74QaF9hX13ttS0gjzGn9ykzjRxYaPbQ3VAPFWhc/L0dspqWDQ2l
+	 qP/LPnKlPQUmqQRpOtxiinQPVmGhp7bP/u+ipt2XW2MpnZo0Fn9zKFlzedvkHARoYLVCA
+	 37tMq/2dANtgoHKMUdltIo7FcurFzoEUE9ULT/+0QCG3tJiW2M/m3RMAxZhA1tQsKCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787221;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=tF5nJwPDztU/P+SBSP36EiigPJqA+4tHc+n9mNxGXgM=;
-	b=hITrP1zTyV83mdY+PV/8JAX8abLPR+lDCv1DrkvJUYJEbX89bRL2U0WxTiw+qiPcwDOM
-	 9VXFViEWVSVOKcdg/YrS+wDgoHXzU8c3FaadQdvpQR9NWDuqGJlhNTG4pBdaz+rhdRpU7
-	 PsCbGaRmb/BfaoM3lL234HxXTKHA8EAnH1c+PKElhFYCVv+R6fPIk/XPQiXw2fodrIluK
-	 0tfExY0ZBwWOv2Qq4wEofi9yBU4hU9d7er50lNtB9GkxUuEBc8jw+qz/7JcTsdok//M89
-	 LOSJv+Z7uBJFy7N3TqzC7ESSQNnjLjxWMqXCmhWy6pbhsKTXeGmn88TwZstCquCK4Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797788497;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hUXb+BasgaautHwVtRvdBDdNfrxX/3TPoWAr0TndR68=;
+	b=D7RADKtH4h9uCUfKZNUrYNvOiQ1te0aOXiTK6x7NoUjFY6F/4ojw4XCNNNz63vm/CUxi
+	 CpcH80GffAFWuOmdAGOffZ+BYOC89elk4J2YIc6hpBgU4GGjc64h1PkhrWFGXHf9oDxNZ
+	 QAmQzXv1Jg/m7t4X1Car9QSxaL8W9xlysKXl9i5Yw7GxhPVkTGWeCWP2z7sfsr07tWJ4m
+	 GWH5sBlPLERjNaCqoY9FNuNt7xqDx8C8xqD01AY+RVxvKCv2cNaVXetCalCdMdZLfaJ5i
+	 WITYyDFiDMkpMKfWEfZl8E4au53A6669a7gP5vrTs//LqRzeX6dAKLBiWauq6XYxMtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LguLgrW3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ChH7/AYN";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81879606A31A;
-	Sun, 20 Dec 2026 17:20:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0725C606A31A;
+	Sun, 20 Dec 2026 17:41:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LguLgrW3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9B6B1F000E4;
-	Sun, 20 Dec 2026 17:20:16 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChH7/AYN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BB1D1F000D9;
+	Sun, 20 Dec 2026 17:41:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797787221;
-	bh=tF5nJwPDztU/P+SBSP36EiigPJqA+4tHc+n9mNxGXgM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=LguLgrW3vnm8LvABNCsxDm4ip3UR4U9L+tcae8GaymEoHhoycDzZtJHAq360Q7Msx
-	 cUuuFhnQnhLipKGs3Zk5WlFszi3ezxU3TBwAMVcefE6PndRBlUzhdx2q9fbipTwTrR
-	 xoUa7ztn0C19xuGw9BXoC0luNyyIVf7u29TujCtKoC3YPrFVzCSvFcAV4E3HvqeOkt
-	 rfCXmfNpdr5cydh0RGfufn5X33V706GXHC9M/eLl/PtKbzhEQV5suAcoVUwLGS3sxW
-	 FaGJJkn0hp8DQpidDikG0e+SzfoB74snzr+yGXqgDlYebSh258d3/Cqpgk6cpQjq3A
-	 9BSo5ecB2oCsA==
-From: Mario Limonciello <superm1@kernel.org>
-Date: Sun, 20 Dec 2026 11:19:28 -0600
-Subject: [PATCH v4 12/14] rust: drm: add DeviceType and pass it to
- UnregisteredDevice::new()
+	s=k20260515; t=1797788496;
+	bh=hUXb+BasgaautHwVtRvdBDdNfrxX/3TPoWAr0TndR68=;
+	h=From:To:Cc:Subject:Date;
+	b=ChH7/AYN/gMY/FsM/w9DtqyM4Ur6ErAUAW0yWtldiYtpIWvjLYspryOhT2wgMeQtP
+	 8XEzAxRVLjtF6+56UubzxMXLzb7fnAUCDldXFzGVZ+cJD0NDPzajDe0LUWAbE5Nf7Y
+	 KXJ3/REjVgKsfWEg9UgVmhA3cEjDIeaN1e3PfPDmfVY1YokxNczB1Jki+6A/1GEijo
+	 YNVxOyZVqz2Wjqlf4Frx6DlX1NYUb6MbZGD1qEo7xgRW0KmRd7jZfdHp58yj2C48zq
+	 qdrlCsw+Nz4QyFIISP6YyFEeUQIoHBvveUq77U3gkDrN6LTUSOKk9Q0HZZcfMGLH3m
+	 WBuky1gn/bAjw==
+From: Danilo Krummrich <dakr@kernel.org>
+To: dakr@kernel.org,
+	bhelgaas@google.com,
+	kwilczynski@kernel.org,
+	ojeda@kernel.org,
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
+	daniel.almeida@collabora.com,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev
+Cc: linux-pci@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] rust: pci: restore the adapter's remove callback
+Date: Sun, 20 Dec 2026 18:41:30 +0100
+Message-ID: <20261220174130.1567383-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -53,197 +71,65 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-amd-staging-drm-next-v4-12-969a3be6e3e1@kernel.org>
-References: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
-In-Reply-To: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>, 
- Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
- Zack Rusin <zack.rusin@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
- Gurchetan Singh <gurchetansingh@chromium.org>, 
- Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, 
- Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
- Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>, 
- Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>, 
- Ian Forbes <ian.forbes@broadcom.com>, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org, virtualization@lists.linux.dev, 
- spice-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- nova-gpu@lists.linux.dev
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-Expose the known variants of enum drm_dev_type as drm::DeviceType and
-accept an Option<DeviceType> parameter in UnregisteredDevice::new()
-wrapping drm_dev_set_type(), so Rust DRM drivers can report their device
-type before registration.
+Removing pci::Driver::unbind() also accidentally removed the code added
+by commit 5120ea00f3f7 ("rust: pci: drop driver data before remove
+returns").
 
-Update existing callers to pass None to preserve their current behavior.
+Restore the adapter's remove callback to obtain and drop the driver's
+device private data early.
 
-Suggested-by: Danilo Krummrich <dakr@kernel.org>
-Signed-off-by: Mario Limonciello <superm1@kernel.org>
+Fixes: 9e6b9ff01bf6 ("rust: pci: remove the unbind() callback")
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 ---
- drivers/gpu/drm/nova/driver.rs |  2 +-
- drivers/gpu/drm/tyr/driver.rs  |  2 +-
- rust/helpers/drm.c             |  7 +++++++
- rust/kernel/drm/device.rs      | 26 ++++++++++++++++++++++++++
- rust/kernel/drm/gem/shmem.rs   |  2 +-
- rust/kernel/drm/mod.rs         |  1 +
- 6 files changed, 37 insertions(+), 3 deletions(-)
+ rust/kernel/pci.rs | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/drivers/gpu/drm/nova/driver.rs b/drivers/gpu/drm/nova/driver.rs
-index 44a52e60b3c76..6101449d8b0da 100644
---- a/drivers/gpu/drm/nova/driver.rs
-+++ b/drivers/gpu/drm/nova/driver.rs
-@@ -71,7 +71,7 @@ fn probe<'bound>(
-     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-         try_pin_init!(Self::Data {
-             reg <- {
--                let drm = drm::UnregisteredDevice::<Self>::new(adev, Ok(()))?;
-+                let drm = drm::UnregisteredDevice::<Self>::new(adev, None, Ok(()))?;
- 
-                 let reg_data = DrmRegData {
-                     api: NovaCoreApi::of(adev)?,
-diff --git a/drivers/gpu/drm/tyr/driver.rs b/drivers/gpu/drm/tyr/driver.rs
-index c2b99d67369f5..ca5ad3d85ba1b 100644
---- a/drivers/gpu/drm/tyr/driver.rs
-+++ b/drivers/gpu/drm/tyr/driver.rs
-@@ -148,7 +148,7 @@ fn probe<'bound>(
-             // other threads of execution.
-             unsafe { pdev.dma_set_mask_and_coherent(DmaMask::try_new(pa_bits)?)? };
- 
--            let unreg_dev = drm::UnregisteredDevice::<TyrDrmDriver>::new(pdev, Ok(()))?;
-+            let unreg_dev = drm::UnregisteredDevice::<TyrDrmDriver>::new(pdev, None, Ok(()))?;
- 
-             let mmu = Mmu::new(pdev.as_ref(), iomem.as_arc_borrow(), &gpu_info)?;
- 
-diff --git a/rust/helpers/drm.c b/rust/helpers/drm.c
-index 65f3f22b0e1d2..1767dd7c49954 100644
---- a/rust/helpers/drm.c
-+++ b/rust/helpers/drm.c
-@@ -1,11 +1,18 @@
- // SPDX-License-Identifier: GPL-2.0
- 
-+#include <drm/drm_device.h>
- #include <drm/drm_gem.h>
- #include <drm/drm_gem_shmem_helper.h>
- #include <drm/drm_vma_manager.h>
- 
- #ifdef CONFIG_DRM
- 
-+__rust_helper void rust_helper_drm_dev_set_type(struct drm_device *dev,
-+						enum drm_dev_type type)
-+{
-+	drm_dev_set_type(dev, type);
-+}
-+
- __rust_helper void rust_helper_drm_gem_object_get(struct drm_gem_object *obj)
- {
- 	drm_gem_object_get(obj);
-diff --git a/rust/kernel/drm/device.rs b/rust/kernel/drm/device.rs
-index 6b88ade28e242..f70a49619b761 100644
---- a/rust/kernel/drm/device.rs
-+++ b/rust/kernel/drm/device.rs
-@@ -73,6 +73,22 @@ macro_rules! drm_legacy_fields {
+diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+index f6ac2d8c0309..95d8b1178a5e 100644
+--- a/rust/kernel/pci.rs
++++ b/rust/kernel/pci.rs
+@@ -102,6 +102,7 @@ unsafe fn register(
+         unsafe {
+             (*pdrv.get()).name = name.as_char_ptr();
+             (*pdrv.get()).probe = Some(Self::probe_callback);
++            (*pdrv.get()).remove = Some(Self::remove_callback);
+             (*pdrv.get()).id_table = T::ID_TABLE.as_ptr();
+             (*pdrv.get()).driver.support_driver_override = T::SUPPORT_DRIVER_OVERRIDE;
+             (*pdrv.get()).driver_managed_dma = T::DRIVER_MANAGED_DMA.is_some();
+@@ -153,6 +154,29 @@ extern "C" fn probe_callback(
+         })
      }
- }
  
-+/// Kind of device a [`Device`] drives.
-+///
-+/// Corresponds to the known variants of the C `enum drm_dev_type`. Exposed to userspace through
-+/// the `"dev_type"` sysfs attribute when passed to [`UnregisteredDevice::new()`].
-+#[repr(u32)]
-+#[derive(Copy, Clone, Debug, Eq, PartialEq)]
-+pub enum DeviceType {
-+    /// An integrated device on the host SoC, for example an APU or SoC
-+    /// GPU/accelerator.
-+    Integrated = bindings::drm_dev_type_DRM_DEV_TYPE_INTEGRATED,
-+    /// A discrete device separate from the host SoC.
-+    Discrete = bindings::drm_dev_type_DRM_DEV_TYPE_DISCRETE,
-+    /// A virtual or software-emulated device.
-+    Virtual = bindings::drm_dev_type_DRM_DEV_TYPE_VIRTUAL,
-+}
++    extern "C" fn remove_callback(pdev: *mut bindings::pci_dev) {
++        // SAFETY: The PCI bus only ever calls the remove callback with a valid pointer to a
++        // `struct pci_dev`.
++        //
++        // INVARIANT: `pdev` is valid for the duration of `remove_callback()`.
++        let pdev = unsafe { &*pdev.cast::<Device<device::CoreInternal<'_>>>() };
 +
- /// A trait implemented by all possible contexts a [`Device`] can be used in.
- ///
- /// A [`Device`] can be in one of the following contexts:
-@@ -200,9 +216,13 @@ const fn compute_features() -> u32 {
- 
-     /// Create a new `UnregisteredDevice` for a `drm::Driver`.
-     ///
-+    /// `dev_type` specifies the optional [`DeviceType`] reported through the `"dev_type"` sysfs
-+    /// attribute. Pass `None` if the driver does not report the device type.
-+    ///
-     /// This can be used to create a [`Registration`](kernel::drm::Registration).
-     pub fn new(
-         dev: &T::ParentDevice<device::Bound>,
-+        dev_type: Option<DeviceType>,
-         data: impl PinInit<T::Data, Error>,
-     ) -> Result<Self> {
-         // `__drm_dev_alloc` uses `kmalloc()` to allocate memory, hence ensure a `kmalloc()`
-@@ -249,6 +269,12 @@ pub fn new(
-         // SAFETY: `drm_dev` is still private to this function.
-         unsafe { (*drm_dev).driver = const { &Self::VTABLE } };
- 
-+        if let Some(dev_type) = dev_type {
-+            // SAFETY: `drm_dev` is a valid pointer to an unregistered `struct drm_device`,
-+            // still private to this function.
-+            unsafe { bindings::drm_dev_set_type(drm_dev, dev_type as bindings::drm_dev_type) };
-+        }
++        // SAFETY: `remove_callback` is only ever called after a successful call to
++        // `probe_callback`, hence it's guaranteed that `Device::set_drvdata()` has been called
++        // and stored a `Pin<KBox<T::Data<'_>>>`.
++        let data = unsafe { pdev.as_ref().drvdata_obtain::<T::Data<'_>>() };
 +
-         // SAFETY: `raw_drm` is valid; no concurrent access before registration.
-         unsafe { (*raw_drm.as_ptr()).registration_data = UnsafeCell::new(NonNull::dangling()) };
- 
-diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
-index 24cb5343e0db9..d6bad4f5d0330 100644
---- a/rust/kernel/drm/gem/shmem.rs
-+++ b/rust/kernel/drm/gem/shmem.rs
-@@ -639,7 +639,7 @@ fn create_drm_dev() -> Result<(faux::Registration, UnregisteredDevice<KunitDrive
-         let data = try_pin_init!(KunitData {});
-         let reg = faux::Registration::new(c"Kunit", None)?;
-         let fdev = reg.as_ref();
--        let drm = UnregisteredDevice::new(fdev, data)?;
-+        let drm = UnregisteredDevice::new(fdev, None, data)?;
- 
-         Ok((reg, drm))
-     }
-diff --git a/rust/kernel/drm/mod.rs b/rust/kernel/drm/mod.rs
-index fd6ed35bc35a9..fa701eb473d94 100644
---- a/rust/kernel/drm/mod.rs
-+++ b/rust/kernel/drm/mod.rs
-@@ -11,6 +11,7 @@
- 
- pub use self::device::Device;
- pub use self::device::DeviceContext;
-+pub use self::device::DeviceType;
- pub use self::device::Ioctl;
- pub use self::device::Normal;
- pub use self::device::Registered;
++        // Drop the private data here, ahead of `driver::Registration::post_unbind_callback()`,
++        // which would otherwise drop it after `pci_device_remove()` returns. `drvdata_obtain()`
++        // has cleared the driver data pointer, so that callback finds nothing left to drop.
++        //
++        // This is a special case for VFIO-PCI: `vfio_pci_core_unregister_device()` must be
++        // called from `pci_device_remove()`. In general, private data must not rely on being
++        // dropped from the bus remove callback; any point after the driver's remove callback and
++        // before `devres_release_all()` in `device_unbind_cleanup()` is sufficient.
++        drop(data);
++    }
++
+     extern "C" fn reset_prepare_callback(pdev: *mut bindings::pci_dev) {
+         // SAFETY: The PCI core only ever calls the reset_prepare callback with a valid pointer to
+         // a `struct pci_dev`, while holding the device lock.
 
+base-commit: 35eaa53af173f9a52366eecf53205906e6e7415c
 -- 
-2.53.0
+2.56.1
 
