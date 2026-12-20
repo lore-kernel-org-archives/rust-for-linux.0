@@ -1,71 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.230
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797768320;
-	b=ipLIAjj0ucpEOyMZ1a53Sz4gM9h8af/1AvZxKju4wA3f68/NpwL9gbcXje2ltqs+i4fd
-	 dLueIwLEXE/ym1rF/Sc7o2eNDhd1kKf5iRl/K8H6u64PFXNcyWgIBy39rbg6Z+w0oPKJW
-	 5/Xs7k0DWo3JokTK5i8f2hBSE9JC7A1fo/2YZkh/UaolWLCldyVWrHUFvqzvBUCeeakp0
-	 1Z3dEs8w2DWowL8wy7g57K33ZggiPcYtZ5734zl8FETP6Rar9pWixNZ9cw+ZsqYE4m4DZ
-	 D3FMwmQv8WXJdA/dtiYUC5gbH11w644x3B16P1q6J0lEQSq4MhlAh+XCyKxNNgPHANw==
+	t=1797768509;
+	b=4m2B1wSmyantqe0NHrV4PJYgedIiDmulIibRzUlFsIxVO0w2Yh7LyEWeL6bLmkxRK4YG
+	 EdRDalwHHdLiCjpHghHQFj27XDuN+/KCD05X2tESiXRJ/zFzG/VPnEeFncgTOq4bf/G9m
+	 hFYqS53zMU8/M/MWMwIGQ2qO8wJhX4UNbHkS9/twRzMqYQWx6ZOrOrZojnxdBzeh1610x
+	 gF+Q4sQj8QXvOgJujb0p8rPJnmNPXEgHRGh5WSRs8Zt7mL/d5aP84oXicCIlDiVTwvhVb
+	 ccLva0J+O0RjY7cAuPwxYREVUqwPNivDEHzpReJvlJEOLvpzst1lDEJ5hNvMpniQzJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797768320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797768509;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
 	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=sgoAF9nf6q4jaeU5t8lVxckwapDUr5gWEUiXTnUcdQE=;
-	b=3JFXVZviyIX9pNCYVtcP5AtliVTAaLou0VE7OMETg8Va6R7V2QxyqQn/HTbDSfJIP7Vy
-	 GDDxInaTCnUV7qoxjhohxITkNLLY5M4g7N3BcEH992UCv7fDdyQN2cGiCDtExpEGHmDAN
-	 4JlbA5yk8YxINh3ExzdwT4VwI/g6kRAw6+jms5DgQ5K4UeWynbC9GARapUwtxTDXjJYUY
-	 oPdjusc561mdQJCaHDkg0rHGJ5J45Dx+syRyN7Ganni+Lazqg7x4ko29ZQlttnNNos9Mx
-	 MGLZ9vFusDQyWLrQJsorzVCsR0YwaDH7Cs8FrmRNYZZPPy0eoL7dKnOTwsEK/rAFdow==
+	bh=gZUb4c+aTzrTBh3gorUeNCW4TXbVoj8nv/lxR6FNTFo=;
+	b=rgNpsid2FDxfBAFErl8d7TObWm4Zid/cYmMgX3ZbMTWLd26gOejJY6y0CGzlfggZtki1
+	 hpF64BgytZ2Q83iL+H66RHlrGk96Ld93Qu2PFjtnv3GjrG5fP1gPSSaYEPRJH8srby/X1
+	 +0csDIQGh7dHo3u6V8EE6y3FBRucerQ43PyWKZskxplIVqglZaloWuryPTrF8rjZRRmAJ
+	 pdxA/f6Fto5nPb6o+bObpUoqwYEij75gcdu/O+gyIkr2UQf/360+Uoe1OM3SJL45zP9R0
+	 Ybn8B4qUi5i/GS535k+Ts1OXDSA+DIXqa6FPZDSu0Ue4hXjG5svGAqRnPiI++RIyR5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="u/dNa+gR";
-	arc=none smtp.remote-ip=95.215.58.230
-Received: from mta1.migadu.com (out-230.mta1.migadu.com [95.215.58.230])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Y/fntSpv";
+	arc=none smtp.remote-ip=91.218.175.20
+Received: from mta0.migadu.com (out-20.mta0.migadu.com [91.218.175.20])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACB5C606A32F
-	for <rust-for-linux@vger.kernel.org>; Sun, 20 Dec 2026 12:05:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACB5C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B15A606A32F
+	for <rust-for-linux@vger.kernel.org>; Sun, 20 Dec 2026 12:08:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B15A606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u/dNa+gR
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y/fntSpv
 X-Envelope-To: rust-for-linux@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=sgoAF9nf6q4jaeU5t8lVxckwapDUr5gWEUiXTnUcdQE=;
+DKIM-Signature: a=rsa-sha256; bh=gZUb4c+aTzrTBh3gorUeNCW4TXbVoj8nv/lxR6FNTFo=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797768317; v=1; x=1798373117;
- b=u/dNa+gRCwUe00Zlhih7z8TnhH3rvMoYMLoCPhyLq4vGq6LU8AYkIXeMO+ehOGZOXxxaghQI
- 9A7RHyfz0/2Mzq0TcFDDryMwMwRXCbJWYysYI0s5tLcEiGomFCoz/jxGNi9+sCwrOcweHdUOPaI
- qrFr5/ReO5RhRPnvfgLRZNxs=
+ t=1797768506; v=1; x=1798373306;
+ b=Y/fntSpviE0G2npEvkz6IvgLcI0EW3XIpr5ek2n2Y3tXqNowECkVIjTMjjUeUrFmDZbOCLaP
+ ZvpNXVaVwdDF1PzbrKuyd1uv7eyOS8t9z4gLet6is+YhOT6+2Uxwvtb51F+hyuzkHX4uiVWEgps
+ KjbX4Tv63ZrRKAFTa6PYOiPI=
 X-Envelope-To: rust-for-linux@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 54f344bd985c80b5;
-	Sun, 20 Dec 2026 12:05:14 +0000
-X-Mizu-Trace-ID: 54f344bd985c80b5
+Received: by smtp.migadu.com with ESMTPS id 16292085af560b36;
+	Sun, 20 Dec 2026 12:08:26 +0000
+X-Mizu-Trace-ID: 16292085af560b36
 X-Migadu-Flow: FLOW_OUT
 From: Igor Korotin <igor.korotin@linux.dev>
-To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>, Björn Roy Baron <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>,
+To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Liam R. Howlett <liam@infradead.org>,
+ Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ Björn Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ Trevor Gross <tmgross@umich.edu>,
  Daniel Almeida <daniel.almeida@collabora.com>,
  Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
- Onur Özkan <work@onurozkan.dev>, Rob Herring <robh@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- Albert Esteve <aesteve@redhat.com>, mripard@kernel.org,
- luca.ceresoli@bootlin.com
-Subject: Re: [PATCH 4/7] rust: drm: add EDID abstraction
-In-Reply-To: <20261216-drm_bridge_bindings-v1-4-6d6239c260c0@redhat.com>
-References: <20261216-drm_bridge_bindings-v1-4-6d6239c260c0@redhat.com>
-Message-ID: <1797768307583.5a566192de92469db819056e8af53da5@linux.dev>
+ Onur Özkan <work@onurozkan.dev>, Lyude Paul <lyude@redhat.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Christian Brauner <brauner@kernel.org>, Rafael J. Wysocki <rafael@kernel.org>,
+ Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>,
+ Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+ Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Krzysztof Wilczyński <kwilczynski@kernel.org>,
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+ Michal Wilczynski <m.wilczynski@samsung.com>, Ira Weiny <iweiny@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Thomas Hellström <thomas.hellstrom@linux.intel.com>,
+ Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian König <christian.koenig@amd.com>, Dave Jiang <dave.jiang@intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed <saeedm@nvidia.com>,
+ Zhi Wang <zhiw@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+ Markus Probst <markus.probst@posteo.de>
+Cc: Philipp Stanner <phasta@kernel.org>, Oliver Mangold <oliver.mangold@pm.me>,
+ Uwe Kleine-König <ukleinek@kernel.org>,
+ Benoît du Garreau <benoit@dugarreau.fr>, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, driver-core@lists.linux.dev,
+ linux-block@vger.kernel.org, linux-security-module@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-serial@vger.kernel.org, Viresh Kumar <viresh.kumar@linaro.org>
+Subject: Re: [PATCH v24 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+In-Reply-To: <20261215-unique-ref-v24-4-ceae387e3f20@kernel.org>
+References: <20261215-unique-ref-v24-4-ceae387e3f20@kernel.org>
+Message-ID: <1797768503027.bb394381555b4b47b1a5e480fb8a908f@linux.dev>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: rust-for-linux@vger.kernel.org
@@ -77,21 +101,10 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 12:05:14 +0000
+Date: Sun, 20 Dec 2026 12:08:26 +0000
 
-> Additionally, `I2cAdapter::as_raw()` is made to `pub(create)` so
-> it can be passed to the C side.
+For i2c:
 
-I'd rather this be `unsafe fn` instead of `pub(crate) fn`. The pointer
-it returns has no lifetime tied to it once it leaves the method --
-nothing stops a future caller elsewhere in the crate from storing it
-past the borrow that proved it valid, and that's exactly the shape of
-bug that was just reported in i2c::Registration (UAF when a client
-outlives its adapter: https://github.com/Rust-for-Linux/linux/issues/1282).
+Acked-by: Igor Korotin <igor.korotin@linux.dev>
 
-`pub(crate)` just makes it reachable; `unsafe fn` makes every caller,
-here and in the future, write down why their use is sound, which is
-the bar every other FFI boundary in this file is already held to.
-
-Cheers
 Igor
