@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787171;
-	b=N3CwLYPyiCIInCNz2PGacl5zEAmSNeyylSWeHrUnlMDlfGfIcAU5TgNR83yw0q0qER5u
-	 XJVflLdKsisIDYq8dgstDqW7Jd5ety2etFnZ8yCf1PEA/3uM5SRvCB/nCls86SC1Gnm5M
-	 cU1xYoRcBOng15AKK2IxG2W3BEVq4z7tNv1qpPxdRO6hCwqyzmCDBspj/MbXaAyyF6wq8
-	 FOA2A1QwMrMGIlV+k3QCMbU8hDfTK83/JTnMF6rmAWK84zR5Xy8esO0BsDRGIWP4no+mb
-	 ywLCAp6QS/dhDu/Oit/CAGmRvBm/70etOPcFCqoOdxV4fauMA+H7vAyz42VXUMNO6aw==
+	t=1797787180;
+	b=gDMa0HmcZ93/BvlrF2PRrry/90DWZmVrPpwkWn086uG7nKK2qgc25156PFkKjcPQnqka
+	 Ts5/eAXkRI+Jc7FS/Z3hgJzdzylW3dRciW9FlfnRP0eDdx9yB7ufwa0lWqUlbzlUDblOV
+	 Te1DZq9QekrmMm/fFldTlq171qTBLq47GouWf2HPwh6uFVjhgiHo5XgEN8S30J9sT018H
+	 RaZUXL1Zpwd5YkoTG0jUaDTwmYDvbvVrOKo7hTIPKfufdn9IjRPtcWuZxAjdXyClMi6jA
+	 JhB1trl+bzavkn26TQP/eHGbHsmtbsD3EdfoFMHf2jHVwJYBjso0TsHXvLXsVA6gyQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787180;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=1D00G4Tx8agilsLMuva1zoBthKnu3OsAVptzMOaD/pg=;
-	b=2Nxg9fqlqYRARZprGxNl/430tdt1L5Cu5VqUGQylZFj24lUoxw9WqXZsyjBKE4e8spiI
-	 fF1miqfbx0s7jgWw4lHTZTQY+A0vasvaicLbfQ2wdeD1iT/tPb2jFXoyN9nWQwMHaX7tt
-	 xPevy+wJmHEPRve7o5A2lmF5HXeKvzIsNxXkUIT7jzZWkvZMad0FDVFzuP5N9E4xl/pfj
-	 JEO4/xz+X/7nmZ4sXdLRQnUx37LJvui8axF0UKsq0O+0cgmP9tXGlZffnBTKR7kcQeE5s
-	 eJRPIjolDPQ9F5pQr75QBAEri8umYtZOJic6iinxX4X/8tR/SQhw4BtXcU0vo89rxmw==
+	bh=t+pOVzAotMdbHYWL21enAWDVUnUxDC+b7GcP7BZHWd0=;
+	b=VSFv1AAhG7CK34rUXfr6BWpgACgX4M/S8ZbOAdWZpDc+0QWdo0XALvSo1AMngWWGhDtr
+	 Cm6cT5ypmSdsNvoS9IAVkvWwrHBE6Yx1Ri3uIn7mLrMgYevXpk3U/4qYK+uKqwszAxttO
+	 MkGLJPqGL/ShzBhSOy4gmVBedQBCW7IxxPS20jnxbI2fMVQyVQtB8F66MUP9FivAW4Yz+
+	 DpqY3XbyhrABfPGwNECwubNtQfdSmT6uKN9LpY65FzoJNboeiXSXp0P7x76dIT50TQlrs
+	 4fBc+/UU/OAmNaEX2TQTRSMcZXPFilMEKug/JLNYS551okRlNQiZb1fE8L0RCDx9/lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsMX2iEg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1dR3lJ6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25270606A335;
-	Sun, 20 Dec 2026 17:19:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3838A606A332;
+	Sun, 20 Dec 2026 17:19:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsMX2iEg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98FDC1F000DA;
-	Sun, 20 Dec 2026 17:19:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1dR3lJ6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8D791F000D9;
+	Sun, 20 Dec 2026 17:19:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797787170;
-	bh=1D00G4Tx8agilsLMuva1zoBthKnu3OsAVptzMOaD/pg=;
+	s=k20260515; t=1797787180;
+	bh=t+pOVzAotMdbHYWL21enAWDVUnUxDC+b7GcP7BZHWd0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=MsMX2iEg6YSHQq+hFIS0QbXyVwo6aM+Yaj7dYlS4nJ/5F5Cyd4bQGDdf1tk/YX1kW
-	 9GcCLQu8pLHfBQnlDznEUVHV3rgMT2MKZGl9s/MHLlgySkulczfMpvEElTtlphfqLb
-	 +TTRsJYRcC1Ft85znKaUO8uukwa5wyEpYwoywwxzcQIo4foKheEBicl1lCzXGETsL4
-	 SlS6jDs5Cfp/1RFKJTxC60nVwAwDlLcOb8MTlZw6CW/ImNGYtUPxyF5Auo+x9vqzkz
-	 Tu2EO/VLF/TJJ0KP7lUUh5KlQ7jdkOhiDLw9P1vCS1kTphI3p88UMkHAmc++c+0/gY
-	 ymXSNPQRw/7PQ==
+	b=Y1dR3lJ6DCuzT8ysjXDkXAlqdqVhJKUlTbDCEhNQHhVQd0wpJ+9W264h4rRqlbqsl
+	 Q7hDJtHu0tw20rFGqkQg4Y9eA4NqoH7cpXqiZabDLITrIH5Xla7JxTfslTacd0nW1B
+	 GsNY3jEGMYhdX77yDbR2ULOMh1mNZmRdApHWx3HKMRYEaKEKgpvrrxm9rI8ECqWqU3
+	 COlqY94ozic0pdQ/wH/1szVMBij8KUsH4EbTHjifpFomui8q5Bj52FxXHaauzikcZB
+	 WWvQgEhe/LDORz+eZFsTYRuaNE4gI+C1rZUsk6yeyfiBMymrIZW/xqPZhGRUCS+LSB
+	 Hyk+icWp9GCyA==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Sun, 20 Dec 2026 11:19:17 -0600
-Subject: [PATCH v4 01/14] drm/sysfs: add a dev_type attribute
+Date: Sun, 20 Dec 2026 11:19:19 -0600
+Subject: [PATCH v4 03/14] drm/i915: report the device type
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -53,8 +53,8 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-amd-staging-drm-next-v4-1-969a3be6e3e1@kernel.org>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261220-amd-staging-drm-next-v4-3-969a3be6e3e1@kernel.org>
 References: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
 In-Reply-To: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -96,176 +96,35 @@ Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>,
  nova-gpu@lists.linux.dev
 X-Mailer: b4 0.16.0
 
-Userspace has no generic way to tell whether a DRM or accel device is
-integrated into the host SoC, discrete, or virtual.  A sysfs file can be
-read directly by scripts and udev rules, while an IOCTL needs a program
-to open the device and issue it.
+Set the DRM device type via drm_dev_set_type() so that the generic
+dev_type sysfs attribute reports whether the device is virtual, discrete,
+or integrated.  The type comes from intel_vgpu_active() for GVT-g guest
+vGPUs and IS_DGFX() otherwise.
 
-Add a drm_dev_type enum and drm_dev_set_type() inline helper to
-struct drm_device that drivers can set before registering the device,
-and expose it as a read-only dev_type file on card, render, and accel
-nodes.  It reads "integrated", "discrete", or "virtual".
-
-The file is only present when a driver sets the type, so a driver that
-has not been converted does not report a wrong answer.
-
+Acked-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- Documentation/ABI/testing/sysfs-class-drm | 11 ++++++++
- drivers/gpu/drm/drm_sysfs.c               | 46 +++++++++++++++++++++++++++++++
- include/drm/drm_device.h                  | 42 ++++++++++++++++++++++++++++
- 3 files changed, 99 insertions(+)
+ drivers/gpu/drm/i915/i915_driver.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/Documentation/ABI/testing/sysfs-class-drm b/Documentation/ABI/testing/sysfs-class-drm
-index d23fed5e29a74..22c809a472e6f 100644
---- a/Documentation/ABI/testing/sysfs-class-drm
-+++ b/Documentation/ABI/testing/sysfs-class-drm
-@@ -6,3 +6,14 @@ Description:
- 		used to display the boot sequence.  If a display connected to
- 		the device was used to display the boot sequence the file will
- 		be present and contain "1".
-+
-+What:		/sys/class/drm/.../dev_type
-+What:		/sys/class/accel/.../dev_type
-+Date:		March 2027
-+Contact:	Linux DRI developers <dri-devel@vger.kernel.org>
-+Description:
-+		This file indicates the locality/kind of the device.  It
-+		contains "integrated" (integrated into the host SoC),
-+		"discrete" (discrete from the host SoC), or "virtual"
-+		(virtual or software-emulated device).  The file is not
-+		present if the driver does not report the device type.
-diff --git a/drivers/gpu/drm/drm_sysfs.c b/drivers/gpu/drm/drm_sysfs.c
-index 7b16d32b6ff65..4819ad847f8a7 100644
---- a/drivers/gpu/drm/drm_sysfs.c
-+++ b/drivers/gpu/drm/drm_sysfs.c
-@@ -543,8 +543,53 @@ static const struct attribute_group display_attr_group = {
- 	.is_visible = boot_display_visible,
- };
+diff --git a/drivers/gpu/drm/i915/i915_driver.c b/drivers/gpu/drm/i915/i915_driver.c
+index aeb7b24c81c8b..4a898e0d58d6d 100644
+--- a/drivers/gpu/drm/i915/i915_driver.c
++++ b/drivers/gpu/drm/i915/i915_driver.c
+@@ -613,6 +613,13 @@ static int i915_driver_register(struct drm_i915_private *dev_priv)
  
-+static ssize_t dev_type_show(struct device *dev, struct device_attribute *attr,
-+			     char *buf)
-+{
-+	struct drm_minor *minor = dev_get_drvdata(dev);
-+
-+	switch (minor->dev->dev_type) {
-+	case DRM_DEV_TYPE_INTEGRATED:
-+		return sysfs_emit(buf, "integrated\n");
-+	case DRM_DEV_TYPE_DISCRETE:
-+		return sysfs_emit(buf, "discrete\n");
-+	case DRM_DEV_TYPE_VIRTUAL:
-+		return sysfs_emit(buf, "virtual\n");
-+	default:
-+		return -ENODEV;
-+	}
-+}
-+static DEVICE_ATTR_RO(dev_type);
-+
-+static struct attribute *dev_type_attrs[] = {
-+	&dev_attr_dev_type.attr,
-+	NULL
-+};
-+
-+static umode_t dev_type_visible(struct kobject *kobj, struct attribute *a,
-+				int n)
-+{
-+	struct drm_minor *minor = dev_get_drvdata(kobj_to_dev(kobj));
-+
-+	if (minor->dev->dev_type == DRM_DEV_TYPE_UNKNOWN)
-+		return 0;
-+
-+	return a->mode;
-+}
-+
-+static const struct attribute_group dev_type_attr_group = {
-+	.attrs = dev_type_attrs,
-+	.is_visible = dev_type_visible,
-+};
-+
- static const struct attribute_group *card_dev_groups[] = {
- 	&display_attr_group,
-+	&dev_type_attr_group,
-+	NULL
-+};
-+
-+static const struct attribute_group *accel_dev_groups[] = {
-+	&dev_type_attr_group,
- 	NULL
- };
+ 	intel_vgpu_register(dev_priv);
  
-@@ -563,6 +608,7 @@ struct device *drm_sysfs_minor_alloc(struct drm_minor *minor)
- 	if (minor->type == DRM_MINOR_ACCEL) {
- 		minor_str = "accel%d";
- 		accel_set_device_instance_params(kdev, minor->index);
-+		kdev->groups = accel_dev_groups;
- 	} else {
- 		if (minor->type == DRM_MINOR_RENDER)
- 			minor_str = "renderD%d";
-diff --git a/include/drm/drm_device.h b/include/drm/drm_device.h
-index 75f030d027ee4..8856195807a5d 100644
---- a/include/drm/drm_device.h
-+++ b/include/drm/drm_device.h
-@@ -67,6 +67,23 @@ enum switch_power_state {
- 	DRM_SWITCH_POWER_DYNAMIC_OFF = 3,
- };
- 
-+/**
-+ * enum drm_dev_type - kind of device a &drm_device drives
-+ */
-+enum drm_dev_type {
-+	/** @DRM_DEV_TYPE_UNKNOWN: The driver does not report the device type. */
-+	DRM_DEV_TYPE_UNKNOWN = 0,
-+	/**
-+	 * @DRM_DEV_TYPE_INTEGRATED: An integrated device on the host SoC, for
-+	 * example an APU or SoC GPU/accelerator.
-+	 */
-+	DRM_DEV_TYPE_INTEGRATED,
-+	/** @DRM_DEV_TYPE_DISCRETE: A discrete device separate from the host SoC. */
-+	DRM_DEV_TYPE_DISCRETE,
-+	/** @DRM_DEV_TYPE_VIRTUAL: A virtual or software-emulated device. */
-+	DRM_DEV_TYPE_VIRTUAL,
-+};
++	if (intel_vgpu_active(dev_priv))
++		drm_dev_set_type(&dev_priv->drm, DRM_DEV_TYPE_VIRTUAL);
++	else if (IS_DGFX(dev_priv))
++		drm_dev_set_type(&dev_priv->drm, DRM_DEV_TYPE_DISCRETE);
++	else
++		drm_dev_set_type(&dev_priv->drm, DRM_DEV_TYPE_INTEGRATED);
 +
- /**
-  * struct drm_device - DRM device structure
-  *
-@@ -105,6 +122,17 @@ struct drm_device {
- 	 */
- 	struct device *dma_dev;
- 
-+	/**
-+	 * @dev_type:
-+	 *
-+	 * Whether the device is integrated, discrete, or virtual. Drivers that
-+	 * know should set this via drm_dev_set_type() before calling
-+	 * drm_dev_register(). It is exposed to userspace through the
-+	 * "dev_type" sysfs attribute, which is hidden while this is
-+	 * %DRM_DEV_TYPE_UNKNOWN.
-+	 */
-+	enum drm_dev_type dev_type;
-+
- 	/**
- 	 * @managed:
- 	 *
-@@ -404,4 +432,18 @@ static inline struct device *drm_dev_dma_dev(struct drm_device *dev)
- 	return dev->dev;
- }
- 
-+/**
-+ * drm_dev_set_type - set the device type for a DRM device
-+ * @dev: DRM device
-+ * @type: device type to report
-+ *
-+ * Sets the device type reported through the "dev_type" sysfs attribute.
-+ * Drivers should call this before drm_dev_register().
-+ */
-+static inline void drm_dev_set_type(struct drm_device *dev,
-+				    enum drm_dev_type type)
-+{
-+	dev->dev_type = type;
-+}
-+
- #endif
+ 	/* Reveal our presence to userspace */
+ 	ret = drm_dev_register(&dev_priv->drm, 0);
+ 	if (ret) {
 
 -- 
 2.53.0
