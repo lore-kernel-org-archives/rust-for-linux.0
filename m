@@ -1,92 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797801639;
-	b=gdRCQjFZPNQHSbszCU4HKbTugM1oco1eg/kHNWhWhMayQzq7qMygDjbqh7k3BbmEkd8y
-	 Ee3qCOARQ4KwfxdEaSET8PP79bmxk4C/HnPYOYBFmeGyexwBqhuL8RYCx0bL9BNZsn4TU
-	 cTjWdDsjO6N8VOATvhYG26M1ui+Ja5y1I/zx+8jGVIJYjNOGNFVnHEX4aRPN6n0NpnVSA
-	 xTLFKG8/jsE4QxOX8o2oOxffJYtVFQPI4+X+FZrFV1y+aHgtDI8GhzYa9wGrSZOSI4wBf
-	 swsTse7MpOQMrP/vb8WIySdvTJhteQDiNRimOGmdBo1OCl9gCOK9THsrzLzTcDfNjqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797801639;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797804770;
+	b=eFMoJDUneNVP5PRU5bthRj6Q92hgMzwewWUptS2kOTiKJYepl9A3lINqxWmz24Bulm1n
+	 9WgS6vaazEuxGKkTy/kmuSA+ZjlvN2g4uzua4Xlep95QeQtKySdPTRJvhJe+nfrVUC0MP
+	 K8gpGTarpDoLueJizTLWKQ9j5qFYMhvTezB2osqBV6BDSYxDlhtkgVt7ZioeGJ+Yy4CeR
+	 2ZszrZsD27dmpDIsftVp4lhthyR8oJPQn2ipVanRfLvoqgRwG0SdNOitkkWrNKaCZatQC
+	 QxcptPtjiXs58kAYstnR0qhJFowajHuUQ5IXCvxtn0yA3f0NtfSYjqWxENPPjiuqyUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797804770;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=57sQgiGT/UbQJDRAXTaGbN+WcMr5ZrRgJOR0s5TKbiY=;
-	b=muBB0Dze0saFrmVEPkrxGK/Sm/mB9h/vmwyXtQQDOEoxOtF9Kh8vEpvQ9HN5/kwvQM9A
-	 wrPf2OMdh+pasQ6qxty2Ojveewd/cDS9uXgNbJYP8ABJGSZfkZLasyYyLztD6P7/Ej5lK
-	 U7Lx1lbp9kLro62XRDc1CfHSpcWN8U1btwZxSFGY/eCvSzk/uozLF2MjkGEaPSFUdoxJ9
-	 3fKV/DqU8hOvEbAMdBA9reoJ3OvWRjPQDkP3satfiafDL0ZcmjcuUtQqF1JXG9gc/s0RX
-	 rtpdacbJbVofBfCMLSQNrG3YmeCsu87A5szzU3QUB3hKhbeChVBQRKiqGOQ5OVYQQxg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=4GRpjy+z2K0TTIH2dpc2WLiuxSqTx1PSczUllQGDtyA=;
+	b=gNPsDLtDGi17D9+ba8FHrrJwBygzGslbIU19kMRZn0qVdFd/yuzii17gpEvWwqcO0OCg
+	 s7RS6SMzjgX/tjND6tThYBptGugBYhICCSHOZy61UYRoc3hAnsT2+p4/i8UZIwiB+cca6
+	 PBmz0m6xTybYQKkZI7z8Jjp4Ec/eOQAzqsmoyK0EMyLyIPKUgQcFzXkcegimhvKZ+pE7S
+	 0lTeySxFIfUkZc+pZYg65eqHWw1ZWNxy7CWM/poWUg47tKi3Dhc3msZwks8XniB57xO1T
+	 GO0luGfkopxhb07OreY3u9wjkjZkyL/KNt8mEHRekIBhe3bHOTX5RWZoHwpxlMoD4GQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HK98Noce;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vbkpcoHa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB02606A31A
-	for <rust-for-linux@vger.kernel.org>; Sun, 20 Dec 2026 21:20:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EB02606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3420606A31A
+	for <rust-for-linux@vger.kernel.org>; Sun, 20 Dec 2026 22:12:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3420606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HK98Noce
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so28059445e9.0
-        for <rust-for-linux@vger.kernel.org>; Sun, 20 Dec 2026 13:20:38 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vbkpcoHa
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c3a7a72f4fso2158322e87.1
+        for <rust-for-linux@vger.kernel.org>; Sun, 20 Dec 2026 14:12:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797804768; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hPmhLvDbKuSKpoplYm84bXf4AnPd24n1XxnYwHVm99xfL4PT/whsx9ckqwwoXtaXuc
+         32ErL3hwG4q6xaYt2zTsg9sKvu1IxEPKgKJ9Y8C6zB8gFQDkWRhVK9x1l6qRzwvIvd3G
+         pHMy+A0bMj+c29pWX64raH7dcA51jYZnAgnsiETJfTA6MxRovfyi5lt5M0RT4QsMRL6o
+         BPbEVBLI9Pb+U5J3XchSWijlhMjWdtgs7em5aBI6HYTBmduwXT3OKCS1LlXsLauVGcqH
+         rBIn4EE0OXzU9N8OKcnMJA+o508lWF3SrGvqQRYv7T4b5KMhmlzWWwM45/fbs9bpDbco
+         NUOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=4GRpjy+z2K0TTIH2dpc2WLiuxSqTx1PSczUllQGDtyA=;
+        fh=vRcfjCZnRgGPCn7ozFAksCP7xixr74QBs+45W8O5PYw=;
+        b=jUNAOiRvjBDFDRQ+AbsxYZfiZdBLeEFIs7/qOz66u2kxcc3eddJR6UoGy9MmHrSQNV
+         BNmNs1oxBwD8fekWcokTI7fiZE7Hrjn1QGsvz5II/X0anUyTKbHlfVtV0GDFWRLdJzKx
+         XZDxiSQDUWS/TfhVuwMZhYK8mapKC9zhpGQm+iOMfh0MPdbv6OnZGn75dVNd1g1XThfi
+         NIj/YldSHl6RQ/UO4I0mJirfzR/ppkivABcISLJo9PNQ+6sTU4aQm7bmcyxr4G9sONSr
+         mWICaQsUDnGktl/4B/RhquzJ0JYdppafv+6CW3u+/hAzDDLzVjRNPPJO9jIoUUcv+xFa
+         PXoQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797801637; x=1798406437; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=57sQgiGT/UbQJDRAXTaGbN+WcMr5ZrRgJOR0s5TKbiY=;
-        b=HK98NocesRJtEFNGfAMohaXTmBnvMV2lu2zLLbmTSYs1Ob4YkAYK4vXLUUVA4oYvYE
-         nA+FzzL7t5SMmAz7N8LbDxyWN7QlAgG+d0ZMkAC+oxvl2u2WzeRWJmOHfOjoEU2bJxrY
-         4UNlfFIccocqee6HQelwmpAcG9/fRE8PXG+m56oL3jm+Xb0sU3/jD0xMKgnTheRLeVfr
-         KfnbEXTRfY70431Q+dnCbelKlL6fFrJpveVbG8lIfrogy1wuJjFIcWLW8tI+A1/qKud9
-         lyw85ApFUFkKG0BGeSZfzoOSd0XtDT6XtcsLOUU00sSZrf1s/kkMrHCy4qs0QW3/6Thl
-         mUDQ==
+        d=gmail.com; s=20260707; t=1797804768; x=1798409568; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4GRpjy+z2K0TTIH2dpc2WLiuxSqTx1PSczUllQGDtyA=;
+        b=vbkpcoHaLrkVD9VEsuq5AA1tl/RLfxtDCK94lESVDhG4isJ9AXwZKfR7rtWLGwJvPJ
+         BzrJQVoomAJk2NK7k1jm+Uupol4okbFemUNXo97l0VdjMB/qY9lao68YIl7eGzEPFOhV
+         hntC3yGIDnc+qgcQr0KI3GbVHsMtDSIGXj5K2nZiSbBGk1pqRSVW3vi86uN8ajmtJJJM
+         uBFpS0qbmKjDZNXoPWdNmpo5YnooI6tx9uHQ1aU6364kqGlI9otze20plJV2QBfbx1au
+         yUrrawbnN5oyasj+t5ESOfbvcWCU31pRM0b0Ng2AlzyfZ/ifQqEbYv75q+1JsYfNOhO6
+         34KQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797801637; x=1798406437;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=57sQgiGT/UbQJDRAXTaGbN+WcMr5ZrRgJOR0s5TKbiY=;
-        b=m4J7AFEf+/FJjZo/k9H9rx3s4U3h1w2iunzl4Ez4W+DIfqKT/M0SnwgL/js555nygo
-         aW9ZhfGguzKRwa1YjqZz8QQO531LuK0RKu9UR6UQ+ulznMviG4+eNR8vSwp2FkRzlmXR
-         jC3ZD9FrgdNK0vG8N/X18F13RlSzn4qAxyagxjaLGaoo8lAqqYOtyLeTxLrrZqtB1zY2
-         fMvuheQucHcqtJ1AeBnXWqJUjGEymSB2uNqltYrQbkwJjz/dVPaz0WsC1SjT9F7Fz4zz
-         UBrCP5fWLaUgdiJv5Hw5rk4kZHZ4ITPYJ54s6zJNL7GnPoGuY6ILOfTiCcdxcYnTXhuw
-         a1Jg==
-X-Gm-Message-State: AB4q+uFu23Zmbk4ZbnrhtBLfVm7yrbXrJ55b6nWOVM7tEVf0lvQKNA/s
-	w/upmdDGQiFGr7Yj0I8UTxyAMQ373xzfICymg//7nrRobjm5DQBwz0kk
-X-Gm-Gg: AZFdTZe1bS4ALZnetaHyB7nxRFccCbzuzlNoypouTod9RQneLyKVSdmfvtkSGcldmrp
-	A0uBrPCvsSkdrOjQP0IrEaS355PB8zSAqo4JzyufG71yKuq8YTw1UjMGc6el8aba10K3V0O/DsX
-	V4DNFuFgZJMOritvb6bdt+zGJW0s+XlHN8TLJDyYADu7VDV/hRdU35KKIf0SBcImtAhTuTM9NTK
-	g5lIFqdhkmrtlU4WdILqDCg+rimI/GF4mLTvNvEvqKxLdNTWmON7zJJuMY9IB9mop7mynpuwOKB
-	9x9a+4tHGudNaGjhLZW6C+WAoqwaSUwunzgwRhKtrYc5G7PNWV9kpgRCCuKsfAPt2BuIt9qqkP9
-	gUIpI+ouNQpi9owb/XGcLSr2dYq7OBNSalFsHmqsFweKhIhWJ1qDvSqtyrwzi1nECufh5VZderl
-	5L5vRbfkxBneeEUlP3izQi/XXF48C2FJ9n4b7YrmXUKjH8VDKWciuQfScS8TodLit/R7DN4SX4s
-	xN3cZBGb/rpo+JewJ0ctB1DulwkgP+mVKbk9B8fkhhO127h4HsdZWXn+Xh4w2Xe4K67IkwrF/Yz
-	ORP9meYKZwoWFuD9oboo5oYzvYcri8fTHmvcc3aIh9RpgtQOe58snlZBTB+PZZjb9uA+087x/Q=
-	=
-X-Received: by 2002:a05:600c:83c8:b0:4bc:2d6b:66d2 with SMTP id 5b1f17b1804b1-4bdb28a92d4mr86481405e9.11.1797801636907;
-        Sun, 20 Dec 2026 13:20:36 -0800 (PST)
-Received: from DESKTOP-OL07BOP.localdomain ([87.116.177.70])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0354sm12393143f8f.41.2026.12.20.13.20.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 13:20:35 -0800 (PST)
-From: Hristos Nenkov <nenkov2004@gmail.com>
-To: dakr@kernel.org,
-	xinmengs@nvidia.com,
-	alex@shazbot.org,
-	ojeda@kernel.org
-Cc: rust-for-linux@vger.kernel.org,
-	kvm@vger.kernel.org
-Subject: [PATCH] rust: vfio: test PCI position updates across a failed user copy
-Date: Sun, 20 Dec 2026 22:20:17 +0100
-Message-ID: <20261220212017.367513-1-nenkov2004@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1797804768; x=1798409568;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4GRpjy+z2K0TTIH2dpc2WLiuxSqTx1PSczUllQGDtyA=;
+        b=OCY8r0n/SmMHgjsnH3EldfVWiz6SxFPBZqzS9ScRDISmYPfltf8B9ZaDK2s9vxUzSA
+         TvgQ82VtHLrTX9Q/0vTeO3gH7wjFfpS1T91ciyJ3gy+toi1MjDeI01u2nWVt0Gy58KO3
+         EMhjacOYQ/RQX2KmheMDruGdu2vdfdFI3ZJ1YDTpK+W+RpBbz7DaBW7kbzy4B6BF2Tg1
+         n84iYE3+kus05h7+IIJyv2Z7zHG7KiBMAAliRJAZgfIf8P6Y74QUfgBtrHZbhYykq7OU
+         3uyXEo7LNq9G8w0rAIL0+V1nbAxS/m1IvwMCm/4soEQTgmBWYQ6NY/1ZtEM79ZNCt0AO
+         Km8A==
+X-Gm-Message-State: AB4q+uFhHhyf8WKhzOotGAzM4WiCE8Ulrr3mAV02muXqGEgZeXUF8jeo
+	W0s/0+1rZSyqWqeugcPVI75D70FOPZK/3uFDMDIs8fOnLD57j85R2kWg1Qm+ydu2auBeqQlY/I4
+	RiMu96i7I/hz9p/HBnGBToNuvBF2JnpWWqonCvK0=
+X-Gm-Gg: AZFdTZftsLxrg7rfGRFeS8hGGyeOkPzULgTHaImVHHIQeeV+6JnCs/n4KOVhbSVUPjI
+	cJ3khxviYQecNQo3/REDlbvyGegL7u6RpuL8MqtqUhgnzluKZDUACCxADO5b1INknuVBHnXWV0G
+	exa9jrz8QkD7zZwvTrh+9/obWCO/WDBtYyrYQwjR7GW78hz6vjHkLkRsg1yChR529gw2PsSddjJ
+	eTpAjYQS7s3HklB+8YekIY9PDCuVMfCTd8wFdVqj0fDMB9B+4NzSn4FlT7J/0wdH6F0JL1Bw1uw
+	fSkmZUYHQ2je2v7rBgSpDQ6jvddlkO+mtw2GFM17tn0dXOAPDFlekCTmM09GUa0DRp2V5PsFqAA
+	JoJ9NifZMvkFFAvDjLORkbKDBdhEml8wkoH3M1pvvwxRP9fD6ztE2phT/IZPYrU9YYEG0ZKjP63
+	iv7Iei53UYekrXSzc=
+X-Received: by 2002:a05:6512:3f0a:b0:5c5:76e1:f647 with SMTP id
+ 2adb3069b0e04-5c580a23d45mr1016797e87.25.1797804767672; Sun, 20 Dec 2026
+ 14:12:47 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -96,103 +100,71 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Date: Sun, 20 Dec 2026 17:12:35 -0500
+X-Gm-Features: Aa3M54qpbkjYfRJY08FMcd2ubglf677dcX6QgLGwjTy18-Iwiq_qE44uaIFQ8m0
+Message-ID: <CAESH5oed=UhJv2kgP1O9aKjb4A10=CCRDzEsiOqJf3WD+SXHeQ@mail.gmail.com>
+Subject: [BUG] rust: list: unsizing can violate ListArc uniqueness
+To: Miguel Ojeda <ojeda@kernel.org>, Alice Ryhl <aliceryhl@google.com>
+Cc: rust-for-linux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-A variant driver can finish a device read before copying data back to
-userspace. The temporary file position must be discarded on a copy
-fault. Otherwise a retry starts at the wrong byte.
+Hi,
 
-Exercise Position::with_temporary() by advancing the candidate offset,
-returning EFAULT and retrying the operation. Check the error, the
-successful byte count and the caller's position on both paths.
+The impl_list_arc_safe! macro allows types related through unsized
+coercions to use different tracking strategies for the same ListArc ID.
 
-Also check the last byte of one region and the first byte of the next.
-Both tests use an ordinary file position and need no VFIO hardware.
+When an untracked ListArc is coerced to a type using the tracked_by
+strategy, the tracker remains unaware of the existing ListArc.
+Consequently, ListArc::try_from_arc() can create a second ListArc
+for the same allocation and ID, violating its uniqueness invariant.
 
-Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
----
-Test sources: linux-next next-20261218 (1c7085b7b1c1)
-KUnit on x86_64 QEMU, rust_kernel_vfio_pci, 2 passed, 0 skipped.
-position_region_boundary and position_retry_after_copy_fault.
+On v7.4-rc7 (0c2bc7e77f8a), I reproduced a KASAN slab-use-after-free
+through safe Rust using the following:
 
-OpenAI Codex assisted with source review, drafting the regression
-test, commit message and local validation scripts. The request was
-to identify missing coverage and check for prior submissions.
+    trait Foo: Send + Sync {}
 
-Checked rustfmt on vfio/pci.rs and built rust/kernel.o with CLIPPY=1.
+    impl Foo for () {}
 
-diff --git a/rust/kernel/Kconfig.test b/rust/kernel/Kconfig.test
-index a5ca43c08c40ab9bba04cb98d79a36b61105fe64..790b8ec93c551714609dce83f716946f00c017eb 100644
---- a/rust/kernel/Kconfig.test
-+++ b/rust/kernel/Kconfig.test
-@@ -115,6 +115,18 @@ config RUST_BUG_KUNIT_TEST
- 
- 	  If unsure, say N.
- 
-+config RUST_VFIO_PCI_KUNIT_TEST
-+	bool "KUnit tests for the Rust VFIO PCI API" if !KUNIT_ALL_TESTS
-+	depends on RUST_VFIO_PCI_ABSTRACTIONS
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Test region decoding at the boundary between two VFIO PCI
-+	  regions. Check that the file position is preserved when an
-+	  operation fails and advances once on a successful retry.
-+	  These tests do not require a physical PCI device.
-+
-+	  If unsure, say N.
-+
- config RUST_TIME_KUNIT_TEST
- 	bool "KUnit tests for the Rust time API" if !KUNIT_ALL_TESTS
- 	default KUNIT_ALL_TESTS
-diff --git a/rust/kernel/vfio/pci.rs b/rust/kernel/vfio/pci.rs
-index af9f6a3d48d8bb0f0549d4b349d30819e3638cc0..d2c89c86bb69a7692bb73682cb43e54fcebc39e5 100644
---- a/rust/kernel/vfio/pci.rs
-+++ b/rust/kernel/vfio/pci.rs
-@@ -888,3 +888,47 @@ impl<T: Operations> PinnedDrop for Registration<'_, T> {
-         };
-     }
- }
-+
-+#[cfg(CONFIG_RUST_VFIO_PCI_KUNIT_TEST)]
-+#[macros::kunit_tests(rust_kernel_vfio_pci)]
-+mod tests {
-+    use super::*;
-+
-+    const REGION_SIZE: i64 = 1 << bindings::VFIO_PCI_OFFSET_SHIFT;
-+
-+    #[test]
-+    fn position_region_boundary() {
-+        let mut raw = 2 * REGION_SIZE - 1;
-+        let pos = Position { raw: &mut raw };
-+
-+        assert_eq!(pos.region_index(), 1);
-+        assert_eq!(pos.region_offset(), REGION_SIZE as u64 - 1);
-+
-+        *pos.raw += 1;
-+        assert_eq!(pos.region_index(), 2);
-+        assert_eq!(pos.region_offset(), 0);
-+    }
-+
-+    #[test]
-+    fn position_retry_after_copy_fault() {
-+        let start = REGION_SIZE + 7;
-+        let mut raw = start;
-+        let mut pos = Position { raw: &mut raw };
-+
-+        // The device read advanced the temporary position, but the user copy failed.
-+        let failed: Result<usize> = pos.with_temporary(|next| {
-+            *next.raw += 4;
-+            Err(EFAULT)
-+        });
-+        assert_eq!(failed, Err(EFAULT));
-+        assert_eq!(*pos.raw, start);
-+
-+        // A successful retry must account for the bytes exactly once.
-+        let retry = pos.with_temporary(|next| {
-+            *next.raw += 4;
-+            Ok(4usize)
-+        });
-+        assert_eq!(retry, Ok(4));
-+        assert_eq!(*pos.raw, start + 4);
-+    }
-+}
+    #[pin_data]
+    struct Item<T: ?Sized> {
+        #[pin]
+        tracker: AtomicTracker,
+        data: ListArcField<Option<KBox<u64>>>,
+        value: T,
+    }
+
+    impl_list_arc_safe! {
+        impl ListArcSafe<0> for Item<()> {
+            untracked;
+        }
+
+        impl ListArcSafe<0> for Item<dyn Foo> {
+            tracked_by tracker: AtomicTracker;
+        }
+    }
+
+    impl Item<dyn Foo> {
+        define_list_arc_field_getter! {
+            fn data(&self<0>) -> &Option<KBox<u64>> { data }
+            fn data_mut(&mut self<0>) -> &mut Option<KBox<u64>> { data }
+        }
+    }
+
+After creating a ListArc<Item<()>> with the tracker initialized
+using AtomicTracker::new(), the following sequence triggers the
+use-after-free:
+
+    let arc: Arc<Item<dyn Foo>> = first.clone_arc();
+    let first: ListArc<Item<dyn Foo>> = first;
+    let mut second = ListArc::try_from_arc(arc).map_err(|_| EINVAL)?;
+
+    let reference = first.data().as_deref().ok_or(EINVAL)?;
+    drop(second.data_mut().take());
+    pr_info!("Value: {}\n", *reference);
+
+I wanted to report this finding, although I have not yet identified
+an appropriate fix.
+
+Best,
+Georgios
