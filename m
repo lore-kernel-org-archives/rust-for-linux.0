@@ -1,104 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797791030;
-	b=JFya4yLxBXDRgBrCCgpn3qfEsnYt/Zwk9YmJqcmn/7KVmjafBiGjsIRSupFKL3lfskzm
-	 wb7/QB/W/cXzXc0fKNSeXQzYpiM1P5iR/og5kmP3w09WHDWWIDRhhpJ3E4cR8bF/8KWWo
-	 ZfG5fJUfYCqJ6gQvJR+01HlM7hRPHptGm6bj5GsqH+2iQ/AFcWhBifahATbcosXI4L06P
-	 s5axr6dCBtgZOIp+bqczdhb4gqh/D2pFRPgIp86nDCLDSypUY8Z1NnkU2W7Zv+/T6wNRw
-	 RGABnwIwY+bXDS7/KuVOOjbqwpANzeyEMdfpIKYwcZhYOVgzyEfj33aaMIXpxxH0x3w==
+	t=1797801639;
+	b=gdRCQjFZPNQHSbszCU4HKbTugM1oco1eg/kHNWhWhMayQzq7qMygDjbqh7k3BbmEkd8y
+	 Ee3qCOARQ4KwfxdEaSET8PP79bmxk4C/HnPYOYBFmeGyexwBqhuL8RYCx0bL9BNZsn4TU
+	 cTjWdDsjO6N8VOATvhYG26M1ui+Ja5y1I/zx+8jGVIJYjNOGNFVnHEX4aRPN6n0NpnVSA
+	 xTLFKG8/jsE4QxOX8o2oOxffJYtVFQPI4+X+FZrFV1y+aHgtDI8GhzYa9wGrSZOSI4wBf
+	 swsTse7MpOQMrP/vb8WIySdvTJhteQDiNRimOGmdBo1OCl9gCOK9THsrzLzTcDfNjqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797791030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797801639;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0waGsnSrP0IDJNmEz53YRY5NcuY6Nlq9p2ikDlfUTIs=;
-	b=XfY8vZAjWeRUUYZD5xJNlrEPKGKpqttEb5fa48AFoYAHrUAXnA8ckEx8MKIJbrxBjxLL
-	 fiLmZByNDAtUVZWI3lwyAobs4Ir8UegqDHbFMEOny7Dx35BfQroqteRFywGqdldtuAdV1
-	 NzEUdH3vunliPVQzgonSXNEPJ/TqdPyATAHU0gG10mRhnWmfDbt3ClV0SlU5mS/pDQBxx
-	 qHjikYMs5D82QBnikpfth1xIJwgxphEm0Wk3T/+0uach5YddwLmGR9hoh7jw4gVbnSmX5
-	 AcE0mJ/EqoBrAJAU2zSNSMUoj2HId27XZt8oGwuYMzoVGFI75KNdxDRM/pXfIrs2IjA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=57sQgiGT/UbQJDRAXTaGbN+WcMr5ZrRgJOR0s5TKbiY=;
+	b=muBB0Dze0saFrmVEPkrxGK/Sm/mB9h/vmwyXtQQDOEoxOtF9Kh8vEpvQ9HN5/kwvQM9A
+	 wrPf2OMdh+pasQ6qxty2Ojveewd/cDS9uXgNbJYP8ABJGSZfkZLasyYyLztD6P7/Ej5lK
+	 U7Lx1lbp9kLro62XRDc1CfHSpcWN8U1btwZxSFGY/eCvSzk/uozLF2MjkGEaPSFUdoxJ9
+	 3fKV/DqU8hOvEbAMdBA9reoJ3OvWRjPQDkP3satfiafDL0ZcmjcuUtQqF1JXG9gc/s0RX
+	 rtpdacbJbVofBfCMLSQNrG3YmeCsu87A5szzU3QUB3hKhbeChVBQRKiqGOQ5OVYQQxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GqRZK3Cv;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HK98Noce;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0006606A333
-	for <rust-for-linux@vger.kernel.org>; Sun, 20 Dec 2026 18:23:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0006606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB02606A31A
+	for <rust-for-linux@vger.kernel.org>; Sun, 20 Dec 2026 21:20:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EB02606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GqRZK3Cv
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ecbcb9b17fso2110984f8f.0
-        for <rust-for-linux@vger.kernel.org>; Sun, 20 Dec 2026 10:23:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HK98Noce
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so28059445e9.0
+        for <rust-for-linux@vger.kernel.org>; Sun, 20 Dec 2026 13:20:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797791028; x=1798395828; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797801637; x=1798406437; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0waGsnSrP0IDJNmEz53YRY5NcuY6Nlq9p2ikDlfUTIs=;
-        b=GqRZK3CvMCgv7EhtAEF4yYhrkMLJ0o1/WNPk4vXgCgx7j1Cjt+zt7zXaOzfx0rXdYq
-         +RwfNNMSKv2liY+WesHKOMbpSh+3FaaruKS0eGHYj/1M+ifM27+BLbUcpdFr0v23pXlm
-         EyMOIB8Wq8CFfvTNdgGOcdoXH08gwV3/MAVO3XWRUxOtuEPLzzTy9LY3nC5KJFGypB08
-         IHTWBfLf+q9CXJU217laY39OqHYmGrrxcUb13ApiB6bABs3CnYivQSTlo6rGyPQs3zv4
-         ZKekc3V1v/P46/wZbHemZAFA2f75DUASTR9KT2AOGb+dAK9TmmMR3APtOmv5bq5zTxPo
-         pQtQ==
+        bh=57sQgiGT/UbQJDRAXTaGbN+WcMr5ZrRgJOR0s5TKbiY=;
+        b=HK98NocesRJtEFNGfAMohaXTmBnvMV2lu2zLLbmTSYs1Ob4YkAYK4vXLUUVA4oYvYE
+         nA+FzzL7t5SMmAz7N8LbDxyWN7QlAgG+d0ZMkAC+oxvl2u2WzeRWJmOHfOjoEU2bJxrY
+         4UNlfFIccocqee6HQelwmpAcG9/fRE8PXG+m56oL3jm+Xb0sU3/jD0xMKgnTheRLeVfr
+         KfnbEXTRfY70431Q+dnCbelKlL6fFrJpveVbG8lIfrogy1wuJjFIcWLW8tI+A1/qKud9
+         lyw85ApFUFkKG0BGeSZfzoOSd0XtDT6XtcsLOUU00sSZrf1s/kkMrHCy4qs0QW3/6Thl
+         mUDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797791028; x=1798395828;
+        d=1e100.net; s=20260707; t=1797801637; x=1798406437;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0waGsnSrP0IDJNmEz53YRY5NcuY6Nlq9p2ikDlfUTIs=;
-        b=d3dEscJswRa1Bgj8+al+FJMWwIBhW2bWqHm/DgmNzyucBY7/wBGpvAYJHW38TrVeOf
-         QZF3v/s9nIhaZgT4oR2RKg2Km+HxziO1bkMOCMqIMbyi4NNV5GgTtGMfYKBJ6cvL+D19
-         N6517ug/KHUeEtPQlSDORCXZUeVXyLVTdWIOSSzcl3VjyhCG8+S+N8hEyMMMX/gwOR2A
-         S6fy4wPFsg3Kivkf1K25kEhCUCQF/mM5FcSI7PJALAScjinu7VvrIlAMsxPwHETEeDi8
-         x/FgoQeBf87cr/D1rQSPXmffLuyuXobYehZUeOYUEtHu8bAcvUwP56eoHHqGc7Srln0j
-         5+BA==
-X-Forwarded-Encrypted: i=1; AL+hErFwVWoVYB1McikZEzORpQBcRIV54PeBIlvPsCn4SPBce5NVDqzEG09dbMZfoSacqDllyV6pEY4KGO1IaFb4CQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5lzDIU0pFCQQvDM2JXrQvSNLa4sh4Am43q6ApaCq6irQlDRe9
-	ueZEX22Zz14x4M17NpvJz+Ge/j0nQUIvSAAjG5RpcpWtxr3BNa0On7rBfc/eamN0
-X-Gm-Gg: AZFdTZcKTyQsAMmUIxsT/3gaMR/0VZENeCnTrUAtla0LVa4PadkvkaOm5Qd3pxjbwLI
-	EbWehIEPItRmhKwPnklYOkNQgIH3hj8Rqv/zxWcHYTcmX2qDYRGYEpi+obimWEx/zhrrauq+4Fg
-	1fQc25EmXKRQiFXQWUigNU2u5cA66T+LJuQkNeu2+gfVYhWY1yUSTyM+HF1qJqmRCXKBfyToz2x
-	L2/ztz+dFC/pEy4s40xZUZ7DxI7/QiYDsHektWrobXGmoWCOjRMmSmfjRQ0od8GQG8ymtn3dHGM
-	CfgFP+7JQ3u8AMdT+BW+RV4Hth5J3TrWfvKBukUCu31eK+WJUoiFsc2P2/0lDm9YXTvHsSSOJxV
-	BmwpfB5NCy43RxH16BvpJCd0MjhpM2nR+ZjpqVOPJZJAkM/uW80jzmmWwIM9JbKUpF75IxEbC1r
-	0NeYK8mA9qeIGeIZ97hhzlr6gBF0OOJOEUvVPYUszVnH5/bLG7sLbIyKOZXtRjHr20W9G/jOEE2
-	qZX9OzITtOjuX8ev3JRtgVgTUhe5PbSjRi6xOArs3M3jPJqdBqLCGyaXvXuYmaviw0ErHyNus8w
-	PFKGXBEEqIoEOzJ9Sj7mqTczW7sKv9i3L38IeCAH94+vLUXCqCAj4zhCLG8gi+TkdQ==
-X-Received: by 2002:a05:6000:2307:b0:493:d5f0:4e68 with SMTP id ffacd0b85a97d-4eee41593aemr7789683f8f.36.1797791027847;
-        Sun, 20 Dec 2026 10:23:47 -0800 (PST)
-Received: from DESKTOP-7KDDCQ4 ([46.2.218.70])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19de66esm11398835f8f.39.2026.12.20.10.23.45
+        bh=57sQgiGT/UbQJDRAXTaGbN+WcMr5ZrRgJOR0s5TKbiY=;
+        b=m4J7AFEf+/FJjZo/k9H9rx3s4U3h1w2iunzl4Ez4W+DIfqKT/M0SnwgL/js555nygo
+         aW9ZhfGguzKRwa1YjqZz8QQO531LuK0RKu9UR6UQ+ulznMviG4+eNR8vSwp2FkRzlmXR
+         jC3ZD9FrgdNK0vG8N/X18F13RlSzn4qAxyagxjaLGaoo8lAqqYOtyLeTxLrrZqtB1zY2
+         fMvuheQucHcqtJ1AeBnXWqJUjGEymSB2uNqltYrQbkwJjz/dVPaz0WsC1SjT9F7Fz4zz
+         UBrCP5fWLaUgdiJv5Hw5rk4kZHZ4ITPYJ54s6zJNL7GnPoGuY6ILOfTiCcdxcYnTXhuw
+         a1Jg==
+X-Gm-Message-State: AB4q+uFu23Zmbk4ZbnrhtBLfVm7yrbXrJ55b6nWOVM7tEVf0lvQKNA/s
+	w/upmdDGQiFGr7Yj0I8UTxyAMQ373xzfICymg//7nrRobjm5DQBwz0kk
+X-Gm-Gg: AZFdTZe1bS4ALZnetaHyB7nxRFccCbzuzlNoypouTod9RQneLyKVSdmfvtkSGcldmrp
+	A0uBrPCvsSkdrOjQP0IrEaS355PB8zSAqo4JzyufG71yKuq8YTw1UjMGc6el8aba10K3V0O/DsX
+	V4DNFuFgZJMOritvb6bdt+zGJW0s+XlHN8TLJDyYADu7VDV/hRdU35KKIf0SBcImtAhTuTM9NTK
+	g5lIFqdhkmrtlU4WdILqDCg+rimI/GF4mLTvNvEvqKxLdNTWmON7zJJuMY9IB9mop7mynpuwOKB
+	9x9a+4tHGudNaGjhLZW6C+WAoqwaSUwunzgwRhKtrYc5G7PNWV9kpgRCCuKsfAPt2BuIt9qqkP9
+	gUIpI+ouNQpi9owb/XGcLSr2dYq7OBNSalFsHmqsFweKhIhWJ1qDvSqtyrwzi1nECufh5VZderl
+	5L5vRbfkxBneeEUlP3izQi/XXF48C2FJ9n4b7YrmXUKjH8VDKWciuQfScS8TodLit/R7DN4SX4s
+	xN3cZBGb/rpo+JewJ0ctB1DulwkgP+mVKbk9B8fkhhO127h4HsdZWXn+Xh4w2Xe4K67IkwrF/Yz
+	ORP9meYKZwoWFuD9oboo5oYzvYcri8fTHmvcc3aIh9RpgtQOe58snlZBTB+PZZjb9uA+087x/Q=
+	=
+X-Received: by 2002:a05:600c:83c8:b0:4bc:2d6b:66d2 with SMTP id 5b1f17b1804b1-4bdb28a92d4mr86481405e9.11.1797801636907;
+        Sun, 20 Dec 2026 13:20:36 -0800 (PST)
+Received: from DESKTOP-OL07BOP.localdomain ([87.116.177.70])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0354sm12393143f8f.41.2026.12.20.13.20.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 10:23:46 -0800 (PST)
-From: Kerem KIRMACI <kerem300yt@gmail.com>
-To: Igor Korotin <igor.korotin@linux.dev>,
-	Miguel Ojeda <ojeda@kernel.org>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Shuai Liu <847807867@qq.com>,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] rust: i2c: mark trivial I2cClient and Registration wrappers as inline
-Date: Sun, 20 Dec 2026 21:23:43 +0300
-Message-ID: <20261220182343.1932-1-kerem300yt@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.1
+        Sun, 20 Dec 2026 13:20:35 -0800 (PST)
+From: Hristos Nenkov <nenkov2004@gmail.com>
+To: dakr@kernel.org,
+	xinmengs@nvidia.com,
+	alex@shazbot.org,
+	ojeda@kernel.org
+Cc: rust-for-linux@vger.kernel.org,
+	kvm@vger.kernel.org
+Subject: [PATCH] rust: vfio: test PCI position updates across a failed user copy
+Date: Sun, 20 Dec 2026 22:20:17 +0100
+Message-ID: <20261220212017.367513-1-nenkov2004@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -110,72 +98,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When building the kernel with CONFIG_RUST=y using the kernel.org
-llvm-23.1.7-rust-1.100.1-x86_64 toolchain on x86_64, the following
-trivial wrapper symbols in rust/kernel/i2c.rs are emitted in
-rust/kernel.o:
+A variant driver can finish a device read before copying data back to
+userspace. The temporary file position must be discarded on a copy
+fault. Otherwise a retry starts at the wrong byte.
 
-  - <I2cClient as AlwaysRefCounted>::inc_ref
-  - <I2cClient as AlwaysRefCounted>::dec_ref
-  - <Registration as Drop>::drop
+Exercise Position::with_temporary() by advancing the candidate offset,
+returning EFAULT and retrying the operation. Check the error, the
+successful byte count and the caller's position on both paths.
 
-These methods are thin wrappers around C functions (get_device,
-put_device, i2c_unregister_device), while the corresponding I2cAdapter
-AlwaysRefCounted methods in the same file are already marked as
-`#[inline]`.
+Also check the last byte of one region and the first byte of the next.
+Both tests use an ordinary file position and need no VFIO hardware.
 
-Mark them as `#[inline]` so callers invoke the underlying C functions
-directly without going through Rust wrapper trampolines.
-
-After applying this patch, none of the three wrapper symbols above are
-emitted in rust/kernel.o.
-
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://github.com/Rust-for-Linux/linux/issues/1145
-Reviewed-by: Shuai Liu <847807867@qq.com>
-Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
+Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
 ---
-Changes in v2:
-- Drop #[inline] on <I2cClient as AsRef<device::Device>>::as_ref since
-  it is generic over Ctx and already available via rmeta without
-  emitting a standalone symbol, as pointed out by Shuai Liu.
-- Add Reviewed-by from Shuai Liu.
-v1: https://lore.kernel.org/all/20261217081954.312274-1-kerem300yt@gmail.com/
+Test sources: linux-next next-20261218 (1c7085b7b1c1)
+KUnit on x86_64 QEMU, rust_kernel_vfio_pci, 2 passed, 0 skipped.
+position_region_boundary and position_retry_after_copy_fault.
 
-Tested on rust-next (2938a4ce7) with llvm-23.1.7-rust-1.100.1-x86_64:
-- rustfmt --check rust/kernel/i2c.rs: clean
-- make LLVM=1 CLIPPY=1 rust/kernel.o rust/doctests_kernel_generated.o: clean
-- nm --defined-only --demangle=rust rust/kernel.o: all 3 wrapper symbols removed
+OpenAI Codex assisted with source review, drafting the regression
+test, commit message and local validation scripts. The request was
+to identify missing coverage and check for prior submissions.
 
- rust/kernel/i2c.rs | 3 +++
- 1 file changed, 3 insertions(+)
+Checked rustfmt on vfio/pci.rs and built rust/kernel.o with CLIPPY=1.
 
-diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
-index b4ff25c83..8889812bd 100644
---- a/rust/kernel/i2c.rs
-+++ b/rust/kernel/i2c.rs
-@@ -493,11 +493,13 @@ unsafe impl<Ctx: device::DeviceContext> device::AsBusDevice<Ctx> for I2cClient<C
+diff --git a/rust/kernel/Kconfig.test b/rust/kernel/Kconfig.test
+index a5ca43c08c40ab9bba04cb98d79a36b61105fe64..790b8ec93c551714609dce83f716946f00c017eb 100644
+--- a/rust/kernel/Kconfig.test
++++ b/rust/kernel/Kconfig.test
+@@ -115,6 +115,18 @@ config RUST_BUG_KUNIT_TEST
  
- // SAFETY: Instances of `I2cClient` are always reference-counted.
- unsafe impl AlwaysRefCounted for I2cClient {
-+    #[inline]
-     fn inc_ref(&self) {
-         // SAFETY: The existence of a shared reference guarantees that the refcount is non-zero.
-         unsafe { bindings::get_device(self.as_ref().as_raw()) };
+ 	  If unsure, say N.
+ 
++config RUST_VFIO_PCI_KUNIT_TEST
++	bool "KUnit tests for the Rust VFIO PCI API" if !KUNIT_ALL_TESTS
++	depends on RUST_VFIO_PCI_ABSTRACTIONS
++	default KUNIT_ALL_TESTS
++	help
++	  Test region decoding at the boundary between two VFIO PCI
++	  regions. Check that the file position is preserved when an
++	  operation fails and advances once on a successful retry.
++	  These tests do not require a physical PCI device.
++
++	  If unsure, say N.
++
+ config RUST_TIME_KUNIT_TEST
+ 	bool "KUnit tests for the Rust time API" if !KUNIT_ALL_TESTS
+ 	default KUNIT_ALL_TESTS
+diff --git a/rust/kernel/vfio/pci.rs b/rust/kernel/vfio/pci.rs
+index af9f6a3d48d8bb0f0549d4b349d30819e3638cc0..d2c89c86bb69a7692bb73682cb43e54fcebc39e5 100644
+--- a/rust/kernel/vfio/pci.rs
++++ b/rust/kernel/vfio/pci.rs
+@@ -888,3 +888,47 @@ impl<T: Operations> PinnedDrop for Registration<'_, T> {
+         };
      }
- 
-+    #[inline]
-     unsafe fn dec_ref(obj: NonNull<Self>) {
-         // SAFETY: The safety requirements guarantee that the refcount is non-zero.
-         unsafe { bindings::put_device(&raw mut (*obj.as_ref().as_raw()).dev) }
-@@ -560,6 +562,7 @@ fn try_new(i2c_adapter: &I2cAdapter, i2c_board_info: &I2cBoardInfo) -> Result<Se
  }
- 
- impl Drop for Registration {
-+    #[inline]
-     fn drop(&mut self) {
-         // SAFETY: `Drop` is only called for a valid `Registration`, which by invariant
-         // always contains a non-null pointer to an `i2c_client`.
--- 
-2.53.0.windows.1
-
++
++#[cfg(CONFIG_RUST_VFIO_PCI_KUNIT_TEST)]
++#[macros::kunit_tests(rust_kernel_vfio_pci)]
++mod tests {
++    use super::*;
++
++    const REGION_SIZE: i64 = 1 << bindings::VFIO_PCI_OFFSET_SHIFT;
++
++    #[test]
++    fn position_region_boundary() {
++        let mut raw = 2 * REGION_SIZE - 1;
++        let pos = Position { raw: &mut raw };
++
++        assert_eq!(pos.region_index(), 1);
++        assert_eq!(pos.region_offset(), REGION_SIZE as u64 - 1);
++
++        *pos.raw += 1;
++        assert_eq!(pos.region_index(), 2);
++        assert_eq!(pos.region_offset(), 0);
++    }
++
++    #[test]
++    fn position_retry_after_copy_fault() {
++        let start = REGION_SIZE + 7;
++        let mut raw = start;
++        let mut pos = Position { raw: &mut raw };
++
++        // The device read advanced the temporary position, but the user copy failed.
++        let failed: Result<usize> = pos.with_temporary(|next| {
++            *next.raw += 4;
++            Err(EFAULT)
++        });
++        assert_eq!(failed, Err(EFAULT));
++        assert_eq!(*pos.raw, start);
++
++        // A successful retry must account for the bytes exactly once.
++        let retry = pos.with_temporary(|next| {
++            *next.raw += 4;
++            Ok(4usize)
++        });
++        assert_eq!(retry, Ok(4));
++        assert_eq!(*pos.raw, start + 4);
++    }
++}
