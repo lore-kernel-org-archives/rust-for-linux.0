@@ -1,62 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873214;
-	b=1MOHYUfg4FzNzl+dzjQbVIXduRmAUZu9KaqTFQyydwDo4yvldBY4R1mDMaUox3AAhl1Z
-	 mpcmr5fiRZ48qiQ0CbushhE1OgAERFngRaMsvPQG4SJ5tmbKcMNG+buYI2smerH6UmZYJ
-	 E6nFqiCbNjZnaydu390JsSZgrYpkE5T/ODHBbm+VmC3CMBo+ypJ+zRfYAlDf5wjrYcSOI
-	 eMsu3yFst2Ls5Af8qzXyTqhG+5NIN44N9YpRC4CY+/rg7klCVF4IWgvtYAp38jGl3flVb
-	 F8cIcJJffUYhYMrMX4Neoibz8HOU67ndD2OXm24Zgrk30mwaF75o7+6ctMsXDj9JVkw==
+	t=1797873846;
+	b=S7nzBkCgRA5pIM7b62BrurmsLpcUUKBTGLApQxnlM1rEePQrUNZ/ToTQLMuniieemNsA
+	 S6qcsiMPW6qCGH1/PpCsGV6QOm33BEf8kYo2hquAgxtq+ii5kqBv+zfN2ulwXKoXTepzj
+	 +8jq0Ep1bxICdSGfh1lDgb1HVSyMRI6MenhoJni0PFqhPrS/creJII3u7L1BNuf/gEeGI
+	 4N4OONY2JSHovzHVBfALbHY0Gw+8gGNAuW7042jj9IIajZsbQPqMkK5OeNsQ0j8X8R8Nv
+	 pdt0Rkn64DQBwj7WO/s4dhbe3Dn2QfidJjWc0FVWdvm7Ref38o2UGEigurBhdybZdiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873214;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=h4t1o+uLDGlCl5WMIxzT59SpuhuQgznOMckFmXXTf0A=;
-	b=FINks9w9EWqPMGxnbjzZ+M8KrDmOF9+kymr07TOvKjsBOZvUoUymVifofbvpy3Nq5QQI
-	 NwIVuRWAl625E9xtlSUZibkfEufivJx9BSTtqE3jWG+EEm9pmpZhPK+388wW9aYTXG3pH
-	 HDMb2VLmaTULzOO6Dg89VZw98FVPiZ7+jb308f5FcwNzh8PAg28tUbfcK9vGsV50N4+Ym
-	 RPfalIG/fm29lMl83W5fmO5PM/MTT5/LT6PxZ+tqdKDcr1WHjsP6RQ/LoI8ZtGOs5nqcG
-	 FcJMZ1n/E3MA8qqx08QVNpt6L3sf9Yvge46iOxhlqlCNMRK21FedOwREQPpY1pJ7ABw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873846;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oovwGNEbm04Jgs1EXR442PFoM22okVArKSyQ6631M6c=;
+	b=rpa8XI4d0Cf0Ge2O6mAHcEIR5feodPBU1JapU/aZbx2oMfZ8vALrJOxmWFyDS4G2KF0I
+	 87HDifuFvD3DVF9sW0lCSNR+e3L2F8Qfk7L5scLOdLAzrXGnkVOrC0dYA988O/bJkHZ50
+	 a6blRCWRSHAtSxV2f7OKhf4jrBLkEjGoiybulznJ6stnewGmx817yuBvrABFWiW9hVcN5
+	 Pm0sqfAZHoABfnwbBqs3qnmgWzBS0zRYawL9+CcK05is+dy3fVQroy6GAjjyCf6pZMfFQ
+	 t2FsuCurwZbRXPladg+Z/rItcim25xBbjajOfLsxvkUmtEdenDpoEpUwL7Z7aXUbcYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGURx4Mf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pOOEe/GJ";
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83686606A689;
-	Mon, 21 Dec 2026 17:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D3AB6081BBC
+	for <rust-for-linux@vger.kernel.org>; Mon, 21 Dec 2026 17:24:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D3AB6081BBC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGURx4Mf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566B21F000DA;
-	Mon, 21 Dec 2026 17:13:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873214;
-	bh=h4t1o+uLDGlCl5WMIxzT59SpuhuQgznOMckFmXXTf0A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cGURx4MfbLXLR59y3ZF/f/QIz8bsTuMv7crH5RBMvrL8Dp4EkRqCLRryhmPrCGtkw
-	 v11XWhnbEi0X2xVGy5qsOLBWihGs/ymUEFQT1l5vWXlYxsznxtspiRAHv8z0smHNdl
-	 GsdSJDdnW2vLtFxu7sZchP0aqbZRxqavq2xYOLnsha652rm5W3n3232vf4v0dO95pr
-	 yrz4Fgm/Og5l18EdEklOmzXs5eKbx/daJePXiT3PiGp0JdBjfnefIco0RA1E2YvXoA
-	 97Z2Avq7zZ2UPueKmmIosFggKMV7QugkJvmpPR6KCKO6dRaS3lc9FZdV5Ns6vvEA19
-	 FB6pbiECt49vA==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Yilin Chen <1479826151@qq.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	ojeda@kernel.org,
-	alex.gaynor@gmail.com,
-	wedsonaf@gmail.com,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pOOEe/GJ
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce3cb325425so1888999a12.1
+        for <rust-for-linux@vger.kernel.org>; Mon, 21 Dec 2026 09:24:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797873845; x=1798478645; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oovwGNEbm04Jgs1EXR442PFoM22okVArKSyQ6631M6c=;
+        b=pOOEe/GJbVeGHV/NnaWnn1PbHmmx9YU7ZmnxyxfcKVxka2RLnszzbHsqjOXJqz6H1Q
+         S9GpHV1KI4KXigfiAhZEC2zc8CP+PQENUH9bAK2OxVNS/1Vg7trDSyppHV1JWZQOno3W
+         UzuqWFJ331wHGz3Ms8DeeJ86LUUpcehpVJrY9dUpv9U2HyOqD0wjznLkbUDJgb5Gatg1
+         i3NrYpNBrJnO21ffuzQizUugv33U3NV0nIn2n24fY1Hlbf+7Dggw56YZ+tIOIFunIP61
+         2auTLXmOvXPkKMh1pFZxoDLbrYcf70c+8Ino6g1BL7IJU3FheTeY5X/LQ6cpIvxwTyFI
+         kMow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797873845; x=1798478645;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oovwGNEbm04Jgs1EXR442PFoM22okVArKSyQ6631M6c=;
+        b=XSnNe5okp8xnKwicvw4uZ1esQbQKPz+OzjCBciJkm1O1OVgWPCvVH6lpspRdBiIOcN
+         KzmPrZMgX0PIq8pKZUoE7qIJTQcTxjqoYcIbbf5hb9Fmt8iIZXWJmhxRNRFlfypXPt0t
+         FH4S9D9obw+Pzx6gjrzcZYDVelHosXDUx7cyYCyRzmitgEWNJC8CPMWO2KWznDJK8+3Z
+         us4eAv3jeMtmO32Ij9yfMc1r8aQO59vrRz+XLz5S4FZ8Hf7jinYpWsk433WJW+8OWi63
+         7VyJzolUYuO5VSODVSV0iRWExlGClKplG+72jG0ocnqrjjQHUrd9sqGeklrYlgwP3/Ni
+         uYzw==
+X-Forwarded-Encrypted: i=1; AL+hErHguSE60e5lbqv04/48I/BY5clsm5IPfgJbsiefQ6FLcDZuPbL1sCaZpSVkdT/qLLT8gEHopMqa6Pajlt9C2A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbGfueBCc791UyDlnLSo+332i3KGmh+It91jyHLX2TgH0lEJYN
+	gCQ078ZMUnZ2Siw3kaqYuLI4DBpm0lEV+1lYTwkCNUDuFSTslWvMqkWb
+X-Gm-Gg: AZFdTZc7CR4PQJXbz1ulvl/OUUhGRqf9V6sEmeIHrPjATqDmNGK3ZQ/c/LZDycbY2nw
+	a+kQdnRMw5SEeIaUG7pcAuJUrbMvwJjoG/GdsPdAWdwfptV5HFb4ZIgXaRExfL7KfLLu2m1Fnop
+	Vet9QgdrvEpRT/bg32PoehNkRaPnBJ7ySevxyXuWnW5iMvgZFhCnH+rfpeexDHiuVm7TntLnjR9
+	oA66KKiJoJ+VzD19d0srdOxcEbGHM6CTUr9W0USQs2dlG7jflw1hJ9AZP5+1oLLRCEc6qK+QWHY
+	iuEKE62hdgkvURx+OCQqwf7XuIKOSI9dEMZMTmrWB0T9T/8h0UrSv93u7PsXTjmlvRIdf6qb6oA
+	zKMrvyOzvZJrmw+DR+nIwDzq+kJESgGQbVuAgILzt/x5KjcMG6mOomJDxeLdVX9pFwUKwD/6HTI
+	yKgbUC29gPY1g7p32LfHtaWQp7l/MrCYKa4yzP4krro6xyP+G0tplIxaCCjL6URpvqjmpZNnA2y
+	gyHurkHqSiOk3uQilvWanhuQLUgvQGGhujzY7qHQ0KrChmA8vJ+GHghvK5t2NQ4+g5CfY9Kz573
+	ZRQfH3xjoDVZb6a7kn3oJOvve0r196x47UWSaF0sKp/bPl734BJVaSNdnI1j7p8lUwOvxdS66pi
+	LG2bLteSVVFHHAaU=
+X-Received: by 2002:a05:6a20:3d0d:b0:423:25d:dc3e with SMTP id adf61e73a8af0-42cb808086dmr7529092637.71.1797873845213;
+        Mon, 21 Dec 2026 09:24:05 -0800 (PST)
+Received: from localhost.localdomain ([182.8.41.239])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce434e9e5ecsm2516541a12.26.2026.12.21.09.23.59
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 09:24:04 -0800 (PST)
+From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Mark Brown <broonie@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Bruce Robertson <brucer42@gmail.com>,
+	Shuai Liu <847807867@qq.com>,
+	linux-iio@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] rust: configfs: fix release safety documentation
-Date: Mon, 21 Dec 2026 11:48:46 -0500
-Message-ID: <20261221171316.1184659-11-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+Subject: [RFC PATCH v9 0/4] iio: position: add Rust driver for ams AS5600
+Date: Tue, 22 Dec 2026 00:23:53 +0700
+Message-ID: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
+X-Mailer: git-send-email 2.50.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -66,298 +113,95 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yilin Chen <1479826151@qq.com>
+This series adds a Rust driver for the ams AS5600 12-bit magnetic rotary
+position sensor. It also adds fallible I/O, SMBus access, and the IIO
+abstractions needed by the driver. The driver exposes raw angle and scale
+through IIO sysfs.
 
-[ Upstream commit 17ca0bc06bb246d9488556f3f16ad6f37a4fc5ad ]
+The internal I2C register interface remains an interim approach while Rust
+regmap abstractions are unavailable. Following the RFC v7 discussion [1],
+the long-term plan is to migrate drivers like this to regmap to avoid
+duplication, using this internal interface only until Rust regmap support
+lands. Feedback from I2C and Rust maintainers on this approach is still
+welcome.
 
-ItemOperationsVTable<Group<Data>, Data>::release() receives a pointer
-to a config_item, not a config_group.
+Thanks to Andy Shevchenko for the v8 review feedback, Joshua Crofts for
+the MAINTAINERS suggestion, Igor Korotin for reviewing Patch 2, and
+Markus Probst and Bruce Robertson for testing Patches 1 and 2.
 
-The old Safety docs described the pointer as a config_group embedded in
-Group<Parent>. Update them to state that the pointer must be the cg_item
-field of a config_group embedded in a valid Group<Data>.
+[1] https://lore.kernel.org/all/20261128235858.39e8e5f6@jic23-hlaptop/
 
-Assisted-by: Codex:GPT-5
-Signed-off-by: Yilin Chen <1479826151@qq.com>
-Link: https://msgid.link/tencent_9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
-LLM Generated explanations, may be completely bogus:
+Previous version:
 
-I recommend backporting `17ca0bc06bb24` to the checked-out **Linux
-v7.3.6** tree. Its safety documentation gives the wrong pointer type and
-names `Group<Parent>` in a callback parameterized by `Data`. The
-correction matches both the C caller and the Rust implementation. The
-upstream commit applies cleanly, and I verified that it changes only the
-two documentation lines. [Local callback](/home/sasha/linux-
-cve/rust/kernel/configfs.rs:469)
+  v8: https://lore.kernel.org/all/20261201165508.39336-1-muchamadcoirulanwar@gmail.com/
 
-### Phase 1 — Commit message
+Changes since RFC v8:
 
-- **1.1 Record:** Subsystem `rust: configfs`. Action `fix`. The subject
-  identifies the release callback’s safety documentation as the target.
-- **1.2 Record:** The four trailers are `Assisted-by: Codex:GPT-5`,
-  `Signed-off-by: Yilin Chen <1479826151@qq.com>`, `Link: https://msgid.
-  link/tencent_9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com`, and
-  `Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>`. There are
-  no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  stable `Cc` trailers. [Original submission](https://msgid.link/tencent
-  _9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com)
-- **1.3 Record:** The author identifies two errors in the precondition.
-  The argument points to the `cg_item` field of a C `config_group`, and
-  that group belongs to a Rust `Group<Data>`. The message gives no
-  affected version, crash, reproducer, or runtime symptom.
-- **1.4 Record:** This is an explicit documentation fix. The diff
-  contains no hidden change to pointer arithmetic, ownership, or
-  teardown.
+- Patch 1/4: Add Tested-by: tags from Markus Probst and Bruce Robertson.
+- Patch 2/4: Add Reviewed-by: from Igor Korotin and Tested-by: tags from
+  Markus Probst and Bruce Robertson.
+- Patch 3/4: Gate `pub mod iio;` on `#[cfg(CONFIG_IIO)]` to support
+  modular IIO builds, drop the redundant `<linux/iio/types.h>` include
+  from `bindings_helper.h`, and add `rust/helpers/iio.c` wrapping
+  `iio_priv()` under `IS_ENABLED(CONFIG_IIO)` instead of accessing
+  `priv_` directly.
+- Patch 3/4: Add `IIO RUST SUPPORT` and update `IIO SUBSYSTEM AND
+  DRIVERS` in MAINTAINERS, make `IIO_VAL_*` constants private, derive
+  traits on `IioVal`, and document its fractional value ranges.
+- Patch 4/4: Drop `IIO=y` from Kconfig, align the driver descriptions,
+  derive the angle mask and scale from sensor resolution and nano-scale
+  PI, use `pin_init::zeroed()`, and add `drivers/iio/*/*.rs` to
+  MAINTAINERS.
+- All patches: Drop unreferred Link: tags from commit messages.
 
-### Phase 2 — Diff
+Testing:
 
-- **2.1 Record:** One file, `rust/kernel/configfs.rs`, one hunk, two
-  lines added and two removed. The only affected declaration is
-  `ItemOperationsVTable<Group<Data>, Data>::release()`.
-- **2.2 Record:** Before, the comment required a pointer to a
-  `config_group` embedded in `Group<Parent>`. After, it requires a
-  pointer to that C group’s `cg_item` field inside a valid
-  `Group<Data>`. The callback body is identical.
-- **2.3 Record:** The defect is an incorrect unsafe-callback contract. C
-  declares `release(struct config_item *)`, and `struct config_group`
-  declares `cg_item` as a `struct config_item`. Rust recovers the C
-  group through `cg_item`, then recovers `Group<Data>` through its
-  embedded group. The new wording describes both operations. [C group
-  layout](/home/sasha/linux-cve/include/linux/configfs.h:77) · [C
-  callback type](/home/sasha/linux-cve/include/linux/configfs.h:213) ·
-  [Rust projections](/home/sasha/linux-cve/rust/kernel/configfs.rs:474)
-- **2.4 Record:** The change is surgical and verifiable from both sides
-  of the interface. Applying it to a copy of the target file preserved
-  every non-rustdoc line. The extracted safety section also rendered
-  correctly with `rustdoc`.
+Clippy and debug builds (`CONFIG_RUST_DEBUG_ASSERTIONS`) passed without
+warnings on ARMv7 (`IIO=m`, `AS5600=m`).
 
-### Phase 3 — Git history
+Runtime testing was performed on a BeagleBone Black with an AS5600 on
+i2c-2 at 0x36:
+- Raw angle (including magnet rotation) and scale reads via sysfs, and
+  ENODATA when the magnet-detected bit is clear.
+- I2C bus disconnect returning -EREMOTEIO and recovering on
+  reconnect, plus clean module removal while in bus error state.
+- 10 concurrent readers, 20 unbind/rebind cycles with concurrent reads,
+  50 rapid unbind/rebind cycles, and 50 module load/unload cycles.
+- Module removal during active reads and with an open sysfs file
+  descriptor, and writes to read-only angle/scale attributes rejected.
+- KFENCE, UBSAN, lockdep, and kmemleak reported no issues (KASAN was
+  disabled because 32-bit ARM selects `HAVE_RUST` only when `!KASAN`).
 
-- **3.1 Record:** Blame on both local `HEAD` and the candidate’s parent
-  attributes the erroneous lines to `446cafc295bfc`, Andreas Hindborg’s
-  original Rust configfs implementation. Ancestry checks place its first
-  mainline release in v6.16. It is an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
-  introducing commit identified by blame instead.
-- **3.3 Record:** Local file history includes `b91e8d8c2ed97`, which
-  corrected subsystem callback data offsets, and `30b2dd20a4d89`, which
-  added thread-safety bounds. Both address separate implementation
-  issues. The upstream merge `6c1fa55e287a6` likewise distinguishes the
-  safety-comment correction from the two functional fixes.
-- **3.4 Record:** Yilin Chen is a contributor to this code. The path-
-  limited author history includes the configfs thread-safety fix and
-  safety-documentation corrections for Rust miscdevice and DRM.
-  `MAINTAINERS` lists Andreas Hindborg as the Rust configfs maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:6609)
-- **3.5 Record:** The candidate introduces no symbol or type dependency.
-  The required callback, field, Rust container, and raw `Arc` conversion
-  all exist in this checkout. The clean application test confirms it
-  stands alone.
+Muchamad Coirul Anwar (4):
+  rust: io: add FallibleIoCapable
+  i2c: rust: implement SMBus access via IoBackend
+  rust: add minimal IIO subsystem abstractions
+  iio: position: add Rust driver for ams AS5600
 
-### Phase 4 — Mailing list
+ MAINTAINERS                     |   9 +
+ drivers/iio/position/Kconfig    |  11 +
+ drivers/iio/position/Makefile   |   1 +
+ drivers/iio/position/as5600.rs  | 201 ++++++++++++
+ include/linux/iio/iio.h         |   6 +-
+ rust/bindings/bindings_helper.h |   1 +
+ rust/helpers/helpers.c          |   1 +
+ rust/helpers/iio.c              |  12 +
+ rust/kernel/bits.rs             |  29 ++
+ rust/kernel/i2c.rs              | 243 ++++++++++++++-
+ rust/kernel/iio.rs              | 522 ++++++++++++++++++++++++++++++++
+ rust/kernel/io.rs               |  62 ++--
+ rust/kernel/lib.rs              |   2 +
+ 13 files changed, 1080 insertions(+), 20 deletions(-)
+ create mode 100644 drivers/iio/position/as5600.rs
+ create mode 100644 rust/helpers/iio.c
+ create mode 100644 rust/kernel/iio.rs
 
-- **4.1 Record:** `b4 dig` matched the commit to v2 by patch ID. It
-  found v1 on July 7, 2026, and v2 on July 8. Hindborg proposed the
-  exact field-and-container wording during v1 review. Chen adopted it in
-  v2. The six archived messages contain no NAK, outstanding technical
-  objection, or stable nomination. [Maintainer’s
-  review](https://lore.kernel.org/all/87se5ugeuq.fsf@t14s.mail-host-
-  address-is-not-set/) · [v2 thread](https://lore.kernel.org/all/tencent
-  _9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com/T/)
-- **4.2 Record:** `b4 dig -w` listed Yilin Chen, Andreas Hindborg, Breno
-  Leitao, Miguel Ojeda, `rust-for-linux`, and `linux-kernel`. Hindborg
-  provided the substantive review. The recipient list alone establishes
-  no review by the other recipients.
-- **4.3 Record:** The commit’s link leads to the patch submission. The
-  thread documents the contract mismatch. It contains no separate bug
-  report, sanitizer finding, or affected-user count.
-- **4.4 Record:** Both revisions were single-patch submissions. The
-  maintainer’s upstream acknowledgment identifies v2 as `[1/1]` and
-  names `17ca0bc06bb24`. [Upstream acknowledgment](https://lore.kernel.o
-  rg/all/179067728847.2045768.15220224494391872700.b4-ty@b4/)
-- **4.5 Record:** Stable-archive searches for the subject and commit ID
-  found no candidate-specific discussion. A broader search returned
-  release messages without an exact candidate match. This search result
-  carries no weight in the verdict.
 
-### Phase 5 — Code semantics
-
-- **5.1 Record:** `release()` is the sole function whose documentation
-  changes. No function is added or modified.
-- **5.2 Record:** The Rust group item-operations table installs
-  `Some(Self::release)`. The direct C caller is `config_item_cleanup()`,
-  which passes `item` to `ct_item_ops->release(item)`. The Rust
-  subsystem-root table has `release: None`. [Rust
-  vtables](/home/sasha/linux-cve/rust/kernel/configfs.rs:489) · [C
-  dispatch](/home/sasha/linux-cve/fs/configfs/item.c:117)
-- **5.3 Record:** `release()` uses `container_of!` on `cg_item`, calls
-  `Group::<Data>::container_of`, rebuilds the owning reference with
-  `Arc::from_raw`, and drops it. The corresponding `make_group()` path
-  calls `into_raw()` before returning the embedded C group.
-  [Creation](/home/sasha/linux-cve/rust/kernel/configfs.rs:385) ·
-  [Release](/home/sasha/linux-cve/rust/kernel/configfs.rs:474)
-- **5.4 Record:** A permitted userspace `rmdir()` can reach
-  `configfs_rmdir()`. Teardown puts the item reference. On the final
-  put, `config_item_release()` calls `config_item_cleanup()`, which
-  dispatches to the Rust callback. This establishes reachability of the
-  callback. The documentation error itself has no runtime trigger.
-  [Directory teardown](/home/sasha/linux-cve/fs/configfs/dir.c:1576) ·
-  [Final reference handling](/home/sasha/linux-
-  cve/fs/configfs/item.c:135)
-- **5.5 Record:** The neighboring `drop_item()` documents its child
-  argument as an item within a C group within `Group<Child>` and
-  performs the same two projections. Its `Group<Parent>` wording
-  concerns a separate argument that actually has type `config_group *`.
-  [Sibling callback](/home/sasha/linux-cve/rust/kernel/configfs.rs:401)
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  at `1a0388846138e`. The Makefile agrees. The incorrect contract is
-  present at lines 469–470 of the target file. [Target
-  source](/home/sasha/linux-cve/rust/kernel/configfs.rs:469)
-- **6.2 Record:** The standard upstream diff passed `git apply --check`,
-  with a 29-line offset. The longer hunk pasted in the request failed
-  because its context includes lines changed by the local thread-safety
-  fix. Using the upstream commit’s standard diff requires no manual
-  adjustment.
-- **6.3 Record:** The two related functional fixes are in the checkout.
-  Inspection of `HEAD` confirms that neither corrected these
-  documentation lines.
-
-### Phase 7 — Subsystem
-
-- **7.1 Record:** **IMPORTANT**, with a narrow affected audience. The
-  file implements Rust bindings for configfs. The contract applies to
-  release of Rust-backed groups. [Rust configfs maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:6609)
-- **7.2 Record:** The subsystem is active. The last 20 path-limited
-  commits include changes to C directory handling and Rust callback
-  correctness. Blame shows that the reviewed wording predates those
-  changes.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The direct beneficiaries are developers auditing or
-  maintaining Rust configfs groups on this stable tree. The Rust module
-  is gated on `CONFIG_CONFIGFS_FS`, and the in-tree Rust configfs sample
-  provides a concrete group implementation. [Module
-  gate](/home/sasha/linux-cve/rust/kernel/lib.rs:58) · [Sample
-  group](/home/sasha/linux-cve/samples/rust/rust_configfs.rs:73)
-- **8.2 Record:** A developer encounters the error when reading the
-  unsafe precondition. Ordinary group teardown can invoke the callback
-  subject to filesystem permissions. Neither privileged nor unprivileged
-  execution can trigger a failure attributable to these comment lines.
-- **8.3 Record:** **LOW runtime severity.** The verified consequence is
-  misleading guidance about which object the callback may recover. No
-  crash, corruption, leak, or security impact was established.
-- **8.4 Record:** The benefit is modest and concrete: a reviewer can
-  check both unsafe pointer conversions against the stated precondition.
-  Runtime regression risk is negligible because every executable line is
-  preserved.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting is the demonstrably incorrect
-  local contract, maintainer-reviewed replacement wording, standalone
-  scope, and clean application. The limiting factor is the narrow
-  developer audience and absence of a runtime repair. Downstream
-  incidents and independent runtime testing remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows.
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Checked both C types and Rust
-  projections, applied the patch to a target-file copy, and tested
-  rendering of the corrected section. |
-  | Fixes a real bug affecting users | PASS | Developers reading the
-  local unsafe contract are given the wrong argument and enclosing type.
-  |
-  | Fixes an important runtime issue | FAIL | Documentation severity is
-  low. No runtime failure was established. |
-  | Small and contained | PASS | One file, one hunk, two documentation
-  lines replaced. |
-  | No new feature or API | PASS | All non-rustdoc lines compare
-  identical. |
-  | Applies to this tree | PASS | The standard upstream patch applies
-  directly to v7.3.6. |
-
-- **9.3 Record:** The **documentation-fix exception** in the requested
-  rubric applies. The checkout’s stable rules exclude trivial edits
-  without user benefit. Correctly identifying the object required by an
-  unsafe callback gives this change a specific technical benefit. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:15)
-- **9.4 Record:** The correction merits inclusion in v7.3.6 on that
-  documentation benefit and its verified applicability.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Verified the repository root, `HEAD`, tag, and Makefile version. A
-path-limited exact-subject search located the upstream non-merge commit.
-Its body and trailers matched the submission supplied here. |
-| 2 | `git show`, `git diff-tree --numstat`, and inspection of the
-parent and result confirmed the single `+2/−2` rustdoc hunk. `git show
---check` and `checkpatch.pl` passed. |
-| 3 | Blamed the lines at `HEAD` and the upstream parent, inspected
-`446cafc295bfc`, and tested ancestry against v6.15, v6.16-rc1, v6.16,
-and `HEAD`. Checked file history, author history, related commit
-messages, function-name searches, the upstream merge, and `MAINTAINERS`.
-|
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Direct web
-fetches failed. `b4` and `lei` retrieved the six archived messages,
-including the review and acknowledgment. Separate author, subject, and
-stable-archive searches produced the results recorded above. |
-| 5 | Semcode was unavailable. Used `git grep` and direct source
-inspection to trace item-type construction, the C callback, Rust
-projections, `Arc` ownership, VFS removal, final-reference dispatch, and
-sibling callbacks. |
-| 6 | Compared the working file to `HEAD`, inspected the exact target
-lines, checked candidate ancestry, and searched the target file’s
-history. Tested both standard and expanded diff context. Applied the
-standard diff to an isolated copy and asserted that all non-rustdoc
-lines remained identical. |
-| 7 | Read the configfs maintainer entries and the last 20 commits
-scoped to configfs and its Rust bindings. |
-| 8 | Checked the configuration gate, sample, VFS permission checks, and
-group teardown. The impact assessment is limited to the documented
-mismatch. |
-| 9 | Read the checkout’s stable rules and rendered the extracted,
-patched safety section with `rustdoc`. The output contained `cg_item`
-and `Group<Data>`. No full kernel build or runtime test was performed. |
-
-**YES**
-
- rust/kernel/configfs.rs | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/rust/kernel/configfs.rs b/rust/kernel/configfs.rs
-index ff53b3fb31c2d..0f506d3a3cf54 100644
---- a/rust/kernel/configfs.rs
-+++ b/rust/kernel/configfs.rs
-@@ -466,8 +466,8 @@ where
- {
-     /// # Safety
-     ///
--    /// `this` must be a pointer to a `bindings::config_group` embedded in a
--    /// `Group<Parent>`.
-+    /// `this` must be a pointer to the `cg_item` field of a `bindings::config_group` embedded in a
-+    /// valid `Group<Data>`.
-     ///
-     /// This function will destroy the pointee of `this`. The pointee of `this`
-     /// must not be accessed after the function returns.
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 -- 
-2.53.0
+2.50.0
 
