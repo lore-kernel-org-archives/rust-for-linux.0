@@ -1,79 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797838877;
-	b=DP/mtqiCdRMSUw2EQ/a8fxnLyefl7Lq93I+QzKRpeJNiouY19MdKc7ItTXjTEm6BFYFF
-	 0vEELQXGQpis8vwxh1tfPuJAmGGRy7jt2m2fYTjmA66VdvHas9Rnz70iPeux3f9KnRH3M
-	 Mi1IJHUV3p9mJssfaBEjYET2pO9DLyk4t/sv21uS2r3Awakz1acKpiRhHO7Ha8KxhwAAW
-	 KFxAZ1rYyvdxuA+ecj6l35mU811fjdgBenkFv0c5G3kchYrosNjZhMMF94UN0I5DRwj9o
-	 +wWM1QTAIG1HG/uwQW55GifhN6YiTlA8KCQN1dlrRvLn1zvc8GvKtn57V31wvZGoA4Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838877;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ouefniT2717UXR3doVSlWsF7iArLF6lZvJHSlbR6wdw=;
-	b=dG1UKuaRUEAPY4siGW9ru8IZpg63eANw1xxnyLyyxM+3gERv5KT9viypkpugLTFENbsT
-	 x7GFYoUYg49p9MgR3833nzVOmyFCydTXfp73+iG7ynjnCkWhMDeAlI5uxko8I5tJkEZuB
-	 Phd5AlJI9X2uCyNNiyETLY8fEHMf97cNwKW99HIN/wfH85ZWFvvaOSAmfc+nnD9IMibN9
-	 TQXE1Yn0WDCifpDHIW4HPgFpS6q8saJV0u3n+CuB6sd1oTp1maCuS4po0Z9mKdiS7uew3
-	 vlRq+FSplJJjenDBvg7n5qc68L1bgXTo2Vht9nndN9IffEeNKRom8ME/EiyXTXfaR4A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwqWqLuF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48212606A31A;
-	Mon, 21 Dec 2026 07:41:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwqWqLuF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797838877;
-	b=a6/BvxF+vHTuyu4/bGFLnnQv7/dVP0qMWd9dbaja8OJIYXFjqJjzFcMZaE5dOCTbbVP5
-	 DwvxaSRhWuEc0EyiU9dfHVVTLh+EmLPLCR58Pd/elubNjYqj+uviFQr8W+8+J+C7oRPgD
-	 yVbfSxt5LG84kfevP7w7etu1AKFR4z/4ncF3eJYGTcI1Z0jY8k1qYTlCYSoK5+CivihwY
-	 tpPkO1SU6hFkQ6np2+UPUW7bkBAkrRhWa7ka4fWnUaCeWm9e7MV9MRqNaVEqeAYlFggAN
-	 DBOK1JM6zv42Qj+FzAGw3hLoP5pCRvaVciFuqQvrNDsKy/i19SLQnvRrxL3jq/IYHWQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797838877;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ouefniT2717UXR3doVSlWsF7iArLF6lZvJHSlbR6wdw=;
-	b=tiHLuZjLAY7T3vMsKETNGiiKV5H464XfSL0cknRJQ5/cpvxAQqfzCFD6C+wNMPlCKwCc
-	 49c8wgIzJ4RJSte+D+MGFM58DBx3h51ivPTnzRxgols+fuRU065L8hvucVXvxOiWE/3yW
-	 jZrteXBYul2rKivjb9do9ZCoy0VVJ1RBdo9X7c8F46oBK2uWZS8b2cYLG+RgGoobwt0yy
-	 xblyuKEZTI8fKM3pKmAP6uiuz3qwM8uxG6mduigbe0T9F84zB77q2amjBsejIf3pHo2PJ
-	 ZayITgl5B77l1UEfliXWhxRBxNEqXnwsnZ5/7ndQsbUH6tAxwWnC1zIXL7IT/A7lDqA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797839331;
+	b=WzasPcMQzDb8X9JXLy/X55R0w+6S9aosT0ZRaGwQnnNVIT1vV/z32swtlKSWVA1hQuut
+	 3ZCewD7cg+nxqStoHf91tk5EdioWtKr4yvEpJgarBFnzxeQ5DgP552UPwMJ0ZvaPRL54O
+	 mbGu5EvKjB2aBooCIfR5sK8sp5OKtHjfXT6/cEMiW3Mc7culhdgy1Xkj+zhaBpeJJ5fA9
+	 TQKBQTczUzWo3MwSOyu4fa6nQ1NZ69aInuhBzTTUMk/YxAXceShUMLkQJ2YrgPFRdtfh0
+	 vGMKLVg4awXhuqha23E5HP+EenQbb5+wh6FOq0oZIg/RcI3V2Q5Nx09X82wFCNLx8Tw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839331;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
+	bh=MvkV81C1szPxsyv/vpFPMhkHBOPGo3wZuPYaRHjqGqk=;
+	b=IdbQFdPBmjjSdsNOOQgzhiWtP9Lu7ob/bDjOw1fbxtWRNbjvKVMFl5uQ+1NTp011auej
+	 7mgI6i7PC7W7bl/wRVj4UeAM5C8RXK9uaBXHRJCjrITH+LbgY5EFVNy2qQ6tB4Gjoaa2L
+	 6CGe4FRfVHHJLme0GuslJ/OedwPOh3X5ci9VsqGUsnGQ8SPfUlTnXy5vk2o5CNclGwUce
+	 JZRfvZhXSGpawHphf2XVpSEhfmd+sGyCA28dZdv/ug3gVYyxJ89EXhZw8zyHlwqdO8sqc
+	 Fyi3aze20dvwttYjwGmvpPzj5zZoYDhzGM0couh/3ySCgBusr8P1x6NjUiiyqiOHCWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dwJKArVM;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5514C1F000D9;
-	Mon, 21 Dec 2026 07:41:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797838877;
-	bh=ouefniT2717UXR3doVSlWsF7iArLF6lZvJHSlbR6wdw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=cwqWqLuFHuEHF32jqbMMtVIYRDYdMPj5p6upY0EwpTPD+A1aMV26y7MvfAuxqO1WK
-	 REev6ltPpbGPrDKBEH89qIXNEF5ACQYvkNSU26WDQZfRXF1OIftbwARQlYW+btgG65
-	 5UkuSH2NDB1/GweH7apkuHnE9Zu71zgaxiJ1n5apgovtzJHLgf44p5eyy2O02O4BGN
-	 KtBDDxYvqeXn9Be8IIDZTzCSJaZHz2gu6FeZvQzXGaqApjhoPOdoQGx5K1PRfvKX4k
-	 ZntIlrhdo5CA/C31hqcL8TbDZKl3nu458r/DDbi1WN7/e9SC791mciYLv++Ahovr9Z
-	 n2TcfaCPWsAjg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D557B56011;
-	Mon, 21 Dec 2026 07:41:15 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 08:41:07 +0100
-Subject: [PATCH v2] cpufreq: rcpufreq_dt: Propagate supply allocation
- failures
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28D1606A33B
+	for <rust-for-linux@vger.kernel.org>; Mon, 21 Dec 2026 07:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B28D1606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dwJKArVM
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso2843568b3a.0
+        for <rust-for-linux@vger.kernel.org>; Sun, 20 Dec 2026 23:48:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797839330; x=1798444130; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MvkV81C1szPxsyv/vpFPMhkHBOPGo3wZuPYaRHjqGqk=;
+        b=dwJKArVMEAyPc9+ExKcHOVBllPKaenInYxlkCgShF5GXoCvXS8IGNr5VuBrqViLTfP
+         nj2z9i4AlWFt1mONWz68vaJCuDMxPxc7mQsQ5eIHRgGAKdtnVEMsGLhnL/R+WdCW264e
+         ShXt5023g/uiRh8bhn4Zejvrq4qUoQPBvsQiBG1NPRaBQMF9cp4y10VNVJzuqBCTK7Kp
+         zs7cNIKlGPaNvRaw4kVL//BypkcZk1c2OjkDC8XPB1kUrFgMhpmct8S6P2Igr1ZzI4wy
+         gmrOJOr0hJH46ouFenOVBZTHqGNO4VqIJnKjh4gFpxNr2Y7hwfkU9QReFX4GSDIFiSkw
+         ictw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797839330; x=1798444130;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MvkV81C1szPxsyv/vpFPMhkHBOPGo3wZuPYaRHjqGqk=;
+        b=utiMgX4XPYsG2b5omKTUE+vtlWwlceXokCUqq0dZ86Camc2lzfi2wrBhUzKLEZSfzL
+         EblWJe7BMLLlKFGggSCbx0gDJpvgckD2Qm724wSSBtLJo2bQcam3QiXjEb84O2B7+6cc
+         csCwt0biz5rxS/TGcT6QeCnLLivyOJazKVfhsIvB8iKLXhMxE6GPoYdvRYmhZ4BFfUgq
+         rvtk/uEelj1wetQQ8i1vaXZHzs792PtlOGyJXlNJXbiGKgOoCU5CGoK3C6NWofb8N1pH
+         eHcEhkKfxkVBfMuOxq6pITd0pz/riC0u+Vi8mVJ+kY1RXER6LDmZvZcpHKRfVV1x+cll
+         752g==
+X-Forwarded-Encrypted: i=1; AL+hErFIi8V8ecEbqYU/97MAno44gnnDkZEtCnqhRaMRjLghrsGuIXVDjPcoh0jYYtPrFziISMkvoCkDncUYBD1a/g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFacuY9bhdMJ/tEkDow2aS96VUHOYnC2sT3vewyDwZRnAWPc+FE
+	krmHMtZEeg4hMr9IOjh0RZwQ8SCA43EP8pgKXLd40I8jf748TcHqm5UI
+X-Gm-Gg: AZFdTZc0KeHMCOgcxUMR2BTqaT7H3QExGtF51KJcsqHazUMza6bh14SZ8pYflC+zCbq
+	3PQKKYaU/XG27QL+nSzAjrJYqERd3hn+BJohZugyweb9UJFNSTyD/m8ZNgVF9J2+Sf4Y30yYA0e
+	MvrSxJ286bNAQLMFgzWCtMjOB//W7pUYrAOq+eLp+u/OIYDZUI/YhKGLhRGdm/KwWyrMtnQeps0
+	p5pjhIWfAlFVP2zFW+wzZV3gRewJ8VXC9kjQ8p/A894BhbLL/VlYZCPEgwND9+psK2RjlJnH9/R
+	7RN7UFjBUMmUUQrf0uRYVHlRLVxlAMnRUsCkLt9c9Sf8P5Ns1Y/mIkI1WskakChTB5q3qae4d9E
+	9PLvu/CIUGovntlNqdwUXJlQuquwuWgcn+5JOgnXz4Oul9Mkken+dp6Pbnc6AaCdjBgsHoFYrN2
+	F7KD9SkEZwbqBYfZteGqB/c1ReDnwKJYgyNW1Fah7RWpi3oJQ5QDxXVJSRCke3ivS+Ix3hcejk0
+	2hetCBNzzGjUzmMjrUbQxp3nOF38HPNwCrRVjsb+fphBzjpWai6g6Am6PVEdC+v62QkAOnA/TjS
+	uvujdVcyofay5lPaMItqvwA4cIDAeCKX68KIR11MIDJURDi/i002mhC3ou/DGHYkb7kKfNb+gSB
+	Mvp7k/TEdIl3CmvKBfqCMkXKBA+1dN2BHX+VPhoESTEtPkLvxlXbSso6gj2jV/Tky9UK6
+X-Received: by 2002:a05:6a00:b96:b0:8d8:35fe:f54 with SMTP id d2e1a72fcca58-8f246da6abcmr4795225b3a.32.1797839329790;
+        Sun, 20 Dec 2026 23:48:49 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm4834615b3a.44.2026.12.20.23.48.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 23:48:49 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Andreas Hindborg <a.hindborg@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+	Asahi Lina <lina+kernel@asahilina.net>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Zhi Wang <zhiw@nvidia.com>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Carlos Llamas <cmllamas@google.com>,
+	Yingjie Wang <x-professor@outlook.com>,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 0/2] rnull: reject device size overflow
+Date: Mon, 21 Dec 2026 15:47:55 +0800
+Message-ID: <20261219-rnull-overflow-v4-v4-0-da6a7fdf7897@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -84,119 +119,70 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-perf-rcpufreq-static-supply-v2-1-7af1cc2ae89c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABLYKGsC/43Oyw6CMBCF4VcxXTtKyy248j0Mi3Y6QA2X2gKRE
- N5digu3Lv/J5MtZmSdnyLPbaWWOZuPN0O8hzieGjexrAqP3ZiISGRe8AEuuAod2qhy9wI9yNAh
- +srZdIMuV5JjHaYUJ2wXrqDLvQ3+U3/aTehKOgQwfSnoC5WSPTTiFvP7wQw1vjfHj4JZj5cwD9
- 9+gmQOHotBxnmpNGCX3upOmveDQsXLbtg+r2Nrf/wAAAA==
-X-Change-ID: 20261219-perf-rcpufreq-static-supply-67ba1c735fc4
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>
-Cc: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, linux-pm@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797838875; l=3508;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=8Eq//KzlrJwjcxuaNJGyrtaHG+6lupomsf9BeLjzj3k=;
- b=NasrEl750aigh5HTflA0vRcyUAcQJXa4sFHMqQ0BFhC4c04DKeQ2NHoADn4FRajlQxBUnu9AT
- cWFgsp2FQeNAMcKvGUPrVmEyrWVQvYLkYtwMnjs3/kxMyqD3quftUG9
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
-Content-Transfer-Encoding: 7bit
+X-Change-ID: 20261219-rnull-overflow-v4-554849d418bc
+X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-From: Peder Bergan <peder.bergan@gmail.com>
+Expose the existing block-device capacity limit and use it to reject
+rnull configfs sizes that would wrap during MiB conversion or be clamped
+by set_capacity().
 
-find_supply_names() returns None both when the device tree has no
-supply property and when an allocation fails. As a result, init()
-can skip regulator configuration even when a supply is present.
-On CPU0, an allocation failure can also cause the driver to fall
-back to "cpu" despite the presence of "cpu0-supply".
+Patch 1 moves BLK_DEV_MAX_SECTORS from the private block header to
+include/linux/blkdev.h. This makes the existing macro public without
+changing its value or C users. Patch 2 uses it in the Rust block
+abstraction and validates rnull sizes.
 
-Look up the supply using static property names and return a borrowed
-name, as cpufreq-dt does. Prefer "cpu0-supply" on CPU0 and only try
-"cpu-supply" there if the legacy property is absent.
+The series applies to v7.4-rc5. Both intermediate commits were built on
+x86_64 with LLVM=1 and CLIPPY=1 for rust/kernel.o,
+drivers/block/rnull/rnull.o and block/genhd.o. Source-derived host tests
+exercise the store and constructor conversion boundaries, including
+rejected inputs leaving the saved configfs size unchanged. The final
+exported patch emails pass git am --whitespace=error on a clean base.
 
-Allocate the CString and its vector in init() so that either failure
-returns -ENOMEM. This also avoids allocating temporary property names.
+Changes in v4:
+- Split the public-header macro move into a separate prerequisite patch
+  and explain the API visibility change (Andreas).
+- Rename the Rust capacity constant to DEV_MAX_SECTORS and document its
+  device-capacity units and set_capacity() clamping (Andreas).
+- Describe the constructor check as defensive validation for future
+  callers that bypass the configfs store (Andreas).
+- Refer to SECTOR_SIZE in the sectors-per-MiB documentation (Andreas).
+- Add a stable backport request to the rnull fix and identify its
+  prerequisite below the cut.
 
-Fixes: 06149d8f2216 ("cpufreq: Add Rust-based cpufreq-dt driver")
-Reported-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Closes: https://lore.kernel.org/r/ae31bf4e-72a2-4503-a444-0b6152c75c9d@oss.qualcomm.com
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
----
-OpenAI Codex assisted with coding and testing.
----
+v3: https://lore.kernel.org/all/20261204145156.2564382-1-poilandgginchi@gmail.com/
+
+Changes in v3:
+- Move MAX_CAPACITY_MIB to configfs.rs and make it private (Andreas).
+- Include the maintainers listed in the v2 review in the recipients.
+
+v2: https://lore.kernel.org/all/20261204094213.2149164-1-poilandgginchi@gmail.com/
+
 Changes in v2:
-- Select the supply without allocating, as suggested by Zhongqiu Han.
-- Return -ENOMEM from init() if allocating the name or vector fails.
-- Add Fixes, Reported-by and Closes tags.
-- Link to v1: https://patch.msgid.link/20261219-perf-rcpufreq-static-supply-v1-1-99d375ddec04@gmail.com
----
- drivers/cpufreq/rcpufreq_dt.rs | 31 +++++++++++++------------------
- 1 file changed, 13 insertions(+), 18 deletions(-)
+- Move shared capacity and conversion constants to the block abstraction.
+- Reuse the C capacity macro through a public header and bindings.
 
-diff --git a/drivers/cpufreq/rcpufreq_dt.rs b/drivers/cpufreq/rcpufreq_dt.rs
-index 656bc960f5418f..e18c176f60bb13 100644
---- a/drivers/cpufreq/rcpufreq_dt.rs
-+++ b/drivers/cpufreq/rcpufreq_dt.rs
-@@ -22,23 +22,16 @@
-     sync::Arc,
- };
- 
--/// Finds exact supply name from the OF node.
--fn find_supply_name_exact(dev: &Device, name: &str) -> Option<CString> {
--    let prop_name = CString::try_from_fmt(fmt!("{name}-supply")).ok()?;
--    dev.fwnode()?
--        .property_present(&prop_name)
--        .then(|| CString::try_from_fmt(fmt!("{name}")).ok())
--        .flatten()
--}
-+/// Finds the CPU supply name in the device tree.
-+fn find_supply_name(dev: &Device, cpu: cpu::CpuId) -> Option<&'static CStr> {
-+    let node = dev.fwnode()?;
- 
--/// Finds supply name for the CPU from DT.
--fn find_supply_names(dev: &Device, cpu: cpu::CpuId) -> Option<KVec<CString>> {
--    // Try "cpu0" for older DTs, fallback to "cpu".
--    (cpu.as_u32() == 0)
--        .then(|| find_supply_name_exact(dev, "cpu0"))
--        .flatten()
--        .or_else(|| find_supply_name_exact(dev, "cpu"))
--        .and_then(|name| kernel::kvec![name].ok())
-+    // Older device trees use "cpu0-supply" for CPU0.
-+    if cpu.as_u32() == 0 && node.property_present(c"cpu0-supply") {
-+        return Some(c"cpu0");
-+    }
-+
-+    node.property_present(c"cpu-supply").then_some(c"cpu")
- }
- 
- /// Represents the cpufreq dt device.
-@@ -75,8 +68,10 @@ fn init(policy: &mut cpufreq::Policy) -> Result<Self::PData> {
- 
-         mask.set(cpu);
- 
--        let token = find_supply_names(dev, cpu)
--            .map(|names| {
-+        let token = find_supply_name(dev, cpu)
-+            .map(|name| {
-+                let names = kernel::kvec![CString::try_from(name)?]?;
-+
-                 opp::Config::<Self>::new()
-                     .set_regulator_names(names)?
-                     .set(dev)
+v1: https://lore.kernel.org/all/20261203115742.384873-1-poilandgginchi@gmail.com/
+
+Link: https://lore.kernel.org/all/179758821666.3884985.13618926476705991402.b4-review@b4/
 
 ---
-base-commit: 579ff0cb0937741c6cc2202f0bd5372ec4389865
-change-id: 20261219-perf-rcpufreq-static-supply-67ba1c735fc4
+Shengqiang Zeng (2):
+      block: move BLK_DEV_MAX_SECTORS to blkdev.h
+      rnull: reject device size overflow
+
+ block/blk.h                     |  1 -
+ drivers/block/rnull/configfs.rs | 21 ++++++++++++++++++---
+ drivers/block/rnull/rnull.rs    | 10 +++++++++-
+ include/linux/blkdev.h          |  2 ++
+ rust/bindings/bindings_helper.h |  1 +
+ rust/kernel/block.rs            |  8 ++++++++
+ 6 files changed, 38 insertions(+), 5 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261219-rnull-overflow-v4-554849d418bc
 
 Best regards,
 --  
-Peder Bergan <peder.bergan@gmail.com>
-
+Shengqiang Zeng <poilandgginchi@gmail.com>
 
