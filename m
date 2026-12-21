@@ -1,78 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864639;
-	b=hxLpE/4cfeQiPVFnNXZ5RXzdtGmOFini7+XehUV25eIDzMd1nLBLkSrU+RlzivXVnUua
-	 trF0B1Kf4IWWIpMlD+w/NrqgzYJfHoZ1ae7hgBo+rB8H6R0DsS0QoE6lOdgoSx0XPWl0h
-	 yLU4R2xnmG0w8sA6/L2GKxYWoN4+qfkHqocF3LJPpCErIMua5yMXSeCZ39k2xsX3ma06o
-	 SpdD6cth6bCYT+aVd7NReLwlVDeC4sclpdJfuSQ+u2qq+ZZiwRYqTmsG9rodozQC9SjGJ
-	 jskIDrY08cd0D5dr/3Ia/zTthTsWa8saoj7fCPhmv6j/FhcvBnLr6cUQ3p6OO1LtL5w==
+	t=1797866136;
+	b=Z1mb8ARq2OWCo3/dHNibUrdighy1G7T5Nt4n76k6tN/EScwaPVd8KYAcgIlhH7FGNDo3
+	 7FQ6XJpQpfpPOkWtzKMBZ4R4TgoILh3BCNGBWyShsKE6r8IOdmpIDDyGmRuQlyMe/DU6b
+	 wog2WsZ7YnFaMmQRoGlkhpKiSs1kAw7Jy6RhGGOzaQEti/Nn6rP5wzOtmzgiuK7dFj45+
+	 pykZx+FhgUSCLdJTIxF9AVqsZyffd72qeAFIC7vI9RDDPvsOTWwH74Grxr7tjFUTrKfG3
+	 G6jWIBnzZ612LLWS5qQkHCcVtSISYgYg0/dA+V/jN2NOp/7UGEH9u94HXGzY1ZljjzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864639;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Q9EgfJSWeDQOyz7PfIR0Q3+NaPU/2qjyMG2hM5HN5WA=;
-	b=pRZagCV2KhiZjBKST0uNBX5WFdK1BcbIPG9ado5G9byxtqymsl7BiAim5hYWZOvyMBGO
-	 ZdaCBgV3lG63b/81FnJmKFxhMhzHAV8C9enxNYnMcF1lHdP+1hWtN5kAYE+7YnnBszGNE
-	 NfFxrgLsc5Z1ndD/i3ZWQHWr9nna87tFA/9qc/FGqjb+boKs3CMVTkhYp7qQevvElXpiU
-	 I7GUVdS+LyfqCOkROyB7rzoUDbHp2japi4VI7LYJ2ThYkE3E+wfyeXarfUrbuZjDMHA7j
-	 wqYMZ2ACQ+p+xsYvpIESpy03aGhGqEPCjKOVYRJb7lIt005QjDcXsyMx/Ei2kFIbG+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797866136;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qpryVxD8SWR58vq+kvRJDWDausk3n/q7Cipuls6CgjU=;
+	b=mQtVQIn+3tnnWymEqPTyhilv8tjhT31XTS+Ix6A3xns1gN28RCzsx0fWaaueLhfNKvMZ
+	 bbi86dvrHPwhEzRI7+lAm9XOEDA/d3ym63Lu+SAF5HfDo4qDOAqzZ/7phttt4AJmfj8rE
+	 +pL6lVsmRWyI0tL8Oc5IXqgxUuaoyGdnadkR14dcPOtuvAukLgituUW8W5JwYRBz4c4rQ
+	 HEJKTTekHH2J/Mw7ZE9IbNpfkK3EgfJVOHKG1HuaioKtCEYN5jrwJ5Sqm/tkrEj+Y/W03
+	 vrn+iVYFVfUR+A4dne2GhcQD2GQBz2UR3GhsuzWRLpkGzev3CKK5rhlrJT1HfxmOR4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhBADkhc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63EAE606A336;
-	Mon, 21 Dec 2026 14:50:39 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NxyKMY5F;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6CE75606A33B
+	for <rust-for-linux@vger.kernel.org>; Mon, 21 Dec 2026 15:15:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CE75606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhBADkhc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79C041F000D9;
-	Mon, 21 Dec 2026 14:50:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797864639;
-	bh=Q9EgfJSWeDQOyz7PfIR0Q3+NaPU/2qjyMG2hM5HN5WA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PhBADkhcljYy733ocFJ0VDlhPqxqF/bbYISzpfoz9Z5g9KLmfovcOc9DKo1pNGFkG
-	 3p0+ekJwVe1Yo7QhpR+0RrRkyMnTLutT0cDwj8V9qiSgaiapPkeAM4c4H4TtYZjN0n
-	 NsAM/Z1aJFxgnPZZf7Ew4xbJGMqTXjPYC5MzNeZBTHH5ItUa4Gm7kleGi3r1lMHuYF
-	 zDUvMB2QXPUAm/O3NgTmbh/n4wq87Avnqx5kkTQ69Aj1C+THtyvF7Z6TmyW9OYF/nv
-	 eVFfOa/aaDxpENYiwP996zzQSaFjQMXE+HBaRNltCeehpEbkyEkBbx8n7e1it20oVZ
-	 flzplfwqvE1kA==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: acourbot@nvidia.com
-Cc: a.hindborg@kernel.org,
-	abdiel.janulgue@gmail.com,
-	airlied@gmail.com,
-	aliceryhl@google.com,
-	apopple@nvidia.com,
-	bjorn3_gh@protonmail.com,
-	boqun@kernel.org,
-	dakr@kernel.org,
-	daniel.almeida@collabora.com,
-	driver-core@lists.linux.dev,
-	ecourtney@nvidia.com,
-	gary@garyguo.net,
-	jhubbard@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	lossin@kernel.org,
-	nova-gpu@lists.linux.dev,
-	ojeda@kernel.org,
-	robin.murphy@arm.com,
-	rust-for-linux@vger.kernel.org,
-	simona@ffwll.ch,
-	tamird@kernel.org,
-	tmgross@umich.edu,
-	ttabi@nvidia.com,
-	work@onurozkan.dev,
-	zhiw@nvidia.com,
-	Joshua Liebow-Feeser <joshlf@google.com>,
-	Jack Wrenn <jswrenn@google.com>
-Subject: Re: [PATCH 3/8] gpu: nova-core: enable zerocopy_derive_union_into_bytes
-Date: Mon, 21 Dec 2026 15:50:24 +0100
-Message-ID: <20261221145024.26126-1-ojeda@kernel.org>
-In-Reply-To: <20261221-b4-dma-zerocopy-v1-3-9d65b236783c@nvidia.com>
-References: <20261221-b4-dma-zerocopy-v1-3-9d65b236783c@nvidia.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NxyKMY5F
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D46A81576;
+	Mon, 21 Dec 2026 07:15:31 -0800 (PST)
+Received: from [10.57.64.114] (unknown [10.57.64.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 154FE3F85F;
+	Mon, 21 Dec 2026 07:15:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797866134; bh=/Pgg/6ELV1apb+pAREKG7sy1yXOsQ/cHWWccq3uNe08=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=NxyKMY5FU7QBH75TE2Dia0MyxBYr9L97MomJTjWFSo3YFwBBUdhc9LP+6Y9xVz7jF
+	 tb36e/72GGm+Ea3qnkuuYH/a7izKNsRHCnk28aKkj94/1bY03iWCPADoXjVmCaYGSf
+	 eiiBpcEgBLFKQtUbQ5DeXC6ME5zBo+C/EMCm/zUQ=
+Message-ID: <8c38a3c1-04a7-4240-8c7f-1df8cd4b5c96@arm.com>
+Date: Mon, 21 Dec 2026 15:15:28 +0000
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -82,39 +53,114 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/4] drm/panfrost,panthor: Refuse to export WB_MMAP BOs
+To: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Faith Ekstrand <faith.ekstrand@collabora.com>,
+ Boris Brezillon <boris.brezillon@collabora.com>,
+ Rob Herring <robh@kernel.org>, =?UTF-8?Q?Adri=C3=A1n_Larumbe?=
+ <adrian.larumbe@collabora.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Alice Ryhl <aliceryhl@google.com>
+Cc: kernel-dev@igalia.com, dri-devel@lists.freedesktop.org,
+ rust-for-linux@vger.kernel.org
+References: <20261122-pan-drop-dma-buf-hooks-v2-0-2ed42dce9db6@igalia.com>
+ <7e9bc733-1b03-4932-bb5d-062e43ba4842@igalia.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <7e9bc733-1b03-4932-bb5d-062e43ba4842@igalia.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, 21 Dec 2026 12:30:07 +0900 Alexandre Courbot <acourbot@nvidia.com> wrote:
->
-> Enabling `zerocopy_derive_union_into_bytes` is the only way to switch
-> these types (and the code using them in Nova) to Zerocopy. The reason
-> why it is not the default is that the rules for unions are not
-> formalized yet, but it is believed to be sound on all current Rust
-> toolchains, and is actually safer than manually implementing the traits
-> since the derive macros at least statically ensure that the types have a
-> safe layout (no padding and variants of equal size).
+On 18/12/2026 15:43, Maíra Canal wrote:
+> Hi,
+> 
+> Thanks for all the reviews! Do you mind if I push this series to drm-
+> misc-next now that all patches are reviewed?
 
-Cc'ing the `zerocopy` maintainers:
+Please go ahead - it saves me the bother ;)
 
-Cc: Joshua Liebow-Feeser <joshlf@google.com>
-Cc: Jack Wrenn <jswrenn@google.com>
+Thanks,
+Steve
 
-We discussed this recently with them, e.g.
+> Best regards,
+> - Maíra
+> 
+> On 22/11/26 19:14, Maíra Canal wrote:
+>> This series follows up on the discussion in the V3D cached maps series
+>> [1], about how to handle CPU-cached BOs that are shared through dma-buf.
+>>
+>> As pointed by Faith and Boris, when a buffer is shared through dma-buf,
+>> there's no way to ensure that a client will properly bracket their CPU
+>> accesses with DMA_BUF_IOCTL_SYNC. With WC mappings, waiting on fences is
+>> enough to guarantee consistency. However, with WB mappings, a missed sync
+>> can leave dirty cache lines behind, which another client can end up
+>> writing over.
+>>
+>> PanVK already keeps WB_MMAP BOs private, so this series only makes the
+>> kernel enforce the same policy on Panfrost and Panthor. As discussed in
+>> v1, the custom dma_buf_ops are kept, as they're still needed for
+>> IO-coherent GPUs.
+>>
+>> - Patch 1 adds the drm_gem_shmem_sync() helper, taken from [2], with
+>>    locking around the sgt walk and handling of unbacked/purged BOs.
+>> - Patch 2 converts Panfrost to drm_gem_shmem_sync(). V3D will also use it
+>>    to implement its cached maps, which I'll send in a separate series.
+>> - Patches 3 and 4 refuse to export WB_MMAP BOs in Panfrost and Panthor.
+>>
+>> The Panthor changes were tested locally on hardware and the series was
+>> also tested in Mesa CI (Panfrost and Panthor) without regressions.
+>>
+>> [1] https://lore.kernel.org/dri-devel/20261030-v3d-cached-maps-
+>> v1-0-0a6a6b363382@igalia.com/T/
+>> [2] https://lore.kernel.org/dri-devel/20251126124455.3656651-1-
+>> boris.brezillon@collabora.com/
+>>
+>> Best regards,
+>> - Maíra
+>>
+>> ---
+>> Changes in v2:
+>>
+>> - Dropped the patches "[PATCH 3/6] drm/panfrost: Drop custom dma_buf_ops"
+>>    and "[PATCH 6/6] drm/panthor: Drop custom dma_buf_ops" (Boris
+>> Brezillon)
+>> - [1/4] Dropped Steven Price's R-b, as the locking changed.
+>> - [1/4] Added a resv lock across the sgt walk, similarly to what's
+>> done in
+>>    panthor_gem_sync() (Sashiko)
+>> - [1/4] Stop populating pages on purged or unbacked BOs (Sashiko)
+>> - [2/4] Move right after the drm_gem_shmem_sync() patch, add Fixes: tag
+>>    and reword the commit message.
+>> - Link to v1: https://lore.kernel.org/r/20261119-pan-drop-dma-buf-
+>> hooks-v1-0-6c6f1629e7f9@igalia.com
+>>
+>> ---
+>> Faith Ekstrand (1):
+>>        drm/shmem: Add a drm_gem_shmem_sync() helper
+>>
+>> Maíra Canal (3):
+>>        drm/panfrost: Use drm_gem_shmem_sync()
+>>        drm/panfrost: Refuse to export WB_MMAP BOs
+>>        drm/panthor: Refuse to export WB_MMAP BOs
+>>
+>>   drivers/gpu/drm/drm_gem_shmem_helper.c  | 108 ++++++++++++++++++++++
+>> ++++++++++
+>>   drivers/gpu/drm/panfrost/panfrost_gem.c |  78 +++--------------------
+>>   drivers/gpu/drm/panthor/panthor_gem.c   |   4 ++
+>>   include/drm/drm_gem_shmem_helper.h      |  17 +++++
+>>   include/uapi/drm/panfrost_drm.h         |   1 +
+>>   include/uapi/drm/panthor_drm.h          |   2 +
+>>   6 files changed, 141 insertions(+), 69 deletions(-)
+>> ---
+>> base-commit: ce335050d9a670491139f5e4337934c3e963e7f4
+>> change-id: 20261119-pan-drop-dma-buf-hooks-98f7f19f3b51
+>>
+> 
 
-Link: https://rust-for-linux.zulipchat.com/#narrow/channel/605308-zerocopy/topic/x/near/637500993
-
-as well as in a call.
-
-If we are going to start depending on this anywhere, then we should
-probably mention it to upstream Rust too and consider enabling it
-globally.
-
-Joshua, Jack: do you know if anything changed lately? What would be the
-best link(s) to use to track this going forward?
-
-Link: https://github.com/google/zerocopy/issues/1792
-
-Thanks!
-
-Cheers,
-Miguel
