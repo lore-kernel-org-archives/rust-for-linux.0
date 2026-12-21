@@ -1,66 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845107;
-	b=QUTfFM03YwuE3i5RQ/cGKV6GSy/0QpZhATH6FIexo2sUR1TEhoOwUQ6NLbDoyQk1TntL
-	 O7bwKZlbZoQh7hOMLugXa8tiGArD/H0JM+DN8ignkCkX6MNp9lljXdX9fKZDHs6uNw5jI
-	 FC7WRQismXDb8haXSmjiHFqlVhRnF9vhnv+exCon7rlMarH/LaIATDPMeykf+mA0JhbPH
-	 vX6bfMt9sT95jynFRwIVQDpI9aGmh+f52Wv8e2qoVpRJ3m5MiI3j9dxjKvWfdaTRSBGYK
-	 7SRhfoYHtGxR77sCPI9XumzxzKcoryyIrtANLs6pLO/oApRVF0b3epjg7EjwdwW7j7Q==
+	t=1797864639;
+	b=hxLpE/4cfeQiPVFnNXZ5RXzdtGmOFini7+XehUV25eIDzMd1nLBLkSrU+RlzivXVnUua
+	 trF0B1Kf4IWWIpMlD+w/NrqgzYJfHoZ1ae7hgBo+rB8H6R0DsS0QoE6lOdgoSx0XPWl0h
+	 yLU4R2xnmG0w8sA6/L2GKxYWoN4+qfkHqocF3LJPpCErIMua5yMXSeCZ39k2xsX3ma06o
+	 SpdD6cth6bCYT+aVd7NReLwlVDeC4sclpdJfuSQ+u2qq+ZZiwRYqTmsG9rodozQC9SjGJ
+	 jskIDrY08cd0D5dr/3Ia/zTthTsWa8saoj7fCPhmv6j/FhcvBnLr6cUQ3p6OO1LtL5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845107;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=3qNmhxhrCICJaGMl/ldtlXzsRPtEYla8OvpPcjTS4fM=;
-	b=oykhxT4jmOjWayLu+i16KVIkTnOs1CPuJb1Tb3DH7KSo2/4tOk94mEHmS+QvO3skD4Jz
-	 ev9BSWZOGSYoGEAreYtq3Q7KBCtGM1qYiWpdn20b/NRhjZz+Sh3oOLugnqypDnnx0nUES
-	 vx4KrLLfKZfh3Y9NxNBo8yfOecV/IE2/YZxr49xoyRhhD3dAtC4H4gdri8uzwFr+ursFi
-	 z3GovcjmQBtGxhU6CHFzAMGHmYi4Y6iWuT6QlLvk8MsO/rfLcVhqlyWh40JWrOzO6eupa
-	 JT+ZzrVhu6oYV3Hl7Ih94vHgJm9BaL8Ndcx1M20jIl18rb8hYdziD8KBQkWp/JE6gWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864639;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Q9EgfJSWeDQOyz7PfIR0Q3+NaPU/2qjyMG2hM5HN5WA=;
+	b=pRZagCV2KhiZjBKST0uNBX5WFdK1BcbIPG9ado5G9byxtqymsl7BiAim5hYWZOvyMBGO
+	 ZdaCBgV3lG63b/81FnJmKFxhMhzHAV8C9enxNYnMcF1lHdP+1hWtN5kAYE+7YnnBszGNE
+	 NfFxrgLsc5Z1ndD/i3ZWQHWr9nna87tFA/9qc/FGqjb+boKs3CMVTkhYp7qQevvElXpiU
+	 I7GUVdS+LyfqCOkROyB7rzoUDbHp2japi4VI7LYJ2ThYkE3E+wfyeXarfUrbuZjDMHA7j
+	 wqYMZ2ACQ+p+xsYvpIESpy03aGhGqEPCjKOVYRJb7lIt005QjDcXsyMx/Ei2kFIbG+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9YZYTOC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhBADkhc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38DB606A31A;
-	Mon, 21 Dec 2026 09:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63EAE606A336;
+	Mon, 21 Dec 2026 14:50:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9YZYTOC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27AFF1F000D9;
-	Mon, 21 Dec 2026 09:25:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhBADkhc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79C041F000D9;
+	Mon, 21 Dec 2026 14:50:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797845106;
-	bh=3qNmhxhrCICJaGMl/ldtlXzsRPtEYla8OvpPcjTS4fM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=G9YZYTOCcCxgFtN8GzKKI1RuzKz/CCBflGbDl/Q/GSLBuPkT77QKSDfs9jTbcLDv5
-	 H4y5tL4Ag8DXAARx5d4VHV0E8vtwywixkSrMA8micU+yUsLW1FNq+udRZND4Ltp85L
-	 veKF1/ddEYFvaXaK/srcqQtaRejYaIc9U8kmaRVlPf6cFvdRvWHnm+wSGg6GA0rcpX
-	 /vYzZ8uANKDR7DFd9niYx2Bp3mi6sYxJxIEv5JTTqnOnvZrUNK8h/zrI70xGKYgZX9
-	 czjP/12hSW2jQWXeSt7VcQ7FDfhIeAuSZU7D/bSaA0E1iJUaCqEjAp00rnAqtLzpwX
-	 cM/6tL3S5tn7g==
-Subject:
- Re: [PATCH] net: phy: qt2025: request firmware before starting the MCU
-From: netdev-bot+sashiko@kernel.org
-To: poilandgginchi@gmail.com
-Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, andrew@lunn.ch,
- hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ojeda@kernel.org,
- boqun@kernel.org, gary@garyguo.net, bjorn3_gh@protonmail.com,
- lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
- dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
- acourbot@nvidia.com, work@onurozkan.dev, nathan@kernel.org,
- ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
- netdev@vger.kernel.org, rust-for-linux@vger.kernel.org, llvm@lists.linux.dev,
- stable@vger.kernel.org
-Date: Mon, 21 Dec 2026 09:25:04 +0000
-Message-ID: <179784510467.3147.4588076351053127118@kernel.org>
-In-Reply-To: <20261217-batch4-work-v1-1-c79d6dcf4262@gmail.com>
-References: <20261217-batch4-work-v1-1-c79d6dcf4262@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797864639;
+	bh=Q9EgfJSWeDQOyz7PfIR0Q3+NaPU/2qjyMG2hM5HN5WA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PhBADkhcljYy733ocFJ0VDlhPqxqF/bbYISzpfoz9Z5g9KLmfovcOc9DKo1pNGFkG
+	 3p0+ekJwVe1Yo7QhpR+0RrRkyMnTLutT0cDwj8V9qiSgaiapPkeAM4c4H4TtYZjN0n
+	 NsAM/Z1aJFxgnPZZf7Ew4xbJGMqTXjPYC5MzNeZBTHH5ItUa4Gm7kleGi3r1lMHuYF
+	 zDUvMB2QXPUAm/O3NgTmbh/n4wq87Avnqx5kkTQ69Aj1C+THtyvF7Z6TmyW9OYF/nv
+	 eVFfOa/aaDxpENYiwP996zzQSaFjQMXE+HBaRNltCeehpEbkyEkBbx8n7e1it20oVZ
+	 flzplfwqvE1kA==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: acourbot@nvidia.com
+Cc: a.hindborg@kernel.org,
+	abdiel.janulgue@gmail.com,
+	airlied@gmail.com,
+	aliceryhl@google.com,
+	apopple@nvidia.com,
+	bjorn3_gh@protonmail.com,
+	boqun@kernel.org,
+	dakr@kernel.org,
+	daniel.almeida@collabora.com,
+	driver-core@lists.linux.dev,
+	ecourtney@nvidia.com,
+	gary@garyguo.net,
+	jhubbard@nvidia.com,
+	linux-kernel@vger.kernel.org,
+	lossin@kernel.org,
+	nova-gpu@lists.linux.dev,
+	ojeda@kernel.org,
+	robin.murphy@arm.com,
+	rust-for-linux@vger.kernel.org,
+	simona@ffwll.ch,
+	tamird@kernel.org,
+	tmgross@umich.edu,
+	ttabi@nvidia.com,
+	work@onurozkan.dev,
+	zhiw@nvidia.com,
+	Joshua Liebow-Feeser <joshlf@google.com>,
+	Jack Wrenn <jswrenn@google.com>
+Subject: Re: [PATCH 3/8] gpu: nova-core: enable zerocopy_derive_union_into_bytes
+Date: Mon, 21 Dec 2026 15:50:24 +0100
+Message-ID: <20261221145024.26126-1-ojeda@kernel.org>
+In-Reply-To: <20261221-b4-dma-zerocopy-v1-3-9d65b236783c@nvidia.com>
+References: <20261221-b4-dma-zerocopy-v1-3-9d65b236783c@nvidia.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -70,118 +82,39 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Mon, 21 Dec 2026 12:30:07 +0900 Alexandre Courbot <acourbot@nvidia.com> wrote:
+>
+> Enabling `zerocopy_derive_union_into_bytes` is the only way to switch
+> these types (and the code using them in Nova) to Zerocopy. The reason
+> why it is not the default is that the rules for unions are not
+> formalized yet, but it is believed to be sound on all current Rust
+> toolchains, and is actually safer than manually implementing the traits
+> since the derive macros at least statically ensure that the types have a
+> safe layout (no padding and variants of equal size).
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Cc'ing the `zerocopy` maintainers:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Cc: Joshua Liebow-Feeser <joshlf@google.com>
+Cc: Jack Wrenn <jswrenn@google.com>
 
-- [Medium] The patch is incomplete: other probe() failures still leave
-  the micro-controller running.
-- [Low] The patch has Fixes: and Cc: stable tags, but the commit message
-  never says what goes wrong for a user when the 8051 keeps running…
+We discussed this recently with them, e.g.
 
---
+Link: https://rust-for-linux.zulipchat.com/#narrow/channel/605308-zerocopy/topic/x/near/637500993
 
-net: phy: qt2025: request firmware before starting the MCU
+as well as in a call.
 
-This moves the firmware request and the size check in the QT2025 probe()
-ahead of the MDIO register sequence. With this change, a missing image or
-an image larger than 24 KiB makes probe fail before the 8051 is released
-from reset.
+If we are going to start depending on this anywhere, then we should
+probably mention it to upstream Rust too and consider enabling it
+globally.
 
-> probe() starts the 8051 boot ROM before requesting and checking the
-> firmware image. A missing image or an image larger than the 24 KiB program
-> memory therefore leaves the micro-controller running after probe fails.
+Joshua, Jack: do you know if anything changed lately? What would be the
+best link(s) to use to track this going forward?
 
-[Severity: Low]
-This isn't a bug, but the commit carries Fixes: and Cc: stable tags. The
-message doesn't say what a user sees when the 8051 keeps running after a
-failed probe.
+Link: https://github.com/google/zerocopy/issues/1792
 
-Doesn't the next bind clear that state anyway? probe() always holds the
-micro-controller in reset before it configures anything else:
+Thanks!
 
-        dev.write(C45::new(Mmd::PMAPMD, 0xc300), 0x0000)?;
-
-Also, phy_probe() re-asserts the optional PHY reset GPIO when drv->probe
-fails.
-
-Could the commit message describe the concrete impact, such as link
-behaviour, bus traffic, power use, or a failure on re-probe? If there is no
-such impact, should the stable tag be dropped?
-
-> diff --git a/drivers/net/phy/qt2025.rs b/drivers/net/phy/qt2025.rs
-> index 470d89a0ac006..8bee36c31f873 100644
-> --- a/drivers/net/phy/qt2025.rs
-> +++ b/drivers/net/phy/qt2025.rs
-
-[ ... ]
-
-> @@ -70,11 +78,6 @@ fn probe(dev: &mut phy::Device) -> Result<()> {
->          // The micro-controller will start running from the boot ROM.
->          dev.write(C45::new(Mmd::PCS, 0xe854), 0x00c0)?;
->  
-> -        let fw = Firmware::request(c"qt2025-2.0.3.3.fw", dev.as_ref())?;
-> -        if fw.data().len() > SZ_16K + SZ_8K {
-> -            return Err(code::EFBIG);
-> -        }
-> -
->          // The 24kB of program memory space is accessible by MDIO.
->          // The first 16kB of memory is located in the address range 3.8000h - 3.BFFFh.
->          // The next 8kB of memory is located at 4.8000h - 4.9FFFh.
-
-[Severity: Medium]
-This covers the missing-image and too-large-image cases. Can probe() still
-fail and leave the micro-controller running?
-
-MICRO_RESETN is released (PMAPMD 0xc300 = 0x0002) and the boot ROM is
-started just above. Every failure after that point returns through ? and
-never writes PMAPMD 0xc300 = 0x0000 again. The rest of probe() looks like
-this:
-
-        for (src_idx, val) in fw.data().iter().enumerate() {
-            ...
-            dev.write(C45::new(dst_mmd, 0x8000 + dst_offset), (*val).into())?;
-            ...
-        }
-        // The micro-controller will start running from SRAM.
-        dev.write(C45::new(Mmd::PCS, 0xe854), 0x0040)?;
-
-        read_poll_timeout(
-            || dev.read(C45::new(Mmd::PCS, 0xd7fd)),
-            |val| *val != 0x00 && *val != 0x10,
-            Delta::from_millis(50),
-            Delta::from_secs(3),
-        )?;
-
-If an MDIO write fails in the download loop or in the SRAM-start write, the
-8051 keeps running from its boot ROM with program SRAM only partly written.
-
-If read_poll_timeout() times out on PCS 0xd7fd, probe returns -ETIMEDOUT
-while the 8051 runs a freshly loaded but unverified SRAM image. The size
-check only enforces an upper bound, so a truncated or corrupt image gets
-through it and can reach this path.
-
-When drv->probe fails, phy_probe() in drivers/net/phy/phy_device.c only
-does this:
-
-out_reset:
-	/* Re-assert the reset signal on error */
-	phy_device_reset(phydev, 1);
-
-QT2025 has no remove callback either. On boards without a PHY reset GPIO,
-nothing stops the MCU.
-
-The commit message names "leaves the micro-controller running after probe
-fails" as the defect. Would it make sense to also add a common error path
-that asserts MICRO_RESETN on any failure after it is released?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-batch4-work-v1-1-c79d6dcf4262%40gmail.com
+Cheers,
+Miguel
