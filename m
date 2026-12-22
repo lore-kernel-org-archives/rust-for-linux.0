@@ -1,79 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.133
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797942524;
-	b=xZwLAS789qQvGuR2eYGGdY1RJiJiustL/1cISex+82id62EVo5CC9lb8DKAJJ7Rqx+YI
-	 RCsK4qEODSlX322cVDTMSV/Yici0hUT8GKERDlihlLmY8kgwTEZcLc+4HqzL0Ou9GcnyN
-	 byc6e2E25dCqw+cLDptIj766K8nMYAXqBj2LrdopijU6qVKLQiH1v3WBPGUK4i8em2ZOR
-	 lILKv0cN2gkFJv+aRQ2IHGdjrp6wRpe1yNqXEsmaJtY6dFFSPtmdn1XkKEKx59De5ZeLX
-	 ZQIqre4bivhSUCyP9lNoH9ICEuPkgH8PURmgWWAQkdcG/QSmSPO/uE40qGjmg9MOuIA==
+	t=1797944142;
+	b=zCm5R9+hsmYyp2cNOfZoaklBRahMe3BREHdrb29oqa2b85g5madvV8+G7vLVvKVlEJJm
+	 JkI+taVVjj6gldv+a2nHe+TumqOSOIKN9kimtOkle/yCjFUVDW56hHn+I1EQf29QySxAE
+	 IxP2vzw4PajEfTDefe/M8qFxIS70/joGp4hU5QfMEbC/B4xVaCkq8WMrprG0qOPDqOs6C
+	 e2WdXEA0KaJaGC5X7AfHBZD9qL+FMLd7+DJl+wYj7J4HOFTRw29Tc7y1d+rRhVOIIlWmu
+	 G9UlyY+LiLh2j/1Lvgka9fNPhJon9ydX9WVoeQuA8cO4+M56MBwBZTs3AHBU+7qO1vQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942524;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5VziACOXxX8nU+gFcOAV59IFp2+DheMIToZP7blv2CI=;
-	b=Y1WBhNmX/62MSYpJGQ+TBtHkiXUUWCzr8J7Y++7ua1yuUNa8OST8RRfA5j5oDkJWM2qv
-	 ZGLpYlURsDDL/wVO3Rp20Q3aY8c+I5iwXsPtrqrOuZYcwMOMx3AcJxmgl5nDXLONJZvl7
-	 us8IyBNeh0kalkJ7kx0wAowuMnnGexW1+Hnxs20GYBX7KwzowJD0wNfztBMX8TChU+RoJ
-	 fCggwSCOI+HTtRFZTfSi0M93innPWPbQs4uQLP+HLGaL8RYm3NAsgP+NNkvMYgLpkpe/v
-	 D/W8lsAOAK/ArqglMJb/O6zigSUacueXM2tQmaqIFwPgozv+2CbPOZZQOf+nehEgosg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944142;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7Q55XUrzsnjhYZl3XHTkDfm8tFrhbYSH2t0QHDb8bs8=;
+	b=NkEAnU6aWgwIc4XG7DSqKYI98eKgdMiegYP1lXuinuyoU98CzAG7Z3TiaCFuZGBSYD4J
+	 kGgImp/QGuvLSvd/DOwr6aC19r0TePjH2gqKX+DEs6xqScmkVG+jzKo8LYlBqsgJfQbY2
+	 GikK4A6dfHx2ui5h2g7UvcxBI2CWbnmUjD+RxHQs/Oi5MDQ1Pt3i0PVTnbpVCGIyHY9c1
+	 e+As7kIRzsy89XHkpaMwasoKJLZxPtYN+g1nIlF3CcmT1HMUug7nq5pZNkg92jfcMOvEv
+	 qikFeqHActIxhA0Pd3HW0+C+0723/t3iFGoz/U2Jj8AdakQL7wLP8jdOjqak0JGJrxw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebFXkPY6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=xJC9A4Dn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.133
+Received: from LO3P265CU004.outbound.protection.outlook.com (mail-uksouthazon11020133.outbound.protection.outlook.com [52.101.196.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58380606A31A;
-	Tue, 22 Dec 2026 12:28:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850DB606A31A;
+	Tue, 22 Dec 2026 12:55:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 850DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebFXkPY6
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797942523;
-	b=SQiYP97L38ta91Fojo6sLX6/Syjxl6TzMlQkfEi0K9EmjHnebVXyX63QmkGGB38BfhLx
-	 tLEGbI4dnNMPsOHbclTLoVc2uUzeRVRBK3uw6nV7KWy0890y1Mc1dyVTkaWw6WviAiIQv
-	 4kwLTsn2La/7qwQGKAah7j9QQd+KqShzXfA9WGlr2AlaKV0R1c8emjKqLv41BUcOUAJa2
-	 P0TZmui01g393cfoPH3Be9lQkQLyl8l01AfBkktk5uf8uQVoIRBHBw76P2GzUb4C2Mmt3
-	 itWpV+vIeEADpb7zTqs8+/gBlqRaeMYvDoSl0gajj1zJ/43+2b8JihJNLSP9nvJhvew==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797942523;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5VziACOXxX8nU+gFcOAV59IFp2+DheMIToZP7blv2CI=;
-	b=V8okXnxsBiXuqTxvNx+O5wR6cPnCKUeXW39oZH0hY9SXCY6lYOZJASdK/3EhhjnSqCqA
-	 +D1JJFiMFsD9m1fVTEHCflSMot71HjxIBt18RtBGwljeUApJiypBpxlQLFyHBhvbtSloe
-	 6jXntMVIxxDjzDvnZdRzs/Jzm+bWLA9hLNIh/JAguHhpl6eVaJe8tUDQTLt+VwlxaFzug
-	 w3k6WvSGuDnP3eJ9EpGOq/Bez1XIMZCP/rz3KVxbXtUKgBWBqmFeJb/J6Bl1Ly8Wy86Pz
-	 bO4vdACa4tjrEILP/xL3ukBjpXSeLUzNvFUzIFhB2nKPFx+Wiuhqf0Yt5iMw4oQIGng==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 387011F000D9;
-	Tue, 22 Dec 2026 12:28:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797942523;
-	bh=5VziACOXxX8nU+gFcOAV59IFp2+DheMIToZP7blv2CI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ebFXkPY6kX2Mjb705ujhRXRzNuq8UdgCdcmC1yOc90TfFTtt4hm++6jlJSW/fRwcP
-	 m31WHSKfHMgfCF1oh9i7bFYDpI5YQN4fHqBoGggZYIHFaIqUjT0udsD+Dr0Kh0zvVu
-	 l6E65yw+Z0anVjZkDepx+2whQHNCOOs1T/K4AlHYCdR8QvkrjKTYyhY6cOPdwSavZG
-	 LpCyHH3V+Em0p8BURrnyR/LEA9SWxkr6EF6LJHG2k8d4OAP6t4SkeXB46qzEgLGGiG
-	 3M2uKwn2nqVJno/oP9XKTKFqXLLUdDTEt/WJnHSDfcA7m4FjoO+OgX6BRWl+qlJKlu
-	 aCrBiyWGbg5Tg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8DA3C56780;
-	Tue, 22 Dec 2026 12:28:42 +0000 (UTC)
-From: Juha Jeon via B4 Relay <devnull+jjuha.vt.edu@kernel.org>
-Date: Tue, 22 Dec 2026 12:28:24 +0000
-Subject: [PATCH v2] rust: opp: hold the required device in ConfigToken to
- fix a use-after-free
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=xJC9A4Dn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ip1hqcv/jZZjUKoU8OOkaRTA4pfe+ijIAw6qgdNIwrAj4irYV9IVEtGFeFWvDjm/YJklAkbEFZ9N1ofQovfHtJgwCmfdIYaVPPnth6nRyulD+IhBkcNbQC3HfS2hdS0FvzlBtssqeoRS/foT/TCD/EhCrIc4id9Bqbcunhr7/LUvOjP3p4d8ZCr5sUu5+kWqxRX1Omh8sUYMq10H3ZQ1G7fXMWhyC/0ympTkS/cZZ3d/TVxpK+YYAWnzUTuSwmAymR528LeAYHckv9qAtFeiSpJJ8qt/yjvL+S6SnAUrozTpgGC3mTVApyCZBO3JGjiB4JSFavxKJJC4FXp7biBA7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7Q55XUrzsnjhYZl3XHTkDfm8tFrhbYSH2t0QHDb8bs8=;
+ b=w0PuGAbtQZstipUv0qwACugL3vGvxhX60jDBMQ65ScWf/U5+xaeWKQYbgVw85mO+xchfty/Cd+U1x7Tjt8NFjR1+2znSgWwFT9VpDZaWuJDMtaqAo2fz4x39TzKAFCwKCaOUKSntQ54dNIp8XF0QnK14YTtLQ6RIwulR5aH4QsbGsLG9/nhamlsfv93V7MBGXyRC9yTdzQZKs45GEhr0XwA1bgzfl8uOqZggQJDkx4CBbnsnFfM7vZW2UsNDDdcYcwaNPrSasUan4Ru+pAan1ZTRuAznzuswv7KPCfpknh4FlJ5/KV5ANAzcAhsacCZhGlIFmo+4S6F23KqyuOX9oQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7Q55XUrzsnjhYZl3XHTkDfm8tFrhbYSH2t0QHDb8bs8=;
+ b=xJC9A4DnyequFjBYTJlymgvQcbMge8FbOdT1udFH0yyXFFf0jR16qT5VnuREI654qOwA4HbwTW+NblKFT81f5K4bdWC7X7THC3V6UG4KEka09EZW5yq4bd5lA16BVM2zVgFK57GOImmIj4q5aj0VdB0vfVIBWwKLilUjwljeUSQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO2P265MB2752.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:147::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.6; Tue, 22 Dec
+ 2026 12:55:38 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
+ 12:55:37 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 12:55:36 +0000
+Message-Id: <DNRA05UOKCJT.XYN6ZO8B6MAX@garyguo.net>
+Cc: <rust-for-linux@vger.kernel.org>, <linux-media@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <rcu@vger.kernel.org>
+Subject: Re: [PATCH v4 2/9] rust: DmaFence: Implement Deref for FenceContext
+From: "Gary Guo" <gary@garyguo.net>
+To: "Philipp Stanner" <phasta@kernel.org>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
+ "Trevor Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Sumit Semwal"
+ <sumit.semwal@linaro.org>, =?utf-8?q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, "Matthew Brost" <matthew.brost@intel.com>,
+ "David Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
+ "Paul E. McKenney" <paulmck@kernel.org>, "Frederic Weisbecker"
+ <frederic@kernel.org>, "Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>,
+ "Joel Fernandes" <joelagnelf@nvidia.com>, "Josh Triplett"
+ <josh@joshtriplett.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "Lai Jiangshan" <jiangshanlai@gmail.com>,
+ "Zqiang" <qiang.zhang@linux.dev>, "Lyude Paul" <lyude@redhat.com>, "Joel
+ Fernandes (NVIDIA)" <joel@joelfernandes.org>, "Boris Brezillon"
+ <boris.brezillon@collabora.com>
+X-Mailer: aerc 0.22.0
+References: <20261222101534.620641-2-phasta@kernel.org>
+ <20261222101534.620641-4-phasta@kernel.org>
+In-Reply-To: <20261222101534.620641-4-phasta@kernel.org>
+X-ClientProxiedBy: LO4P123CA0603.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:295::19) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -83,176 +117,80 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-opp-required-dev-v2-1-87a7b33583d4@vt.edu>
-X-B4-Tracking: v=1; b=H4sIAOdsKmsC/32Nyw6CMBBFf4XM2jFtDU1x5X8YFkAHGReAfUVD+
- u9S3Ls8ybnnbuDJMXm4Vhs4Sux5mXdQpwqGqZsfhGx3BiWUlkrWuKwrOnpFdmTRUkLT0SAa25h
- ajLDPVkcjv4/kvf2xj/2ThlA6xZjYh8V9js8ki/cnnyRK7GphjRSm1/pyS+FMNkKbc/4CPFnnS
- L8AAAA=
-X-Change-ID: 20261215-opp-required-dev-8aec09d9850f
-To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
- Stephen Boyd <sboyd@kernel.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, linux-pm@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, stable@vger.kernel.org, 
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, Juha Jeon <jjuha@vt.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797942522; l=6373;
- i=jjuha@vt.edu; s=mir6; h=from:subject:message-id;
- bh=Zun64/XS4fHlUixuxFjz76w+OlTMePgxDWa1i7N78Do=;
- b=65Q0RlyKVEXBnaYlrQB71d1CspOjiBoEE9LB2YBDWit+ftdoDukm94GVxKp4oXy2ibZRRL7D6
- qmpmGTQqbTCAW/KxxVScQUxzQdbiD5gRFzjlxbj8L8Gtj79MpzDloAG
-X-Developer-Key: i=jjuha@vt.edu; a=ed25519;
- pk=+Su1nHA9TVNSDwJn1gukeF/8lCMOto+hEOEZR8XHrvU=
-X-Endpoint-Received: by B4 Relay for jjuha@vt.edu/mir6 with auth_id=1882
-X-Original-From: Juha Jeon <jjuha@vt.edu>
-Reply-To: jjuha@vt.edu
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO2P265MB2752:EE_
+X-MS-Office365-Filtering-Correlation-Id: cacfa8f4-7312-43db-70ff-08df602ae02e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|10070799003|18002099003|22082099003|921020|10067099003|56012099006|261102123227099003|261009223027099003|261021121427099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	wxBXwUs1uRS0tbrSSih+3SwvaNvq7m1okPeVS+Gf3oSGC1s0EQM7mIsZ0wzgIPFcPnD6J2HrG8VdchuFzOUVHHrhTBE4wWO03PGzcKpQXrhF16I/r1SOzl6Srdyhk4wQQEt+syTBtPG5CYxlp/DkOD8RGwTUKqE+FHIkjtTDiOTvvTaCABqOdTIJCsa9rtOULticKHc23HSsOgXeanZt3T6ckHXCkvRoxh4DnJJza4Q4iVH5LJlXj4/O1agZnuDlSaugkpu5zsqsLYrnKCECc/hUE8x4It+liaslck3+FnXdYzpXclUUzyVk0HVO1soLRixiviDpHQeHgkWKKNm0BDOYuJ4QexPX9LzuuBw8Vm+myxHSD+iL/eR/tCYJNzLgfdHqXgFXnU1zVF6HbDRdiuYXYokw5CdxUjYv0caPQ+dnns3XV6si1SpYgqP9WLdddWozmRSOaeiYzAdKmviT93RJ0UCcNwXLuilCA9WB7Sy+89qcu2E/xSEs8yfwkxpG8wEIAQhbYwy7DzqBWitYGfM5xauSNfLj+a/HeDnJ99oDees5DQU1q1H2f3v0arMwlY5mQ/ZUWFRxP7EVpcv7qcA67SSWdkSLCTHjxGWNZ0VFnYZGT+b+Z0GPPe2XDIYrnKugA4Dzll8cT5zDdRlBtjn+6VY/ZfZ+JZkDJnabGtmwKRRMlmbNFlzODuWmTnxBUOkaO4Jm/OjPPuZwuOTcYQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(10070799003)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261102123227099003)(261009223027099003)(261021121427099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?V1hwYm0yQXpmU3dqZ3R6dm8wRU1wYkJsN1JwVHIyM3JWYU9vZ3hRNUtlMm9E?=
+ =?utf-8?B?VXZWZzZoTVE3Y2wzTXFCZUcrRXhadWtacXZRdjhGLysyNmFWVVB6VldqMG93?=
+ =?utf-8?B?THVMcnFWZHlBNG42OWxpRkE5R3lTMFRsVjFTNUx6RkxISFJjTVZYSk0yRVpl?=
+ =?utf-8?B?dG9JOUJtRXc5SXVHS0lVZkt1US9PRXVPblNublVyRzN0VS9XbnlMdWFpRnpu?=
+ =?utf-8?B?RHNIR2c0MzB5N1Y5TU9oc1R4aytSdmY0MTJLaXkxV3hDbndOMHBBSTM0RTRn?=
+ =?utf-8?B?WldCQjRRSzVRN1AzUGh5eGVnQWwwUEZHRW4xQVpNaElVMWUzRWpKUzZjWE4r?=
+ =?utf-8?B?Q1pmalY0dytvL2pMSEV6RHRRd0NQUjNhSkpiUFlWM1lkc0I0WmtDTmZBeHdp?=
+ =?utf-8?B?RE9aY2huVGMyT0R4bjcycUIxMWtzQW5idnArc0tLQmxka3FIMDRWdURleURD?=
+ =?utf-8?B?czNxU2Y4OWZTdk1TWUVzN1h2V2hQRStBaStnZGEwRmZpTHRoeVBHZjVWTndM?=
+ =?utf-8?B?RTBMY3NGMWlKd1BDV3hjNTN4WVRRYjhNMWkvQ29tLyt1ZStDTTZoUVViZ0xn?=
+ =?utf-8?B?bDFKVGNkTHJZNTNYYmlZNFUvYkJISzhVZXZTdEtnQWxRWUR1TExKK1o2L3BM?=
+ =?utf-8?B?eEJDbWk4b0Z4enNRNGg5R3ZUcGkxQVh2TFBZR2dQNk5wd0NCcXJUVjNBY0kr?=
+ =?utf-8?B?dFI1S0J2ZnBud0lBczUxTVdDSzVqZis0eE51U0krRmYxN2t1TFl3dXNXUVZk?=
+ =?utf-8?B?T0JKSFBHdXVnNnowNnNwM01pVzJidGZTOWt1b0FZVW1zL1FFL1hJbktGRXpt?=
+ =?utf-8?B?azBjWnc1ZXdTdDExaHM4djU2OFZSb0JQUDNkSExRY2FPOVljU21mTjdsWDZW?=
+ =?utf-8?B?eWZ5cCsvYUJyOWc0aGIzRTkxZW9yNzZHc0hJWmEwZkdIM0ZoLzh5aVIzQlBD?=
+ =?utf-8?B?ZFhiRHNvVmYxSlExZUNRV05mWjRBVXlqaCtFK3ZtZHdkWHZjcldOTFJkZy85?=
+ =?utf-8?B?YUZtTGpIbXQvTVprcUQzQmhuTHhWTFcrYStsTUlFeDZtS0ptQXJmZGphaTJp?=
+ =?utf-8?B?WUJDK05mZUZMS0M2VlJWSXJzakpVQlFMZ2w1U3I1dGJKUHVKMTcxb2JvSG8r?=
+ =?utf-8?B?UndnMDJjaldIOEFHTlJXZ2crcUVaN2xrYXlUM0k0amg0dEtMQnRaTzl4WGFJ?=
+ =?utf-8?B?bk44eUN2TEdDaDhIbEZ4aEVQcllYenkvdEhjb3M4S1FoQVJienlhNEdFRTRD?=
+ =?utf-8?B?OWRXS25LNzFpbldML3gvc1cybnJZS2pRdjNIZ2RaTlF2TDl5TE96cGZXUWlD?=
+ =?utf-8?B?aGc4VFFHYmx0bzNWa0pJdnB3bjgxSS9zWGV1c3lhR1RqTVUvTXR2aHF4eHo1?=
+ =?utf-8?B?MnVMM2p2eXI4TGpLRjVZVklYUXlEUlVQU05leTdYWC9VV01CTVFxYlMvNUY1?=
+ =?utf-8?B?M2lFZXMrNWwwVXlrNVNxNHJNN0JLdlJVQkZWSFpMeng5OUNvTWNOOEVwQ1R2?=
+ =?utf-8?B?clJ1V0k3RU5GaThlNWg1c3A5MWI4cDNCWUZ3aGYyNmlsTFRneEJmSWE0MFkx?=
+ =?utf-8?B?alUxSWYrTHlzY2VkcGg2L2kyUEJjQVhqUUpvSzNrU3JWNGZKTFRQN3cwbjdJ?=
+ =?utf-8?B?T1VkVmYvcjFmT1ZWVitvbTlIUVo1RUd0S2lJcE01ZGJvaFBPTE8yVi9oZ0JW?=
+ =?utf-8?B?d1lKSk11SmM1Q3Y0RmFQMWE1V2l3RW1UL2ZKOGorS0F0SHdKRExmdFk4SGp2?=
+ =?utf-8?B?eDN3S29CQU5ZY2tMZDY0RDJuVXNadU5tRExPaTk5SU1EV0RSSjVlQWZGUlo0?=
+ =?utf-8?B?bm1SRUhiOXEvWUJmMWRPYVpPbFdzaUxOeStsVjFXcDVYU2czeU5vUHl6TVJB?=
+ =?utf-8?B?dm0vV1JVMkZCZEdqQnBtWkhWN3BzSnhHbjlHck9CV0lrQnBTTjh3djZUbnlW?=
+ =?utf-8?B?TTFKbHN3SzVoTmlmREJTSTJLSmZZcUw2Q1dlMXdhdVJVakNndmZCZjlPdkxD?=
+ =?utf-8?B?Nm04eHg1YVdqUDExWTRvK0w2cUw2VlhBakZTZ1hXVEdBa244Yy96OWxhckpU?=
+ =?utf-8?B?anpBNFpZaHNXbWdZRVoraWxxU0RadWpJZEx2TXVwT0JCVkx6YkdBQzNpSkla?=
+ =?utf-8?B?R1J6OUZZbG5EMHdmUWtDcGFDUWtRWUZZNXBoaGp5TjFPdlpvb2QraHhSa29w?=
+ =?utf-8?B?TWI1YXQ5cGlUeXAzZVJWRC9YUXdQeC9Rd3FkZGpBdkhDdTBiUkpqOS8vaUQx?=
+ =?utf-8?B?a2hDY3R0bVNQaTlpTGxLYXc0ZWZaY29nZ01YTHR6WWdVMWpXb2RCZ2ZHSEU3?=
+ =?utf-8?B?OFV4aGQzNWg3R2lQTmp0azArUzhoTlR1bkE1b1RPbU13Szdjek1NUT09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: cacfa8f4-7312-43db-70ff-08df602ae02e
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 12:55:37.7232
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0hbUaDaP1opxPEkn92lhj8AvXOCM4OChiu04phKR6yyg0JbF+x/+/DitiIq8CJ/TLV0Pak5AaPbw5MMBGuknlQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO2P265MB2752
 
-From: Juha Jeon <jjuha@vt.edu>
+On Tue Dec 22, 2026 at 10:15 AM GMT, Philipp Stanner wrote:
+> A FenceContext carries data, which the user should be able to access.
+>=20
+> Implement Deref for FenceContext.
+>=20
+> Signed-off-by: Philipp Stanner <phasta@kernel.org>
 
-Config::set() passes the raw pointer of the device stored by
-Config::set_required_dev() to dev_pm_opp_set_config() and then drops
-the Config, and with it the ARef it holds to that device. The OPP core
-takes no reference either: _opp_set_required_dev() stores the pointer
-in opp_table->required_devs[], and _set_required_opps() uses it on
-every OPP change until the configuration is cleared. If the required
-device is freed before that, the next OPP change reads freed memory.
-Safe Rust code can get there. So, the abstraction is unsound and the
-SAFETY comment on the dev_pm_opp_set_config() call is wrong for the
-required device.
+Reviewed-by: Gary Guo <gary@garyguo.net>
 
-Keep a clone of the ARef in ConfigToken. Fields are dropped after
-Drop::drop() returns, so the reference is released after
-dev_pm_opp_clear_config(). Update the SAFETY comment to match.
-
-No in-tree driver calls set_required_dev() today. In a test, a module
-with no unsafe code calls set_opp() after the required device has been
-removed. On v7.4-rc5 (arm64 QEMU virt, KASAN), every iteration gave
-this report:
-
-  BUG: KASAN: slab-use-after-free in dev_pm_domain_set_performance_state+0x3c/0x8c
-  Read of size 8
-  Call trace:
-   dev_pm_domain_set_performance_state
-   _set_opp
-   dev_pm_opp_set_opp
-
-With this change, none did.
-
-Fixes: ce32e2d47ce6 ("rust: opp: Add abstractions for the configuration options")
-Cc: stable@vger.kernel.org
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Signed-off-by: Juha Jeon <jjuha@vt.edu>
----
-The fix could instead go in the OPP core with get_device() in
-_opp_set_required_dev() and put_device() in _opp_put_required_dev().
-That would cover every user of required_dev, but the C users today
-(genpd and dev_pm_domain_attach_list()) clear the configuration before
-the required device goes away, so they do not need it. I can send the
-C version instead if you prefer it.
-
-With either fix the removed device stays allocated until the
-configuration is cleared. genpd has taken it off the domain and set its
-pm_domain to NULL by then, so later OPP changes skip it.
-
-ConfigToken does not hold the device passed to set() either. The OPP
-core keeps bare pointers to it in four places. The clocks named in the
-configuration and the table's own clock keep a pointer to its name,
-which clk_summary in debugfs prints. The table's interconnect paths
-keep the device, and interconnect_summary and the icc_set_bw
-tracepoints read its name. The tracepoints also read it when the paths
-are put as the table is freed, which can happen inside
-dev_pm_opp_clear_config(). The table's device list keeps the device
-until the table is freed, and debugfs reads it there when a table
-shared by several devices is released. So, a ConfigToken kept after its
-device is freed can lead to reads of freed memory, but only through
-debugfs or tracing. None of these is reproduced. C callers have the
-same rule. Holding a reference to the device in ConfigToken the same
-way as the required device would cover the usual case where only one
-device uses the table. I can send that as a separate patch.
-
-Tested on v7.4-rc5 (arm64 QEMU virt, KASAN) with a test module that has
-no unsafe code and test-only scaffolding, a genpd provider without
-hardware and a bus whose unbind removes the required device. The
-control keeps its own reference to the required device. Each case ran
-15 times, 2000 iterations per run. Iterations with a KASAN report, the
-same in every run:
-
-    v7.4-rc5               test      2000
-    v7.4-rc5               control      0
-    v7.4-rc5 + this patch  test         0
-    v7.4-rc5 + this patch  control      0
-
-rust/kernel/opp.rs and drivers/opp/core.c are the same in v7.4-rc7. The
-patch builds on v7.4-rc7 and applies to next-20261211. The test module
-is at https://github.com/jjuha0/rust-opp-required-dev-test/tree/v1.
----
-Changes in v2:
-- Add Cc: stable (Andreas Hindborg)
-- Reword the SAFETY comment as Andreas Hindborg suggested
-- Add Reviewed-by from Zhongqiu Han
-- Link to v1: https://patch.msgid.link/20261215-opp-required-dev-v1-1-a50d8108b663@vt.edu
----
- rust/kernel/opp.rs | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
-
-diff --git a/rust/kernel/opp.rs b/rust/kernel/opp.rs
-index 62e44676125d..c18af86e6be2 100644
---- a/rust/kernel/opp.rs
-+++ b/rust/kernel/opp.rs
-@@ -314,12 +314,17 @@ fn config_regulators(
- ///
- /// Returned by the OPP core when configuration is applied to a [`Device`]. The associated
- /// configuration is automatically cleared when the token is dropped.
--pub struct ConfigToken(i32);
-+pub struct ConfigToken {
-+    token: i32,
-+    // The OPP core keeps the required device's pointer until the configuration is cleared, and
-+    // takes no reference to it. Keep one here; it is dropped after `dev_pm_opp_clear_config`.
-+    _required_dev: Option<ARef<Device>>,
-+}
- 
- impl Drop for ConfigToken {
-     fn drop(&mut self) {
-         // SAFETY: This is the same token value returned by the C code via `dev_pm_opp_set_config`.
--        unsafe { bindings::dev_pm_opp_clear_config(self.0) };
-+        unsafe { bindings::dev_pm_opp_clear_config(self.token) };
-     }
- }
- 
-@@ -492,10 +497,14 @@ pub fn set(self, dev: &Device) -> Result<ConfigToken> {
- 
-             // SAFETY: The requirements are satisfied by the existence of [`Device`] and its safety
-             // requirements. The OPP core guarantees not to access fields of [`Config`] after this
--            // call and so we don't need to save a copy of them for future use.
-+            // call, except the required device, which it uses until the configuration is cleared.
-+            // The returned [`ConfigToken`] keeps a reference to the device until then.
-             let ret = unsafe { bindings::dev_pm_opp_set_config(dev.as_raw(), &mut config) };
- 
--            to_result(ret).map(|()| ConfigToken(ret))
-+            to_result(ret).map(|()| ConfigToken {
-+                token: ret,
-+                _required_dev: self.required_dev.as_ref().map(|(req, _)| req.clone()),
-+            })
-         };
- 
-         // Ensure the closure does not accidentally drop owned data; if violated, the compiler
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261215-opp-required-dev-8aec09d9850f
-
-Best regards,
---  
-Juha Jeon <jjuha@vt.edu>
-
+> ---
+>  rust/kernel/dma_buf/dma_fence.rs | 9 +++++++++
+>  1 file changed, 9 insertions(+)
 
