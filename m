@@ -1,87 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934642;
-	b=SYa9dJjgpu+Hex9OBTWw5IIRquVM2DZHHeLQaSn39xcVDx05oq2ACkgxZWd4Ne5iEFEW
-	 pvMS5pC3Y1pshA4Ud2kIYOec3BqlUS4cIQKIa8PM4drP1ZIM6wHY2tqaM20+yq4wMTXel
-	 yaqQCQFkY+IITq4IA8VeeZgVeYlFuAm2IojTvYGO3zUoBaiCjP5nR1Mq9pqkyzNpLZ/fS
-	 JQjSY7i6BvOYObhQivoEGa3cbD9gmnabOV2hccyMQoGPpMGOIlRFDQmOK2aM3lDQxeeuH
-	 PbKoX77kTAXxy455/KkJgwDsZaapUOWiF1l8U1eEPkhCTvGR/iZXHglCYrkMCNF/ifQ==
+	t=1797934658;
+	b=3nmSd5LSNL5uOa7g49yQMXxNTE0E7N6EnQLgS2Qq8pHLyHbusiKuK30f2j3bRoZ0cOFk
+	 va4++7WGTLCux/QEo0ygEstAN9CNMgD7s7p3/S7R7iA8VozoSRY4/yCUzPFBOJZ3T5l2X
+	 13UNvSpc/lEskWP7Abg5GQNkBB8aAwXY9wYFMDd81qsGs9qCPhw8dU9ckZgnnL3N+7E1p
+	 KPeV9iHc+7sRq9to5tCwhW47A4/iEISQS3B+z3wJh36cG0PBNGhmompODJ10BKqgHvqbo
+	 OOyJHzjOBF7EQrAT93Q92eMWeRpx8ujNWzZ+5lqKUfiekA7OSRc8QLlTEyEDNcMF2rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934642;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VNp12YEnvd0ryL09OTM4yDACw+B7mRG2efhueX/BrKI=;
-	b=XdKnkeDOBhNMvKT4p0mkFBd7btwjNymFj0n/C3gbqISgSxW9J8OwKVxV2znlHhmIeVoo
-	 MTNW8aQP1nSupHUz7Yw2pD5ocMVeKHnLlcaCHIWKRjF1NiWPC+6z/aYhT6P+YZiPAaaXb
-	 e+cIdy1AKBLELS0ZIevkHjybpmx2lmmGVJc93z3yofSgBO+N9A1U4Wujk7/9AO9E5HmOE
-	 2yskLF1IWpt6RMn4YiZiwv/XCepRE55UyinTPLi1Zhesl/OB8C4YszymClt9fRzJPdFsS
-	 bpXYG30oJMZyw+nBBdJiFPt0gRYDtVg9T3KKcjmfH7J2HPUtAukLPKGekhweuxGBtXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934658;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=H0GfGVGFMQaJFGqEPQvWbC76ne3vf0G0cgLVeGbxOrM=;
+	b=aoj5C4cOYvRV9ahAc/mGWv+MNgLEuSd1eXG5DgCjWzIpNwGC8+Atsj6UWzKZ0KVeTec8
+	 JbKym3jMQVi5fKmjy3+SXrOOBO+01dB079oxdff5I9chgqMAW6MC6UwRVrnNHkZBwf73j
+	 4bvwZJ9LQpydV8yykfu3uJ4XEJBBKp7IVOPiSpb7Dbk8Gr+XvWGsISQm8MQumweu5c1SD
+	 DvNAtoJdAcYLh2FvLBWP2Poip97MKcRJq6/LhBFPLY4CYtjINoHHAF2TKgGVaMaaZWJdc
+	 pC1OGIvXxrPLGsqv6LyRufUmj3uyXFQDlJCYb3clyGRB8aHSho22CdGr+9aFbktEM0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2jmWlKG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=onurozkan.dev;
+	spf=pass smtp.mailfrom=onurozkan.dev;
+	dkim=pass header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b="SB8/3umG";
+	arc=none smtp.remote-ip=79.135.106.111
+Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 977EC606A31A;
-	Tue, 22 Dec 2026 10:17:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B903606A31A
+	for <rust-for-linux@vger.kernel.org>; Tue, 22 Dec 2026 10:17:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B903606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=onurozkan.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onurozkan.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2jmWlKG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7F51F000DB;
-	Tue, 22 Dec 2026 10:17:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797934642;
-	bh=VNp12YEnvd0ryL09OTM4yDACw+B7mRG2efhueX/BrKI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g2jmWlKG6Oe4kr1KTbI8iAhDdSFKp113Tfc4cGYPzrAPEY8qHAfWicqByiWe1GtWn
-	 jUBzMg649YlgiaOCQkdJ3PbIvGIHDX9fl2KYfs1UdPzrekTbubjlU3GjElVyjFUvUB
-	 +wCDb6kivWBqzKkK3NZWTzizxuo3JtQD4KN97DxLd/r+warTtxzqVSbMun4JTDncWj
-	 GR4jmoI6Y6HxVFnIOekNOswxHEFtYvzB/aRsn2YUPSOs0DTUZVPh7KCB4NTpdwg9JU
-	 lrOv4nmCu/5fLTowxtYaQsNAXl3PMg+nRJjMqWtXgwveFkvydsgPYTGdNp8i6WNiFe
-	 48xsKRpZUKDwA==
-From: Philipp Stanner <phasta@kernel.org>
-To: Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Matthew Brost <matthew.brost@intel.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Lyude Paul <lyude@redhat.com>,
-	"Joel Fernandes (NVIDIA)" <joel@joelfernandes.org>,
-	Boris Brezillon <boris.brezillon@collabora.com>
-Cc: rust-for-linux@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	rcu@vger.kernel.org
-Subject: [PATCH v4 9/9] MAINTAINERS: Add drm::JobQueue to drm_sched's entry
-Date: Tue, 22 Dec 2026 11:15:35 +0100
-Message-ID: <20261222101534.620641-11-phasta@kernel.org>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261222101534.620641-2-phasta@kernel.org>
-References: <20261222101534.620641-2-phasta@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=SB8/3umG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onurozkan.dev;
+	s=protonmail2; t=1797934655; x=1798193855;
+	bh=H0GfGVGFMQaJFGqEPQvWbC76ne3vf0G0cgLVeGbxOrM=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=SB8/3umGB7/3cwh7Ez2SX4fIRHrEnNlc/CGiUOD0GcXkYrHRYQ5x5mrwetPOp0oJ7
+	 +PNSUZ1zRwMxNBAaMxU1SoOY8hY2uRGnC0EvukkTXx4sJJ92vDN5xvifltSKJ+NB3d
+	 qAhcoQAwSd+u3gOkaEYjJowODmsSn/cBoIlYtOQYyrus3llYSuvfxov7WnCc2XMd8o
+	 15ixmyYzfTMYoLHVsMIMiX3SNnBvZt+jE+xGY33gL/tG5djIiw6mL3EWtIiULBep/Q
+	 VAo8oDWpfnqbzRkGJclycYHnMPVdRCWjJsvv/IachJcOKFy11B8KDy0KrhfXNmUYYL
+	 Sd0zebJuUgbyA==
+X-Pm-Submission-Id: 4jtrfL2tGlz2SchF
+From: =?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
+To: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Cc: dakr@kernel.org,
+	aliceryhl@google.com,
+	daniel.almeida@collabora.com,
+	ojeda@kernel.org,
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	tmgross@umich.edu,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	driver-core@lists.linux.dev,
+	rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH] rust: io: restrict resource request flags
+Date: Tue, 22 Dec 2026 13:17:24 +0300
+Message-ID: <20261222101729.161665-1-work@onurozkan.dev>
+X-Mailer: git-send-email 2.51.2
+In-Reply-To: <20261222063310.614883-1-georgeandrout13@gmail.com>
+References: <20261222063310.614883-1-georgeandrout13@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -91,31 +76,72 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-The DRM subsystem now provides drm::JobQueue, a Rust dependency manager
-and load balancer for GPUs with firmware scheduling. Since it resides in
-the same problem space as drm_sched, it is reasonable to maintain it
-through a common entry.
-
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Reviewed-by: Gary Guo <gary@garyguo.net>
----
- MAINTAINERS | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index d35cdeb5f730..e4ff2dde1780 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9267,6 +9267,7 @@ T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
- F:	drivers/gpu/drm/scheduler/
- F:	include/drm/gpu_scheduler.h
- F:	include/drm/spsc_queue.h
-+F:	rust/kernel/drm/job_queue.rs
- 
- DRM GPUVM
- M:	Danilo Krummrich <dakr@kernel.org>
--- 
-2.56.0
-
+On Tue, 22 Dec 2026 01:33:10 -0500=0D
+Georgios Androutsopoulos <georgeandrout13@gmail.com> wrote:=0D
+=0D
+> Resource::request_region() passes arbitrary resource flags to=0D
+> __request_region(). This allows safe Rust code to incorrectly mark=0D
+> non-RAM resources as System RAM.=0D
+> =0D
+> Consequently, memremap() can return an invalid direct-map address.=0D
+> =0D
+> Mask out flags other than IORESOURCE_MUXED and IORESOURCE_EXCLUSIVE=0D
+> to prevent callers from overriding the resource type.=0D
+> =0D
+> Fixes: 493fc33ec252 ("rust: io: add resource abstraction")=0D
+> Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>=0D
+> ---=0D
+>  rust/kernel/io/resource.rs | 8 +++++++-=0D
+>  1 file changed, 7 insertions(+), 1 deletion(-)=0D
+> =0D
+> diff --git a/rust/kernel/io/resource.rs b/rust/kernel/io/resource.rs=0D
+> index 29771355cfce..78ead20bb06a 100644=0D
+> --- a/rust/kernel/io/resource.rs=0D
+> +++ b/rust/kernel/io/resource.rs=0D
+> @@ -98,6 +98,9 @@ impl Resource {=0D
+>      /// Exclusive access will be given and the region will be marked as =
+busy.=0D
+>      /// Further calls to [`Self::request_region`] will return [`None`] i=
+f=0D
+>      /// the region, or a part of it, is already in use.=0D
+> +    ///=0D
+> +    /// Only `IORESOURCE_MUXED` and `IORESOURCE_EXCLUSIVE` are used.=0D
+> +    /// All other flags are ignored, and the resource type is inherited =
+from the parent.=0D
+>      pub fn request_region(=0D
+>          &self,=0D
+>          start: PhysAddr,=0D
+> @@ -105,6 +108,9 @@ pub fn request_region(=0D
+>          name: CString,=0D
+>          flags: Flags,=0D
+>      ) -> Option<Region> {=0D
+> +        let flags =3D flags.0=0D
+> +            & (bindings::IORESOURCE_MUXED | bindings::IORESOURCE_EXCLUSI=
+VE) as c_ulong;=0D
+=0D
+Can you use Flags instead of the raw bindings here? I think you would just =
+need=0D
+to add Flags::IORESOURCE_EXCLUSIVE.=0D
+=0D
+- Onur=0D
+=0D
+> +=0D
+>          // SAFETY:=0D
+>          // - Safe as per the invariant of `Resource`.=0D
+>          // - `__request_region` will store a reference to the name, but =
+that is=0D
+> @@ -116,7 +122,7 @@ pub fn request_region(=0D
+>                  start,=0D
+>                  size.into_raw(),=0D
+>                  name.as_char_ptr(),=0D
+> -                flags.0 as c_int,=0D
+> +                flags as c_int,=0D
+>              )=0D
+>          };=0D
+>  =0D
+> -- =0D
+> 2.47.3=0D
+> =0D
