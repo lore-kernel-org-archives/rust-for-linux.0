@@ -1,98 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797904620;
-	b=mn/meALRRez1oeR8DydpaNn5XlqNF7LIcl1xgNsgm5DZCFbD0g6bmxUyaXOGGNskF8Zx
-	 0rTj8coOd5Cn0gJCxeytyrCLX2ATxVoi1IjV0RoWM74ZlAKxCHyynIphA01T9TKdqzLz9
-	 csAqbjjFybliEMUs5K0kBn7XsVjoC1qB0v8NvZp7MRPFWNzCHNrAzsH129gJq48gmuz4k
-	 S0YrUVv6FibdJ4xZVTWqwSNaep0kHQXkKPskwSJWA7N3eC57K9Pbgu0tVMYxDQK/8FMAk
-	 prt67QX6eSXem61/gGQWOns8FsOr3EBbn5jwpQkJ7D5j69lGGSTbh/VE20U5Of7ZiNg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904620;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797909802;
+	b=hGGxOxHk+UaUEBktE/8/uaMZpfvnhXzJHfyt8Lte+R6S800J9BFkuRk2GxCUsp0FJy++
+	 7ixODaK84f2knlG3/NrOPgs23MWSqvgInI2OhZBdO02IxeueAGzMiZLyzZ3L9/9kHfExn
+	 sdOJmu3d/OxnQ27pa0oggf69+rqGeWw1v1lUFs9nCAcBxgmpG09HZRiYd66ofjFP8r1lG
+	 fjYCTRksmwdjKFeTZlkvWlSBo0w58hQYam/vJoMbBaiS3YmIibrNo7T3LDL3bhfa4unMk
+	 VSZrI+KusxgxR9SM/76yqTA5a1P+d95R4bnTnGioTyFEoWx468mCCPhjYBzjfDHwuHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909802;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=TExJg9KX1Y9xajlEsa6s7iSfNYNR729u2G220swyovY=;
-	b=hj4nO7edvd6j+0ZsBN3TE60Ad//0N8DDVjidRCRlJFq9RPJiXLfSJ2YcP2ZVc6zMYGJX
-	 si8Ms+zTMsiuptlTeaDqhb1J79+qPicQbCGR5PpFefm/mdVZevKVu0RLeTNpNhG1iQtfJ
-	 ISsG2k5DWmmgJTIEEZaoS5Je1EcUCIXNVzWrwMoKGHvuuly3H3/1tBdEvzyjydCM21ipD
-	 fS2UC8/jsKz3sOKD1GS/f+eQnt461sCVlaS8B0htyr1n3vkOI7kSktXgrPblcxuv7Bvwq
-	 XIJea10X7HVJAXHZQcOCWemc77FVyJ1VPoxkwRKEzj/i+okCcHVBW2UOOcvUL3bp32g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8YgiFtbpZQU/be8+hcrQd/NpDo5nP2GexA6aiHf1Zbw=;
+	b=g23fh45FEsXUQkEWdbLeg4QaPN9Qs/6XFfuiAlsVK2TjkcFbHx2QEwR0h1Ial2U8ejca
+	 rp4hJObOdNrj2TjfYxp/dBfo7oiwt6MShlxl6KjTHYKnLk7Xog5V+tPIcyNVvJTgbd/Lo
+	 uvKbqm0dRkZQ3BAJn+HLTS1Qw32gI02ltHPoxiBfyMRCZPwdAPzhvaITI0vumcuHP8OXg
+	 mPUoF8d0Je8tgcU0DJrNQYx/cOFCIAxYQXXaNbX3SD1Mc7GU1E1zsKyGrP7vGrxGDRv9V
+	 AE6WJNB4unMdtx7Q91tmQ7wCeLg80pnySvQFVWGUceKK1ogQpoTI0+vxCzjKU6at/rQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lMUO/k27";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xrFTvqTN;
+	arc=none smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5713C606A33E
-	for <rust-for-linux@vger.kernel.org>; Tue, 22 Dec 2026 01:57:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5713C606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8780606A336
+	for <rust-for-linux@vger.kernel.org>; Tue, 22 Dec 2026 03:23:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8780606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lMUO/k27
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so2963061fa.3
-        for <rust-for-linux@vger.kernel.org>; Mon, 21 Dec 2026 17:57:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797904618; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Lo2uidOp8Bi9wnfPHeeC/5HlZgvlEuAwB3D3ZPSAWSizwN+bGmJoi19K7Ojh45TfP/
-         9qzRbgSGyJD/lIdM7kX2AqDMuccn8BYfbH+W/djlXdGcfVn4izOgJxizAs7H/rBq+GFG
-         f0NO597y/Z6LW4wTWYklun1TLvpflX4Z2EgkMdJH9W/Hb5A2SPDIxg+WpG9aIgp4K0ed
-         uEAqjYnBsvR+7xclccyhCzliTl1ofghZZsDO9XgJ1jYfNcXZXGU/Ce6hm0mBNRmgUJFQ
-         wrNci6fFdU6x3HbNn535xL+VIJX61R+Re1p8c+T6z8EPhZx8sTLIJAbutVfM73BjDt/7
-         e2PA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=TExJg9KX1Y9xajlEsa6s7iSfNYNR729u2G220swyovY=;
-        fh=9yXZN5mAX1TI9EMyfJaGsYhZvKbsqahvlDt4hmFBblY=;
-        b=XUE17BSyXI1ZxxOnBnfaFvzmNpFonJil59rEQ+khwnozZmSHCKftakd8Ym3mKu2w0W
-         0ChNXc0xOI8L9Xv2+/+F3ktTj484ao/ZLrCZ9IJbb8SSXLKWlSk0qvFf4Vukv2F/2Nei
-         sN8N2cIhuF9YRQLQ/pzre/BPpGMvjrAsZCpoBYy0aG/Pb9NISq5ISTIAeuSggFUS3ktE
-         H3UgNG+9fY0GuAv/OQxeu5T+LHQZUUB1C2ijZ4uTf9vnzTDw7dIN0pzz2xiYhBMprc7d
-         aN/AuSH0dcDHuIl3NLAZcLyDCVorO4lbUhy9nXQiodRMWeyim0kQovLzrFvcby/WY2/z
-         fTpQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xrFTvqTN
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9243e459b1aso9709676d6.1
+        for <rust-for-linux@vger.kernel.org>; Mon, 21 Dec 2026 19:23:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797904618; x=1798509418; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TExJg9KX1Y9xajlEsa6s7iSfNYNR729u2G220swyovY=;
-        b=lMUO/k277H64/FleblYqpNtBDBphnFiDl4yx0cizs7qRDmCtcXuoClNKOiMT03qXlj
-         mSV4xCdtUnamyC4+HnhsIyszfHNioD9Lx/oLBA/VNsBTK6saVYT398/llzbxf6R+5Z+6
-         xNds6TZxJi9eKZIOEYnHZWpfqo5BhwVT7NzAg8d9aTj/7Ycqt7C8cUG1Cd0E9Ia6JSRE
-         EeDip1zIo02POhm9OnoMlgziK8B/Dgl4nz5dEdtjr1xJnNjzdSoyx9qKLZtYd4a90gYW
-         7XQ1aToRU4DmCFl0hozmjk75wRVxN5okjHlC+eiANyiNNFLUAQwwA2y96ZSBIFDA4IhA
-         UgPQ==
+        d=gmail.com; s=20260707; t=1797909801; x=1798514601; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8YgiFtbpZQU/be8+hcrQd/NpDo5nP2GexA6aiHf1Zbw=;
+        b=xrFTvqTNAp5qMaSeXCo3Pc4am8bV8AKPPBxweoEb4DmtieoUHORkD0HYdB8dFLZ4cO
+         H81SlQI87xErkyHnqQYhd3rD51Woi2c4ZtqPpnV8uczK/+SFN4+qgzFjdTfiwGNz9qCE
+         Kj3EF0+4nKTou36IR8wYQoUnK+k2hFsRyiRc0QyX8DqFBbxMV000nggxnN0Ea33Zcy7J
+         Il3CoeM1pYoGt9+4VA5tuSKnVLx0nfhhe+L/FtDLLARAOnJWepcn+k5tacwzvia2xi68
+         LV1bxP4KptFktEHl9gXZLiOmmr64MQEhjgY9Hz/L7khjWzXEcYGP/YF3ItRKizp28iD0
+         VBYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797904618; x=1798509418;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=TExJg9KX1Y9xajlEsa6s7iSfNYNR729u2G220swyovY=;
-        b=sZ7b0Uy2jnPPOr1fqTFzx+Eu6UUMkiwOAysAb8Y7ksbuYd90PhA8A4oLLj2TT8zN3g
-         8p+NHoeXjwYNRi8aajzOcglRxX2osHnvyp5ljBMW4hGdDfpx9PVK2gbUedmzDbLEdmE1
-         ZVXJhwUP3bXqd3ssdXO/8BxuXPLGNzjNs80+LBLhD1acXo+dx0IoIB966eKjOHWHDNQS
-         A2v4eSakwaifuwY/te3V39Yan33sNnavKjX8zSr0VSN8Su2plFOLzDHDArM3GGMnOUJu
-         KD4bVEYqKcfwl0KrXCcYKlVpBaGSyxxmC2aTjwgN3DiwVBU8r7LbpM8g8bqR/6XrxU7W
-         N8dg==
-X-Forwarded-Encrypted: i=1; AL+hErEYB33dNdLUwUNDkDXF3DSB/If/oZYW+uHhyCmlrkTO0ylh3VY1Vb5+FcuyW/3nDwnmAWEMY/E3r6N1SZLnvA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVsuDz5hvxd39OSd5U2wZHqpj6puzgYpKKf4CWROEooylkGcad
-	R0DAXqMI8xC+E+okAv1OVJMQwhUHsMGTS+dcE/Yzb6rtqzOO99VSrvDF21azT8KlIrQs7coj7c1
-	yWm3yBPx1iT1FKOhvinstGTKcHI/KUV8=
-X-Gm-Gg: AZFdTZfRo1v8ZpC/tnc6sIvsj+vEI9xjL//mcU1GsUz5UvXs/38QxZ48MmIAuvOqGT6
-	dNlsyUUZj/ZZm+Gix7FGIn1kAdmLRZEK1pOgpN3a+Eb1jggc56lMNqjlsIWsSexAclJXz15ifUv
-	pAFe2UAq/U3MGJgX5cbNrhTOBYNPz5c6mC5Nn6znAPCVfgJbYP55af92/96gc5irWM+/705k/uk
-	j8TiJe9MaMdk6RoKOu2vDi5JsjrfVhj0p2Gwd/6B2TPWhcxEEw8AB6Wf4jven24E3DHiFheSWZh
-	3N8BXgqAxikmN/tGG1Qdyi0f3Qh1fGgyReQ2saxQo3EAIzrnGPi1X0cVzfS6DPjv3NFilxxgJRi
-	MoR1SHyHCquZ/YK5NhbG2erea1DdbFXVlNQwoGmeVIaNXbR7TMDxxsH2w84LwsNsKyb8f6z4QEy
-	z4iUF9HsIBbBX4n9qg2kJ08zX/6s8oCVmuoSA2
-X-Received: by 2002:a05:651c:1613:b0:3c0:dd7f:8a0c with SMTP id
- 38308e7fff4ca-3c254e04dcdmr1388491fa.10.1797904618150; Mon, 21 Dec 2026
- 17:56:58 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797909801; x=1798514601;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8YgiFtbpZQU/be8+hcrQd/NpDo5nP2GexA6aiHf1Zbw=;
+        b=qNOxVvP+6GPMlWV0wmVE9dj6Rn3Lo747YHHdp49YrC+K/98LT7/ogJlyPAHSYo5Xz6
+         vv83MTVZyr6Tz8OAWMk/x2eHRb0JEizzrdnrnQjNDaEScQmgT3NR+fFMBtfL8acMSQnw
+         wbhbmLrHlY+se7nB/VkbKHABt6bkXY+BBuFmRCycyz8KAqPEMxEkv4lbbZljIWWRHzZM
+         LhIaf8nDkg55EnqemzuySZleFL7AHQPDu3BCkCwuVUaawMw6LepHXSVlZ1n/GHE4OqUh
+         /n19xICT/SS3kyKyu3oZXxT9FGSor9VG7ct3NESP09UBmB9igVSXQhWTo3BWd+8Hktmm
+         CPwA==
+X-Forwarded-Encrypted: i=1; AL+hErH4LtNouZhYgzTiva3JEWgZPUv7kcxdj+RX711l8/YITOT76UkbULPBC4SlRyNCtED4bJJpeQ14Hb2AO685NA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFI2/XGuyxgYnw8Y/szsBKBmXQGVP7UniDqHN4OgeP1DAHBnjlR
+	bXzm45/VAQk9M92zprqOqFc1O0eewBsG5mFZu7GIJCNirBrutBwjF+voDBrfClj+vKY=
+X-Gm-Gg: AZFdTZcMxsXh/YoBnoCD9fbLaNMqIYcbN7LW/752UNxjfp2bCjFxgdxx70QPWNg7rrS
+	CbFQb2sZOW9/QNiTpmgbf7wgHqnb1k5Z/+HsZXi67F94h2jpRzoCLB7R5xYvMqT77sf7swUTozx
+	1vxjzAt/0+ua5Xa9yBJy52Qae+4QKo6wDxrQ4+wDE9NjL+i9fywX+rJ5W3ikFvhpjMG9yvX+PC/
+	FBXOptFnhCyvZ4j2DA/0bUJ+Rm+zpziKIbk/2JPlLO3q6mDX43jywmih0lmfWeZR4fV3omBprT7
+	w78q/94sxQp5uwBsE8X189PfS6ZccfT26ZKHcTX4OgRs+28W3zbgjONnJB5VS5VjIZjK4MSxNtd
+	1piEZqjrZIy2H3NWN8SY5IO/joX2MfnmNPj3L4v6dCTu9Jzt29iyjd16a/EL4V2toveom5jKkU3
+	OHSECxl/4n74wWZRDGhnng5x0FXn2dZ6ahipLCndPo/RE2o9qo+Gq+qFdvCxx1iFj0T9oDGNBcz
+	WME+llvi7Xqmzcqm8LfyPBpPQpRAvOd+bAfCel01R6QGU2stiuJbZit+qV/zJDZKosuN7RKqYJN
+	xMQv+uKr/7xOW2LogVYS0igU696zloILagF1eZO4ay1N3qR2MbDw4s4Vie39Lh3vDfAyrGs=
+X-Received: by 2002:a05:6214:1d2b:b0:923:cdb0:d6c8 with SMTP id 6a1803df08f44-9249d049ef8mr37871026d6.33.1797909800835;
+        Mon, 21 Dec 2026 19:23:20 -0800 (PST)
+Received: from tofu.taila6b446.ts.net ([128.210.0.165])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247821802fsm63833626d6.9.2026.12.21.19.23.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 19:23:20 -0800 (PST)
+From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+To: dakr@kernel.org,
+	ojeda@kernel.org
+Cc: bhelgaas@google.com,
+	kwilczynski@kernel.org,
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
+	daniel.almeida@collabora.com,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev,
+	andrewjballance@gmail.com,
+	linux-pci@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Subject: [PATCH] rust: pci: reject non-MMIO BAR mappings
+Date: Mon, 21 Dec 2026 22:23:16 -0500
+Message-ID: <20261222032316.2324296-1-georgeandrout13@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -102,58 +110,74 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Date: Mon, 21 Dec 2026 20:56:47 -0500
-X-Gm-Features: Aa3M54oYGvFjuQ3lpcBs6l63NuHtoV1Qwgc7H4q2eMLRPoBKKWT02pY6fT8PMkM
-Message-ID: <CAESH5oc_rVt6LBOiY1-C-06B2=h54zVCX7KP1-mSeWGD=a91QQ@mail.gmail.com>
-Subject: [BUG] rust: opp: duplicate OPP insertion can cause a use-after-free
-To: nm@ti.com, Stephen Boyd <sboyd@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, vireshk@kernel.org
-Cc: linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+pci_iomap() can return a port I/O cookie rather than a memory-mapped
+I/O address. Bar::new() unconditionally wraps the returned value in
+MmioRaw, violating its invariant for port I/O BARs.
 
-The Rust OPP abstraction assumes that a successful call to
-dev_pm_opp_add_dynamic() creates a new OPP.
+This issue was previously identified in the proposed port I/O support
+series and remains unresolved. On x86, accessing such a BAR through
+safe Rust can cause a kernel page fault in rust_helper_readl().
 
-However, dev_pm_opp_add_dynamic() also returns success for an
-identical, already available OPP without acquiring an additional
-reference to it.
+Reject non-MMIO BARs before requesting and mapping them.
 
-Consequently, Data::add_opp() can create multiple owning tokens
-for the same OPP. Dropping these tokens can prematurely free
-the OPP while an ARef<OPP> still exists.
+Verified using QEMU's pci-testdev on 7.4 (c912c0c963de). With this
+change, MMIO accesses continue to succeed while mapping a port I/O
+BAR returns EINVAL.
 
-On 7.1.0-rc4 (287afdc7671a), I reproduced a KASAN slab-use-after-free
-through safe Rust using the following sequence on a PCI device
-with no existing OPP table:
+Fixes: bf9651f84b4e ("rust: pci: implement I/O mappable `pci::Bar`")
+Reported-by: Andrew Ballance <andrewjballance@gmail.com>
+Link: https://lore.kernel.org/rust-for-linux/20250509031524.2604087-1-andrewjballance@gmail.com/
+Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+---
+ rust/kernel/pci/io.rs | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-    let freq = Hertz(1_000_000);
-    let volt = MicroVolt(1_000_000);
+diff --git a/rust/kernel/pci/io.rs b/rust/kernel/pci/io.rs
+index 953e16735c6e..a87e4f474709 100644
+--- a/rust/kernel/pci/io.rs
++++ b/rust/kernel/pci/io.rs
+@@ -8,6 +8,7 @@
+     device,
+     devres::DevresLt,
+     io::{
++        resource::Flags,
+         IoBackend,
+         IoBase,
+         IoCapable,
+@@ -197,6 +198,10 @@ pub(super) fn new(
+             return Err(ENOMEM);
+         }
+ 
++        if !pdev.resource_flags(num)?.contains(Flags::IORESOURCE_MEM) {
++            return Err(EINVAL);
++        }
++
+         // Convert to `i32`, since that's what all the C bindings use.
+         let num = i32::try_from(num)?;
+ 
+@@ -294,8 +299,9 @@ fn as_view(self) -> Mmio<'a, Self::Target> {
+ }
+ 
+ impl Device<device::Bound> {
+-    /// Maps an entire PCI BAR after performing a region-request on it. I/O operation bound checks
+-    /// can be performed on compile time for offsets (plus the requested type size) < SIZE.
++    /// Maps an entire memory-mapped PCI BAR after performing a region-request on it.
++    /// I/O operation bound checks can be performed at compile time for offsets
++    /// (plus the requested type size) < SIZE.
+     pub fn iomap_region_sized<'a, const SIZE: usize>(
+         &'a self,
+         bar: u32,
+@@ -304,7 +310,7 @@ pub fn iomap_region_sized<'a, const SIZE: usize>(
+         Bar::new(self, bar, name)
+     }
+ 
+-    /// Maps an entire PCI BAR after performing a region-request on it.
++    /// Maps an entire memory-mapped PCI BAR after performing a region-request on it.
+     pub fn iomap_region<'a>(&'a self, bar: u32, name: &'static CStr) -> Result<Bar<'a>> {
+         self.iomap_region_sized::<0>(bar, name)
+     }
+-- 
+2.47.3
 
-    let first = Data::new(freq, volt, 0, false).add_opp(dev)?;
-    let second = Data::new(freq, volt, 0, false).add_opp(dev)?;
-
-    let table = Table::from_dev(dev)?;
-    let opp = table.opp_from_freq(
-        freq, Some(true), None, SearchType::Exact
-    )?;
-
-    drop(first);
-    drop(second);
-
-    pr_info!("Frequency: {:?}\n", opp.freq(None));
-
-KASAN reports:
-    BUG: KASAN: slab-use-after-free in dev_pm_opp_get_freq_indexed
-    Read of size 8
-
-Dropping the remaining ARef<OPP> also triggers a reference count
-underflow warning.
-
-I wanted to report this finding, although I have not yet identified
-an appropriate fix.
-
-Best,
-Georgios
