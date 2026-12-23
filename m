@@ -1,113 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035911;
-	b=zE9fIuM6MtBEv3Cb5D1pH6tPDpZiH4/9de/8CYqy5bSfSAuF1Y9aJls/MJbIX6YutDXN
-	 Ke3NU86HpQVe4bvOFswvDgk02khbJhX0uWd+9nheoEpxSldzgs+Nka31LFjSC3YJ42Bh3
-	 XYTh8XewCw89RyIyO1fEtQOl2ynDYitHrFnO31ebi917Y4F0wZooFxxu/59n3UHjl1LuZ
-	 kKkoFHiRxDxLi0Vpq0SaLNNu5qj54EE/CyneXw/8RK4agb9B2TzYZ/afLydE93YRF2me/
-	 4zy9ty/2mPLwoqJnvgIvip0KcYJfxC+/HOQBnxOl6JV9wX5GsoWdbG9osXm+echy9nw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035911;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=2pbub/Rhk2cMGY0k6MhPFfmfP8sUtqP8UaUvZVeC/JE=;
-	b=Z2CIVelcXMeDNS1zctu/epe51OAQW4pkysY07Ht9LkD5FWUpJSxNzM7ieJ+kXyjk7rBf
-	 ik5TUemkG+tr3ZDF3V0qz3XZS4LWtys+TigdVBND6XhoM5w8EWE5az7dFzLMrNZhAHcVz
-	 g8inkiNkvPnAutpCuf8q79LWTLTsbItBJbr10l6q2DSb0w+G7g6ze1XONMyE0hENBeymk
-	 XsifbhGWXHrE+lx/ejhsUmJR0oPmCk1bzAaIFEzzuEuoHlUDMp9kj+FbhYejNn1GAS2lI
-	 Ttlk7n8d+3BIP/+pV2SnU6dkRQH5nsbD1hN1GCKtXEyoJvNcFT3ytTr+Fpg4Dsam9iA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="BeX0wV/h";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q9D8h3nQ;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798043309;
+	b=xy6YU2ZU1BF8NoLSLgi3oNGgcz4jw6enJqs5Z1wn3ZKvYhf5Cfth2+sLhWOr4xIYQLv6
+	 cNtZCMnfgr23akwK8nJN9KNzg02HN5YfVU9i/cTh5znNtO1oWUXMcJUc5QFY8YRH4v6v1
+	 2I22ea3SDC8fUyic0wOFtmxuFfo5avlB2ryNzQ0se9iX5pa4clsGqT1eS882H0izLQF33
+	 MGNw9hkEFWz2cTTlbl0aqIiEKfdF1hbzCVMQ/TQ/3HvFsVAwf3BgQ2b+gy+Bd4CgKNRfK
+	 tv1q4KTdmm+X3OplcQsdzFgQjgdwbQJ1szDvudvKu3Wlk+SH+cjO1LF1qBiSQDO6kPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043309;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0OagLymZNZwRBQrxtpmolnCUTIT+0kWUeSKz+mf5Fpg=;
+	b=mJv5ql6U7bsd8z5rNAPwnIBFcSAelFzE0CVWtxMkM4vxfa3eeYA3dMbEQWkiOeXr5qBJ
+	 OBWtwWyGivQ69ldMD7CYJvXCmftBmB1eoVfgNONgwTejKCqoI5kifFVAjmvkNS9iJArJy
+	 lzsDQSSuD+Zrr1dAGk7p7StC7TyFwEhbFrmrYBYbPb09XGAc/71a4SJHP9lJ5KAE9FTOw
+	 S+L3Q7lnWZJ2K/vwuSJvo3ibYPzCIusTJT+wRsXCH00cgYiPfnstmTPtZ3XqVEqAL0zAf
+	 1uqVmzxl/M/A1pSvxbUozZU2t+uy6BllSYPNSM8EzPEUyHR4IFX5mgHUvdzuFwnlmBQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSIIbsWv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A76CB606A31A
-	for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 14:25:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A76CB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2B3606A333
+	for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 16:28:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE2B3606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BeX0wV/h;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q9D8h3nQ
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNEI3gQ2965233
-	for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 14:25:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	2pbub/Rhk2cMGY0k6MhPFfmfP8sUtqP8UaUvZVeC/JE=; b=BeX0wV/hj3lp50Xg
-	r626ovKbrVAYPd61uDaHrwpvNQUH3bBfREHEcdNTRf64KEN5YU1pZu1zldBCrmrM
-	QywMDsTRjZTnR03uc73b8vXvSQ9+Pq/4dIIZVYtcKOnG95v/NFUj1PCXL0qbHr1H
-	aFkz8D1gog4jxAXnWB9XfG7KKGlzYYuCHfoI3YLXd513C2Y4hWxr0AlH3Cz1+jNs
-	gnXQR5qNNZpzPWiGzPLe7cHxXItSi874Y9TqSJCZNZMyE5bXIzw6YHDWyDSci/TV
-	WmW9tatEkXWF0TIYrcB/PaLoLjpSzWWpNngM3yQVUu9GGSbKPHNOCYdojLy4kBmd
-	poDAYA==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfxng0nk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 14:25:09 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e0e9e61bc9so1556488b3a.1
-        for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 06:25:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSIIbsWv
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3bf6c16c956so16234241fa.2
+        for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 08:28:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798043307; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NXzlfjp+kghkOv0bVLXdtaSbxUSflcOe33/c15CnIR4lQWwgnU2VjNlCUBFAiaz6sA
+         5WHAZbp+VolYtgdmqTZaf3hCsZQyHF08fdIFtui2JZHdzYgTrsiLnEAI76YhHmkLjJkn
+         sKGDkzeq+PJ1YVEyeWXEXbsDIHu4ix6e4pEJQEEL1xB2Vb9imrEhsEw5Ns/1wvonBCyo
+         eY9fYlnRSa4W8BMiSTtPsKilxvbZc8wr2eTIWCb1a9HCnCrmoXWk3YVDzyj2YiQU6UcV
+         nLIkbMvGOed0PJO/AWapcy9pNlLWG3pJpO6xCxq0utYMpToDxAI/8ESZ1QWea03jzhMJ
+         q6yw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0OagLymZNZwRBQrxtpmolnCUTIT+0kWUeSKz+mf5Fpg=;
+        fh=nKFvII6yp4ccOUApiMitAD0SkK8N95IC897gpbq06YM=;
+        b=aPKIlUNfdRRci89KvzU9Gjk0dRziLabMfCsIa8O7KzbzzHXRW3h7g04dsb8x4pDybL
+         UDIjon5nIK6vJeAI8+uyphzDLdyU9dJI4Jk7kSUz8mfs0gP5GNYYgrD5vWQ1k7LO0UQ/
+         H2FEg1Nqb9p+bxYl0mL3sfEOPing2FLCnCvbjMFKgzGKMSyJQYtxO1CxcLLlGixDzx6D
+         oA1Yo05iWPh2YLvjFW3zZmdyhWtoSIPjAsJp0AEmR26Y1Ail8uib7yVWK8Je0v0qtm0L
+         P7WeayvHGBeE77kaOEQ3X0DLnUPbtydOCYl+xIpnXT+2s2ftXFkJSPlOE6Vj0nMWh9ti
+         5rsg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798035909; x=1798640709; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2pbub/Rhk2cMGY0k6MhPFfmfP8sUtqP8UaUvZVeC/JE=;
-        b=Q9D8h3nQM0fpxcwIr48cSQ0prfIREUB/GC1MUwfeoyPkywSXY24YKhv5yFoJtclv32
-         iQteTMHYgj1w9rAZXipcaqvf2N2jj0+y2uCZPHU22uAh3L34chuoj6gUYDm3pM4icV75
-         6v/5EJbpQi8BUat2GfaxlRgJKHquSNAIHvlk3yhwwbOxkK4U5vC5zSFQb4wV0wlZbUxk
-         qjNjic/tMn6dp1XSxTJs2wZK7TMhHQatEAWN9p83hkJ8VsjIrKzZBDUQzhqUTt32e1j4
-         4IIffDu5bamAcKMxJuKKncaH9p7jzcNSXqsB9yosc3CNEJRDkBfvyJBKfX3wy3ZUNIZM
-         /VlQ==
+        d=gmail.com; s=20260707; t=1798043307; x=1798648107; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0OagLymZNZwRBQrxtpmolnCUTIT+0kWUeSKz+mf5Fpg=;
+        b=BSIIbsWvyb2SJ/YNvm3rkcldBMxuZy/fZEjL2Q4EYL2gn040Min/Vh+76FnufOLedS
+         wP4VBsoZZ40p7wOvI59+ZQp0iVM1cwT9Abg5ubKp8/Y6b8W8Wyd2g8Naaz+B/MwagoRA
+         f6QFm0P3Fe/fOmPrta50MVUtCqz+ZpJzlmeDqKZzPPmhWy3dlI/ZIq1hLS8J7YP+hhjQ
+         AhUIRVOedkeMVWpE2Q9J19mKCBEimXC9xJcL8XTaIP1ijouEb8ulgS99NMbhIKtHRi7q
+         tA9zAqY4cJzMf9Kj1OI0/bjxjuLk7DxHwUQHxrZcjjbesBFOFVanKRCLDGzoioDMku79
+         InFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798035909; x=1798640709;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2pbub/Rhk2cMGY0k6MhPFfmfP8sUtqP8UaUvZVeC/JE=;
-        b=glhrCCVpCcaIcmuEJFkUef7pPjSm8CHpsAzTJoMUgiTF6ZOBRipRmyhwl8pJZGskdS
-         HAioXg+enNU7uVz6M5mI3jEFyPYJieQ4kszcFeEoW/jOgf60LR51lSetVQydp6VNqANv
-         ViaWE8wn/tQAf3XvkyJDKDIYJdh6FFWgNHT1vbPoEsmkv9VJYq+E2x1Ps9rmwT0kYY83
-         0sGHNWnz9ii9cpaE91UxJImglUvPk3GaQuEhuXdUW1q3PkAy6F5l8rrEFr9SVsJr05Pg
-         KyC+SoykGFvnA3l1O7d8w+OhYpEAeon/ZQxQZcm5c8JzMpYQr6290ZhT2PqnjFJiRmVC
-         8kFQ==
-X-Forwarded-Encrypted: i=1; AL+hErExGg4hLUy9GSR3b7HxPK/9Cc6TLGl+5OB9cxVG6+EagM3TKuMyD/9yf8bILgLXuE2BdMt05Ka+MgwSEY4APg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uET7lj4zw7VN3FCzEJPtZIX/RYs7aFZTwIliBylvi/8jhIoFhpe
-	h8NnnS1c+1NGrPc/A5xIMoPXPmcGuu5dNbjOnFtNF1H1EBfLrw8s6vpQorGP7+5UBVmoIwL3MIA
-	shruxTLTUoDtqJOX3QOyg0Q5tuMJbOYHzOBwO6aUoSLOUWZzBhtegHBqX9TkrkPqkdXlsrgN8Aj
-	v54Q==
-X-Gm-Gg: AZFdTZe0f9idRyPCLr7R8NSN4jADqngfA9sn4cB6O/IV4HYmG+lj41IS0UARnz1pCjT
-	61ayoZ4uBPlHtIRyPpof56ovIIHj1JnsDuJ0/aeNrKomzEOCdYbJN4na+ANsPq2ztdAqt54wkxi
-	NFFghR+Dx8PQPD164NRG1ra08PyGuSRFyUSzXJaCgJrEUk4EA4xzk2HKNlWLM5YXOoFmc7heLPX
-	rPBGJ3pOkat3WhLsE6OheXOMH9WB7FesERoe70LeNfNE4mX39rPg5z2VstBy8CPylOmzFGxigUC
-	ar+0uIsrLItgvhJ++N3C05vnfzgSSkDJYWvzJZC0sQs2AgZ1HVGk8Uf/fNcre2BQGbzJEEdWIe6
-	X8TPPNOzzemKQdp9aAcFnSbYnPfL51WPNX2KedSn49EN3GnjcyS0vBYosqOp1mSvmYMfnzgSjO/
-	jhwfcIEt9Duk083+b3SbWg8TebnDy+FADyJ1wMIedvV2XY6227TFAH5w==
-X-Received: by 2002:a17:90b:4b03:b0:3b9:ba40:2815 with SMTP id 98e67ed59e1d1-3bbbb7c6cfemr5144639a91.53.1798035908702;
-        Wed, 23 Dec 2026 06:25:08 -0800 (PST)
-X-Received: by 2002:a17:90b:4b03:b0:3b9:ba40:2815 with SMTP id 98e67ed59e1d1-3bbbb7c6cfemr5144600a91.53.1798035907983;
-        Wed, 23 Dec 2026 06:25:07 -0800 (PST)
-Received: from [10.133.33.197] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6f38fab0sm18277961a91.1.2026.12.23.06.25.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 06:25:07 -0800 (PST)
-Message-ID: <fc56cee6-63ab-498b-a586-5188bc856419@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 22:25:03 +0800
+        d=1e100.net; s=20260707; t=1798043307; x=1798648107;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0OagLymZNZwRBQrxtpmolnCUTIT+0kWUeSKz+mf5Fpg=;
+        b=uX/ZTHTBEtkA3eMRCduiU+Mo3mBounD15Lgtr1WdKnHCKEvmme/ttFwOd1mbQtle4Y
+         e0Tt3d8AtZQpQYecBGor+axCUxyKtLTtrUzfpm/u9bTg1jx2WfVssUOa4VKJFgxptW0t
+         jFRro7BlfzBMW/DNaRptqOyZosfgj2sVb1qmnyvQDgun/CrUHAxZFqFIjW7K5Qd973no
+         fAui6popZ47/QyKJDqduJJqv6ltC4S+jH3OPLosyKQdNYDS83e8dQqEkpulEw+Pj6Jbg
+         PRYEculzbYDosAxd3rK6Ww9+z1k+B+NOhBMn74MrsK2KBo9BjM2JgUoTDa342iqAGvJo
+         8c1Q==
+X-Forwarded-Encrypted: i=1; AL+hErEvs5g8xZj+MKqNpPaERevWLLAAjUaA432niq8kAOU/pEUQDUPxaxl/UxNhsbYnoi/c96pROctmZd6Smkwq/g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrsziU5mBzY16NLJnqgDlIxzec2zBarxOHEOxsDPOhD5ehypIh
+	bjP8I4d2oaI2vgEVqhQUMls4I5MFsomJji/pSqnOMO96+uaCIsdmWnIQ+BbIPXRObhGgM1R/7b+
+	mt6FI/+0MNEmCv14ZzBj1T2WRmK1eBYw=
+X-Gm-Gg: AZFdTZelfBkDy7VjO1fsva8Ev2ZbTyhUyg+wOPWFlbLCHiM23CkkRdZNDqFaQoLOF1I
+	Qc0GZ1ahHhb1f4bgPaVRUKLp0zfIrhA5FTTh/LHe6pPdgtqfTeDz3xpnIJ4wT1smAxn9aRVFXY2
+	wqQPsJuYGf/67iu8xxYlRbD2+qoJnuw8PY4C9T81bACWkhlRmGRvGM7fV2X9IREmBDUq0nZGOIM
+	EwIuYIt6rDZiwrtxemCaATDBRoQ6zFTKX+qM7tLtYW8AC7VpLJk3ppHEfip/5X2rhQHcVQP1N4F
+	lzVXcVRzyuvUdHnRL8wQ+baGX7CfJPewL7CN6ZARPjW4ZqmLZQti1WEsUsvEJWWlewF/P9yOAEl
+	B7Wdxc5dtdfFkuVSEuj1VWWHormIJIlXosY+o0N9MLLE4muBix9MVM9Udr11BkC+HU8xMGfOTnm
+	+1tEWWUcNIWobICgRe
+X-Received: by 2002:a2e:bcc8:0:b0:3c3:bebd:895e with SMTP id
+ 38308e7fff4ca-3c3bebd94c6mr6838091fa.27.1798043306654; Wed, 23 Dec 2026
+ 08:28:26 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -117,152 +105,106 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] cpufreq: rcpufreq_dt: Propagate supply allocation
- failures
-To: peder.bergan@gmail.com, "Rafael J. Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>
-Cc: linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-References: <20261221-perf-rcpufreq-static-supply-v2-1-7af1cc2ae89c@gmail.com>
-Content-Language: en-US
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261221-perf-rcpufreq-static-supply-v2-1-7af1cc2ae89c@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: BG4-x4rrfdc58Q4PFcKhQwKFbSVGDO8i
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA1NCBTYWx0ZWRfX5BztJpb3Ig4a
- i8BzOwXWOVEtP6VwJgVMf+xEkJpH6hSgDh2D6kzirOSoIBb0hjJWDSqB2uQv+nthxirJJs4puP/
- bz4RtYjMMB0piuLhz42yTaGC9R5yolHkwEv1Q6OYdKz+1KivaJE6B1mA8YSEfIVxJeIke94Ewls
- 1QARbWAXlLdXp6T+7b5XVgiPDwNOjo7EISgecKGoGLpYnj4XKOgUZxYm8XA9oUbQQmBDkz1ZRqr
- 3YFlTo0/LdVWG+j41Ij9tYZiLaACr9k3t1f99MMZBANjLr6fXva76BbduTt6QxDyaTq4nY1ARl4
- 3z8bL+0YFCRKEbw67LEn8MieqwbBWpP57yJyuIi7sg/bP2wn+JNqVoteM1+5tyQPn8cdxOtVGvP
- CnnmD8pDlzXpMfsq0M43US8W0rUvjILza1Mhf2hy+erwV+zPEjcf+m2AcRynxbtnQBUrxdB2PQI
- sS8Y9gsxYaoDxIx2pLA==
-X-Proofpoint-ORIG-GUID: BG4-x4rrfdc58Q4PFcKhQwKFbSVGDO8i
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA1NCBTYWx0ZWRfX/SSwFYDLnPHJ
- A406PHT73VGm9yrWYsH8ytbZvbcZjiDqZuOWamcLq3oD/hJiYqrQQH2ZHcmrC+zLDnly7rnV8i1
- oGwSGdj7rJuTbxGJLS3vXIXUgK8TvMw=
-X-Authority-Analysis: v=2.4 cv=J4U/fwnS c=1 sm=1 tr=0 ts=6b2bd9c5 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bC-a23v3AAAA:8 a=pGLkceISAAAA:8
- a=dDmT1q1d5qm934SGNzQA:9 a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22
- a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
- malwarescore=0 phishscore=0 suspectscore=0 spamscore=0 impostorscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612230054
+References: <20261222204515.1711593-1-georgeandrout13@gmail.com> <DNS3S6HXOLH4.SK20OF4SPSN2@nvidia.com>
+In-Reply-To: <DNS3S6HXOLH4.SK20OF4SPSN2@nvidia.com>
+From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Date: Wed, 23 Dec 2026 11:28:15 -0500
+X-Gm-Features: Aa3M54p0JM1YKnG2ujaL4eDISC4w1fOhTtx8BqZhw8PJjIUhXYcOBhccTUAY13o
+Message-ID: <CAESH5ocMWm5Vmnt7S4SNXhtFkyztMXgwtDhOsMjDE0BS37nzNw@mail.gmail.com>
+Subject: Re: [PATCH v2] rust: io: restrict resource request flags
+To: Alexandre Courbot <acourbot@nvidia.com>
+Cc: dakr@kernel.org, aliceryhl@google.com, daniel.almeida@collabora.com, 
+	ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
+	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, 
+	tmgross@umich.edu, tamird@kernel.org, work@onurozkan.dev, 
+	driver-core@lists.linux.dev, rust-for-linux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/21/2026 3:41 PM, Peder Bergan via B4 Relay wrote:
-> From: Peder Bergan <peder.bergan@gmail.com>
-> 
-> find_supply_names() returns None both when the device tree has no
-> supply property and when an allocation fails. As a result, init()
-> can skip regulator configuration even when a supply is present.
-> On CPU0, an allocation failure can also cause the driver to fall
-> back to "cpu" despite the presence of "cpu0-supply".
-> 
-> Look up the supply using static property names and return a borrowed
-> name, as cpufreq-dt does. Prefer "cpu0-supply" on CPU0 and only try
-> "cpu-supply" there if the legacy property is absent.
-> 
-> Allocate the CString and its vector in init() so that either failure
-> returns -ENOMEM. This also avoids allocating temporary property names.
-> 
-> Fixes: 06149d8f2216 ("cpufreq: Add Rust-based cpufreq-dt driver")
-> Reported-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-> Closes: https://lore.kernel.org/r/ae31bf4e-72a2-4503-a444-0b6152c75c9d@oss.qualcomm.com
-> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+On Wed, Dec 23, 2026 at 7:15=E2=80=AFAM Alexandre Courbot <acourbot@nvidia.=
+com> wrote:
+>
+> On Wed Dec 23, 2026 at 5:44 AM JST, Georgios Androutsopoulos wrote:
+> > Resource::request_region() passes arbitrary resource flags to
+> > __request_region(). This allows safe Rust code to incorrectly mark
+> > non-RAM resources as System RAM.
+> >
+> > Consequently, memremap() can return an invalid direct-map address.
+> >
+> > Introduce a dedicated RequestFlags type using impl_flags! that only
+> > allows IORESOURCE_MUXED and IORESOURCE_EXCLUSIVE. This prevents
+> > callers from overriding the resource type at compile time.
+> >
+> > Update ExclusiveIoMem::ioremap() to request the region without
+> > additional flags, since the resource type is inherited from the
+> > parent.
+> >
+> > Fixes: 493fc33ec252 ("rust: io: add resource abstraction")
+> > Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
+> > Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+>
+> Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
+>
+> That's nice, and actually I think we can use this as a base to further
+> split `Flags` into its constituents. I might submit a few patches on top
+> of this one.
 
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+There are two related issues I have reported but haven't had time to
+address yet:
 
-(With nit inline)
+- dma::Attrs::not() can reintroduce DMA_ATTR_NO_KERNEL_MAPPING [1].
+- alloc::Flags::not() can produce invalid GFP flag combinations [2].
 
-> ---
-> OpenAI Codex assisted with coding and testing.
-> ---
-> Changes in v2:
-> - Select the supply without allocating, as suggested by Zhongqiu Han.
-> - Return -ENOMEM from init() if allocating the name or vector fails.
-> - Add Fixes, Reported-by and Closes tags.
-> - Link to v1: https://patch.msgid.link/20261219-perf-rcpufreq-static-supply-v1-1-99d375ddec04@gmail.com
-> ---
->   drivers/cpufreq/rcpufreq_dt.rs | 31 +++++++++++++------------------
->   1 file changed, 13 insertions(+), 18 deletions(-)
-> 
-> diff --git a/drivers/cpufreq/rcpufreq_dt.rs b/drivers/cpufreq/rcpufreq_dt.rs
-> index 656bc960f5418f..e18c176f60bb13 100644
-> --- a/drivers/cpufreq/rcpufreq_dt.rs
-> +++ b/drivers/cpufreq/rcpufreq_dt.rs
-> @@ -22,23 +22,16 @@
->       sync::Arc,
->   };
->   
-> -/// Finds exact supply name from the OF node.
-> -fn find_supply_name_exact(dev: &Device, name: &str) -> Option<CString> {
-> -    let prop_name = CString::try_from_fmt(fmt!("{name}-supply")).ok()?;
-> -    dev.fwnode()?
-> -        .property_present(&prop_name)
-> -        .then(|| CString::try_from_fmt(fmt!("{name}")).ok())
-> -        .flatten()
-> -}
-> +/// Finds the CPU supply name in the device tree.
-> +fn find_supply_name(dev: &Device, cpu: cpu::CpuId) -> Option<&'static CStr> {
-> +    let node = dev.fwnode()?;
->   
-> -/// Finds supply name for the CPU from DT.
-> -fn find_supply_names(dev: &Device, cpu: cpu::CpuId) -> Option<KVec<CString>> {
-> -    // Try "cpu0" for older DTs, fallback to "cpu".
-> -    (cpu.as_u32() == 0)
-> -        .then(|| find_supply_name_exact(dev, "cpu0"))
-> -        .flatten()
-> -        .or_else(|| find_supply_name_exact(dev, "cpu"))
-> -        .and_then(|name| kernel::kvec![name].ok())
-> +    // Older device trees use "cpu0-supply" for CPU0.
-> +    if cpu.as_u32() == 0 && node.property_present(c"cpu0-supply") {
-> +        return Some(c"cpu0");
-> +    }
-> +
-> +    node.property_present(c"cpu-supply").then_some(c"cpu")
->   }
->   
->   /// Represents the cpufreq dt device.
-> @@ -75,8 +68,10 @@ fn init(policy: &mut cpufreq::Policy) -> Result<Self::PData> {
->   
->           mask.set(cpu);
->   
-> -        let token = find_supply_names(dev, cpu)
-> -            .map(|names| {
-> +        let token = find_supply_name(dev, cpu)
-> +            .map(|name| {
-> +                let names = kernel::kvec![CString::try_from(name)?]?;
+> One nit below.
+>
+> > diff --git a/rust/kernel/io/resource.rs b/rust/kernel/io/resource.rs
+> > index 29771355cfce..eddb6ad2c80c 100644
+> > --- a/rust/kernel/io/resource.rs
+> > +++ b/rust/kernel/io/resource.rs
+> > @@ -98,12 +98,14 @@ impl Resource {
+> >      /// Exclusive access will be given and the region will be marked a=
+s busy.
+> >      /// Further calls to [`Self::request_region`] will return [`None`]=
+ if
+> >      /// the region, or a part of it, is already in use.
+> > +    ///
+> > +    /// The resource type is inherited from the parent.
+> >      pub fn request_region(
+> >          &self,
+> >          start: PhysAddr,
+> >          size: ResourceSize,
+> >          name: CString,
+> > -        flags: Flags,
+> > +        flags: RequestFlags,
+> >      ) -> Option<Region> {
+> >          // SAFETY:
+> >          // - Safe as per the invariant of `Resource`.
+> > @@ -176,6 +178,22 @@ unsafe impl Send for Resource {}
+> >  // to which are safe to be used from any thread.
+> >  unsafe impl Sync for Resource {}
+> >
+> > +crate::impl_flags!(
+> > +    /// Flags for requesting a resource region.
+> > +    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+> > +    pub struct RequestFlags(u32);
+> > +
+> > +    /// Modifiers for requesting a resource region.
+> > +    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+> > +    pub enum RequestFlag {
+> > +        /// Resource is software muxed.
+> > +        Muxed =3D bindings::IORESOURCE_MUXED,
+> > +
+> > +        /// Resource is exclusive.
+>
+> Let's copy the C comment verbatim ("Userland may not map this
+> resource"), because the comment for `request_region` says "Exclusive
+> access will be given" so this is quite ambiguous.
 
-Nit: maybe it would be better to split it into two lines.
+I'll update the comment in v3.
 
-> +
->                   opp::Config::<Self>::new()
->                       .set_regulator_names(names)?
->                       .set(dev)
-> 
-> ---
-> base-commit: 579ff0cb0937741c6cc2202f0bd5372ec4389865
-> change-id: 20261219-perf-rcpufreq-static-supply-67ba1c735fc4
-> 
-> Best regards,
-> --
-> Peder Bergan <peder.bergan@gmail.com>
-> 
-> 
+[1] https://lore.kernel.org/rust-for-linux/CAESH5odB_YXo5wsY5b94=3DnXVyUk6R=
+4xtSSaN-_xpZauMTPPs2g@mail.gmail.com/
+[2] https://github.com/Rust-for-Linux/linux/issues/1253
 
-
--- 
-Thx and BRs,
-Zhongqiu Han
+Best,
+Georgios
