@@ -1,101 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798043309;
-	b=xy6YU2ZU1BF8NoLSLgi3oNGgcz4jw6enJqs5Z1wn3ZKvYhf5Cfth2+sLhWOr4xIYQLv6
-	 cNtZCMnfgr23akwK8nJN9KNzg02HN5YfVU9i/cTh5znNtO1oWUXMcJUc5QFY8YRH4v6v1
-	 2I22ea3SDC8fUyic0wOFtmxuFfo5avlB2ryNzQ0se9iX5pa4clsGqT1eS882H0izLQF33
-	 MGNw9hkEFWz2cTTlbl0aqIiEKfdF1hbzCVMQ/TQ/3HvFsVAwf3BgQ2b+gy+Bd4CgKNRfK
-	 tv1q4KTdmm+X3OplcQsdzFgQjgdwbQJ1szDvudvKu3Wlk+SH+cjO1LF1qBiSQDO6kPQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043309;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798044683;
+	b=qGe0qcIGdh7ysZsn2UITeuwsrIe+MnYQR9eLLsJu2QXWjcwJQmZLBOwo2+h7vtI3U2cV
+	 VHQqZ0TatB86zvlTvVUVkF4bI4ZiM6p5WjqCtBtgeBL+Bs9IS2CeselF8puyNcO0vEBFo
+	 g5rAykRsVtKZnHy+k6Z1V24GtJ9W3XwaESOJcRtoLWjCMUfxs6FJTHwoVW2QNy6zt64jh
+	 lP0SV1/q5zAh4dOEnY1W0td9b1VwtafJthR4l8wqAcpn9qI5QDmynMG+jM++LXH2v/Fbz
+	 tR3xqscARqrfocsg5km+a0B0Ebenja1HJjm9NI4J5c0fiD7BlGKF6NZsZOqt9DD2QtA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044683;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0OagLymZNZwRBQrxtpmolnCUTIT+0kWUeSKz+mf5Fpg=;
-	b=mJv5ql6U7bsd8z5rNAPwnIBFcSAelFzE0CVWtxMkM4vxfa3eeYA3dMbEQWkiOeXr5qBJ
-	 OBWtwWyGivQ69ldMD7CYJvXCmftBmB1eoVfgNONgwTejKCqoI5kifFVAjmvkNS9iJArJy
-	 lzsDQSSuD+Zrr1dAGk7p7StC7TyFwEhbFrmrYBYbPb09XGAc/71a4SJHP9lJ5KAE9FTOw
-	 S+L3Q7lnWZJ2K/vwuSJvo3ibYPzCIusTJT+wRsXCH00cgYiPfnstmTPtZ3XqVEqAL0zAf
-	 1uqVmzxl/M/A1pSvxbUozZU2t+uy6BllSYPNSM8EzPEUyHR4IFX5mgHUvdzuFwnlmBQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sLT8rAXS24whkm2/l+asoK9mQyaQlxICwn2Vm5qJ9Ig=;
+	b=ISii36MIzivXMNN87Y7O0r+O3t31bRyjaKtXoaWjJ2MLWEZOruP2DdrTaGyN8DQsQA/P
+	 fQ59ftatDyR70+OOHqFtnPe4MRQUbaXHPdEpJEdzGmypO/Qt7kVMxKpBhg57tkdla29RR
+	 g+Ks2kPgqqjLua2mn+lzlc156NqECVQo5PPpYxjjwBAKon7sPDAx0TLEJbRP5hd3O1GTu
+	 Q9Vj8A9wqVJTLLGq+ZrsOfv2XtrWJNIEG8j1VQm+TgUFu/Rws71p6xvQCk2TGAUVWWxRw
+	 2ejLgHRbR69KugmYXnuvRXEFCWCkIvIFrtsGdzb7awmqYq8kINJ4mXQZFWRJrbwVfBg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSIIbsWv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t7H9VI89;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2B3606A333
-	for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 16:28:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE2B3606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69F8606A31F
+	for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 16:51:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E69F8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSIIbsWv
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3bf6c16c956so16234241fa.2
-        for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 08:28:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798043307; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NXzlfjp+kghkOv0bVLXdtaSbxUSflcOe33/c15CnIR4lQWwgnU2VjNlCUBFAiaz6sA
-         5WHAZbp+VolYtgdmqTZaf3hCsZQyHF08fdIFtui2JZHdzYgTrsiLnEAI76YhHmkLjJkn
-         sKGDkzeq+PJ1YVEyeWXEXbsDIHu4ix6e4pEJQEEL1xB2Vb9imrEhsEw5Ns/1wvonBCyo
-         eY9fYlnRSa4W8BMiSTtPsKilxvbZc8wr2eTIWCb1a9HCnCrmoXWk3YVDzyj2YiQU6UcV
-         nLIkbMvGOed0PJO/AWapcy9pNlLWG3pJpO6xCxq0utYMpToDxAI/8ESZ1QWea03jzhMJ
-         q6yw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=0OagLymZNZwRBQrxtpmolnCUTIT+0kWUeSKz+mf5Fpg=;
-        fh=nKFvII6yp4ccOUApiMitAD0SkK8N95IC897gpbq06YM=;
-        b=aPKIlUNfdRRci89KvzU9Gjk0dRziLabMfCsIa8O7KzbzzHXRW3h7g04dsb8x4pDybL
-         UDIjon5nIK6vJeAI8+uyphzDLdyU9dJI4Jk7kSUz8mfs0gP5GNYYgrD5vWQ1k7LO0UQ/
-         H2FEg1Nqb9p+bxYl0mL3sfEOPing2FLCnCvbjMFKgzGKMSyJQYtxO1CxcLLlGixDzx6D
-         oA1Yo05iWPh2YLvjFW3zZmdyhWtoSIPjAsJp0AEmR26Y1Ail8uib7yVWK8Je0v0qtm0L
-         P7WeayvHGBeE77kaOEQ3X0DLnUPbtydOCYl+xIpnXT+2s2ftXFkJSPlOE6Vj0nMWh9ti
-         5rsg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t7H9VI89
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-560a49573dfso4737821cf.1
+        for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 08:51:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798043307; x=1798648107; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0OagLymZNZwRBQrxtpmolnCUTIT+0kWUeSKz+mf5Fpg=;
-        b=BSIIbsWvyb2SJ/YNvm3rkcldBMxuZy/fZEjL2Q4EYL2gn040Min/Vh+76FnufOLedS
-         wP4VBsoZZ40p7wOvI59+ZQp0iVM1cwT9Abg5ubKp8/Y6b8W8Wyd2g8Naaz+B/MwagoRA
-         f6QFm0P3Fe/fOmPrta50MVUtCqz+ZpJzlmeDqKZzPPmhWy3dlI/ZIq1hLS8J7YP+hhjQ
-         AhUIRVOedkeMVWpE2Q9J19mKCBEimXC9xJcL8XTaIP1ijouEb8ulgS99NMbhIKtHRi7q
-         tA9zAqY4cJzMf9Kj1OI0/bjxjuLk7DxHwUQHxrZcjjbesBFOFVanKRCLDGzoioDMku79
-         InFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798043307; x=1798648107;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798044682; x=1798649482; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0OagLymZNZwRBQrxtpmolnCUTIT+0kWUeSKz+mf5Fpg=;
-        b=uX/ZTHTBEtkA3eMRCduiU+Mo3mBounD15Lgtr1WdKnHCKEvmme/ttFwOd1mbQtle4Y
-         e0Tt3d8AtZQpQYecBGor+axCUxyKtLTtrUzfpm/u9bTg1jx2WfVssUOa4VKJFgxptW0t
-         jFRro7BlfzBMW/DNaRptqOyZosfgj2sVb1qmnyvQDgun/CrUHAxZFqFIjW7K5Qd973no
-         fAui6popZ47/QyKJDqduJJqv6ltC4S+jH3OPLosyKQdNYDS83e8dQqEkpulEw+Pj6Jbg
-         PRYEculzbYDosAxd3rK6Ww9+z1k+B+NOhBMn74MrsK2KBo9BjM2JgUoTDa342iqAGvJo
-         8c1Q==
-X-Forwarded-Encrypted: i=1; AL+hErEvs5g8xZj+MKqNpPaERevWLLAAjUaA432niq8kAOU/pEUQDUPxaxl/UxNhsbYnoi/c96pROctmZd6Smkwq/g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrsziU5mBzY16NLJnqgDlIxzec2zBarxOHEOxsDPOhD5ehypIh
-	bjP8I4d2oaI2vgEVqhQUMls4I5MFsomJji/pSqnOMO96+uaCIsdmWnIQ+BbIPXRObhGgM1R/7b+
-	mt6FI/+0MNEmCv14ZzBj1T2WRmK1eBYw=
-X-Gm-Gg: AZFdTZelfBkDy7VjO1fsva8Ev2ZbTyhUyg+wOPWFlbLCHiM23CkkRdZNDqFaQoLOF1I
-	Qc0GZ1ahHhb1f4bgPaVRUKLp0zfIrhA5FTTh/LHe6pPdgtqfTeDz3xpnIJ4wT1smAxn9aRVFXY2
-	wqQPsJuYGf/67iu8xxYlRbD2+qoJnuw8PY4C9T81bACWkhlRmGRvGM7fV2X9IREmBDUq0nZGOIM
-	EwIuYIt6rDZiwrtxemCaATDBRoQ6zFTKX+qM7tLtYW8AC7VpLJk3ppHEfip/5X2rhQHcVQP1N4F
-	lzVXcVRzyuvUdHnRL8wQ+baGX7CfJPewL7CN6ZARPjW4ZqmLZQti1WEsUsvEJWWlewF/P9yOAEl
-	B7Wdxc5dtdfFkuVSEuj1VWWHormIJIlXosY+o0N9MLLE4muBix9MVM9Udr11BkC+HU8xMGfOTnm
-	+1tEWWUcNIWobICgRe
-X-Received: by 2002:a2e:bcc8:0:b0:3c3:bebd:895e with SMTP id
- 38308e7fff4ca-3c3bebd94c6mr6838091fa.27.1798043306654; Wed, 23 Dec 2026
- 08:28:26 -0800 (PST)
+        bh=sLT8rAXS24whkm2/l+asoK9mQyaQlxICwn2Vm5qJ9Ig=;
+        b=t7H9VI899+w2Cr8scuu52/6SKcfDMwXxW628dDKNxxPXj5OsQUQN4rFVNgbVhl2mYu
+         f5UNSl5LP1RNa0A8QSgGw180ePv4MgPMMPglGT/K1mBDvmkmAZN/rrL/M0Gzb13li5QP
+         czQ1ABmxgp+Xqx8epqyvME9GIl+P6h0BumnaOFtVJWOCC5r3UVCjwie2vey5bMZMcaCh
+         MUTvThJH8dJRvapMM6A9vLOgK4xMNON9T5/k2gKRnH1bd+YoiNmsK04iB78k4vcuqgU6
+         3dp0c9oANg6a2oLsYcqQEy0yKiwj5Lg30ZRtdEFMIxT4FOFnUkeEU/kd2lxui1L/nXyx
+         hIlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798044682; x=1798649482;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sLT8rAXS24whkm2/l+asoK9mQyaQlxICwn2Vm5qJ9Ig=;
+        b=GY59AhRXmMFT1BYeyn9MRXknGFs+FaddsTbaNlSeeY6g7zX+B90ZQ39CMerWKi4h8m
+         zzrSn55ExjWxIjrwvpCWxHc9pbRm28KdqS4908vCx9PqHrP3NCXvo2KDUCQefkoIiEiK
+         AfsjUp+DrrP5NHp84GR/7c/weU5hJ8eKqoy5hWC/8S/npL8pAuohVRMU+kvGuHYVLjga
+         +FrRjYTGGAgojwuNS89Oan+/irF2GdRr0rXfFu9y9rA0DFANogR7P1S+not5wfmWjoer
+         H3Kmd56xO16KT0e8bDiqDEXYcUFliZ/HGHrbe8OOXo3QsEeRclPnr+yZxGo3q93g1f7J
+         InRg==
+X-Forwarded-Encrypted: i=1; AL+hErGOt8QdVxM4Yf3fitlo6RS7OG2l52XLpskMIbGVWCVtq2tKRDSZ6bvgIMOW43g3HuU1vkN4lol1eoBOq+EPIw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4bIpwU/JXjKiXyaNIB/VBQP3+raMOQIE5MnCT6HdkkHRMaZm0
+	9+QW4BzvfDPAGysBvkgo9kVZJUYgTiTMh2H5XA1nPiFAVA2Vx2WOPw0XxPn7OD4slaI=
+X-Gm-Gg: AZFdTZe6q8gGKfEGn1u9zvjZ61FRjMBeC//LDzdz2atNJF4DjUNXMcXqwZ9sDn3mbpN
+	EzpaSmsSTX6UTHdabt4hY4keLDl/5PdQFWpEKQGAkkwrwg/bt1JznTXpN32CGwWhnxU32qlxk5r
+	YCbB4fLLWqvpF6fevuhHI6ozSzfgNcbRLfcvYiFSwAr2zAQDXXQ5nHVnOEaII7MN+URpOeytyim
+	WZtnmmHtL0d01zJu/xnqQh11BaPV3N3eA2/kZckdbJgw4qAcKK/NIbVOdEG8s8KDcg7ppTVhMq9
+	0FwvrPPQm2uwtrd6RHwANCKTHVtALPuKLEkLjosUdhdj1s/wCOGhKGuxdDB5ixOgeRlDXRXsrEQ
+	n3SUknZf4vpntVwzgupeV7apGw18OVqUlsFwQtuiZi6M28RgX89OT0qX0FjjxF3z90ZITGXeDxV
+	g50yqhp8JuS0e40p2sr0dNsF1wUGpZ5qd82Fri9nVqB9kC6f2TWMLJ2rSR4ZLZ6Wly9M4b+z0ha
+	SLekgyrXZdrbJ8dYLnGUxvWEMqr+L2M4T4UaHUktzPK54RUWxrn0SLihuTJRYEK2dctoRQNQThM
+	CyDweLQ8iacvNjfWhPpffVN2ARo8Ln0XGaDipvcSeUbBP8c95VcxHkEF9ZmKcNL4sCePkyTnH7a
+	Y5VAT5KrSajKt+kGK
+X-Received: by 2002:a05:622a:2b43:b0:560:4613:dea4 with SMTP id d75a77b69052e-5608f45f3admr107915691cf.26.1798044681630;
+        Wed, 23 Dec 2026 08:51:21 -0800 (PST)
+Received: from tofu.taila6b446.ts.net ([128.210.0.165])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a63cc22sm120708901cf.9.2026.12.23.08.51.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 08:51:21 -0800 (PST)
+From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+To: dakr@kernel.org,
+	aliceryhl@google.com,
+	daniel.almeida@collabora.com,
+	ojeda@kernel.org
+Cc: boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	tmgross@umich.edu,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev,
+	driver-core@lists.linux.dev,
+	rust-for-linux@vger.kernel.org,
+	georgeandrout13@gmail.com
+Subject: [PATCH v3] rust: io: restrict resource request flags
+Date: Wed, 23 Dec 2026 11:51:09 -0500
+Message-ID: <20261223165114.3845892-1-georgeandrout13@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -105,106 +109,101 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222204515.1711593-1-georgeandrout13@gmail.com> <DNS3S6HXOLH4.SK20OF4SPSN2@nvidia.com>
-In-Reply-To: <DNS3S6HXOLH4.SK20OF4SPSN2@nvidia.com>
-From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Date: Wed, 23 Dec 2026 11:28:15 -0500
-X-Gm-Features: Aa3M54p0JM1YKnG2ujaL4eDISC4w1fOhTtx8BqZhw8PJjIUhXYcOBhccTUAY13o
-Message-ID: <CAESH5ocMWm5Vmnt7S4SNXhtFkyztMXgwtDhOsMjDE0BS37nzNw@mail.gmail.com>
-Subject: Re: [PATCH v2] rust: io: restrict resource request flags
-To: Alexandre Courbot <acourbot@nvidia.com>
-Cc: dakr@kernel.org, aliceryhl@google.com, daniel.almeida@collabora.com, 
-	ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
-	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, 
-	tmgross@umich.edu, tamird@kernel.org, work@onurozkan.dev, 
-	driver-core@lists.linux.dev, rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 7:15=E2=80=AFAM Alexandre Courbot <acourbot@nvidia.=
-com> wrote:
->
-> On Wed Dec 23, 2026 at 5:44 AM JST, Georgios Androutsopoulos wrote:
-> > Resource::request_region() passes arbitrary resource flags to
-> > __request_region(). This allows safe Rust code to incorrectly mark
-> > non-RAM resources as System RAM.
-> >
-> > Consequently, memremap() can return an invalid direct-map address.
-> >
-> > Introduce a dedicated RequestFlags type using impl_flags! that only
-> > allows IORESOURCE_MUXED and IORESOURCE_EXCLUSIVE. This prevents
-> > callers from overriding the resource type at compile time.
-> >
-> > Update ExclusiveIoMem::ioremap() to request the region without
-> > additional flags, since the resource type is inherited from the
-> > parent.
-> >
-> > Fixes: 493fc33ec252 ("rust: io: add resource abstraction")
-> > Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
-> > Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
->
-> Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
->
-> That's nice, and actually I think we can use this as a base to further
-> split `Flags` into its constituents. I might submit a few patches on top
-> of this one.
+Resource::request_region() passes arbitrary resource flags to
+__request_region(). This allows safe Rust code to incorrectly mark
+non-RAM resources as System RAM.
 
-There are two related issues I have reported but haven't had time to
-address yet:
+Consequently, memremap() can return an invalid direct-map address.
 
-- dma::Attrs::not() can reintroduce DMA_ATTR_NO_KERNEL_MAPPING [1].
-- alloc::Flags::not() can produce invalid GFP flag combinations [2].
+Introduce a dedicated RequestFlags type using impl_flags! that only
+allows IORESOURCE_MUXED and IORESOURCE_EXCLUSIVE. This prevents
+callers from overriding the resource type at compile time.
 
-> One nit below.
->
-> > diff --git a/rust/kernel/io/resource.rs b/rust/kernel/io/resource.rs
-> > index 29771355cfce..eddb6ad2c80c 100644
-> > --- a/rust/kernel/io/resource.rs
-> > +++ b/rust/kernel/io/resource.rs
-> > @@ -98,12 +98,14 @@ impl Resource {
-> >      /// Exclusive access will be given and the region will be marked a=
-s busy.
-> >      /// Further calls to [`Self::request_region`] will return [`None`]=
- if
-> >      /// the region, or a part of it, is already in use.
-> > +    ///
-> > +    /// The resource type is inherited from the parent.
-> >      pub fn request_region(
-> >          &self,
-> >          start: PhysAddr,
-> >          size: ResourceSize,
-> >          name: CString,
-> > -        flags: Flags,
-> > +        flags: RequestFlags,
-> >      ) -> Option<Region> {
-> >          // SAFETY:
-> >          // - Safe as per the invariant of `Resource`.
-> > @@ -176,6 +178,22 @@ unsafe impl Send for Resource {}
-> >  // to which are safe to be used from any thread.
-> >  unsafe impl Sync for Resource {}
-> >
-> > +crate::impl_flags!(
-> > +    /// Flags for requesting a resource region.
-> > +    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-> > +    pub struct RequestFlags(u32);
-> > +
-> > +    /// Modifiers for requesting a resource region.
-> > +    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-> > +    pub enum RequestFlag {
-> > +        /// Resource is software muxed.
-> > +        Muxed =3D bindings::IORESOURCE_MUXED,
-> > +
-> > +        /// Resource is exclusive.
->
-> Let's copy the C comment verbatim ("Userland may not map this
-> resource"), because the comment for `request_region` says "Exclusive
-> access will be given" so this is quite ambiguous.
+Update ExclusiveIoMem::ioremap() to request the region without
+additional flags, since the resource type is inherited from the
+parent.
 
-I'll update the comment in v3.
+Fixes: 493fc33ec252 ("rust: io: add resource abstraction")
+Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
+Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+---
+Changes in v3:
+- Copy the C comment for RequestFlag::Exclusive verbatim,
+  following feedback from Alexandre Courbot.
+- Link to v2: https://lore.kernel.org/r/20261222204515.1711593-1-georgeandrout13@gmail.com
 
-[1] https://lore.kernel.org/rust-for-linux/CAESH5odB_YXo5wsY5b94=3DnXVyUk6R=
-4xtSSaN-_xpZauMTPPs2g@mail.gmail.com/
-[2] https://github.com/Rust-for-Linux/linux/issues/1253
+Changes in v2:
+- Introduce a dedicated RequestFlags type using impl_flags! instead
+  of masking resource flags at runtime, following feedback from
+  Onur Özkan and Alexandre Courbot.
+- Update ExclusiveIoMem::ioremap() to pass RequestFlags::empty(),
+  since the resource type is inherited from the parent.
+- Link to v1: https://lore.kernel.org/r/20261222063310.614883-1-georgeandrout13@gmail.com
+---
+ rust/kernel/io/mem.rs      |  2 +-
+ rust/kernel/io/resource.rs | 20 +++++++++++++++++++-
+ 2 files changed, 20 insertions(+), 2 deletions(-)
 
-Best,
-Georgios
+diff --git a/rust/kernel/io/mem.rs b/rust/kernel/io/mem.rs
+index 32a919099dcd..7214050221d9 100644
+--- a/rust/kernel/io/mem.rs
++++ b/rust/kernel/io/mem.rs
+@@ -201,7 +201,7 @@ fn ioremap(dev: &'a Device<Bound>, resource: &Resource) -> Result<Self> {
+                 start,
+                 size,
+                 name.to_cstring()?,
+-                io::resource::Flags::IORESOURCE_MEM,
++                io::resource::RequestFlags::empty(),
+             )
+             .ok_or(EBUSY)?;
+ 
+diff --git a/rust/kernel/io/resource.rs b/rust/kernel/io/resource.rs
+index 29771355cfce..256fea1e5c44 100644
+--- a/rust/kernel/io/resource.rs
++++ b/rust/kernel/io/resource.rs
+@@ -98,12 +98,14 @@ impl Resource {
+     /// Exclusive access will be given and the region will be marked as busy.
+     /// Further calls to [`Self::request_region`] will return [`None`] if
+     /// the region, or a part of it, is already in use.
++    ///
++    /// The resource type is inherited from the parent.
+     pub fn request_region(
+         &self,
+         start: PhysAddr,
+         size: ResourceSize,
+         name: CString,
+-        flags: Flags,
++        flags: RequestFlags,
+     ) -> Option<Region> {
+         // SAFETY:
+         // - Safe as per the invariant of `Resource`.
+@@ -176,6 +178,22 @@ unsafe impl Send for Resource {}
+ // to which are safe to be used from any thread.
+ unsafe impl Sync for Resource {}
+ 
++crate::impl_flags!(
++    /// Flags for requesting a resource region.
++    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
++    pub struct RequestFlags(u32);
++
++    /// Modifiers for requesting a resource region.
++    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
++    pub enum RequestFlag {
++        /// Resource is software muxed.
++        Muxed = bindings::IORESOURCE_MUXED,
++
++        /// Userland may not map this resource.
++        Exclusive = bindings::IORESOURCE_EXCLUSIVE,
++    }
++);
++
+ /// Resource flags as stored in the C `struct resource::flags` field.
+ ///
+ /// They can be combined with the operators `|`, `&`, and `!`.
+-- 
+2.47.3
+
