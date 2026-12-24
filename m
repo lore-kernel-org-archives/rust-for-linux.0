@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798091953;
-	b=zXNEydwkNPfz98UXZz3g9SE6rgS8VGdlgV35arAhniu9A8psZnsABsmM1Tyc/dqFhApo
-	 X43HV/9xieLXs6lWLQDdc4sK56EeDUW346mnG1jpRqvC/S1v53mYqVULsfFKdrJ11t+d5
-	 CjQ9V+ErwxED9CFiONdZ9/hp068qrHbES6F2fVem229Drnd+V8eLMnYh1CcmAAZs/Faph
-	 NxjCEmdrNvUU9tljKe8ZV9wvNJhCtxUF78Bw6AuQnBNUVdFmOAplidk+zKHKx7IVhDyre
-	 61PWfDLyl/ork9i0UrY23pFR2UhK9DgNFxXSj8h07mMjtQZv1dDXiYZSYj/6aBnYB0A==
+	t=1798091960;
+	b=R0CWrDdtoMIbLWdbzur8g15ksfYJGde4PWQax0wYJnfHw3/m2PYM7ZDRZ1sMacvW+1A0
+	 +Guv1cN+ouz2OWLCXrcVigpfUxGfkwGqfDypj+IaToWEFR0oB8YAfp9VW+1FLftZbS/V4
+	 e/Og8n4VdZ9KeAAnN68jDW3ElhjfnexHtZdAHPjaJpPetLWoBuCxiPr2OIG6T0c77UluE
+	 1f6DeKbelQVwkKAsvKmZm9Los5lJW+3sAO1BRb5woYftQ6GcImxSNuWnWO9SMGqK2Vfiy
+	 YbU5QQmLLpN8DBcvR/TlFPcqA+l3guvJ+MMtCwdysieScjVoseERyIC/1apZhaYAxjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798091953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798091960;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=9cj0FUuaIoGPCmMaTfKKXMUz/Sj/KyYO2Pmm5Wfu6qI=;
-	b=WzeKWoLFY/7wAiHZGjygZmZEZZIwmmG7zJiO91jgIWePgCF8w2XDuVcWrtxvBkB1rB9w
-	 OjScY4HvrktOqR1t/DtUIUYi55qRG8JVDQGDZiEBAXLq/DjW+Voc0K4paOB0djrRuKP0E
-	 4HNj/4Nj3Z/QonafwHugAc/kYQHBIPTcok3jggqM1xyFO/vVQKBBwH8ZH2sBR93Vap8kg
-	 eMiFXtvqlu8sHLO/zwht9/7UysGH+lsjkDT4A1d6F6T/bEARsDkpuAfSE0NF7d7MpV32I
-	 LBHzFeA9YFc6GCE8rLunBvbZ7aifTTABALNDXYsjd7waC6HqdXmtMS3ljv3D8VSgbXw==
+	bh=HVppmUHAl4U/gwkL68UAJx7ROPEIAamRmi2uz/AlNMQ=;
+	b=p5lpVHDrH7wDfh+K8+LgF9Rc77DLhQa51n96dXiJrXbhGWSYqHaIEzASi/evlHtyOpCL
+	 1GIgC4gUOkl7jGsFWiw/6lzn0QrcQwjcv/a9cHjFoNSWXuQscF6EIPblIEv/wpDB2854U
+	 bWkk3lShUDlujqXAQKeQob5I0uQBEjXEvjpVlkpIRyNhlidViJnwpx9migsRgunVznBKB
+	 QB/Vo13+lcWlUf3A5he+V9Ax3sipiuWht4jfEEYLT4Id4yKIN0iEW6FMHIeH+H3QVGt6/
+	 VcDfC24UikOyaqhY+5jGS+b58SFSwV1lJlwKnfoOIprqg7Fxx4e3+EHZIbsIzxhxtuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fRL/xUm2";
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWsfiOHo;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C1C8606A68E
-	for <rust-for-linux@vger.kernel.org>; Thu, 24 Dec 2026 05:59:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C1C8606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1908E606A334
+	for <rust-for-linux@vger.kernel.org>; Thu, 24 Dec 2026 05:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1908E606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fRL/xUm2
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so23321315e9.1
-        for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 21:59:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWsfiOHo
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so20062165e9.1
+        for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 21:59:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798091951; x=1798696751; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798091958; x=1798696758; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9cj0FUuaIoGPCmMaTfKKXMUz/Sj/KyYO2Pmm5Wfu6qI=;
-        b=fRL/xUm2ZWlGlLqhq94tHv+aQD7EBTCJVG7kN7NWta5OCPac+0EklCV9bBVWD+kZAS
-         B5Z9c4vQ9Qm+5+mMxaMv2ngpuPp+ktMzvv5hdkQFRs4nKDHz5P5oKCk+e3iE2kmB+42k
-         kFweIuPNt3paalhHvfUNMPERwNABNYl5TIb8NdJKQMtZ4MuCs8oKC3Zariz8FIgYHe4R
-         iXxF3+iZ3MfsAywqm+oVIVul+Ue36qj1Jam3fN7uPr6cvoDs1EOXtFFiqcbA3GT+q/2o
-         qdVSCACTknBs+k8W237kEPRaSwmqLiS9Jz72qKPrldfWx/01Wnloqdxuk6XZexY+Xpd+
-         EeLQ==
+        bh=HVppmUHAl4U/gwkL68UAJx7ROPEIAamRmi2uz/AlNMQ=;
+        b=NWsfiOHofd8V/cykmguMOxdQMkKBBVnaUtu7JRB8zteqK3JI1BNpb+wOGIBDE+ndse
+         QzOQkSKl+3VxUgT4z+cCoqW7QFNdUA0s+VEd+uZ7Cxm69ICkPkVELs5CZj1JqAUUax6A
+         P/semAVjSBaA3ZPCq3afy4EJuudHf6Lc0sLJJuC8hnTpMzTHHPlnM+vzlrd4zOyb3NAd
+         TbeW7qRDOW51P09TcrgXCNOtmomitnJp5kPI4uGlz7CmIjbzOaw4KYep79P3TKI7J35J
+         N6tZlDeDIwP86LXxq84G+ezUA1ApQyqJqFXfNjVnp6Nvs0Kj/R/odPN/Nuyuh33L3neX
+         RA4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798091951; x=1798696751;
+        d=1e100.net; s=20260707; t=1798091958; x=1798696758;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9cj0FUuaIoGPCmMaTfKKXMUz/Sj/KyYO2Pmm5Wfu6qI=;
-        b=SCVpbuzCtc3lWb2v2sP+Ce4MUZ11qUBNCMqyI9pIEoFH4isGJ5bd/eMYxj3P6o22KC
-         WbEkL1gSalz3+rA7bE50g2MkLYMWqGS2CRSkR762Y0NKgZ5w5oDS3pOBMewYQ8TmZHAM
-         s6gyLvHAF5Vd6J81GTF9hw2Bi4Nsjb/SIQn7OVVit7VG/2jqkzeV/UUr1qvMG38cUoyi
-         cWOl4Nwoee9s/JuOYh8KWLIcDK0UUZp3CLdENcezapVyPeFvIsc4wygcIN1jafAu+x4o
-         6755R7qAt3hYzJsRa06oJoKKymaG7GgcVDm08iY0vleShIjKbgiIG97jp4S8TziqPfQ+
-         t2rQ==
-X-Forwarded-Encrypted: i=1; AL+hErFScfZqs88YK58QlSEmju7WbkB61A3C+Md52JS//WLKbKx55ylcRrqqKeE4J+mRoIK67T91mTOvkBpA6d7g0Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpucU9z2iCTNic6dDUtXELjyNhy2EUhfj1WHvrQJ85z+QXfBxY
-	4uO7QDpymhFG0M1o8RA3g3HRir7AitVHLal5LUeUhuFZr6VWBgZO4wp5
-X-Gm-Gg: AZFdTZfb7B63DzOvaCHrIxRDQyg9c84+d3ggKDcDy5ncweeDN9/1x6t28iLILmuqdPg
-	plVnMbM74PSbPb4AgFdVZKbbSpT+f8rWe3cg0xi4iBt/ArDaYW4Atpf1jV1TDdmA01MMn0DavRt
-	FU2p6Y3i2ic2lSQ9jjp4bWkvtb3lztcjuazbC416/hKBZ4vA0Z1BAYf4rtWSodCIJgtohLZ3Epx
-	yBheqDr6RdhpEqavsB3CONompybeJgC6GXvT2hbv6lPi71qKOmh7slSthKoeem3igTXxYJL+kfa
-	B5xBjo2GsHAkhfwNyV0FnysO+3T5rw6QHt2Fpo4u1hw7jLD0ZQ4L7gjYhXsaqSd5qS/2MUyjFLI
-	cw4hpCG9oSi0auxwj+8HLnGtMEvnSEPECYP3jGmilf6NPzqxPtmoLrH6oMopqtHNAW/W4KiBPq6
-	vhyHA51TQSEKLrFjUnsFPhCqehsS/PDyVTkgtJDTZjvtmhB1BcL8di9u3qm+YkXf2GWa1AcTRi/
-	Obfly9pljlfAk5hALh843IyZnRSjDs8v1fGea45TkRuP1iZQWjNLGphTXJZhJr2gg/IAO9UTc5V
-	MTwgX8QZ0L+uAwGC6Jg4b3IVmdL8K6WipWckWKAFRJ8B/bptG7uBruaF8z0=
-X-Received: by 2002:a7b:c311:0:b0:4bb:5f12:336a with SMTP id 5b1f17b1804b1-4bdccf5624cmr126689535e9.10.1798091951267;
-        Wed, 23 Dec 2026 21:59:11 -0800 (PST)
+        bh=HVppmUHAl4U/gwkL68UAJx7ROPEIAamRmi2uz/AlNMQ=;
+        b=TEqlV59ZWS9I9d8UJwhvsceeLAicqb5vnAEFwYu/wZo/ytFS5tEpQKBHUxzZG8sD19
+         LZE8/4IYV0rlJDQa0NGoTsunS3GbJHIYKiu4A65LJ7osn0gnIL6+gokYm7lKehFKjGDa
+         Pb2b3I5FETxIoiUyu5RrgBAOPw3h202kXknKiiE0luS45RhsNpCVGlvYMCk+OUVmtVaH
+         V/jU7SOmEstkyaGuNLFvDWe58h+HDHa+2l0HMbvowC5LVreqZ2GrUu8F4ZAcFN1vlmJT
+         bft/5IQjYjvQxFKtLKplBP038AJdfjV29AgDRYN6tPrwDu6BewFR19GhTRqje3kCq9W9
+         FO9Q==
+X-Forwarded-Encrypted: i=1; AL+hErH0vOYFvF8WQ9Z6wSABhurPpaBdmsDgCtOR+rjyBCdAJAOUzgre9zM6GjgEYBc7dv4NIHEiLgvjAtH9UcDsvA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHu9q3Bw1iqyjtSkDfRD0HA0dmJZdTSMiflcf/ZEjYaGtbbtp7T
+	9SSZKcUL+BoMTB0deYo+iDsshjuxqgIqg/w4y0yArh2fam0nQoOUNA4P
+X-Gm-Gg: AZFdTZdk9QEBfSnlN9eUiTrDMlpX1gS4FxZMGyfsA142yEO1v+XxV5tF9nJ8ErL+Xdh
+	mcOhb5/ZP1V8M5PpsJ60MESI6BrjC2zh09Y5LeC+KIhrIPLbQcIXQLrf8icJOjSAFeN8kFJU0vd
+	z15AWh3ThC/jljYW8RC3eUE5BA61zl7dNDvDiTrJ0omu6tWZnh2vEAblThWsTRMjyedr9k8U8yq
+	aaUUTIUGsTqwqE33bXRM1Pih+HV+lbM3DHr+hsxrGnRu0FNtBBBGhy6cPi6h2vRCVbhlarSsddw
+	dakkoOL2OWZQceXtrk65cGC2Zcxq+pL9tt9t5y5Wj4W6cW9sk1JP6Gp1V+eg+VD21ISab040dwm
+	Wzhi9YOsgxT/n0NaPqUYahcJ7uwIrBgYCrPINp7tQxk1/TQpG1mpfU2Gaf9MM/2Kk9eMkl7t4Hi
+	oyEBN933x94iObxsvMMROQuuIvW+BBUGRsdDOyw9nSdn29nfMMRiM9sYwciAaBEb2kwkCIKkBXi
+	xGFmEpPBZVubE7OZlx8jpCl7zgHzt/lZag97TOsu6a1/rckxMOgk012MSGu+CRLn+CKmNh2uDtK
+	pupg1qCnMgvtK9ODcfs3/lnNYOFAiYiOXtGbohnHN3T5jI3jP6KtfQrvB58=
+X-Received: by 2002:a05:600c:4e86:b0:4bc:316f:8cba with SMTP id 5b1f17b1804b1-4bdcf8cf3admr149277005e9.18.1798091958310;
+        Wed, 23 Dec 2026 21:59:18 -0800 (PST)
 Received: from [192.168.66.14] ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm362329345e9.1.2026.12.23.21.59.04
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm362329345e9.1.2026.12.23.21.59.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 21:59:10 -0800 (PST)
+        Wed, 23 Dec 2026 21:59:17 -0800 (PST)
 From: Oarora Etimis <oaroraetimis@gmail.com>
-Date: Thu, 24 Dec 2026 06:58:55 +0100
-Subject: [PATCH 1/2] rust: drm: gem: Move DmaResvGuard to gem/mod.rs
+Date: Thu, 24 Dec 2026 06:58:56 +0100
+Subject: [PATCH 2/2] rust: drm: gpuvm: Use DmaResvGuard in
+ GpuVmBoAlloc::obtain()
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -93,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-drm-dma-resv-guard-v1-1-6daba87ad557@gmail.com>
+Message-Id: <20261224-drm-dma-resv-guard-v1-2-6daba87ad557@gmail.com>
 References: <20261224-drm-dma-resv-guard-v1-0-6daba87ad557@gmail.com>
 In-Reply-To: <20261224-drm-dma-resv-guard-v1-0-6daba87ad557@gmail.com>
 To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -117,148 +118,64 @@ Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
  linaro-mm-sig@lists.linaro.org, Oarora Etimis <oaroraetimis@gmail.com>
 X-Mailer: b4 0.15.2
 
-Move DmaResvGuard from shmem.rs to gem/mod.rs and make it generic over
-IntoGEMObject.
+Replace the manual dma_resv_lock()/dma_resv_unlock() calls and raw resv
+pointer with DmaResvGuard, using GpuVm::resv_obj() to get the GEM object
+that owns the GPUVM's dma_resv.
 
 Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
- rust/kernel/drm/gem/mod.rs   | 29 ++++++++++++++++++++++++++++-
- rust/kernel/drm/gem/shmem.rs | 43 ++++---------------------------------------
- 2 files changed, 32 insertions(+), 40 deletions(-)
+ rust/kernel/drm/gpuvm/mod.rs   | 7 ++++---
+ rust/kernel/drm/gpuvm/vm_bo.rs | 9 +++------
+ 2 files changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/rust/kernel/drm/gem/mod.rs b/rust/kernel/drm/gem/mod.rs
-index 00e38e10e58d..e13ee8bb3f33 100644
---- a/rust/kernel/drm/gem/mod.rs
-+++ b/rust/kernel/drm/gem/mod.rs
-@@ -290,7 +290,10 @@ fn create_mmap_offset(&self) -> Result<u64> {
- impl<T: IntoGEMObject> BaseObject for T {}
+diff --git a/rust/kernel/drm/gpuvm/mod.rs b/rust/kernel/drm/gpuvm/mod.rs
+index 23e73da865fb..d3281d98ccea 100644
+--- a/rust/kernel/drm/gpuvm/mod.rs
++++ b/rust/kernel/drm/gpuvm/mod.rs
+@@ -244,10 +244,11 @@ pub fn is_extobj(&self, obj: &T::Object) -> bool {
+         drop(unsafe { KBox::from_raw(me) })
+     }
  
- /// Crate-private base operations shared by all GEM object classes.
--#[cfg_attr(not(CONFIG_RUST_DRM_GEM_SHMEM_HELPER), expect(unused))]
-+#[cfg_attr(
-+    not(any(CONFIG_RUST_DRM_GEM_SHMEM_HELPER, CONFIG_RUST_DRM_GPUVM)),
-+    expect(unused)
-+)]
- pub(crate) trait BaseObjectPrivate: IntoGEMObject {
-     /// Return a pointer to this object's dma_resv.
-     fn raw_dma_resv(&self) -> *mut bindings::dma_resv {
-@@ -301,6 +304,30 @@ fn raw_dma_resv(&self) -> *mut bindings::dma_resv {
- 
- impl<T: IntoGEMObject> BaseObjectPrivate for T {}
- 
-+/// Locks a `dma_resv` object and unlocks it when dropped.
-+#[cfg(any(CONFIG_RUST_DRM_GEM_SHMEM_HELPER, CONFIG_RUST_DRM_GPUVM))]
-+pub(crate) struct DmaResvGuard<'a, T: IntoGEMObject>(&'a T, crate::types::NotThreadSafe);
-+
-+#[cfg(any(CONFIG_RUST_DRM_GEM_SHMEM_HELPER, CONFIG_RUST_DRM_GPUVM))]
-+impl<'a, T: IntoGEMObject> DmaResvGuard<'a, T> {
-+    #[inline]
-+    pub(crate) fn new(obj: &'a T) -> Self {
-+        // SAFETY: This lock is initialized throughout the lifetime of `obj`.
-+        unsafe { bindings::dma_resv_lock(obj.raw_dma_resv(), core::ptr::null_mut()) };
-+
-+        Self(obj, crate::types::NotThreadSafe)
-+    }
-+}
-+
-+#[cfg(any(CONFIG_RUST_DRM_GEM_SHMEM_HELPER, CONFIG_RUST_DRM_GPUVM))]
-+impl<'a, T: IntoGEMObject> Drop for DmaResvGuard<'a, T> {
-+    #[inline]
-+    fn drop(&mut self) {
-+        // SAFETY: We are releasing the lock grabbed during the creation of this object.
-+        unsafe { bindings::dma_resv_unlock(self.0.raw_dma_resv()) };
-+    }
-+}
-+
- /// A base GEM object.
- ///
- /// # Invariants
-diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
-index 4c3943d9af7f..a02707f03319 100644
---- a/rust/kernel/drm/gem/shmem.rs
-+++ b/rust/kernel/drm/gem/shmem.rs
-@@ -4,11 +4,6 @@
- //!
- //! C header: [`include/linux/drm/drm_gem_shmem_helper.h`](srctree/include/drm/drm_gem_shmem_helper.h)
- 
--// TODO:
--// - There are a number of spots here that manually acquire/release the DMA reservation lock using
--//   dma_resv_(un)lock(). In the future we should add support for ww mutex, expose a method to
--//   acquire a reference to the WwMutex, and then use that directly instead of the C functions here.
--
- use crate::{
-     container_of,
-     device::{
-@@ -41,10 +36,7 @@
-         Mutex,
-         SetOnce, //
-     },
--    types::{
--        NotThreadSafe,
--        Opaque, //
--    },
-+    types::Opaque,
- };
- use core::{
-     ffi::c_void,
-@@ -56,14 +48,12 @@
-         Deref,
-         DerefMut, //
-     },
--    ptr::{
--        self,
--        NonNull, //
--    },
-+    ptr::NonNull,
- };
- use gem::{
-     BaseObject,
-     BaseObjectPrivate,
-+    DmaResvGuard,
-     DriverObject,
-     IntoGEMObject, //
- };
-@@ -464,31 +454,6 @@ impl<T: DriverObject> driver::AllocImpl for Object<T> {
-     };
++    /// Returns the GEM object that provides this GPUVM's common `dma_resv`.
+     #[inline]
+-    fn raw_resv(&self) -> *mut bindings::dma_resv {
+-        // SAFETY: `r_obj` is immutable and valid for duration of GPUVM.
+-        unsafe { (*(*self.as_raw()).r_obj).resv }
++    pub(crate) fn resv_obj(&self) -> &T::Object {
++        // SAFETY: `r_obj` is immutable, refcounted, and valid for the duration of the GPUVM.
++        unsafe { <T::Object as IntoGEMObject>::from_raw((*self.as_raw()).r_obj) }
+     }
  }
  
--/// Private helper-type for holding the `dma_resv` object for a GEM shmem object.
--///
--/// When this is dropped, the `dma_resv` lock is dropped as well.
--///
--// TODO: This should be replace with a WwMutex equivalent once we have such bindings in the kernel.
--struct DmaResvGuard<'a, T: DriverObject>(&'a Object<T>, NotThreadSafe);
--
--impl<'a, T: DriverObject> DmaResvGuard<'a, T> {
--    #[inline]
--    fn new(obj: &'a Object<T>) -> Self {
--        // SAFETY: This lock is initialized throughout the lifetime of `object`.
--        unsafe { bindings::dma_resv_lock(obj.raw_dma_resv(), ptr::null_mut()) };
--
--        Self(obj, NotThreadSafe)
--    }
--}
--
--impl<'a, T: DriverObject> Drop for DmaResvGuard<'a, T> {
--    #[inline]
--    fn drop(&mut self) {
--        // SAFETY: We are releasing the lock grabbed during the creation of this object.
--        unsafe { bindings::dma_resv_unlock(self.0.raw_dma_resv()) };
--    }
--}
--
- /// A reference to a virtual mapping for an shmem-based GEM object in kernel address space.
+diff --git a/rust/kernel/drm/gpuvm/vm_bo.rs b/rust/kernel/drm/gpuvm/vm_bo.rs
+index 5989972da829..86651f765813 100644
+--- a/rust/kernel/drm/gpuvm/vm_bo.rs
++++ b/rust/kernel/drm/gpuvm/vm_bo.rs
+@@ -2,6 +2,8 @@
+ 
+ use super::*;
+ 
++use kernel::drm::gem::DmaResvGuard;
++
+ /// Represents that a given GEM object has at least one mapping on this [`GpuVm`] instance.
  ///
- /// # Invariants
-@@ -747,7 +712,7 @@ fn compile_time_vmap_sizes() -> Result {
-         let vmap = obj.vmap::<{ PAGE_SIZE - 100 }>()?;
+ /// Does not assume that GEM lock is held.
+@@ -225,14 +227,9 @@ pub(super) fn obtain(self) -> ARef<GpuVmBo<T>> {
+         // Note that we must call `extobj_add` even if `ptr != me` to avoid a race condition where
+         // we could end up using the extobj before the thread with `ptr == me` calls extobj_add.
+         if ret.gpuvm().is_extobj(ret.obj()) {
+-            let resv_lock = ret.gpuvm().raw_resv();
+-            // TODO: Use a proper lock guard here once a dma_resv lock abstraction exists.
+-            // SAFETY: The GPUVM is still alive, so its resv lock is too.
+-            unsafe { bindings::dma_resv_lock(resv_lock, ptr::null_mut()) };
++            let _guard = DmaResvGuard::new(ret.gpuvm().resv_obj());
+             // SAFETY: We hold the GPUVMs resv lock.
+             unsafe { bindings::drm_gpuvm_bo_extobj_add(ptr) };
+-            // SAFETY: We took the lock, so we can unlock it.
+-            unsafe { bindings::dma_resv_unlock(resv_lock) };
+         }
  
-         // Verify the owner matches
--        assert!(ptr::eq(vmap.owner(), obj.deref()));
-+        assert!(core::ptr::eq(vmap.owner(), obj.deref()));
- 
-         // Verify the size matches the actual object size
-         assert_eq!(vmap.size(), PAGE_SIZE);
+         ret
 
 -- 
 2.56.1
