@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798072186;
-	b=0lgHfoTojIe4c91CnT5awcwMIRfHkhhccxbfI/0QGTcDd4R8XspWlHI8gXZRHABhgV08
-	 j9WlbCjLnJQadql/694VCzIDH11TQ0hucKiqrcVC1NJnErGH58CcyMmzuMxzJu7ALEeg9
-	 VrUwlT74iW9ECNbZ9VNG9MyeT0nS0+pUFhxkNSl9+pSxJAp/lkpH13Hfnhq2q4skYpm3E
-	 B20rvGLgxFy1eeFVMcjG8CiN2QGt0b/WFsMwM8kelSlOwFlDtZufTh9ZddnJvEJ16a6dH
-	 7qAjJmc9fe/c9yhAOccPE95D+/qH00kZE0CekL1HTjucwArow3ZKLPX6QIGd9ycfqvA==
+	t=1798072196;
+	b=v3G6WpjgnEhcQmd8+UfzFljDDkmMcJO331PD0mwqr/rWTkRfTUkklD4rKK6i/mJhgoEh
+	 GuUwuFtPKMEoCWB9FBhfNgoHXOrqNbzXSZYEXjnVI7HP+CdvfITQ7os4grR9Te5PDb/PS
+	 lmXm9lC8NTCLCFTs62YI3ySPhwBHNHF/9Kx5yuI4jR488hlE73uCiqGJ+Dj9yKG+XlvG2
+	 tt935JGedzVpMZ2lg0167xcySR6LdGWhwdlK0N3hOLQbi9lu/0jk7xXcOKjsPLIJ3dgW5
+	 xHSfHQpD+jrF8xWfES0fjJQ/j9DXjS8ElFUlIF0dIHy5V3CyqfxSJ+Ub6IkwmFM+HvA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798072186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798072196;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=PHZEL3SU+exqqrh9Baq+/G1tUcqXYCoQ8clMci7jgv4=;
-	b=AbwUlwsieHDKeXX0nQa60apCMd8CqAN97y6BUL7PsNZUSuaUFtBJMPeox2EUt64+fzP5
-	 PeRu+TdYACxANA7AHh742f2nHBO5S4pOy3CUxXQfVOZCXGtBJ4c91MKeL50GohINbDEbd
-	 /Mynk5qk7O4eD90qpFTJvP6Ws6AS9Afx+rfhV6NLgplEKFWX7H8eHtBZ1IdoIN18GEc/R
-	 sukl5l6NAT4IH2bqmCsKM4Lbu6E16+F48PJkJSbjtduvD8NywF6oUhh3zMnPEDuWZBtxB
-	 r9/MIhGknIN79HvHiaRNYKjy29Moad2uMcN3bNe9uD6zzBG0patIrJSaKKC8VVD4POg==
+	bh=GVEY0hs8MZ0Qp1reytsN3IIvctr/d+rfGTyi16QonlE=;
+	b=Q9KPkQuTjGpnVEFJssRnOzS7duvGpkkp/P5tIZvW+8MHYZRp4mv2CTM1F6Eqcbifl4eH
+	 ulPAotaV/N+7BK7GHeCZDVuV6jniccuE9QklTDxd1/ckyUOjuv/KifPMdg7P1ms4tnEjB
+	 h4Knw1tQbFv4iLbxoi2jLg1aXfoH9bbfPk4b1L/FcuH55BEAjU+gkLGWQr8/bkHjRoYa0
+	 aedIuXZWboqFb9NlVuDtl6iHsiFhtiAgNSZ/rxNq3/nYhHjFQ6osGW6aIm+q6R/pMl1v5
+	 bpjOxhpytnLAlmsfOWP+ajPbVexPJa+aFSelf84RxxICQ8SXM18MwQRlegsm6Kxme7A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=aAB8c+cm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZrKOKLpH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7580606A333;
-	Thu, 24 Dec 2026 00:29:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7580606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AFE3606A334;
+	Thu, 24 Dec 2026 00:29:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AFE3606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=aAB8c+cm
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZrKOKLpH
 ARC-Seal: i=1; a=rsa-sha256; t=1798072146; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=MUXHOAI8FVUa9srhrnwXOIChpX8FLC4CWHr2Z8Q5yi0rpOQYQSi6lfw1xVj8i8jQRzYz48j+zcaQ8dsQfP2iA58ytpLy88hshPp43MvYluoh+S6RX+OJxWGqQnXLIFMQKJXuSES9ucyNXc9bq/4MeRts7+PD1Ej2jPOmtFqbJUY=
+	b=dt6N3POOfaRddNotWJ8Lhhb4bJeOqnqHwR9Pk52rhD0DD5niFP1eEwOSPaxfV+MNs6ybn/ckgaLqdFt6+W7n/gV2anIHnvAchxvGtY7b8j3FMVnax4lvl1Sdo4qqGLryk/hDliPiPD3C8pbKKdbTo/SLsvc673cSWrNM2U2L7Y0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
 	t=1798072146; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=PHZEL3SU+exqqrh9Baq+/G1tUcqXYCoQ8clMci7jgv4=; 
-	b=AojKKXOU4H6h72BA9LRPHYv6U1fxSo3/3NsTsg8pVCcTI/VVwPQJa9cF/TllpW/L7ydRDmg6WXJ3ijRzn8isy9QLiTI7emcHnagiFRTpYjF1VNZWdiL0pTUJ8QLisMGd07I31DnEkOB15g81q7P8bIhxHycI1klsMNAtAWG9Iss=
+	bh=GVEY0hs8MZ0Qp1reytsN3IIvctr/d+rfGTyi16QonlE=; 
+	b=HtPJmP/9hb+liOHuW7OSul6ncHFBN8rNP35Evbk+m2WB7WNGvndNHA0kssKvpUXF/5RSAMalY5B3plU2jyaQngG7sCxUIGh5LaJoSNpSqMocDoLAkB8zuUMMmY3KCdK5e2kZEpZUNWC42UscsQu9dS8yIJN03Q0fO2A0xtaQiks=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=collabora.com;
 	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
 	dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=aAB8c+cm5zkSBQBMzGlkmRK0n9EnrpHpIuIWkzKYVtxTe6O47PmzfiYYRTkBEaY3AFkT5BvnXxKe1L/hcWKXZIFSd4Y8dThiJXXuKakI8w1yTyYXww7pYSvkFTDH18/EyKVIr3TIOPrIdhSOrMJoCRMf8Zk+5vjYN79yZvLqXI4=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=PHZEL3SU+exqqrh9Baq+/G1tUcqXYCoQ8clMci7jgv4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179807214362892.14358621183123;
-	Wed, 23 Dec 2026 16:29:03 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=ZrKOKLpHMkcJ9eQU4DScz1jW5hs84PuK8wXjpujEEVOTeXn+vi/7cLfrMgNUcvszy5hmo7xo0wtXZW0koYiWgYR5Tj1YxIAcIx9wwxt4IT9efjBi21gVeFZ5mfPA48/NuT8d1W6ug4PGxU12q9UhP/VMIbk8GvDg//4oXR/v9UI=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=GVEY0hs8MZ0Qp1reytsN3IIvctr/d+rfGTyi16QonlE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798072144790780.209242661701;
+	Wed, 23 Dec 2026 16:29:04 -0800 (PST)
 From: Deborah Brouwer <deborah.brouwer@collabora.com>
-Date: Wed, 23 Dec 2026 17:28:49 -0700
-Subject: [PATCH 2/3] rust: drm: gem: shmem: add mmap_callback()
+Date: Wed, 23 Dec 2026 17:28:50 -0700
+Subject: [PATCH 3/3] drm/tyr: implement DriverObject mmap() function
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-b4-mmap_callback-v1-2-b20e6c9e5943@collabora.com>
+Message-Id: <20261223-b4-mmap_callback-v1-3-b20e6c9e5943@collabora.com>
 References: <20261223-b4-mmap_callback-v1-0-b20e6c9e5943@collabora.com>
 In-Reply-To: <20261223-b4-mmap_callback-v1-0-b20e6c9e5943@collabora.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
@@ -80,71 +80,57 @@ Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
  Alvin Sun <alvin.sun@linux.dev>, Sami Tolvanen <samitolvanen@google.com>, 
  Deborah Brouwer <deborah.brouwer@collabora.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2559;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1255;
  i=deborah.brouwer@collabora.com; h=from:subject:message-id;
- bh=QM0kkSQWE6zNoyKSduutOaYt/aY/jcBxpEHjLBmLs80=;
- b=owGbwMvMwCVWuULzOU9c7WvG02pJDNk66d4WLnPPlwROeKeQNfFj0f2NB3dceTD/F8eBVOFuH
- 95Fq95XdZSyMIhxMciKKbKctTfqEa96b6Q7/38zzBxWJpAhDFycAjCR4DuMDG9dPD1sxEJv3vIo
- W3u6Z2nBBLkkf9niktraDXb5yxrUOBkZTlrFnS7faszkn7m08urrJWlvDIxed6yY3uF2/NL3tyy
- 72AE=
+ bh=dXvs6GMz3E3Gmm1touJvX9ZLArk1AErsMJX2omTpCz0=;
+ b=owGbwMvMwCVWuULzOU9c7WvG02pJDNk66d7Xpac0tZ5ovnymVG9XUfPVjWu/OTtVvZ0wdcKF6
+ ZYmO2zmd5SyMIhxMciKKbKctTfqEa96b6Q7/38zzBxWJpAhDFycAjCRd5sY/vvuvrboYQp74F7l
+ qMNHV5+cJq4/Magve5r+NieblWG5yu0M/4tWJi5Xv66uLd+uz3A0nDd5c8PPFdvkMp6uEbY8c1L
+ kEgsA
 X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
  fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
 
-Currently, the mmap entry in the GEM shmem object vtable points directly
-to bindings::drm_gem_shmem_object_mmap(). This prevents drivers from using
-the mmap() hook introduced in the DriverObject trait.
+Implement the new DriverObject::mmap() function in Tyr and use it to
+prevent userspace from mapping a buffer that has the flag
+DRM_PANTHOR_BO_NO_MMAP.
 
-Create a new mmap_callback() for gem shmem objects and use it to call the
-driver hook and return any driver errors before proceeding to call
-bindings::drm_gem_shmem_object_mmap().
+This also prevents direct mmap() calls on the DRM or dma-buf fd from
+bypassing the flag.
 
 Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
 ---
- rust/kernel/drm/gem/shmem.rs | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/tyr/gem.rs | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
-index 4c3943d9af7f..b534ac37f8ed 100644
---- a/rust/kernel/drm/gem/shmem.rs
-+++ b/rust/kernel/drm/gem/shmem.rs
-@@ -144,7 +144,7 @@ impl<T: DriverObject> Object<T> {
-         get_sg_table: Some(bindings::drm_gem_shmem_object_get_sg_table),
-         vmap: Some(bindings::drm_gem_shmem_object_vmap),
-         vunmap: Some(bindings::drm_gem_shmem_object_vunmap),
--        mmap: Some(bindings::drm_gem_shmem_object_mmap),
-+        mmap: Some(Self::mmap_callback),
-         vm_ops: &raw const bindings::drm_gem_shmem_vm_ops,
-         ..pin_init::zeroed()
-     };
-@@ -160,6 +160,28 @@ pub fn dev(&self) -> &Device<T::Driver> {
-         unsafe { Device::from_raw((*self.as_raw()).dev) }
-     }
+diff --git a/drivers/gpu/drm/tyr/gem.rs b/drivers/gpu/drm/tyr/gem.rs
+index a1840ae81094..3fbabfb9f825 100644
+--- a/drivers/gpu/drm/tyr/gem.rs
++++ b/drivers/gpu/drm/tyr/gem.rs
+@@ -12,7 +12,8 @@
+         shmem, //
+     },
+     prelude::*,
+-    sync::aref::ARef, //
++    sync::aref::ARef,
++    uapi, //
+ };
  
-+    extern "C" fn mmap_callback(
-+        obj: *mut bindings::drm_gem_object,
-+        vma: *mut bindings::vm_area_struct,
-+    ) -> core::ffi::c_int {
-+        // SAFETY:
-+        // - This callback is installed only in the vtable of Self.
-+        //   GEM handle creation and PRIME import ensure that objects exposed
-+        //   to userspace are of the driver's associated Object type (aka DriverAllocImpl<T>).
-+        // - The caller holds a GEM reference for the duration of the callback.
-+        // - GEM objects support concurrent shared references.
-+        let shmem_obj: &gem::DriverAllocImpl<T> = unsafe { IntoGEMObject::from_raw(obj) };
+ use crate::{
+@@ -49,6 +50,14 @@ fn new(_dev: &TyrDrmDevice, _size: usize, args: BoCreateArgs) -> impl PinInit<Se
+     fn create_imported(_dev: &TyrDrmDevice, _size: usize) -> impl PinInit<Self, Error> {
+         try_pin_init!(Self { flags: 0 })
+     }
 +
-+        if let Err(e) = T::mmap(shmem_obj) {
-+            return e.to_errno();
++    fn mmap(obj: &Bo) -> Result {
++        if obj.flags & uapi::drm_panthor_bo_flags_DRM_PANTHOR_BO_NO_MMAP != 0 {
++            return Err(EINVAL);
 +        }
 +
-+        // SAFETY: As established above, `obj` points to the base field of a
-+        // valid drm_gem_shmem_object. `vma` is the VMA supplied by the DRM
-+        // core for this mmap operation.
-+        unsafe { bindings::drm_gem_shmem_object_mmap(obj, vma) }
++        Ok(())
 +    }
-+
-     extern "C" fn free_callback(obj: *mut bindings::drm_gem_object) {
-         // SAFETY:
-         // - DRM always passes a valid gem object here
+ }
+ 
+ /// Type alias for Tyr GEM buffer objects.
 
 -- 
 2.56.0
