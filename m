@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798052746;
-	b=kpaSnhuFZa+Dk7l6sX5SWGRHWk/d3Ts0MBKk/4B7hxmQiHoudUFfEj83RwUbuQNWnRtS
-	 c2r++FD4I+8qehmL0feLjzMJ5sQkIc6c4jGvtKwnYQDWLUYJjrC/eXSoacGmR9zKt5l1L
-	 s9AW3mUj+YKo1oCOMMAqJKdgL0vUhunZIXfT8zxz5BQ5Zw248utCpQmA2D5rzhpEe6bco
-	 JI3Fh4cNtKM1ACUPxWmoX0Zn4ZsYgdqEo0g6R/vSIxC9nq8A8rPnY7U0M+gCL24QGQ7W0
-	 VWW7k9XEM3mZpq8vYzxJtDmWg02EwjLzn/HGgcNLfZA6GKuLfJmktXcy5+dY8c2TtGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798052746;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:Date;
-	bh=ZjHgcUEkh+lSgfD5nwqBbw0HDUAQQCnpk6E3DgKRfY8=;
-	b=JtK1srq5uptT6Xt93M79i3CnV/IpsksrfjpYWNJE5dkH3n3ZBjSToFzTmq892XyTi8g2
-	 is87l66U8Tc1xS/pT32bBppN/atMcgYQyD0dPZ9yowWaItsuqZcP1vlpu/TecHWRVYRk8
-	 M9owiS18mywv4rEIqVdh+ayVEPnyT6TFSy0kwawTwn2vEYQDfVueu5NFIvJeYKesveJRp
-	 IPLqNQQ7VYaARP96J5q0JzCFYs6mLPLlDQ3UsYQOCyc2MSK2zxxXxqtqm/i7HLf2SuNyo
-	 N9Jw2B1CozBIsNYB3Cb+q0Laxq20xl2xVtWJMGh7BP6C8IxQMLc+KFU897apHinr3Rg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="HR9S6/c7";
-	arc=none smtp.remote-ip=91.218.175.69
-Received: from out-69.mta0.migadu.com (out-69.mta0.migadu.com [91.218.175.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798072181;
+	b=vpMq1oR9ExWxe80EB/y7NPUyL6gRb+h1GT23eWC3UNndIhy8afJdZoMBysBOesaBxyXa
+	 25BMBGTjOd55He6EtCmP3YQWRoNoqbuwXpEvnjhVJkIrZfZv0OByZF9+Cr7dXtSLvBRkR
+	 rW5CoLy8wy7ErpdYfRMRLLPrwAVwqW9mTm1GeoLgN5PYZANeO3N4m1Da2TGMsJOFPvW1o
+	 bx9DHSeIMI4RSkkScGnl2qmKz2AGZVOPicQsZAH2f65tmW9I++nynDL6snZ5kHxhNgUeh
+	 UF5medJScleDx9Fhf10OmpfAqNzLy/ETCfCrZY93CRDnKz49Vx5Q7n7exqOWZmWLBIA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798072181;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=6Yl9bodnNQW2VK0V5uBqcyl2p51y3vGRBiHAipnnjwY=;
+	b=v1FVlWGHiakdxZpw1PyHMCi874hyK6h9o47oXkNzq5+VHqO6lFPygAtZRU2NpD7bPfZE
+	 m3bcqOPng7WFC8D2my6BKmx1J88RpVgyavIRU0+wdJwR3qm9GD2LxS7fdeiZK++X+ZcLa
+	 EZQnHc35hho1LJPxNy5rGkQKYf0xjBEv8E/yfZ7UrscCbsehyFCy2zzeSijbhN7xBcu0A
+	 TDTiZP1JwQiRABsd0npL3P3MuUoZO6rGCCh1fpdaVeXacGVB8RAQBFChrqwW/jOpcFLKv
+	 h6uCmIgiA70vL055T364pNYndT7j/bYUNwgcxAnvmnfE8RuUqRYF3jwrveOD+965MKw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AH9e8WRV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
+Received: from sender5-op-o13.zoho.com (sender5-op-o13.zoho.com [165.173.182.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66DE8606A333
-	for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 19:05:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66DE8606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 976F7606A31A;
+	Thu, 24 Dec 2026 00:29:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 976F7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HR9S6/c7
-X-Envelope-To: rust-for-linux@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=15HOpKOEcKeTbGRsGjshBKqnLHIyLmBZ93F96uZFdHw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798052743; v=1; x=1798657543;
- b=HR9S6/c7IScoH+tbw6vngl32nnor8bw4IamNdk3+1VcSy0yjowDjVjhjjMxUuDIUH9dxN+Kg
- jUreL2/8cnRjmzKZlc9/ASSL2MhQBEx2Az6Q4BfmCT3Mkp5tBeJRnD1DUl/eRLePcp8fWWVOLAp
- RNxiSA+FVrWSb5GWsBHmp+jQ=
-X-Envelope-To: rust-for-linux@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 30fe8835a14aa4fd;
-	Wed, 23 Dec 2026 19:05:27 +0000
-X-Mizu-Trace-ID: 30fe8835a14aa4fd
-X-Migadu-Flow: FLOW_OUT
-From: Igor Korotin <igor.korotin@linux.dev>
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
- rust-for-linux@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>,
- Miguel Ojeda <ojeda@kernel.org>, Gary Guo <gary@garyguo.net>,
- Andrew Davis <afd@ti.com>, Priya Bala Govindasamy <pgovind2@uci.edu>,
- Nicolás Antinori <nico.antinori.7@gmail.com>
-Subject: [GIT PULL] rust-i2c-next for 7.5
-Message-ID: <1798052726366.513dea7f90274605b77907918f0a1b6f@linux.dev>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AH9e8WRV
+ARC-Seal: i=1; a=rsa-sha256; t=1798072142; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=KrLAcB8lD1new1Qcvg+90V4t07+pCJouxJ5mr4RoDn2phucKZCpWMMCLWLmgsyw76CVCaPxjneZkOSvpQ7razw0Je22WAo6r/XNzMEdigYI679+6GMV+1RdqVoGjQPKsSK5Bdx3diV+eQMyY24180HAMmqKrbGWGlhWaQYMEZiM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798072142; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=6Yl9bodnNQW2VK0V5uBqcyl2p51y3vGRBiHAipnnjwY=; 
+	b=LXWJ3p1cceUaIpIB8HEQB7J+dl026IN0O4QYaPZO5vxX8F8E5pewZlHzgxwe51X1uBvJQNjinlt1dagzUc+Cpmb1m9L6/BPLvtquHukA4SS+3hH31aUHTHtZLzkJSAPJZ+GLJCKDzCgMBOJaMcxWMeD3k+wH2L8ZwTl4a1r8eNk=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
+	dmarc=pass header.from=<deborah.brouwer@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=AH9e8WRV0qJrmiMQpD555TAP8e8tNgpu0azj2nAtLetzY7XVG9ptKBOD1pWxZdHHDN6cTHMscbveZ8P/nXq8G1OMlKttzViXiHiBiDXE0ebkPwPw7C3HraHeAMVK73K8i6aw1sQwpJs3i+YsqeMmTGkEoCbdpnvkrEBZ99VCQfA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=6Yl9bodnNQW2VK0V5uBqcyl2p51y3vGRBiHAipnnjwY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179807214104049.71807997119288;
+	Wed, 23 Dec 2026 16:29:01 -0800 (PST)
+From: Deborah Brouwer <deborah.brouwer@collabora.com>
+Subject: [PATCH 0/3] rust: drm: gem: add mmap() hook
+Date: Wed, 23 Dec 2026 17:28:47 -0700
+Message-Id: <20261223-b4-mmap_callback-v1-0-b20e6c9e5943@collabora.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -66,45 +60,63 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 19:05:27 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3M3QpAQBBA4VfRXNuyQ8KrSJodg8lvuyUl725z+
+ V2c80AQrxKgSR7wcmnQY4+waQI80z6J0SEaMMPSIubGFWbb6OyZ1tURL4ZHYotDXTmxELPTy6j
+ 3v2y79/0Aq65I+WIAAAA=
+X-Change-ID: 20261223-b4-mmap_callback-cfac12d98be1
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Ke Sun <sunke@kylinos.cn>, 
+ Alvin Sun <alvin.sun@linux.dev>, Sami Tolvanen <samitolvanen@google.com>, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1062;
+ i=deborah.brouwer@collabora.com; h=from:subject:message-id;
+ bh=OvtVPcpu52mUnfWmf2doH+2klfuv7aLYrQ76bZETpRU=;
+ b=owGbwMvMwCVWuULzOU9c7WvG02pJDNk66d5xvtvW+j+adl76+4kZKcp2V9gCtSxWSImu/X6O9
+ 0hxUUttRykLgxgXg6yYIstZe6Me8ar3Rrrz/zfDzGFlAhnCwMUpABPx9WBk+CJgdeeJM/PqjM74
+ Cx9dm1u+/Tn174KkjEu6ReJBk32M1gx/ZThOX+MQvLbn1LGAhGWOKcutFnAvCmLsvFJpHZsdfXs
+ mAwA=
+X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
+ fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
 
-Hi Andi,
+Tyr needs an mmap() hook to prevent userspace from bypassing a buffer
+object's DRM_PANTHOR_BO_NO_MMAP flag. So add support for an mmap
+callback and hook.
 
-Two fixes for this window:
+This issue was identified by sashiko [1] while reviewing Tyr's ioctl
+series [2].
+[1] https://sashiko.dev/#/patchset/20261215-tyr-ioctls-v8-0-d37cfdea70e6%40linux.dev?part=6
+[2] https://lore.kernel.org/rust-for-linux/20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev
 
-- Removes the last Rust use of bindings::i2c_match_id(), which is
-  being removed kernel-wide; switches to i2c_get_match_data() like
-  every C driver already does.
-- Fixes a refcount underflow / UAF in I2cAdapter::inc_ref() when
-  i2c_get_adapter() races a concurrent i2c_del_adapter() and returns
-  NULL (found via static analysis, confirmed with a KASAN reproducer).
+Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+---
+Deborah Brouwer (3):
+      rust: drm: gem: add mmap() to DriverObject
+      rust: drm: gem: shmem: add mmap_callback()
+      drm/tyr: implement DriverObject mmap() function
 
-Merry Christmas and happy new year, if you're taking time off over
-the holidays -- no rush on this either way.
+ drivers/gpu/drm/tyr/gem.rs   | 11 ++++++++++-
+ rust/kernel/drm/gem/mod.rs   |  5 +++++
+ rust/kernel/drm/gem/shmem.rs | 24 +++++++++++++++++++++++-
+ 3 files changed, 38 insertions(+), 2 deletions(-)
+---
+base-commit: 4c6c8016103647fb3e65f99e79c089ada317940a
+change-id: 20261223-b4-mmap_callback-cfac12d98be1
 
-Thanks
-Igor
+Best regards,
+-- 
+Deborah Brouwer <deborah.brouwer@collabora.com>
 
-The following changes since commit d72f2068d52e58cb0f74326e53c05a5d2f1fa023:
-
-  i2c: piix4: don't register SPDs on the AUX adapter (2026-12-23 13:41:43 +01=
-00)
-
-are available in the Git repository at:
-
-  https://github.com/ikrtn/linux.git tags/rust-i2c-for-7.5
-
-for you to fetch changes up to 21a792f2689543ccf766a31c7396c721a99df3a3:
-
-  rust: i2c: fix adapter refcounting during unregistration (2026-12-23 18:51:=
-07 +0000)
-
-----------------------------------------------------------------
-Andrew Davis (1):
-      rust: i2c: Remove use of bindings::i2c_match_id
-
-Priya Bala Govindasamy (1):
-      rust: i2c: fix adapter refcounting during unregistration
-
- rust/kernel/i2c.rs | 57 ++++++++++++++++++++++---------------------
- 1 file changed, 23 insertions(+), 34 deletions(-)
