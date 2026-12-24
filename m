@@ -1,55 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798072196;
-	b=v3G6WpjgnEhcQmd8+UfzFljDDkmMcJO331PD0mwqr/rWTkRfTUkklD4rKK6i/mJhgoEh
-	 GuUwuFtPKMEoCWB9FBhfNgoHXOrqNbzXSZYEXjnVI7HP+CdvfITQ7os4grR9Te5PDb/PS
-	 lmXm9lC8NTCLCFTs62YI3ySPhwBHNHF/9Kx5yuI4jR488hlE73uCiqGJ+Dj9yKG+XlvG2
-	 tt935JGedzVpMZ2lg0167xcySR6LdGWhwdlK0N3hOLQbi9lu/0jk7xXcOKjsPLIJ3dgW5
-	 xHSfHQpD+jrF8xWfES0fjJQ/j9DXjS8ElFUlIF0dIHy5V3CyqfxSJ+Ub6IkwmFM+HvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798072196;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GVEY0hs8MZ0Qp1reytsN3IIvctr/d+rfGTyi16QonlE=;
-	b=Q9KPkQuTjGpnVEFJssRnOzS7duvGpkkp/P5tIZvW+8MHYZRp4mv2CTM1F6Eqcbifl4eH
-	 ulPAotaV/N+7BK7GHeCZDVuV6jniccuE9QklTDxd1/ckyUOjuv/KifPMdg7P1ms4tnEjB
-	 h4Knw1tQbFv4iLbxoi2jLg1aXfoH9bbfPk4b1L/FcuH55BEAjU+gkLGWQr8/bkHjRoYa0
-	 aedIuXZWboqFb9NlVuDtl6iHsiFhtiAgNSZ/rxNq3/nYhHjFQ6osGW6aIm+q6R/pMl1v5
-	 bpjOxhpytnLAlmsfOWP+ajPbVexPJa+aFSelf84RxxICQ8SXM18MwQRlegsm6Kxme7A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZrKOKLpH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798091946;
+	b=VqzmygNmqE2sEDTPpfIsQPqrNJdfiNzafx6pIrGhDiqSqZhikwJndEPQnckVZ9Hu5RGJ
+	 3yh6UeFebHa+P7H3J9hUkZeFYnZs7hoCLqZevCGHvly9uMNiB9tDRvm3mkocQMo2+JfSL
+	 U5dr+5U9KuqYs6ztGSlArPkNkJgtj708yPYKXD3M4BlMVsHAiUTSQKoWtwpZ3tr/Y5+sb
+	 JCvrv7g1KStbIaEuAviKzacpX+RESyOGT0Cos/TvbbwDCsXJu4/9pcfHa7QGjLDD/3amw
+	 6OlnyCCFiqMG9j/kkDNSQv0jg5CY98F4HmUwsHclUBfbu8d4k+4tfkXaEJ2UHkbsmIQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798091946;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=Qdh0BbvSFJdnZuUZWqutaTn4/NG43H+V2Ys8cbLL18M=;
+	b=ZVWaeY8vesp/sdUir0S4Kng2kcuG+GJ0rslitjOZ6JLbm0wDB4Y0ACJ62XoWY9AouFiU
+	 fQxfGW8cv0PxKmOsEADnWqi1MlRxSi1718go9GnCfdvpL1UCHvZB5Z1/61PB2k08ekWPK
+	 7GJo5c3ypQ8cP9eJXD/w3OghfFpjfuVRze8rA7tc08bXh/c7tshJXSJkCvo49KBlGdSJl
+	 r8B36WqtKzDZa5VgMeJmUSo8bdFD6TOVVFeVLa96FlbS5Hs8ek45E9j+tRbowwwbm1PtX
+	 c9QLtvZgmnlIDU7hmiY5DnL+DTLwcNkELZcdaN9HQv1h5BTpYf4QFWEC21zOpEw8NBQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AxkQgeAZ;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AFE3606A334;
-	Thu, 24 Dec 2026 00:29:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AFE3606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F202606A31A
+	for <rust-for-linux@vger.kernel.org>; Thu, 24 Dec 2026 05:59:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F202606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZrKOKLpH
-ARC-Seal: i=1; a=rsa-sha256; t=1798072146; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=dt6N3POOfaRddNotWJ8Lhhb4bJeOqnqHwR9Pk52rhD0DD5niFP1eEwOSPaxfV+MNs6ybn/ckgaLqdFt6+W7n/gV2anIHnvAchxvGtY7b8j3FMVnax4lvl1Sdo4qqGLryk/hDliPiPD3C8pbKKdbTo/SLsvc673cSWrNM2U2L7Y0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798072146; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=GVEY0hs8MZ0Qp1reytsN3IIvctr/d+rfGTyi16QonlE=; 
-	b=HtPJmP/9hb+liOHuW7OSul6ncHFBN8rNP35Evbk+m2WB7WNGvndNHA0kssKvpUXF/5RSAMalY5B3plU2jyaQngG7sCxUIGh5LaJoSNpSqMocDoLAkB8zuUMMmY3KCdK5e2kZEpZUNWC42UscsQu9dS8yIJN03Q0fO2A0xtaQiks=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
-	dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=ZrKOKLpHMkcJ9eQU4DScz1jW5hs84PuK8wXjpujEEVOTeXn+vi/7cLfrMgNUcvszy5hmo7xo0wtXZW0koYiWgYR5Tj1YxIAcIx9wwxt4IT9efjBi21gVeFZ5mfPA48/NuT8d1W6ug4PGxU12q9UhP/VMIbk8GvDg//4oXR/v9UI=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=GVEY0hs8MZ0Qp1reytsN3IIvctr/d+rfGTyi16QonlE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798072144790780.209242661701;
-	Wed, 23 Dec 2026 16:29:04 -0800 (PST)
-From: Deborah Brouwer <deborah.brouwer@collabora.com>
-Date: Wed, 23 Dec 2026 17:28:50 -0700
-Subject: [PATCH 3/3] drm/tyr: implement DriverObject mmap() function
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AxkQgeAZ
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so20774475e9.3
+        for <rust-for-linux@vger.kernel.org>; Wed, 23 Dec 2026 21:59:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798091944; x=1798696744; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Qdh0BbvSFJdnZuUZWqutaTn4/NG43H+V2Ys8cbLL18M=;
+        b=AxkQgeAZGGweKqjJPoDZH9TndQoe+eF6blD6tOayYeUcCKj7TpK9uevFbx39KJ+rOo
+         NIbPPj+QIeUwLRBH8la+KYVpxMRUQqNGx69vdJwhDweoftcYfbDXEhYCXyE1+pjdRowU
+         ePVphv0FnkO77Skkwc8ZrUI0iS+TJQa7bYOiFt8E0yv0AsvlrOvKU3ecIuMMzYPWpEGL
+         6pTKiYqdKtYbh+CMxC8sdV4AWYoPNOeCA+mpSa0y4GiQlFbcRYv7s8p3dX2rxcm6JlNl
+         ioyNvD6XznrVj2GrfuJniOo2WgwUo+IUNq2shRvk4Vuyq8eh1Vjd3puFOWl+bSzXL4LU
+         Rolg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798091944; x=1798696744;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Qdh0BbvSFJdnZuUZWqutaTn4/NG43H+V2Ys8cbLL18M=;
+        b=cpdOpkhsdroAbprtraTxerwJyg2C/Hvt0C/j7t1I6Y8Du+IuJmElK9GdghAEve7jR+
+         CVKtRaPZBfJAUuzyp+1Ls9E13rM4URiko7rhRT3ha5yLmRRBUqLgZmjOYS8oHQ4h+bTI
+         loVXklb30y+CJ8IixhLVfng+vt3s++y6bZl1YDOVzje2b3bVgvvZ4aZzzw7Gg2nsTXJm
+         u/fGPsPl1m6DUWLlYgR7N1528EoUtj7rzWN5Cf/Fce+HX5OFFwFJ3Rhv97y/R6ze1HrK
+         ka2GlR5faLEwgfyx2hI3PI9YQ4IibE6fx79sYO3ZAcj93sXNIcVwExbIvVDsTWc8cli7
+         cpjw==
+X-Forwarded-Encrypted: i=1; AL+hErHb2MZHWgNh63SREC3YQsDu3cAM5Fgn+cU1qs2K4hxVHX9R0u6T5r7J2ksqtJ4Snq1bB1zSTA/rV9t1/LVCpw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0EU/z+Ur/DD3O+YvafiMYLlz8FYkfVqiamng63dWiSDjLuEVJ
+	0XAiu3IotRV0IuvfV0vF0eJpmDRGp9knEyd9tXaZz7qoxEcbSbtwXB6Q
+X-Gm-Gg: AZFdTZcnCBnPBbM7LPLWJ4y1h/pKLQ4PXK5jJe9jYPceTfmJclpS5xDbvYNawMrOmkB
+	KjNGWueMBjnYPIjViOUpHeHUDST0C9GOxsNmA/iv7Y7cd0rOUK5PvXQupj486Ih37XdjMcyOTQk
+	WcZI2UgfKbN8Hzb4P4pSugso4/s1IMzj9hlT6Aa5VzGXqW6U0TQ0Qr2om3tat4tFbFaladxLc0w
+	We2+X7/Fyxe1Cc9coqBd79Wrw4vLMfhxHTR8rXcvaFvG9XbW1KFPqEynLqhIbCeH+tq1evOlVN5
+	qSqOiIErbI8rF8EP+RYm65r0nTOLMA2qoESSOWGeZmrw/makM32B1AOUwmDoDMpkiwat/6aGxYw
+	QIK9vY+W3HsUWYY9CsGGLitRqX50+z2HYf4fLIvg+XendHnf4hi1xYe5ooMuBg6wu+gIff70ABy
+	teictQpI+x3X4CsikcXnodRtna0/4ME3GV2kRs3ENQ2RaxO5hBKWINwIkUmu3go+jY8opml2a2v
+	1a+unANJg79O74cg4Z993apwDTF3xjyinfzYlcYhzgb73XYcPHTjZ2vFEY6pT9ovaeMUE4TkSi1
+	WUlJKXqKON/V8J3hSvY6q7PmPapa9dYvdewUH+h1p6wcj8P9RTFXgwXm0BaKoUhDlV0Koy5RQMK
+	+Z5UA
+X-Received: by 2002:a05:600c:6387:b0:4bd:ca55:718c with SMTP id 5b1f17b1804b1-4bdcf8b637bmr123915375e9.25.1798091944282;
+        Wed, 23 Dec 2026 21:59:04 -0800 (PST)
+Received: from [192.168.66.14] ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm362329345e9.1.2026.12.23.21.58.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 21:59:03 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+Subject: [PATCH 0/2] rust: drm: Move DmaResvGuard to gem and use it in
+ gpuvm
+Date: Thu, 24 Dec 2026 06:58:54 +0100
+Message-Id: <20261224-drm-dma-resv-guard-v1-0-6daba87ad557@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -61,11 +95,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-b4-mmap_callback-v1-3-b20e6c9e5943@collabora.com>
-References: <20261223-b4-mmap_callback-v1-0-b20e6c9e5943@collabora.com>
-In-Reply-To: <20261223-b4-mmap_callback-v1-0-b20e6c9e5943@collabora.com>
-To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1g1olJnSq5QuRpPaCNqSqAji3
+ Z22y7f4fwcXU3G4FTuYrOr6njKqSwHdK029oHI2UEmhImqQbUQeE5r4iv2SjDFSZA7NNcQ6Qg4
+ /Jk/dftP7429f2kG6+XuC4zgBCapMonYAAAA=
+X-Change-ID: 20261224-drm-dma-resv-guard-727dd6486737
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
  Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
  Gary Guo <gary@garyguo.net>, 
  =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
@@ -74,64 +109,33 @@ To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
  Daniel Almeida <daniel.almeida@collabora.com>, 
  Tamir Duberstein <tamird@kernel.org>, 
  Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
 Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ke Sun <sunke@kylinos.cn>, 
- Alvin Sun <alvin.sun@linux.dev>, Sami Tolvanen <samitolvanen@google.com>, 
- Deborah Brouwer <deborah.brouwer@collabora.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1255;
- i=deborah.brouwer@collabora.com; h=from:subject:message-id;
- bh=dXvs6GMz3E3Gmm1touJvX9ZLArk1AErsMJX2omTpCz0=;
- b=owGbwMvMwCVWuULzOU9c7WvG02pJDNk66d7Xpac0tZ5ovnymVG9XUfPVjWu/OTtVvZ0wdcKF6
- ZYmO2zmd5SyMIhxMciKKbKctTfqEa96b6Q7/38zzBxWJpAhDFycAjCRd5sY/vvuvrboYQp74F7l
- qMNHV5+cJq4/Magve5r+NieblWG5yu0M/4tWJi5Xv66uLd+uz3A0nDd5c8PPFdvkMp6uEbY8c1L
- kEgsA
-X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
- fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, Oarora Etimis <oaroraetimis@gmail.com>
+X-Mailer: b4 0.15.2
 
-Implement the new DriverObject::mmap() function in Tyr and use it to
-prevent userspace from mapping a buffer that has the flag
-DRM_PANTHOR_BO_NO_MMAP.
-
-This also prevents direct mmap() calls on the DRM or dma-buf fd from
-bypassing the flag.
-
-Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
- drivers/gpu/drm/tyr/gem.rs | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Oarora Etimis (2):
+      rust: drm: gem: Move DmaResvGuard to gem/mod.rs
+      rust: drm: gpuvm: Use DmaResvGuard in GpuVmBoAlloc::obtain()
 
-diff --git a/drivers/gpu/drm/tyr/gem.rs b/drivers/gpu/drm/tyr/gem.rs
-index a1840ae81094..3fbabfb9f825 100644
---- a/drivers/gpu/drm/tyr/gem.rs
-+++ b/drivers/gpu/drm/tyr/gem.rs
-@@ -12,7 +12,8 @@
-         shmem, //
-     },
-     prelude::*,
--    sync::aref::ARef, //
-+    sync::aref::ARef,
-+    uapi, //
- };
- 
- use crate::{
-@@ -49,6 +50,14 @@ fn new(_dev: &TyrDrmDevice, _size: usize, args: BoCreateArgs) -> impl PinInit<Se
-     fn create_imported(_dev: &TyrDrmDevice, _size: usize) -> impl PinInit<Self, Error> {
-         try_pin_init!(Self { flags: 0 })
-     }
-+
-+    fn mmap(obj: &Bo) -> Result {
-+        if obj.flags & uapi::drm_panthor_bo_flags_DRM_PANTHOR_BO_NO_MMAP != 0 {
-+            return Err(EINVAL);
-+        }
-+
-+        Ok(())
-+    }
- }
- 
- /// Type alias for Tyr GEM buffer objects.
+ rust/kernel/drm/gem/mod.rs     | 29 +++++++++++++++++++++++++++-
+ rust/kernel/drm/gem/shmem.rs   | 43 ++++--------------------------------------
+ rust/kernel/drm/gpuvm/mod.rs   |  7 ++++---
+ rust/kernel/drm/gpuvm/vm_bo.rs |  9 +++------
+ 4 files changed, 39 insertions(+), 49 deletions(-)
+---
+base-commit: 4c6c8016103647fb3e65f99e79c089ada317940a
+change-id: 20261224-drm-dma-resv-guard-727dd6486737
 
--- 
-2.56.0
+Best regards,
+--  
+Oarora Etimis <oaroraetimis@gmail.com>
 
