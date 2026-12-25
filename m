@@ -1,83 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798218317;
-	b=YLFOkZ3RNURinhQ2UodqidbjfG2ls9wRGlYelvkTpkXXgzA8/znjQ4LcptZfkg9PVp4x
-	 VqsYXhUAa55ldTSAb+ILZDpYs8qcRcQS+79dewqleig4QKlyBFx687fuZIZyncPRnI4F6
-	 srFRNqSmr4DtoTb4471OfJ5XVUrzjt6+KO7aWWBrOd2TeziN1XDC7kGDL1AiT+Dec1V7r
-	 QIHKwIjIBeTG2lAVfaHFfKDi/lK/873upId8jtCZ/JJVnuywx4DYt6UpgtmmoLBqNkxob
-	 J94JwQCQEucpCLmcTiH3q+35pjtRb/iaopDq5wX3WaKW7VuJH8e9365aZOA7ykCc3Fw==
+	t=1798218774;
+	b=D8OuVme3sa5rELMaAjY/O6HI44hqjK/cKRMnFmK+Gc7AHonMYQMl+hVOA2NwnQ0X/UCI
+	 +0XbxTmWBZAo8NlPONB9CXSeRK5YuPaOiBHsTVBicwN8UfQV/OK/o9orKSUZnd4X6G7zW
+	 ELlilA50pnJmfpqdFZGY+s4yUpw0hW4N0KhGb3DDMZZvJ7DrnCv/oI6UULgGRC6+AqxZy
+	 1jIyWG4P/HvycEMzpvnCIQrOmRu+JPkbCBsXCxsrsg7Vu2v9JTj+BnzHlkOpn+/QJjHvV
+	 F9rDUzuQRCtfCHr0wgIw3ru4hMJ8GZ52qSkTIoRRLPW+jumcQaWJMI/vxqcrZaQcZuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798218317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798218774;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SdPlotF10tdAyqZ7C4vZfXWxmHJW+fwWrfoEmXQz+kY=;
-	b=3gOLGlydUhv/bFvSk92MX6Sutm1IfkE/cH1WAEClm9yEbPIWuLL6RPt4iyIs7h7CKBUi
-	 7+OE0QmpXPLPo5KCNEBSdxKl5legSQ6tIfyHObaIegiz8mxnK6SOtkcEZgwR9gvJjQbO1
-	 VD6Dv3dL3WUJuR744+1qrmQKt60TCbCGP5QaXj43+CyX1JYMrzLcxOnZpCR5vmBPxL1f9
-	 uCU6rECUlTjyItvxlzq1Mr8wqbTkrU3heHIWiYwfQs2KvIuCYMX6sxccsqHBRSxd+IPYj
-	 IueM0JS303/kXFHC0UJGxA7A7X/0PffFPyL16FhXKiypfS62KuY/8k+XEenwRpQA+YQ==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mL0dxf44Yi0g26H+mBjmGowN9GYeOi/DXf2cxSv5Sr0=;
+	b=Y357HrSbBc7+NxX4LS07sZG+NwyKv0Q8x+hWsHcxxG3uXrzBUkw5l37tT6jFdXOb0aW+
+	 2+8m+93qa/mXAtI/lKDtBvEc2Go2hG3Lo5CRsoE8pIxyVlSvEV1ZfIiDDQc8ZNwW3/E0W
+	 4EYo9TfCtWmIPrl+Owv8wk9gJoplIy/PHcHDOasStwruMoJ/sUIwToEpPxgBnyBc2wmuP
+	 wVqRWTZbj9s14L3KNUIcSa3NaTJzk/I/KkfTqeM0WiJH7wkShfjxBiU1K3LbZCThV/s29
+	 tBpBNmH3AQj+T9K/AF5SAHw+6uyUtVr0udHtb0m4E/fQJRnb1is7KOdTvQFu9WQ61Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fH2aAxx+;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZX3o0XZ3;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8AF9606A31A
-	for <rust-for-linux@vger.kernel.org>; Fri, 25 Dec 2026 17:05:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8AF9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4910606A31F
+	for <rust-for-linux@vger.kernel.org>; Fri, 25 Dec 2026 17:12:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4910606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fH2aAxx+
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f723cd65f8so17117295ad.0
-        for <rust-for-linux@vger.kernel.org>; Fri, 25 Dec 2026 09:05:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZX3o0XZ3
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8f22638ba4dso2443671b3a.2
+        for <rust-for-linux@vger.kernel.org>; Fri, 25 Dec 2026 09:12:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798218316; x=1798823116; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SdPlotF10tdAyqZ7C4vZfXWxmHJW+fwWrfoEmXQz+kY=;
-        b=fH2aAxx+65AITw/XgChOU6B177MagKX3RcXbv0ZkT2CmMwYgp28avXVNTePsw9XxiT
-         i+3sA/g/5rjt6pxcosdd+0mbueszDEcDt/83JmNS+am8uwuWmsyDR7mTrWUr6ceDJrcj
-         SZ05EHB7C2ZfZaKCbcyCJ/m1aMu5bqSn+xW1ScTbSa1G4u+axTP567cUFEKaidiC8ZsE
-         w2UDGirk8ReHRzkJ2YAkaBW9otbGiYSAV0BvVnFg8L3K1GVacE8A6AYFAIzc0Wd+NbKe
-         tOOpRTVClmypU+4oD+pOIZ8zxa3+WthztcBA2fFBBMdth+qdcFO63ms/4VcDlDHoHDwQ
-         A0vA==
+        d=gmail.com; s=20260707; t=1798218773; x=1798823573; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mL0dxf44Yi0g26H+mBjmGowN9GYeOi/DXf2cxSv5Sr0=;
+        b=ZX3o0XZ3rCH+xCdnwsHJ4SifaaIJtbvyccukGPl2LsTzb6chfrOsQUM+E75BlDF2Uu
+         GO94X+U3tDpiVsmhlZYoANfD5sZjdDsFQuHSbPjc3bHiyXB1hTi8OyYFJ9Aux3nHaRho
+         QjXBX2GIxRduj2WOlMAOrMOeyYhRV0m8y2OliRiWhnNQgpkct5V7Cj5IYondy1FziqjY
+         Eso+9H3UXECAN+JEBuz0ZDE48PFWfZ9B80Eq0IMoFyF9zdYO0J4QHTah8j2tsrEO95gY
+         FziaWiatafSnM5eXITJba1w15vGjgxouOwNURBNApkZKjGNSXsVXOAQ+9cCNVlwAt8Ru
+         LFHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798218316; x=1798823116;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SdPlotF10tdAyqZ7C4vZfXWxmHJW+fwWrfoEmXQz+kY=;
-        b=WvKfRMbFCvTnJaP1obN4+8+UhVj5wtdqMCFBtzf+IGqDuxqbqg4ieCCmOgBOzLFZRU
-         EY8PMbWlLSCGniULRt5eGxpH5HaXkNXygIZ14v2W0PFO58LyAg8ESqg4V7Ay2PbT1atp
-         nrl+Gyjg+0POESL6d5HuoGur1Wu5dmMG/ot0AKLt10VnZfMMFKj57dojKRxtexPqsAM3
-         H8Te1ySHPEJ3ReQdgzfm3dfzC1T13aAV1Mi+mVFkQpIRfpemtsN6JE6rP0KAN5BdS/5D
-         fxDF0uhe2YSp2JD6bvyCw5YjfjoEmoxTAWNNN9hKMJjOdUC5o6y6tbRrOCLFMMfYvHkD
-         6BFw==
-X-Gm-Message-State: AB4q+uHTo9udTfKPibok0Clczben7sHkzYoRvQitvhV56cWbx5foboUZ
-	mAKgQbp7L1YGcSFTA5+vhsQNXk6VeqrRVDhkoNd2uSoveoECwq9qooRl
-X-Gm-Gg: AZFdTZfizs0z0urG/E1By9zMPPNnduxn1tFZlM2vZ8+mCYyztbhzw92YnR0tluQqGAM
-	Gp6NI9+5XkpP/NroDe7wzoNKIDPCLFWccHPTt6/tOpuWk/+rbjpIIrVBY2YMkT2s/G3iM2zdFlU
-	U03uTLdqeJBisrQ8uiD9D/Eqm89ICpKHclkpAeMTY1Ff7cpMdW+YLOLQuDESdtHiOalTvImVDY2
-	Y6fA7m/mpT3anBczTDqXO6EDr4Q6GTuLgwmlpdU1nGT3p5K1q41w9RBqjodlPszEL6gpgo1wt/X
-	Y3G1//K5M+3AiSkRZRMw+hpnmN7qY54wWaH4nLYebjg6u+JhegpTnWbGBc3oOapj0R3IES39sx+
-	zfkcB/UJK/fxR0gxcb8lNKMJtWb9ZKU+ril1NSzkT6KjB1wg1aZb6B77GlEDDLso8fKPdm7EhLg
-	CWQroSJKHXyAaDOF4QjIgD7TOQlhUSk1LOdhmacGzRDJOQCcO2c9wpi4Fo+BzYdmElQ6HJAVMt7
-	/BeUSj3tA41Kjq/oCXAv7xHW/ZWgmZQ+mKV9ZORCOhFIbKzfg1tqJjHZ5G7qZ9DPVmCUn/xoYT5
-	CfMrVQb9cgkTwHKpJvYXZjCu8yt5Uu0oganTB05Sojva1QihtOASlWU1SKZj9Wo7dEtSoIw92XC
-	V+sMj
-X-Received: by 2002:a17:902:e74d:b0:2f5:a1a0:2b42 with SMTP id d9443c01a7336-2f76588b4a2mr91109865ad.11.1798218316192;
-        Fri, 25 Dec 2026 09:05:16 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798218773; x=1798823573;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mL0dxf44Yi0g26H+mBjmGowN9GYeOi/DXf2cxSv5Sr0=;
+        b=BrSoNMSCWeNPkX4PNka8nPuqPIihFJvkww27pyPBfV1vby2RK2oUkUg8rTsmT9NsnQ
+         JVFSCuqkGiJ8T4f8gsH8KmDu6aJZNFrQrmRAi79vGwVkOYFfqsfO24sEUycgoKoDZ6/X
+         yQiMj+j9535OViyNYBD/iN5bQJm+4+7sezZplg/K51eGBBBzwbzQyFLHjBxNFPv3VsW7
+         nxHVuLeYXGjQhAHOo0/Iq8RHiUF3RhESAIF9xo4HVlNkdfkbGrmGgcXsjE8xZqF9Wyf4
+         bYDGMSnUfP+1yCcsCqxgdA8zwxaV6BzAoio7O3sK8dvxpWEy/73IEMZjV2wBZljLIYcr
+         xwag==
+X-Gm-Message-State: AB4q+uFRcVMwftBkvMo9Lh7LSzDo0D2XWGvvaxY8z6M25QQ8nQCQ8Krb
+	uIBuLkceB+rKyUjtLAOvfiGZn3mizGk7QaP3Rw/W2ijGlEd8PwLP5eoK
+X-Gm-Gg: AZFdTZfseUY0xRPse1ZzdWLHTXc0jsU3n8zHBetDsbGQ0uwkh2am5NQn9W+xmO/AGIl
+	bEUAZ/LqJgIUlp4r8LmKgpSf5054KxIA3ruFzttZrTrsATC4AxlfAjo21wwah6JS1SL7cf9rD4i
+	3bJxPwn09pVN1XEaX9r8/ALO6PxHi27CPaBrnN+9VFpDFYWK9eKrCc0wuZ7jDqmz2Dxdf93+mVN
+	XmsJoKMyrLJneyC5RJhVrbh5p6fNobO8EL2ThuPROZhzjt1Pr7YRMwaw8AmCAuUanQ8iQY9QqO8
+	BOJZXuAJa5y6KwYQJjEF6ld2iQsUofmzuZRS0O3jlJvma1AThDyL21Zsah6NxmqUY0VlSGL3P4f
+	0OBU9vboyJou8ypHqCdDdyPxBGxDUl18PkKARTAXznK1ey7qNoNsIs+k131WBADX/+TcjH/V+Eq
+	jsumzUkcMU5UgTRkbTTrcFhl3/a5q/WNFRzUhab8Eue0OFYJrE2UBmeoLfxXCs7cDqmib0U0rT1
+	00qCqBiXyLZY2C9/RGbGB5hGWOsCdmroI8LQcHrHMjoWJBAcxBwCA4isnjmNcG0KVl/vfqxft5y
+	LYgWH/5BjedcZlGi342IAu/7Mi8h5adWvSmd3XsKg5eX+Mkvq6wTLV3ND/k=
+X-Received: by 2002:a17:90b:5604:b0:3bc:bb7:43f with SMTP id 98e67ed59e1d1-3bc0bb70779mr5317753a91.25.1798218773026;
+        Fri, 25 Dec 2026 09:12:53 -0800 (PST)
 Received: from [127.0.1.1] ([2400:9fc0:2:2a2:1510:9536:41fd:7da6])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72aa4b2aesm113069465ad.36.2026.12.25.09.04.55
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm27902764a91.14.2026.12.25.09.12.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 09:05:15 -0800 (PST)
+        Fri, 25 Dec 2026 09:12:52 -0800 (PST)
 From: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
 To: Miguel Ojeda <ojeda@kernel.org>
 Cc: rust-for-linux@vger.kernel.org,
@@ -95,29 +92,14 @@ Cc: rust-for-linux@vger.kernel.org,
 	acourbot@nvidia.com,
 	work@onurozkan.dev,
 	lyude.paul@maintainer.cc,
-	gregkh@linuxfoundation.org,
-	abdiel.janulgue@gmail.com,
-	christian.koenig@amd.com,
-	igor.korotin@linux.dev,
-	johan@kernel.org,
-	liam@infradead.org,
-	phasta@kernel.org,
-	rafael@kernel.org,
-	robin.murphy@arm.com,
-	sumits@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	driver-core@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-block@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-mm@kvack.org,
-	Mubashir Ahmed <mubashirrindbaloch@gmail.com>
-Subject: [PATCH v2 2/2] rust: docs: pluralize rustdoc section headers
-Date: Fri, 25 Dec 2026 22:04:25 +0500
-Message-ID: <20261225170425.89314-2-mubashirrindbaloch@gmail.com>
+	jonathan.corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org
+Subject: [PATCH] rust: quick-start: document MODVERSIONS interaction with CONFIG_RUST
+Date: Fri, 25 Dec 2026 22:12:34 +0500
+Message-ID: <20261225171234.91156-1-mubashirrindbaloch@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261225170425.89314-1-mubashirrindbaloch@gmail.com>
-References: <20261225170425.89314-1-mubashirrindbaloch@gmail.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -129,113 +111,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use the preferred plural section names `# Examples` and `# Invariants` in
-Rust kernel documentation.
+An existing .config with CONFIG_MODVERSIONS=y hides CONFIG_RUST unless
+CONFIG_GENDWARFKSYMS=y is enabled, since CONFIG_RUST depends on
+!MODVERSIONS || GENDWARFKSYMS. Document this in the quick start guide.
 
 Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-Link: https://github.com/Rust-for-Linux/linux/issues/1110
+Link: https://github.com/Rust-for-Linux/linux/issues/482
 Signed-off-by: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
 ---
- rust/kernel/debugfs/file_ops.rs  | 2 +-
- rust/kernel/dma_buf/dma_fence.rs | 2 +-
- rust/kernel/i2c.rs               | 2 +-
- rust/kernel/io.rs                | 2 +-
- rust/kernel/page.rs              | 2 +-
- rust/kernel/sync/set_once.rs     | 2 +-
- rust/kernel/uaccess.rs           | 2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
+ Documentation/rust/quick-start.rst | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/rust/kernel/debugfs/file_ops.rs b/rust/kernel/debugfs/file_ops.rs
-index 47acc48..7a863aa 100644
---- a/rust/kernel/debugfs/file_ops.rs
-+++ b/rust/kernel/debugfs/file_ops.rs
-@@ -20,7 +20,7 @@ use crate::{
+diff --git a/Documentation/rust/quick-start.rst b/Documentation/rust/quick-start.rst
+index f79aa3c..35698c1 100644
+--- a/Documentation/rust/quick-start.rst
++++ b/Documentation/rust/quick-start.rst
+@@ -325,6 +325,9 @@ menu. The option is only shown if a suitable Rust toolchain is found (see
+ above), as long as the other requirements are met. In turn, this will make
+ visible the rest of options that depend on Rust.
  
- use core::marker::PhantomData;
++If an existing ``.config`` has ``CONFIG_MODVERSIONS=y``, ``CONFIG_RUST`` is
++hidden unless ``CONFIG_GENDWARFKSYMS=y`` is also enabled.
++
+ Afterwards, go to::
  
--/// # Invariant
-+/// # Invariants
- ///
- /// `FileOps<T>` will always contain an `operations` which is safe to use for a file backed
- /// off an inode which has a pointer to a `T` in its private data that is safe to convert
-diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
-index d396355..9c1b6b2 100644
---- a/rust/kernel/dma_buf/dma_fence.rs
-+++ b/rust/kernel/dma_buf/dma_fence.rs
-@@ -275,7 +275,7 @@ impl<T> From<AllocError> for CallbackError<T> {
- ///
- /// When the fence signals, the callback will be invoked.
- ///
--/// # Example
-+/// # Examples
- ///
- /// ```rust
- /// use kernel::dma_buf::FenceCallback;
-diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
-index b15e73b..047a98b 100644
---- a/rust/kernel/i2c.rs
-+++ b/rust/kernel/i2c.rs
-@@ -237,7 +237,7 @@ macro_rules! module_i2c_driver {
- ///
- /// Drivers must implement this trait in order to get a i2c driver registered.
- ///
--/// # Example
-+/// # Examples
- ///
- ///```
- /// # use kernel::{acpi, bindings, device::Core, i2c, of};
-diff --git a/rust/kernel/io.rs b/rust/kernel/io.rs
-index 1dae2dc..fbf17e8 100644
---- a/rust/kernel/io.rs
-+++ b/rust/kernel/io.rs
-@@ -1232,7 +1232,7 @@ impl<'a, T: IoBase<'a>> Io<'a> for T {}
- 
- /// A view of memory-mapped I/O region.
- ///
--/// # Invariant
-+/// # Invariants
- ///
- /// `ptr` points to a valid and aligned memory-mapped I/O region for the duration lifetime `'a`.
- pub struct Mmio<'a, T: ?Sized> {
-diff --git a/rust/kernel/page.rs b/rust/kernel/page.rs
-index 1c0796e..ab1562c 100644
---- a/rust/kernel/page.rs
-+++ b/rust/kernel/page.rs
-@@ -70,7 +70,7 @@ pub const fn page_align(addr: usize) -> Option<usize> {
- /// This type provides a borrowed version of a [`Page`] that is owned by some other entity, e.g. a
- /// [`Vmalloc`] allocation such as [`VBox`].
- ///
--/// # Example
-+/// # Examples
- ///
- /// ```
- /// # use kernel::{bindings, prelude::*};
-diff --git a/rust/kernel/sync/set_once.rs b/rust/kernel/sync/set_once.rs
-index 139cef0..7bb6796 100644
---- a/rust/kernel/sync/set_once.rs
-+++ b/rust/kernel/sync/set_once.rs
-@@ -23,7 +23,7 @@ use core::{cell::UnsafeCell, mem::MaybeUninit};
- /// - `init == 2` if and only if `value` is initialized and valid for shared
- ///   access.
- ///
--/// # Example
-+/// # Examples
- ///
- /// ```
- /// # use kernel::sync::SetOnce;
-diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
-index 9c79309..e4b8267 100644
---- a/rust/kernel/uaccess.rs
-+++ b/rust/kernel/uaccess.rs
-@@ -559,7 +559,7 @@ impl UserSliceWriter {
-     /// Note: The memory may be concurrently modified by hardware (e.g., DMA). In such cases,
-     /// the copied data may be inconsistent, but this does not cause undefined behavior.
-     ///
--    /// # Example
-+    /// # Examples
-     ///
-     /// Copy the first 256 bytes of a DMA coherent allocation into a userspace buffer:
-     ///
+ 	Kernel hacking
 -- 
 2.98.0
 
