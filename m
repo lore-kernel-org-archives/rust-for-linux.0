@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798218774;
-	b=D8OuVme3sa5rELMaAjY/O6HI44hqjK/cKRMnFmK+Gc7AHonMYQMl+hVOA2NwnQ0X/UCI
-	 +0XbxTmWBZAo8NlPONB9CXSeRK5YuPaOiBHsTVBicwN8UfQV/OK/o9orKSUZnd4X6G7zW
-	 ELlilA50pnJmfpqdFZGY+s4yUpw0hW4N0KhGb3DDMZZvJ7DrnCv/oI6UULgGRC6+AqxZy
-	 1jIyWG4P/HvycEMzpvnCIQrOmRu+JPkbCBsXCxsrsg7Vu2v9JTj+BnzHlkOpn+/QJjHvV
-	 F9rDUzuQRCtfCHr0wgIw3ru4hMJ8GZ52qSkTIoRRLPW+jumcQaWJMI/vxqcrZaQcZuA==
+	t=1798232167;
+	b=aq5GcZhBukd/ltyHHYE+FyZkbekfpIVQQ6Dif/kJe4gcB5Y0niwSv5oNlkt+Yo2LdeC2
+	 RLponLuLKX31an8otL/6d5ajt6+gxpEBCdAoCxhcJhxDz7CbMFGCml3HkwEeFV2ixqQi1
+	 Mfzq1gbes1Xqsno4R8bLcwfnayA3uE2sPNooVYWQj7+mELKfT777H6lYhVhsuWI/S9+j0
+	 6EbsjLv5ltKH12t64hMtFNfyVcBCcDWSnP6mfN/xT5j0KVupQBeQI1/GlPAgAbkgSoysF
+	 5e3JneZ/Cc6Kcyxx0bVE8x6wBoo+W9fW8xD5TgLHh+X1h79fpGsN6T9rLlMJ3JhU3rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798218774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798232167;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mL0dxf44Yi0g26H+mBjmGowN9GYeOi/DXf2cxSv5Sr0=;
-	b=Y357HrSbBc7+NxX4LS07sZG+NwyKv0Q8x+hWsHcxxG3uXrzBUkw5l37tT6jFdXOb0aW+
-	 2+8m+93qa/mXAtI/lKDtBvEc2Go2hG3Lo5CRsoE8pIxyVlSvEV1ZfIiDDQc8ZNwW3/E0W
-	 4EYo9TfCtWmIPrl+Owv8wk9gJoplIy/PHcHDOasStwruMoJ/sUIwToEpPxgBnyBc2wmuP
-	 wVqRWTZbj9s14L3KNUIcSa3NaTJzk/I/KkfTqeM0WiJH7wkShfjxBiU1K3LbZCThV/s29
-	 tBpBNmH3AQj+T9K/AF5SAHw+6uyUtVr0udHtb0m4E/fQJRnb1is7KOdTvQFu9WQ61Kw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=z5UM+VlQ61d4y+z7AfFBiwyQUh+Dc0djiKcuOPN1EdI=;
+	b=uH3Jof+9BF4MKcC7OOh5bR+VSTUuMhNkKUOoIxRiT0CBGTaBsjvutyPHiDgmeOH0ohES
+	 J+2197ARZnzypqiBDAcTysyOOsmfsrUYrgBydNfch5K4xzrB6mC2Tp1rGz9or7tZw72DZ
+	 etw0si41+OS4eHET9otzV1E5Z8Zh9MYeQ+N3s7x5MraCzeE9cH1DGjUyGmawe0q9P9df+
+	 fV6oGJmlT6F+ddkjAoicr695XvVBY1BzA1dmtqO606QGJwClOLDQ/jaBLqnnJ+wM3QwKe
+	 C9LZeneVweLETphR0lZwhkrUeLdklzvNJxChXqVMbUQdXOTzs2G7qSDdG8mGEFaBPvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZX3o0XZ3;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bmiEzVp2;
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4910606A31F
-	for <rust-for-linux@vger.kernel.org>; Fri, 25 Dec 2026 17:12:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4910606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0891B606A31A
+	for <rust-for-linux@vger.kernel.org>; Fri, 25 Dec 2026 20:56:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0891B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZX3o0XZ3
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8f22638ba4dso2443671b3a.2
-        for <rust-for-linux@vger.kernel.org>; Fri, 25 Dec 2026 09:12:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bmiEzVp2
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-92483006dbdso38527076d6.3
+        for <rust-for-linux@vger.kernel.org>; Fri, 25 Dec 2026 12:56:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798218773; x=1798823573; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798232166; x=1798836966; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mL0dxf44Yi0g26H+mBjmGowN9GYeOi/DXf2cxSv5Sr0=;
-        b=ZX3o0XZ3rCH+xCdnwsHJ4SifaaIJtbvyccukGPl2LsTzb6chfrOsQUM+E75BlDF2Uu
-         GO94X+U3tDpiVsmhlZYoANfD5sZjdDsFQuHSbPjc3bHiyXB1hTi8OyYFJ9Aux3nHaRho
-         QjXBX2GIxRduj2WOlMAOrMOeyYhRV0m8y2OliRiWhnNQgpkct5V7Cj5IYondy1FziqjY
-         Eso+9H3UXECAN+JEBuz0ZDE48PFWfZ9B80Eq0IMoFyF9zdYO0J4QHTah8j2tsrEO95gY
-         FziaWiatafSnM5eXITJba1w15vGjgxouOwNURBNApkZKjGNSXsVXOAQ+9cCNVlwAt8Ru
-         LFHA==
+        bh=z5UM+VlQ61d4y+z7AfFBiwyQUh+Dc0djiKcuOPN1EdI=;
+        b=bmiEzVp24uV+1LcwReCYxsCYfQedvJax2KuxZlF309LT3T6jEZXyVMcoe3qELgDYOk
+         wcvxLyxLKX7umZglYp5Vy/YwJSBYJbW7OoVl8Jdqx4GbZ1sx08OMI8egtqqjb8FkG07W
+         BFZtnctrd5NAcv9whecV8PzZpW4b3OCJUlRA6IFT3DiFRalH5LCt66vxG9PR/isUKslq
+         PEKs4SNIt5HqMGcfn4CjNocrEXTjqBhOJ1e0lvTIXlyh+JNWoOzx2Z//QT/cGxdfSW+I
+         jb0265wqnKWyDky163klfwOqFQF+R+jKiqtDV1zynOsJ78gHY9+xcnCcf7iZb9wVT8qT
+         80GQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798218773; x=1798823573;
+        d=1e100.net; s=20260707; t=1798232166; x=1798836966;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mL0dxf44Yi0g26H+mBjmGowN9GYeOi/DXf2cxSv5Sr0=;
-        b=BrSoNMSCWeNPkX4PNka8nPuqPIihFJvkww27pyPBfV1vby2RK2oUkUg8rTsmT9NsnQ
-         JVFSCuqkGiJ8T4f8gsH8KmDu6aJZNFrQrmRAi79vGwVkOYFfqsfO24sEUycgoKoDZ6/X
-         yQiMj+j9535OViyNYBD/iN5bQJm+4+7sezZplg/K51eGBBBzwbzQyFLHjBxNFPv3VsW7
-         nxHVuLeYXGjQhAHOo0/Iq8RHiUF3RhESAIF9xo4HVlNkdfkbGrmGgcXsjE8xZqF9Wyf4
-         bYDGMSnUfP+1yCcsCqxgdA8zwxaV6BzAoio7O3sK8dvxpWEy/73IEMZjV2wBZljLIYcr
-         xwag==
-X-Gm-Message-State: AB4q+uFRcVMwftBkvMo9Lh7LSzDo0D2XWGvvaxY8z6M25QQ8nQCQ8Krb
-	uIBuLkceB+rKyUjtLAOvfiGZn3mizGk7QaP3Rw/W2ijGlEd8PwLP5eoK
-X-Gm-Gg: AZFdTZfseUY0xRPse1ZzdWLHTXc0jsU3n8zHBetDsbGQ0uwkh2am5NQn9W+xmO/AGIl
-	bEUAZ/LqJgIUlp4r8LmKgpSf5054KxIA3ruFzttZrTrsATC4AxlfAjo21wwah6JS1SL7cf9rD4i
-	3bJxPwn09pVN1XEaX9r8/ALO6PxHi27CPaBrnN+9VFpDFYWK9eKrCc0wuZ7jDqmz2Dxdf93+mVN
-	XmsJoKMyrLJneyC5RJhVrbh5p6fNobO8EL2ThuPROZhzjt1Pr7YRMwaw8AmCAuUanQ8iQY9QqO8
-	BOJZXuAJa5y6KwYQJjEF6ld2iQsUofmzuZRS0O3jlJvma1AThDyL21Zsah6NxmqUY0VlSGL3P4f
-	0OBU9vboyJou8ypHqCdDdyPxBGxDUl18PkKARTAXznK1ey7qNoNsIs+k131WBADX/+TcjH/V+Eq
-	jsumzUkcMU5UgTRkbTTrcFhl3/a5q/WNFRzUhab8Eue0OFYJrE2UBmeoLfxXCs7cDqmib0U0rT1
-	00qCqBiXyLZY2C9/RGbGB5hGWOsCdmroI8LQcHrHMjoWJBAcxBwCA4isnjmNcG0KVl/vfqxft5y
-	LYgWH/5BjedcZlGi342IAu/7Mi8h5adWvSmd3XsKg5eX+Mkvq6wTLV3ND/k=
-X-Received: by 2002:a17:90b:5604:b0:3bc:bb7:43f with SMTP id 98e67ed59e1d1-3bc0bb70779mr5317753a91.25.1798218773026;
-        Fri, 25 Dec 2026 09:12:53 -0800 (PST)
-Received: from [127.0.1.1] ([2400:9fc0:2:2a2:1510:9536:41fd:7da6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm27902764a91.14.2026.12.25.09.12.40
+        bh=z5UM+VlQ61d4y+z7AfFBiwyQUh+Dc0djiKcuOPN1EdI=;
+        b=necuk8ufxXsy8bJVvS08ZfjwcBzZBj+F48eejWD1m+Rl5CFEkxmQxLjBikfg0UUhWc
+         o8yAgsmFuGWMoZQMcma9G+V+V4E5nmJTSSY8I9bcbtd5ih4fI8Z3VJEG2nyfK9p2ECeV
+         rygWvmdc2xSdjybvL0mAHm3D5nrRYe3ea1jQIJj1muONxF2pJupU74j2lzandxbba9XS
+         j283pBRyeHdRUf1QCMyNTpz7cCT1MgwANQm66prX13+mi+RsBnU7BZK7vsl3P5IeHNH3
+         wFUC0rrSkUKL0KdzCEAHPABAX1CiwEiRYMWbvG7BJD/3qsiNpNYdIjmlU0aoe1oOcPRu
+         rJFQ==
+X-Forwarded-Encrypted: i=1; AL+hErGUlUREkDHHGfel4iusWlvsjtW/sgHrHZeStblC04aZj4OA5nmzULEiM1G604ucm4+CdxTvyjbmTYtFAMlXJQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZIn+JPluUC0260p6DUkK1gL2lkhfMGyFhH6j6HO5fmG/AfMfl
+	QfIw3+Jkk9OZ7LvzXtbOGNI/cC/SLSPnu5OchNdK13826w2/TCgx+HFj
+X-Gm-Gg: AZFdTZcQ7p+spnMypaexMMYWjQAgij0uS1fXSTn8K6W6Z6z6hVqY+tTsZUG9eXBnPal
+	FOxvOQw3zXglLqqPfZW2F1n5rtXsQJ5Ayg+EVHjo9/bG661ADVY+x+v1Rfz7jLlnCkXB4zgSHyH
+	D3YjSW5Lg05FCPqv97sBQztn2zF1RfqciJCnw61sSWhNl8Ct68ZX8lYl7GsNYJ6tdV9xa1QnGjM
+	ZnU9XCFKqgs8qDrr6smzeRjHcjOGOs3p9gc2eQvlcMXsSCyHLvToQpg+JagVWNcVQtFaOOgKaBb
+	Vm91bNH63ofgfiEz0HOdnFlTV00LcuKo9RB/LvM3GSlLaDIzxj0A+tKUy822CcTVkcDeKmFJK9t
+	ZSK2CV3HDdiDNbNiFOv1OgmkLXT8mSFD3UHOCaQhW0/R9Ap7sD0iSqrPgB9wWEFHI7FaoEH/G4I
+	gNn4QnOSxWDRKHYG0yICCTVcyVy09yhbApiSWMeE//jZ2NHww+dmN5fTunWBSZu+uDgat5eEDCp
+	ZIXo1M8sjyhwEH9IPeeYFGWg4/QpQrI6jQkVvBdgnuju7iH57ZP3gkCX1ECaD3VZGVdSMiusITN
+	WkRnG47XAfkLXzlZQXGNHkF5Xak2qngaIEvxc2hgAb/EgVe5o0Lq3BjbFOFe/RrM47tYr88=
+X-Received: by 2002:a05:6214:d04:b0:924:87b1:e16 with SMTP id 6a1803df08f44-9249fe751b7mr236698316d6.48.1798232166001;
+        Fri, 25 Dec 2026 12:56:06 -0800 (PST)
+Received: from tofu.taila6b446.ts.net ([128.210.0.165])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92490207a86sm134531976d6.37.2026.12.25.12.56.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 09:12:52 -0800 (PST)
-From: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
-To: Miguel Ojeda <ojeda@kernel.org>
-Cc: rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	boqun@kernel.org,
+        Fri, 25 Dec 2026 12:56:05 -0800 (PST)
+From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+To: ojeda@kernel.org
+Cc: boqun@kernel.org,
 	gary@garyguo.net,
 	bjorn3_gh@protonmail.com,
 	lossin@kernel.org,
@@ -91,15 +91,15 @@ Cc: rust-for-linux@vger.kernel.org,
 	tamird@kernel.org,
 	acourbot@nvidia.com,
 	work@onurozkan.dev,
-	lyude.paul@maintainer.cc,
-	jonathan.corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org
-Subject: [PATCH] rust: quick-start: document MODVERSIONS interaction with CONFIG_RUST
-Date: Fri, 25 Dec 2026 22:12:34 +0500
-Message-ID: <20261225171234.91156-1-mubashirrindbaloch@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	m18080292938@163.com,
+	atharvd440@gmail.com,
+	vitaly.wool@konsulko.se,
+	rust-for-linux@vger.kernel.org,
+	Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Subject: [PATCH] rust: rbtree: avoid aliasing mutable and shared references
+Date: Fri, 25 Dec 2026 15:55:16 -0500
+Message-ID: <20261225205516.750862-1-georgeandrout13@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -111,31 +111,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An existing .config with CONFIG_MODVERSIONS=y hides CONFIG_RUST unless
-CONFIG_GENDWARFKSYMS=y is enabled, since CONFIG_RUST depends on
-!MODVERSIONS || GENDWARFKSYMS. Document this in the quick start guide.
+find_best_match() creates a mutable reference to (*this).links
+while holding a shared reference to the same node in node_ref.
+In the Ordering::Less branch, rb_left is subsequently accessed
+through node_ref, risking undefined behavior due to aliasing.
 
-Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-Link: https://github.com/Rust-for-Linux/linux/issues/482
-Signed-off-by: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
+Use the existing raw pointer node directly instead of creating
+unnecessary mutable references, also eliminating two unsafe blocks.
+
+Fixes: f56b13172382 ("rust: rbtree: add immutable cursor")
+Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
 ---
- Documentation/rust/quick-start.rst | 3 +++
- 1 file changed, 3 insertions(+)
+ rust/kernel/rbtree.rs | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/rust/quick-start.rst b/Documentation/rust/quick-start.rst
-index f79aa3c..35698c1 100644
---- a/Documentation/rust/quick-start.rst
-+++ b/Documentation/rust/quick-start.rst
-@@ -325,6 +325,9 @@ menu. The option is only shown if a suitable Rust toolchain is found (see
- above), as long as the other requirements are met. In turn, this will make
- visible the rest of options that depend on Rust.
+diff --git a/rust/kernel/rbtree.rs b/rust/kernel/rbtree.rs
+index 6fbd579d4a43..7a12ab2736d5 100644
+--- a/rust/kernel/rbtree.rs
++++ b/rust/kernel/rbtree.rs
+@@ -507,8 +507,7 @@ fn find_best_match(&self, key: &K) -> Option<NonNull<bindings::rb_node>> {
  
-+If an existing ``.config`` has ``CONFIG_MODVERSIONS=y``, ``CONFIG_RUST`` is
-+hidden unless ``CONFIG_GENDWARFKSYMS=y`` is also enabled.
-+
- Afterwards, go to::
- 
- 	Kernel hacking
+             match key.cmp(this_key) {
+                 Ordering::Equal => {
+-                    // SAFETY: `this` is a non-null node so it is valid by the type invariants.
+-                    best_links = Some(unsafe { NonNull::new_unchecked(&mut (*this).links) });
++                    best_links = NonNull::new(node);
+                     break;
+                 }
+                 Ordering::Greater => {
+@@ -521,8 +520,7 @@ fn find_best_match(&self, key: &K) -> Option<NonNull<bindings::rb_node>> {
+                     };
+                     if is_better_match {
+                         best_key = Some(this_key);
+-                        // SAFETY: `this` is a non-null node so it is valid by the type invariants.
+-                        best_links = Some(unsafe { NonNull::new_unchecked(&mut (*this).links) });
++                        best_links = NonNull::new(node);
+                     }
+                     node = node_ref.rb_left;
+                 }
 -- 
-2.98.0
+2.47.3
 
