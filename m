@@ -1,105 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798232167;
-	b=aq5GcZhBukd/ltyHHYE+FyZkbekfpIVQQ6Dif/kJe4gcB5Y0niwSv5oNlkt+Yo2LdeC2
-	 RLponLuLKX31an8otL/6d5ajt6+gxpEBCdAoCxhcJhxDz7CbMFGCml3HkwEeFV2ixqQi1
-	 Mfzq1gbes1Xqsno4R8bLcwfnayA3uE2sPNooVYWQj7+mELKfT777H6lYhVhsuWI/S9+j0
-	 6EbsjLv5ltKH12t64hMtFNfyVcBCcDWSnP6mfN/xT5j0KVupQBeQI1/GlPAgAbkgSoysF
-	 5e3JneZ/Cc6Kcyxx0bVE8x6wBoo+W9fW8xD5TgLHh+X1h79fpGsN6T9rLlMJ3JhU3rw==
+	t=1798295991;
+	b=1EnXMRUitWOSpxV/I4nFrEcYo72mtVvpumMEQshZ9qn1yuu07zhQqqx/3EfcJeMhq/Rv
+	 tjPrQYGvwA95pbeTCmwU0foJpP8jYRA7XX0dp5MDnJCs8nmcJgRmxwnwTUFXJV9hjOL2v
+	 L5u7sgnmk/MtoTqvNzSbZkyGBHb2KrMmqfn4zoNLxEkCochFGNHHCtgHWTu7ygoajkStW
+	 4bAhvwKUXt7tSpt85hsUW0kfH4jv2rq5BOcQ2g12usHItcaBmRgZ8nIL6+MGy5ULUJNIO
+	 VM0jwi7znFetjEZZf30IaX5M+LRxZpaIza17ForR+sHIYO8foTDx63WXv/N2mmLR6aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798232167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798295991;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=z5UM+VlQ61d4y+z7AfFBiwyQUh+Dc0djiKcuOPN1EdI=;
-	b=uH3Jof+9BF4MKcC7OOh5bR+VSTUuMhNkKUOoIxRiT0CBGTaBsjvutyPHiDgmeOH0ohES
-	 J+2197ARZnzypqiBDAcTysyOOsmfsrUYrgBydNfch5K4xzrB6mC2Tp1rGz9or7tZw72DZ
-	 etw0si41+OS4eHET9otzV1E5Z8Zh9MYeQ+N3s7x5MraCzeE9cH1DGjUyGmawe0q9P9df+
-	 fV6oGJmlT6F+ddkjAoicr695XvVBY1BzA1dmtqO606QGJwClOLDQ/jaBLqnnJ+wM3QwKe
-	 C9LZeneVweLETphR0lZwhkrUeLdklzvNJxChXqVMbUQdXOTzs2G7qSDdG8mGEFaBPvw==
+	bh=fn9RCGn1feevPZOluW6+mUQ1n0suoMt3IiIXEimhQ14=;
+	b=JgL7PgrJazQEM3z993JvwcjcujMj0GsaCrA3NWwu09yrrOT7au5HsIfYxCxKKcPTGRJL
+	 YzzNGZjtc0hOm2mPnP4UbQ3o0mXIefHlIJn3C6LgjEu5IZdVXiAMmjYx03azRtWxeFlJW
+	 nC//LSFMYoienxmDPzXP1fztNee4DF0wmHNj6rgNxXXtYtMNUM5wWyFJLbUzJB7CFlMx1
+	 p2pAhyM8t0o+lmtuAUmOxOQchd+3wpPZfHCDo3tr4WYYwBuYHBbhA6tAaElJjPnH/vMxF
+	 GYov4CSTyZHeealucl3dKKb5MutvCIu6pdqVAim20455f6cjM/roHg9Yj76rcri1y/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bmiEzVp2;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYMlYLw2;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0891B606A31A
-	for <rust-for-linux@vger.kernel.org>; Fri, 25 Dec 2026 20:56:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0891B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0286606A31A
+	for <rust-for-linux@vger.kernel.org>; Sat, 26 Dec 2026 14:39:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0286606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bmiEzVp2
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-92483006dbdso38527076d6.3
-        for <rust-for-linux@vger.kernel.org>; Fri, 25 Dec 2026 12:56:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYMlYLw2
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so1598800f8f.3
+        for <rust-for-linux@vger.kernel.org>; Sat, 26 Dec 2026 06:39:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798232166; x=1798836966; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798295989; x=1798900789; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z5UM+VlQ61d4y+z7AfFBiwyQUh+Dc0djiKcuOPN1EdI=;
-        b=bmiEzVp24uV+1LcwReCYxsCYfQedvJax2KuxZlF309LT3T6jEZXyVMcoe3qELgDYOk
-         wcvxLyxLKX7umZglYp5Vy/YwJSBYJbW7OoVl8Jdqx4GbZ1sx08OMI8egtqqjb8FkG07W
-         BFZtnctrd5NAcv9whecV8PzZpW4b3OCJUlRA6IFT3DiFRalH5LCt66vxG9PR/isUKslq
-         PEKs4SNIt5HqMGcfn4CjNocrEXTjqBhOJ1e0lvTIXlyh+JNWoOzx2Z//QT/cGxdfSW+I
-         jb0265wqnKWyDky163klfwOqFQF+R+jKiqtDV1zynOsJ78gHY9+xcnCcf7iZb9wVT8qT
-         80GQ==
+        bh=fn9RCGn1feevPZOluW6+mUQ1n0suoMt3IiIXEimhQ14=;
+        b=FYMlYLw2GbytUWw0Do2WnDGIn3M/wjacikpbN4qq3zfkbvF8H6ul4ZCnb0/RKX+xpe
+         NY/FDg8I927UMKYBIDWVZry2ZCRvAg55uV+Wp/aSwhZpi4HTFtoHMr4UFKxHOFT2gETi
+         8dfPxoj2TDL5bv3VlWkem5n5FYdBfUbPVbF/GxKxdbXJbDDQxnfRbDhsQGCRnkiUQ61/
+         tm/cwcyTPda4ydg6DEHZAsptJj1zCN6BAwZtNKRxkO1bVt0+3lZiMSswAaR5iuWJrdy7
+         QdxLgU9RtO8dE0MFe0B/gc+BzJHeYSo0x/LjD1ANta7NoqHXlIZPJ1VNH4MCnKu/AYUG
+         tyJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798232166; x=1798836966;
+        d=1e100.net; s=20260707; t=1798295989; x=1798900789;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=z5UM+VlQ61d4y+z7AfFBiwyQUh+Dc0djiKcuOPN1EdI=;
-        b=necuk8ufxXsy8bJVvS08ZfjwcBzZBj+F48eejWD1m+Rl5CFEkxmQxLjBikfg0UUhWc
-         o8yAgsmFuGWMoZQMcma9G+V+V4E5nmJTSSY8I9bcbtd5ih4fI8Z3VJEG2nyfK9p2ECeV
-         rygWvmdc2xSdjybvL0mAHm3D5nrRYe3ea1jQIJj1muONxF2pJupU74j2lzandxbba9XS
-         j283pBRyeHdRUf1QCMyNTpz7cCT1MgwANQm66prX13+mi+RsBnU7BZK7vsl3P5IeHNH3
-         wFUC0rrSkUKL0KdzCEAHPABAX1CiwEiRYMWbvG7BJD/3qsiNpNYdIjmlU0aoe1oOcPRu
-         rJFQ==
-X-Forwarded-Encrypted: i=1; AL+hErGUlUREkDHHGfel4iusWlvsjtW/sgHrHZeStblC04aZj4OA5nmzULEiM1G604ucm4+CdxTvyjbmTYtFAMlXJQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZIn+JPluUC0260p6DUkK1gL2lkhfMGyFhH6j6HO5fmG/AfMfl
-	QfIw3+Jkk9OZ7LvzXtbOGNI/cC/SLSPnu5OchNdK13826w2/TCgx+HFj
-X-Gm-Gg: AZFdTZcQ7p+spnMypaexMMYWjQAgij0uS1fXSTn8K6W6Z6z6hVqY+tTsZUG9eXBnPal
-	FOxvOQw3zXglLqqPfZW2F1n5rtXsQJ5Ayg+EVHjo9/bG661ADVY+x+v1Rfz7jLlnCkXB4zgSHyH
-	D3YjSW5Lg05FCPqv97sBQztn2zF1RfqciJCnw61sSWhNl8Ct68ZX8lYl7GsNYJ6tdV9xa1QnGjM
-	ZnU9XCFKqgs8qDrr6smzeRjHcjOGOs3p9gc2eQvlcMXsSCyHLvToQpg+JagVWNcVQtFaOOgKaBb
-	Vm91bNH63ofgfiEz0HOdnFlTV00LcuKo9RB/LvM3GSlLaDIzxj0A+tKUy822CcTVkcDeKmFJK9t
-	ZSK2CV3HDdiDNbNiFOv1OgmkLXT8mSFD3UHOCaQhW0/R9Ap7sD0iSqrPgB9wWEFHI7FaoEH/G4I
-	gNn4QnOSxWDRKHYG0yICCTVcyVy09yhbApiSWMeE//jZ2NHww+dmN5fTunWBSZu+uDgat5eEDCp
-	ZIXo1M8sjyhwEH9IPeeYFGWg4/QpQrI6jQkVvBdgnuju7iH57ZP3gkCX1ECaD3VZGVdSMiusITN
-	WkRnG47XAfkLXzlZQXGNHkF5Xak2qngaIEvxc2hgAb/EgVe5o0Lq3BjbFOFe/RrM47tYr88=
-X-Received: by 2002:a05:6214:d04:b0:924:87b1:e16 with SMTP id 6a1803df08f44-9249fe751b7mr236698316d6.48.1798232166001;
-        Fri, 25 Dec 2026 12:56:06 -0800 (PST)
-Received: from tofu.taila6b446.ts.net ([128.210.0.165])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92490207a86sm134531976d6.37.2026.12.25.12.56.04
+        bh=fn9RCGn1feevPZOluW6+mUQ1n0suoMt3IiIXEimhQ14=;
+        b=R5Q9DTT+Dg9fYAUDqXrKmuyx6RdtyZtn2/AkpgbvgR8KM36G0mheyUjrzMI8zDu/sx
+         XaIAZtEpmsyHmRzhJ+b7PduhSJssybLV99QeYDXNA6yqVXRKDGZ346RgHbNWhT+kZ6BM
+         0AzcP4uTtqTh7FtOWkkVTGzqDp/NKYTmBiKF5oo3Ln6ekF/IwzunH3t4UFgzqV+F99dZ
+         ZSQ7tHRishCO+K5894M2wHdLHcWHxXVivEOVSjRoZMPp9hddvqkUVXMyDTtlfSgladzg
+         w49KfJcYiI1Duxoq9jTd9ZE0vP0RqvR8MK9ZZrv8c5rO2ur1Bj9nlPgMdLX0B01oWykv
+         Xgiw==
+X-Forwarded-Encrypted: i=1; AL+hErFFxkQUhUZIDMOFaxbEeOvha0whqXohDHfZ5dTE+7CQo3j7QBIlOTjfP/gTXPdNnD941EYrt+G7efKtbGCytw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9MxXusjC88nimUFs0V5uFzj4wc424MybPqePn2vA8lPTZ2Z6E
+	z9yKJZxZdr5qGHUeiuNGr2ub3oinptlM+i26+zOU02krVtXjVs7+AjYT
+X-Gm-Gg: AZFdTZf2GSgYb9YyyXkKe55Ztpp+StD80FHgALDSp713FJsHO2Nhpc3bmvPJrgTFkl9
+	yoPWCtGFzDBPDCT40yWvGVTULNWV1n1UyC/qYDvrhPD4M6jssdOUlKglr8icfyl8uw5E9UzATqL
+	qcpprrP+hxObHvEfRQJjeuCiTXnI9Chk28r1OZh7z5ca9ORNbI9bJdYjaqM5GJzXwCIgr3jpKnY
+	f72rJdazE3N6F5NYB/9aOkb6rIrdNRm6mUnHGe3NB9rQzvqA6rNqZS5zYE8k3dQjuisB2Qpz+XF
+	jWzOSTLgTkYlgbIooNWx7QpaJFv0titx0R9afONgsnkgxpYHOEWDaeZOFxgcEqHa5y9aKuBQ0Rg
+	QPaKHdGuKH19+jvwFIANiqtVGXttLNodtSpxACqU0NZU9jZLyDYUF65/kNSZZiPxav4BBZl2ICQ
+	q7Veh09HdLmAS9tdHjCO6xsxa4/O5BlPZ0yL62/6LTn70S5FlZ1xEntT/uO54gF3cz90tzf0FFQ
+	AE6wBYv1Paw7EwWZ+eHWackdj9YqUFTEgYx/hrRe4RH0qbEtQfASrCKFq3mR4KF6cj+cqY4JVbp
+	kGmomAWWG815Vh+iIUoQqaR7sCPy9eqM+iWYWn6exj9bx4Jd8GTsdNZK+hqAfP/H8Q==
+X-Received: by 2002:a05:6000:2c06:b0:4f1:4c59:10e1 with SMTP id ffacd0b85a97d-4f14c591263mr14239576f8f.13.1798295989233;
+        Sat, 26 Dec 2026 06:39:49 -0800 (PST)
+Received: from DESKTOP-7KDDCQ4 ([46.2.218.70])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efd74898d5sm41545613f8f.25.2026.12.26.06.39.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 12:56:05 -0800 (PST)
-From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-To: ojeda@kernel.org
-Cc: boqun@kernel.org,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	aliceryhl@google.com,
-	tmgross@umich.edu,
-	dakr@kernel.org,
-	daniel.almeida@collabora.com,
-	tamird@kernel.org,
-	acourbot@nvidia.com,
-	work@onurozkan.dev,
-	m18080292938@163.com,
-	atharvd440@gmail.com,
-	vitaly.wool@konsulko.se,
+        Sat, 26 Dec 2026 06:39:48 -0800 (PST)
+From: Kerem KIRMACI <kerem300yt@gmail.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Matthew Wilcox <willy@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	Bjorn Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur Ozkan <work@onurozkan.dev>,
 	rust-for-linux@vger.kernel.org,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Subject: [PATCH] rust: rbtree: avoid aliasing mutable and shared references
-Date: Fri, 25 Dec 2026 15:55:16 -0500
-Message-ID: <20261225205516.750862-1-georgeandrout13@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] rust: alloc: preserve FOREIGN_ALIGN for boxed ZSTs
+Date: Sat, 26 Dec 2026 17:39:42 +0300
+Message-ID: <20261226143943.1806-1-kerem300yt@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.1
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -111,44 +113,135 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-find_best_match() creates a mutable reference to (*this).links
-while holding a shared reference to the same node in node_ref.
-In the Ordering::Less branch, rb_left is subsequently accessed
-through node_ref, risking undefined behavior due to aliasing.
+For zero-sized types (ZSTs), ReallocFunc::call() previously produced a
+dangling pointer aligned only to layout.align() via
+dangling_from_layout(), violating Allocator::MIN_ALIGN's guarantee that
+all returned pointers are at least MIN_ALIGN-aligned.
 
-Use the existing raw pointer node directly instead of creating
-unnecessary mutable references, also eliminating two unsafe blocks.
+As a result, Box<T, A> for a ZST (such as KBox<()>) held a pointer like
+0x1 even though <Box<T, A> as ForeignOwnable>::FOREIGN_ALIGN is
+max(align_of::<T>(), A::MIN_ALIGN) (8 on x86_64). Calling
+into_foreign() returned that under-aligned pointer, breaking XArray's
+tagged pointer invariants and triggering an alignment panic under
+CONFIG_RUST_DEBUG_ASSERTIONS=y.
 
-Fixes: f56b13172382 ("rust: rbtree: add immutable cursor")
-Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Fix both layers:
+- Have ReallocFunc::call() pass max(layout.align(), min_align) to
+  dangling_from_layout() when size == 0 so Kmalloc, Vmalloc, and KVmalloc
+  construct ZST allocations with at least MIN_ALIGN alignment.
+- Ensure Box<T, A>::into_foreign() returns Self::FOREIGN_ALIGN for ZSTs
+  (including boxes created via Box::from_raw() with minimal alignment)
+  and share that path from Pin<Box<T, A>>::into_foreign().
+- Add a KUnit test in allocator::tests covering KBox<()>, Pin<KBox<()>>,
+  VBox<()>, KVBox<()>, and Box::from_raw() with minimal ZST alignment.
+
+Closes: https://github.com/Rust-for-Linux/linux/issues/1277
+Suggested-by: Alice Ryhl <aliceryhl@google.com>
+Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
 ---
- rust/kernel/rbtree.rs | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Tested in QEMU via kunit.py with CONFIG_RUST_DEBUG_ASSERTIONS=y:
+rust_allocator (2/2), rust_rxarray (25/25), and rust_doctests_kernel (382/382) passed.
 
-diff --git a/rust/kernel/rbtree.rs b/rust/kernel/rbtree.rs
-index 6fbd579d4a43..7a12ab2736d5 100644
---- a/rust/kernel/rbtree.rs
-+++ b/rust/kernel/rbtree.rs
-@@ -507,8 +507,7 @@ fn find_best_match(&self, key: &K) -> Option<NonNull<bindings::rb_node>> {
+ rust/kernel/alloc/allocator.rs | 36 ++++++++++++++++++++++++++++++----
+ rust/kernel/alloc/kbox.rs      | 11 +++++++++--
+ 2 files changed, 41 insertions(+), 6 deletions(-)
+
+diff --git a/rust/kernel/alloc/allocator.rs b/rust/kernel/alloc/allocator.rs
+index cd4203f27..4b913a3fe 100644
+--- a/rust/kernel/alloc/allocator.rs
++++ b/rust/kernel/alloc/allocator.rs
+@@ -70,17 +70,18 @@ struct ReallocFunc(
+         u32,
+         crate::ffi::c_int,
+     ) -> *mut crate::ffi::c_void,
++    usize,
+ );
  
-             match key.cmp(this_key) {
-                 Ordering::Equal => {
--                    // SAFETY: `this` is a non-null node so it is valid by the type invariants.
--                    best_links = Some(unsafe { NonNull::new_unchecked(&mut (*this).links) });
-+                    best_links = NonNull::new(node);
-                     break;
-                 }
-                 Ordering::Greater => {
-@@ -521,8 +520,7 @@ fn find_best_match(&self, key: &K) -> Option<NonNull<bindings::rb_node>> {
-                     };
-                     if is_better_match {
-                         best_key = Some(this_key);
--                        // SAFETY: `this` is a non-null node so it is valid by the type invariants.
--                        best_links = Some(unsafe { NonNull::new_unchecked(&mut (*this).links) });
-+                        best_links = NonNull::new(node);
-                     }
-                     node = node_ref.rb_left;
-                 }
+ impl ReallocFunc {
+     // INVARIANT: `krealloc_node_align` satisfies the type invariants.
+-    const KREALLOC: Self = Self(bindings::krealloc_node_align);
++    const KREALLOC: Self = Self(bindings::krealloc_node_align, Kmalloc::MIN_ALIGN);
+ 
+     // INVARIANT: `vrealloc_node_align` satisfies the type invariants.
+-    const VREALLOC: Self = Self(bindings::vrealloc_node_align);
++    const VREALLOC: Self = Self(bindings::vrealloc_node_align, Vmalloc::MIN_ALIGN);
+ 
+     // INVARIANT: `kvrealloc_node_align` satisfies the type invariants.
+-    const KVREALLOC: Self = Self(bindings::kvrealloc_node_align);
++    const KVREALLOC: Self = Self(bindings::kvrealloc_node_align, KVmalloc::MIN_ALIGN);
+ 
+     /// # Safety
+     ///
+@@ -126,7 +127,9 @@ unsafe fn call(
+         };
+ 
+         let ptr = if size == 0 {
+-            crate::alloc::dangling_from_layout(layout)
++            let zst_layout =
++                Layout::from_size_align(0, layout.align().max(self.1)).unwrap_or(layout);
++            crate::alloc::dangling_from_layout(zst_layout)
+         } else {
+             NonNull::new(raw_ptr).ok_or(AllocError)?
+         };
+@@ -320,4 +323,29 @@ fn is_aligned_to(&self, align: usize) -> bool {
+ 
+         Ok(())
+     }
++
++    #[test]
++    fn test_zst_foreign_align() -> Result {
++        use core::pin::Pin;
++        use kernel::types::ForeignOwnable;
++
++        fn check<T: ForeignOwnable>(value: T) {
++            let ptr = value.into_foreign();
++            assert_eq!(ptr as usize % T::FOREIGN_ALIGN, 0);
++            // SAFETY: `ptr` was just returned by `T::into_foreign()`.
++            unsafe { drop(T::from_foreign(ptr)) };
++        }
++
++        check(KBox::new((), GFP_KERNEL)?);
++        check(Pin::from(KBox::new((), GFP_KERNEL)?));
++        check(VBox::new((), GFP_KERNEL)?);
++        check(KVBox::new((), GFP_KERNEL)?);
++
++        // Also verify ZST boxes constructed with minimal alignment via `Box::from_raw`.
++        let dangling = NonNull::<()>::dangling().as_ptr();
++        // SAFETY: `dangling` is non-null and aligned for `()`.
++        check(unsafe { Box::<(), Kmalloc>::from_raw(dangling) });
++
++        Ok(())
++    }
+ }
+diff --git a/rust/kernel/alloc/kbox.rs b/rust/kernel/alloc/kbox.rs
+index 2c929eb1c..ac9a415c6 100644
+--- a/rust/kernel/alloc/kbox.rs
++++ b/rust/kernel/alloc/kbox.rs
+@@ -525,7 +525,14 @@ unsafe impl<T, A> ForeignOwnable for Box<T, A>
+         Self: 'a;
+ 
+     fn into_foreign(self) -> *mut c_void {
+-        Box::into_raw(self).cast()
++        if core::mem::size_of::<T>() == 0 {
++            // Consume `self` without running the destructor or freeing; for ZSTs no memory is
++            // allocated and `FOREIGN_ALIGN` is a non-null dangling pointer well-aligned for `T`.
++            let _ = Box::into_raw(self);
++            Self::FOREIGN_ALIGN as *mut c_void
++        } else {
++            Box::into_raw(self).cast()
++        }
+     }
+ 
+     unsafe fn from_foreign(ptr: *mut c_void) -> Self {
+@@ -566,7 +573,7 @@ unsafe impl<T, A> ForeignOwnable for Pin<Box<T, A>>
+ 
+     fn into_foreign(self) -> *mut c_void {
+         // SAFETY: We are still treating the box as pinned.
+-        Box::into_raw(unsafe { Pin::into_inner_unchecked(self) }).cast()
++        <Box<T, A> as ForeignOwnable>::into_foreign(unsafe { Pin::into_inner_unchecked(self) })
+     }
+ 
+     unsafe fn from_foreign(ptr: *mut c_void) -> Self {
 -- 
-2.47.3
+2.53.0.windows.1
 
