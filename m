@@ -1,151 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.99
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798331088;
-	b=wUBn6SumSXXKg35U2VMSPKMyzNQGm5oZErc1gwIs84wpqfmMKMEubpNe2Pz+ioIa+LE+
-	 ihkbLKesACz9rnI29rXPib6kPrfQLonoTfqhghJdvVjA4kspsEgKoHeJ+JN/Ye5+g4fhj
-	 lhcOHYLhqVJZMF0BUkDAhQ3m4erltfyo3hHf12QPca3l+DSP9+UtCc6cTDE2FcRkeEFS9
-	 6BB5TNjG3k2ZUJ13bFT4XLIJmX43kmG99Xz2bwQyUMEEbVnJPTTKyxG06hQ7bj5MsdbP4
-	 AlpLYTAszDcxtq21Dx5K2HC9uO9MjdWD0XDVujrsAMFkCk1MY8j+a0AmyDFllDBE4iQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798331088;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MFkVutWOLxp51caiLx+61gB7f8dxmATkydWG2SGIEXo=;
-	b=FffbJ7nGne/kedCoXPs/dkejVWrp01Nt9BjgH6RxoBNhhATlMZloxlrpIWt4b5T9OuKT
-	 bC7oUxir+TWGGS3uSqTgGo5IH0lf8ORuETG08XWMA9UdIQYg2Qe5HuylKBWSyQKCMAcWx
-	 q0KKGI25WOX3ESmSC5EksDKBW1Z+HahLqEw2AKXoASCnF0Qxvo1y/S3urQeVw8HK2YL2x
-	 J/xurT43xh7lXgarsg8HbA7fVMkUkMUWc+/Di0prT53ofJiqqUTNMtNSLz+vqaLsrEUyi
-	 8usWQyNTUg5sJ9JB15nZAV32z3YN+aWmb8SzHpo+VNdEBwpX322ORgQ58VUuw6tjt4A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vt.edu;
-	spf=pass smtp.mailfrom=vt.edu;
-	dkim=pass header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=ijEU1Xi0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.99
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11020099.outbound.protection.outlook.com [40.93.198.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798368503;
+	b=FaD9lmfKKsNHAH7qQRuUPFsia7N4F67Jw8v55Dnj9KwGcatowD6urOQVYOilxUPzbJOI
+	 qeESB/noAoMPT+/ynXOvEEsWmb+xlhYSc4Pedwec3bZxGUagDV8oHFlDunq2WSbn0Mgni
+	 k+NXQJFgLofewDHFdWZ6DhsFsGUlUQ4K65MtE8Kwr3EBAZbYkeWU2QGCezAIk0TM0hjxh
+	 flf/I+fFpPTGgfu/85AHtaoSW5Gt71OrD34Jv/3P984DfGTv0MtkcMVynqtcmEoXCBQvZ
+	 DYfjh+9N5z6p0xHAkaX56sLVzgKKfWcpifNuvQ6nphJ+SAKoI7CCFIG/izh+xnSObjg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798368503;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=pN5nVKkv/BYv3903nrS5cGJEY4K9aSGTfTs4qYYI2fM=;
+	b=YydiFAHFzQlwFEdvG04KzCD65ttzZ30M/hJMl46lWjqYaGrKhFu2ERSvukOHCGPfLSG2
+	 PE5aNl6bdwTD+S+ejcj5Xq7eQ244A9hPxVhovV4yrmfWoL6MbKJH5uwEvm64D3aVo5hjV
+	 +J297iHf7fL6UOVylwOjLWKyx4gY0ncdPq0YntUo+XF5Qnb39Y43Tj+x43g8cugtwfBMC
+	 s3iKf7RMoMuV10ePAih5kFRAe2Q/W9G3Ck/PSebh/Vw6Q8HKIJtf6dHgDSFXFCuelVzqZ
+	 56/GZFV06vT4W1R0dhydnR9/K+NxlRH3x1/WKAqN28ogjU+88xScef68korEq9YlhHA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z47FRzEU;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 495C5606A31A;
-	Sun, 27 Dec 2026 00:24:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 495C5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vt.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vt.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9394606A31F
+	for <rust-for-linux@vger.kernel.org>; Sun, 27 Dec 2026 10:48:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9394606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=ijEU1Xi0
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=M8KSwUNS2Np9kmED8i2i8rCM1+JYOIVwi8G1KF1ix7IsHssleb3VMT1V+Vsg5nJwEPTx4BAZLLbyiFf8oqoqZpX/APbLicOR+WINgX62hRf3EcONbTfEscv2BioxvD3jiuXmJlttFx7DPIlbjpEyga3PKmgcfKdePxZ6M5CEiXGH72sATDKR2JzB47IiHWSdihLwvF5HilG0f2EDSsRYdhD2zdTs5nYFKX8ZcMvAGbbPM5YlzsMFibKZHJ3ZnRsYb1yzchk3SEWeXJrm4NUoGuCvn13DTBSeISav7p9auRnEpFvkfP7i2kzDp8uLP6VOcZSAyh5CtsnRAvsOqGm8gQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=MFkVutWOLxp51caiLx+61gB7f8dxmATkydWG2SGIEXo=;
- b=w2VcaJWCTq3qsH+wuyTPugi4kvI/VzKKpeqcfpiEPlbLlcQZxr24q/cCCV3/E8HknDVRU+xiJx1RYfPoAzv4/6Ne06kvXtQTjTIL6+3W0vshEHhlR+BzmZFXjNqBH/kUMJkh/sqqT4YAjs2DWH5y1H7M18mQ34O27ShYp7QmPidAhOctZC+rHg4NbCppmeS/VTTiNfNNVsqqVirHBeOiQan0xqZgs4AXNo7sds3HjEhci7RuA3IplPKHI/FYI9H1WWW361aphIDnfVPqFUeFkKwD6vWiafCEonR+2apI65gX2DuUujs3mmXt7/nsE05m4KEr4QH//L1MBhVY8zKRkA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=vt.edu; dmarc=pass action=none header.from=vt.edu; dkim=pass
- header.d=vt.edu; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z47FRzEU
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so6381422c88.1
+        for <rust-for-linux@vger.kernel.org>; Sun, 27 Dec 2026 02:48:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=VirginiaTech.onmicrosoft.com; s=selector1-VirginiaTech-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MFkVutWOLxp51caiLx+61gB7f8dxmATkydWG2SGIEXo=;
- b=ijEU1Xi0kKxYexC4Uezi9Hq4McSIUlk5lGkF8qG+8GPEpBtn67G6kiVq4t7084EYFA+LiKuqQhTLX0o7nKjErviYxIy5EKH6WVLGAHfo5/Bzlqo+sggbz4M4XdlJ2iWWQc9Fk4/5t1I9nI1SUCjWT4JFXaC5HvyLNdQy26SORMc=
-Received: from CO1PR05MB8380.namprd05.prod.outlook.com (2603:10b6:303:e3::20)
- by MW4PR05MB8667.namprd05.prod.outlook.com (2603:10b6:303:126::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Sun, 27 Dec
- 2026 00:24:43 +0000
-Received: from CO1PR05MB8380.namprd05.prod.outlook.com
- ([fe80::1792:e864:af63:e01]) by CO1PR05MB8380.namprd05.prod.outlook.com
- ([fe80::1792:e864:af63:e01%7]) with mapi id 15.21.0755.013; Sun, 27 Dec 2026
- 00:24:43 +0000
-From: "Jeon, Juha" <jjuha@vt.edu>
-To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, Stephen
- Boyd <sboyd@kernel.org>
-CC: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo
-	<gary@garyguo.net>, =?iso-8859-1?Q?Bj=F6rn_Roy_Baron?=
-	<bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas
- Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Trevor
- Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, Daniel Almeida
-	<daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>, =?iso-8859-1?Q?Onur_=D6zkan?=
-	<work@onurozkan.dev>, "linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
-	"rust-for-linux@vger.kernel.org" <rust-for-linux@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>, Zhongqiu Han
-	<zhongqiu.han@oss.qualcomm.com>
-Subject: Re: [PATCH v2] rust: opp: hold the required device in ConfigToken to
- fix a use-after-free
-Thread-Topic: [PATCH v2] rust: opp: hold the required device in ConfigToken to
- fix a use-after-free
-Thread-Index: AQHdkg//GewcmAjBP0GaKopcWZDUordwDKQ3
-Date: Sun, 27 Dec 2026 00:24:43 +0000
-Message-ID:
- <CO1PR05MB838009E343F5A557BC9F3BE6DE23A@CO1PR05MB8380.namprd05.prod.outlook.com>
-References: <20261222-opp-required-dev-v2-1-87a7b33583d4@vt.edu>
-In-Reply-To: <20261222-opp-required-dev-v2-1-87a7b33583d4@vt.edu>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=vt.edu;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR05MB8380:EE_|MW4PR05MB8667:EE_
-x-ms-office365-filtering-correlation-id: c4f0ca78-c1d7-4f6f-b9e1-08df63afcdfe
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|376014|7416014|261223233116899003|366016|1800799024|10070799003|786006|11063799006|56012099006|38070700021|18002099003|22082099003|261026121527099003|10067099003;
-x-microsoft-antispam-message-info:
- BLValgwor8+uWwGD0uEoCtk5qb4vJlBOU2LsfdO7TqyuL84AkGqGrXWTGcIRMXmxQbCNDHSyG+iPhTHALVw2ZDruPKFIsA1V9FDE1CIVFWKKMua9LOpua5InJdhDJpfgMmERXDfsFDp1TU5uvRBXQfAUsgPEICU5ldiJ6XQy8a2+IdGbnvbDaCmBQMtid355yMVa2WR1It3xpTDMf6Phd+rg4k6ILoiFoxl5l5XAmctSIE3Ea2yOO5NbJEqXhrdOorfAOfb8tkUFY2/d0M5TUyKHcvAd9hZ8YbNUiR7/7DC+G2amcV/62YK99KFGGJIu4OcZ0m1DYz40rMsMbAc9V0AOTfmiSjeOCYyD84NJKQe4xNa26t2ftfUfor5TvBuIQIvv0QULqJ7Qz8vQcJPxD9gb21pLUE5yZWP/Mp/kVNfbQiFweMVnvBWX2cPcJOza/quWJICuDOgYdUEMy/duQHVu38lLbXYQwY3wHu7dYwCRfvz5rST8D9AphjQzpq1qMoJjO0s1+u90mSIdXpD+iTxm0RBCJtdk/FfnakmOCIqNz7hMx+KLk7ISsaI7/HPdqSeImZLjA5vKQhOWDOC8vcIpLtBpOtt33C6irPLx5ryU9qdGuFMe7TL0FFbAuGrpGQhzMsLzvMPWGlE3fN3RcrZDehbuNTlgXy6UrTdUDwizkIxLnxgQWRwi6U5w/IOkqbLm5uZ7OP/ov1CM9Yxwl80INwqLE0jt8hO2ZT8zQuM=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR05MB8380.namprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(261223233116899003)(366016)(1800799024)(10070799003)(786006)(11063799006)(56012099006)(38070700021)(18002099003)(22082099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?ihDPDTkhj5GPo1Af7TN2KsvNCH5weCDulpwS3KSUClbf63i38AMTMQEyPT?=
- =?iso-8859-1?Q?/UvMz/QRqJLbFNuyK+vjKybYS11KziDCZ379R/+Uhg5SEt8WjJPESU9tyY?=
- =?iso-8859-1?Q?kLcK86nBl2S7Ssdo+PXnjnRXWkojPUC23oGAXMgrK8Q3cS73N4Pn3eu1x7?=
- =?iso-8859-1?Q?h4qfNhz1JB13jajuT9tG6KlEjgji3YNhNtYJLn2rtFG9HAx7rXNWJQC0Wq?=
- =?iso-8859-1?Q?JUEPm5Oj2aihLC1iq2NgmEM7QtdGD1zRclTVXqjZ3743z92dsbygA5lBNM?=
- =?iso-8859-1?Q?TB3dI1G+gy4L8X758ru8Zn3+SiI4eJzW7+DzqseaiErOE3mcTTfnfV2p3x?=
- =?iso-8859-1?Q?VbRWNGJOKgvzVt9WrhJQP/rFOPK8g0fr0i08lIkv1g22s/hK9shuSYoBos?=
- =?iso-8859-1?Q?s3nhO2zC9n/spXuPMtfDkyj3z/Q8H6v3CtNFahVfvWx/Gj1jdoSD51pW5K?=
- =?iso-8859-1?Q?441XFvWwzWLeJBxctkcIw6XBYjSqtvGzCdr/kVPT+V3NsD9tmrrtuzViXr?=
- =?iso-8859-1?Q?wEKrXbWCyoUVuvBSFZ4cYcPAH6nqXRcVH+Z591oLPJwyE+cxzvDCzENvNl?=
- =?iso-8859-1?Q?BMR9D+BjGIdzg6f47JtA1ghJ76S+1TQvOIXor4WDzriNsoiGGGjf44I5En?=
- =?iso-8859-1?Q?fm1qopfiSbhbf+pKxlBEkzp7YV8Y/UVxR5zmGbcfr0jwH96VgPo5iMsnHX?=
- =?iso-8859-1?Q?sPUWPTr/u5zgVQgBemtdcOfDF633rD+tzzlv9YN6zD/hkSZk13DhmXhT19?=
- =?iso-8859-1?Q?RjubbYjbEI/5P+gmLw50da9/zIhh+qpTRjIsbdnm2qk5Nzft0i1CFbEAnK?=
- =?iso-8859-1?Q?7nRggyWoJ1g+i0h5hzj/ry3iSiJv03HtoDqFkaUhcOQl5wB6qTa4SrWePw?=
- =?iso-8859-1?Q?9i95IvUGSYI2p3tBjDpU3b+WQuD0aIKvXgvFLeeC8PP6BhVfq7lkEaTiGy?=
- =?iso-8859-1?Q?wMrKMtCgEjApAujrKIThyW4SY08ZJOqe6f4Ujd83gYM0o3a00w8PY9q0df?=
- =?iso-8859-1?Q?dTcawNPtFpnZObx5Fuhi8DMRK14BdmYq7BcCRkEsRG+Cl+5yRDdxxEoHV2?=
- =?iso-8859-1?Q?JbGhFxbW4J6y4ySDcyAd6Swd282rZTybYr9W08BrulYVq5+GTkUIrnvLxb?=
- =?iso-8859-1?Q?dmXKe3U+jlZpdObubwq6TpCLjVuTFtsuW+2RLkkmZUN4a8fBM0fBhHSIbs?=
- =?iso-8859-1?Q?0om0jkR45BBoEuGeAOxvrfr6NTPpSItJFa+NhxATjwWBmmJq3ptHOALRKi?=
- =?iso-8859-1?Q?bBgLyOQJqrH9WIv62PjuBA9RN8X6XX3r9f1dQesbcSfv73eES7FLiyxYyn?=
- =?iso-8859-1?Q?BP8Vn079fHdQYb+vRJmThveZ4FJk4CLV8XWA/8EJTnU3Ygg88eSVRFk3oc?=
- =?iso-8859-1?Q?xQcdFU3jqTlpDbqgI833E1Mr60k8EmlmSTndzlCXgW5bQHU+rRPMXEthN/?=
- =?iso-8859-1?Q?95O4GKuO07RTo4t6KVhu035WqTJdff3PNd2hJ7VapiRU02FStHnvOpfz+z?=
- =?iso-8859-1?Q?6lPT3uu9a3RdwPPPihHb5oE+3JMaVIbcbRpppN3QYEHT59oqyixP6ytZ19?=
- =?iso-8859-1?Q?+s5d3dapLGbN8jhKfAKavrYJzOGBZyG6EmZ7FoKTVIgdxLbLHZvP7TTfX8?=
- =?iso-8859-1?Q?s0v/T9kfi6wBUUpg5ITo5bnBKdzrk9zvK6bhzN5SMTLwYWNAWWz+da1Lqr?=
- =?iso-8859-1?Q?/nAkd9NtL8J5KUOn4OBZ8uOdbNjb0UIIuX2r/+WGBe8fKvzaxPBR9Qgopa?=
- =?iso-8859-1?Q?mYllq6E9O2WiOqR6hHJhiwPre/jHU15oGsoQKSRWJc/Ue4?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+        d=gmail.com; s=20260707; t=1798368502; x=1798973302; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pN5nVKkv/BYv3903nrS5cGJEY4K9aSGTfTs4qYYI2fM=;
+        b=z47FRzEU4soGCEHs2Xfy0Nk6EeBG5lJsCuVOBO2unSJO1NDQKYs2rdTZY4JQ1emFZs
+         Hafmk3mHi0ZLJyQcN8+BLDvzsPHVgusXgU4qSYtCGXeLsO8gPZZPYyKyE0YiOxUjbspK
+         dY70rJTPUFAVLG96OQ9aAaZJi1jIbdVuBSBryzhbWTV7l7y2NLR2lvMUJS6mE0q9uxxR
+         OWg5zvsU0HrQOwxYql0yv828gfjG9MQPzLw+6TtCr7poM7OKiTiecB21wT6/cV19vj7T
+         78MoMk5gu4uQg8R2vFYlGDMdDoD4APerlxr7R5cz++fzpp9d6LCmXRFMY4UV7yeSkKkT
+         Kp2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798368502; x=1798973302;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pN5nVKkv/BYv3903nrS5cGJEY4K9aSGTfTs4qYYI2fM=;
+        b=fdmW9IszVGI29OhK2J9U13x2GeKfNotC/y3Q6j7Vgj24ihmx7J/EGVplzrP3qskgl2
+         pGtmbvA/xkIwYH9j5dg1Lgy7vDY0djGB0jqBfAfsUB3QNbIHiUOAAVRbOI/PNI/rTjjt
+         Ib6PkXawEnHlwqMDAfxbv5E6fjmzfpRFL/NH4HO5txTUHSUeVojxtdhuuJaG37iGZG/F
+         S73ial3007cNBFvKswiPh8+k/Bayo+S3r1qSP+oPNFg7zhd/GhbYL4ZgmlXS3yBMd9yU
+         Yc1jcUcxQJ+sgWxrrBjANU3mBJaMoFIqXd6Us6CGRPXGxh/q0cltzUu7W+ee0XTIVkJr
+         MKgg==
+X-Forwarded-Encrypted: i=1; AL+hErE/lgXrhmuWh1eQ9SpOQmpmo+ndUU3ZiZYcGWcbt/SMxRitKJ/44pamapeN4CYkmFAEI3DmVnUc7fexKv1Zog==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHB5ZD9U5N/YH8WmSDNsmxKjVSzx5N8nYkPFV6qkgfIJqlvFsm1
+	ahZ8qziLT+Wr97ZYg9oAcTkI+fbp9PKswQwGd+HWh6hMdobjPSE1nUFP
+X-Gm-Gg: AZFdTZfUo4j+uq6vVTG8uEO3BYXOxYliYUrPJt/QcZDeE4ndtp20ETUNWLVEYUribfL
+	YLyxRKk9GWcUfEqHL/ltYQ/2ius3qOxndfkOawb0w0yEcKHD5FaeazMu6bETnDC6jkDMmH9XXeU
+	x0xAGaTr4lhAVq528v0CvVLijrQJfhvQLGP3c7ls+WYoJ+osR4VYCX/5ami7mROhV8e+qq32pXD
+	q/252DjYAhbVSPK5va8XfFtRiH5MM0er69qf9FFnbz71L+YdRH24d33XJaf5T3pPdNwL0kwgA6K
+	ENhssWE8QMtwzZg235gofcPDxrGGDiWDyHZIUr7PS8a2vZVz7BGPU4tCI4Z5z6xNitKV5t9cGl0
+	nDFqRyk/fRNb2w3i/5FuNFyHeFkHsqOAwPhbCHJBQgnOgB6gQBQxgWIqps9JwxG2d7/57uwTzCu
+	Xi5jLuefnVbnMB01cgaFpTy0gxIV7UY6l3BNjVup7nqsU9FOJKGUs1rCqhmZPmbj+BM+q30REWI
+	8XqTWR9+S8IQJpdUtCnBVx8t2++jYLKo1F2jWj25bYkRk7IiTZsnuU8dsqurrK1QmrexIo1lrdo
+	Rm+RYpwHbjUPwC2eygOQeBMZKniQePhzzfXJbdMC2k0dgDTdkCW4CE1Cn3z1RbVvC+bs0VTX+A8
+	lP8xHdsW6JpA2bREtk8lvhjpy+jB9lxTOkXABU3UmA0ai4WFdMytl1N+F/0Y05yWS
+X-Received: by 2002:a05:7300:4351:b0:386:a70b:75dc with SMTP id 5a478bee46e88-38b1822e6d3mr27239461eec.11.1798368501255;
+        Sun, 27 Dec 2026 02:48:21 -0800 (PST)
+Received: from gmail.com ([212.87.193.62])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm32115470eec.11.2026.12.27.02.48.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 02:48:20 -0800 (PST)
+From: Kunwu Chan <kunwu.chan@gmail.com>
+To: Philipp Stanner <phasta@kernel.org>
+Cc: Kunwu Chan <kunwu.chan@gmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Lyude Paul <lyude@redhat.com>,
+	"Joel Fernandes (NVIDIA)" <joel@joelfernandes.org>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	rust-for-linux@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	rcu@vger.kernel.org
+Subject: Re: [PATCH v4 1/9] rust: rcu: Add RcuState
+Date: Sun, 27 Dec 2026 18:47:57 +0800
+Message-ID: <20261227104805.3325220-1-kunwu.chan@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222101534.620641-3-phasta@kernel.org>
+References: 
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -155,25 +131,104 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: vt.edu
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR05MB8380.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c4f0ca78-c1d7-4f6f-b9e1-08df63afcdfe
-X-MS-Exchange-CrossTenant-originalarrivaltime: 27 Dec 2026 00:24:43.5905
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 60956884-10ad-40fa-863d-4f32c1e3a37a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: zKgknpF7Q7YW0ssKaKgz7UJ737Y5Ut4piBWOGpheYl/IvpX/yb5csNgNviuPcnNs
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR05MB8667
+Content-Transfer-Encoding: 8bit
 
-Hi,=0A=
-=0A=
-This patch does not say that an LLM was used. Claude Opus 5.5 was used=0A=
-to write the fix, the commit message and the notes. The KASAN runs in=0A=
-the notes confirmed the bug and the fix.=0A=
-=0A=
-I can add this to the commit message if you want a new version.=0A=
-=0A=
-Thanks,=0A=
-Juha=
+On Tue, 22 Dec 2026 11:15:27 +0100 Philipp Stanner <phasta@kernel.org> wrote:
+
+> Currently, Rust's RCU abstractions only provide a full
+> synchronize_rcu(). Many users, however, only want to wait for one grace
+> period if a specific grace period has not already passed.
+> 
+> Add RcuState, an object identifying a grace period, and implement a
+> method to conditionally synchronize for that grace period.
+> 
+> Signed-off-by: Philipp Stanner <phasta@kernel.org>
+> Suggested-by: Gary Guo <gary@garyguo.net>
+> Acked-by: Gary Guo <gary@garyguo.net>
+> ---
+>  rust/helpers/rcu.c      |  5 +++++
+>  rust/kernel/sync/rcu.rs | 37 +++++++++++++++++++++++++++++++++++++
+>  2 files changed, 42 insertions(+)
+> 
+> diff --git a/rust/helpers/rcu.c b/rust/helpers/rcu.c
+> index 481274c05857..570ee76b7247 100644
+> --- a/rust/helpers/rcu.c
+> +++ b/rust/helpers/rcu.c
+> @@ -11,3 +11,8 @@ __rust_helper void rust_helper_rcu_read_unlock(void)
+>  {
+>  	rcu_read_unlock();
+>  }
+> +
+> +__rust_helper void rust_helper_cond_synchronize_rcu(unsigned long cookie)
+> +{
+> +	cond_synchronize_rcu(cookie);
+> +}
+> diff --git a/rust/kernel/sync/rcu.rs b/rust/kernel/sync/rcu.rs
+> index 0daa1ac87d81..ca1bd6e1d6db 100644
+> --- a/rust/kernel/sync/rcu.rs
+> +++ b/rust/kernel/sync/rcu.rs
+> @@ -86,3 +86,40 @@ pub fn synchronize_rcu() {
+>      // SAFETY: `synchronize_rcu()` is always safe to be called from process context.
+>      unsafe { bindings::synchronize_rcu() };
+>  }
+> +
+> +/// An RCU grace period snapshot.
+> +///
+> +/// Useful for waiting for said grace period if necessary. If you just drop this
+> +/// object, nothing happens.
+> +#[derive(Copy, Clone)]
+> +pub struct RcuState(usize);
+> +
+> +impl RcuState {
+> +    /// Create a new RcuState. It stores an identifier of the current grace
+> +    /// period so that you can later wait on it.
+
+
+A reader could start after the current GP started but before
+new().  That GP needn't wait for this reader, but
+cond_synchronize() has to.
+
+I like Gary's wording from v2 [1] here.
+
+    /// Snapshot current RCU state.
+
+I'd also drop "said grace period" from the comment above
+RcuState.
+
+Thanks,
+Kunwu
+
+[1] https://lore.kernel.org/all/DN4G16NA0JJF.QCQBZ2S4U1GZ@garyguo.net/
+
+
+> +    #[inline]
+> +    pub fn new() -> Self {
+> +        // SAFETY: `get_state_synchronize_rcu()` is always safe to be called.
+> +        let cookie: usize = unsafe { bindings::get_state_synchronize_rcu() };
+> +
+> +        Self(cookie)
+> +    }
+> +
+> +    /// Make sure that a full RCU grace period has passed since this RcuState
+> +    /// was created.
+> +    ///
+> +    /// Executes a [`synchronize_rcu()`] if that's not the case. Thus, you must
+> +    /// not call this in atomic context.
+> +    #[inline]
+
+> +        // SAFETY: This is the right cookie. The function runs in process context.
+> +        unsafe { bindings::cond_synchronize_rcu(self.0) };
+> +    }
+> +}
+> +
+> +impl Default for RcuState {
+> +    #[inline]
+> +    fn default() -> Self {
+> +        Self::new()
+> +    }
+> +}
+> -- 
+> 2.56.0
+> 
+> 
+
