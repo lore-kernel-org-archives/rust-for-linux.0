@@ -1,127 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798368503;
-	b=FaD9lmfKKsNHAH7qQRuUPFsia7N4F67Jw8v55Dnj9KwGcatowD6urOQVYOilxUPzbJOI
-	 qeESB/noAoMPT+/ynXOvEEsWmb+xlhYSc4Pedwec3bZxGUagDV8oHFlDunq2WSbn0Mgni
-	 k+NXQJFgLofewDHFdWZ6DhsFsGUlUQ4K65MtE8Kwr3EBAZbYkeWU2QGCezAIk0TM0hjxh
-	 flf/I+fFpPTGgfu/85AHtaoSW5Gt71OrD34Jv/3P984DfGTv0MtkcMVynqtcmEoXCBQvZ
-	 DYfjh+9N5z6p0xHAkaX56sLVzgKKfWcpifNuvQ6nphJ+SAKoI7CCFIG/izh+xnSObjg==
+	t=1798388500;
+	b=AzdSxI5c06pjuM3lfHrY3jxtNmG50jn4SBOUsaPVIB2nKX9yLX7xzjhFLSaerPokXDs/
+	 FtldjO+a+fRvC28giz8h/Gs2eAtqtQliH2n3DS7ItCqwfMGsalgrWskX+Cz/jiu2avbZt
+	 Uqs4zffyX783Q/rMcAzGYlyMBjb76khBcDD6KWcxvjRVUWoHFBqEvwuR6Y6cbg+hQN+t2
+	 PW/coivSNt6S/5Z0w+VdIC1umq94huARIJxhmnqrAOSXUoiOk4x/rHKxtgx1RQJLpGZMb
+	 qUZAav0PJJ6MtRUcUgxSbl1tZqR1eeMffBdhoLItO4Ys/dDtN5XzNkoivr+75dac9PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798368503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798388500;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pN5nVKkv/BYv3903nrS5cGJEY4K9aSGTfTs4qYYI2fM=;
-	b=YydiFAHFzQlwFEdvG04KzCD65ttzZ30M/hJMl46lWjqYaGrKhFu2ERSvukOHCGPfLSG2
-	 PE5aNl6bdwTD+S+ejcj5Xq7eQ244A9hPxVhovV4yrmfWoL6MbKJH5uwEvm64D3aVo5hjV
-	 +J297iHf7fL6UOVylwOjLWKyx4gY0ncdPq0YntUo+XF5Qnb39Y43Tj+x43g8cugtwfBMC
-	 s3iKf7RMoMuV10ePAih5kFRAe2Q/W9G3Ck/PSebh/Vw6Q8HKIJtf6dHgDSFXFCuelVzqZ
-	 56/GZFV06vT4W1R0dhydnR9/K+NxlRH3x1/WKAqN28ogjU+88xScef68korEq9YlhHA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/3sKr9hHY0JLBpFsllAa/FARVCnsnooTCvO7L2BQEGE=;
+	b=ZVpJ48lXt9/NZ/KkzJdieKnDSvjWbCJnLO4dS0TYXaPKvqJIEwyMennetL5CAimVi2ij
+	 CCKLeUWbEdYIcGU3iJ9BRnA9YXrjVEXkq/l+Nw35NGph+n1d9gKkUGhvcmiTSgxoDLAVH
+	 AB8acrcTvk62P+8jZNycJLiLxNgGjy8A+n3KRma/HnJ4LSjGFlDv5ULHKPGFipWGZ26XF
+	 L/EbxUCObmDRcq0Qqa3SRi6QRClHawZANqMxxd6Gb+qqQDtYNpT9TEdlZT4OaDnOT/JnM
+	 868S/zzM56P+Y10ps+RBSzTIsVxJbnXlsreh82bCCNMbob/LsYE8wOBN8GHiB0s9p8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z47FRzEU;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0D4Mtk/W";
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9394606A31F
-	for <rust-for-linux@vger.kernel.org>; Sun, 27 Dec 2026 10:48:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9394606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED84606A31A
+	for <rust-for-linux@vger.kernel.org>; Sun, 27 Dec 2026 16:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED84606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z47FRzEU
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so6381422c88.1
-        for <rust-for-linux@vger.kernel.org>; Sun, 27 Dec 2026 02:48:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0D4Mtk/W
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-952e66f8555so574507685a.1
+        for <rust-for-linux@vger.kernel.org>; Sun, 27 Dec 2026 08:21:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798368502; x=1798973302; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pN5nVKkv/BYv3903nrS5cGJEY4K9aSGTfTs4qYYI2fM=;
-        b=z47FRzEU4soGCEHs2Xfy0Nk6EeBG5lJsCuVOBO2unSJO1NDQKYs2rdTZY4JQ1emFZs
-         Hafmk3mHi0ZLJyQcN8+BLDvzsPHVgusXgU4qSYtCGXeLsO8gPZZPYyKyE0YiOxUjbspK
-         dY70rJTPUFAVLG96OQ9aAaZJi1jIbdVuBSBryzhbWTV7l7y2NLR2lvMUJS6mE0q9uxxR
-         OWg5zvsU0HrQOwxYql0yv828gfjG9MQPzLw+6TtCr7poM7OKiTiecB21wT6/cV19vj7T
-         78MoMk5gu4uQg8R2vFYlGDMdDoD4APerlxr7R5cz++fzpp9d6LCmXRFMY4UV7yeSkKkT
-         Kp2g==
+        d=gmail.com; s=20260707; t=1798388499; x=1798993299; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/3sKr9hHY0JLBpFsllAa/FARVCnsnooTCvO7L2BQEGE=;
+        b=0D4Mtk/Wjg3vuynEis/ojgJP3sCR1mM6cnkoL+5QKifNyYSYDfGmpVloNeGWm93Nyl
+         eKz0PM8pKNywziRtU4xg5wmqHyxSaV7cZpuS+xyOImFWDqxXE09+v8uFqGnl+5A1XIyF
+         OPhvmQLKft2APLD6Ti6RlmmjLZNzoxWaUVOz8YtaY5/5yvadbo1oAtkGLjVqU9P/MLQm
+         mUHbAebMhiUQSXZjoGF7/1MYAtJmyRMtcCdONsOWp3OzGMU/GkZmGJSV3f7mAPVrp4kJ
+         JXESrC0mZym5EPkaROCbqp/9uscFRiP/Cf6w7FSpYQiQCxUaQ2Z0/k8VtVA5XP0/C1Y3
+         YkhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798368502; x=1798973302;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pN5nVKkv/BYv3903nrS5cGJEY4K9aSGTfTs4qYYI2fM=;
-        b=fdmW9IszVGI29OhK2J9U13x2GeKfNotC/y3Q6j7Vgj24ihmx7J/EGVplzrP3qskgl2
-         pGtmbvA/xkIwYH9j5dg1Lgy7vDY0djGB0jqBfAfsUB3QNbIHiUOAAVRbOI/PNI/rTjjt
-         Ib6PkXawEnHlwqMDAfxbv5E6fjmzfpRFL/NH4HO5txTUHSUeVojxtdhuuJaG37iGZG/F
-         S73ial3007cNBFvKswiPh8+k/Bayo+S3r1qSP+oPNFg7zhd/GhbYL4ZgmlXS3yBMd9yU
-         Yc1jcUcxQJ+sgWxrrBjANU3mBJaMoFIqXd6Us6CGRPXGxh/q0cltzUu7W+ee0XTIVkJr
-         MKgg==
-X-Forwarded-Encrypted: i=1; AL+hErE/lgXrhmuWh1eQ9SpOQmpmo+ndUU3ZiZYcGWcbt/SMxRitKJ/44pamapeN4CYkmFAEI3DmVnUc7fexKv1Zog==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHB5ZD9U5N/YH8WmSDNsmxKjVSzx5N8nYkPFV6qkgfIJqlvFsm1
-	ahZ8qziLT+Wr97ZYg9oAcTkI+fbp9PKswQwGd+HWh6hMdobjPSE1nUFP
-X-Gm-Gg: AZFdTZfUo4j+uq6vVTG8uEO3BYXOxYliYUrPJt/QcZDeE4ndtp20ETUNWLVEYUribfL
-	YLyxRKk9GWcUfEqHL/ltYQ/2ius3qOxndfkOawb0w0yEcKHD5FaeazMu6bETnDC6jkDMmH9XXeU
-	x0xAGaTr4lhAVq528v0CvVLijrQJfhvQLGP3c7ls+WYoJ+osR4VYCX/5ami7mROhV8e+qq32pXD
-	q/252DjYAhbVSPK5va8XfFtRiH5MM0er69qf9FFnbz71L+YdRH24d33XJaf5T3pPdNwL0kwgA6K
-	ENhssWE8QMtwzZg235gofcPDxrGGDiWDyHZIUr7PS8a2vZVz7BGPU4tCI4Z5z6xNitKV5t9cGl0
-	nDFqRyk/fRNb2w3i/5FuNFyHeFkHsqOAwPhbCHJBQgnOgB6gQBQxgWIqps9JwxG2d7/57uwTzCu
-	Xi5jLuefnVbnMB01cgaFpTy0gxIV7UY6l3BNjVup7nqsU9FOJKGUs1rCqhmZPmbj+BM+q30REWI
-	8XqTWR9+S8IQJpdUtCnBVx8t2++jYLKo1F2jWj25bYkRk7IiTZsnuU8dsqurrK1QmrexIo1lrdo
-	Rm+RYpwHbjUPwC2eygOQeBMZKniQePhzzfXJbdMC2k0dgDTdkCW4CE1Cn3z1RbVvC+bs0VTX+A8
-	lP8xHdsW6JpA2bREtk8lvhjpy+jB9lxTOkXABU3UmA0ai4WFdMytl1N+F/0Y05yWS
-X-Received: by 2002:a05:7300:4351:b0:386:a70b:75dc with SMTP id 5a478bee46e88-38b1822e6d3mr27239461eec.11.1798368501255;
-        Sun, 27 Dec 2026 02:48:21 -0800 (PST)
-Received: from gmail.com ([212.87.193.62])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm32115470eec.11.2026.12.27.02.48.10
+        d=1e100.net; s=20260707; t=1798388499; x=1798993299;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/3sKr9hHY0JLBpFsllAa/FARVCnsnooTCvO7L2BQEGE=;
+        b=oSIlzFFVPGsvR9BIUxFun+lfIX6RaITrcAf48sDkwyqLHZAVT8scfRfLvSXMZvImhw
+         BgOrLp6MY5d+SmZ7SOgxvOGSQIqOegRpJvxOP4ITGkUq7Ke7fwtLJcqoXU2w+jHmY/lR
+         ij3erPkqEBNRqz7gzGdnH+zKfNf88iE09BQExZytXX9OznYflBMDf2xDHHNgA95GqHGw
+         HCjyRWjHuPyhKNgoH90TfnHP1g2ft9FZOLPGb927HySKlPQp4TfEI2X452Zp4MUUZxG6
+         uTJUzuj4b30hOdfVgypcVA+NiA3XJ5m8e6qnuWg14kIm5pNPJM3ErpaimiNOUjjC1zOf
+         96OQ==
+X-Forwarded-Encrypted: i=1; AL+hErG1mYbexXNNxwwIvREZd6uCvvsSK7I/8kAz6m7/E4CHUILUPTY8sZt4XSglVbdFOrDIdcIbEBqNigGwlFd9Fw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQah7JUgCHJ6fi6HdP1TvhLq/vZ4idmmTOoPZbDwkM4iHy8TDs
+	KeepQEJSZmd0YXWAhYWLRB+CFDZcdBaSku7GlvmsK88eQG6XLmfSpYih
+X-Gm-Gg: AZFdTZf6h09B1lDDCmyuGNuxfemV3S3ih39SPx8z8F0kMVUXf2qMsjzdddxnjW2LKSQ
+	yxB6zcCe7JWJTR8W62aWnY+WZx0gwR9v7tvc9VjkpzIAaFXKIA0b3gxHp5ajZQh59PGHjiGnXXR
+	4QYbS6GzKcpoIRl1x5HZLzGrl3YFYhgMUNgXckRvgRmHPRUvCT9abz6F8hyCrxcb9EEjSMNcKLF
+	vY5AfS8vwapPuwcV4bZHv01WlEJUK63DaC7Ju7w3KCpAOjnPu8aGhVhtpKzEvhT4p6bfPo0c1t4
+	ZY1k5ch+EuCUXAOd1TfsabrvcwXz/uLdHN2dz0vWhDuLqXCTtmltxNT8rK0ubVeKmtlkdMA/Gi2
+	sZNCSpUN6yu4CRunPuc1IhKwV3Fp64eZ1WW28/8fE9ohteK/oZ/DAFnbpAFhsKQ4mIrizRP1vD+
+	CFU1+7LuC0E08TJaFtOjZslWXdMiS0avQnjwWOVOpiMMGooWJxYI8XmWGB8ouAo79lCtLXM08kX
+	E8g1dcpPG1eG3cIabGYOdRn78OJjRtBoGc/Z+FS9Vx2Tllu1KpM6jNCehVHPSY/Bkv630Tg2D4N
+	fVXGPGnZXTWrj+SnOK13ZVdW5rhf6YI1DbDToIDhPzZKI1HnNs8Uu2QG08I4At2L/9lMFiY=
+X-Received: by 2002:a05:620a:468e:b0:94a:7cbc:1fbe with SMTP id af79cd13be357-9562b26e4b4mr3068485985a.8.1798388497420;
+        Sun, 27 Dec 2026 08:21:37 -0800 (PST)
+Received: from tofu.taila6b446.ts.net ([128.210.0.165])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-953c0e2c424sm1673008885a.17.2026.12.27.08.21.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 02:48:20 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: Philipp Stanner <phasta@kernel.org>
-Cc: Kunwu Chan <kunwu.chan@gmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Lyude Paul <lyude@redhat.com>,
-	"Joel Fernandes (NVIDIA)" <joel@joelfernandes.org>,
-	Boris Brezillon <boris.brezillon@collabora.com>,
+        Sun, 27 Dec 2026 08:21:37 -0800 (PST)
+From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+To: ojeda@kernel.org
+Cc: boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
+	dakr@kernel.org,
+	daniel.almeida@collabora.com,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev,
+	phasta@kernel.org,
 	rust-for-linux@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	rcu@vger.kernel.org
-Subject: Re: [PATCH v4 1/9] rust: rcu: Add RcuState
-Date: Sun, 27 Dec 2026 18:47:57 +0800
-Message-ID: <20261227104805.3325220-1-kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222101534.620641-3-phasta@kernel.org>
-References: 
+	Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Subject: [PATCH] rust: list: forward list ID in impl_list_item!
+Date: Sun, 27 Dec 2026 11:21:34 -0500
+Message-ID: <20261227162134.2675352-1-georgeandrout13@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -133,102 +109,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 11:15:27 +0100 Philipp Stanner <phasta@kernel.org> wrote:
+The ListLinksSelfPtr variant of impl_list_item!() does not pass
+the list ID to impl_has_list_links_self_ptr!(), causing the
+generated HasSelfPtr implementation to use the default ID of 0.
 
-> Currently, Rust's RCU abstractions only provide a full
-> synchronize_rcu(). Many users, however, only want to wait for one grace
-> period if a specific grace period has not already passed.
-> 
-> Add RcuState, an object identifying a grace period, and implement a
-> method to conditionally synchronize for that grace period.
-> 
-> Signed-off-by: Philipp Stanner <phasta@kernel.org>
-> Suggested-by: Gary Guo <gary@garyguo.net>
-> Acked-by: Gary Guo <gary@garyguo.net>
-> ---
->  rust/helpers/rcu.c      |  5 +++++
->  rust/kernel/sync/rcu.rs | 37 +++++++++++++++++++++++++++++++++++++
->  2 files changed, 42 insertions(+)
-> 
-> diff --git a/rust/helpers/rcu.c b/rust/helpers/rcu.c
-> index 481274c05857..570ee76b7247 100644
-> --- a/rust/helpers/rcu.c
-> +++ b/rust/helpers/rcu.c
-> @@ -11,3 +11,8 @@ __rust_helper void rust_helper_rcu_read_unlock(void)
->  {
->  	rcu_read_unlock();
->  }
-> +
-> +__rust_helper void rust_helper_cond_synchronize_rcu(unsigned long cookie)
-> +{
-> +	cond_synchronize_rcu(cookie);
-> +}
-> diff --git a/rust/kernel/sync/rcu.rs b/rust/kernel/sync/rcu.rs
-> index 0daa1ac87d81..ca1bd6e1d6db 100644
-> --- a/rust/kernel/sync/rcu.rs
-> +++ b/rust/kernel/sync/rcu.rs
-> @@ -86,3 +86,40 @@ pub fn synchronize_rcu() {
->      // SAFETY: `synchronize_rcu()` is always safe to be called from process context.
->      unsafe { bindings::synchronize_rcu() };
->  }
-> +
-> +/// An RCU grace period snapshot.
-> +///
-> +/// Useful for waiting for said grace period if necessary. If you just drop this
-> +/// object, nothing happens.
-> +#[derive(Copy, Clone)]
-> +pub struct RcuState(usize);
-> +
-> +impl RcuState {
-> +    /// Create a new RcuState. It stores an identifier of the current grace
-> +    /// period so that you can later wait on it.
+For non-zero IDs, this allows an ordinary ListLinks field to be
+treated as part of a ListLinksSelfPtr, resulting in memory
+corruption when prepare_to_insert() writes the self pointer.
 
+Pass the list ID to the helper macro to ensure that the generated
+trait implementations use the same ID.
 
-A reader could start after the current GP started but before
-new().  That GP needn't wait for this reader, but
-cond_synchronize() has to.
+Fixes: c77f85b347dd ("rust: list: remove OFFSET constants")
+Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+---
+ rust/kernel/list/impl_list_item_mod.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-I like Gary's wording from v2 [1] here.
-
-    /// Snapshot current RCU state.
-
-I'd also drop "said grace period" from the comment above
-RcuState.
-
-Thanks,
-Kunwu
-
-[1] https://lore.kernel.org/all/DN4G16NA0JJF.QCQBZ2S4U1GZ@garyguo.net/
-
-
-> +    #[inline]
-> +    pub fn new() -> Self {
-> +        // SAFETY: `get_state_synchronize_rcu()` is always safe to be called.
-> +        let cookie: usize = unsafe { bindings::get_state_synchronize_rcu() };
-> +
-> +        Self(cookie)
-> +    }
-> +
-> +    /// Make sure that a full RCU grace period has passed since this RcuState
-> +    /// was created.
-> +    ///
-> +    /// Executes a [`synchronize_rcu()`] if that's not the case. Thus, you must
-> +    /// not call this in atomic context.
-> +    #[inline]
-
-> +        // SAFETY: This is the right cookie. The function runs in process context.
-> +        unsafe { bindings::cond_synchronize_rcu(self.0) };
-> +    }
-> +}
-> +
-> +impl Default for RcuState {
-> +    #[inline]
-> +    fn default() -> Self {
-> +        Self::new()
-> +    }
-> +}
-> -- 
-> 2.56.0
-> 
-> 
+diff --git a/rust/kernel/list/impl_list_item_mod.rs b/rust/kernel/list/impl_list_item_mod.rs
+index 5a3eac9f3cf0..bdd3e9b5d7c8 100644
+--- a/rust/kernel/list/impl_list_item_mod.rs
++++ b/rust/kernel/list/impl_list_item_mod.rs
+@@ -257,7 +257,7 @@ unsafe fn post_remove(me: *mut $crate::list::ListLinks<$num>) -> *const Self {
+         })*
+     ) => {$(
+         $crate::list::impl_has_list_links_self_ptr! {
+-            impl$({$($generics)*})? HasSelfPtr<$self> for $self { self$(.$field)* }
++            impl$({$($generics)*})? HasSelfPtr<$self, $num> for $self { self$(.$field)* }
+         }
+ 
+         // SAFETY: See GUARANTEES comment on each method.
+-- 
+2.47.3
 
