@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798497857;
-	b=DVyZLHIf0I/Xyt+USKNuuTqIQgc8vDPkDRAiTFgIbsQfByiepd6UrLKMzZYYDoLWHgMp
-	 jqXAVCoK0GKv9UGSOUhqL30iRo6QC7TFr+qCRuhAikEW3LCWbFh2XeDL8V/sdd2g6JHd8
-	 aMCbButGdlvML8+b8j0wQt/r1kYFMcalTgRnqyf73CaBCUbIVh5kR1RqzRmruAZFVRrgt
-	 xypb6dce2R3DMKPeb+pzbiUy6PxIsHCbDpNJo3GRGGafZPgz58AefjDIXgp9gpjxlLqE7
-	 0YDM309ItFS3cq8dffKPYffKIaiFif2ppnu359Oj2s13UtywW3rlU2gtTsfP8AUtTRA==
+	t=1798497858;
+	b=Q5RIvlho9a9GKla6SrJI84im5WaxTOBupjjfH64BBMx4qvrV0fclYWk1mt7wyclYBcQB
+	 7WqWZvUDjIJvttiuNeTIW0fdges/KcN91lZnG8mbI62++B6peniAua1+DsoYofD+QsMA/
+	 eV+x9VBDzDMAhcZRvUHwE4mqV2R9gCG2BGHm0KWREJwXfteK5ODEvXByaXr8Xu3fUAvAE
+	 15j+iFeRx5rzsyb6iktKr/R0XIfC1Ypp2e5gaz/DexTe/DdIMr+zN4bIXoZWJlvJpWfpV
+	 8dXpmSX7ACy1KamlEukotBeiWD/NngiTPuCYn6FYzvHbAZTTwtu41u2RWY82VhiWkYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497858;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-MBO-RS-ID:X-MBO-RS-META;
-	bh=ANfXqq5PxifcULQ54m1M9nDJ2L85Yi1xOTky8TVe3p8=;
-	b=MTmmxM/hOtZmo9LtWcJq7pUCydsCZueoYKOyEc68oDXyBxkxlAbeNJjO95LcA0GlJUWq
-	 KMe+8AEnh8Z6NmmbvPM8xj2YWfpb661LtXxPVAmBINbP9A38wSWSxxT1DAODztQ3RThce
-	 2B9Cr4sIIwquUxX7xuEiEjtBhNyiLIiQ2gcMIy0K/gPOpv01SoM79umHM/i3sGajacna3
-	 MJ7BpB5xjWGwu9EI4k17kR5kZ5c4lOah70aZjKryf8zLtfpqi5EL00FmIEX5cssOaVRtL
-	 6voz+PGurZJoMT0BD+ryidabGUUMXF2Wy1Q0fnfxQjNu/S7OZ/9qMNG7rT7jMtZxjng==
+	bh=Aooi5ZGfhXO3JwIFS1ogqyf3kydvJ/J5mB/petQUGZU=;
+	b=qbnep8qDrF3/geLMNlYF+L77TGzXHjSCSPDmeR5KKUAy7JYhP93Sy6Fjod8EwraAA3DE
+	 fI5TjTLEkrMy8AQA2W/DAHe8GhMAj8q3zzUci8e3oJqK4UwLVGKkD9IvtWuL8ueKpg4om
+	 Mh11hET36vKDuUczcOdnR0/KQHBXdYefDR44E71dYv86uPKxiBovL2h301yCeYDOUt0tH
+	 56S6ElO/YEcdVjbYk4QdgYF915zgIZ+c65EadBW8TL+a/GdxdmbOtCaPCbOjZrkH/JVPC
+	 i2Ho3jRCjGUA74NgZANjyjyVWZnH5A006n667vQVWVf+zVCDk/giHen+bA+ePu8driA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=N80IrNuV;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=niyPjmcN;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFCD606A6AE;
-	Mon, 28 Dec 2026 22:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFFCD606A6AE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82B0860A260D;
+	Mon, 28 Dec 2026 22:44:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82B0860A260D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=N80IrNuV
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=niyPjmcN
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jyrx86SgMz8vjP;
-	Mon, 28 Dec 2026 23:44:12 +0100 (CET)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jyrxB36SvzKqHm;
+	Mon, 28 Dec 2026 23:44:14 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798497852;
+	t=1798497854;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ANfXqq5PxifcULQ54m1M9nDJ2L85Yi1xOTky8TVe3p8=;
-	b=N80IrNuVNq8QxhSxz3yJZ4kiQGhxCCvHOGDZtf03sCiDPw2qUWXiokJGUQaxl6Y8NwaqI3
-	yy7q3rrDmOw8jryN2kcrLiuXHSHFePpMIfkV01y5qOsIn+ue86nc2LwPYeiVm4LkgNcltQ
-	IBNuvDGUvRmr3RHL0xypEqIuJ4w5E0HmAlcNlxegiBGRO4yf/lNcGHtYA82qvbOWDBns4U
-	4D3G74Hef5l4J8KhUsNCZ3E2clGzCKz82PVqpGV0lHKBrgJDc1dn46HvKP+hcKf/d9bPQh
-	//s8/B8LD5/+rqRYud66jAkUo+qbTVSLI0B4uEFi7NOMyGGdUCnW/tB6o4NK7Q==
+	bh=Aooi5ZGfhXO3JwIFS1ogqyf3kydvJ/J5mB/petQUGZU=;
+	b=niyPjmcN4FcOes5Cc1tMoEZOwfugAIt0gvaxBIRNDQRRFhlTWr43ZrPrKZ39EM58aEgscC
+	hoy0LvdeXogWhYNNm6YXikOetXq3tF8gyxpLHM92Fnei68yJWXzor74qtBXtZRmPisvJCN
+	bmIEGgmto020//vLCwpNaDaZZfWNQb3JmKkE5VR1539/WSkwA7UmJp8IVd/C+P8b7OYJ6A
+	hR9dOKL2x6k+7CXMhXp7wqnhlS7cduC7XBPLW6AXnWskC6XzYw4hl9JlTChVVcWX4fCwN8
+	GleAm2EUMeRTx1Ju+l/G2NOFKQVOGVWOD3Iyg64R0fQJTDI4+byKN8aKoj8rLg==
 From: Maurice Hieronymus <mhi@mailbox.org>
-Date: Mon, 28 Dec 2026 23:44:02 +0100
-Subject: [PATCH v6 4/7] PCI: Add QEMU vendor ID
+Date: Mon, 28 Dec 2026 23:44:03 +0100
+Subject: [PATCH v6 5/7] rust: pci: add Vendor::QEMU
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b4-rust-pci-edu-driver-v6-4-b865661fb8b2@mailbox.org>
+Message-Id: <20261228-b4-rust-pci-edu-driver-v6-5-b865661fb8b2@mailbox.org>
 References: <20261228-b4-rust-pci-edu-driver-v6-0-b865661fb8b2@mailbox.org>
 In-Reply-To: <20261228-b4-rust-pci-edu-driver-v6-0-b865661fb8b2@mailbox.org>
 To: Danilo Krummrich <dakr@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
@@ -89,44 +89,38 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
  Maurice Hieronymus <mhi@mailbox.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798497844; l=1050;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798497844; l=1273;
  i=mhi@mailbox.org; s=20260525; h=from:subject:message-id;
- bh=GPKBZRR6EqHt8MvspyZWFrhlCpVB3UsoScs25mdi7HE=;
- b=oE976joRkJFv8U16XZ3h8HprXdn9bT6gxcMwFbCsmHnxPqGQb++7F1qyNVL9xg55eKA7w2Nat
- hl1o5tU1LIZDELQf8iOdFtB8JkzyNgKZ1AEZyYGPPau8kuZrbb6fJGq
+ bh=vRm3cRVlvj6SS2VDenZ1Ts0nAVKp2lBa3+mjz1KKMrA=;
+ b=xs7S1diUA9XtXxMXyJDUYGg+SlyMnvrWQXct4VMh76spOZMRiw7EKndjXrqTyxfyd9au8Dl4e
+ g6+WlHl7wzoCuFC05TOnXVZ1fUJIqQQXL2KPeArS4C9SdKQEVI8RjH9
 X-Developer-Key: i=mhi@mailbox.org; a=ed25519;
  pk=AHlEkGG3hpXZHntlEzF42Ip/LFyXWOgsNUvaHqAnV80=
-X-MBO-RS-ID: 02488a3715235472dde
-X-MBO-RS-META: xg3m5oh1b38fsnk9fh1xt77d6tqxx9ku
+X-MBO-RS-ID: 48f070b98b24f15cd72
+X-MBO-RS-META: it9fma4x3cpncks96cw8udgx9opkjfji
 
-QEMU's emulated PCI devices that predate its Red Hat vendor IDs (stdvga,
-bochs-display, edu) use vendor ID 0x1234. It is not registered with
-PCI-SIG, but it is a de-facto QEMU ID matched by more than one driver:
-`drivers/gpu/drm/tiny/bochs.c` open-codes it, and the Rust EDU sample
-needs it too.
-
-Add `PCI_VENDOR_ID_QEMU` so these drivers can share the definition.
+Expose `PCI_VENDOR_ID_QEMU` as `Vendor::QEMU`, so Rust drivers can match
+QEMU's 0x1234 devices without constructing a `Vendor` from a raw ID.
 
 Suggested-by: Alice Ryhl <aliceryhl@google.com>
 Suggested-by: John Hubbard <jhubbard@nvidia.com>
 Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 ---
- include/linux/pci_ids.h | 2 ++
- 1 file changed, 2 insertions(+)
+ rust/kernel/pci/id.rs | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
-index 0d02251843e3..6e9498a85dac 100644
---- a/include/linux/pci_ids.h
-+++ b/include/linux/pci_ids.h
-@@ -1755,6 +1755,8 @@
- #define PCI_DEVICE_ID_3DFX_VOODOO3	0x0005
- #define PCI_DEVICE_ID_3DFX_VOODOO5	0x0009
- 
-+#define PCI_VENDOR_ID_QEMU		0x1234
-+
- #define PCI_VENDOR_ID_AVM		0x1244
- #define PCI_DEVICE_ID_AVM_B1		0x0700
- #define PCI_DEVICE_ID_AVM_C4		0x0800
+diff --git a/rust/kernel/pci/id.rs b/rust/kernel/pci/id.rs
+index dbaf301666e7..d17706485402 100644
+--- a/rust/kernel/pci/id.rs
++++ b/rust/kernel/pci/id.rs
+@@ -418,6 +418,7 @@ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+     CYCLADES                 = bindings::PCI_VENDOR_ID_CYCLADES,                 // 0x120e
+     O2                       = bindings::PCI_VENDOR_ID_O2,                       // 0x1217
+     THREEDX                  = bindings::PCI_VENDOR_ID_3DFX,                     // 0x121a
++    QEMU                     = bindings::PCI_VENDOR_ID_QEMU,                     // 0x1234
+     AVM                      = bindings::PCI_VENDOR_ID_AVM,                      // 0x1244
+     STALLION                 = bindings::PCI_VENDOR_ID_STALLION,                 // 0x124d
+     AT                       = bindings::PCI_VENDOR_ID_AT,                       // 0x1259
 
 -- 
 2.56.1
