@@ -1,60 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470698;
-	b=SMejFIU0ATx7YH6eSdsf1ZHMpzdjdwXpV9asnyvRNIu6RCW3IkW6kTtbYH38CT9JBm3V
-	 sluS1OzTpReBZxSRndeUOFAND5L29K/YKuXC6ZxgzR5Tx2Z7aCXT8BzV4rZ32+86OtnsW
-	 iGS9vIyWJXwGzxVAJUL3a2MbsFghVm0FDgKfN1Y3DUGyX+YHT1eJTNGDP8jrvePXig/fG
-	 chlK0gl2r7l1BqZYa2bA7tP8YfwdiOVL9by3toRXulDfdMhuLUYp89V5zmrXQsOEtamZz
-	 oGIBWg3c4NgRramGBXuz9lYbe236vsE2AGCpyHdsslG/s+JApE1/60adYwKVTJ6BkUQ==
+	t=1798474841;
+	b=LyktJBOaQ8ucMXINPGWjXIUlbCOZhMKHol/F6GLMoXj5gvfJNEP2aVEroGbhCwHq9Nos
+	 qX0ku5hvRVp6UNfnVOrPlyQCg0ORG5e7DGF1fXh03WLvPYz+CHQufQVjx285PUMHJXBcM
+	 KWo1ubnF1z6XUPVhigeBvfI6Y5OKSw6NYqWZgiloNGjlL7zW+sVBsnJWeS4gWjet7NWeI
+	 7xctuKrYeGjMqApjOeaxBOIb7txrihCe+cf59rA4/0DU7YGKWvjQIq3MJQpRyBbxPQKw6
+	 1YDi6LwI6iJ08ebgTC2/M1xos1trbY4jzbWuhpDWMrjTQl4RZlZDJiyAOHEgxlmC68A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470698;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=t2gt4TY1E8/oZM4vJcK2UFuXP5DpLu7NgePhDFQ6dsI=;
-	b=v4tcCN7LrBuNJfZjjxvBZ8vJTkM4yMACh0IO5ACDLD3jxNg/M/wKVI76c7MgrsNlC5mt
-	 u3/JxqiyCmjdqpvSqWtreIpcuSBY2emF6Vq8S/iyQ+obrNOyeXp2t9azfXzIOkryhOxpi
-	 NrMBxIaV1DRmeSOGs+XmzOurJR2OYYVGUl3j98cEFZ05PHcgjtfZcb1tduYQHuWFhK4c4
-	 q1oyUJ/ukyzJ0iqzmdnLCQVvvj1GtswibtY1zuof+onUDw/5TypwrYotgE+PAqtSzdmUV
-	 2Wczf8rEH4SlkbBuRjwdHfNqxBWvkrS31YrdWsJg9P3zMXrXtWSJD+IR9lSKZ2YY4Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474841;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=q78mm+UBkQaSQ/A9ivnO6CgvWUVQC4hB5JR60F0LiiI=;
+	b=LDdn7CEEZuA9Sgh6ZdBcjT5aJH0qACW1v3JkzJFKvbz8xo3L6PpxOhaG1DE3WRQ+WfH1
+	 iKpuTM7kWk2HmYWeBUMDHOIt2df5wrTPx5T0jd9ROzNdJIG3L3OfcDXlbhXYJDN7kHxic
+	 b1wVxkB8n2DH6CB1rAxNOAiYpUZjOEcL8MSlfm1i30q00tBdaKb6ZWLROw7zPL5onqC16
+	 HNjYmHDKOBEVw6sKRjxXvq2JnqWKl1jKmknib6CZ/0IaQ+UWQIWLWMIWejYJ324EmhrPc
+	 327H3jY3NSeAY9kZ70qOfjwz0S4+f57mVIGzY/802BkXKExu9TgeqQEgCx+YyW+X1nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="tQT/5mPe";
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lt2ylua+;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB228606A697
-	for <rust-for-linux@vger.kernel.org>; Mon, 28 Dec 2026 15:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB228606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6718606A31F
+	for <rust-for-linux@vger.kernel.org>; Mon, 28 Dec 2026 16:20:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6718606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=tQT/5mPe
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261228151136euoutp01d832b939ec944fc6e717f172fe3d02bb~1c5HEDPPB0320703207euoutp01a
-	for <rust-for-linux@vger.kernel.org>; Mon, 28 Dec 2026 15:11:36 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261228151136euoutp01d832b939ec944fc6e717f172fe3d02bb~1c5HEDPPB0320703207euoutp01a
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798470696;
-	bh=t2gt4TY1E8/oZM4vJcK2UFuXP5DpLu7NgePhDFQ6dsI=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=tQT/5mPeeU4rzXbg/dttKTHAxGHfDBtH3+nHufhIEyUpTkWA6bzEp3QRFxCE+kSTu
-	 HAha6Z2AHA8p8XArPVfsa5/EWF3rnXd2Br4F1FJpOIyKChVsvkdkmvexTU9MgiXsMN
-	 zC1g3cB3zRD1i0Ffph3ivTFDo/2DcNO5xX3+y5Fc=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261228151135eucas1p232bba7a38a63b65bee3d5efe15452452~1c5GufRsS2231322313eucas1p2T;
-	Mon, 28 Dec 2026 15:11:35 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261228151135eusmtip25d0c72cbc4d71d15bca341a2c1e52ba8~1c5GdJE8H1077910779eusmtip2E;
-	Mon, 28 Dec 2026 15:11:35 +0000 (GMT)
-Message-ID: <3d1a3d6b-0e16-45b6-81e1-b92a38a9b4ec@samsung.com>
-Date: Mon, 28 Dec 2026 16:11:35 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lt2ylua+
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5624511ebc5so3487661cf.3
+        for <rust-for-linux@vger.kernel.org>; Mon, 28 Dec 2026 08:20:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798474840; x=1799079640; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=q78mm+UBkQaSQ/A9ivnO6CgvWUVQC4hB5JR60F0LiiI=;
+        b=lt2ylua+kf1LNqxC32B8W0fv7mzSqYbj2pBLfshDP7rhH8ZPuigJ/rO1UthV4DXEa2
+         Z3OVUpmGjHWEY6uHJS0EGtX9eKAiy7HoxCX2dk4HQrqJ6tzdHxAacQFNiZQjD2mKmctb
+         5vJm3vp29r+0Oz+O4nDGy/bAii1ZhQHV8kb16Hjyoj7mjrYLgK+P5c8OJMArLeBfPfO0
+         0z9SMEqkpMRAb2kLZR7zr6VpQXufwiO5ddQxzbmfRH+Gr+zH/5iQcBqrtK77hnWVPRjG
+         5GvbNzwfTFMzQhVpNy78m8ySftry3isJ1/WrNiVTgXh/+VauyhUdWDRdvL1Ud2DWBhj2
+         SvBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798474840; x=1799079640;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=q78mm+UBkQaSQ/A9ivnO6CgvWUVQC4hB5JR60F0LiiI=;
+        b=hzKDiLDpTV402E/E30xQJo0Bbak2bIrJ6oQlpfmBO4kz+IAQFK9CTji1v0atD44z6Q
+         3tYzBjGYzUgev0Zz/57Cz36NJq7MxQ59sdxAG3YcYvDm3Gn+PCMgvflPWIt9ixEOoCvK
+         CSbEorkiKT5KzTia3X1TzE67uZFPfO/g40fRweiuW2UlYG0sm7a6T2xW6AAlp09jESuE
+         oGtH0XGDQPa8TUveKntreYdEwc2e89bdPhzGjyDZAMWVfUBdJ227Ir6VxTkUI9j5OOse
+         p/5Qcsq/EyDr86HlX9a9O0llomv+6tagX8eQqgQsNRqYH+AEvQSEdQsRX/7oaV4CLlcm
+         6XnA==
+X-Forwarded-Encrypted: i=1; AL+hErHr4ydV86/VK0XGVr4I6aiGgdQvy2usOeayRo10G0K76GElhyEmDuih5ZBtD6m7EJk9THulFDN9kUVJ/Bzs3g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpWnS64Qxik5rdAmr4pQt/vaI5wPTrr8ajRujlcGehmvm98Med
+	dy/elGWp64sVlyFxcINH2t2Bs27yBf/2UcwjfY1FQ9PP8qv6FFqOgFGV
+X-Gm-Gg: AZFdTZd0GmnZ+aAPYz7h/2KOfGlQgU8MfvECsaYRTtlRzy6FHe29FKTvAdPGYjCtEVj
+	zJ5kbYtQeq1F2GExB+ttCJb9HXQV93CRQ0zj5LGaZgQAyzSnB8au+eXZknBpGakA6MenjK5icMj
+	yFO8FkMxhT5jZH8ej+5bX0xluFhA9j0tQeN61YY8lwcfX+JIO3XVog9gjB94SREcxCgDcGk6y1M
+	gcVVwTXQ2ninfCbEA7ac53lUQW8Y9doi8VmBZmybzBEOle4z3y+RxQM5QyCiCVvBfedyPKNk0Gc
+	1YwJBOANRIAM6D3zJC6ls6m6pULs77DyMclxvjU78U4oJiUBd4vARWBt3DTDs2KJYCbrIebN+r8
+	35+/EtvFBHZZO2O9vi/ROcef/YYYuUB3MV3L9X7cFvwUqqMi49wcirJjvOYf1cQAjFFQTIfG5CJ
+	07WA/F6zwYuebK7llZjOnLncwCl+tBw62D+BKdFPE8mRjxz8hGPxurdW9Z5B0SBHOON9FcSbshh
+	Ye5h96DKJZU2MqBX7py48TyNmcvb4PuDCwYyrNa7aANNTo9Oc0DNXS8Ff4vajwTnfJ74YSruM/7
+	/rB6Q+8e+zJjO3zRdooRYdIH75qob4kqAyb5ec+Vvzvv/QnMzLTSIrZffIHa0FRk8nN3HLcJ
+X-Received: by 2002:a05:622a:347:b0:55e:2e5e:48a with SMTP id d75a77b69052e-5608f42f1f3mr385305261cf.1.1798474839595;
+        Mon, 28 Dec 2026 08:20:39 -0800 (PST)
+Received: from tofu.taila6b446.ts.net ([128.210.0.165])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606e99ffffsm224824191cf.13.2026.12.28.08.20.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 08:20:39 -0800 (PST)
+From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+To: gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	ojeda@kernel.org
+Cc: david.m.ertman@intel.com,
+	ira.weiny@kernel.org,
+	leon@kernel.org,
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
+	daniel.almeida@collabora.com,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev,
+	driver-core@lists.linux.dev,
+	rust-for-linux@vger.kernel.org,
+	Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Subject: [PATCH] rust: auxiliary: require static device names
+Date: Mon, 28 Dec 2026 11:19:09 -0500
+Message-ID: <20261228161909.2188531-1-georgeandrout13@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -64,119 +113,60 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5] pwm: Don't read the chip after dropping the
- reference in __pwm_put()
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	shyckless@gmail.com
-Cc: linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, Miguel Ojeda
-	<ojeda@kernel.org>, rust-for-linux@vger.kernel.org
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <azGhf8TPpW4fqlHb@monoceros>
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261228151135eucas1p232bba7a38a63b65bee3d5efe15452452
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261227234315eucas1p21c5dd284d357cae1442347451a116fe4
-X-EPHeader: CA
-X-CMS-RootMailID: 20261227234315eucas1p21c5dd284d357cae1442347451a116fe4
-References: <20261225-pwm-v5-1-6d77a02b349e@gmail.com>
-	<CGME20261227234315eucas1p21c5dd284d357cae1442347451a116fe4@eucas1p2.samsung.com>
-	<azGhf8TPpW4fqlHb@monoceros>
 
+The auxiliary device registration stores the name pointer directly
+in struct auxiliary_device without copying the string.
 
+Registration does not retain the lifetime of the supplied name,
+allowing the caller to free the string while the auxiliary device
+is still registered. This leaves a dangling pointer in
+struct auxiliary_device.
 
-On 12/28/26 00:43, Uwe Kleine-König wrote:
-> Hello,
-> 
-> On Fri, Dec 25, 2026 at 03:25:00PM +0000, Suyuan Wang via B4 Relay wrote:
->> From: Suyuan Wang <stevewong@hust.edu.cn>
->>
->> __pwm_put() drops the chip reference the consumer took and then reads the
->> chip to drop the module reference:
->>
->> 	put_device(&chip->dev);
->> 	module_put(chip->owner);
->>
->> If that put_device() drops the last reference, the chip is freed and
->> module_put() reads freed memory.
->>
->> Usually it is not the last reference. An open /dev/pwmchipX keeps the
->> chip device alive, and a consumer that is linked to the provider with a
->> managed device link is unbound before the provider puts the chip.
->>
->> It can be the last one when the provider's probe fails after
->> devm_pwmchip_add(). A consumer can get the PWM while the provider is
->> still probing, for example through a pwm_lookup table; the device link
->> is then created in the consumer-probe state. When the provider's probe
->> fails, devres removes the chip and drops the provider's reference, but
->> the device link only becomes dormant and the consumer stays bound. When
->> the consumer is unbound later, its pwm_put() drops the last reference.
->>
->> With a test driver that forces this order, KASAN reports:
->>
->>   BUG: KASAN: slab-use-after-free in __pwm_put+0x21c/0x260
->>   Read of size 8 at addr ff11000004b85530 by task swapper/0/1
->>    __pwm_put+0x21c/0x260
->>    devm_pwm_release+0x23/0x40
->>
->> Read chip->owner before put_device() and drop the module reference
->> afterwards. The module reference has to be dropped last: Rust PWM
->> drivers set chip->dev.release to a callback in the provider module, so
->> the module must stay loaded until put_device() has returned.
->>
->> Found with a static analysis tool and checked by hand.
->>
->> Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
->> Cc: stable@vger.kernel.org
->> Reported-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
->> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
->> ---
->> +	/*
->> +	 * This is used only once, but it must be read before chip->dev is
->> +	 * passed to put_device() as that might free chip.
->> +	 */
->> +	struct module *owner = chip->owner;
->>  
->>  	/*
->>  	 * Trigger a warning if a consumer called pwm_put() twice.
->> @@ -2038,7 +2043,13 @@ static void __pwm_put(struct pwm_device *pwm)
->>  
->>  	put_device(&chip->dev);
->>  
->> -	module_put(chip->owner);
->> +	/*
->> +	 * module_put() must be done after put_device() because
->> +	 * rust/kernel/pwm.rs sets chip->dev.release to a callback in the
->> +	 * provider module, so the module could go away before the release
->> +	 * callback runs.
->> +	 */
-> 
-> @Michal: Is this accurate? I wonder: If put_device() drops a reference
-> that isn't the last (and thus the release callback is supposed to run
-> later), can it happen that module_put() drops the last reference and
-> thus the registered release callback points to potentially freed memory?
-> 
-> This concern is orthogonal to the fix in the patch under discussion, so
-> I'm applying it to pwm/fixes anyhow.
-> 
-> Best regards
-> Uwe
-> 
->> +	module_put(owner);
->>  }
+The auxiliary bus expects the name to outlive the device, as
+described in [1].
 
-Yeah the comment is accurate.
+Require a 'static lifetime for the name in both Registration::new()
+and Registration::new_with_lt().
 
-The release callback lives in the driver module. Normally it runs before
-the module is unloaded. With CONFIG_DEBUG_KOBJECT_RELEASE it can run
-after, and that crashes. I reproduced this with a minimal Rust PWM
-module, insmod + rmmod.
+[1] https://lore.kernel.org/r/20261013192935.2243291-2-sathyanarayanan.kuppuswamy@linux.intel.com
 
-I can send a patch for that when I get back to work around 6th January
+Fixes: 0d1803d25f8c ("rust: auxiliary: add auxiliary registration")
+Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+---
+ rust/kernel/auxiliary.rs | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-
-Best regards,
+diff --git a/rust/kernel/auxiliary.rs b/rust/kernel/auxiliary.rs
+index 901a06c55c30..deb269c45d2d 100644
+--- a/rust/kernel/auxiliary.rs
++++ b/rust/kernel/auxiliary.rs
+@@ -470,7 +470,7 @@ impl<'a, F: ForLt> Registration<'a, F>
+     /// If the registration data is `'static`, use the safe [`Registration::new()`] instead.
+     pub unsafe fn new_with_lt<E>(
+         parent: &'a device::Device<device::Bound>,
+-        name: &CStr,
++        name: &'static CStr,
+         id: u32,
+         modname: &CStr,
+         data: impl PinInit<F::Of<'a>, E>,
+@@ -496,6 +496,7 @@ pub unsafe fn new_with_lt<E>(
+         let adev = boxed.get();
+ 
+         // SAFETY: It's safe to set the fields of `struct auxiliary_device` on initialization.
++        // The name has a static lifetime, as required by the auxiliary bus.
+         unsafe {
+             (*adev).dev.parent = parent.as_raw();
+             (*adev).dev.release = Some(Device::release);
+@@ -549,7 +550,7 @@ pub unsafe fn new_with_lt<E>(
+     /// borrowed references.
+     pub fn new<E>(
+         parent: &'a device::Device<device::Bound>,
+-        name: &CStr,
++        name: &'static CStr,
+         id: u32,
+         modname: &CStr,
+         data: impl PinInit<F::Of<'a>, E>,
 -- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+2.47.3
+
