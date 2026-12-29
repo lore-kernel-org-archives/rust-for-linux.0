@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798554146;
-	b=uC39gnEZEHoUrE444z433ScLa2BBK2/JaLAF50195csdPzSV3T7q83v6eV1z0yr1DaWH
-	 8xRIfJt/Vf0q0LX9K1I1XuO5c0DrJDovz1xSVkohQJpGxDdghvxJpWaV+0ofSoK3xMaPc
-	 MLRjDVB66+NsenuqwpxVdHzaVZXZ6vGW9sCmd52oFcOiOnX1yYoxAVS4iC1xzah8+bZqi
-	 wK+9rLHARNj9ZQLeNtdbrXeOfNtdxf2NNNFWMSO8jhwoHnGk1vIEWpOIyc1ijc5OZkjTK
-	 giINZPhu3CRd9hdRkHuwa095qi9KPSzJBfTszRADRwFFhcQ+zUsgJ2x1fhlOs0s8iCA==
+	t=1798554152;
+	b=oPd12Ulr8kA436Ro+jmbu7ncYk2ab1ZsefTs/f33tdRgiA377vbUUwPHs3em1mZromi+
+	 OuuAzXl8OMcQ8hU4VEmnvJ2UyCswtmvTbB58Q8OOcQ1PF6DpTuNiGGaWsXbl0auzG5GF2
+	 b8BvXk+XlctZhsu7NZQTxGnxXOzXxSRUSlMiyskcT6MrLjhRo3IQPAO0w20FR7q6FzX6A
+	 u+pZIlTylJUG2j1UAqiCXs5KJ4JyDSRuqsGppsD9t4bnpsgMPA6uarql6d4H7X35Isj+P
+	 CQ7aQgi2lB+PzJ6eY5BA7jYSBbiIMzyU8PyfRKEHJK0AbgmYC8w90UQyfExFAduk/kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798554146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554152;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=aWEysYIz1aPiLcfnSsw8m/K9loKGPOcToHvh9RMT9OU=;
-	b=f1wkRrGP8av7LFIYNLF7xPsfIBkp6cGgGW2bliJtPb+OOvqL0CduUlxKH1riwP/wq7T7
-	 PmKMK4MwW/GZdqvFWQj9Gbh0Wv6MEmGnkrPzrdxxBeUKhgGrwqwwXKy3z3KO5mh6UdOOq
-	 hQAHebVhiTA86cKsdW+gw5blmcgD9XMhKAcskjXpqTgyu7dYZfqXjuDwzkZvjuYoC06J+
-	 MJ3xz/lOByQUaHxbK4SLDA+5Hvbm5TRIpmTxdRXNh3H8EQhpdVrmoB50eoDmtXcCTyEbL
-	 qPYxMN/GP5Sr0cPNtZuwh+K97RauYuGKuNzD2wQEsMih3UZANmRrvAPfKZ48xYy4kmA==
+	bh=mosXnIfBqAWz7aPLrRAhCrJy34njL3zZXfX+EaNcePc=;
+	b=Ue0FVVv04btKhFvpFcdFTTpO689kVJHAriyXk9k2TBGtxreWrVvnU3GSSrp9yMY4W6Lh
+	 t8/sw28kW7pCSgw03WYrmXGEhxwS0AGjtUaz+UmUAkVrEL4nALQTNaXazh5QKSogFQ7Ah
+	 yAOWoMG8i5zuZmSJXTxa9UE4TNgFti2E1vKzwgv0bjxhkXZhWLLiTqcBXlzLx+yRK1q5u
+	 9G3lK1attbdgusD5HRAEQFTT1TPB3nWCDPfL7wyTsZdU9w8TAT8viOacES6lFWofIQFAV
+	 6s5qCMxuyp9VBEbsLES9Ij5gtLpYLppfnobvKow4STfZGTjoXkE61kFgWQZ6SyLDfqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6AggXUp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eKqBGJTm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54EAA606A683;
-	Tue, 29 Dec 2026 14:22:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84A8606A31F;
+	Tue, 29 Dec 2026 14:22:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6AggXUp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAEA41F000DA;
-	Tue, 29 Dec 2026 14:22:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eKqBGJTm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7BB1F000DC;
+	Tue, 29 Dec 2026 14:22:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798554146;
-	bh=aWEysYIz1aPiLcfnSsw8m/K9loKGPOcToHvh9RMT9OU=;
+	s=k20260515; t=1798554152;
+	bh=mosXnIfBqAWz7aPLrRAhCrJy34njL3zZXfX+EaNcePc=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=f6AggXUpOFyERhkTPdztipWUq1RutKvPwcyGsr1bpjhYR3FiVtCW7v62fT44rxU55
-	 94NsC3ghbpTTIxQsDga0ifICo8WKkxEMAIjU2mOzHaLE0/mNlcJkEb74PuwzaI3DcK
-	 QpQvIYqYGHLpZzlJzEPXBKLAKhwSyuICWnLgbwdXzJ/lhwj/LW2gDVnGMds7WLA73z
-	 dlTsiWi02UmTwD1yT725d+zi0xJdmVaX3RhqfTAhfkwsAvfBHTA8j4KeZ0elkpgqek
-	 AaAyEebd+aH3HwCpsFUqsvQuGJGKDGJYnhulJSG0xYK0pbzxT0N+RrfBzxvPFm5EoW
-	 6DJzE/ev6IywA==
+	b=eKqBGJTmJ4Ia3o11EhkFx5DTpA6Q5LW6uUmmTsqaeI044sLp/AgcBV60J3bB2sIpA
+	 A75kto4Lepb0KSby/ICyJplH/d5HcoioaBeNrRneQayhchlvnz7yUu6ZB3VT9WIzsR
+	 l4lPrUX65fCguve047EgdoW9bPIayM/FNuVIi/lzpFNZ9EE650jKeGS6ts8mLJPRP1
+	 bJ/H/icOaAzjJjJpZE3qDlilyaexsCPZRLbIrahNdXgSV1cIFzzklrg5nonuoWsDmi
+	 SroGVTdmJTwBSvIkvMTxEaojdrshzq4OvP28hWDYqXNxTt46GG+u1WoXfR8TazH28L
+	 ED4pSR0PXk6yw==
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/3] rust: drm: gem: add mmap() to DriverObject
+Subject: Re: [PATCH 2/3] rust: drm: gem: shmem: add mmap_callback()
 From: Daniel Almeida <daniel.almeida@kernel.org>
 To: Deborah Brouwer <deborah.brouwer@collabora.com>
 Cc: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
@@ -68,30 +68,28 @@ Cc: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
  dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Ke Sun <sunke@kylinos.cn>, 
  Alvin Sun <alvin.sun@linux.dev>, Sami Tolvanen <samitolvanen@google.com>
-In-Reply-To: <20261223-b4-mmap_callback-v1-1-b20e6c9e5943@collabora.com>
+In-Reply-To: <20261223-b4-mmap_callback-v1-2-b20e6c9e5943@collabora.com>
 References: <20261223-b4-mmap_callback-v1-0-b20e6c9e5943@collabora.com>
- <20261223-b4-mmap_callback-v1-1-b20e6c9e5943@collabora.com>
+ <20261223-b4-mmap_callback-v1-2-b20e6c9e5943@collabora.com>
 Date: Tue, 29 Dec 2026 11:21:55 -0300
-Message-Id: <179855411591.399687.3202809901021684809.b4-review@b4>
+Message-Id: <179855411592.399687.14155929329104205705.b4-review@b4>
 X-Mailer: b4 0.15.2
 
-On Wed, 23 Dec 2026 17:28:48 -0700, Deborah Brouwer <deborah.brouwer@collabora.com> wrote:
-> diff --git a/rust/kernel/drm/gem/mod.rs b/rust/kernel/drm/gem/mod.rs
-> index 00e38e10e58d..fc28b7de73ae 100644
-> --- a/rust/kernel/drm/gem/mod.rs
-> +++ b/rust/kernel/drm/gem/mod.rs
-> @@ -114,6 +114,11 @@ fn open(_obj: &DriverAllocImpl<Self>, _file: &DriverFile<Self>) -> Result {
+On Wed, 23 Dec 2026 17:28:49 -0700, Deborah Brouwer <deborah.brouwer@collabora.com> wrote:
+> diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
+> index 4c3943d9af7f..b534ac37f8ed 100644
+> --- a/rust/kernel/drm/gem/shmem.rs
+> +++ b/rust/kernel/drm/gem/shmem.rs
+> @@ -160,6 +160,28 @@ pub fn dev(&self) -> &Device<T::Driver> {
+>          unsafe { Device::from_raw((*self.as_raw()).dev) }
+>      }
 >  
->      /// Close a handle to an existing object, associated with a File.
->      fn close(_obj: &DriverAllocImpl<Self>, _file: &DriverFile<Self>) {}
-> +
-> +    /// Called before a GEM object is mapped into userspace.
+> +    extern "C" fn mmap_callback(
+> +        obj: *mut bindings::drm_gem_object,
+> +        vma: *mut bindings::vm_area_struct,
+> +    ) -> core::ffi::c_int {
 
-Can you add this? 
-
--> If this returns an error, the `mmap` system call fails with that error.
-
-Or something along these lines.
+c_int is in the prelude. Please use it directly.
 
 -- 
 Best,
