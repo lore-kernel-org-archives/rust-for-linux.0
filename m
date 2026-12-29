@@ -1,105 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798531295;
-	b=dzpMr6fQPsbaZ7zISv1mDtkHVGjWjpduy4M0Y7bqgHVAMkEJXDDJLef73R2la7uJw4np
-	 qhZobTidccx/gB1VFnMh59HFgzyT+wBAXJYMbGCJOgn65m/GS8zpk2SEuncEci37OgdBV
-	 BmXgk4qnN2AvkKAPHInAL2UdOJBl8yV86va3nK/QIsFQBzVbwso+1O2UtS/kxDtXcm4SD
-	 N3BTo0ZQ+am9/QmVeaxuqfMo6IlM3XhdVOUhpBsZhTBzhcWBQw90lhfcE9BEU8tRjvLdz
-	 qRb2SQ3W7PB0UP9YpY3XiDMmuJK6VOIREz/S0ZWiEgYGC9Fi0fwwl8nSK4WMWqeD5jg==
+	t=1798532117;
+	b=PgZ61hmTzFmx26QcmsDeQ/9zeHK3chodS5kbNnPabDcpRc6q7s1oukuQyR/SQZZl4ABy
+	 3huhvCLRoJie8KzQYhs1eZkF/CkVLOsuTalpllda3dNjjaMjpminr1GE8zctKyvIeF2+B
+	 Zmddb8p9fzf78MAdtrurPdkebSbfFJi55j144vLg3EDgZVhe9IYKrdHQecuwthzbIG0W3
+	 C5ssrXvYdI97pHxJRgY2C5zIGc+mg1ZJC12UsVvJU1hljd/9G/u0lKqha6qRHtS1SP1/G
+	 6yeDJSzINSJYfcn5TOLItDz2UGpZO2vob6QDirW4eQjb/2goQbkXrOjg2irhFviMHbQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798531295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532117;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=Dc6Pz8GAYEUIp61BBTEjdwHqTFgFirVNXaWZjJ4ka54=;
-	b=01r7Tw1BCpecXH/aYmTniDyZ9AAzPSPUwk6NqYo9T+mBTQIBbT2gyGNuKdQ4STR9mu/5
-	 srHJ+2GRPBnUaf/GGqtGs4k81QA1YW+o/8jyPdhExgAjI4dEVmcg/WNyea/j3VbQl/+mS
-	 qezYKFRQzjEKlg5w/U0jf0nqH8LbEtKV5RCHIuvcuCGSUTb9ZyFBCe78gC25WafxtKWeK
-	 q2YZPq5D0Im0R7tD2PBgXS2ArTsvCrsLXI9UPE5Gq6+WPBrhNBx6g4Wv0IsIyvTo+Y41m
-	 cfsqwA3L0EjdixONXxWCEf2s1Rf+Y07p4bAZJh/ggBf7e1KWw9tbs8LMBbs+8XFbBkQ==
+	bh=jW9SI88pse3Gz2b8NC/IWPYljCkgvko/7bNs/9mUjzM=;
+	b=y4Bml9cE8ueqFMkJ48eZgohDHuC2BvHEMWU/E/M3UTdQAZTMAwHFBXN9jlN/4+OF0flj
+	 KEB0sV6XxdjGv3I5l+6xNmBmVWqiyhAWp+XeUeI3BRtAAnQQqdlmgXak99JT3aaCrvlSM
+	 SC2DqHxzS0uLH0M2kLXIYilem9RzqL58bITZiqGrrDNUFevNdBjczP36Y3ZWidoR70i39
+	 nfIkDdPqhaCOcdpgt1TExpiIw1tqV5wCewNY+HW+JRPCt9JApiEb6rTWn1mOmL95OgtQl
+	 sJ86PuplxEwcMjZCCkkfMQRpv4nWMq2RjAZpiocwCes+FLyN4OXsU9GAl1VjU6SiNEg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pB/kI0R3";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.50
-Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sxccwHxO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.46
+Received: from mail-vs1-f46.google.com (mail-vs1-f46.google.com [209.85.217.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E29D606A330
-	for <rust-for-linux@vger.kernel.org>; Tue, 29 Dec 2026 08:01:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E29D606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B3C606A330
+	for <rust-for-linux@vger.kernel.org>; Tue, 29 Dec 2026 08:15:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3B3C606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pB/kI0R3
-Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7db7f87b82aso1595030137.0
-        for <rust-for-linux@vger.kernel.org>; Tue, 29 Dec 2026 00:01:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798531294; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sxccwHxO
+Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-7d2d1b4a83aso1386282137.3
+        for <rust-for-linux@vger.kernel.org>; Tue, 29 Dec 2026 00:15:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798532115; cv=none;
         d=google.com; s=arc-20260327;
-        b=BpXSzlrbnApokBBMuY5UNwwe4MxhIhnJbvIMb/D3WuIjtNFkVs8NJIekHB8vrcU8Pw
-         QrCosB6hH9NlZWUTfgUSkkkQcNw8CPDXAgfUDDvay63dbFaYOwtldu1BY18RWFLA7/x0
-         1akl6CcPkbmyRQJ0toMgCA5dDKqlrzNPq4jNmxVU9K1K2AVft367W97O8AhNjUFnQKDZ
-         1e0tZHPSgn+MBLHE/pAlZaJ0iS+RnHkmivXYPlgpzRVVQV/JZElK45PPhc7NmZL9mP5Q
-         yn5vCVTJusIKKoCEdBj3SlDu/geCsD+K2eRkAKWLpZp2oIVmWu3wC32nv7ma3rCalwR4
-         CdtQ==
+        b=shAL5dS2jrnik9yKnEAZRKIwpZtDLSw0Eu5MQaRvFG/uRmk/nnbxYzijiUWdBzqhyq
+         JxqWLLILXuq3s7YHORz7BaeqN2t13V7K5lgK+MuKhWyMtk5xR/UWjxDc42Bo5efNtnsc
+         x9ilVZ57EeMf9VhEzJKDTCN5ctKHLF3tqRds0V2n0JOS9EM3rD5BW9b9pctnGw5ekPd0
+         h20BB+Kqya3cjvZ/OaTWd3mfgH47j0czoKztk9isKz6ysaRY5JzBrCnjjiQxa+xxYfVh
+         8P5nd3sz+Vll7Ng5KwNxchajgYW3doxCH+rySFshsa7tO29V1XS7YOM3gEwosoEEeFiq
+         gqyA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:references:in-reply-to
          :mime-version:dkim-signature;
-        bh=Dc6Pz8GAYEUIp61BBTEjdwHqTFgFirVNXaWZjJ4ka54=;
-        fh=l6bnzQv+bIfitEVGO4v51DRKVoS2lY+FL88GhnfIjJk=;
-        b=WU2q54Q8y/Nwm/vpmrddmKaTC/ngRQgwgglK0uaWd1kY/w3Z9185fZlB6ZlcCPaadu
-         zzwWu3/ypV1rXGGysc1poW7jRUYl62J+5Lz++CNFdCLA3u2r4iaDPvTxkQ4K27frxJm7
-         7EQrNQNCUOcR5BhEm8yG/sRmw7HgBKdpE7QHEZBDgL8TiMLNnT4LhkTUFd+n8Hh7UfuZ
-         +VmK+qspYEMjDuY4K4mNizPP37vpmpTgiECTCLPX0/JNhABEULoEUkU/CQFK2kVy8Lta
-         MczQhXWUG13omrRWSL6hM9j5/z2X+M8Rul2Q37YQZeK5x46nP+fetYO7p+x6gSzGURZO
-         NpYQ==;
+        bh=jW9SI88pse3Gz2b8NC/IWPYljCkgvko/7bNs/9mUjzM=;
+        fh=9jZo9vlijPtyBOh6ET9WQ2gGwnvru1Xk+PeIRDiv4Ec=;
+        b=m25OeiY8mVvnzCkdvYgA2hK52vv9hHsay0G74rQf+yqNkPa07FOiFYxTMcPEgvIqhZ
+         x0lsqHhf6TKoBhX9W2CJKe7C5l0OCX3kSRCDKTo6GZuuiILIc1EDiegAHItJlsmZ3STy
+         3+IncmuakZK2GparwOfSy54CCUKPsUqHLxezAqZh2oICZ9ItAzE8JsBMhlHXP6W1/dV1
+         masC01l6QECsC76axzEGyZGt0cApR1Z8jDl0he6mHUUUSlGAqUUgLqM2g/8xrhHuGusn
+         HMBCN6byMMejwX386f9lzmX0JdXhDzboDD378A9vxPbMbH5XIPQxOJf0L4LEPUH/Q7HT
+         t5DA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798531294; x=1799136094; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798532115; x=1799136915; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:references
          :in-reply-to:mime-version:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Dc6Pz8GAYEUIp61BBTEjdwHqTFgFirVNXaWZjJ4ka54=;
-        b=pB/kI0R3ks7KupS8xDbn04moV7OeVNrheSuY0XmCZ22plLxkpRhTJHVXEiLi3yVyxP
-         sdmmDHgoLQlcduYkxIXX4H/2qHyfuzhtlYaSzUx7D8PqkdPFZxu+4bw3DhLxfFrj/F5O
-         X+7ft+QaFVJMsh0vF6M1CpNOjNQMU5mYSJNwTcqDFLJK3x4AgsRjToo9a0x1hLpfYpAz
-         5/8DC//SeEKuMQwJ7i9BP2OeJ/P7TJzxdfjKOLYWcO3mJt2mD+5IOycoGfRk/V8H/bbX
-         7S+4yBrRvTHsqvvKIDUFCSYvTbKrxV2AXatjGxUCqUiWcF1caj2sk1gmE11mDgZTknty
-         K11A==
+        bh=jW9SI88pse3Gz2b8NC/IWPYljCkgvko/7bNs/9mUjzM=;
+        b=sxccwHxONP+FLykzuCURgjkLlxtdXh1T/nfdmri5AAKqYWLF3yvQD9JGVWkjf4PsEq
+         OcTH2L/hLc7qut0JvAQtHE/qtCpigd4xIEl7FTUYMr5iP1E32LD+z+LXnZ0YD3XgZBTs
+         Afcuo4aKTwaZeBvfBtQHGn8U0/3D2/AxmUOv/R6REyHeomDhEvRUsCfsDodGbuElqOJm
+         +wCAgefWxgWvSPNw9u1QW08S3nW/8SFuFypClLtsKqMbhQEqKyAuKucqU5sGDxZ7Ro80
+         80CSURJLlf8cTGCbNVS1ROnEI6uRwOJgfEJPq2A7ZB2Pk5jq4QdKtNjt14kIfUtTbXpf
+         B5tQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798531294; x=1799136094;
+        d=1e100.net; s=20260707; t=1798532115; x=1799136915;
         h=content-type:cc:to:subject:message-id:date:from:references
          :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=Dc6Pz8GAYEUIp61BBTEjdwHqTFgFirVNXaWZjJ4ka54=;
-        b=Jv0nCRrNB7wxey5jtr6XwuICAB8vdkiEEeddS5Ua+6qOqwZ2uvrNAR34FJ9OJfLr9p
-         zP331ydkbyq8u80iuKesep0s/vcsVBVCggzpl18+zTgTfp60Spso2hVDSwy8bLgzpi8Q
-         qClLAzL1TKeC08t6qrUuHbSPM5MjFQogOIULoeXrovnugiUfceaJ5lmxGkhfIov1340g
-         EqtN6zl9ea5TdpCmY0qx1YlKc8FF4f787NLYKMPDkvwQD1Id/ZMLbia1yosUvrDN7GH3
-         LBtD9GMgEEc6ykAO+pfnui1UEZHhB24JfXaZdS442MmoH0cdCQvTmSTkbBcyW+8LDJIB
-         U1Lw==
-X-Forwarded-Encrypted: i=1; AL+hErEJv1I6YyV1QWBcBj3A/ZGM9NIIp+cdk8LGspQwKGnyhYJTTBCF6qu4RKP78yq+3XE8xvEDfjvZz4WU+/XzUg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlBvThmKRNCln2ZCZaAA/d8iE4a9OyBZH5m+SDJfLNm6SNaa1z
-	YiKKa/G9nZ6PLXJhxBD5epQ3Qcy99SsxPcD/kNFxbJlbKUVUSm4E9RYum8E/biUAeR0pAFavJk1
-	6m4uqumJzBYOKf9MQLTabPeHX0HJfEkA=
-X-Gm-Gg: AZFdTZc6jlgFOtwZtjZ0rWPZveUUTK6YN3oK9BHbp/B9npsbbVoQ1oFzq+gmW2xgrLX
-	1lYiRVT/tHQhMpFyk5qos1nEKGvYtT6ttDxx7tmbD30UjSuXAOP3YEjmPcUbSVY8yxU/zmRmcHi
-	GkEMxiksEcZ5q1k1CKOQT+gGCDdeODXlgrgLmbHBT3dFszDg49vF53ZoYpUNpNL4O57TEo9s9Ym
-	jBSFAVF3zy/jSG9D3+yxqgLuALVmEDSHiYMfxUqH/eLkMvgMg1knv1D8Mkgi4xdBRU/iehSYTRb
-	5RT7IJvkAn+gzAdLkgOk/goB4eB0r6BnjQPBeGioY9QrMxddeA9r1EGj2zK5WMqxU3jcxPdGLDM
-	DAPHuyyRW/28Z3OaeoyeiE4ZiQJpEomsh+7Q9n20va0uhExDWY+bJPxhoCqLZXRV1IsJCoCOifE
-	njpFX8bqPt0qURudz8SX7GsHT6ZnjGOqanXTmvjIsBv9PAEYuOOrxnl6fo47usy0UsAv6FR5sak
-	wugaSS+fEvpoKUI1FSokwUmYg==
-X-Received: by 2002:a05:6102:5112:b0:7be:37d8:1567 with SMTP id
- ada2fe7eead31-7ddbffe557bmr5624591137.10.1798531294144; Tue, 29 Dec 2026
- 00:01:34 -0800 (PST)
+        bh=jW9SI88pse3Gz2b8NC/IWPYljCkgvko/7bNs/9mUjzM=;
+        b=1ZCT+TM67V8C7z882fTwMRayfYxfi/c1glE9m/fSzyjFJleoJ+vszAraFmKO+p4BDT
+         Vh/v7akm+C4qw3+KTygDiSiy53UwvwRa/sZm5hKOIlooS/aO0HegedGisxd89DhNT0HN
+         35G7mn80FssNORhQuf9N8tvMdiy10e9MdQH+e86qgVn+4Bq8f2u3HyUWsqm3jUYn1jDm
+         rqPDV3syn9Dc4JyDBKqAsjAFzVgrDi0Jp8u8Q13tgRFigtqLIf8/vi+F9HxK/h+e/flQ
+         E16blrdfk2VZQ/EuqsolSoFj8ZW3fHfnr/BSK0sc+CMch/v0ZG36EhFs5lLkcwl2B55J
+         jU2A==
+X-Forwarded-Encrypted: i=1; AL+hErHy8HmUGDz8POt286JAX+9BJIRKHIjKLNhLLD32dAYF2GH84J5ZWXApUEna+5D0d9hN3dcHwaQQOsEAFZ17YQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEuHAhkfA9PTGFwX8QZs0pshikZu5cuKFP0y2dx205jtAN92bwL
+	QeUrKIon3kQiRMRra/lNCE7n0lPFWXk1LgsfTH+UEGNR1bDwA72RdB6jeyKJroU+ALAFT+IMeLo
+	eZTVoZjaN2QtFPW+3hw1TdxLiIdjw3yI=
+X-Gm-Gg: AZFdTZc8CySFS/fetvxXhI9MBzuoP29WkiiN76ZHISgmvA2qKhFRkVlz0WlCeWi4Qln
+	QnFc3KclyXeILaTyXwWn+KhkFH2tz6x/FNLBe+hYS5ZyUZ4DaDvQwSyzUWn3Gx6Vb/SpGny/sHq
+	wIdc/HFDU2vCP9lyAR6nrpnd6U2QcSjveAzuzziy+97NrbZRg2YYQRDuLzDK+KVQDdQ6hI/CvP5
+	Jc8PkkdY3q0+i+AApsHdl6C4zXQIO+qh1NAAJyQV7rGNz5c/wtQuJrUfPhGUXbIhhCqtgQA2e/t
+	iLUajVvY7RHSBR164Fh7LHs4A9eX84j1uzyjB33YsYF1AHZ+49Q10AcS5suIPFWMWk3DQbpIeip
+	slsvmbQOmrHve4uHUV56E1KsDSJR+xj0SIZvnMaifssh+TkLO8vhib/9aq4OtVfHk8jup6xMijU
+	E2siel33PgpXTOInzxIiRWmdgmSstDV8gE4JqgYzZP7U3yvOeH9xiOewNsqQaf5AvxuQ2YYz6P/
+	dky7Biipy4AMl4ien62NqFn8A==
+X-Received: by 2002:a05:6102:148a:b0:7cc:118e:7bfe with SMTP id
+ ada2fe7eead31-7ddc0010f49mr5698979137.19.1798532115558; Tue, 29 Dec 2026
+ 00:15:15 -0800 (PST)
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 29 Dec 2026 00:01:32 -0800
+ Tue, 29 Dec 2026 08:15:13 +0000
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 29 Dec 2026 08:01:30 +0000
+ Tue, 29 Dec 2026 00:15:00 -0800
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -110,51 +110,24 @@ List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Tue, 29 Dec 2026 00:01:14 -0800
-In-Reply-To: <f87d7267-8bcd-409f-aba2-53ecbb8355df@suse.com>
-References: <20261123-rust-helper-namespace-v3-1-b83e2923324b@gmail.com> <f87d7267-8bcd-409f-aba2-53ecbb8355df@suse.com>
+ Tue, 29 Dec 2026 00:14:59 -0800
+In-Reply-To: <fc56cee6-63ab-498b-a586-5188bc856419@oss.qualcomm.com>
+References: <20261221-perf-rcpufreq-static-supply-v2-1-7af1cc2ae89c@gmail.com> <fc56cee6-63ab-498b-a586-5188bc856419@oss.qualcomm.com>
 From: Peder Bergan <peder.bergan@gmail.com>
-Date: Tue, 29 Dec 2026 00:01:32 -0800
-X-Gm-Features: Aa3M54rZj2w7EjiViWnWnUYrTbrgPzzbcIPwe2doaSOuyObPzQJ7qyPcvQFHTtY
-Message-ID: <CAKHwh-HAbyM9TFbYS+nVp-Hj_8DrvTu1eac2S8h0WmMKjLhmbw@mail.gmail.com>
-Subject: Re: [PATCH v3] rust: put C helper exports in a dedicated namespace
-To: Petr Pavlu <petr.pavlu@suse.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>, 
-	Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, 
-	rust-for-linux@vger.kernel.org, linux-kbuild@vger.kernel.org, 
-	linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Wedson Almeida Filho <wedsonaf@gmail.com>, Giuliano Procida <gprocida@google.com>
+Date: Tue, 29 Dec 2026 08:15:13 +0000
+X-Gm-Features: Aa3M54pdO_rRuCAWZi_vrGm_5OsHUVGzWO3iuK_8hTmSdrFLxrtSHS08qNEraZk
+Message-ID: <CAKHwh-GXNe3Az7OX-240VSw8Rk7nn7tfUCTK72nTL8cjpyhiLw@mail.gmail.com>
+Subject: Re: [PATCH v2] cpufreq: rcpufreq_dt: Propagate supply allocation failures
+To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, linux-pm@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Petr,
+On Wed, Dec 23, 2026 at 10:25:03PM +0800, Zhongqiu Han wrote:
+> Nit: maybe it would be better to split it into two lines.
 
-On Tue, Dec 22, 2026 at 11:13:58AM +0100, Petr Pavlu wrote:
-> Is that of practical concern? If so, should the logic also somehow
-> distinguish C and Rust objects in mixed-source modules?
+Thanks for the review, Zhongqiu. If a v3 is needed for other reasons,
+I'll put the CString conversion on its own line.
 
-I couldn't find any in-tree C modules calling these helpers. In my
-v3 test, modpost rejected a C-only module for missing the RUST_HELPERS
-import. Linking in two Rust functions that just returned zero was
-enough to get the automatic import. Both helper calls still came from C.
-
-I don't think it's worth tracking individual callers. Matching on the
-namespace alone would also lose the diagnostic for C-only modules.
-
-For v4 I'd drop the marker and the modpost changes, and use v2's
-imports on top of Giuliano's assembly conversion. With out-of-line
-helpers, module! would supply the import for loadable Rust modules.
-The only manual import I needed was in kasan_test, where the C file
-provides the module metadata.
-
-Miguel, Petr, would that work for you?
-
-Thanks,
+Cheers,
 Peder
