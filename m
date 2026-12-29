@@ -1,55 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798580421;
-	b=uXbs4lZK1hLMVbCmdHa5kpTsvK28XAbcBSkqc/f3hEquDgiHChfhR1Fy0MHlird+p0vr
-	 6MKQD6SUSJOlSPG3raWQmPA370vJz4AlkuykR1Ti/TXaPy4GtKb+O+wc4vWGeQ9Xxiuhp
-	 jLn0CBW25QNBvsA9UXYzQK5d3kj6KfaPS+LrrmkvokGblqKMEuBmB1zxiQ0BHzABkyIH8
-	 nCRhKuDJc45SDzYekSFnEUUdkkM0AGT3s8cYIg8oBhTupQ71kKL//lPnegdJFueumzxRt
-	 evGoK1fmLDnY4Hk2yXVUV+hfD/STZJDEEkiyUCOZs1gxCW/16jRM2lxgtuLAo0d4dug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798580421;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=+2Q3fbfLQXn6c4fkanqQVh0Ln5/Cm8kzECWSVaEgrVw=;
-	b=iu2/hoiYPHJ7fMM6mN/MrzU997blDFdBkNdn0EGHGyYsqjw6RZmB13ogGfy1+elcnUdw
-	 CZQsuly+sPdcJib+ZRp7Rw08DSerp1fLPRtX3EKlw7yrM3En64srQ2qlZmNbSqo0+8FDU
-	 2lm4i3Bc8COXgp5kcVlUqE5DWG9vZqusQ4SNRyo8xi+Tc4O3NSUhWJbJBqO/stdHzStdE
-	 i+U0tDHuPl5KXSDzPLf8Pp9muldkzFKDQfFIGK466lR4L4JAlO1rt5gj5xTV8bnVWaI5c
-	 wjwnEqSb2ZPztb/i4s51z/iyozYeVzphpZpSl8UIoVboUyDtwrrMikAbGJOH7gTZ60Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZKWjXBth;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798581372;
+	b=O7yUz21Tuw180TLpqsjLRmLkQLaXYXWghqePY5C3WNiQLEUj4HkNKrQv5fcwaC1Ihe3N
+	 IgvWointdKeNQehVuqGrOMSZA9Cs9YFdS2+yZEkppjpvaXdRCc/snDpL5V/sacXKh3OWf
+	 6TsIi87Crrq0fqDDG/aoHmYQAtBQJETIYSSv1rOlsM9/d0bChd2Je6QyGe5mkeevIQ/1Y
+	 tej4TK+/2CRkItC2CL9cInci4RBTei6HUz6oYPStGggFsowU/SjSi9ROZmoHYOaD6WpjY
+	 lOk976MvSF2xTo0SzeYNxrh4srQ3HhEsJKje+nJeQBUdPFMAOFzLqcu73A8mHYv0yGw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798581372;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9VS4e8Gd4JDkyzV+GRpIGdTvRWZj9l4GhgtVIuqGse0=;
+	b=UmIqKmCtIx4TsY41aJP+O1XfOTbm5FtIkjcP77XJaKHF9kFXFdJ0Aubc1pKkH4eipkej
+	 RoXhLI2MC882hZ7m+lG5+CAlvIWgGViixb7H8nm81PDechf4vlw6Da+pf8YgLAVjr2etx
+	 +3pjBa5usJLJXppGX3XDccWCdR/mw8YivbXexYukCRS8ia8hdP5quYWpykoUOWeU+Pju3
+	 P/1OcoT3VIv8MCG08hO2muW7uewVDKNuMo+XyhEo75VN4W43Py63UVAggle49RmtVaQ1e
+	 RGySt0xLqFwRpw5Tg2bJJ0/MET/PydBTPji/d6l7XoficcO0h79gz8E/v3dCCSkkTMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/lZ6lYn";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55666606A684;
-	Tue, 29 Dec 2026 21:40:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55666606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C93606A31F;
+	Tue, 29 Dec 2026 21:56:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZKWjXBth
-ARC-Seal: i=1; a=rsa-sha256; t=1798580379; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=oK7DjKCj2B56EOKRd0U0tj5OPadRv4bIwT0LLpllWxkkNOheLUW8wl2XgKhXvGC7JtMr/AtMfEt6umrQ1FrMQqJLo09I5Rx4Mo/jKhVxXMQZr8HOBsksyFAzCwou3i7bJtUF/gEQRO+EsI5Erx/oqyh8t4l8EZNF2rtQ0hKHX1s=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798580379; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=+2Q3fbfLQXn6c4fkanqQVh0Ln5/Cm8kzECWSVaEgrVw=; 
-	b=ZvCMafCzluyserQ5muI+/NLyiw77QvPyhfnKO/PxsJEbxwWgdsPwp5iLWjJEoz/mC8ylLtTHmCLvtygjXMqbxyGbDZcQiT3U+BiA1OnNwkKPyXC5AK+d/MdPKS6w+iQbeFCW/imQ6IICunC7RRkCYEDVun8ZKno7B5Rsi+PoZ0c=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
-	dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=ZKWjXBthOXBv8NVDFBpNDJjcAin+56V0V0BWK7ZZ5hRKHv3+16K5B8tyAdkoIXl/Ci5N5PG3FQKjuYCckA2NkTCIsdQpjCmmGRT390i4Q/iX1I2U808v6SW+enFtgges4BymEUmmtWp1ITILyWeMTIdrqhv/bc0uxmwgEsUOSAA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=+2Q3fbfLQXn6c4fkanqQVh0Ln5/Cm8kzECWSVaEgrVw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798580376370478.5593957852509;
-	Tue, 29 Dec 2026 13:39:36 -0800 (PST)
-From: Deborah Brouwer <deborah.brouwer@collabora.com>
-Date: Tue, 29 Dec 2026 14:39:27 -0700
-Subject: [PATCH v2 1/3] rust: drm: gem: add mmap() to DriverObject
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/lZ6lYn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D2741F000DA;
+	Tue, 29 Dec 2026 21:56:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798581372;
+	bh=9VS4e8Gd4JDkyzV+GRpIGdTvRWZj9l4GhgtVIuqGse0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=X/lZ6lYnKqUwtSv80DJKCma+uM8+5n4cNhggazkPv0Sh07sr6zhxNdhxWOk8OlOxa
+	 x0Z8X990/36Y5GOkXb4/TbwwFWn0S3wfO0f52kgA/rOUru8rkcewCthRN/UFyEZ5He
+	 dMfdzzSmtKHj5fVpiCoXcW8YUyv0aq86eUSCnq9DGFZ2x1/YIl1LBDiupXEgEx1cdX
+	 QNUexXu9XHjIGUApjEl6CYKNNpTGF3xuOk7QV9EBCfDANF9Qqyi+IYZ6OmZEcDA8qr
+	 1pe23auxIkSZneRBEnwdWhgIYUdW50LalTK+qcqNdLWs9pUNaEwftzQgkaIW40+8cH
+	 JA/zfwX9qAFBg==
+Date: Tue, 29 Dec 2026 15:56:11 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Maurice Hieronymus <mhi@mailbox.org>
+Cc: Danilo Krummrich <dakr@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Lyude Paul <lyude.paul@maintainer.cc>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Lucas Costa <2000.costalucas@gmail.com>, linux-pci@vger.kernel.org,
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
+	nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v6 4/7] PCI: Add QEMU vendor ID
+Message-ID: <20261229215611.GA394772@bhelgaas>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -59,68 +71,43 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-b4-mmap_callback-v2-1-cd95df2112e7@collabora.com>
-References: <20261229-b4-mmap_callback-v2-0-cd95df2112e7@collabora.com>
-In-Reply-To: <20261229-b4-mmap_callback-v2-0-cd95df2112e7@collabora.com>
-To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ke Sun <sunke@kylinos.cn>, 
- Alvin Sun <alvin.sun@linux.dev>, Sami Tolvanen <samitolvanen@google.com>, 
- Deborah Brouwer <deborah.brouwer@collabora.com>, 
- Daniel Almeida <daniel.almeida@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1142;
- i=deborah.brouwer@collabora.com; h=from:subject:message-id;
- bh=GQZuAeZDRM181Zae/HKfVWclCajrirUcl9NoLhue9BE=;
- b=owGbwMvMwCVWuULzOU9c7WvG02pJDNkmGlNVVVREneUcjsql+b9scDMLvpjfXnH85OL3327fd
- pLX95LtKGVhEONikBVTZDlrb9QjXvXeSHf+/2aYOaxMIEMYuDgFYCLTlzH8r5775eTZGwtb0vbe
- fFFWN9nY6XH/x+SZLg+4W+e1lDjX3mFk2LmyJEqcVU+0Y+XGz8ca/q9smzvn2SsGvuqTs85K8S4
- u4AUA
-X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
- fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228-b4-rust-pci-edu-driver-v6-4-b865661fb8b2@mailbox.org>
 
-Currently Rust DRM drivers have no GEM object mmap() hook.
+On Mon, Dec 28, 2026 at 11:44:02PM +0100, Maurice Hieronymus wrote:
+> QEMU's emulated PCI devices that predate its Red Hat vendor IDs (stdvga,
+> bochs-display, edu) use vendor ID 0x1234. It is not registered with
+> PCI-SIG, but it is a de-facto QEMU ID matched by more than one driver:
+> `drivers/gpu/drm/tiny/bochs.c` open-codes it, and the Rust EDU sample
+> needs it too.
+> 
+> Add `PCI_VENDOR_ID_QEMU` so these drivers can share the definition.
+> 
+> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> Suggested-by: John Hubbard <jhubbard@nvidia.com>
+> Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 
-Provide an associated function mmap() with a default implementation in the
-DriverObject trait to allow drivers to create an mmap() hook.
+Acked-by: Bjorn Helgaas <bhelgaas@google.com>
 
-Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
-Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
----
- rust/kernel/drm/gem/mod.rs | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/rust/kernel/drm/gem/mod.rs b/rust/kernel/drm/gem/mod.rs
-index 00e38e10e58d..9c799482c4bf 100644
---- a/rust/kernel/drm/gem/mod.rs
-+++ b/rust/kernel/drm/gem/mod.rs
-@@ -114,6 +114,13 @@ fn open(_obj: &DriverAllocImpl<Self>, _file: &DriverFile<Self>) -> Result {
- 
-     /// Close a handle to an existing object, associated with a File.
-     fn close(_obj: &DriverAllocImpl<Self>, _file: &DriverFile<Self>) {}
-+
-+    /// Called before a GEM object is mapped into userspace.
-+    ///
-+    /// If this returns an error, the `mmap` system call fails with that error.
-+    fn mmap(_obj: &DriverAllocImpl<Self>) -> Result {
-+        Ok(())
-+    }
- }
- 
- /// Trait that represents a GEM object subtype
-
--- 
-2.98.0
-
+> ---
+>  include/linux/pci_ids.h | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
+> index 0d02251843e3..6e9498a85dac 100644
+> --- a/include/linux/pci_ids.h
+> +++ b/include/linux/pci_ids.h
+> @@ -1755,6 +1755,8 @@
+>  #define PCI_DEVICE_ID_3DFX_VOODOO3	0x0005
+>  #define PCI_DEVICE_ID_3DFX_VOODOO5	0x0009
+>  
+> +#define PCI_VENDOR_ID_QEMU		0x1234
+> +
+>  #define PCI_VENDOR_ID_AVM		0x1244
+>  #define PCI_DEVICE_ID_AVM_B1		0x0700
+>  #define PCI_DEVICE_ID_AVM_C4		0x0800
+> 
+> -- 
+> 2.56.1
+> 
