@@ -1,103 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798578331;
-	b=RBKzKv9GiBbFlILxktYKdHJtGkoXCX6k9w62WAUgA/OdPSmOA8XJj++HOak9Y5i7SBLX
-	 o5M08qILCOifEpVmTCL+4CSCy6uy9/dWoh8quaka/xyL3KjZwT/ovGArD429Gz/n8RayV
-	 0OvZlmlh3imBuJsPAP+WPBcUxRadVzx4TQ9QHT8CmAgpjIVPEyzt/CW5/6gMKlQjjUTrn
-	 AdkVfovpVhOF9pegqAwMp5Owl+Qa0C5HP5pby6LduV+/c/drjYIuCKgnwrra7UjpL60/r
-	 cYsTixH7kmnfFRvcVjasz0rXfbO3+GnBFQD46uzlFcUMl8CV93KHE/IPaoxjdjv3qww==
+	t=1798580417;
+	b=UQIO37q++gT0vl4bA4SF7Tgj37H6cZOQMLW1jQEOhP0IBVb/QKsHe2aOiAUYMtBtqwsG
+	 qTucC3OeIsokZDr5DYJl+l8vd+3aiZSeNt2HSJ2xefBHd7Gj7nxPCy7ilDH4ZVYB9T+zi
+	 BHTfH878iKTziwRUP4MD0ZetbtIa8OX8ZJvyQUAA6bn3O63MSahsOG13VhwRDUfjLAUBD
+	 jOkQ2XJkauzW7AK7xfS3ove9wUNVmTPWNYIv3wLdrKEXBUwCF2wno1KGd3ziy2mH9OnUW
+	 EuvYOHHXhL6OQqtaWIAQjD7lX9J8w1xg85itkjut+WhB83qzoVb2shFZbz9G/dSzcKQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798578331;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yzHlcXp8qcBgUQHrY6g/W0Ym0V61yppzJcQYNy6DdHs=;
-	b=ShsF7y+zYzkKDbRtxt+L21SSIskn3wN8WlUdJOxwIYVIlWrObL1jV/psPfeqlsN1ehdV
-	 iKhrABjxf1cYPoR0VYlKDiSzGMhGtPFjp7ZBuw9abw/ojqRl9okx5O6ASp4xAgIkXciEX
-	 KRSWowjAINRLRNcv1YJxTPRWPFDFZaQ+wnLYcvTFxSVsumf8/abPu4jEdQPxZjhQGDhIk
-	 VvcYCRsoyTq8zRK9iEcU4L1F3uMaSGQJ1kjrDWDmdsQe+dBWUWWM36JOZn3JQYNP4P90A
-	 w+X92BB1F5XRYkYofc4Y4hHKPW5Oh/d+k+SKm9X0N0hoZ3t9T1s2/q0tBqTyjpI+eLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798580417;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=BJqlHC56atFaFFx5Xn+Act3yK8e78tOS7k4EAfHoiUk=;
+	b=QRHowIC362O2/NXTP1noMr6MUoupw5gBIyjMuhU7Q8WrPVnxBNzexSgUmdqzphbeZIq4
+	 jCIIEMDIUyxt38dzQ+Isb7gYx6UBibNXM6V1pW+y5BXNE1XXJtO+p5gfrFgbCHH3lsHyI
+	 zDt6kQtJI2dVyPTqyC9F6chl805llkCb+bVH5uXBsHuJOcbQsAPGw/bz98Xv0E/OsOyFV
+	 S4zMR89RbiZYrVVYEYpXejbIp7We+sFeDQsnBX7X88TVs+E18JRopJV2IlTI6+M4B/4Rx
+	 z+NM5zBnQrTRgXvP/80LCFIYtDyPKwLtjACnpBKJGCHDsLRke9tTnGG0LhpZf5B8jmQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vGQVcDsP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=EEBdeREE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81771606A31F
-	for <rust-for-linux@vger.kernel.org>; Tue, 29 Dec 2026 21:05:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81771606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AAF606A31F;
+	Tue, 29 Dec 2026 21:40:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22AAF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vGQVcDsP
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3c432e55a40so5389101fa.3
-        for <rust-for-linux@vger.kernel.org>; Tue, 29 Dec 2026 13:05:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798578330; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oFB0WYfqBd5N8NnGm6Vynb+SfJqPfrkTFVKGssWW+RC8DsXhLjRlTPJVJzgeqQ+7JO
-         z2nz3W2l7iExOkQOJrftv6L89LD7lgOVgid3eohfEyoP4SIpWVpMVNkrlAUQbXVoJTAX
-         khOLaFsAC7C53YNMms5JbVe9iWJIHReD1FglB+L6/RssT9e9g9Tb1fbDJ+CNpnKnNvr9
-         IFzBDW9cI3O8C/cXi06JGSr3qQTR/lJvSGEKQSPeAEYJZ1Mh7lYwcZLjcYYbs1YcTp5/
-         lsCThGY+72dxJ+3UXUsMKxef2BjXjtU8oxSnU/iWiIAVf6nBzET+7S+P/v7ZlpOKa4rR
-         Mi9w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=yzHlcXp8qcBgUQHrY6g/W0Ym0V61yppzJcQYNy6DdHs=;
-        fh=p6Kx1guHKTrwfppexPWU9r7xg5B9vjexijryhQOmgkI=;
-        b=P3i6g8jvJJuWtIIxPzmtF/VbMT6s3BDAEoEm4X19OyeEMeEYpMn1D+8O0BccUv4tXa
-         TTM4OKBI+b5J/Hd2w7Vk01YbX1UC5LAyByPO1Dvc3WNmegX2ORKXTZh7qw0J2Js3gmAd
-         GnnaN5kfp7iB3QK14sAewxlqbcq6lJHFTNArZnyc6GJQQB2iM8Hlj5vbm1FWUbN3+tMr
-         eBQx8P0ZAsehtEYoLdMewoiPVawmrbNdDPq+Aoc2VFL0WN6qZoeUANLcSFX50EYlHB/v
-         0SIdR0TMSl2/negGE834I50ts33Wn9HGUKJAVmeyj3LnD+2V7LqtrUNFy3bbRIkF2NnU
-         F52A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798578330; x=1799183130; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yzHlcXp8qcBgUQHrY6g/W0Ym0V61yppzJcQYNy6DdHs=;
-        b=vGQVcDsPWEXPIaFgZmlHRUmxzq73GuteI/0qGVvReV58FnmC0IiOj9pr3zPrUJHfY7
-         amdAhZGPOu0ANCiPFcdJxeac6ci0P63WrERe/gUtEGlZ+3hV6DTGJ5WoFuiKg9LWBshq
-         pgTj7FXSDzcrUd1lOURu/Fns+k/ZguW8plBZkWi0ovxDXi7qmisnSgdom1gaAkGdqxZF
-         8V2kYnRsV3Fv4TEqRNB3QJDvDSXUBhopyNmwlVbDANtkwFEXRujuSdfA3SLyNc8nSOHt
-         y4zaTjqpJYtGfqsGfAFyb1x9jCcDLd/7ZwwzHqUHSrF4GMJJOZ9bgH7EmcgK/UyT02Rn
-         8/cQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798578330; x=1799183130;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yzHlcXp8qcBgUQHrY6g/W0Ym0V61yppzJcQYNy6DdHs=;
-        b=pZzsBOTlKNimupJ7pvci1gpDEFg1h+KiRnkTDE53KzHbBIzfGxeqURINAL+vCaKgIO
-         nKMz0UXbOV/38FN/21Gk+W+NLxkMQnyZGpnZd/4n5KjlW94Xpiupru6gGwGr+YufZf6G
-         ayPYbwcXgpVpUwAF9f5SHlO59G8CJebVbFcHL4PVwBIDykKcGTkVHmC00NAwPZzLYVf+
-         9ozh/hE0nSh9evhAt//puxewU2RspkH4cRG9cOSiIxhVLPNStcPT9NktP9atnQOVHeD1
-         +apr9PgXn7mVsGDi/PuRnSMAoUBdDo6B0XATWu5Mx2gwWxYh+XYQXuOuhQ0YE5Hu5CNP
-         S3hA==
-X-Forwarded-Encrypted: i=1; AL+hErFljO1krs1Av2QkFyCsSl+CwEVcTj+LYuu60HPNATETeCZz/2Lt8akdJi2p9htDA4tG6lxPgE+w8RCEs+b42w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHW15Pbybv3RNAmIhq/ph41WxS/re4pjl+68oQvQ5I5ckLG/DsY
-	s5LQmr+2MPz7RSCLwOfuwmtvA59urGICxa8YReTz31MX9lTFjsa/U6+2FQXCNMRp31qPAQGM7+l
-	Ec/5i/l7GzBJzsoMd5PcI+MsP87Duemo=
-X-Gm-Gg: AZFdTZcHwEkUzKQFEQVFK+DK+0sj/Tjot89wKBivtCdc1DFzf4Yc2rEkECO8bY4p29l
-	iv+AL2D+1Q1ONZbASxURBnYDIo6fDXkkXpdKPHDQyC1bk1oFX7TqYSESPNxqpIuuVY7rkuOfVcU
-	PxVpG99kht9CwFiioItvkAsB9SY8shfHcQrh0tAHil5W0J+ShJMSKis1qh31dcPmw21s8R5gUgV
-	DkTRP6OJco8cXDbzfGL0UdRQxhEQXWTYdLtq2HFQuCtFx4KMWSIRH3594D9tsOQmnhSFquf1cOF
-	iFqacbK+VqTev0mXcOOF8C2opt0yg0VVql2e/8NLW2HKb7i4tbnuue05QHvNBW493peI8YTkzsg
-	ek5yFlqib4/3vSpUh3O6eC23y3/sHzY/kIJw/thmGR5sBw5KDo6OQ0GPEtTeYsHPVl+v8t3JEc3
-	47VAs6U57Xkt0AqlhJeewngSkh4C10VQJ7Ol9df7U3z8wFWC/DMrrIRedSlVCiL4Bh4X14biDKT
-	aiPtQRoOs/u5fSdDtCBjDH1HM8GuQoy3R13GUv/bhLeiPeMbJIp+WiXEK+kFVy70KsWCxxTZcRb
-	m88CxDC2SpWglwEv
-X-Received: by 2002:ac2:4ac1:0:b0:5c5:3fc7:56e6 with SMTP id
- 2adb3069b0e04-5c5a3aec846mr4052911e87.1.1798578329395; Tue, 29 Dec 2026
- 13:05:29 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=EEBdeREE
+ARC-Seal: i=1; a=rsa-sha256; t=1798580377; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=E19N4f63Z+jiYKI9fU5CQ2i1RCPWr9UpRq4d+TxuSLYdL5W7uWF5DTG2Mna4s4Vagb+D5kas5lLM5yzxGJGw5uJ7hIeCP6R/vqgS4MvW/AgcvBwYh4Oo4O55HEV8rPwDQ5+iQ3ZQyu+KsUOH4Bp82eiGBYBha21UERj1ffph4kw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798580377; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=BJqlHC56atFaFFx5Xn+Act3yK8e78tOS7k4EAfHoiUk=; 
+	b=Us5KkjDef1l2Kgc4sy8v3wuRVKDpD3FmFLCTk60CydHtJZjbXFIaK/oOQfMtv2nP2u/W3wRMhb6T8ROGU9xGJiHHpJocquNcOiopOPn16x8BTs6iG5PdJeGEFhtdCRpv6xAL9Le8TKRu67hKbIwNLvxaSHucmoU6sUmH3tHzKOo=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
+	dmarc=pass header.from=<deborah.brouwer@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=EEBdeREExIN/tUPwQc0IZYNLQvYTCHouXFVY9VY5KkYXv9NZ8vv51vOoBqJOBUL+1teJqXvCxZ2gBrbicobYZuE72Pc5cm8roCler6qAxWB5Hj++1w6jsfU1pTpMT6McFzWnMW1Sf0uNw1Oc3ldopznIpr5YlNO/fpYdpPz97z4=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=BJqlHC56atFaFFx5Xn+Act3yK8e78tOS7k4EAfHoiUk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798580374929991.3798411089655;
+	Tue, 29 Dec 2026 13:39:34 -0800 (PST)
+From: Deborah Brouwer <deborah.brouwer@collabora.com>
+Subject: [PATCH v2 0/3] rust: drm: gem: add mmap() hook
+Date: Tue, 29 Dec 2026 14:39:26 -0700
+Message-Id: <20261229-b4-mmap_callback-v2-0-cd95df2112e7@collabora.com>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -107,46 +60,72 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261229145825.327418-1-yusufsalihmamur@gmail.com>
-In-Reply-To: <20261229145825.327418-1-yusufsalihmamur@gmail.com>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Tue, 29 Dec 2026 22:05:18 +0100
-X-Gm-Features: Aa3M54q56ar1t7eCqXtqwpWnZdTrvPJSOTqrkBnA3CdTg0T_616D_PxyMxiZ_fY
-Message-ID: <CANiq72m0oSpDFdiLeA1WMF+WeSaQWVwg3i0QiQRFPLMy1UWAfQ@mail.gmail.com>
-Subject: Re: [PATCH] rust: mem: move `Alignment` from `ptr`
-To: Yusuf Salih Mamur <yusufsalihmamur@gmail.com>
-Cc: ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
-	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, 
-	aliceryhl@google.com, tmgross@umich.edu, dakr@kernel.org, 
-	daniel.almeida@collabora.com, tamird@kernel.org, acourbot@nvidia.com, 
-	work@onurozkan.dev, rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0JmbQ0dkIgr72GImQ6DNBZKWkM0p
+ He3cgCX7yX//Q2iBCsRLsUGQVYbrZ8z4KEAHml+iLJ9ZsASG41YKVOraaLlzuScIX4qHog19u3
+ ZiIY8W4IM9r0nb13m0caXD5/9YdU/+ye2alUqg6U03Mqprasre+fI+EBH9hN0KaUvXfQR97QAA
+ AA=
+X-Change-ID: 20261223-b4-mmap_callback-cfac12d98be1
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Ke Sun <sunke@kylinos.cn>, 
+ Alvin Sun <alvin.sun@linux.dev>, Sami Tolvanen <samitolvanen@google.com>, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>, 
+ Daniel Almeida <daniel.almeida@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1298;
+ i=deborah.brouwer@collabora.com; h=from:subject:message-id;
+ bh=D54EfiEHl2wKuXkWj1Vt8/WXo0Eqgte5CEe4jru0s3g=;
+ b=owGbwMvMwCVWuULzOU9c7WvG02pJDNkmGlNll/f2ppxQfiXkvve0WUZ+1P7FLV94/mtW7Nx0m
+ cvsSE95RykLgxgXg6yYIstZe6Me8ar3Rrrz/zfDzGFlAhnCwMUpABMJ8mNkuHYgIzL1oJjAPcat
+ Nox9W5r/iSiFst2y/bGvVaWmXFxOm5HhZMn37dYOizTWLco9ef6NttWOl4Wzmoue3fBfUeGTJ9j
+ KDwA=
+X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
+ fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
 
-On Tue, Dec 29, 2026 at 3:58=E2=80=AFPM Yusuf Salih Mamur
-<yusufsalihmamur@gmail.com> wrote:
->
-> Rust moved its own Alignment from core::ptr to core::mem in 1.96, and the
-> kernel type is a stand-in for that one, so it should live in the matching
-> place.
+Tyr needs an mmap() hook to prevent userspace from bypassing a buffer
+object's DRM_PANTHOR_BO_NO_MMAP flag. So add support for an mmap
+callback and hook.
 
-Rust 1.102.0 is partially stabilizing it, and we can likely fill the
-gaps easily, so I would just wait for that instead of doing a move
-just for a few months.
+This issue was identified by sashiko [1] while reviewing Tyr's ioctl
+series [2].
+[1] https://sashiko.dev/#/patchset/20261215-tyr-ioctls-v8-0-d37cfdea70e6%40linux.dev?part=6
+[2] https://lore.kernel.org/rust-for-linux/20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev
 
-In fact, the parts that got stabilized did not change significantly in
-currently supported versions, so we could probably start using it
-already without much issue.
+Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+---
+Changes in v2:
+- Document error propagation from DriverObject::mmap().
+- Use c_int from the kernel prelude.
+- Pick up tags.
+- Link to v1: https://lore.kernel.org/r/20261223-b4-mmap_callback-v1-0-b20e6c9e5943@collabora.com
 
-Actually, I asked my LLM, and it allows us to remove about 140 net
-lines. So I would say that if we want to do something today, we do
-that cleanup directly. Hmm?
+---
+Deborah Brouwer (3):
+      rust: drm: gem: add mmap() to DriverObject
+      rust: drm: gem: shmem: add mmap_callback()
+      drm/tyr: implement DriverObject mmap() function
 
-(Ideally, upstream would have changed the name of the gate for the
-remaining methods, rather than the stabilized ones, but we can still
-allow it conditionally.)
+ drivers/gpu/drm/tyr/gem.rs   | 11 ++++++++++-
+ rust/kernel/drm/gem/mod.rs   |  7 +++++++
+ rust/kernel/drm/gem/shmem.rs | 24 +++++++++++++++++++++++-
+ 3 files changed, 40 insertions(+), 2 deletions(-)
+---
+base-commit: a46b451f01976c7ad7c32213ffd749511b4eeb14
+change-id: 20261223-b4-mmap_callback-cfac12d98be1
 
-I updated our #2 issue with it, by the way.
+Best regards,
+-- 
+Deborah Brouwer <deborah.brouwer@collabora.com>
 
-Cheers,
-Miguel
