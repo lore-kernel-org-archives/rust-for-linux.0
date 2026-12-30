@@ -1,45 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647064;
-	b=u8AShofK3kUiFa+Uzkd+xJmL8w6Zk97b0XFJvP7QvHb5OTlqKvoohf0HW+Zpp5WOXmCn
-	 xA93lv/rhbMYp8r352xfHjxHNAwgopdL559/yGr7I2vNyuyv1I4Gj2ogvI/BrJGULbbfd
-	 APAC5eIlhAEKoeHYz9Ro8sByTdxF3j7JQCsNqs+RPVyqAb7lG4dKsyfwdJ+AFm5GVqrQh
-	 WRFxrDBR7+WgvJPjq005IbDYxmFc5hi17LtdoRmPVvsEWHi7ch47bmW25mSxO0oHpfXGC
-	 ZWRvV3h0Gtplld2adYtF7U+IvyZm4flFfpmR02eVVBQ1uC19+sl0yH4PG8Qwddql6WQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647064;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=0lTWg3I34Vv0YCWjERi9PdxlCIikPIqFP0Fh2FoPIeE=;
-	b=GRiEdlSG92AySiuRmfpM1ueQiIGFCeSgwrMg3HGLvFarkfmvGT5UZMO2TKr1JIsERvSy
-	 Th4B3pPx2bMEq3bHdtrKypXUMI+TcBIgRLDWVNUj3LpSYqNR4ZHEezXNjouj6qWL3lw/1
-	 VvThVCww5p0UR8eKvhT98vO6Rf+j6ZXiy6J4wv1QNzRdVfirMiBOzSg1CPL5d2MYbPcpP
-	 YrkvGKUCrvhGHV9aFuJU+9rKf+JVE5tAIHA5OaHx/3gYDlGHUMdLirPWSHUT9I7hx0uZu
-	 tbgNM4ns4twHgjAakrFdLwScHU5gibXuosuh13fUWOua7tpyfr6P6n2cDD7brXqQ9Wg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UUm0Er/o";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798657618;
+	b=s7LFwHiYYhw94U+B/unJBkfTMdrWoFZwOgqDLHF8EzR4u0eFVcAMlhHpGZfwI7DJBJJT
+	 4xqJO4g29It+RG4HXp15FDcsTLLB6NErFkyhMt76At1TDrOyw0Zch3Y2g/jSm6kDSzCN+
+	 4wfW+mtC+/Vcmxv/VCWT4UlUsiAcHYZfHGYk5Fgh20Djv6lb7BxD0Of8/zQIJ+cjZsuVq
+	 LsYg0aA96PPuOEF55vfm4YlNI8Ao0nhts72x1IlpE2/DHKm1nXgOzx9yOwSB30pE52P89
+	 B7b9HzGKLP5LuESdEjVJAmXy7OxjuXZ5DBcouVX6WLECgb1js9bt+m8/sTThfHGL3ug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798657618;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp;
+	bh=P7OIG30wyjekkEUKZAdz4iLfbQjp9rg5e87Cm9fD6WA=;
+	b=NZ35g6hOYuThZcoPDhed3iecCUIHpYMJ0SJ0BsCE6Ps6LSTg8rP92xO9hZlQyc+ido2g
+	 3bbQ77rluYZ2O5wjZTDFmVe6IjNQnlEQoayi6UB7dbjU8i4VuFeT1qlcJboJTjjPSNBBD
+	 KqRpEYfhAxhklWbbwsjXXnOMHF8fmFY/j2RtpbBm0u9YCgvVaUnlILvi5OmaMwjBqmBwQ
+	 QcRM9f6xEXRE+p1yAmIc9Nw1DfL2wdD9mhiQUqPZtuLDsf3O53BKxf9crwMoFlZMYrPho
+	 uzqa2GovipQcoB6RueXSjzNBjjzyNfFHEcC8NH9MpO9Hj1hYPmoqFnQUzLkhdvO6v+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=N2Ifs+An;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.10
+Received: from sender5-op-o10.zoho.com (sender5-op-o10.zoho.com [165.173.182.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD195606A683;
-	Wed, 30 Dec 2026 16:11:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53702606A31F
+	for <rust-for-linux@vger.kernel.org>; Wed, 30 Dec 2026 19:06:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53702606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUm0Er/o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33B0B1F000DA;
-	Wed, 30 Dec 2026 16:10:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798647064;
-	bh=0lTWg3I34Vv0YCWjERi9PdxlCIikPIqFP0Fh2FoPIeE=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=UUm0Er/o+VuiPSU53vp9oGzjeeOgOIgO1Qkv06dF0qmShloEkwh9zqpcO3jRQr4Ee
-	 bFPKOf0EBJK26gNS9mnBpg4KzHSYUuRuMTJMpcOsyJ7PnCEr7p13hjBc1MBR3gi53G
-	 DvPX6ty8jHLxRsO6P0/nkTpNHPhvmi1C1fm8/UygSFAlq4z47HO3el7CEAlHY7tYo+
-	 M8n76tueJ/lGdT/UwLRlKgG07OTgi/hKzRddLvJBLpVPksGFy5XO/k9hseA5/QhS2r
-	 13N4pQwjcanPkmlQzk/q/+dXaDbp6s6UArRMCviKarf15gSOIq08Pjw+ThvY7vdvWx
-	 bFu8A2sO4P7rg==
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=N2Ifs+An
+ARC-Seal: i=1; a=rsa-sha256; t=1798657585; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=iMdkIpBF7CjMiDfgtqEf2N9C6bJqBoU3fr1aZcsORvEasnVufnvnK5/yypKcUJbbRTwVDA+pOxKrXmYKt4oVOyBklP3+By56/R6J9seHPtP+EvWayvbYAhX+xTdqPid3Wm3Xws/BQLplI1DIt7KRuVJ+3WdO83d9eo3vr4rO4MY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798657585; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=P7OIG30wyjekkEUKZAdz4iLfbQjp9rg5e87Cm9fD6WA=; 
+	b=GZbmSQ1ti8umx2pGKyKioxv0LKD9qZqsypKjYDloKwgaBpeau7M5s44nNb4AwKcMj+/dZSSRx9AoNTEwQFqhoFe93SUAv4pkCw/S/mwxbBQ49x+l9nevlL94fiH68mz8nn6qWlF6dxz6nfTgAoQtdDQv9n5jhtb2TflOkWzZERw=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
+	dmarc=pass header.from=<deborah.brouwer@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=N2Ifs+AnXgxpnpizlv65xXDogsh0zI1mHV5epBpgAAQXASFDpsRUuzBACbXBCJ361wMLGLE+nDeEqIGQYSpKojqb5JaTvZ6hvvA2rtk5a0J1r/hp5neBiCSumSKyZx2hCZQiu2G2R6GvFT54jlbp4aD7f/uzch2Xm8rUCl8Anbg=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=P7OIG30wyjekkEUKZAdz4iLfbQjp9rg5e87Cm9fD6WA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798657582484256.46147568653726;
+	Wed, 30 Dec 2026 11:06:22 -0800 (PST)
+Date: Wed, 30 Dec 2026 12:06:11 -0700
+From: Deborah Brouwer <deborah.brouwer@collabora.com>
+To: FUJITA Tomonori <tomo@flapping.org>
+Cc: airlied@gmail.com, aliceryhl@google.com, dakr@kernel.org,
+	ojeda@kernel.org, simona@ffwll.ch, a.hindborg@kernel.org,
+	acourbot@nvidia.com, bjorn3_gh@protonmail.com, boqun@kernel.org,
+	daniel.almeida@collabora.com, dri-devel@lists.freedesktop.org,
+	gary@garyguo.net, lossin@kernel.org, lyude.paul@maintainer.cc,
+	tamird@kernel.org, tmgross@umich.edu, work@onurozkan.dev,
+	rust-for-linux@vger.kernel.org,
+	FUJITA Tomonori <fujita.tomonori@gmail.com>
+Subject: Re: [PATCH] rust: drm: gem: shmem: fix function name in vmap SAFETY
+ comment
+Message-ID: <azVWI3ayhO1I7l3J@um790>
+References: <20261230071646.460677-1-tomo@flapping.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -48,112 +70,47 @@ List-Subscribe: <mailto:rust-for-linux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 30 Dec 2026 17:10:54 +0100
-Message-Id: <DNY761XTLSLO.3T4WVMZKER4SX@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 1/1] gpu: nova-core: add fwctl driver for firmware
- control interface
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
- <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, <xinmengs@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>
-References: <cover.1798620169.git.alkumar@nvidia.com>
- <22165a091f415e1a5dca886687af767060f05465.1798620169.git.alkumar@nvidia.com>
-In-Reply-To: <22165a091f415e1a5dca886687af767060f05465.1798620169.git.alkumar@nvidia.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230071646.460677-1-tomo@flapping.org>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/298.631.81
 
-On Wed Dec 30, 2026 at 10:30 AM CET, Alok Kumar wrote:
-> diff --git a/drivers/gpu/nova-core/Kconfig b/drivers/gpu/nova-core/Kconfi=
-g
-> index 2e11e46c99c7..457e0213bd05 100644
-> --- a/drivers/gpu/nova-core/Kconfig
-> +++ b/drivers/gpu/nova-core/Kconfig
-> @@ -17,6 +17,18 @@ config NOVA_CORE
-> =20
->  	  If M is selected, the module will be called nova-core.
-> =20
-> +config NOVA_CORE_FWCTL
-> +	bool "Firmware control for Nova Core"
-> +	depends on NOVA_CORE && FWCTL=3Dy
-> +	select RUST_FWCTL_ABSTRACTIONS
-> +	default y
-> +	help
-> +	  Enable a firmware control device for each Nova GPU. Userspace tools
-> +	  can use it to query supported vGPU types and manage their assignments=
-.
-> +	  The FWCTL framework must be built into the kernel.
-> +
-> +	  Say N to omit the firmware control endpoint.
+On Wed, Dec 30, 2026 at 04:16:46PM +0900, FUJITA Tomonori wrote:
+> From: FUJITA Tomonori <fujita.tomonori@gmail.com>
+> 
+> make_vmap() calls drm_gem_shmem_vmap_locked() with the DMA reservation
+> lock held, but the SAFETY comment says drm_gem_shmem_vmap(). That is a
+> different function, which takes the lock itself and must not be called
+> with the lock held.
+> 
+> Use the correct function name in the comment.
+> 
+> Fixes: d055768429b3 ("rust: drm: gem: shmem: Add vmap functions")
+> Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+> ---
+>  rust/kernel/drm/gem/shmem.rs | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
+> index 2a07990ef366..2524554107aa 100644
+> --- a/rust/kernel/drm/gem/shmem.rs
+> +++ b/rust/kernel/drm/gem/shmem.rs
+> @@ -196,7 +196,7 @@ fn make_vmap<'a, R, const SIZE: usize>(&'a self) -> Result<VMap<T, R, SIZE>>
+>          let mut map: MaybeUninit<bindings::iosys_map> = MaybeUninit::uninit();
+>          let guard = DmaResvGuard::new(self);
+>  
+> -        // SAFETY: `drm_gem_shmem_vmap()` can be called with the DMA reservation lock held.
+> +        // SAFETY: `drm_gem_shmem_vmap_locked()` can be called with the DMA reservation lock held.
+>          to_result(unsafe {
+>              bindings::drm_gem_shmem_vmap_locked(self.as_raw_shmem(), map.as_mut_ptr())
+>          })?;
+> 
+> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+> -- 
+> 2.53.0
+> 
 
-I don't want this to be behind a Kconfig, it increases the test matrix and =
-I
-(currently) don't see any value excluding this code from the build.
+Reviewed-by: Deborah Brouwer <deborah.brouwer@collabora.com>
 
-In the majority of cases the plugged-in GPU isn't known in advance and coul=
-d
-very well support vGPU, so this should generally be enabled.
-
-I could imagine some embedded use cases (e.g. with Tegra chips) in the futu=
-re
-where we truely don't need FWCTL. But even then I'm not sure it matters too=
- much
-pulling in FWCTL, as it is as tiny as a subsystem can be.
-
-In any case, we can always add a Kconfig later on if we really need to. But=
-, if
-we start considering this, I'd rather have this decoupled properly by movin=
-g it
-on the auxiliary bus.
-
-I also don't think that at this point we can entirely rule out that we won'=
-t use
-FWCTL for things that are not vGPU exclusive, so let's just keep it within
-nova-core for now, without Kconfig.
-
-> @@ -178,6 +190,22 @@ fn probe<'bound>(
->                      NovaCoreApi::new(pdev, gpu),
->                  )?
->              },
-> +
-> +            #[cfg(CONFIG_NOVA_CORE_FWCTL)]
-> +            _fwctl: {
-> +                let fwctl_dev =3D fwctl::Device::<NovaCoreFwCtl>::new(pd=
-ev.as_ref())?;
-> +
-> +                // SAFETY: The device is newly allocated, unregistered, =
-and parented to `pdev`.
-> +                // The self-referential borrow keeps `gpu` alive until f=
-wctl is unregistered
-> +                // and its callbacks are drained. `NovaCore` is dropped =
-before `pdev` unbinds.
-> +                unsafe {
-> +                    fwctl::Registration::new(
-> +                        pdev.as_ref(),
-> +                        &fwctl_dev,
-> +                        NovaCoreFwCtlData::new(gpu.get_ref().cmdq()),
-> +                    )?
-> +                }
-> +            },
-
-What happens if a user issues RPCs when the GPU is not in vGPU mode? We sho=
-uld
-not register the fwctl class device when the GPU is not in vGPU mode.
-
-Thanks,
-Danilo
