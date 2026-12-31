@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798727464;
-	b=3vEwfqk+oNt+HBILLFESkoVmI9SZE+yjcz/OwPDSGo3El5YzJmBJvM9EXO2G4kDTfvvJ
-	 LV3/RGMQ3TID0QEaP/KQPshLhPuJv1s2gxd0KYKFkBaEjh/5i4dHoYLpueYpwrj8LTjmJ
-	 ex43+7KKMOh4mZdrPWcapACcuiOOMlROJ77qld+0BkwiuejUVW5yrWVSHbaMiz1iKormV
-	 wWIFN30ciz+Xqh7BUH4Iqkvu3QpWIfP/kPqXs1f5mY29ZviDAvZrAL9OBpOXpe1AnlfYL
-	 5ZUUBDb7hNgDIGAcmfWys2boVM9MPft9RbDHuIWOpAV/iArbWGPaRRxCGFWE9d6h48w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798727464;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Jl9xmXjVyCKjXv0JF3ZYH2sG3OVuxbt+rEMk0Rxo5yo=;
-	b=RLhDhOndx5kaWTZTUq7ta0kY/Wx6l0/C1rQHmGoV44aqbYcfXlZyz23Q9RxXq6O2ums1
-	 P5xLDXdlP2DxPdUFaMx4OuydBJQEXKVQTvbMPOXOeO12K+kuYAj1+Cchfk7HrTYa60CdZ
-	 m42bWRqJi2dKGFCXXaeeTrN2wHt52/vH7+KXUo/oGbPEfNJuM76YgfTfEPT2orsuxoele
-	 +PXfA03KZPTDJWCg+TP7P6SzMiB/DEqoMYMBJo040cOsIZ1Pvj63b2iL0RmYFlh0eGsu6
-	 LFX7OdDknVhZ6vLlWq9xJkt5HU/Wm5K1K06lt2uR3loVQPAy/YKaeMVaYe3US3N0vqQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=BlqkDgCg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.124
-Received: from CWXP265CU009.outbound.protection.outlook.com (mail-ukwestazon11021124.outbound.protection.outlook.com [52.101.100.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798732016;
+	b=s5fQbXrv7x0xisltFH69+jePGIZOrSsgTdDAPqVXuleJVs7wkmlj04mkqhOBbvuP8ii1
+	 AvwFZKHvzD5mXLRlT7Ko74f3/IW5c9MyO1/IeQNWsRg+jg0r3KglemAm80qJUg8ACbQEH
+	 gRcv0eRwkpSqHs3mvm+sx6rpGAXFsVNj5XFgCH6DUCGXtf3a4Q/Swy4rx64owURmGQGZz
+	 41BFbAiuYZk+XPG6gEx1+ROcff2ggoAMU6Z4Xd47nS+GUv36tuXlZ8zTAY/qtjXam1tdu
+	 khZA4x8GmYpEfehCL3PA9pUF/vqOjkXlTEAOyRUEyojiwUWSsYkqbTVkBWyoYLa9jZA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798732016;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OuzoiAbIYynttNHIwujwUCZoeNT/tbH7o35nYxCmGY4=;
+	b=koJauaV6NG11Fd8KJFkmlO6P1wslMRWJUkPJqHPnuiGlXM5MDuHxpd5e+JtJM71OdDV1
+	 4R6bgIYMNGU5SyctkwT6GWmQAPvQwWHPbcQcvwzbQTypx8gFkI2S+YB89ywe0Q81PPcBm
+	 sFSTnE45oWvoAJeYwyNROt/KRlL5gXf+NIIggwd2Hv2AwiKRhGZi4AEKyQre84XEnEPOn
+	 YqpjrEwYiVv48IA2Nm0Pypt592zPX1Y06gRmuiCWUy2vq70LabeQT3LBW/upWzBi34lTJ
+	 7xh93XIqHLbMJGiZQkT7pl7UPo5Kxcd0PfQC78MFToT4Q40ZdPzDxGaL2AsTqXbNLow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AM0dNDGz;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4AD606A31F
-	for <rust-for-linux@vger.kernel.org>; Thu, 31 Dec 2026 14:31:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B4AD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D1C4606A31F
+	for <rust-for-linux@vger.kernel.org>; Thu, 31 Dec 2026 15:46:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D1C4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=BlqkDgCg
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rm0XkxmMfNhRtaZZ1pqesT2tg14A1LftSt0yzns+Qb72RXJnZD2/dOaGeDwDdwzDxMUhLNIwCQ1mM1NAGle9o1TiE232JOuPJ9H7Lf8kLCDPFN0KDyAH5nd6DD2I9lxd40TVHVG5fI5AzW7K8VSX3NbGNSFfwPFc5P4/vNTpATg9YS+fbRjnKek/Ji4gwltBU0+qFuyrEYv2SZlCcT52Z3hhFGb5I+PcpFnvZTF1d9RGBMW3pQ5HFOO2JxrXp06A9XwXjx78nbmdF1IX+suzWOV1XwBwLtFgUc5AhNW3he64VXamaX8XEc1JLK/3cOAPVkIrpVZMPdYPFHLvVFSqhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Jl9xmXjVyCKjXv0JF3ZYH2sG3OVuxbt+rEMk0Rxo5yo=;
- b=Tu7CQoh0zchhyrFRbe1dc+xm5wtuxEbpZIGXPu2hagdh4fJH1e2eYMb287UIN6HO2Buy5C5ulAUwppMnSTY2owhtr4OJI8Suvgzp9tmRTPQEG+zbjzwAAW0ox71heJppaaVa832m3fkIxi3BK2DX7TNoqdiaCXkqc7nRcsEF6pZUZou/lS4oEYBtsq/GGmRXYVm7So+jC+ZEE/bkUyaQ9+IaIxEi3PDn1mOvDpZ/b+toCIRnO8Iu7cA5qF9AyETrREVZ0XKgKwbvXtNd33nf0Hw+xe6whqIdU8yAasyCWhPsw16ctinsxjipCoZP6k2sj0TiHUS3n5WUQigF6F7QVg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Jl9xmXjVyCKjXv0JF3ZYH2sG3OVuxbt+rEMk0Rxo5yo=;
- b=BlqkDgCg93aHBFixREL0+2BSCS5vmoywN1JZv8+NKduY18jnWv9B4thkIklBikp77QVOVsu/MHbnmZ6J52e5AbZjWmkW16litfXqY0a8VbXi670SgpJullFUJHvEWNzwuG/miQu89vA9KGgs1iWpbXg2RCroz0C6vRvVzuvrWqo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:1dd::12)
- by CW1P265MB7882.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:210::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.804.1; Thu, 31 Dec
- 2026 14:31:01 +0000
-Received: from LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
- ([fe80::2c75:3e95:64e4:65fa]) by LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
- ([fe80::2c75:3e95:64e4:65fa%4]) with mapi id 15.21.0804.001; Thu, 31 Dec 2026
- 14:31:01 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 31 Dec 2026 14:31:01 +0000
-Message-Id: <DNYZO482BXV6.2DNXOYAZYVINX@garyguo.net>
-Cc: <daniel.almeida@collabora.com>, <aliceryhl@google.com>,
- <dakr@kernel.org>, <airlied@gmail.com>, <simona@ffwll.ch>,
- <ojeda@kernel.org>, <boris.brezillon@collabora.com>,
- <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>
-Subject: Re: [PATCH] drm/tyr: add missing newlines to log messages
-From: "Gary Guo" <gary@garyguo.net>
-To: "Deborah Brouwer" <deborah.brouwer@collabora.com>, "Bohdan Tsap"
- <bohdaq@gmail.com>
-X-Mailer: aerc 0.22.0
-References: <20261230195020.3342228-1-bohdaq@gmail.com>
- <azV8XFvlW4uI4ULd@um790>
-In-Reply-To: <azV8XFvlW4uI4ULd@um790>
-X-ClientProxiedBy: LO4P123CA0247.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:1a7::18) To LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:1dd::12)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AM0dNDGz
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efb90d8790so5252065f8f.0
+        for <rust-for-linux@vger.kernel.org>; Thu, 31 Dec 2026 07:46:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798732014; x=1799336814; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OuzoiAbIYynttNHIwujwUCZoeNT/tbH7o35nYxCmGY4=;
+        b=AM0dNDGzVv2iEq3zyBlBl4+inFix5yEpRjyEIsL7RvXb8y8+XT8j7zYqzQ0HQx0qff
+         e7pOZEOiKU1jR5dRSzH/XpKYgGqre4EX2z81Gp/ThqzFKWC91NdLXFv0h6SecrPFJ7Aw
+         EykRrQCnobZ3Rqsmus4Kx/bePMYei71Qc79tU6FLZSj3IMFdED1nwrNE1SsrXxlMHxsp
+         3iuZfcxF/as+v4vLYIaihUtuMpIrOYkJTgQb+3U/QW1SX/yFv6KA4UwrC8YYpwgxXz7I
+         oKQp5iVz/9MWtfiqknOY6ERHYqNiO2j7g8/A5a+beuUP7izQ7I886x1l1G43wS3559m8
+         Sn3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798732014; x=1799336814;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OuzoiAbIYynttNHIwujwUCZoeNT/tbH7o35nYxCmGY4=;
+        b=ak2ytvi6gWgLsIREvjKjBDancv3O/Av++obtS2faa92shHyCUn2R8nu1QigouC5V41
+         UV01S7NYh7fB+8ZQgmDdHS27l7+d24ruHVNFKABb1NYeqqUlCQUX+crHqmyEvtsqmwDl
+         Ppn4tQOdhxvI371i8tAQohwu0tISPjuwLeqcYG5wZ7xeGMLmR9j6r6XgvOIzg7F9YTN0
+         zPz9t7OCtmuMSL+o95itgzBBTxlAiDiiR+pkvZRuBhqMCCD7q6yqa4Knnjq2S3SkviR7
+         wOtTuWNxlknsM4Y+2H8RzeSuGx+zwjuBz5WFpTSwl132BlGanmqsMrv79o+iVTTTSpgm
+         irtQ==
+X-Forwarded-Encrypted: i=1; AL+hErGm6v1MmYOu8BiKfYX/XW4DMNJyYhiezwYaly0YN1WEPyXrmFd2kYgt08Kl8S72qGrpXpHAemkZ40nrSm8U6A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaOaC62sIZ4UZCjskpNWV25Ng5vEZ/ctYKDUWfflRYmUVYQBSu
+	AP5nrizSZX+5bHkJw7Uu3QZJND0BFh+wV4OZXltkBblz9AKcvHxS5q85
+X-Gm-Gg: AZFdTZdeu8x+zb8aWkjgMWX6kzYcfxLbIWB3B6zYty6ZRtqYpP0yofawl78pXIAvOMZ
+	cnonygiOmK0CJaQjf8HAdqKrBrEaNaa7qKyteIrI/ReCDt7bfyDwpVITNni4VbndtodWS5LyVUx
+	0X+4QbgRKhIUPlHQf0zF+0P9GRPumWcxxJzaLdxbBQFnthXgAVtGegC+NvxKdoog5irlPLb+sMR
+	1PpJ0s6bbOI8a6CwXh00PS9yv77pI6/M1J2aowd0iri8wuKczMUpM+EOnGRKFYrKsb//3qzs8QR
+	9xEeByKE1PnCtpyuhTp/veySJQwbs403fLnJ7FdposeDLL1TM0dvyPfYSHV7O1kgtAX7ggfCCek
+	yqCxT6fT0ze/eVoT6kshj5ebgAKpXP4G5nU7ET8Nb4eTFJMUwmjsBLrN7YXz2YtQfUltVPSz1io
+	z6xJXNpDGyUxAeP0yZKebFeB5z3MnvoyVYRUhVwVWrQS9Dc5RghlQ3x57yJZ6VXhccor/io1Kkt
+	h5iZQDkYVoB9vtgLQH4saGacNV88SMv67Obk3lfYGE6gJHfd8lUwISYwI5mG2Fta0JE6jsSh8Kq
+	46uEk6xEO5liKhrXQVUasFo0trUfssUITNqhkedAIBUGeDWarIrpRaopDR5ah9n4BLt91G0/5er
+	u9R43OGF2yiOcyfp0ciAT7vl3odpI2NFG2ONeh9eNlvWTsQCAGpruHmQ=
+X-Received: by 2002:a5d:5d10:0:b0:4f1:5816:3454 with SMTP id ffacd0b85a97d-4f1581635acmr33860684f8f.4.1798732014088;
+        Thu, 31 Dec 2026 07:46:54 -0800 (PST)
+Received: from kube-dc-bastion.. (static.47.218.99.88.clients.your-server.de. [88.99.218.47])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f17c8b435asm10115822f8f.53.2026.12.31.07.46.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 07:46:53 -0800 (PST)
+From: Bohdan Tsap <bohdaq@gmail.com>
+To: daniel.almeida@collabora.com,
+	aliceryhl@google.com,
+	dakr@kernel.org
+Cc: airlied@gmail.com,
+	simona@ffwll.ch,
+	ojeda@kernel.org,
+	deborah.brouwer@collabora.com,
+	gary@garyguo.net,
+	boris.brezillon@collabora.com,
+	dri-devel@lists.freedesktop.org,
+	rust-for-linux@vger.kernel.org
+Subject: [PATCH v2] drm/tyr: add missing newlines to log messages
+Date: Thu, 31 Dec 2026 16:46:51 +0100
+Message-ID: <20261231154651.3471217-1-bohdaq@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -100,107 +103,568 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LO0P265MB4041:EE_|CW1P265MB7882:EE_
-X-MS-Office365-Filtering-Correlation-Id: 605ad890-f53f-4908-cc30-08df674ab1c6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|7416014|10070799003|366016|23010399003|261223233116899003|18002099003|22082099003|261022075727099003|10067099003|261026140227099003|261021123027099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|261022105027099003|6133799003|4143699003|5023799004|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	15gcBuKdfrUuJxlso1LKhrINYKnD6ATcD2nOpUuVZuMZGw+LvjcQDyBc9AxxOdZqEwPOao22EF2Xb6EqHjHVZlt+Wlznj24DnNfHCXC51os4sAo4JMikvetS2bupPSkZBxTp78ro5fkCjQy3V0Oqcy+AJfN2Vd6x3qxLOjcbQPky+TRK3kPbjIz9ef8eUDOyB3X9lx14kEFxeiuBG7w3GsmYq4ZxpFR4VpQTDM1UDahFJ1Jf22pCmZCGC+kQsmvI9BOmKLatU/1t55a2ujXC0JgkBgmvHyKxspzbE5nTbFJm3EesaEk16dMGE36hlMFle4itSymB76Duuwyii25LdF9UmNM1ncmc/D/iZqwVv36JKKcPZDSsQ8pbCSAyVJLIKa2F/3BymNVTiJsjMKUvXhDyqOOSJelW1u9LPmq9D8Ye4/416IoMSIgvs8JxISWJCl6W3ciuHBHQq0k4PYR+0CLuh1ReZtu3x6RTSqReqpmW9cfpddCBk796UzuJpjvfSZtET9ap4QK1bIuqoNmufzE9CeDiHnapwuKqh2bAe6Xa3zvLE36yaSPoLvSFrPuFvFdiTQA80mt2m6QOASujlu0IgkYe4EZVGJOZNv9FRLB2fpx24a9Xmzpds9OZcGE9Mq9fDM3Z4yaPHvkfsRB6wgsbxD5IdYxxEMxODitP93w=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(10070799003)(366016)(23010399003)(261223233116899003)(18002099003)(22082099003)(261022075727099003)(10067099003)(261026140227099003)(261021123027099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(261022105027099003)(6133799003)(4143699003)(5023799004)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TzFnRkVPcG1reHp4NU5Pd2NTMC9tbWVmU29tR3hpRzdVWFJZVG45RXI2aVhW?=
- =?utf-8?B?SlRibWlJNUZvQ1gzTnJ5MVdEYVd6R2IyWEJJc1JXR1lMZi9kM3FtNUhEeTJ5?=
- =?utf-8?B?Q0VsVmorenZ0ZXQyZ3N5S2lCQ09kQ0NnZjJUeElFKzMxMEFKWUdMUkR5WlNr?=
- =?utf-8?B?blhMRDVHc0d1SlBOcUduL2ZFYzREVVcyRVFxQ3l4QTIxOTZxR3FiNVROQjBk?=
- =?utf-8?B?WENWOStBcWFybGlnanlmbGdHSytpTGVxVVhIcCtvWUNPU09od0IxbWRsWEZ4?=
- =?utf-8?B?NTJndU1FUmJYR2JVdGpvUGNXZjZVbjBmazlEM2hEeTBjOGRtM1lNa2kyc2Vw?=
- =?utf-8?B?cDZkNGtnQU5HUUdEUU14bzNzUk40c1IzZHdNYkVvVzcySHkzalNJZTlmYzdM?=
- =?utf-8?B?b2FWWDVudjhPQzc0enJQZ1Q1MmNNMENmcnp3RUdiaTFvQWZ0ZGl4SWhOcGVY?=
- =?utf-8?B?STE0ZS9ybllUeGZwRitOQVlNWlBVMEpPWXZ4QjRNNmlFb1d1RDVTVkZLL0kv?=
- =?utf-8?B?RnVmbWZxVEd6TnNNUzBoNzVDc0Q0b0RrR1pmdG0weWlVK0QwdW9QTWFHd3Jo?=
- =?utf-8?B?RDRjWnJ1dVpac1lCaFYvWkdjUG02YkRqbk41cTdOaFFncDZrUmpVZzBONzUx?=
- =?utf-8?B?UDg3b2FVU2lhK1FyMm9mK3d5WkdBZnpkUUc1c3d3dzZ5K0tkbGwrMlhTNE81?=
- =?utf-8?B?ajJRUE5oTGYvV0t2cHNra3hTWkp3a0ZER1VFWjhWUzFYUUNqZE9EU0JEc25U?=
- =?utf-8?B?c1dITlI1enMzVm9SMWpUM2cwQlBhVEVIL09WK2tKWDNQYWhRaDIzcnE3R25L?=
- =?utf-8?B?MUxaTy9DQ2h6anFQTHJ0dXBVWkI4eEx4eXJBeDVmcThwaDc1Tkc5Y1dlMFBL?=
- =?utf-8?B?bzEzQkNodlZJa2JSREVUZHlRTHV3bWU3M0dyOGpkWEtVUzBqUFRkMlVMSDRQ?=
- =?utf-8?B?dW1TRXhPL0pTZE00bzJGZTltVnNqYm0wMGlhVm1nWHQxUTBUeThGaWFvZUk3?=
- =?utf-8?B?T3dOUnc3Z0tSWU9nQTJMZUNIallBbHN4cDdvQ0grUXdDM2gzT0M0UnN5dGpn?=
- =?utf-8?B?djN4V0pBSXBqN3phcWEwM0creXhaN3g1R09EdElBcGxuSDBUaTg5RTJsckVk?=
- =?utf-8?B?dDh6SWUwaDJrMk1HNzNoNU92bmxoRlNvQy8vSHFnTkZQWEtwOVhubThpYzZx?=
- =?utf-8?B?dFU0SFBnNm5IUVd5TVoyWlp1SGFVaTVTcEdwd1dSd2kyRUE5RTA0UmVXV1VU?=
- =?utf-8?B?dFdLQkZoTzhrMFFyTGYzSURjSHVkR1ZyU2dVc2ViMU8wSEhYZWNzM0diWEx4?=
- =?utf-8?B?S1JYcy83a0hJT1JtZDRnYi9EVGVGYlJpR0NBOEg0a0VmVC9XYStYR2dnY294?=
- =?utf-8?B?Vm9zVTRBaFEzQVlFbDJsbHh4d1JXS3NRNXhKQlU3R3E4RXBLSEN6ekhjT2ZK?=
- =?utf-8?B?MWwrV29Ub1ZwR0pydmJxaDlwR2hYNXR5N3lqUytEMlpFREdrU3dBMXZHOExv?=
- =?utf-8?B?cGtBbVdzMCtuM0ozdXZhaVZqeFdTSW83Q2xvak9GbEJtZ1hNanJDaTRNd0hW?=
- =?utf-8?B?QmNXZjZKRFNYRk4xK29oTSt5S25yM0JKRlNHazJ1c1Y4SEs3bCtobFczRDY0?=
- =?utf-8?B?OHgyVmMySjQzdnpRblF5dU1MaHhZYy81dkp6NE1weXZRNlhiUUt6eS9pL3Nt?=
- =?utf-8?B?bXFnUkhNTzZJZm9KZnRGdkJSLzVEOEYvSEFja3cwdlIyVVlZWWRuMEFIQnMv?=
- =?utf-8?B?aDdDc2pPZFZ4ekMvSDM0NlhLay9lc0VzeHA0aGFiNzJtV3NRcHlPVU5mQ09w?=
- =?utf-8?B?NDAvZXJXMURmRHE0cFBkSFFkZEdQUHY5b2NNUnRVbnlvdGRkdCt4NzQ2a0I5?=
- =?utf-8?B?UkRhWmluUzdYcEVqOXVhdzJFQ1lUcEFzWlV6ZmxUbllnZU9FMUQxKy9LT3Zy?=
- =?utf-8?B?VVhrOHlRZ1FDL1VyY2ZQL3FIcFNIZFhybWJMeGQ5dVVWbVc0QzBNcTlvMitu?=
- =?utf-8?B?cEVRVFZ4R0JRQk5sQmpTU1k4QTZ0NVdkMUhrMXAweWlOZWh1QzFOcUVrSXh2?=
- =?utf-8?B?R0VuOFRRQndONjRsc0JLekp5cmlFU21uVW10aWR4eFo1NkwwWW1GVEdlNjR1?=
- =?utf-8?B?cU1uejkrWERYaU9YNkpRUElESUNlK0RQbW9yeWhsOUJrQ3ZOYWFqSXcrYStU?=
- =?utf-8?B?alFlUnN3YWdxeTZXNXJ2S1BaUG1xdk94eFo5OXdiZmZxeDJmWFJJZ08wZDk2?=
- =?utf-8?B?M3BHR2RhTWN0SHZrS0hUQ2ZKN0RmNGFqaUg1bXpKcG5tUzNRQjdsWEg2S3Vl?=
- =?utf-8?B?VmR5MGNHVUZtaHl0Y2FqdUJrWGJYd0F0YWlNbENYVnRpcm1TUXFHZz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 605ad890-f53f-4908-cc30-08df674ab1c6
-X-MS-Exchange-CrossTenant-AuthSource: LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 14:31:01.8408
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Jrrrz8daiUbz0bdVDfPNN/zn1ePyIVnAtH+HZrlmeIj19v3kLVCWlrHZl1Q+Hvri/hMQTYCRYFX7Qnvh1V2EwA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CW1P265MB7882
+Content-Transfer-Encoding: 8bit
 
-On Wed Dec 30, 2026 at 9:49 PM GMT, Deborah Brouwer wrote:
-> On Wed, Dec 30, 2026 at 08:50:20PM +0100, Bohdan Tsap wrote:
->> None of the dev_*!() calls in Tyr end their format string with '\n'.
->> The Rust macros, like their C counterparts, don't add one, so each
->> message stays an open record until the next printk and can reach the
->> console late or be merged with the following line.
->
-> I'm not sure this is correct. For example take the dev_err macro in
-> device.rs. It calls:
->  Device::pr_err()
->    Device::printk()
->      bindings::_dev_printk()
-> then in drivers/base/core.c we have __dev_printk()
-> if there is a device then it calls dev_printk_emit()
->  which calls dev_vprintk_emit()
->    which calls set_dev_info() to populate the device info
->    and then calls vprintk_emit()
->      which calls vprintk_store()
-> And in vprintk_store(), the dev_info argument is always non-null along
-> this path, so that the LOG_NEWLINE flag is added automatically. And once
-> LOG_NEWLINE is set, prb_final_commit() runs.
->
-> This is also consistent with my experience running Tyr, where the device =
-log
-> messages have always appeared on separate lines and without any obvious d=
-elay.
->
-> So I don't think these changes are necessary? Or perhaps you have
-> observed some different behaviour?
+None of the dev_*!() calls in Tyr end their format string with '\n'.
+Device messages are terminated by the printk core anyway, so the output
+doesn't change, but the rest of the kernel, C and Rust, ends them with
+'\n', and mixing both styles leaves every driver to wonder which one to
+follow.
 
-Yeah, dev_cont does not exist so newline is automatically added by printk c=
-ore.
-I really think with Rust's custom debug impl being available, nobody should=
- ever
-use the pr_cont and we should just make LOG_NEWLINE be added by default and=
- stop
-caring if trailing \n is there or not.
+End all format strings with '\n', and let rustfmt reflow the two calls
+that now exceed the line limit. No message text changes.
 
-Best,
-Gary
+Suggested-by: Miguel Ojeda <ojeda@kernel.org>
+Link: https://github.com/Rust-for-Linux/linux/issues/1139
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Bohdan Tsap <bohdaq@gmail.com>
+---
+
+Notes:
+    v2: Reword the commit message: device messages are already terminated by
+    the printk core, so this is for consistency only (Deborah, Danilo).
+    Drop the Fixes: paragraph. No code changes.
+    v1: https://lore.kernel.org/r/20261230195020.3342228-1-bohdaq@gmail.com
+
+ drivers/gpu/drm/tyr/driver.rs            |  4 +-
+ drivers/gpu/drm/tyr/fw.rs                |  6 +--
+ drivers/gpu/drm/tyr/fw/parser.rs         | 42 ++++++++++-----------
+ drivers/gpu/drm/tyr/gem.rs               |  4 +-
+ drivers/gpu/drm/tyr/gpu.rs               |  8 ++--
+ drivers/gpu/drm/tyr/mmu.rs               |  2 +-
+ drivers/gpu/drm/tyr/mmu/address_space.rs |  6 +--
+ drivers/gpu/drm/tyr/vm.rs                | 47 ++++++++++++++----------
+ 8 files changed, 64 insertions(+), 55 deletions(-)
+
+diff --git a/drivers/gpu/drm/tyr/driver.rs b/drivers/gpu/drm/tyr/driver.rs
+index a2fa7350f144..7b85d79a2a73 100644
+--- a/drivers/gpu/drm/tyr/driver.rs
++++ b/drivers/gpu/drm/tyr/driver.rs
+@@ -105,7 +105,7 @@ fn issue_soft_reset(dev: &Device, iomem: &IoMem<'_>) -> Result {
+         time::Delta::from_millis(1),
+         time::Delta::from_millis(100),
+     )
+-    .inspect_err(|_| dev_err!(dev, "GPU reset failed."))?;
++    .inspect_err(|_| dev_err!(dev, "GPU reset failed.\n"))?;
+ 
+     Ok(())
+ }
+@@ -185,7 +185,7 @@ fn probe<'bound>(
+                         }),
+                     }),
+                 )},
+-                _: { dev_dbg!(pdev, "Tyr initialized correctly.") },
++                _: { dev_dbg!(pdev, "Tyr initialized correctly.\n") },
+             }))
+         })
+     }
+diff --git a/drivers/gpu/drm/tyr/fw.rs b/drivers/gpu/drm/tyr/fw.rs
+index 19607c50d595..ed4268188bb4 100644
+--- a/drivers/gpu/drm/tyr/fw.rs
++++ b/drivers/gpu/drm/tyr/fw.rs
+@@ -184,7 +184,7 @@ fn init_section_mem(dev: &Device, mem: &mut KernelBo<'_, '_>, data: &KVec<u8>) -
+         let size = mem.bo().size();
+ 
+         if data.len() > size {
+-            dev_err!(dev, "fw section {} bigger than BO {}", data.len(), size);
++            dev_err!(dev, "fw section {} bigger than BO {}\n", data.len(), size);
+             return Err(EINVAL);
+         }
+ 
+@@ -291,7 +291,7 @@ pub(crate) fn boot(&self) -> Result {
+             let status = io.read(MCU_STATUS);
+             dev_err!(
+                 self.with_vm(|vm| vm.dev()),
+-                "MCU failed to boot, status: {:?}",
++                "MCU failed to boot, status: {:?}\n",
+                 status.value()
+             );
+             return Err(e);
+@@ -315,7 +315,7 @@ fn stop(&self) -> Result {
+             let status = io.read(MCU_STATUS);
+             dev_err!(
+                 self.with_vm(|vm| vm.dev()),
+-                "MCU failed to stop, status: {:?}",
++                "MCU failed to stop, status: {:?}\n",
+                 status.value()
+             );
+             return Err(e);
+diff --git a/drivers/gpu/drm/tyr/fw/parser.rs b/drivers/gpu/drm/tyr/fw/parser.rs
+index 6a92b62ef2a4..f6d2cc84b818 100644
+--- a/drivers/gpu/drm/tyr/fw/parser.rs
++++ b/drivers/gpu/drm/tyr/fw/parser.rs
+@@ -82,7 +82,7 @@ fn view(&self, range: Range<usize>) -> Result<Cursor<'_>> {
+         if range.start < self.pos || range.end > self.data.len() {
+             dev_err!(
+                 self.dev,
+-                "Invalid cursor range {:?} for data of length {}",
++                "Invalid cursor range {:?} for data of length {}\n",
+                 range,
+                 self.data.len()
+             );
+@@ -107,7 +107,7 @@ fn read(&mut self, nbytes: usize) -> Result<&[u8]> {
+         if end > self.data.len() {
+             dev_err!(
+                 self.dev,
+-                "Invalid firmware file: read of size {} at position {} is out of bounds",
++                "Invalid firmware file: read of size {} at position {} is out of bounds\n",
+                 nbytes,
+                 start,
+             );
+@@ -151,7 +151,7 @@ fn advance(&mut self, nbytes: usize) -> Result {
+         if self.pos + nbytes > self.data.len() {
+             dev_err!(
+                 self.dev,
+-                "Invalid firmware file: advance of size {} at position {} is out of bounds",
++                "Invalid firmware file: advance of size {} at position {} is out of bounds\n",
+                 nbytes,
+                 self.pos,
+             );
+@@ -197,7 +197,7 @@ pub(super) fn parse(&mut self) -> Result<KVec<ParsedSection>> {
+                 }) {
+                     dev_err!(
+                         self.cursor.dev,
+-                        "Firmware virtual address range {:#x}..{:#x} overlaps another section",
++                        "Firmware virtual address range {:#x}..{:#x} overlaps another section\n",
+                         inner.va.start,
+                         inner.va.end
+                     );
+@@ -209,7 +209,7 @@ pub(super) fn parse(&mut self) -> Result<KVec<ParsedSection>> {
+         }
+ 
+         if parsed_sections.is_empty() {
+-            dev_err!(self.cursor.dev, "Firmware contains no loadable sections");
++            dev_err!(self.cursor.dev, "Firmware contains no loadable sections\n");
+             return Err(EINVAL);
+         }
+ 
+@@ -220,13 +220,13 @@ fn parse_fw_header(&mut self) -> Result<FirmwareHeader> {
+         let fw_header: FirmwareHeader = match FirmwareHeader::new(&mut self.cursor) {
+             Ok(fw_header) => fw_header,
+             Err(e) => {
+-                dev_err!(self.cursor.dev, "Invalid firmware file: {}", e.to_errno());
++                dev_err!(self.cursor.dev, "Invalid firmware file: {}\n", e.to_errno());
+                 return Err(e);
+             }
+         };
+ 
+         if usize::from_safe_cast(fw_header.size) > self.cursor.len() {
+-            dev_err!(self.cursor.dev, "Firmware image is truncated");
++            dev_err!(self.cursor.dev, "Firmware image is truncated\n");
+             return Err(EINVAL);
+         }
+         Ok(fw_header)
+@@ -242,7 +242,7 @@ fn parse_entry(&mut self, header_end: usize) -> Result<EntrySection> {
+         if entry_header_end > header_end {
+             dev_err!(
+                 self.cursor.dev,
+-                "Firmware entry header at {:#x} exceeds header region ending at {:#x}",
++                "Firmware entry header at {:#x} exceeds header region ending at {:#x}\n",
+                 entry_start,
+                 header_end
+             );
+@@ -263,7 +263,7 @@ fn parse_entry(&mut self, header_end: usize) -> Result<EntrySection> {
+         {
+             dev_err!(
+                 self.cursor.dev,
+-                "Firmware entry isn't 32 bit aligned, offset={:#x} size={:#x}",
++                "Firmware entry isn't 32 bit aligned, offset={:#x} size={:#x}\n",
+                 self.cursor.pos() - size_of::<u32>(),
+                 entry_size
+             );
+@@ -275,7 +275,7 @@ fn parse_entry(&mut self, header_end: usize) -> Result<EntrySection> {
+         if entry_end > header_end {
+             dev_err!(
+                 self.cursor.dev,
+-                "Firmware entry at {:#x} extends beyond header region ending at {:#x}",
++                "Firmware entry at {:#x} extends beyond header region ending at {:#x}\n",
+                 entry_start,
+                 header_end
+             );
+@@ -306,7 +306,7 @@ fn parse_entry(&mut self, header_end: usize) -> Result<EntrySection> {
+                     } else {
+                         dev_err!(
+                             self.cursor.dev,
+-                            "Failed to handle firmware entry type: {}",
++                            "Failed to handle firmware entry type: {}\n",
+                             entry_section.entry_hdr.entry_type_raw().get()
+                         );
+                         Err(EINVAL)
+@@ -331,7 +331,7 @@ fn parse_section_entry(
+         if section_hdr.data.end < section_hdr.data.start {
+             dev_err!(
+                 entry_cursor.dev,
+-                "Firmware corrupted, data.end < data.start (0x{:x} < 0x{:x})",
++                "Firmware corrupted, data.end < data.start (0x{:x} < 0x{:x})\n",
+                 section_hdr.data.end,
+                 section_hdr.data.start
+             );
+@@ -341,7 +341,7 @@ fn parse_section_entry(
+         if usize::from_safe_cast(section_hdr.data.end) > firmware_size {
+             dev_err!(
+                 entry_cursor.dev,
+-                "Firmware data range {:#x}..{:#x} exceeds firmware size {:#x}",
++                "Firmware data range {:#x}..{:#x} exceeds firmware size {:#x}\n",
+                 section_hdr.data.start,
+                 section_hdr.data.end,
+                 firmware_size,
+@@ -352,7 +352,7 @@ fn parse_section_entry(
+         if section_hdr.va.start % u32::SZ_4K != 0 || section_hdr.va.end % u32::SZ_4K != 0 {
+             dev_err!(
+                 entry_cursor.dev,
+-                "Firmware virtual address range {:#x}..{:#x} is not page aligned",
++                "Firmware virtual address range {:#x}..{:#x} is not page aligned\n",
+                 section_hdr.va.start,
+                 section_hdr.va.end
+             );
+@@ -362,7 +362,7 @@ fn parse_section_entry(
+         if section_hdr.section_flags.prot() {
+             dev_dbg!(
+                 entry_cursor.dev,
+-                "Firmware protected mode entry not supported, ignoring"
++                "Firmware protected mode entry not supported, ignoring\n"
+             );
+             return Ok(None);
+         }
+@@ -372,7 +372,7 @@ fn parse_section_entry(
+         {
+             dev_err!(
+                 entry_cursor.dev,
+-                "Interface at 0x{:x} must be shared",
++                "Interface at 0x{:x} must be shared\n",
+                 CSF_MCU_SHARED_REGION_START
+             );
+             return Err(EINVAL);
+@@ -381,7 +381,7 @@ fn parse_section_entry(
+         if section_hdr.data.len() > section_hdr.va.len() {
+             dev_err!(
+                 entry_cursor.dev,
+-                "Firmware corrupted, section data exceeds section size"
++                "Firmware corrupted, section data exceeds section size\n"
+             );
+             return Err(EINVAL);
+         }
+@@ -453,7 +453,7 @@ impl FirmwareHeader {
+     fn new(cursor: &mut Cursor<'_>) -> Result<Self> {
+         let magic = cursor.read_u32()?;
+         if magic != Self::FW_BINARY_MAGIC {
+-            dev_err!(cursor.dev, "Invalid firmware magic");
++            dev_err!(cursor.dev, "Invalid firmware magic\n");
+             return Err(EINVAL);
+         }
+ 
+@@ -463,7 +463,7 @@ fn new(cursor: &mut Cursor<'_>) -> Result<Self> {
+         if major > Self::FW_BINARY_MAJOR_MAX {
+             dev_err!(
+                 cursor.dev,
+-                "Unsupported firmware binary header version {}.{} (expected {}.x)",
++                "Unsupported firmware binary header version {}.{} (expected {}.x)\n",
+                 major,
+                 minor,
+                 Self::FW_BINARY_MAJOR_MAX
+@@ -479,7 +479,7 @@ fn new(cursor: &mut Cursor<'_>) -> Result<Self> {
+         if padding1 != 0 || padding2 != 0 {
+             dev_err!(
+                 cursor.dev,
+-                "Invalid firmware file: header padding is not zero"
++                "Invalid firmware file: header padding is not zero\n"
+             );
+             return Err(EINVAL);
+         }
+@@ -523,7 +523,7 @@ fn new(cursor: &mut Cursor<'_>) -> Result<Self> {
+         if va.end < va.start {
+             dev_err!(
+                 cursor.dev,
+-                "Invalid firmware file: VA end precedes start at pos {}",
++                "Invalid firmware file: VA end precedes start at pos {}\n",
+                 cursor.pos(),
+             );
+             return Err(EINVAL);
+diff --git a/drivers/gpu/drm/tyr/gem.rs b/drivers/gpu/drm/tyr/gem.rs
+index a1840ae81094..400f46c0259a 100644
+--- a/drivers/gpu/drm/tyr/gem.rs
++++ b/drivers/gpu/drm/tyr/gem.rs
+@@ -106,7 +106,7 @@ pub(crate) fn new(
+         flags: VmMapFlags,
+     ) -> Result<Self> {
+         if size == 0 {
+-            dev_err!(vm.dev(), "Cannot create KernelBo with size 0");
++            dev_err!(vm.dev(), "Cannot create KernelBo with size 0\n");
+             return Err(EINVAL);
+         }
+ 
+@@ -151,7 +151,7 @@ fn drop(&mut self) {
+             // The physical pages won't be freed or reallocated.
+             dev_err!(
+                 self.vm.dev(),
+-                "Failed to unmap KernelBo range {:#x}..{:#x}: {:?}",
++                "Failed to unmap KernelBo range {:#x}..{:#x}: {:?}\n",
+                 self.va_range.start,
+                 self.va_range.end,
+                 e
+diff --git a/drivers/gpu/drm/tyr/gpu.rs b/drivers/gpu/drm/tyr/gpu.rs
+index 058863a6b70b..f362b4462c49 100644
+--- a/drivers/gpu/drm/tyr/gpu.rs
++++ b/drivers/gpu/drm/tyr/gpu.rs
+@@ -97,7 +97,7 @@ pub(crate) fn log(&self, dev: &Device<Bound>) {
+ 
+         dev_info!(
+             dev,
+-            "mali-{} GPU_ID 0x{:x} major 0x{:x} minor 0x{:x} status 0x{:x}",
++            "mali-{} GPU_ID 0x{:x} major 0x{:x} minor 0x{:x} status 0x{:x}\n",
+             model_name,
+             gpu_id.into_raw(),
+             gpu_id.ver_major().get(),
+@@ -107,7 +107,7 @@ pub(crate) fn log(&self, dev: &Device<Bound>) {
+ 
+         dev_info!(
+             dev,
+-            "Features: L2:{:#x} Tiler:{:#x} Mem:{:#x} MMU:{:#x} AS:{:#x}",
++            "Features: L2:{:#x} Tiler:{:#x} Mem:{:#x} MMU:{:#x} AS:{:#x}\n",
+             self.l2_features,
+             self.tiler_features,
+             self.mem_features,
+@@ -117,7 +117,7 @@ pub(crate) fn log(&self, dev: &Device<Bound>) {
+ 
+         dev_info!(
+             dev,
+-            "shader_present=0x{:016x} l2_present=0x{:016x} tiler_present=0x{:016x}",
++            "shader_present=0x{:016x} l2_present=0x{:016x} tiler_present=0x{:016x}\n",
+             self.shader_present,
+             self.l2_present,
+             self.tiler_present,
+@@ -161,7 +161,7 @@ pub(crate) fn l2_power_on(dev: &Device, io: &IoMem<'_>) -> Result {
+         Delta::from_millis(1),
+         Delta::from_millis(100),
+     )
+-    .inspect_err(|_| dev_err!(dev, "Failed to power on the GPU."))?;
++    .inspect_err(|_| dev_err!(dev, "Failed to power on the GPU.\n"))?;
+ 
+     Ok(())
+ }
+diff --git a/drivers/gpu/drm/tyr/mmu.rs b/drivers/gpu/drm/tyr/mmu.rs
+index 03c2df8f33e2..c0d6401db42a 100644
+--- a/drivers/gpu/drm/tyr/mmu.rs
++++ b/drivers/gpu/drm/tyr/mmu.rs
+@@ -69,7 +69,7 @@ pub(crate) fn new(
+                     SlotManager::new(address_space_manager, slot_count).inspect_err(|e| {
+                         dev_err!(
+                             dev,
+-                            "Failed to initialize MMU slot manager with {} slots: {:?}",
++                            "Failed to initialize MMU slot manager with {} slots: {:?}\n",
+                             slot_count,
+                             e
+                         );
+diff --git a/drivers/gpu/drm/tyr/mmu/address_space.rs b/drivers/gpu/drm/tyr/mmu/address_space.rs
+index 6b6888049564..f87213507bad 100644
+--- a/drivers/gpu/drm/tyr/mmu/address_space.rs
++++ b/drivers/gpu/drm/tyr/mmu/address_space.rs
+@@ -172,7 +172,7 @@ pub(super) fn new(
+         if as_present.trailing_ones() != as_present.count_ones() {
+             dev_err!(
+                 dev,
+-                "Sparse AS_PRESENT mask is unsupported: {:#x}",
++                "Sparse AS_PRESENT mask is unsupported: {:#x}\n",
+                 as_present
+             );
+             return Err(EINVAL);
+@@ -194,7 +194,7 @@ fn validate_as_slot(&self, as_nr: usize) -> Result {
+         if as_nr >= MAX_AS {
+             dev_err!(
+                 self.dev,
+-                "AS slot {} out of valid range (max {})",
++                "AS slot {} out of valid range (max {})\n",
+                 as_nr,
+                 MAX_AS
+             );
+@@ -204,7 +204,7 @@ fn validate_as_slot(&self, as_nr: usize) -> Result {
+         if (self.as_present & (1 << as_nr)) == 0 {
+             dev_err!(
+                 self.dev,
+-                "AS slot {} not present in hardware (AS_PRESENT={:#x})",
++                "AS slot {} not present in hardware (AS_PRESENT={:#x})\n",
+                 as_nr,
+                 self.as_present
+             );
+diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
+index 2177ccd2f631..98c000e21113 100644
+--- a/drivers/gpu/drm/tyr/vm.rs
++++ b/drivers/gpu/drm/tyr/vm.rs
+@@ -332,11 +332,11 @@ fn extend_lock(&mut self, region: Range<u64>) -> Result {
+ impl Drop for PtUpdateContext<'_, '_> {
+     fn drop(&mut self) {
+         if let Err(e) = self.mmu.end_vm_update(self.as_data) {
+-            dev_err!(self.dev, "Failed to end VM update {:?}", e);
++            dev_err!(self.dev, "Failed to end VM update {:?}\n", e);
+         }
+ 
+         if let Err(e) = self.mmu.flush_vm(self.as_data) {
+-            dev_err!(self.dev, "Failed to flush VM {:?}", e);
++            dev_err!(self.dev, "Failed to flush VM {:?}\n", e);
+         }
+     }
+ }
+@@ -459,7 +459,7 @@ pub(crate) fn new<'b>(
+ 
+             // dummy_obj is used to initialize the GPUVM tree.
+             let dummy_obj = gem::new_dummy_object(ddev).inspect_err(|e| {
+-                dev_err!(dev, "Failed to create dummy GEM object: {:?}", e);
++                dev_err!(dev, "Failed to create dummy GEM object: {:?}\n", e);
+             })?;
+ 
+             let gpuvm_unique = GpuVm::new::<Error, _>(
+@@ -474,7 +474,7 @@ pub(crate) fn new<'b>(
+                 },
+             )
+             .inspect_err(|e| {
+-                dev_err!(dev, "Failed to create GpuVm: {:?}", e);
++                dev_err!(dev, "Failed to create GpuVm: {:?}\n", e);
+             })?;
+             let gpuvm = ARef::from(&*gpuvm_unique);
+ 
+@@ -501,14 +501,14 @@ pub(crate) fn activate(&self) -> Result {
+         self.mmu
+             .activate_vm(self.as_data.as_arc_borrow())
+             .inspect_err(|e| {
+-                dev_err!(self.dev, "Failed to activate VM: {:?}", e);
++                dev_err!(self.dev, "Failed to activate VM: {:?}\n", e);
+             })
+     }
+ 
+     /// Deactivate the VM by evicting it from its address space slot.
+     fn deactivate(&self) -> Result {
+         self.mmu.deactivate_vm(&self.as_data).inspect_err(|e| {
+-            dev_err!(self.dev, "Failed to deactivate VM: {:?}", e);
++            dev_err!(self.dev, "Failed to deactivate VM: {:?}\n", e);
+         })
+     }
+ 
+@@ -519,7 +519,11 @@ pub(crate) fn kill(&self) {
+         let _ = self
+             .unmap_range(self.va_range.start, self.va_range.end - self.va_range.start)
+             .inspect_err(|e| {
+-                dev_err!(self.dev, "Failed to unmap range during deactivate: {:?}", e);
++                dev_err!(
++                    self.dev,
++                    "Failed to unmap range during deactivate: {:?}\n",
++                    e
++                );
+             });
+     }
+ 
+@@ -607,7 +611,7 @@ pub(crate) fn map_bo_range(
+         if bo_end > bo_size {
+             dev_err!(
+                 self.dev,
+-                "BO mapping range {:#x}..{:#x} exceeds BO size {:#x}",
++                "BO mapping range {:#x}..{:#x} exceeds BO size {:#x}\n",
+                 bo_offset,
+                 bo_end,
+                 bo_size
+@@ -657,7 +661,7 @@ pub(crate) fn unmap_range(&self, va: u64, size: u64) -> Result {
+         if va < self.va_range.start || end > self.va_range.end {
+             dev_err!(
+                 self.dev,
+-                "Unmap range {:#x}..{:#x} exceeds VM range {:#x}..{:#x}",
++                "Unmap range {:#x}..{:#x} exceeds VM range {:#x}..{:#x}\n",
+                 va,
+                 end,
+                 self.va_range.start,
+@@ -726,7 +730,7 @@ fn sm_step_map<'op>(
+         if gem_range_end > u64::from_safe_cast(op.obj().size()) {
+             dev_err!(
+                 context.dev,
+-                "Requested GEM range ends at {} which is beyond the GEM buffer size {}",
++                "Requested GEM range ends at {} which is beyond the GEM buffer size {}\n",
+                 gem_range_end,
+                 op.obj().size()
+             );
+@@ -737,7 +741,7 @@ fn sm_step_map<'op>(
+         let gpuva = context.preallocated_gpuva()?;
+ 
+         let sgt = op.obj().sg_table(context.dev).inspect_err(|e| {
+-            dev_err!(context.dev, "Failed to get sg_table: {:?}", e);
++            dev_err!(context.dev, "Failed to get sg_table: {:?}\n", e);
+         })?;
+         let prot = match &context.op_type {
+             PtOpType::Map(args) => args.prot,
+@@ -802,7 +806,7 @@ fn sm_step_map<'op>(
+ 
+             dev_err!(
+                 context.dev,
+-                "SG table is too small for requested mapping: {} bytes remain",
++                "SG table is too small for requested mapping: {} bytes remain\n",
+                 bytes_left_to_map
+             );
+ 
+@@ -827,7 +831,7 @@ fn sm_step_unmap<'op>(
+         self.unmap(context, region.clone()).inspect_err(|e| {
+             dev_err!(
+                 context.dev,
+-                "Failed to unmap region {:#x}..{:#x}: {:?}",
++                "Failed to unmap region {:#x}..{:#x}: {:?}\n",
+                 region.start,
+                 region.end,
+                 e
+@@ -904,7 +908,7 @@ fn sm_step_remap<'op>(
+             self.unmap(context, region.clone()).inspect_err(|e| {
+                 dev_err!(
+                     context.dev,
+-                    "Failed to unmap remap region {:#x}..{:#x}: {:?}",
++                    "Failed to unmap remap region {:#x}..{:#x}: {:?}\n",
+                     region.start,
+                     region.end,
+                     e
+@@ -1055,7 +1059,7 @@ fn pt_map(
+             Err(_) => {
+                 dev_err!(
+                     dev,
+-                    "curr_iova {:#x} cannot be represented as usize (max {:#x})",
++                    "curr_iova {:#x} cannot be represented as usize (max {:#x})\n",
+                     curr_iova,
+                     usize::MAX
+                 );
+@@ -1084,7 +1088,12 @@ fn pt_map(
+         if let Err(e) = result {
+             // If map_pages fails, mapped will be zero because the ARM LPAE backend
+             // only updates the mapped value after the entire request succeeds.
+-            dev_err!(dev, "pt.map_pages failed at iova {:#x}: {:?}", curr_iova, e);
++            dev_err!(
++                dev,
++                "pt.map_pages failed at iova {:#x}: {:?}\n",
++                curr_iova,
++                e
++            );
+             if segment_mapped > 0 {
+                 let _ = pt_unmap(dev, pt, iova..(iova + segment_mapped));
+             }
+@@ -1092,7 +1101,7 @@ fn pt_map(
+         }
+ 
+         if mapped == 0 {
+-            dev_err!(dev, "Failed to map any pages at iova {:#x}", curr_iova);
++            dev_err!(dev, "Failed to map any pages at iova {:#x}\n", curr_iova);
+             if segment_mapped > 0 {
+                 let _ = pt_unmap(dev, pt, iova..(iova + segment_mapped));
+             }
+@@ -1125,7 +1134,7 @@ fn pt_unmap(dev: &Device, pt: &IoPageTable<'_, ARM64LPAES1>, range: Range<u64>)
+         let iova_usize = usize::try_from(iova).map_err(|_| {
+             dev_err!(
+                 dev,
+-                "IOVA {:#x} cannot be represented as usize (max {:#x})",
++                "IOVA {:#x} cannot be represented as usize (max {:#x})\n",
+                 iova,
+                 usize::MAX
+             );
+@@ -1141,7 +1150,7 @@ fn pt_unmap(dev: &Device, pt: &IoPageTable<'_, ARM64LPAES1>, range: Range<u64>)
+         let unmapped = unsafe { pt.unmap_pages(iova_usize, pgsize, pgcount) };
+ 
+         if unmapped == 0 {
+-            dev_err!(dev, "Failed to unmap any bytes at iova {:#x}", iova_usize);
++            dev_err!(dev, "Failed to unmap any bytes at iova {:#x}\n", iova_usize);
+             return Err(EINVAL);
+         }
+ 
+-- 
+2.43.0
+
