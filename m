@@ -1,103 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798695915;
-	b=ea50FQpp3fFe3LOwu5qOnbJLSVMz3ir1Az3A73C1yBQ+fqkMydwZXPCHGGIKkkN00CQX
-	 2fJ+3nCX5FNgLzCZ+3OXxj/q8FkHxfCv7LILLffjeqfI81T7ReLi8s/V8pV2iq4r6O19i
-	 es0Qnmgm+2DEyeCF8grkSCYeZH8rKlph6wUf1ooeNj//t3EpFbtTAz6uaIFYL0NWKHR0z
-	 E0YuHNA0dC27+FSzfCo0MmQYxYjBU+Al4c29xX6t0nCXKj+zAgSnGiP6GZD89UV87uKQZ
-	 TXeOfQ7Z/M31gVjuDmuAhl6UPTFX53rRVqzNa8JuAZeBovKKt88ZYIMVY0bOH7dywgQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798695915;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798721978;
+	b=XrBFcQAP3rek6MbtOjqA0+Xs5AXDqI8/tTabtGI9Pp+ybBjal0HnAP+ILoqSD8z6hQau
+	 YSV2V2FlDa5ZLrQC7IZO3gAGJjY6nwFLRsqkXgPoqQW82Y2SJvYCzjqYNtBthQtHG5Gt3
+	 3pJoW39rTdPmNKWijmQIxIyY69AvzPt7twvtJvjre20WEBsS0xkxxaG9EnD8381sbDMBI
+	 0cfCS/BRZMap6fweTocm9kaxCfv63WPLqHBfFPNTEKbvP6oLJQfGxm/uh5iM9PEUj5HS8
+	 Dz7zZdjJxJHcA9w1uYh6ILocn+Efof53UwOoFyR4ZXnsjNnHfcO2iroPwl3I66FOMlQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721978;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fghg0vQgJ31lQelP8XCi1SmANZ4EIZ+sEIIGs5mrbB8=;
-	b=gFd/x/atddbLm+doMH134QzZZ7NNmsBlvjwHhYAvr+SWhPDTetU7JL7yrt6FbLovfb/f
-	 hvoLw5YYipJmNyesqavjKwG2b/f91gwtPR+H41D8Asb5PjXHWdROR2KybhXcRpdorJYX7
-	 dJu3HiHOo2YudkaJC0/ALXOM9uES+WUIV7mR8tczy6VMl7pbw+D82N72lg6jAsZ2rwHD4
-	 r1eOnlwBjWnj8LowDRJTrv8Jk1MgfYLo6KocMWDUM5DTY89Yxa+awM4RVi2+I7R/QlTKG
-	 SqOp/SobieW0tIZ1K/EvhxCwsXL1IUHaLt94cRUobjaxZjtSX7IVGi/nc4UdZXbec6w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lhyk/u/pKoLRvZHrkAwtpb0kesCiUVbl+2CWNCwl/+Y=;
+	b=VKd4OPnSfefFVk0rWsFPAA/+f9EgVwCv6AgdD1FmzHal6g86b4DgFgo95XOPrH2/xmX+
+	 +GxOIGDgzDjKpdayeW99kf7hCQOfhfQlnkFpFuQzN5s+YdzEUz2WYb9tO8w9ocqeQx3MS
+	 nzyGd0fciLGkN7j/jv/fM5NE7ynCYZv7bpYm9sXr0kpTXrDM4siwc1MoNA4SS/UdXrwoT
+	 Yv1xtw117uj/OAfmwu/13Y2DA4Nii8dRngxAa4BLmosYY7XvO8Z9hFUn3XafcOrS5MxaE
+	 aPtNvu7/EcaS2OMxkf/zSnOd+6gf2PJ2ExTX6350vuk7RC7yKOtiClafG/QNk3SDWQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=noy2fBMU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
-Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ZGompin/";
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878D2606A688
-	for <rust-for-linux@vger.kernel.org>; Thu, 31 Dec 2026 05:45:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 878D2606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDA7606A31F
+	for <rust-for-linux@vger.kernel.org>; Thu, 31 Dec 2026 12:59:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEDA7606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=noy2fBMU
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c778449429so1168e87.1
-        for <rust-for-linux@vger.kernel.org>; Wed, 30 Dec 2026 21:45:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798695913; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RBQtjABpgiF6OyWKs5dUtTSoqmXTHLKvzoEIaR/zU7wB/ej2oyPWYUObMRNIC3RiCl
-         xe06Pl7VCkqL6meEu+t+xLcyn8t/2pzPr9MF5IO7POAM4RJWCsNlZUPGAtnyOSKuIs0s
-         KYekjxSf+EQGJGmzzzl++xAu5BT0JOGeXxJlD/yubuXnwzOiIYypSupEeh944us/pvI0
-         ypsK8JIKlvKxhZsd7SPQbES1G32jwQ4FCeVQhZO+VMVsxX/gyG9hTevIads4YkdRzne3
-         Ws7ynFCXiEtKLU6hIP3RF69Tb/mgkEY+4m+xD8B0MSXYMWS0ItncpqTvOjueny801dtf
-         gLKg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=fghg0vQgJ31lQelP8XCi1SmANZ4EIZ+sEIIGs5mrbB8=;
-        fh=OQm2w04cKsPhYUwVnmyJvT14VhJHggvBT2XFqGBF2Zk=;
-        b=Kv4nT3pX59Q6S05ewgEifn19n7da1ru8BN6la3kCrM1vsC3c9EYRQOVRdAszSoP23v
-         +KomaAlaxN1hO3YhaFTByaNr9of6R13M3H0JS7/OTrgBsoZjcnk35qS1vlmqHnwlEecs
-         ysAyDXIL0f+Fi9MJVG4PL02l9bj1ApJNB9aK+4So4xpqvjjAwjW53BEd6e6k7YOn+zDK
-         ni/HvxbXCkz7JdvryN94NSJSX4bUsnJVnBSLAOwH0aCzrnCWK2lJM+7wjI1tjUiCbMNu
-         p1vJx+FZeLGMCCD9Q3H/kQ59XPoWbrNwnTO7SGK5Clmp+nqSpp9Hokdyw8D/I/ZVfdjJ
-         xY7Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGompin/
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f1540b4945so2971319f8f.1
+        for <rust-for-linux@vger.kernel.org>; Thu, 31 Dec 2026 04:59:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798695913; x=1799300713; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fghg0vQgJ31lQelP8XCi1SmANZ4EIZ+sEIIGs5mrbB8=;
-        b=noy2fBMUkfuzehzBhwawMZZ4tUoaToKbh7tK7ux+w8WDpB9ppi8y+Sr08N67UAW1p0
-         CJZaBQFA6gWo4cJVOU8AN9GS8J24n+LpAfetW3vjKflNtcDPDxSnBPYT6IMxCX+rhExa
-         OXeQbuP6ivFqV1HDHD/T2x/LlXR1Evc9AZdsXQ1jvTtz5swNWzmp+6iM3Ib+jmXVkRuP
-         WV2EHjgza2j5LI8+7lJoMgLF4PKtzkvXaYSxSMZuCDnIb5s3VyMYsH8ubdJZmyQE9BZK
-         t539/pDK1n2wI34RwttbWkW0NElE8BS7FH5qIMD+vEOkiBr7NcM+DjkGMsHHcKyIngSe
-         m3Hg==
+        d=gmail.com; s=20260707; t=1798721976; x=1799326776; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lhyk/u/pKoLRvZHrkAwtpb0kesCiUVbl+2CWNCwl/+Y=;
+        b=ZGompin/TIqdjbKySgtwPpyzF3Nq5Thb44gohKQbQ5LiXIQh/LB08igP3NY3sVR/eP
+         oPbiLWt0PRt4AzjcYdsUJXUCiHqmFqkAwdYQp5C6+SIRQNxefXRSUYG+SaE1dP0PF46P
+         QEpan5CdeoVusotjmsSnOf2nutbgsOkQIGbr6b8R67jQGQ+g+k0Ikf72oLKs/JTGUtbv
+         qnjFh5JLHJx2dB93wN3y5uIhu+a6p3nfCV3zAiolhjRgfXgkm0x+y+0r7hebOf71gRiF
+         SD6kZD6sb1xX1bQUQO9C2RGQpkqo/qaM9OfyoDzxiShbIVzzt3vGGFrlZ/jpaHnnEUVq
+         tjog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798695913; x=1799300713;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fghg0vQgJ31lQelP8XCi1SmANZ4EIZ+sEIIGs5mrbB8=;
-        b=WrkuXgIPXIsUKBrlPblczs8FR4xWCw8/Uutv3xhClwlSKx/+ZhcRBEK71r6hVqAnRw
-         p1vIb9+Y/j1ndwRaHQYjpiQAngC77zSTlT1DNMoQlUiERif7U4TlF3t7esBZM6BbOwUN
-         dKsTjNFH26k45ycpOKGM5crA3R1n1j8qjRkOviSOKhQNjXSFmOIq4rcFisbdpca0h77U
-         Om8yVcSfyt+lfr4z6NAbSlTabfmQ5RS9csZmDBdtznvPO+O+hny1QBGF/WFOxnBwfDKL
-         UXQgKRpgPsDC43MJIJRKJCmG9xSel55RUOvqEnGluSK5D+LfO69CcDxGna+TTXrxNunJ
-         rLsQ==
-X-Forwarded-Encrypted: i=1; AL+hErH/4ZKYKImyi06TAS2Xa7WSg3HeIImePK99Qj+L9vL4uMANBDhFhcRXVCGBxgzKydoTTNxcGa6SKDSOenA6DQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGeFM7qSfYZ/UIki3p0dLYNYvEntrFH5xtSzhD/eVV95yxe4qaX
-	DP1PanvVlFJPr+aKyui/EgPh14vUCtnvvnCg2Xwe8ilBI6us5QEWgR1EvIp2axckrjoOVtvTrR0
-	+oXooQy0ayrEg5Q0iZBgjb3Kb5rbGM/c=
-X-Gm-Gg: AZFdTZfYjkxQMbhczCuvXrd9hXiw5eMJessfSHF8FP/8fjTzH3XiXf4mwQpMsBiLRw6
-	8tXApUessV7d2N77a8dsrv5mo4B5sRLZnVrXLIBYVO6tOStq3R4AR0JunaWf1z7vAt5z8DvhvMx
-	PX/GSmYoNHH71ePch8UfkowVPwFTONi74M/8Z/G4MycCAyIqb17kjEjYPeV+FsKPPgy8k9GAZZG
-	w22optTowRGUcCXnnb15njyKwJyHY10bBL7eXOYRFlaH7Xak0yBcl56Xa9AB1gOQXj2gTGhHrOH
-	XK9tjQH0ql6cVy04RVHuk0raUqf/c+9715IQj/LB6/0p1pYloVaTTiAiDhLMM1xLY6sAdf688LM
-	SW/knGsG9P3Hk1frZxTcLJvRoBMGCL5MTBdJqwnCpsMQaZL46Sy+rN1P/4s5ikUiAb/cyIZtCPB
-	SXbymPHIzKyIWFhShjib1C8eafMNaqJueyl/MA8PhxCA/JRpKb6wH/2h4Li0UGQdEtpvV35MUj3
-	0NrgWVq863M89hdum4q3G+pj0v/vXohiVWAlNyLEZ9ep+uXM5hKIudsdzkfAL7GREF9Ir8w41P6
-	2NmNL/8ZsU0iyBVG1N4=
-X-Received: by 2002:a05:6512:1087:b0:5c7:78ea:54e0 with SMTP id
- 2adb3069b0e04-5c778ea57b1mr7256e87.4.1798695912367; Wed, 30 Dec 2026 21:45:12
- -0800 (PST)
+        d=1e100.net; s=20260707; t=1798721976; x=1799326776;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lhyk/u/pKoLRvZHrkAwtpb0kesCiUVbl+2CWNCwl/+Y=;
+        b=riCSFcept8rEiNbPyv1ozfmGal5awKmTKzV6uRvfv25XnVkikcnEOmDiuBQAV2hhEB
+         d67p1bGmZRNAQ0nyO6jzx0gWQC3FslA5k75XXiUQXnpnHeS3/LYsdyiCmiZxZHXlATTV
+         Bep1RVZaMq+/wZHYfdtkegWx7UdiXpl8VqedWhJMwjvATb8xHUzg7GFjRXHk7qTL8EOI
+         hBgonDGmyE4zvxkP4UbOjma7APgectt3yDStxP8qTgKgdF59vjH9T5POdf3ufaVNtnLm
+         CWXVzp2GXbEJHOoilT0tPhxLtbjXKC9WAkh1Kxv949v1Izi5kTGYMdLmPKt1tcruddxV
+         jkpA==
+X-Forwarded-Encrypted: i=1; AL+hErFDlHQZZPqRbtoiWU3pX/MxwlDODHdMr9rCzTbmfVmYu/pL/esSv5q6uRDovxGPE4z7Rhdh+a0Hjb/3rQqtJQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6fjUQ4IW0nfeNH8z1NDmibBqry12AL3jxLRa6D/crUZhsZ1et
+	Wc9BxCQ4l86oeFVhf6vOm2ldDEEmp87TJkFD8HFE6CjzkbHG/3Md4eq4WE2J7V2g
+X-Gm-Gg: AZFdTZcO+31yL+A1FjCY2V7XcWsBTb8QBWcfD18dajJMymufgKfQz+0yIaKUF9oRqYx
+	NFzsw+KMkZqBR9XdGMxNGT5ssFAK75ZOFwQJiNoOieOjUh0fr2DAXLqwSOOW8ghLclV4ggTbtfS
+	u2QjaTv+0e4fXSPAwQzILlcUhgEb89S8H8nSZkQUKVlDVRy9agchwRVhe82f5oigulNB1Aad3D8
+	y3MhkTZatqgzu/XDiU5x6ViwjTF9C2nFvHu3XDQPAec6rKWT310qyjnhJ/xIMsUpwSd53EkhSx/
+	rJAn9F25D5DXvFgw3KfN3hzIEL80eADqILotXHPvfnIhNZeEyqlUG53M9GLHwVz3c804WCDA1IQ
+	iQFhPGx4kgLbo3E3zdM+F9norfjmjNpl8G1LmGzOYsfGvv8vJAEBl4fUFxwWP6TyatnQmIk/Ag6
+	eKFrSVnMqp3KwQWOp1QHvEUk+eBuWFbCl9aSDijcspFqWlq7DaWmeKI3q91Fw+idimMMS4WMWbB
+	qcsGoVMtrCZ50gmT7zvQeB+h8oJ7CL+KdK0ekAxqpG7aQVaA9rrAFl63G6oD+QUqdtRyeAf0j8c
+	5i3qfNOsbVY0fLe6PKLU70omWg/IrCMIbaLRYxaM41Td00KZKyqL2Js5AOqdEK+ZvY2NErBGamv
+	GsOvPPrnWooWSyj895Kfv61ka6JZ2TFuZQZNM5S4=
+X-Received: by 2002:a5d:5c81:0:b0:4f1:515f:9a24 with SMTP id ffacd0b85a97d-4f1515f9cb7mr29751082f8f.50.1798721975987;
+        Thu, 31 Dec 2026 04:59:35 -0800 (PST)
+Received: from piko ([156.203.155.175])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm54177052f8f.45.2026.12.31.04.59.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 04:59:35 -0800 (PST)
+From: Mostafa Mahmoud <mostafasensei106@gmail.com>
+To: Miguel Ojeda <ojeda@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	rust-for-linux@vger.kernel.org,
+	Mostafa Mahmoud <mostafasensei106@gmail.com>
+Subject: [PATCH] rust: print: document SAFETY comments in rust_fmt_argument and call_printk
+Date: Thu, 31 Dec 2026 14:57:35 +0200
+Message-ID: <20261231125735.237371-1-mostafasensei106@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -107,48 +107,45 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261229145825.327418-1-yusufsalihmamur@gmail.com>
- <CANiq72m0oSpDFdiLeA1WMF+WeSaQWVwg3i0QiQRFPLMy1UWAfQ@mail.gmail.com> <CAM6WbjR8x0QtZUeNCXLREsAtPtkdHQ5A9b6+EOK=Xxrt1Z0ZcA@mail.gmail.com>
-In-Reply-To: <CAM6WbjR8x0QtZUeNCXLREsAtPtkdHQ5A9b6+EOK=Xxrt1Z0ZcA@mail.gmail.com>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Thu, 31 Dec 2026 06:45:00 +0100
-X-Gm-Features: Aa3M54oToZRhSKUn36kBys4aNbs5uMpkN6KCuD2cOZjSPHi2NuvS1xsyLHpG2fw
-Message-ID: <CANiq72n6qNmYzyALh3meCu9Ss1N6mnL7okFbGjeoLxX3X+1Fcw@mail.gmail.com>
-Subject: Re: [PATCH] rust: mem: move `Alignment` from `ptr`
-To: Yusuf Salih Mamur <yusufsalihmamur@gmail.com>
-Cc: ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
-	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, 
-	aliceryhl@google.com, tmgross@umich.edu, dakr@kernel.org, 
-	daniel.almeida@collabora.com, tamird@kernel.org, acourbot@nvidia.com, 
-	work@onurozkan.dev, rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 12:36=E2=80=AFAM Yusuf Salih Mamur
-<yusufsalihmamur@gmail.com> wrote:
->
-> I'd be glad to do it, unless you already have a patch planned.
+Replace the placeholder // SAFETY: TODO. comments in rust_fmt_argument
+and call_printk with explicit safety justifications describing the %pA
+and _printk contracts.
 
-I think it is best to get people willing to contribute steadily join
-the project, so please go ahead if that is the case :)
+Signed-off-by: Mostafa Mahmoud <mostafasensei106@gmail.com>
+---
+ rust/kernel/print.rs | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-> A type alias in `mem` should let the current drivers build without
-> enabling `ptr_alignment_type` for them, but they couldn't call the type's
-> own methods on Rust versions before 1.102. Would you prefer that, or
-> adding the feature to `rust_allowed_features`?
+diff --git a/rust/kernel/print.rs b/rust/kernel/print.rs
+index 0d62beeed..530d3ded1 100644
+--- a/rust/kernel/print.rs
++++ b/rust/kernel/print.rs
+@@ -29,7 +29,9 @@
+     use fmt::Write;
+     // SAFETY: The C contract guarantees that `buf` is valid if it's less than `end`.
+     let mut w = unsafe { RawFormatter::from_ptrs(buf.cast(), end.cast()) };
+-    // SAFETY: TODO.
++    // SAFETY: The caller (`vsprintf` with `%pA`) must pass a `ptr` pointing to a
++    // valid, aligned `fmt::Arguments<'_>` that remains valid for the duration
++    // of this call.
+     let _ = w.write_fmt(unsafe { *ptr.cast::<fmt::Arguments<'_>>() });
+     w.pos().cast()
+ }
+@@ -109,7 +111,11 @@ pub unsafe fn call_printk(
+ ) {
+     // `_printk` does not seem to fail in any path.
+     #[cfg(CONFIG_PRINTK)]
+-    // SAFETY: TODO.
++    // SAFETY: By the function's safety contract, `format_string` is one of the
++    // valid, null terminated strings in `format_strings` (expecting a
++    // null terminated module name and a `%pA` argument), and `module_name` is
++    // null terminated. `args` is a valid, aligned `fmt::Arguments<'_>` that
++    // remains alive for the synchronous duration of `_printk`.
+     unsafe {
+         bindings::_printk(
+             format_string.as_ptr(),
+-- 
+2.98.0
 
-The latter, but only for Rust < 1.102.0, i.e. conditionally.
-
-That way, drivers can use the methods in every version, and newer
-compilers will still complain if someone uses the ones that remain
-unstable.
-
-With that, I think we can just re-export the type without alias. I
-mean, it is not perfect, and perhaps someone comes with a reason to
-avoid it, but in principle we should be able to do the cleanup. Worst
-case, we just wait with it for the bump.
-
-Thanks!
-
-Cheers,
-Miguel
