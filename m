@@ -1,102 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683584;
-	b=UigSmQQN6PGMH0bqFbZ52fIPMwY4qHbvAE/llroTAtorDNhWsONGCtRJjW8NH8U1nos7
-	 UrNCz5s1f11fcQsCKhuOAuBk0wMgzRB2ok0Wk2KTuO9C6LSgyql7alYjOefwSf70mXSR3
-	 KqQlkerxVx6388hssbVlpP26MFiAPYTOKYdAoxWSDuZj688IYpKIaqhif+iPo3a+g23aE
-	 fbcAYNsnOIh5HPjvdku91y9nH2m1n5AV1nfpujqXskJO51bE3r4hvFS4SqyiKBBiMVGid
-	 VZEu8Olb0x3AnvP4dZXrV+5/B5PccDBS9YdgvNkJ0q0epmh84Sy2mrdLQ8BeziwuDmA==
+	t=1798693201;
+	b=ZMDzP6K9xDqE9p4ay3LbJ5Mep9tRO3e5LmuX0Dymbph7Sy82Hh/re3YALl232U4XCsEQ
+	 rjtG4eq3nLNXTQ4zeUAb6AI/w02GP4Mi464CbRnhTPDEJIKKs9Kwhbv+SexFrxyiB/RP3
+	 hpXTfnkIDixrq8EOkVzQHv4VUitl6ZZ3PKqmAwHJ3yubrkPVBHqI2MIUop31uQmLB3bv9
+	 63isYylZFwegeV8Xx7HTmk/imkYP/zNrgP5WAPleD4Nek7ifjO+cYo2j5Yga8/nNNk0ma
+	 Lm15QQBgCTKcl05C2gx0OS2DQh8th9io2yHSUyhU1IlKjleagatOvDsPRFZ+fKhUVcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683584;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798693201;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GIRYjjj1CnQ93m37fnGFrTi0MCPXOVfRLtqAb0kOnyg=;
-	b=4riBc9EEMYA0/BcM341vKwqLEch4RlEMMQWGLcBXOyi2RpBlSmbE2UhooLQKs7+af5uS
-	 tjoIv4YAF7wcicc8ak1eF/6RXYBclB5BDwSz0Dh86x+Y/+KA1VkrOfQZR0QiXLH409qjC
-	 L6w2knbEJUYa4NSTXn+dF9XaomFrTLBO6GOVnUPwM8RNgC5SBS2LsbdCRINLMoqMonbEU
-	 xStIT0ngnflrJAnjkD9uTjPSASC1d7zpUFS1XQC4wk/3p7bQFqlt03VEmPvb4CA+V3WgC
-	 TucymiMWozWIz1lNqroSN6f6+f0AxbDJ8gt4e2cvN2Lm+2qBTIdpu+h7q3Nq0CxfX5w==
+	bh=IB0sK4XOFWjWmvdGkPNvp+8R7Em2Vv+p0kJyENrW2fk=;
+	b=nSZW63upuTU3r/GUWOlo+nrFIBSbIG6CcvcMIy/ayvW3mv9RruH8PNW3y5ZQ6q/H7OwO
+	 sTPI2sdgfZa4ImdRTUf0jMoTWOuHwd2t04wNIqe9Zu77jkSLBpO2PQg9MZGapdi7Bm4sZ
+	 w7qK9UgJeXGumoQAyznSgoGvtt192ZYjhUBozPmgxo4FZ60TX+DKwLf6j8UfKgnq3UQRD
+	 hZNz/gvrxvZFFlBk06xrVw/uH6Y2l4kUHSdjD1p5YP1kYM0BAoFkcA2x565SSvFDRjNY8
+	 lntWQFaegsBI6EjjQDGpbyHVZzv5HDtCwOiRGLWwXWAVkr5ScKY2Whq66zaOqknBdhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e43Sk1RQ;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv3eFDo8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B9E606A31F
-	for <rust-for-linux@vger.kernel.org>; Thu, 31 Dec 2026 02:19:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71B9E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5CF606A31F;
+	Thu, 31 Dec 2026 05:00:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e43Sk1RQ
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso63098765e9.0
-        for <rust-for-linux@vger.kernel.org>; Wed, 30 Dec 2026 18:19:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798683582; x=1799288382; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GIRYjjj1CnQ93m37fnGFrTi0MCPXOVfRLtqAb0kOnyg=;
-        b=e43Sk1RQrWZTt9u3a1/1+zB5aivG6n6Sqk8Hx3IR3vE1R5yTr8IlJmI50zjTZZDaEb
-         ri3AcVtNoDEjY6V15FJPq+AcMtYZ1gJPRCFZ6lTlcmzKMk22Hgmmf3gu2W03ujudl7u8
-         pABcoktDwzW+2KS76HIufRU90Icaa+aFrCZEKvmGEY5y5M3royf6dvEJ+AxWoIP1+WmW
-         lQ0KrpAMgF+FyYRmXyWYqKD4XOkALmyCjWrVUZDvG8Jod+kiS7sgEd5J++t04nmJZYwr
-         hjL8a7xZ0P2T6qzb5Zu1R3ktDCXdcOD1Kkjtj4tebSlpc7F7KrlAg5e//xsWzl5BTFf/
-         Ibcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798683582; x=1799288382;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GIRYjjj1CnQ93m37fnGFrTi0MCPXOVfRLtqAb0kOnyg=;
-        b=WX93IlNV6hb8wvavRs9+IxjIiLphALZfHwJWt3G3zPzvPaAUrvGHOMOlWTaYVYUk4J
-         DHrqQ9fcu79hFMS7qOhg4EN0DdfjSRzYlZ2W7TneaSvsWjF2bAO3H9Z4cE3uAMsJcA2F
-         UOj6HsoUZZ8zw3cc7GHZKtd+e0UtbEpEwtev2uWBhOz137E8TefWZ/jrAkifdr6v2gt1
-         0+h9kr1Exy9gn1U7CePUshV1bntXgIL0abHj8gZ62VRtG7wmn/VzCX51HWucJqwCLzfu
-         9fLoGppf1y0KzTMtgdRaxaSmfCdLsAp2bHLo5xLYDYPVE/nizaWS2QIsE2ZFm6os2kLl
-         ub1w==
-X-Forwarded-Encrypted: i=1; AL+hErGA9y68LD6Fu3g+Iy3YOwKCtV8ES7dkX6TtvY0AJD8AW7YpFtwBKtYC+1XPpP67Xd7R0qa8Vi+ETI0fv95mdQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqX6g6ogG8C3IuOtHe/oBrLGdfTdk1OKM5JYAw9D5eJcfTF7Yr
-	/UBePlVkMteGjHEqHJhu+zpsitEH3e7UVTCaoXkrMfN24LLJJtDVvhep
-X-Gm-Gg: AZFdTZdq2oBihBcQMxVa1djpBr8zgbX6iJZORHFmdkUDxZf10Wxxdg+l5WkuqdtG4XY
-	QjYKF1TgKoSzo9b/lgy9XYb6QM8su7/+8UNoR4zP0FGBJB7lkTS08n8/wz+PtQGh526khs0jGM8
-	TTJiX6fSYaH6rWXckql24bTiBjN866G+g5ATJmghM4Y1E/oVZvyOfBbR65lqDNXa3wAnd8gjmtA
-	NrjN16aYchDHH0RGDAlhlrAlXaUXj32rws5Heah6PGIRtaOlGzAEUDHL9az4ItUDLqB+lrAJcUw
-	5u6/U4ANn/OLCGOSgNJirSOHQOC8AxWoAr8L4hTmRB7NCKCzNLVwHxnCsXkb2pc8XriD8qgXWqL
-	41uQsdvno1dAOgrABDCuJ89kXAmgBd1froruwgw5xm2m23hxBDxS9lVVfQHW1LvdI0poOKInEvd
-	2icOWgjwiUuYI+qYRC5MY4yHadyxdIzmeYX18ZG5MBkndEt21LGPPe2Oylues+bzZ0Ig4MJ24Fs
-	54X3lcBSARdxUW7Px/7Av/2HqtQB9aU9ek2KujLCxDdvI9jjlpSRHwfEB9Oi38Tfi+xSrCpsEGy
-	aI8wITmMNJOaQIEq261jnoMV89C+issbAxd+UvykfG9JCK9J6z0QdmnAnsz3OmDJaDnsRxfPPB5
-	BIjHXKdMDmgQfXC8DB7PsLUdu1ArUV0dPyWTa97Xa+Y2EseumqjYPXUAfVvr3qT2EIGQImkLd+0
-	n/
-X-Received: by 2002:a05:600c:4e49:b0:4bd:c0f3:c07d with SMTP id 5b1f17b1804b1-4bdcf88fbaamr452407835e9.6.1798683581528;
-        Wed, 30 Dec 2026 18:19:41 -0800 (PST)
-Received: from kube-dc-bastion.. (static.47.218.99.88.clients.your-server.de. [88.99.218.47])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf43731596sm59832995e9.3.2026.12.30.18.19.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 18:19:40 -0800 (PST)
-From: Bohdan Tsap <bohdaq@gmail.com>
-To: deborah.brouwer@collabora.com
-Cc: daniel.almeida@collabora.com,
-	aliceryhl@google.com,
-	dakr@kernel.org,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	ojeda@kernel.org,
-	boris.brezillon@collabora.com,
-	dri-devel@lists.freedesktop.org,
-	rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH] drm/tyr: add missing newlines to log messages
-Date: Thu, 31 Dec 2026 03:19:37 +0100
-Message-ID: <20261231021937.1075676-1-bohdaq@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <azV8XFvlW4uI4ULd@um790>
-References: <azV8XFvlW4uI4ULd@um790>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv3eFDo8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E8AD1F000DB;
+	Thu, 31 Dec 2026 04:59:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798693201;
+	bh=IB0sK4XOFWjWmvdGkPNvp+8R7Em2Vv+p0kJyENrW2fk=;
+	h=From:To:Cc:Subject:Date;
+	b=dv3eFDo85b4T4yaXCWMbejcY0hObjPnaTnpfKdUe56Z0/w540MwxjlFeljltlri3V
+	 nwv/EZp096UtZ2pucZDGR93azv4l/lpgoA7GCuo1TP5LF9QeZWzWKXsClR5e5IBgJO
+	 bqVX73La21q9csjNn8MF7pi8FzWNliFfBM20tc/W7xJY6YXYLCFl36PCXi6DJw+41Y
+	 /ZBFFzFog2BNFo3bHtNpXNBetNCLB8zQE2m+s4r5uGV8y2gkE1lgFEsnpPmzFtOc2w
+	 nZE6INj/dxp0ls7gPOAlKqt6/monX6ZfPqgFFJh2lxv3S4Fr9qX6PCiEJkC3S3wp0E
+	 hTmqzpQwnW5HA==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: Josh Poimboeuf <jpoimboe@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Miguel Ojeda <ojeda@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	patches@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH] objtool/rust: match the generic `unwrap_failed` of Rust 1.101.0
+Date: Thu, 31 Dec 2026 05:59:49 +0100
+Message-ID: <20261231045949.48552-1-ojeda@kernel.org>
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -108,29 +73,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026, Deborah Brouwer wrote:
-> I'm not sure this is correct. For example take the dev_err macro in
-> device.rs. It calls:
-[...]
-> And in vprintk_store(), the dev_info argument is always non-null along
-> this path, so that the LOG_NEWLINE flag is added automatically. And once
-> LOG_NEWLINE is set, prb_final_commit() runs.
-[...]
-> So I don't think these changes are necessary? Or perhaps you have
-> observed some different behaviour?
+Starting with Rust 1.101.0 (released 2026-12-24), under
+`CONFIG_CC_OPTIMIZE_FOR_SIZE=y`, `objtool` may report:
 
-You're right, thanks for tracing it. I checked vprintk_store() and the
-dev_printk path ends the record on its own, so the commit message is
-wrong: nothing is merged or delayed, and I haven't seen any such
-behaviour.
+    lib/find_bit_benchmark_rust.o: warning: objtool: _R..._6kernel6module6Module4init()
+    falls through to next function _R..._13InPlaceModule4initBy_()
 
-The only remaining reason is consistency with the C dev_*() calls and
-the rest of the Rust code, which is the same reason nova-core gave in
-commit 654826aa4a8f ("gpu: nova-core: add missing newlines to several
-print strings").
+due to calls to the `noreturn` symbol:
 
-If that's worth having for Tyr, I'll send a v2 with the commit message
-fixed. If not, please drop it.
+    core::result::unwrap_failed::<kernel::alloc::AllocError>
 
-Thanks,
-Bohdan
+because Rust made `unwrap_failed` generic [1]. It doesn't fail when
+optimizing for performance because each crate gets its own copy of
+the function.
+
+Thus look for the name anywhere in the symbol instead, like we already
+do for `assert_failed`, which is generic too.
+
+This covers `unwrap_failed_inner` as well, so remove its entry.
+
+See commit 56d680dd23c3 ("objtool/rust: list `noreturn` Rust functions")
+for more details.
+
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: stable@vger.kernel.org # 6.12.x (Rust is pinned in older LTSs)
+Link: https://github.com/rust-lang/rust/pull/164059 [1]
+Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+---
+ tools/objtool/check.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/tools/objtool/check.c b/tools/objtool/check.c
+index 4ef5bf97d333..78e714fe5bb7 100644
+--- a/tools/objtool/check.c
++++ b/tools/objtool/check.c
+@@ -200,8 +200,6 @@ static bool is_rust_noreturn(const struct symbol *func)
+ 	       str_ends_with(func->name, "_4core5sliceSp15copy_from_slice17len_mismatch_fail")		||
+ 	       str_ends_with(func->name, "_4core6option13expect_failed")				||
+ 	       str_ends_with(func->name, "_4core6option13unwrap_failed")				||
+-	       str_ends_with(func->name, "_4core6result13unwrap_failed")				||
+-	       str_ends_with(func->name, "_4core6result13unwrap_failed19unwrap_failed_inner")		||
+ 	       str_ends_with(func->name, "_4core9panicking5panic")					||
+ 	       str_ends_with(func->name, "_4core9panicking9panic_fmt")					||
+ 	       str_ends_with(func->name, "_4core9panicking14panic_explicit")				||
+@@ -217,6 +215,7 @@ static bool is_rust_noreturn(const struct symbol *func)
+ 	       str_ends_with(func->name, "_4core9panicking32panic_null_reference_constructed")		||
+ 	       str_ends_with(func->name, "_4core9panicking36panic_misaligned_pointer_dereference")	||
+ 	       str_ends_with(func->name, "_7___rustc17rust_begin_unwind")				||
++	       strstr(func->name, "_4core6result13unwrap_failed")					||
+ 	       strstr(func->name, "_4core9panicking13assert_failed")					||
+ 	       strstr(func->name, "_4core9panicking11panic_const24panic_const_")			||
+ 	       (strstr(func->name, "_4core5slice5index") &&
+
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+-- 
+2.98.0
+
