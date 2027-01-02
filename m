@@ -1,138 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798914576;
-	b=JsLnrkwBxcwwHCUC6UT8diHng/Q2lhE3RIMFIJUv+y0HaklINh4djtWNPrScIMzEcwM0
-	 sp/ecJ99vEfBW6ooUwwU2dzJTogF3hkrNeIJwtmEU/aLLcEutrJHw08T23tSzce38x3E1
-	 L6Zu32bWDqmvuor136zGPwBoubJ8uERyONP7GqeNslDjEKkqXMO6KKIz3qHQA7UyAzHJk
-	 KL/DgABol3hmCAmQfkJIQ3H7t+J40sXP0MqCS67T+mtkuo4ukV7XvGF4tvPi/5lFz6KoS
-	 +lq5f2yoiEH7dT7Pn2vMMvszwTPUk3rebkAXoEidGc8Q0TsfAUtae44MH5aDC7jfgvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798914576;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=42v7p6ysdVcQ/vK6atZ72F40e/Fy7zoEJOAluLGKQfY=;
-	b=fPXhrrvYr6WLpen2/t6whN+D+n2rJnzyMzLAVlfUMa+Nr9polGWITqOwB1sf4A9vO9FE
-	 l77BHoq+3jcb9+igl7VJ7zlU4XnoQCCY9EtIqhhhhM7ZiXS/cSAvhyhYftgXWYXToXdYe
-	 pPWpiYwz+YjbY9wZo9K6wMfqr5oq+iBxwDix485ghR/dA0jBLbf/V2g5VZmkG8SkNyFbG
-	 l2M5yG6ctzGBxgW/llb88j102mHDCZ0OWDAcQGrCeK5fz1xAqQOG3mpFcZmJOZUbbl09y
-	 U2Nky8A34qB8Cw0HiDPqmWxS+fvfPYGXCSOcE26MovUWE2RFyECyWPj61zFHbESwx0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=offbydefault.org;
-	spf=pass smtp.mailfrom=offbydefault.org;
-	dkim=pass header.d=offbydefault.org header.i=@offbydefault.org header.a=rsa-sha256 header.s=fm3 header.b=UA41o1Le;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rktHhifi;
-	arc=none smtp.remote-ip=202.12.124.155
-Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798915004;
+	b=CqO40/xrptpW8EDUOujqU69LaqDFUjHkxSdzDSlLIq8eankrZc+cBeegPMKhNFwslafd
+	 /BOD+ug3gS2P5Dzu4C54QGe2LCr9d3jITsvUOHT0xoItqqZUJ4WWOhTxxidz/nRBa3WtN
+	 bBI6syhsynJTCPV1uXbwUtBo+3Nd0LB6c3oYWPAVrENl91a0lW87oH+vJ9d3IVZ1GD2EH
+	 zgOTGT2XrV6FvuJqYKsP7wy+jkNX98ZBti+BNnL52fVJC2ld8w8c5ifPTjHSdfCYQQ8yS
+	 DyPXF3SUO4nx5k2PXaz42j6KU1NtG0F60gdY64h94nIzyvB34vVc+bRKcT/SYN0Rsqw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798915004;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=3Z+oBZdFS7aO/IVkAotiFuk7afJdOGwx+EbXvFTZORU=;
+	b=cwPI4SD+23Hemko16VzJvW2dLcYP2khB8OPlaH2Kz3dgE/Lj8uWw4VRNATu0rMQCmMS8
+	 o/LlwuLvdlgZ5JrC374mxQF38etvfcLrk5CByGC3jiZe+EAxQYr95R0Zmi1EKG05Cei48
+	 iE550qW1VcIBOIWE/Hmavdq+unXimcoIt4hxRsRvfJucC83AY9vfU4K6fJLZFieLDuLVo
+	 L2m7z+asuU9ARgw48m2RN8kq3vfqVQYUSLqmE2Zm9GxpTNKNOVGGH+XgIVInk3oWCWu/U
+	 tnPcnznnL8zf1o+CMvGay6dgEMsaNXRWK7Sir5bif+OFY1u+6gQT/JQmbt27pdtJvmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4uk7BHI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C27EF606A683
-	for <rust-for-linux@vger.kernel.org>; Sat,  2 Jan 2027 18:29:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C27EF606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=offbydefault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=offbydefault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC84606A31F
+	for <rust-for-linux@vger.kernel.org>; Sat,  2 Jan 2027 18:36:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC84606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=offbydefault.org header.i=@offbydefault.org header.a=rsa-sha256 header.s=fm3 header.b=UA41o1Le;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rktHhifi
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 27DCB7A0122
-	for <rust-for-linux@vger.kernel.org>; Sat,  2 Jan 2027 13:29:34 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Sat, 02 Jan 2027 13:29:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	offbydefault.org; h=cc:cc:content-transfer-encoding:content-type
-	:content-type:date:date:from:from:in-reply-to:message-id
-	:mime-version:reply-to:subject:subject:to:to; s=fm3; t=
-	1798914570; x=1799000970; bh=42v7p6ysdVcQ/vK6atZ72F40e/Fy7zoEJOA
-	luLGKQfY=; b=UA41o1LeIHunnObf8oUYhfHNuHQxg/fmRdSRFg5OF6ts0VhkDdV
-	YTaOOaTH6Rpqn+BPZjlBhVdsea1Urystiq5kEO95iOnWojFZaSXrW2HOeQzFUgeH
-	knr/yVmtO7b0Dp9/QotQ78j+Qt5GI709FEhJQ8J6kecFixIVGffSruCU433+LEvt
-	Rpde+kuWtRLzcpaCB6ZApjKjL9iEyrwPeqqvOuU+tNsafAWlRA53Jwf0YmKMukhh
-	wNEATdJC9k1iIkqfcFD7G8RR5dMgZ/4mlyWKm0Hul/ZiwhczR37VijmB/rU/wnEL
-	T7P7Beuqj9tIyRD9zcwdCCC0wkGRJSpJwtw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1798914570; x=1799000970; bh=42v7p6ysdVcQ/vK6atZ72F40e/Fy
-	7zoEJOAluLGKQfY=; b=rktHhifiJ01K0hQbzzuHF+B14l+IHg8YLYPmXSXwqzb0
-	AkAu4K0KDxwRZwTLvED4iuol2Ui59QQxquw3hGcdWA8G3J/hrpXHwpncjk7yewym
-	jlPyS1Y85NcWYtOLuQfKtlei+Y/wWQBcrQxurAa2v5iBaLgO+YPPOtbSsiYY3G1X
-	KB6nOqt29BeRtH9lec9qAN214QgI2G2CUZaotyUZmFV9PKiNe8eRzH7SBL/VDWAm
-	dClxPABtQLd/Ea4BOFMf4l2IVxr+sPhcfBQtZbF+SeDrZiXGeJGAmsj94/KrMRZR
-	rCP9d7+okavDMhfwWlJeSLP0T1LwdVNrldraZBhPdQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=offbydefault.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798914570; d=offbydefault.org;
-	mf=PHBhdWxAb2ZmYnlkZWZhdWx0Lm9yZz4=;
-	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:Rfd5w9SbfVouYxZIw0dJpfHM6PZdbN+iZtWQMBJC871ba8M
-	Tkbtvc4+xidz/vGEgG0KAYunJKZnlsuXPtM/lObKuzKp61U9Vtkrle922FXpbnG/
-	rkE2JKVTjjOh8IMpjbr96/kNBgIkDyW1CERjow13E7y0SeYtnRJcfcvnhctP3Cl1
-	E3z+0IJO2HnRtH4gCzhVy+cIZ2V0CguqP48sK8YVychJDLX6gqMq3KYqtpxrT/wR
-	9G60FyCGzUpH3VixNsivSwTMyHvdpf2Ok7taXvPtiTlhHJMDVlJJg0Gd54nTo/EF
-	mgwDZoir+ojhB32EI07BjFKy/knSqPLXYfcI1/Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:4LE12eDDeoE9nOMQHc3mSG2UQ3DCG9whr8SysMf4SWU=:jjO1JQTprEwB/y/p5C3KSxFGLL6VB46S1LNKO07v5G8=;
-X-ME-Sender: <xms:CkI5a42sKiYWYGG-KYufvntddRQQMwCRWdRAVBg0zUeBXCZvXjmrCjE>
-    <xme:CkI5a0bX_4yvLxW1dSjkuvtDaG2pKMm_8i19GUeHdFXtow2Keev4m9SBIpcrZ8Fej
-    NmETf66-z2edi1kmA6Y91RQO_90GH_imW1Jo1DB_DRICh6fNPmly9Dn>
-X-ME-Received: <xmr:CkI5a1iRDqh9s-rEHt_VhWgw0-12-juRgGVV4d_78sNL5h_7f4xUeZT8W99gTNe_TCKi>
-X-ME-Proxy-Cause: dmFkZTEiidfmGQsDX2YZocbE52s/rVpErUIQxgQP9oI6X9jqDkl+ysjzIJYbsUJ9QJaWlj
-    4gwjZLgfOAA+vtSatUSelh5CfstmZqNMhGeqMuq6QtoxP7a5SVWy+QMrHDl7KWDaT0RRUz
-    kxMoehJUxNmZE36sHvWx1lyCFGls7cw0Y9H2eGARcFdrJGR0DrH4pvb42zn8RnvTrxPIN0
-    A/N5otHBPRJdzbLvs8kXbusl5VLUXqoGeEvhF0MDG9/wl1emcxTunir5iL9LhlIbiBicb9
-    hnkPZbUCBZlI5iECDf0ChRfaBKfzuRiUwWqQpArID7MLtjAtGggAi9QO+CkCcr32gJVGL4
-    50BKq6E8UoyaBFdznK3qXcbH7ayQckvX03zLIdCKIYI36SzrRl181BAzvN72e8MpE+E7vm
-    EqiefSJx+bJBlUl9932MgDsEQvlQz/9DsXcenIHWHx3EnxVgWJB/7wTUbd1zf2Ww2bj9fU
-    aj885ufNQ2uEnbVzH/Ncvv1F+qtBYRYzQRbb4COPy7iAQe5CJeiAkmv2+lpEuaKiOGWhIk
-    Bnt7BkVf0mtd/dwS1+S61mz7UD/twhxR7hPgdiQj4c2GJh13tzLLE2vQtaof25XtBVvpfJ
-    yqBBMGrEndz3bY2KMWyKzdKMfJCW7fBsgCO74obesupF/ZtA+zF/xOevNOFg
-X-ME-Proxy: <xmx:CkI5a0iapJzIMfiZ23JQ0si0GEW6Ox9XE0QzlUGYIw0O69p2MRys9Q>
-    <xmx:CkI5ayD-N4VkQbcOA1T5pPa_vx4exwk45CjfYBWzRLDfxGSs7HjyUQ>
-    <xmx:CkI5a8-6FCjqoRedSpKAH8z0XL9TxZNV2jBdHwzHw2hfTDf5yjfv0Q>
-    <xmx:CkI5a7DHOz5zlDEFr8Qox41tZmK02VtPRMcsB004_MKoqFMl6nMtPQ>
-    <xmx:CkI5aycVe7QxkbWV_7rOtM8lTu2ZUdNTMVCibQ8m8EcCJ01yEON1LYPg>
-Feedback-ID: ibdbe4ae6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 2 Jan 2027 13:29:28 -0500 (EST)
-From: Paul Ammann <paul@offbydefault.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Arve =?utf-8?q?Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Carlos Llamas <cmllamas@google.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Miguel Ojeda <ojeda@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?q?Bj=C3=B6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?utf-8?q?=C3=96zkan?= <work@onurozkan.dev>,
-	linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	Mohamad Alsadhan <mo@sdhn.cc>,
-	Sagar Taunk <sagartaunk@proton.me>
-Subject: [RFC PATCH] rust_binder: trace Binder page range updates
-Date: Sat,  2 Jan 2027 13:29:08 -0500
-Message-ID: <20270102182910.74366-1-paul@offbydefault.org>
-X-Mailer: git-send-email 2.50.1
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4uk7BHI
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8babd8341ccso1075927b3.0
+        for <rust-for-linux@vger.kernel.org>; Sat, 02 Jan 2027 10:36:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798915002; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QmL7QfZKoH3NOLbO87S0oH2E+CMU499AprXJ5hSUrbufBXaUfy7mm2+UQ17NuQIoen
+         j5YcOCa4QmqvxTQi+ZVEWNuYJw+9IBM3p0XnCOiYyuA/ePq45SK5bV9mplA+wxMPU/yW
+         yCMKiOVoZq50efwrpT9n1bBW9bLe8K+fWQWW8hsVPY92XHDzv1z1DZppkJuw8VDfoMQH
+         Bl2ontKA5lLr651M2xIdVM9BwVUDxvboh2r4U0CzwA5lR7JpF3KbCqMQxsmrYeTJZ/UK
+         YR4V+Wn7UpV5rrg8hvbW9RGE0FzTB6hIN4G0hZxZ9MYuPXa2/IU5/4JQGkzG/I+t7P4e
+         VMGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3Z+oBZdFS7aO/IVkAotiFuk7afJdOGwx+EbXvFTZORU=;
+        fh=E8Bx/tj+Fa3vob2L4z9+MBcKGpHcS/c+3Hl0zCdi50g=;
+        b=PRS2nN5/IsY+WyU9jmCk3iCJQFj2it54Tb3j8RH0lb6lkDxHMLNTH+jpXj07A7Tc9b
+         5nQjyKIwEWWnWXeNXQRTuN32UjlPeNXp2cApUxv7wKtRmTrU87Olo8lkQP67El/W8kUy
+         vFIV/EYn1roCfnFbbUIKVT7nkTwQIJzQpHszXJPeiUcVxd8jUMFyyTHJA4CDMU2hTgkO
+         Ofb0T0KduREZm4bF2/HRQLXvmP2JDjZ0CRPZiK7nVWZvW0/M5MjpiCPmb/2FcLdpopWd
+         ixDI7+RBSn7UMWIfsKUTJeszmWOJyy9YxiIjmC4u0NIl8GVhBlCbFe5vOuu2LrIfdXjw
+         ChRA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798915002; x=1799519802; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3Z+oBZdFS7aO/IVkAotiFuk7afJdOGwx+EbXvFTZORU=;
+        b=r4uk7BHInhvJYeSev44lpHYlCfzX02YOLWE9H+7E5I9NwGlDOiR4Avo0cDW92wsswm
+         igFxff5sk+wdG6iEnqZ46Uz0zwlsZJgcmDLBNXnqgH4ZpOBPVjXAurm1fMygg9GrVi8l
+         MfXV1t/RVTU4IwWoY0VGEeM1L7dDclkJ+wcQcpBLFCZsBJv3rXzlzTAocW8tLE3plBdf
+         RTAleSPchEw0zmwAXkVzIAKElyEFsuO8AZzb3rk/cFDTWW8OmCDFX6Vs6XjbL69iq6vy
+         33yuhJtZcT+QNpPIy4p/n+OKS1GV1GaxC9My5Y6b96fjHVwRi9n7Ou62VkaK//DZb18s
+         /Cyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798915002; x=1799519802;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3Z+oBZdFS7aO/IVkAotiFuk7afJdOGwx+EbXvFTZORU=;
+        b=N4MuBnIw6+1HixEPj8l4j2UcFmRfLwZktXeuLJ9TnSKy0Lt1jGrdUHcajF/5qhHoRe
+         aJ5bjdZXqG3BB8nHtwbtmPbiNvdjm41eLMB6NU//f4tWxp9VI9aFIZUI1Lt/pu/319Da
+         DuF+2MgzQQsm2NdACH3RkLpK0xvQLAvb9twXdZDz9ft6zGfViaS6FAzYk9lv11UrWWMp
+         hmaB1tPJCY26cIwe4cwsz7ZcQq3E2xEIH5ywQ95FY7y4BswiXScTxQ8DNGNIf8Q0keQw
+         ORn4ktQ90ENTNBa+94qS56iUDpGNVobeoXDQ9RyiG8ZPzo3OvRUSVGN1VhDKk4Em1J3w
+         UNrQ==
+X-Forwarded-Encrypted: i=1; AL+hErGeS5yTFThz5Mf7dI+IJsRnA0NT88IYzNz8O1s44qQ7+m7PUvZ9yyq2rtVQ9NvxM/6wLky4zQ3TzjkF357paw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGljgL/D+Eo6leUICC1GuW0Qeyg53FmgMRXq0p7ltRGF9tYPkQT
+	sRRbGbohQ6O1vjly3dgPHmvjxYUh505/vNl4FADGlNy+Zz71tUbqaJf2htuAelDkXZUJdQfqlkJ
+	LsQoFMr6Kr3mYcNqv4Y82i2E7bNixMLs=
+X-Gm-Gg: AZFdTZc5y00C9ND7ROEsYfZBm0XiUbZ8RMzdd4szZASxhF2brXA7587AIsknbLY7v1l
+	x9rD6sBo0cb/SGYGV5KOrColKV8UXD0W4YQjktsfkdeC2Jh+Z5rTIJOVoSa9bSZYK92C7ZxP/ln
+	/E/qiQsXOof+Iu3IMHR0YPDDq/WYHMJ2uhou302NJZD91J+C68bvCmgjtP/Ql/fDCPVAAAf9ku/
+	cTHJSX6OLJnrz/F3rzxv+gVm9dl+Gk1DswhYnyI+K6Dw0NJIvIc7mmJBpLg2Ta6ZPaEPCj4u6dk
+	Vh5W31Kbf0McwN3gCn4KuP7NFZwZ0IZvJt5rUQKFwCmVkhXWvKoGrdqZ+9EAHC+DQzDknAVE8W8
+	ZL6GFqh5Fb4vbMeJB6X8DWOG6fDf8GJ8Y/KYDpds1gl7bnMocY9Gt9QU=
+X-Received: by 2002:a05:690e:11cb:b0:67c:cd5:f5aa with SMTP id
+ 956f58d0204a3-6820eb8fe56mr9590981d50.122.1798915001898; Sat, 02 Jan 2027
+ 10:36:41 -0800 (PST)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -142,150 +103,93 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
+ <20261221172358.4635-4-muchamadcoirulanwar@gmail.com> <20261231183309.7008d6ab@jic23-hlaptop>
+In-Reply-To: <20261231183309.7008d6ab@jic23-hlaptop>
+From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Date: Sun, 3 Jan 2027 01:36:30 +0700
+X-Gm-Features: Aa3M54oJeVgp_DoEg0H2IHqEep0MnqoaHrs92k8N54H2KnYJdff1r5GD0FGsVw8
+Message-ID: <CAO26r3TNz3XL1MUvn=FNUSKRaFXrk8n-mL=hLig0uUzHCYs84A@mail.gmail.com>
+Subject: Re: [RFC PATCH v9 3/4] rust: add minimal IIO subsystem abstractions
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>, 
+	Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, 
+	Mark Brown <broonie@kernel.org>, Joshua Crofts <crofts@kernel.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Markus Probst <markus.probst@posteo.de>, 
+	Bruce Robertson <brucer42@gmail.com>, Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-A transaction buffer release doesn't say whether any pages became
-available for reclaim. For example, when two buffers share a page,
-only the last release can make that page available.
+On Fri, 1 Jan 2027 at 01:33, Jonathan Cameron <jic23@kernel.org> wrote:
+> Anyhow can't see that changing soon so I'll be relying on some tags from
+> the Rust community before I merge this.
 
-Adapt Alice Ryhl's Android binder_update_page_range event to
-report each nonempty range requested by use_range() or passed to
-stop_using_range(). Trace before the loop, so an allocation event
-describes the request even if a later page operation fails.
+Understood
 
-Keep the upstream rust_binder trace system and the C driver's field
-names and units. Convert page indices to byte offsets and record the
-opener's TGID so a worker opening Binder doesn't change the reported
-process ID.
+> My main comment is I'd like to merge the c header change independently
+> as it seems like a good bit of docs improvement.
+>
+> The other one is an esoteric bit of IIO that I'm not sure matter to
+> rust drivers and definitely doesn't matter to I2C ones that aren't
+> opting in to DMA safe buffers.
+>
+> >  IIO CORE KUNIT TESTS
+> > diff --git a/include/linux/iio/iio.h b/include/linux/iio/iio.h
+> > index 9b63785d5aec..e2ffb2b35126 100644
+> > --- a/include/linux/iio/iio.h
+> > +++ b/include/linux/iio/iio.h
+> > @@ -450,8 +450,10 @@ struct iio_trigger; /* forward declaration */
+> >   * @read_raw:                function to request a value from the device.
+> >   *                   mask specifies which value. Note 0 means a reading of
+> >   *                   the channel in question.  Return value will specify the
+> > - *                   type of value returned by the device. val and val2 will
+> > - *                   contain the elements making up the returned value.
+> > + *                   type of value returned by the device. val and val2
+> > + *                   point to writable integer storage valid for the
+> > + *                   duration of the callback. The return value determines
+> > + *                   which outputs contain meaningful data.
+>
+> If you end up doing a v10, please pull this out as a separate patch. It is a good
+> clarification of what is going on.
 
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://github.com/Rust-for-Linux/linux/issues/1226
-Link: https://android.googlesource.com/kernel/common/+/bf400013472fa0e6f563704bc87a366eaaf92ab3
-Signed-off-by: Paul Ammann <paul@offbydefault.org>
----
-In March, Alice questioned the need for buffer and page lifecycle
-events [1]. Would a single range event be useful for distinguishing buffer
-releases from pages becoming reclaimable? This leaves out the per-page
-LRU, allocation and unmap hooks.
+Ack, I'll send the iio.h change as a separate patch so you can
+merge it independently, as I'll likely need some time to update the
+remaining patches for v10.
 
-The Suggested-by tag credits Alice for opening #1226. I'd welcome
-feedback on whether this particular event belongs upstream.
 
-Android also has this event [2]. Here the offsets and lengths are in
-bytes, and the event stays in the upstream rust_binder subsystem.
+> > +        // SAFETY: `indio_dev` is non-null and was allocated by
+> > +        // `iio_device_alloc` with `priv_size > 0`, so `iio_priv()` returns a
+> > +        // non-null pointer to zeroed memory (`kzalloc`) sized for `T`.
+> > +        let priv_ptr = unsafe { iio_priv(indio_dev).cast::<T>() };
+> > +        if !priv_ptr.is_aligned() {
+> > +            // SAFETY: `indio_dev` was allocated by `iio_device_alloc` and `priv_`
+> > +            // has not been initialized, so no destructor needs to run.
+> > +            unsafe { iio_device_free(indio_dev) };
+> > +            return Err(EINVAL);
+> > +        }
+> > +
+> > +        // SAFETY: `priv_ptr` is aligned and points to exclusively owned storage
+>
+> Perhaps say how it is aligned. Key is it's aligned to ARCH_DMA_MINALIGN.
+> Maybe that doesn't matter for how the rust use of buses will occur but it is how
+> we deal with embedding DMA safe buffers in there.  I'm going to guess that might
+> never be relevant for rust divers but maybe it is?
 
-[1] https://lore.kernel.org/rust-for-linux/abgPugGZKSCvLjFX@google.com/
-[2] https://android.googlesource.com/kernel/common/+/b3d5394e6a38b983484493a97b5b407cfc2d2599
+I'm not sure yet how future Rust IIO drivers will handle
+DMA buffers, so noting `IIO_DMA_MINALIGN` here makes sense. I'll update
+the SAFETY comment in v10 to:
 
-Tested on arm64 QEMU with Rust Binder built in. Two synchronous
-transactions shared a page in one test and occupied separate ranges in
-another. With tracing enabled, freeing the first shared buffer emitted
-no release event. The last free emitted one. The second separate range
-started at 4096 bytes on a 4 KiB kernel and 16384 bytes on a 16 KiB
-kernel. Both configurations also passed with the event disabled.
-Binder IPC passed on the unmodified and tracing-disabled 4 KiB builds.
+        // SAFETY: `iio_device_alloc()` aligns `iio_priv()` to
+        // `IIO_DMA_MINALIGN` (`MAX(ARCH_DMA_MINALIGN, sizeof(s64))`), and
+        // `priv_ptr.is_aligned()` above verifies that it satisfies
+        // `align_of::<T>()`. `priv_ptr` points to valid, writable,
+        // exclusively owned storage for `T` that remains at a fixed
+        // address in the separate IIO allocation until `T` is dropped in
+        // place. On initialization failure, the error path only frees the
+        // allocation.
 
- drivers/android/binder/page_range.rs        |  6 ++++--
- drivers/android/binder/rust_binder_events.h | 20 ++++++++++++++++++++
- drivers/android/binder/trace.rs             | 12 +++++++++++-
- 3 files changed, 35 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/android/binder/page_range.rs b/drivers/android/binder/page_range.rs
-index bbfdb46fb2ff..2ad094b42753 100644
---- a/drivers/android/binder/page_range.rs
-+++ b/drivers/android/binder/page_range.rs
-@@ -148,7 +148,7 @@ pub(crate) unsafe fn unregister(&'static self) {
- pub(crate) struct ShrinkablePageRange {
-     /// Shrinker object registered with the kernel.
-     shrinker: &'static Shrinker,
--    /// Pid using this page range. Only used as debugging information.
-+    /// Thread group ID of the task that opened Binder.
-     pid: Pid,
-     /// The mm for the relevant process.
-     mm: ARef<Mm>,
-@@ -293,7 +293,7 @@ impl ShrinkablePageRange {
-     pub(crate) fn new(shrinker: &'static Shrinker) -> impl PinInit<Self, Error> {
-         try_pin_init!(Self {
-             shrinker,
--            pid: kernel::current!().pid(),
-+            pid: kernel::current!().tgid(),
-             mm: ARef::from(&**kernel::current!().mm().ok_or(ESRCH)?),
-             mm_lock <- new_mutex!((), "ShrinkablePageRange::mm"),
-             lock <- new_spinlock!(Inner {
-@@ -379,6 +379,7 @@ pub(crate) fn use_range(&self, start: usize, end: usize) -> Result {
-         let mut inner = self.lock.lock();
-         assert!(end <= inner.size);
- 
-+        crate::trace::trace_update_page_range(self.pid, true, start, end);
-         for i in start..end {
-             // SAFETY: This pointer offset is in bounds.
-             let page_info = unsafe { inner.pages.add(i) };
-@@ -490,6 +491,7 @@ pub(crate) fn stop_using_range(&self, start: usize, end: usize) {
-         let inner = self.lock.lock();
-         assert!(end <= inner.size);
- 
-+        crate::trace::trace_update_page_range(self.pid, false, start, end);
-         for i in (start..end).rev() {
-             // SAFETY: The pointer is in bounds.
-             let page_info = unsafe { inner.pages.add(i) };
-diff --git a/drivers/android/binder/rust_binder_events.h b/drivers/android/binder/rust_binder_events.h
-index 045ab77aa44b..0893e4356644 100644
---- a/drivers/android/binder/rust_binder_events.h
-+++ b/drivers/android/binder/rust_binder_events.h
-@@ -219,6 +219,26 @@ DEFINE_RBINDER_FUNCTION_BUFFER_EVENT(binder_transaction_buffer_release);
- DEFINE_RBINDER_FUNCTION_BUFFER_EVENT(binder_transaction_failed_buffer_release);
- DEFINE_RBINDER_FUNCTION_BUFFER_EVENT(binder_transaction_update_buffer_release);
- 
-+TRACE_EVENT(binder_update_page_range,
-+	TP_PROTO(int pid, bool allocate, size_t start, size_t end),
-+	TP_ARGS(pid, allocate, start, end),
-+	TP_STRUCT__entry(
-+		__field(int, proc)
-+		__field(bool, allocate)
-+		__field(size_t, offset)
-+		__field(size_t, size)
-+	),
-+	TP_fast_assign(
-+		__entry->proc = pid;
-+		__entry->allocate = allocate;
-+		__entry->offset = start;
-+		__entry->size = end - start;
-+	),
-+	TP_printk("proc=%d allocate=%d offset=%zu size=%zu",
-+		  __entry->proc, __entry->allocate,
-+		  __entry->offset, __entry->size)
-+);
-+
- #endif /* _RUST_BINDER_TRACE_H */
- 
- /* This part must be outside protection */
-diff --git a/drivers/android/binder/trace.rs b/drivers/android/binder/trace.rs
-index de2894bcb368..f28e62ca0e28 100644
---- a/drivers/android/binder/trace.rs
-+++ b/drivers/android/binder/trace.rs
-@@ -9,10 +9,12 @@
- use kernel::bindings::{rust_binder_transaction, task_struct};
- use kernel::error::Result;
- use kernel::ffi::{c_int, c_uint, c_ulong};
--use kernel::task::Task;
-+use kernel::page::PAGE_SHIFT;
-+use kernel::task::{Pid, Task};
- use kernel::tracepoint::declare_trace;
- 
- declare_trace! {
-+    unsafe fn binder_update_page_range(pid: c_int, allocate: bool, start: usize, end: usize);
-     unsafe fn binder_ioctl(cmd: c_uint, arg: c_ulong);
-     unsafe fn binder_ioctl_done(ret: c_int);
-     unsafe fn binder_read_done(ret: c_int);
-@@ -142,3 +144,11 @@ pub(crate) fn trace_transaction_update_buffer_release(debug_id: usize) {
-     // SAFETY: This function is always safe to call.
-     unsafe { binder_transaction_update_buffer_release(debug_id as c_int) }
- }
-+
-+#[inline]
-+pub(crate) fn trace_update_page_range(pid: Pid, allocate: bool, start: usize, end: usize) {
-+    // The driver uses page indices, but the trace event reports byte offsets.
-+    // SAFETY: The tracepoint takes only scalar values and does not
-+    // dereference any caller-provided pointers.
-+    unsafe { binder_update_page_range(pid, allocate, start << PAGE_SHIFT, end << PAGE_SHIFT) }
-+}
+Thanks,
+Coirul
