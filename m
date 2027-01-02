@@ -1,102 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798852621;
-	b=LQjriEHYXgCC1CckdBmy5lAye8UYOAD4LY2S+64hRLnlbE+n7UNUvQe7zXN88Xy8VLpu
-	 y1xYuPJ2zdWSRLhQkBzioxnCHmaQ0FG4yR9Co+lDlryPCkTp6YGOQc64iaiBZTOKsbfsu
-	 ETuXdrqE+59p2XWS3DZICwD1SQgMR+0uYdDVHArej43Vfvp4UfcgPKvtCnbGwj9yyExkh
-	 /hwrOVW3SmERDliLqJnDY+0RXkBVZMkJI5nmUoV2adQ/khf5ykh724R3pX2nRfcJDbZv8
-	 8/iJhSk+jYYFWF0eY/8CoaAdmrY2sCte0HEnTAjf19iMVE9NWO4tZjBJrNDSfdgMMaA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798852621;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=G7HEWuLpXkFnFeupKt8FktKz0SVczsR7218f5dddxoo=;
-	b=Mx3an7SJ/aOopE/eugxjie//yO7mdhvsp0rDzjx63UpEDUyTn0ZUq4VtPX7tjg8U+T/a
-	 pld3YeidZsxSFALoDlejVDvacqax34uU7TMTSPp9tX4t9vduHn8JcsdERNRvdupq7zH6d
-	 I7c0QgyfeoSU8f1T+qM5VTPLttnlkfqmZNeOkOrl3wJHGQAykG3/whG2MqiVxn9nepjur
-	 0YYIG4sr7CfIXZG69Vysw5uI48nM9fAyJwWEAAmXihvivA+EWGjuVmBqh/4hw33i/p1MG
-	 u/vYFb9Wbecbosc9e6dMndHw68mIRvNw2B3tza+Wb7NtLkrrlELZNehT9wIq85hLixg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DaisGxxY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.53
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010053.outbound.protection.outlook.com [52.101.46.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798914576;
+	b=JsLnrkwBxcwwHCUC6UT8diHng/Q2lhE3RIMFIJUv+y0HaklINh4djtWNPrScIMzEcwM0
+	 sp/ecJ99vEfBW6ooUwwU2dzJTogF3hkrNeIJwtmEU/aLLcEutrJHw08T23tSzce38x3E1
+	 L6Zu32bWDqmvuor136zGPwBoubJ8uERyONP7GqeNslDjEKkqXMO6KKIz3qHQA7UyAzHJk
+	 KL/DgABol3hmCAmQfkJIQ3H7t+J40sXP0MqCS67T+mtkuo4ukV7XvGF4tvPi/5lFz6KoS
+	 +lq5f2yoiEH7dT7Pn2vMMvszwTPUk3rebkAXoEidGc8Q0TsfAUtae44MH5aDC7jfgvA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798914576;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=42v7p6ysdVcQ/vK6atZ72F40e/Fy7zoEJOAluLGKQfY=;
+	b=fPXhrrvYr6WLpen2/t6whN+D+n2rJnzyMzLAVlfUMa+Nr9polGWITqOwB1sf4A9vO9FE
+	 l77BHoq+3jcb9+igl7VJ7zlU4XnoQCCY9EtIqhhhhM7ZiXS/cSAvhyhYftgXWYXToXdYe
+	 pPWpiYwz+YjbY9wZo9K6wMfqr5oq+iBxwDix485ghR/dA0jBLbf/V2g5VZmkG8SkNyFbG
+	 l2M5yG6ctzGBxgW/llb88j102mHDCZ0OWDAcQGrCeK5fz1xAqQOG3mpFcZmJOZUbbl09y
+	 U2Nky8A34qB8Cw0HiDPqmWxS+fvfPYGXCSOcE26MovUWE2RFyECyWPj61zFHbESwx0w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=offbydefault.org;
+	spf=pass smtp.mailfrom=offbydefault.org;
+	dkim=pass header.d=offbydefault.org header.i=@offbydefault.org header.a=rsa-sha256 header.s=fm3 header.b=UA41o1Le;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rktHhifi;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B746606A31F
-	for <rust-for-linux@vger.kernel.org>; Sat,  2 Jan 2027 01:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B746606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C27EF606A683
+	for <rust-for-linux@vger.kernel.org>; Sat,  2 Jan 2027 18:29:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C27EF606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=offbydefault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=offbydefault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DaisGxxY
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SBDO0Gla4u1Tx7WTH098xhff21ipxYSauxSnfkWl8WU0Eu2j+eIjQZtF9k1dYpZh0300mF+sJeXQ26sed2kRFpNJR0Uc+Jrpz7VpQO8L5b56nV8tvvQzwSo7rgl4XcI6eb6WMwFNDxfIC6RnEXTC4hWzBO0Qq4XkdzSnI0b/OeB4/BtxW1ZPRmA0jcCs8noS4Ea+kJ1l1dytPtt9zx6vpkX7zXoQit+dcv99a6afSxntpAtZ/hGfMDmsNpfUyWnexU2OeNlF/jCZ1v3DXWiNynX1Dk86zBZ6JXOodFyeu2ErFzbld98T9n3o2paxg/MrW6yFXHcZOPPrPwZLAQgPJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=G7HEWuLpXkFnFeupKt8FktKz0SVczsR7218f5dddxoo=;
- b=j6QgPGjJ68Kk0ElW57QM/qrWSAhiAdNNbutyh/HB7l/PBAoqtDOM6IniynpziY/+Al0gqnRtEhXEpxmpwXDDBt73dnaoUCjqM7iVqRpb7JE4idtc5uVbGAeX7oHQDxuj/c8510Aaxx3Tphkkzj71OdFS35fP4BEQ1L9/TRxdPAjqAesX7hj8IVWHVTwDTrm2HpviKzsFtdRtmkGycYEFdSIiNtLP21TtCfGaCeGnTZ2VQvWwyeduYvxFgbrjNLHuYBguW7oOfTGMu74q4GpOVspGrzq1h4hZPTSuOJv5GCcSEN5VF7SjPzu8Nm4cxMNPqtUKGyjOlSNjuI2TrNZ6qA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=G7HEWuLpXkFnFeupKt8FktKz0SVczsR7218f5dddxoo=;
- b=DaisGxxYN9W6uT2QYLlnh5H2FJcfDgCLGwAjEV55y868ZZMGmsPV7MhR7XRUZsihuS2OAKLrTp4ea93yVSUv1GGwMX30LCuav3SiY9FOyB7K6OFUX1oPbyiDrDa4gJWLgDkKJZi03zbWfFuSG8EG1zFh9k6zy0iG8cYjilzPtrHW17ft4fu5QhTLVXmfMWex8T7cveARC+/5FPyfMwRojJESWgbCxpWKMBDNWefURxtC202zqeMV63KOvAOPciCRA/4bEnTy1l7Xnzxr0ComIJoiyPKh0kbqwYPm94iN1vT7Kq4JAXjxxOPR9I5ocbiu1kzsY8XZPKSZ1aTRPBQ9zg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by SA1PR12MB9004.namprd12.prod.outlook.com (2603:10b6:806:388::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Sat, 2 Jan 2027
- 01:16:54 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0779.010; Sat, 2 Jan 2027
- 01:16:54 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 02 Jan 2027 10:16:50 +0900
-Message-Id: <DO08152XFDO7.3BVV2N7DJUP2O@nvidia.com>
-Cc: "David Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
- "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
- "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary
- Guo" <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- "Janne Grunau" <j@jananu.net>, "Asahi Lina" <lina+kernel@asahilina.net>,
- "Lyude Paul" <lyude.paul@maintainer.cc>, <dri-devel@lists.freedesktop.org>,
- <rust-for-linux@vger.kernel.org>
-Subject: Re: [PATCH] rust: drm: gem: shmem: fix SAFETY comment referencing
- from_gem_obj()
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Amin GATTOUT" <amin.gattout@gmail.com>
-References: <20270101-shmem-safety-comment-v1-1-231bebb64469@gmail.com>
-In-Reply-To: <20270101-shmem-safety-comment-v1-1-231bebb64469@gmail.com>
-X-ClientProxiedBy: TYCP286CA0301.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:38b::17) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	dkim=pass (2048-bit key, unprotected) header.d=offbydefault.org header.i=@offbydefault.org header.a=rsa-sha256 header.s=fm3 header.b=UA41o1Le;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rktHhifi
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 27DCB7A0122
+	for <rust-for-linux@vger.kernel.org>; Sat,  2 Jan 2027 13:29:34 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Sat, 02 Jan 2027 13:29:34 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	offbydefault.org; h=cc:cc:content-transfer-encoding:content-type
+	:content-type:date:date:from:from:in-reply-to:message-id
+	:mime-version:reply-to:subject:subject:to:to; s=fm3; t=
+	1798914570; x=1799000970; bh=42v7p6ysdVcQ/vK6atZ72F40e/Fy7zoEJOA
+	luLGKQfY=; b=UA41o1LeIHunnObf8oUYhfHNuHQxg/fmRdSRFg5OF6ts0VhkDdV
+	YTaOOaTH6Rpqn+BPZjlBhVdsea1Urystiq5kEO95iOnWojFZaSXrW2HOeQzFUgeH
+	knr/yVmtO7b0Dp9/QotQ78j+Qt5GI709FEhJQ8J6kecFixIVGffSruCU433+LEvt
+	Rpde+kuWtRLzcpaCB6ZApjKjL9iEyrwPeqqvOuU+tNsafAWlRA53Jwf0YmKMukhh
+	wNEATdJC9k1iIkqfcFD7G8RR5dMgZ/4mlyWKm0Hul/ZiwhczR37VijmB/rU/wnEL
+	T7P7Beuqj9tIyRD9zcwdCCC0wkGRJSpJwtw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1798914570; x=1799000970; bh=42v7p6ysdVcQ/vK6atZ72F40e/Fy
+	7zoEJOAluLGKQfY=; b=rktHhifiJ01K0hQbzzuHF+B14l+IHg8YLYPmXSXwqzb0
+	AkAu4K0KDxwRZwTLvED4iuol2Ui59QQxquw3hGcdWA8G3J/hrpXHwpncjk7yewym
+	jlPyS1Y85NcWYtOLuQfKtlei+Y/wWQBcrQxurAa2v5iBaLgO+YPPOtbSsiYY3G1X
+	KB6nOqt29BeRtH9lec9qAN214QgI2G2CUZaotyUZmFV9PKiNe8eRzH7SBL/VDWAm
+	dClxPABtQLd/Ea4BOFMf4l2IVxr+sPhcfBQtZbF+SeDrZiXGeJGAmsj94/KrMRZR
+	rCP9d7+okavDMhfwWlJeSLP0T1LwdVNrldraZBhPdQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=offbydefault.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798914570; d=offbydefault.org;
+	mf=PHBhdWxAb2ZmYnlkZWZhdWx0Lm9yZz4=;
+	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:Rfd5w9SbfVouYxZIw0dJpfHM6PZdbN+iZtWQMBJC871ba8M
+	Tkbtvc4+xidz/vGEgG0KAYunJKZnlsuXPtM/lObKuzKp61U9Vtkrle922FXpbnG/
+	rkE2JKVTjjOh8IMpjbr96/kNBgIkDyW1CERjow13E7y0SeYtnRJcfcvnhctP3Cl1
+	E3z+0IJO2HnRtH4gCzhVy+cIZ2V0CguqP48sK8YVychJDLX6gqMq3KYqtpxrT/wR
+	9G60FyCGzUpH3VixNsivSwTMyHvdpf2Ok7taXvPtiTlhHJMDVlJJg0Gd54nTo/EF
+	mgwDZoir+ojhB32EI07BjFKy/knSqPLXYfcI1/Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:4LE12eDDeoE9nOMQHc3mSG2UQ3DCG9whr8SysMf4SWU=:jjO1JQTprEwB/y/p5C3KSxFGLL6VB46S1LNKO07v5G8=;
+X-ME-Sender: <xms:CkI5a42sKiYWYGG-KYufvntddRQQMwCRWdRAVBg0zUeBXCZvXjmrCjE>
+    <xme:CkI5a0bX_4yvLxW1dSjkuvtDaG2pKMm_8i19GUeHdFXtow2Keev4m9SBIpcrZ8Fej
+    NmETf66-z2edi1kmA6Y91RQO_90GH_imW1Jo1DB_DRICh6fNPmly9Dn>
+X-ME-Received: <xmr:CkI5a1iRDqh9s-rEHt_VhWgw0-12-juRgGVV4d_78sNL5h_7f4xUeZT8W99gTNe_TCKi>
+X-ME-Proxy-Cause: dmFkZTEiidfmGQsDX2YZocbE52s/rVpErUIQxgQP9oI6X9jqDkl+ysjzIJYbsUJ9QJaWlj
+    4gwjZLgfOAA+vtSatUSelh5CfstmZqNMhGeqMuq6QtoxP7a5SVWy+QMrHDl7KWDaT0RRUz
+    kxMoehJUxNmZE36sHvWx1lyCFGls7cw0Y9H2eGARcFdrJGR0DrH4pvb42zn8RnvTrxPIN0
+    A/N5otHBPRJdzbLvs8kXbusl5VLUXqoGeEvhF0MDG9/wl1emcxTunir5iL9LhlIbiBicb9
+    hnkPZbUCBZlI5iECDf0ChRfaBKfzuRiUwWqQpArID7MLtjAtGggAi9QO+CkCcr32gJVGL4
+    50BKq6E8UoyaBFdznK3qXcbH7ayQckvX03zLIdCKIYI36SzrRl181BAzvN72e8MpE+E7vm
+    EqiefSJx+bJBlUl9932MgDsEQvlQz/9DsXcenIHWHx3EnxVgWJB/7wTUbd1zf2Ww2bj9fU
+    aj885ufNQ2uEnbVzH/Ncvv1F+qtBYRYzQRbb4COPy7iAQe5CJeiAkmv2+lpEuaKiOGWhIk
+    Bnt7BkVf0mtd/dwS1+S61mz7UD/twhxR7hPgdiQj4c2GJh13tzLLE2vQtaof25XtBVvpfJ
+    yqBBMGrEndz3bY2KMWyKzdKMfJCW7fBsgCO74obesupF/ZtA+zF/xOevNOFg
+X-ME-Proxy: <xmx:CkI5a0iapJzIMfiZ23JQ0si0GEW6Ox9XE0QzlUGYIw0O69p2MRys9Q>
+    <xmx:CkI5ayD-N4VkQbcOA1T5pPa_vx4exwk45CjfYBWzRLDfxGSs7HjyUQ>
+    <xmx:CkI5a8-6FCjqoRedSpKAH8z0XL9TxZNV2jBdHwzHw2hfTDf5yjfv0Q>
+    <xmx:CkI5a7DHOz5zlDEFr8Qox41tZmK02VtPRMcsB004_MKoqFMl6nMtPQ>
+    <xmx:CkI5aycVe7QxkbWV_7rOtM8lTu2ZUdNTMVCibQ8m8EcCJ01yEON1LYPg>
+Feedback-ID: ibdbe4ae6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 2 Jan 2027 13:29:28 -0500 (EST)
+From: Paul Ammann <paul@offbydefault.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Arve =?utf-8?q?Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Carlos Llamas <cmllamas@google.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?q?Bj=C3=B6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?utf-8?q?=C3=96zkan?= <work@onurozkan.dev>,
+	linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	Mohamad Alsadhan <mo@sdhn.cc>,
+	Sagar Taunk <sagartaunk@proton.me>
+Subject: [RFC PATCH] rust_binder: trace Binder page range updates
+Date: Sat,  2 Jan 2027 13:29:08 -0500
+Message-ID: <20270102182910.74366-1-paul@offbydefault.org>
+X-Mailer: git-send-email 2.50.1
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -106,115 +142,150 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|SA1PR12MB9004:EE_
-X-MS-Office365-Filtering-Correlation-Id: 644e7d67-52da-4395-d9a3-08df686e1638
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|10070799003|7416014|376014|366016|23010399003|1800799024|11063799006|56012099006|261009223027099003|6133799003|22082099003|18002099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Y1Pm8bZm6rZFS5vu7dc+lsX0yGsaaZbmxLrSWhuigmNVvuxxxfrHH7+AuN96iIHFXr6Txsaf88nRsGhPhCXRaeXV3bNmJI4KnQXSMzTImkDcwSAz8cIyXfFQIq2d+1MWPgqp/X/MZTgWq7Fl9vBy3/Z4A7S/H9GBV4Cqa9+GpHmmXBOLbzSI6mM2aqMlRtUprKr+vt9vQvdERJPPtgZPhDe1KFVYPBN1YP8xDWunwH8pHu4bvhsLqE3NZUbGk1VSwiTWb8YVnEgooGai1IYF4v+CG+Y5ZF3P2ieMhmcZyp3ICb36Pg8PPDNszhbldM8KILz67m1oK2NIl6g5CN6Ac1KkBtEbiDlaVQSqbxSReb5pDJMkzbmEyzaAyurQDmCbmlxAnnVG2DNQyH5Uyq2K6fOsCTdnP7Spx4oeasqvA7be7yfvvn2hj0cDlQ/xj02Ds+l/HerGXcPi52gsznl2/HhSrtV7lvXXAvhy18TNj7yEFh4oTUZJ6zVH4Ru8DW/9fuxAodH/gsH761iaE7BJTt2/IJVbUoZ1AXgUz3d946vanjK/QPsMbqgXQTbYBUNd22lox1WAJL9BHtpbCtHb9naC+S5ca17ID5OSXvshvCAHgvFiBBKMHt69ttaiibGvDqP/XACcvmj5HQM+ej+P58jyAKlNvkpW1NBqaujUNZA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(10070799003)(7416014)(376014)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Z0NXQlhBWmZwcExoWFl5SEc5WVhnRUdwWEpMcnYrNE9vbEFXYnNpRWdRblFo?=
- =?utf-8?B?RmlIUkFTSUFXaGVQMHh4NlhvZUhvbHRTVDJ1bXRuYms3VGY1VmNjMnphMUdB?=
- =?utf-8?B?dlN5cjloWnczWU9oMXdiT3p4QmVvcHBYYjBsSlNROHp1cWwrVHZ4YXdTU1Na?=
- =?utf-8?B?WkdablZlazRseDhQdWgyM2k5dEpxaEhwMWwvTmVkOEdWZTdYNWk1QUg4MmRM?=
- =?utf-8?B?d0x1MzdNVkVpSHQ5VlRYaE90RXh1VkI4c0xlNFZ6a25TMllta2phdG9YaGtJ?=
- =?utf-8?B?K0MrcXMxeXc1L25MdEJ4N3BjRWl2Y1Z6NEd3VU5ZdHJJU3NZNlVjdGw5ZERB?=
- =?utf-8?B?VTVRWTk5LzBVTzAvQ05ENDViNjZoMzVXWnRLVml6Q1J4bGs0N08xRU9SUmh0?=
- =?utf-8?B?OFNaUFNDN3ZzK09uVHlkeE9VR3lPc3Awenk1Qms2bFNyQWkvL0JUMEdibzBx?=
- =?utf-8?B?R3R4cGdTSUZkanphNC9Pc09OdzBRSGtJdlU5M3lSRFNQdmhHMksweVUvUW05?=
- =?utf-8?B?eEMyUDF0YjA3bjFReXhyRERXaTZuOFlkK2dTeVp4TU5oZGtCNkpnTWdBRVVL?=
- =?utf-8?B?am5zeWM4Z3FNQ3pYMGVnMUVDajZjSHdCcnVtUUQyUXBWem5tZm9DU2hUSEkz?=
- =?utf-8?B?bGhiTzRxSlpBcSt0WCtIWEoyL0RwQ1NDOWNTWWRaaGgrTFd2VEpXK1lFeW9V?=
- =?utf-8?B?aEU2cGhpVUlDQWI0U1plc0pZV0xtd1F6dlZSRmVvb1BQeVBJc012QVNkMUxp?=
- =?utf-8?B?SGgwZ2dTaW1iY29xWVViVXJ4QWhSVkgvcmg5bTBPemdBcFlPT01NK3I5TDc3?=
- =?utf-8?B?alpscUR6SThjVlI5d1RwZi9yVkw4WUROK0RxSUJqeUlzcGc3RDhkU2tMbzZ6?=
- =?utf-8?B?YXZBYzZhRFJ1R1V5RW1nR1hnM0p1ZHZJY2o3NjBscHFqUnF2d0d0cWtKdjdq?=
- =?utf-8?B?Lyt4dzlQNlRLOGJleXZiV3JGNGZrR2pQTkpmV3VQcXNFanVwZnp5QUgrVHpi?=
- =?utf-8?B?aEZ3V1lsMWN2Y1NGZXFNRzVBenV6cXdlLzhJR2RwaHQ1SWdiUXFLRW81dVpX?=
- =?utf-8?B?dUk4cHhXQ242SGhBK1YrcWxTRkZRenQ1NXVrUE1hblgwblZ5MEZMb1VyZkRC?=
- =?utf-8?B?SnRJaGFKTWJ0cThUVXhYSVVUeklDUFZsSGhYb2YvT0IwbmRNUGJwVmg5cW0y?=
- =?utf-8?B?QkxDajhqQjczbUkwRk9iMGpUQnhXVE1ha1VTdmN3VTZCTFVmdk1PUlgxYnVJ?=
- =?utf-8?B?T2xzT1BBQ21qQkE0bEYwL2psNldjZlpaMVFLV1lrSWpTKzVVSnVnd01taExU?=
- =?utf-8?B?VE53ZVJMNkJLeFJDbEpFSEpXQlNGMDBxT2t5dTVmaFFpUFRIZTFSL3h1ZEVn?=
- =?utf-8?B?WU5MR3l4NHhMK2FEM3BZakdENWs5djMzYzFsZU5lVDFyOXEyNjQ4OGluMlAy?=
- =?utf-8?B?Q1JCOGtHbDdmKzNlK0dLeDBGaUpSSmtpa1NpaWJ2d29wVWcyVUtQV3FqbXFT?=
- =?utf-8?B?SGQ4ZzdHKzQyaWh5cWRYaDNrRkZGL3dCZHpZTUJsNkF6Y3ZTSmdXQk9HWmEz?=
- =?utf-8?B?VHZRbHZVZnVVVHY0cjl1ZDhuWUlJNW5MR1VIcVBSeU9TaEpvRm1sVFNlRWF2?=
- =?utf-8?B?MkM0bzhtMUw2MEZiYjlha3Fvdk9GVmY5UmtSYTZVZENjUEpFbmJxTUM0YXk2?=
- =?utf-8?B?QWY0WWFkSllFTm5OY2I3Z004aS9qR0tZcTN6eno0aFNSYUtRMG5IZ2I4N2dr?=
- =?utf-8?B?cHl0U0lYNm1MMFVhOEZpR205MUVqakU4bzJzamRmcXNiWElTN2Ftd2xibG5C?=
- =?utf-8?B?OGxJblpNSkxrNFpLbTFMRnB0TGRsMFFzSUJUbVRZbG5UK0VXSm5HSmZKUmFG?=
- =?utf-8?B?VC9Ed2tTUlZBVlY3aGpEamhhUlNVaXFONDRWRjVjWDdVRjVVeEtoMnpSRWF3?=
- =?utf-8?B?OHAzMW1vQUIyNk56Rk9jSkNYc0J3WS81Y2lHbGFCcjNCVEpnVFRLUjZJYlJX?=
- =?utf-8?B?RXQwVGZHemM2Y3VwcXA2OURJV0NNUGQzTTBVbzVSQm0wMGRwd1ZCeExqYTlk?=
- =?utf-8?B?Rld3Rjd2ajRIaUQ1RHpCTTBVZC91QWJzM00zcTZHRFpqZXhkQTdjd21HL3U3?=
- =?utf-8?B?aWhOK2duZUFoVjF6QjB5RmwzWFZZZzJMQ0NFNmlvMG5qcVQ5R3BUNEZUb2Nh?=
- =?utf-8?B?YjlrUnhCQXRIOFM5YXlWWW16NmYybjZ6ZlhTU0J1RW42OEVmeC83WEJnbW5V?=
- =?utf-8?B?VGV2ZVpCNWMreEJuNGh6cUJLOVd1R0tkZHpxeThNbWRQR3REYlNIN1NuTTdv?=
- =?utf-8?B?eEttTkhhR1M3Q3RKY3RXbnJWblg4aTJIUmsxeVFWMFpjbXlZRnB4MloySWFC?=
- =?utf-8?Q?wE0QX/RiXrOl5VhMfsWPruCrGfa5nZ9nx5LrNZA4uOKvI?=
-X-MS-Exchange-AntiSpam-MessageData-1: uqvx/E+JSnCNbA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 644e7d67-52da-4395-d9a3-08df686e1638
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Jan 2027 01:16:54.0487
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Eh94yuUvbQxwfa5wdtbef4F8sqRQx/aLh1QY+BWEb/AxnaBkrrRIVuta2HVscnnBSxHW1mDMXXIoMhn7CmAI7w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB9004
+Content-Transfer-Encoding: 8bit
 
-On Fri Jan 1, 2027 at 7:26 PM JST, Amin GATTOUT wrote:
-> The SAFETY comment in shmem::Object::from_raw() refers to the safety
-> contract of from_gem_obj(), but there is no function with that name.
->
-> IntoGEMObject::from_gem_obj() became as_ref() in commit 36b1ccbfa0c2
-> ("rust: drm: gem: Refactor IntoGEMObject::from_gem_obj() to as_ref()"),
-> which was then renamed in commit 917b10d90990 ("drm: rust: rename
-> as_ref() to from_raw() for drm constructors").
->
-> Use the current name, from_raw(), in the comment.
->
-> Fixes: 80df573af9ef ("rust: drm: gem: shmem: Add DRM shmem helper abstrac=
-tion")
-> Signed-off-by: Amin GATTOUT <amin.gattout@gmail.com>
-> ---
->  rust/kernel/drm/gem/shmem.rs | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
-> index 2a07990ef366..97416d87a9a1 100644
-> --- a/rust/kernel/drm/gem/shmem.rs
-> +++ b/rust/kernel/drm/gem/shmem.rs
-> @@ -370,7 +370,7 @@ fn as_raw(&self) -> *mut bindings::drm_gem_object {
->      }
-> =20
->      unsafe fn from_raw<'a>(obj: *mut bindings::drm_gem_object) -> &'a Se=
-lf {
-> -        // SAFETY: The safety contract of from_gem_obj() guarantees that=
- `obj` is contained within
-> +        // SAFETY: The safety contract of from_raw() guarantees that `ob=
-j` is contained within
+A transaction buffer release doesn't say whether any pages became
+available for reclaim. For example, when two buffers share a page,
+only the last release can make that page available.
 
-nit: `from_raw()`.
+Adapt Alice Ryhl's Android binder_update_page_range event to
+report each nonempty range requested by use_range() or passed to
+stop_using_range(). Trace before the loop, so an allocation event
+describes the request even if a later page operation fails.
 
-Regardless,
+Keep the upstream rust_binder trace system and the C driver's field
+names and units. Convert page indices to byte offsets and record the
+opener's TGID so a worker opening Binder doesn't change the reported
+process ID.
 
-Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
+Suggested-by: Alice Ryhl <aliceryhl@google.com>
+Link: https://github.com/Rust-for-Linux/linux/issues/1226
+Link: https://android.googlesource.com/kernel/common/+/bf400013472fa0e6f563704bc87a366eaaf92ab3
+Signed-off-by: Paul Ammann <paul@offbydefault.org>
+---
+In March, Alice questioned the need for buffer and page lifecycle
+events [1]. Would a single range event be useful for distinguishing buffer
+releases from pages becoming reclaimable? This leaves out the per-page
+LRU, allocation and unmap hooks.
 
-Drive-by comment: the block's SAFETY comment appears to be incomplete.
-Its second line turns a pointer into a reference without justifying its
-validity (which can also be derived from the safety contract of
-`from_raw`).
+The Suggested-by tag credits Alice for opening #1226. I'd welcome
+feedback on whether this particular event belongs upstream.
 
-The second line could maybe be moved into its own unsafe block with its
-own comment. It also looks better as multi-line `unsafe` blocks are not
-common and often indicate this very problem.
+Android also has this event [2]. Here the offsets and lengths are in
+bytes, and the event stays in the upstream rust_binder subsystem.
+
+[1] https://lore.kernel.org/rust-for-linux/abgPugGZKSCvLjFX@google.com/
+[2] https://android.googlesource.com/kernel/common/+/b3d5394e6a38b983484493a97b5b407cfc2d2599
+
+Tested on arm64 QEMU with Rust Binder built in. Two synchronous
+transactions shared a page in one test and occupied separate ranges in
+another. With tracing enabled, freeing the first shared buffer emitted
+no release event. The last free emitted one. The second separate range
+started at 4096 bytes on a 4 KiB kernel and 16384 bytes on a 16 KiB
+kernel. Both configurations also passed with the event disabled.
+Binder IPC passed on the unmodified and tracing-disabled 4 KiB builds.
+
+ drivers/android/binder/page_range.rs        |  6 ++++--
+ drivers/android/binder/rust_binder_events.h | 20 ++++++++++++++++++++
+ drivers/android/binder/trace.rs             | 12 +++++++++++-
+ 3 files changed, 35 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/android/binder/page_range.rs b/drivers/android/binder/page_range.rs
+index bbfdb46fb2ff..2ad094b42753 100644
+--- a/drivers/android/binder/page_range.rs
++++ b/drivers/android/binder/page_range.rs
+@@ -148,7 +148,7 @@ pub(crate) unsafe fn unregister(&'static self) {
+ pub(crate) struct ShrinkablePageRange {
+     /// Shrinker object registered with the kernel.
+     shrinker: &'static Shrinker,
+-    /// Pid using this page range. Only used as debugging information.
++    /// Thread group ID of the task that opened Binder.
+     pid: Pid,
+     /// The mm for the relevant process.
+     mm: ARef<Mm>,
+@@ -293,7 +293,7 @@ impl ShrinkablePageRange {
+     pub(crate) fn new(shrinker: &'static Shrinker) -> impl PinInit<Self, Error> {
+         try_pin_init!(Self {
+             shrinker,
+-            pid: kernel::current!().pid(),
++            pid: kernel::current!().tgid(),
+             mm: ARef::from(&**kernel::current!().mm().ok_or(ESRCH)?),
+             mm_lock <- new_mutex!((), "ShrinkablePageRange::mm"),
+             lock <- new_spinlock!(Inner {
+@@ -379,6 +379,7 @@ pub(crate) fn use_range(&self, start: usize, end: usize) -> Result {
+         let mut inner = self.lock.lock();
+         assert!(end <= inner.size);
+ 
++        crate::trace::trace_update_page_range(self.pid, true, start, end);
+         for i in start..end {
+             // SAFETY: This pointer offset is in bounds.
+             let page_info = unsafe { inner.pages.add(i) };
+@@ -490,6 +491,7 @@ pub(crate) fn stop_using_range(&self, start: usize, end: usize) {
+         let inner = self.lock.lock();
+         assert!(end <= inner.size);
+ 
++        crate::trace::trace_update_page_range(self.pid, false, start, end);
+         for i in (start..end).rev() {
+             // SAFETY: The pointer is in bounds.
+             let page_info = unsafe { inner.pages.add(i) };
+diff --git a/drivers/android/binder/rust_binder_events.h b/drivers/android/binder/rust_binder_events.h
+index 045ab77aa44b..0893e4356644 100644
+--- a/drivers/android/binder/rust_binder_events.h
++++ b/drivers/android/binder/rust_binder_events.h
+@@ -219,6 +219,26 @@ DEFINE_RBINDER_FUNCTION_BUFFER_EVENT(binder_transaction_buffer_release);
+ DEFINE_RBINDER_FUNCTION_BUFFER_EVENT(binder_transaction_failed_buffer_release);
+ DEFINE_RBINDER_FUNCTION_BUFFER_EVENT(binder_transaction_update_buffer_release);
+ 
++TRACE_EVENT(binder_update_page_range,
++	TP_PROTO(int pid, bool allocate, size_t start, size_t end),
++	TP_ARGS(pid, allocate, start, end),
++	TP_STRUCT__entry(
++		__field(int, proc)
++		__field(bool, allocate)
++		__field(size_t, offset)
++		__field(size_t, size)
++	),
++	TP_fast_assign(
++		__entry->proc = pid;
++		__entry->allocate = allocate;
++		__entry->offset = start;
++		__entry->size = end - start;
++	),
++	TP_printk("proc=%d allocate=%d offset=%zu size=%zu",
++		  __entry->proc, __entry->allocate,
++		  __entry->offset, __entry->size)
++);
++
+ #endif /* _RUST_BINDER_TRACE_H */
+ 
+ /* This part must be outside protection */
+diff --git a/drivers/android/binder/trace.rs b/drivers/android/binder/trace.rs
+index de2894bcb368..f28e62ca0e28 100644
+--- a/drivers/android/binder/trace.rs
++++ b/drivers/android/binder/trace.rs
+@@ -9,10 +9,12 @@
+ use kernel::bindings::{rust_binder_transaction, task_struct};
+ use kernel::error::Result;
+ use kernel::ffi::{c_int, c_uint, c_ulong};
+-use kernel::task::Task;
++use kernel::page::PAGE_SHIFT;
++use kernel::task::{Pid, Task};
+ use kernel::tracepoint::declare_trace;
+ 
+ declare_trace! {
++    unsafe fn binder_update_page_range(pid: c_int, allocate: bool, start: usize, end: usize);
+     unsafe fn binder_ioctl(cmd: c_uint, arg: c_ulong);
+     unsafe fn binder_ioctl_done(ret: c_int);
+     unsafe fn binder_read_done(ret: c_int);
+@@ -142,3 +144,11 @@ pub(crate) fn trace_transaction_update_buffer_release(debug_id: usize) {
+     // SAFETY: This function is always safe to call.
+     unsafe { binder_transaction_update_buffer_release(debug_id as c_int) }
+ }
++
++#[inline]
++pub(crate) fn trace_update_page_range(pid: Pid, allocate: bool, start: usize, end: usize) {
++    // The driver uses page indices, but the trace event reports byte offsets.
++    // SAFETY: The tracepoint takes only scalar values and does not
++    // dereference any caller-provided pointers.
++    unsafe { binder_update_page_range(pid, allocate, start << PAGE_SHIFT, end << PAGE_SHIFT) }
++}
