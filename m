@@ -1,107 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798825745;
-	b=D+kEOeSvMjWYpUxOH5nvyrXDeAG0BOb0eWgPxVASa7NAtEbgSqWhITLzUd+u2DRz03wA
-	 m63qInHJjD9YuUjoFVfaBIIBz011NbpCte8025B/ku4uuWNtCXYvsQW+O5ZrRvrgT6Ipb
-	 0uiq1gmzNKtjalWclO5LKeG7s/094rI23S+vaZYUbmmZ2WX1WaNA+g5PZbdWJW8PaEaH/
-	 YxkoxwW7JwhcNHYvbfgA/C8BxHrJk+affwUkuajGaU9znAEesVNdqqEumW07D+cBB3ps4
-	 PZMuURasLRbZG7rTV0aQPvRhSS4FWTiGizFc7PQmVlQx3A+uDABCTG3H/Zmh0aev4+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798825745;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zy0JNI24IwEQAvjFglAg2yDi/NTIYzwTtchgV6QEFMk=;
-	b=XkJ/0S+T/SoaOENe0XP+Cc++OqCeSWOErnni6NDAFr03hgZGsk555iRxINLz7G3n6Hru
-	 KLwKXMHXuCdp8GRYASq+mLQyj6EXsVTMg0glbkFftEzI9We6/JW/Ct7BfOHvMntFQRRIS
-	 z9p2oPWQvnFnEkVkle9OJ7M0QTHMFQ0JB/ciE0CWzr34SFst8VbS2OCyi4ngxY2XAg9dd
-	 zn6dJvq6Qszc9KPn1K3SzG9I78+0ETv23VFhA3j/5VnZZZzVeXfrPXqlDxgl1gtIAjm21
-	 nh+wIQRMFsKneWQA/gdICWudn9eXbN+OTAdxavI6qTiOQYSs5T4GVZ/2kyy+Ohsk0VQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tNTyYNof;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798852621;
+	b=LQjriEHYXgCC1CckdBmy5lAye8UYOAD4LY2S+64hRLnlbE+n7UNUvQe7zXN88Xy8VLpu
+	 y1xYuPJ2zdWSRLhQkBzioxnCHmaQ0FG4yR9Co+lDlryPCkTp6YGOQc64iaiBZTOKsbfsu
+	 ETuXdrqE+59p2XWS3DZICwD1SQgMR+0uYdDVHArej43Vfvp4UfcgPKvtCnbGwj9yyExkh
+	 /hwrOVW3SmERDliLqJnDY+0RXkBVZMkJI5nmUoV2adQ/khf5ykh724R3pX2nRfcJDbZv8
+	 8/iJhSk+jYYFWF0eY/8CoaAdmrY2sCte0HEnTAjf19iMVE9NWO4tZjBJrNDSfdgMMaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798852621;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=G7HEWuLpXkFnFeupKt8FktKz0SVczsR7218f5dddxoo=;
+	b=Mx3an7SJ/aOopE/eugxjie//yO7mdhvsp0rDzjx63UpEDUyTn0ZUq4VtPX7tjg8U+T/a
+	 pld3YeidZsxSFALoDlejVDvacqax34uU7TMTSPp9tX4t9vduHn8JcsdERNRvdupq7zH6d
+	 I7c0QgyfeoSU8f1T+qM5VTPLttnlkfqmZNeOkOrl3wJHGQAykG3/whG2MqiVxn9nepjur
+	 0YYIG4sr7CfIXZG69Vysw5uI48nM9fAyJwWEAAmXihvivA+EWGjuVmBqh/4hw33i/p1MG
+	 u/vYFb9Wbecbosc9e6dMndHw68mIRvNw2B3tza+Wb7NtLkrrlELZNehT9wIq85hLixg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DaisGxxY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.53
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010053.outbound.protection.outlook.com [52.101.46.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7348606A31F
-	for <rust-for-linux@vger.kernel.org>; Fri,  1 Jan 2027 17:49:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7348606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B746606A31F
+	for <rust-for-linux@vger.kernel.org>; Sat,  2 Jan 2027 01:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B746606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tNTyYNof
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bca87acdd7so2416476a91.0
-        for <rust-for-linux@vger.kernel.org>; Fri, 01 Jan 2027 09:49:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798825744; x=1799430544; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Zy0JNI24IwEQAvjFglAg2yDi/NTIYzwTtchgV6QEFMk=;
-        b=tNTyYNofKWGoT45LbSpUz77ZtbdCandAjAFKe3fJhsweYKwZsBNuCjeYGImfUxi/g8
-         42EuA0fKYuUXI/Pdd+JKMNh4oIO+7dbF8iEohvBSEltaBid/UqDVZSO+kMuaeAF+Vb25
-         COt8eFSH3ZWcXyEeGCqob8E8RTJ1sOBFuwrSqWteuMABo4PlJ1Q0KH8gENZPSTyPVqMm
-         csbmJQqQ6WYQEafUFvypkqsgBihhAjbkGkj2aiohMXTEPAFCaIet5o4v1vKHSu9Ls+6F
-         /Gt+DVJcD23IhBdFm2ecxYfl0A3CLLdUbVUrZN2emHrpzthK911JOr9UH62Fbt1q6lH9
-         /7QA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798825744; x=1799430544;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zy0JNI24IwEQAvjFglAg2yDi/NTIYzwTtchgV6QEFMk=;
-        b=sfOjb8E0o9FTdl1/MOWBRHQ8hChv3rzkPRgHB9qmbD5WRLrzEzUciZVinzjA8IcG/9
-         ZIgcQdfvxvcaJcDCcEUsTcXPARpYqTm5/mBqPTTNYrUFDh5oLEdC9MrUMOmCGWu2+0x+
-         Do/Xv0nMyxztCbNx+eFZdkVFw/L7JUJeJf2tP6D+LGSz/WuxiP9xTBdqro01f9zG4JLE
-         NlIw0xCm29G1GMF078I4MbQCt0t8LfhPHcZh1fv7qbJ+4+2wjT7LVRGn+hVwOeZsYtjc
-         J/2v8fny+9b/JVUYjYcnuHUPKRodtEBEAH3sbdxS+L/pI1y6o04OCF0Vdo/DVFZhcFSi
-         3+Sg==
-X-Forwarded-Encrypted: i=1; AL+hErFOgpl6itgefgYBQLV9izJjzsVJERoeBrECY4liHIco8/tw0zH0mZEX/kM2Ra5pczYewmQMIugh9/tlb3rjtw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHL63PfqFq3VdJ2ibbyhEwTZ7i+UMZVDPNTqoY/9t3NPBJjB6bm
-	vg2bWfZ7NiWP4pZJlw2NoXOdjB+HKXqx/FDqGaUWscc3pUySbzg01ECi
-X-Gm-Gg: AZFdTZf0TmgGwAwBQ+PzUSuQy7m6l0QJvGMD1aeRUAgBjo3YZYksZr0usM5aqb2zlJt
-	ytqIem3zyArpacEzL93XUp3BxnpLu7RMZWtAIvSnbLJw7VIuY/dl9tAvmpi7RU0M33BaKOk15XF
-	iUoQGQSV0nx2opFTQzKMZG/TOVHRXYdghP5mZpo2byaH5ovR4MoVHl4nFgTdt52IWbN1oSgePRX
-	zkd2I5iVxnx+t1Uv7b/E765pghmceBucFlVCRQqTiBp5yCAjrLOfnk6T4Hjh+K0k8DbOZVD30y5
-	EawgIC+HKLYGD+OHq1jN+mpnddUqjcFEPnDAQ9seMZkfstzmJGQlcU28DEYIYVli+CkVeoVwIzx
-	2ixogKHx7wIu/WMsfHg3CWj/y3EfgsoQDeZ9wGdxRCw8oWGi4Muu3Iqiv5bxU4C2kwunHTv8/5h
-	Y3FPNgJmIayjD2xZq2S8F+SumTI6lqhh49i5cEPjVn18zlfT22QEkITyvkap+/iI7vL2JBWv2dS
-	cFKwySySNXOaCWUkHNyNYCmZED7zGQBqpTmMIlgCgyGnRaCGSgeGZ2bAD5vrLJIP7dqMgVvRP8D
-	UOWNhpFmies8X1ZRfh8Ly8eUQRus8mIByO78spJpqZdhFCUC2s9TicLtTsvf2IsVXcDlX08JEk4
-	FTlT6Mev0beObrQDKYqCA8rw+dCubvn3rDiCVotnU5UY6meqCsxivrXTih53C5bLqnHt0SqGClj
-	QFZKNcE7hj
-X-Received: by 2002:a17:90b:314d:b0:3b8:84a7:d71a with SMTP id 98e67ed59e1d1-3bbbb4424d6mr16139206a91.15.1798825743993;
-        Fri, 01 Jan 2027 09:49:03 -0800 (PST)
-Received: from localhost.localdomain ([104.28.215.116])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc6a3879ecsm32827811a91.4.2027.01.01.09.48.58
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 09:49:03 -0800 (PST)
-From: Kunal Chandoa <kunalchandoa925@gmail.com>
-To: Miguel Ojeda <ojeda@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] rust: task: mark Task::pid and Task::tgid as inline
-Date: Fri,  1 Jan 2027 23:18:54 +0530
-Message-ID: <20270101174854.25593-1-kunalchandoa925@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20270101172920.24617-1-kunalchandoa925@gmail.com>
-References: <20270101172920.24617-1-kunalchandoa925@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DaisGxxY
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=SBDO0Gla4u1Tx7WTH098xhff21ipxYSauxSnfkWl8WU0Eu2j+eIjQZtF9k1dYpZh0300mF+sJeXQ26sed2kRFpNJR0Uc+Jrpz7VpQO8L5b56nV8tvvQzwSo7rgl4XcI6eb6WMwFNDxfIC6RnEXTC4hWzBO0Qq4XkdzSnI0b/OeB4/BtxW1ZPRmA0jcCs8noS4Ea+kJ1l1dytPtt9zx6vpkX7zXoQit+dcv99a6afSxntpAtZ/hGfMDmsNpfUyWnexU2OeNlF/jCZ1v3DXWiNynX1Dk86zBZ6JXOodFyeu2ErFzbld98T9n3o2paxg/MrW6yFXHcZOPPrPwZLAQgPJA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=G7HEWuLpXkFnFeupKt8FktKz0SVczsR7218f5dddxoo=;
+ b=j6QgPGjJ68Kk0ElW57QM/qrWSAhiAdNNbutyh/HB7l/PBAoqtDOM6IniynpziY/+Al0gqnRtEhXEpxmpwXDDBt73dnaoUCjqM7iVqRpb7JE4idtc5uVbGAeX7oHQDxuj/c8510Aaxx3Tphkkzj71OdFS35fP4BEQ1L9/TRxdPAjqAesX7hj8IVWHVTwDTrm2HpviKzsFtdRtmkGycYEFdSIiNtLP21TtCfGaCeGnTZ2VQvWwyeduYvxFgbrjNLHuYBguW7oOfTGMu74q4GpOVspGrzq1h4hZPTSuOJv5GCcSEN5VF7SjPzu8Nm4cxMNPqtUKGyjOlSNjuI2TrNZ6qA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=G7HEWuLpXkFnFeupKt8FktKz0SVczsR7218f5dddxoo=;
+ b=DaisGxxYN9W6uT2QYLlnh5H2FJcfDgCLGwAjEV55y868ZZMGmsPV7MhR7XRUZsihuS2OAKLrTp4ea93yVSUv1GGwMX30LCuav3SiY9FOyB7K6OFUX1oPbyiDrDa4gJWLgDkKJZi03zbWfFuSG8EG1zFh9k6zy0iG8cYjilzPtrHW17ft4fu5QhTLVXmfMWex8T7cveARC+/5FPyfMwRojJESWgbCxpWKMBDNWefURxtC202zqeMV63KOvAOPciCRA/4bEnTy1l7Xnzxr0ComIJoiyPKh0kbqwYPm94iN1vT7Kq4JAXjxxOPR9I5ocbiu1kzsY8XZPKSZ1aTRPBQ9zg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by SA1PR12MB9004.namprd12.prod.outlook.com (2603:10b6:806:388::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Sat, 2 Jan 2027
+ 01:16:54 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0779.010; Sat, 2 Jan 2027
+ 01:16:54 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 02 Jan 2027 10:16:50 +0900
+Message-Id: <DO08152XFDO7.3BVV2N7DJUP2O@nvidia.com>
+Cc: "David Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
+ "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
+ "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary
+ Guo" <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ "Janne Grunau" <j@jananu.net>, "Asahi Lina" <lina+kernel@asahilina.net>,
+ "Lyude Paul" <lyude.paul@maintainer.cc>, <dri-devel@lists.freedesktop.org>,
+ <rust-for-linux@vger.kernel.org>
+Subject: Re: [PATCH] rust: drm: gem: shmem: fix SAFETY comment referencing
+ from_gem_obj()
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Amin GATTOUT" <amin.gattout@gmail.com>
+References: <20270101-shmem-safety-comment-v1-1-231bebb64469@gmail.com>
+In-Reply-To: <20270101-shmem-safety-comment-v1-1-231bebb64469@gmail.com>
+X-ClientProxiedBy: TYCP286CA0301.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:38b::17) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -111,47 +106,115 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|SA1PR12MB9004:EE_
+X-MS-Office365-Filtering-Correlation-Id: 644e7d67-52da-4395-d9a3-08df686e1638
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|10070799003|7416014|376014|366016|23010399003|1800799024|11063799006|56012099006|261009223027099003|6133799003|22082099003|18002099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	Y1Pm8bZm6rZFS5vu7dc+lsX0yGsaaZbmxLrSWhuigmNVvuxxxfrHH7+AuN96iIHFXr6Txsaf88nRsGhPhCXRaeXV3bNmJI4KnQXSMzTImkDcwSAz8cIyXfFQIq2d+1MWPgqp/X/MZTgWq7Fl9vBy3/Z4A7S/H9GBV4Cqa9+GpHmmXBOLbzSI6mM2aqMlRtUprKr+vt9vQvdERJPPtgZPhDe1KFVYPBN1YP8xDWunwH8pHu4bvhsLqE3NZUbGk1VSwiTWb8YVnEgooGai1IYF4v+CG+Y5ZF3P2ieMhmcZyp3ICb36Pg8PPDNszhbldM8KILz67m1oK2NIl6g5CN6Ac1KkBtEbiDlaVQSqbxSReb5pDJMkzbmEyzaAyurQDmCbmlxAnnVG2DNQyH5Uyq2K6fOsCTdnP7Spx4oeasqvA7be7yfvvn2hj0cDlQ/xj02Ds+l/HerGXcPi52gsznl2/HhSrtV7lvXXAvhy18TNj7yEFh4oTUZJ6zVH4Ru8DW/9fuxAodH/gsH761iaE7BJTt2/IJVbUoZ1AXgUz3d946vanjK/QPsMbqgXQTbYBUNd22lox1WAJL9BHtpbCtHb9naC+S5ca17ID5OSXvshvCAHgvFiBBKMHt69ttaiibGvDqP/XACcvmj5HQM+ej+P58jyAKlNvkpW1NBqaujUNZA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(10070799003)(7416014)(376014)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Z0NXQlhBWmZwcExoWFl5SEc5WVhnRUdwWEpMcnYrNE9vbEFXYnNpRWdRblFo?=
+ =?utf-8?B?RmlIUkFTSUFXaGVQMHh4NlhvZUhvbHRTVDJ1bXRuYms3VGY1VmNjMnphMUdB?=
+ =?utf-8?B?dlN5cjloWnczWU9oMXdiT3p4QmVvcHBYYjBsSlNROHp1cWwrVHZ4YXdTU1Na?=
+ =?utf-8?B?WkdablZlazRseDhQdWgyM2k5dEpxaEhwMWwvTmVkOEdWZTdYNWk1QUg4MmRM?=
+ =?utf-8?B?d0x1MzdNVkVpSHQ5VlRYaE90RXh1VkI4c0xlNFZ6a25TMllta2phdG9YaGtJ?=
+ =?utf-8?B?K0MrcXMxeXc1L25MdEJ4N3BjRWl2Y1Z6NEd3VU5ZdHJJU3NZNlVjdGw5ZERB?=
+ =?utf-8?B?VTVRWTk5LzBVTzAvQ05ENDViNjZoMzVXWnRLVml6Q1J4bGs0N08xRU9SUmh0?=
+ =?utf-8?B?OFNaUFNDN3ZzK09uVHlkeE9VR3lPc3Awenk1Qms2bFNyQWkvL0JUMEdibzBx?=
+ =?utf-8?B?R3R4cGdTSUZkanphNC9Pc09OdzBRSGtJdlU5M3lSRFNQdmhHMksweVUvUW05?=
+ =?utf-8?B?eEMyUDF0YjA3bjFReXhyRERXaTZuOFlkK2dTeVp4TU5oZGtCNkpnTWdBRVVL?=
+ =?utf-8?B?am5zeWM4Z3FNQ3pYMGVnMUVDajZjSHdCcnVtUUQyUXBWem5tZm9DU2hUSEkz?=
+ =?utf-8?B?bGhiTzRxSlpBcSt0WCtIWEoyL0RwQ1NDOWNTWWRaaGgrTFd2VEpXK1lFeW9V?=
+ =?utf-8?B?aEU2cGhpVUlDQWI0U1plc0pZV0xtd1F6dlZSRmVvb1BQeVBJc012QVNkMUxp?=
+ =?utf-8?B?SGgwZ2dTaW1iY29xWVViVXJ4QWhSVkgvcmg5bTBPemdBcFlPT01NK3I5TDc3?=
+ =?utf-8?B?alpscUR6SThjVlI5d1RwZi9yVkw4WUROK0RxSUJqeUlzcGc3RDhkU2tMbzZ6?=
+ =?utf-8?B?YXZBYzZhRFJ1R1V5RW1nR1hnM0p1ZHZJY2o3NjBscHFqUnF2d0d0cWtKdjdq?=
+ =?utf-8?B?Lyt4dzlQNlRLOGJleXZiV3JGNGZrR2pQTkpmV3VQcXNFanVwZnp5QUgrVHpi?=
+ =?utf-8?B?aEZ3V1lsMWN2Y1NGZXFNRzVBenV6cXdlLzhJR2RwaHQ1SWdiUXFLRW81dVpX?=
+ =?utf-8?B?dUk4cHhXQ242SGhBK1YrcWxTRkZRenQ1NXVrUE1hblgwblZ5MEZMb1VyZkRC?=
+ =?utf-8?B?SnRJaGFKTWJ0cThUVXhYSVVUeklDUFZsSGhYb2YvT0IwbmRNUGJwVmg5cW0y?=
+ =?utf-8?B?QkxDajhqQjczbUkwRk9iMGpUQnhXVE1ha1VTdmN3VTZCTFVmdk1PUlgxYnVJ?=
+ =?utf-8?B?T2xzT1BBQ21qQkE0bEYwL2psNldjZlpaMVFLV1lrSWpTKzVVSnVnd01taExU?=
+ =?utf-8?B?VE53ZVJMNkJLeFJDbEpFSEpXQlNGMDBxT2t5dTVmaFFpUFRIZTFSL3h1ZEVn?=
+ =?utf-8?B?WU5MR3l4NHhMK2FEM3BZakdENWs5djMzYzFsZU5lVDFyOXEyNjQ4OGluMlAy?=
+ =?utf-8?B?Q1JCOGtHbDdmKzNlK0dLeDBGaUpSSmtpa1NpaWJ2d29wVWcyVUtQV3FqbXFT?=
+ =?utf-8?B?SGQ4ZzdHKzQyaWh5cWRYaDNrRkZGL3dCZHpZTUJsNkF6Y3ZTSmdXQk9HWmEz?=
+ =?utf-8?B?VHZRbHZVZnVVVHY0cjl1ZDhuWUlJNW5MR1VIcVBSeU9TaEpvRm1sVFNlRWF2?=
+ =?utf-8?B?MkM0bzhtMUw2MEZiYjlha3Fvdk9GVmY5UmtSYTZVZENjUEpFbmJxTUM0YXk2?=
+ =?utf-8?B?QWY0WWFkSllFTm5OY2I3Z004aS9qR0tZcTN6eno0aFNSYUtRMG5IZ2I4N2dr?=
+ =?utf-8?B?cHl0U0lYNm1MMFVhOEZpR205MUVqakU4bzJzamRmcXNiWElTN2Ftd2xibG5C?=
+ =?utf-8?B?OGxJblpNSkxrNFpLbTFMRnB0TGRsMFFzSUJUbVRZbG5UK0VXSm5HSmZKUmFG?=
+ =?utf-8?B?VC9Ed2tTUlZBVlY3aGpEamhhUlNVaXFONDRWRjVjWDdVRjVVeEtoMnpSRWF3?=
+ =?utf-8?B?OHAzMW1vQUIyNk56Rk9jSkNYc0J3WS81Y2lHbGFCcjNCVEpnVFRLUjZJYlJX?=
+ =?utf-8?B?RXQwVGZHemM2Y3VwcXA2OURJV0NNUGQzTTBVbzVSQm0wMGRwd1ZCeExqYTlk?=
+ =?utf-8?B?Rld3Rjd2ajRIaUQ1RHpCTTBVZC91QWJzM00zcTZHRFpqZXhkQTdjd21HL3U3?=
+ =?utf-8?B?aWhOK2duZUFoVjF6QjB5RmwzWFZZZzJMQ0NFNmlvMG5qcVQ5R3BUNEZUb2Nh?=
+ =?utf-8?B?YjlrUnhCQXRIOFM5YXlWWW16NmYybjZ6ZlhTU0J1RW42OEVmeC83WEJnbW5V?=
+ =?utf-8?B?VGV2ZVpCNWMreEJuNGh6cUJLOVd1R0tkZHpxeThNbWRQR3REYlNIN1NuTTdv?=
+ =?utf-8?B?eEttTkhhR1M3Q3RKY3RXbnJWblg4aTJIUmsxeVFWMFpjbXlZRnB4MloySWFC?=
+ =?utf-8?Q?wE0QX/RiXrOl5VhMfsWPruCrGfa5nZ9nx5LrNZA4uOKvI?=
+X-MS-Exchange-AntiSpam-MessageData-1: uqvx/E+JSnCNbA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 644e7d67-52da-4395-d9a3-08df686e1638
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Jan 2027 01:16:54.0487
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Eh94yuUvbQxwfa5wdtbef4F8sqRQx/aLh1QY+BWEb/AxnaBkrrRIVuta2HVscnnBSxHW1mDMXXIoMhn7CmAI7w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB9004
 
-These methods are trivial accessors that read a field of the C
-`task_struct` directly in Rust. Without `#[inline]`, such a non-generic
-function in the `kernel` crate is emitted out-of-line and called across
-the Rust crate boundary from other crates (e.g. driver crates). Mark
-them `#[inline]` so the compiler can inline these trivial reads into
-their callers.
+On Fri Jan 1, 2027 at 7:26 PM JST, Amin GATTOUT wrote:
+> The SAFETY comment in shmem::Object::from_raw() refers to the safety
+> contract of from_gem_obj(), but there is no function with that name.
+>
+> IntoGEMObject::from_gem_obj() became as_ref() in commit 36b1ccbfa0c2
+> ("rust: drm: gem: Refactor IntoGEMObject::from_gem_obj() to as_ref()"),
+> which was then renamed in commit 917b10d90990 ("drm: rust: rename
+> as_ref() to from_raw() for drm constructors").
+>
+> Use the current name, from_raw(), in the comment.
+>
+> Fixes: 80df573af9ef ("rust: drm: gem: shmem: Add DRM shmem helper abstrac=
+tion")
+> Signed-off-by: Amin GATTOUT <amin.gattout@gmail.com>
+> ---
+>  rust/kernel/drm/gem/shmem.rs | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
+> index 2a07990ef366..97416d87a9a1 100644
+> --- a/rust/kernel/drm/gem/shmem.rs
+> +++ b/rust/kernel/drm/gem/shmem.rs
+> @@ -370,7 +370,7 @@ fn as_raw(&self) -> *mut bindings::drm_gem_object {
+>      }
+> =20
+>      unsafe fn from_raw<'a>(obj: *mut bindings::drm_gem_object) -> &'a Se=
+lf {
+> -        // SAFETY: The safety contract of from_gem_obj() guarantees that=
+ `obj` is contained within
+> +        // SAFETY: The safety contract of from_raw() guarantees that `ob=
+j` is contained within
 
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://github.com/Rust-for-Linux/linux/issues/1145
-Signed-off-by: Kunal Chandoa <kunalchandoa925@gmail.com>
----
-v2: Correct the commit message only (no code change). v1 said the
-    call was across the Rust/C boundary, but these accessors read the
-    field directly in Rust; #[inline] avoids an out-of-line call across
-    the Rust *crate* boundary. Reported in review.
-v1: https://lore.kernel.org/rust-for-linux/20270101172920.24617-1-kunalchandoa925@gmail.com/
- rust/kernel/task.rs | 2 ++
- 1 file changed, 2 insertions(+)
+nit: `from_raw()`.
 
-diff --git a/rust/kernel/task.rs b/rust/kernel/task.rs
-index a989c3f67..ac42b9bfc 100644
---- a/rust/kernel/task.rs
-+++ b/rust/kernel/task.rs
-@@ -228,6 +228,7 @@ pub fn as_ptr(&self) -> *mut bindings::task_struct {
-     }
- 
-     /// Returns the PID of the given task.
-+    #[inline]
-     pub fn pid(&self) -> Pid {
-         // SAFETY: The pid of a task never changes after initialization, so reading this field is
-         // not a data race.
-@@ -235,6 +236,7 @@ pub fn pid(&self) -> Pid {
-     }
- 
-     /// Returns the TGID (Thread Group ID / Process ID) of the given task.
-+    #[inline]
-     pub fn tgid(&self) -> Pid {
-         // SAFETY: The tgid of a task never changes after initialization, so reading this field is
-         // not a data race.
--- 
-2.47.3
+Regardless,
 
+Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
+
+Drive-by comment: the block's SAFETY comment appears to be incomplete.
+Its second line turns a pointer into a reference without justifying its
+validity (which can also be derived from the safety contract of
+`from_raw`).
+
+The second line could maybe be moved into its own unsafe block with its
+own comment. It also looks better as multi-line `unsafe` blocks are not
+common and often indicate this very problem.
