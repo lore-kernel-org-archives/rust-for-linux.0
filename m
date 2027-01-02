@@ -1,138 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798915103;
-	b=U7dOSZT0qVizOvQiUfkA6OxonvUYkDTFA46BmfHjWmzAxnYtygWXU5hzLP1UFMnJkc0V
-	 lNE2tSXLzYWmzGqDYYGI1QOfNQb0CZdM4CDw4sUPduiqbYZtaR4LKL0zmmAWUGBieZjqc
-	 vf6PA8A1re7eGa/bKGnEy/98f2PoqeFO6VXHpdKznqBAr4X8AocCN2iRKY+RDFWk+FFR9
-	 2/Mwsv7zsZDO9/spQVmxGgyNPt5t+H0fPZ4ejPXyiF2CiC5mq/eF91EWcyoSF+Zpjx2++
-	 gBnDw+2DDll1rVBaOuInTBTyvFLidNXbVHIKKbiPm/aOMt3K5P4TE0lEIb35GSMsIxQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798915103;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DRKf7Nf24hp16ZEbvDpOW1W6AQif4jFfRb+hQxixCLo=;
-	b=JjtrPeWRMKhH70mU8EF/EYZLLEsSQD1KVmpo8uiA7VYMON+jiHkqg7HAad1LpJf8KxdM
-	 PmMnXL5at8UqAJK6MyFGHDQ0cmUaC7nn5oboQTfcYOVjIpw+2wr+ux/cjMCyyQc0EHCKZ
-	 kOF+2nLlWvIiuoqn8/GU9LajknkVuF6Sk9zU99WF8HZ+EAp8WlOGLV2o43tF4bzdy+gCr
-	 3cMAIG/iYAQlUnvjQa/wpl1s0wCS8t0Yi2VPu7FGqLRTDP/JzkTk75hTPQkAGlgXyuWNm
-	 WJB2HpMx4oBFAroEljk9B2vXcyVmcQGxu+3g9TzadtCGvnQ/SuONC+0OeHLRpfHOIgQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arescorporation.com;
-	spf=pass smtp.mailfrom=arescorporation.com;
-	dkim=pass header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=FoUnRarP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.48
-Received: from USG02-CY1-obe.outbound.protection.office365.us (mail-cy1usg02on0048.outbound.protection.office365.us [23.103.209.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798920014;
+	b=1/vflRmKUJoNFeDyTwn8eYgMfWaQLuInZTpFAQq6Ash1L1UKwmwAP3kYQANFsu9O9Waa
+	 VZlknR/pQjCX9V7FhHYnf//3Jt7jMZrt/ktCDTdapV3cz9B/Iqt1zf+kdcGeqyFECYwu5
+	 oKesZB2Fc1UvKaoP4E8qUqggiJMEV8Mu1d2sJgDI8ic9/ioQr0tXwebJLTGYKTdKsjmsn
+	 /rDUrxlDdrsR7ya0C+BAB6Dxqmr0GlZI63zr2qx6RO7f5ANHMv/DwaNTXsxImF40NM98Y
+	 GB2iDijEtOuSbKyulgrSwIhY3AXc7lmz7aQ23KrnpeNjAXvVzkXdTwkgfDfeZJ8iX4A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798920014;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vdg/GdA/B4MoeehTHvOKkpLTCXa95hhgq/+1zK7Py3M=;
+	b=oL5ISzrIaVfvtAhH+K/bHaASBP+h2W3197R21UfznoHIVyb8FTBUJzFnUgYIN/KpBQV5
+	 hUPH9bJVoZiihreszitnk5qHSsb0wafdCaz9Ota0S0kYy6NCpK/6fXMMHT8V1xZqT2WPX
+	 m0DNkbGhHnCDS33dkSzn8Yp5mHfe1jwq6uDDx5L0y++hJYKNRUGsl9pGTD+PjVQzCA4gI
+	 aecxvxKvcWOoZtLAXfTuVN8+kkbSdnQtUuAu1obzQE4v64JtaHt2yEpxfrIxnHJwFReBS
+	 UAYv1Eq6V3GoaoGc0nobrObwGW18AHjJc0Aimb5273Kux54xIvAk5sLbPl47rDW6bWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=offbydefault.org;
+	spf=pass smtp.mailfrom=offbydefault.org;
+	dkim=pass header.d=offbydefault.org header.i=@offbydefault.org header.a=rsa-sha256 header.s=fm3 header.b=OTG040zg;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=uikd7KJb;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF8F0606A693;
-	Sat,  2 Jan 2027 18:38:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF8F0606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arescorporation.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arescorporation.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42CEA606A684
+	for <rust-for-linux@vger.kernel.org>; Sat,  2 Jan 2027 20:00:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42CEA606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=offbydefault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=offbydefault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=FoUnRarP
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
- b=osyCLuf0QDBLeHk4vWErztJS1jRnShpEfIO10kuDVuw8iJnK4j+9ZUPN2pwfpzuKFqRaNCgx3l6Dt3Ec7Fw9R0mUpkvjCc0yPdoLusKc6MhWvcpY9zcUBYGzMPbWwJ6JXw+WoSB7HruD4iwe5k/5kWrrbBt5Ixtjgr7U/smXBDmLOvMthRzZKmLRbNkQOXoomoHA4kYvH2LvC+Oq0LV6lxeOIeWx1hAH51Uk7EUZEnLAhaGKZeoj09+sThH7Ct6DsX1Ngi5WktIovcJ8RM4OyBp6BvKSuLyqCRRyrmWI2vlI3pEvUy4EcI98FHyHZmQUXR2DD7cDUrJ77SuakdN3bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector5401;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DRKf7Nf24hp16ZEbvDpOW1W6AQif4jFfRb+hQxixCLo=;
- b=CYs0atSUnxLSm4ODe0d2LUpBZVK/FT89GSmVN+bNTk+gBqSsJx+vN6+RoGMzTHk9zovoogiXU5fyol1EK6yVBcTg25v/YN8UA64vBmTmH3j6sODeICpM03jzoMIXcMSHIXa3k27PSo6+rOBGPzEq6aeZbHdByupnsvGvwE/j5BB8bNJWausRwFFMH4WYR/Zo7MbGrryF2BGTRTRwyr0bBhzJCgYWkuvdaGuKOH0TA5l8QnuF6IrElzxRTxmRs9nSjLody8eI/t/SlVMh3GXJ2wMqxQmwaaUul6apAxtBKZSEe+CAEOHEQzxjJQnoy77Yqd6+z5iqifvaBCVxWYsMnA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arescorporation.com; dmarc=pass action=none
- header.from=arescorporation.com; dkim=pass header.d=arescorporation.com;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arescorporation.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DRKf7Nf24hp16ZEbvDpOW1W6AQif4jFfRb+hQxixCLo=;
- b=FoUnRarP7S2so3Qwm2cW1KFx3eG4gyHSFrzg6NbxCT15kh3BkBHsdKOhmWw2zuqKdEcuP/jk3Vejm1Xe0FswLaIsSorKSeD0QZMmxXQoudjWeVP8DMAnewSpiUtGkEy4nfeQfnqmMDf3SydsG5jOFuJ7cTaExsE7QyNhBjcEaMRRdO1UrD7UsmaWH/tuZuyQf2swEGhIVgT+dFjBz0qJLyNxZNYH5Xo1dodPk00TXKfrQiCP4M3Ms9CrHIumgA6rS1CjXCl8nqbaG91EeNzObKovZcHd1vNHxdJlTydCl1zvVTT6CrGETdyaF74X+8j3Nmr85+LVDOAcDFuHJIjPVg==
-Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:18f::12)
- by SA1P110MB2268.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:198::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Sat, 2 Jan 2027
- 18:38:15 +0000
-Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
- ([fe80::b13:b5ad:6cef:718f]) by PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
- ([fe80::b13:b5ad:6cef:718f%4]) with mapi id 15.21.0709.020; Sat, 2 Jan 2027
- 18:38:15 +0000
-From: Daniel Owens <dowens@arescorporation.com>
-To: "a.hindborg@kernel.org" <a.hindborg@kernel.org>, "axboe@kernel.dk"
-	<axboe@kernel.dk>
-CC: "linux-block@vger.kernel.org" <linux-block@vger.kernel.org>,
-	"boqun@kernel.org" <boqun@kernel.org>, "rust-for-linux@vger.kernel.org"
-	<rust-for-linux@vger.kernel.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH 2/2] rnull: validate the configfs size attribute
-Thread-Topic: [PATCH 2/2] rnull: validate the configfs size attribute
-Thread-Index: Ad2a6DRXn1TK2gOTR2u+SATKe+ZIOA==
-Date: Sat, 2 Jan 2027 18:38:15 +0000
-Message-ID:
- <PH1P110MB13634F856822886C9F1E9679DA2DA@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=arescorporation.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH1P110MB1363:EE_|SA1P110MB2268:EE_
-x-ms-office365-filtering-correlation-id: 253b6b58-cd7c-4240-7237-08df68ff906d
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam:
- BCL:0;ARA:13230040|261223233116899003|366016|41320700013|1800799024|23010399003|56012099006|6133799003|3023799007|38070700021|18002099003|261026121527099003|261021121427099003|261022075727099003|261009223027099003|261102123227099003|10067099003;
-x-microsoft-antispam-message-info:
- muTgX6y4Fd6qm1a9BMGLxw1P5N71hJfS+tAyze9SVxWuRlDHO7+kNUichrR6bVCVqZdtgRFmo1WxBwPg5OzGGZdAb4g2x1AXM+ijx4ieAtMt9roLWbliAXsE4r3mIXNrjo6lBTFaIjF5kd0IElivx6iJhWY7Qj8K5udNyJuRcYxTfzwFel2BzpBiD9O7DBC8Qyo8NF+vhBsLqV4xOX8qithUmcagUcw8a4s/OvlcdceA2Byb/qwC3QxPLRVIjqAWraKROVl3fnKyUpqXuzoP6gtWBN7N+9aRQBW6PcN60JXvH9HUWZVQ0yynz9eTqKVOpaxdqBovr4z1hCYSQiAmvT2w7swo4PQ9a/3ML7HyES63vWcPYvvjOG16HwsY+lekjUjRwRmVFuGEnH5m70pA+gP8qrw4m4DE9R84P4asRSOEzvJjTE7woDweiiJUNJgLOFriZyjh7iujQnOfrXyIurBJMsXwySvv3rk4CznaGD+fDwIXKi/CBHdAQw3jvxKwpaLO/YoYKs1EicFJeNsD4WCYUIjTGFWe26AXA+iNrYbpF4JtwZMiFAhp0xFJhkhJv4FyEI2q348hITkZ7FnlFopPQciwTrYF2G+EuG5vqm/A7ZYWEoinQkQNb3WH5mHGooxIDf0n9OAZQ15ftfAOl3w6qlRX9i6SBtgw1LSw/gHEKQY3GCmq+Piplrlokrlqmdlz+RkWWRk20GPhWWfnZpA3HySuOiQIpfFJmSyNk8c=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(41320700013)(1800799024)(23010399003)(56012099006)(6133799003)(3023799007)(38070700021)(18002099003)(261026121527099003)(261021121427099003)(261022075727099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?cGhMwHUrUTkmboNQ3aqI/A3B0PTvWr70vUisX7BwugRcmlNqSvLNeCsA3nga?=
- =?us-ascii?Q?ES+k8XF55PtOj+ryIraxRD2jnvDQMkdzbV8iEn9shyMk7FbkYrFJbLCrl22Z?=
- =?us-ascii?Q?DuM08O5KMaFvJsylpCzvtIGtdNqatsPttsa2UK4ink+IfFdiHC1Pc8ZWpQTj?=
- =?us-ascii?Q?nCApVogCf7FdsKNt44yI4SrtjVXbaB+3JfDGSGeZisFebQSUH/ShBFk9tJeJ?=
- =?us-ascii?Q?kk1y0Fjhe4ID7ReT6uwDQZydsaQbThVuYqR1vIKchThiog2Vyly0Wm31Vry9?=
- =?us-ascii?Q?2S7LdoqN2efDxS7EWwJ2JDtK4I5wLmg/LN6scvRDpMpx4WlUVSILPlkK66rd?=
- =?us-ascii?Q?6KM4TT6GojtlMYkzgy4UttSum+HUI3CRwBl49MzV4Rzq9Y3d3NYMkXf6CZb0?=
- =?us-ascii?Q?ix1/ftwubjXu0KmrJ90wSqPTOdrJpEw9FjTUuz+JmvrtfogCX6vFKPJFmViP?=
- =?us-ascii?Q?NQw4hHqn0sXmAf9JaA5tqhLkCxwoTPcXus4GF9U8KlaxLU5YTHXMhKBKnmn3?=
- =?us-ascii?Q?7mC3Wb2Xk8eKsDodDC4LmzoIoeESoWRIWndn+vWpr1BQfPcgIukkiFvZvm7O?=
- =?us-ascii?Q?ng0wox+Jt7UWaqAgoNt6rs+xi4So6lf5xHX/9NrslW0yjaATIKF+txDg2hzf?=
- =?us-ascii?Q?IWN8Z1ay7pl319WJqjU65G2GKtlfIL+lJlKp8JPzZYqslfknO8BcQ/qovIg/?=
- =?us-ascii?Q?B/gvdhkJvTIMnN1VA+b3aQCZ6GnmNU2/qatyoicm1BRJJPOHTFabsvUKgvJr?=
- =?us-ascii?Q?m1r1qoa0WG0Z68n03CcVrRNRJdl9cb0AW5c5XhKnQLjHgfyK7oX6XNxYlewG?=
- =?us-ascii?Q?ipl4fj/E4QexLurfvU6k4qB4TYVSpC2qBnhmxYQQ19Yp3KQUFi+eeXcLYEgs?=
- =?us-ascii?Q?zOMfJ+JRDpdet/0vv8dtFRKNg4fT8f3tZtPYZxl+AWcsTfrauXTBiVYIU/u0?=
- =?us-ascii?Q?7STzkamDOVCrlXuhjEsr8gi2hHWlO43jAjbL2I9Zbksze88QM6NOWr+qbZ6+?=
- =?us-ascii?Q?vWS+jeqsdXn6aCUR0pLmFPM4wG6hmEmxKlnD7+vwXNJ0lH2bu2HJmeOIE8hP?=
- =?us-ascii?Q?H/kecv3Aib0AmQ90VNHlaDKDcDwIvgT2wEvXtB96lxhGuVgp3yq7S2ZzNjjV?=
- =?us-ascii?Q?shgdd9LpYNgqJPUr2js4txULdghrpUaBw2c2vYnnuQHnWvWLgT8f8d7+WWCf?=
- =?us-ascii?Q?RwjgaFIExqhxDHUbY7eGJBC6W8uGYKAAO5ES7osf1gIkze2TXWQpDATGqDV4?=
- =?us-ascii?Q?Rl2aMInTZWQ0mGg8GdGWQsYL/XFlX6rFwcVIEXsX4w1AZYGWug8H4mD8Rt71?=
- =?us-ascii?Q?b2RI0f/tlvNQ5zkJKnUYBuNl3Y3Viq74tusjZo2V6F9pKjY9phNhICmFfb7s?=
- =?us-ascii?Q?XLGjSIaUXKrbHodZhifn//Wxtnzx7JpRg/Wr3oWTmoJ5t/nLqqnrTV2P0JCF?=
- =?us-ascii?Q?v9lDhjMXigkwzcg+iBx09CgY0hWaIzX4LztmVic36N9MI8ZMXQsM4HFWOmtF?=
- =?us-ascii?Q?JE5NdsXGxDPEQ3ec26BiqebEudxX4f3th0TLmGCk8YgtZYUGKeZ2LWOealG7?=
- =?us-ascii?Q?IuQ5kaAON9fgoqovBLiSCI1RpncB2GA57lr8sspOhH1jURt3MomNiEFVcH0O?=
- =?us-ascii?Q?bYjNcmd0WTjc+zqe4DoxhPXhdCG82IG3Cj2wLiRslTM1tB5yxDpPCCJQlMjj?=
- =?us-ascii?Q?YkuwSw=3D=3D?=
+	dkim=pass (2048-bit key, unprotected) header.d=offbydefault.org header.i=@offbydefault.org header.a=rsa-sha256 header.s=fm3 header.b=OTG040zg;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=uikd7KJb
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id 801081D0018D
+	for <rust-for-linux@vger.kernel.org>; Sat,  2 Jan 2027 15:00:12 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Sat, 02 Jan 2027 15:00:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	offbydefault.org; h=cc:cc:content-transfer-encoding:content-type
+	:content-type:date:date:from:from:in-reply-to:message-id
+	:mime-version:reply-to:subject:subject:to:to; s=fm3; t=
+	1798920009; x=1799006409; bh=vdg/GdA/B4MoeehTHvOKkpLTCXa95hhgq/+
+	1zK7Py3M=; b=OTG040zgAm/RCa17z3TZI4jrfVuxJwSbkHq5rOQbXVKc4doB5NF
+	ojWG7rR8SoMzrn432Jw56eewvbcbAOHek2jQQVvCPJtzTpDhH66on1qvGiT5+jVq
+	3wJNF80bX3tAK2m2PIYZqn+NnnMAKXinXY7G0UgOCvA/fdRZVH4j+QusnkBo/aPY
+	rvfvQeFfT3JmVL6K7z2S1Xh15lTkFLq26kovl68pPhsn/4EtkeXNH5QMZAib+ZAc
+	xOdB2Jq3cuFYrqKXTTCwGyGjkZx1n0YgLHRCrEvftHrR2nKtH8yOVuebb3yZ6up0
+	tHciIc78tGGuU9LgGFpA7LLgAhAdQadbH1w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1798920009; x=1799006409; bh=vdg/GdA/B4MoeehTHvOKkpLTCXa9
+	5hhgq/+1zK7Py3M=; b=uikd7KJbTsVmBgo70KmCXsMHQaVOwyiTT8v+J3vv4lVQ
+	DgDhi/UziuvADc8ck541x+iruSpHGbXdlTZn/Ou+6v0h5MIbbtB1xu000cHcnGgg
+	Yoqme+OEGiGLM1pVkUgztC55lldB/Zgk80HetIui0ZFnE+/BvyYXYf1S+1PNIO/C
+	+HTZI8b6NPnixt5FHjNucWt/LKMfzz82qimYI+sUGu5K94P74LS1HRy8vjrWq8Jb
+	MZ8a7J4ApNzzRLVlqJe8M3e8x/jzj6qt58jjrsoH75ejyKyD/7A9hyjmx2JmKMLq
+	orOZrvttVSdB7dQgkLrUmbaVvkDeV+e/f5FlBpQw5g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=offbydefault.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798920009; d=offbydefault.org;
+	mf=PHBhdWxAb2ZmYnlkZWZhdWx0Lm9yZz4=;
+	rt=PHJ1c3QtZm9yLWxpbnV4QHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:cuNAnM209Y6dwapXbjmCfPmfnuE2yD5RX2k6BEYnXU1uZxd
+	/Kudyc2wzB6B7mQmq8uSfXcceW/MfvvqskPBwjJrO2gS+G7m7geD9bL5y4bQ+fpc
+	zZyEWLJGnp7Rucff8mdnEvwdMZkh+R9vojfMVDqjvzASX19ygNB9/ikR5v01s+t8
+	hwOh5ILN+r/O5hlSf++513ckxF7+q1z88OFKZvUenbI8Qrw3+pHB1ofp78Jue6dU
+	2ObyaOJiv0BZ8LXV8Ax5vS+Jvbc9d+0J6hznQNStGh0Dms4dVnV6lHz7WFFUNTI9
+	Kpa1Bhsh7+qbd/RdgpOCqWYTBQNtRnz0pg5qy9w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:d93i3NXrUwlY4oFyowXtlfgF1QOOdkRdxSxxQQlruIY=:FdUWNTyWZIrdU/cFDkKgIW77TcHN22QecHPEKmIBYP4=;
+X-ME-Sender: <xms:SFc5a9BaPw8QrQB8uwFUMPN-5E2EKuPGewnc6voJ_wCRHcFqxiu6nfo>
+    <xme:SFc5a807Ih98WwTwhj3pSx1UCeX_O3fLy3PNIxkRP9mqP0GERGm3DmuEiqgC-2fKQ
+    02QKuPvF98ZOphYAPWAa5UEpF6TAgUIN8cCH7GsabUWWkCCYPPif-k>
+X-ME-Received: <xmr:SFc5a9OoeIXIvgoanciFeKoVcHI_0JnwcOwazeM4pkwQX0F3xi_W4b8HojIcUlshjHzC>
+X-ME-Proxy-Cause: dmFkZTEm5VSwFsUtLP2DycXC/kLjDXm3Rkwj78DbqoDL1nlfkm/6KEpcYS6MlWk6hkuW1L
+    FQvm9cVJ8sYB7awvoo5KkA0YAc63Xk0hTEfDvoQFJErj8Srbd7AWSys4yoSJo5mWDOSMoj
+    AphGyQzPmr0mnq8ruILE8j6V+CiHAe1KXt1siWfGzbuRkbOxRHSN4h/90L/ywX+WY+HlHa
+    /cD/2E42GVoHHLcmM1CVVUqbSIIaUlZiuD5v0mz06i3cKYsRskmjGj2J/o7eGvQXW3NaLR
+    j5kO2+gmzNgP4fb7cJV8UvkqRUKXbrnaFCrAmukml8RM/GEagD5DvnKa5kljFdTcegZyT/
+    d9oLp7v6lATll5lDqTQEBtdkGn8bTVfXuJHA1eMjMqXbAFDQoKup1YbCh3xVTuj8WC/Gxu
+    0w7WZDrEbyIcdMjEKcJsiHY11WuVn4TOOvyhs3jyjSLWzbjW8vPQj9BBx5HsTzmL03JkPg
+    kNbFVLAoDZkYuPjQJs58YiaDV0omS0kdBs/8PNhAW3jqygO8D1gamTIyRQlgYz2qSNR1Id
+    APCRQMllOv84VMYh5dPCO6PUMwMyWDPu5IuuOdY58mFTGjxWa3Z0SewaBl2VxavWoMK3eX
+    37VHjmb9T1zU+mXSuNjLr68H5kgLbDU17JXESGgIEjm7tdb0zfqow2zDHBDA
+X-ME-Proxy: <xmx:SFc5a6cbTYOJBOY7bV4Ct4U_ahWbH6E4R26GbkI-xUXkxfKyFEhY1w>
+    <xmx:SFc5a5NtxsRe6aaEVEP352KQP6EMkTN5B_DwfReqaVCHk3Q-dfD7gg>
+    <xmx:SFc5a8aA36eKM1swh47QoqNKxhdXDgeFBwVbY0oRNPxDMvrGDegqGQ>
+    <xmx:SFc5a9v7IYdQ16tyz76O-Q3Awe8MUoRizUxMrwcvnrXPkCVTFKDLKg>
+    <xmx:SVc5awL6OQlc4asstYFUHrQPbvnmg7fkZgONU8IDCMEeILxAGnkZ9cvj>
+Feedback-ID: ibdbe4ae6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 2 Jan 2027 15:00:06 -0500 (EST)
+From: Paul Ammann <paul@offbydefault.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Arve =?utf-8?q?Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Carlos Llamas <cmllamas@google.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?q?Bj=C3=B6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?utf-8?q?=C3=96zkan?= <work@onurozkan.dev>,
+	linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	Mohamad Alsadhan <mo@sdhn.cc>,
+	Sagar Taunk <sagartaunk@proton.me>
+Subject: [RFC PATCH v2] rust_binder: trace Binder page range updates
+Date: Sat,  2 Jan 2027 15:00:02 -0500
+Message-ID: <20270102200004.90385-1-paul@offbydefault.org>
+X-Mailer: git-send-email 2.50.1
 Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: rust-for-linux@vger.kernel.org
 List-Id: <rust-for-linux.vger.kernel.org>
 List-Post: <mailto:rust-for-linux@vger.kernel.org>
@@ -142,47 +142,290 @@ List-Unsubscribe: <mailto:rust-for-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:rust-for-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: arescorporation.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 253b6b58-cd7c-4240-7237-08df68ff906d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Jan 2027 18:38:15.8266
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 8fb73d9b-8318-4520-b9be-149aab393ed5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1P110MB2268
+Content-Transfer-Encoding: 8bit
 
-The size attribute's store() parses the capacity written to it as a u64
-and stores it with no range check of any kind, so every value from 0 to
-u64::MAX is accepted verbatim.  The sibling blocksize attribute does
-the opposite: it parses a u32 and then calls
-GenDiskBuilder::validate_block_size() before storing it, so a block
-size the device cannot have is refused by the write that sets it.
+Two Binder buffers can share a page. A buffer release alone says
+little about which pages have become available for reclaim. Tracing
+the entire page span of every new buffer also counts a shared page
+more than once.
 
-Call NullBlkDevice::validate_capacity_mib() the same way, so that a
-capacity that cannot be converted to a sector count is refused with
-EINVAL by the write itself.  Without it the write succeeds, the error
-surfaces only when power is written, and in between the attribute reads
-back a capacity the device can never have.
+Add binder_update_page_range to rust_binder. Have both allocators
+return the free byte range selected for a reservation. Report only
+the pages touched by the reservation that were wholly free before
+it. On release, report the pages that reservation_abort() identifies
+as having no remaining users.
 
-validate_capacity_mib() is pure arithmetic and takes no locks, so
-calling it with the device mutex held is safe.  On rejection the stored
-capacity keeps its previous value, which is how a rejected blocksize
-write already behaves.
+Trace both transitions under the process lock. Keep passing the full
+buffer span to use_range() after dropping the lock. If page setup
+fails, rollback releases the reservation.
 
-Fixes: d969d504bc13 ("rnull: enable configuration via `configfs`")
-Cc: stable@vger.kernel.org # 6.18+
-Signed-off-by: Daniel Owens <dowens@arescorporation.com>
+Report the owner's TGID and byte offsets relative to the mapping.
+These events describe reservations while the allocator is attached.
+They don't track physical page allocation or synthesize releases for
+outstanding buffers when the mapping is torn down.
+
+Suggested-by: Alice Ryhl <aliceryhl@google.com>
+Link: https://github.com/Rust-for-Linux/linux/issues/1226
+Link: https://android.googlesource.com/kernel/common/+/bf400013472fa0e6f563704bc87a366eaaf92ab3
+Signed-off-by: Paul Ammann <paul@offbydefault.org>
 ---
-diff --git a/drivers/block/rnull/configfs.rs b/drivers/block/rnull/configfs=
-.rs
---- a/drivers/block/rnull/configfs.rs
-+++ b/drivers/block/rnull/configfs.rs
-@@ -247,6 +247,7 @@
-         let text =3D core::str::from_utf8(page)?.trim();
-         let value =3D text.parse::<u64>().map_err(|_| EINVAL)?;
-=20
-+        NullBlkDevice::validate_capacity_mib(value)?;
-         guard.capacity_mib =3D value;
-         Ok(())
+Would this range event help distinguish a buffer release from the
+last use of a page? In particular, is that distinction worth passing
+the free range back from both allocators? This leaves out individual
+page allocation, LRU and unmap events.
+
+Changes since RFC v1 [1]
+
+* Sashiko identified duplicate allocation events when two buffers
+  share a page. Compute newly occupied pages in reserve_new() and
+  trace first use and last release under the same process lock.
+  Preserve the existing exclusion of empty ranges.
+* Use the group leader already held by Process. Leave the page
+  mapping code unchanged.
+
+The Suggested-by tag credits Alice for opening #1226. The Android
+implementation [2] traces calls to the page range methods. This
+version reports changes in page use and keeps the C event's byte
+units.
+
+[1] https://lore.kernel.org/rust-for-linux/20270102182910.74366-1-paul@offbydefault.org/
+[2] https://android.googlesource.com/kernel/common/+/b3d5394e6a38b983484493a97b5b407cfc2d2599
+
+On arm64 QEMU, both 4 KiB and 16 KiB kernels reported a single
+allocation and a single release for two 64-byte requests sharing a
+page. With v1 on 4 KiB, the same test reported two allocations and
+one release. Tests also covered both free orders, partial sharing,
+reuse between two live neighbors in both allocators, a rejected
+reservation and rollback after use_range() failed.
+
+Codex assisted with the allocator changes, review, testing and draft
+in response to the shared-page report.
+
+ drivers/android/binder/process.rs           | 18 +++++++++++++++++-
+ drivers/android/binder/range_alloc/array.rs |  8 ++++++--
+ drivers/android/binder/range_alloc/mod.rs   | 23 +++++++++++++++++++----
+ drivers/android/binder/range_alloc/tree.rs  |  4 ++--
+ drivers/android/binder/rust_binder_events.h | 20 ++++++++++++++++++++
+ drivers/android/binder/trace.rs             | 19 ++++++++++++++++++-
+ 6 files changed, 82 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
+index 5c28623fcabd9590d60f0b7649b9fbd374575491..f641cdde881c264d44089c29689886be849eaefc 100644
+--- a/drivers/android/binder/process.rs
++++ b/drivers/android/binder/process.rs
+@@ -1085,7 +1085,16 @@ impl Process {
+                 .as_mut()
+                 .ok_or_else(|| BinderError::new_dead())?;
+             let alloc_request = match mapping.alloc.reserve_new(reserve_new_args)? {
+-                ReserveNew::Success(new_alloc) => break (new_alloc, mapping.address),
++                ReserveNew::Success(new_alloc) => {
++                    // Serialize first use with last release, even if mapping later fails.
++                    crate::trace::trace_update_page_range(
++                        self.task.tgid(),
++                        true,
++                        new_alloc.new_pages.start,
++                        new_alloc.new_pages.end,
++                    );
++                    break (new_alloc, mapping.address);
++                }
+                 ReserveNew::NeedAlloc(request) => request,
+             };
+             drop(inner);
+@@ -1159,6 +1168,13 @@ impl Process {
+                 }
+             };
+ 
++            crate::trace::trace_update_page_range(
++                self.task.tgid(),
++                false,
++                freed_range.start_page_idx,
++                freed_range.end_page_idx,
++            );
++
+             // No more allocations in this range. Mark them as not in use.
+             //
+             // Must be done before we release the lock so that `use_range` is not used on these
+diff --git a/drivers/android/binder/range_alloc/array.rs b/drivers/android/binder/range_alloc/array.rs
+index 71bf49f9db0df688d7c80642f252ff6dfe7f5108..dbd8670c493d214fce3478615f9cabdda1e69619 100644
+--- a/drivers/android/binder/range_alloc/array.rs
++++ b/drivers/android/binder/range_alloc/array.rs
+@@ -118,7 +118,7 @@ impl<T> ArrayRangeAllocator<T> {
+         size: usize,
+         is_oneway: bool,
+         pid: Pid,
+-    ) -> Result<(usize, bool)> {
++    ) -> Result<(core::ops::Range<usize>, bool)> {
+         // Compute new value of free_oneway_space, which is set only on success.
+         let new_oneway_space = if is_oneway {
+             match self.free_oneway_space.checked_sub(size) {
+@@ -135,6 +135,10 @@ impl<T> ArrayRangeAllocator<T> {
+         } = self.find_empty_range(size).ok_or(ENOSPC)?;
+         self.free_oneway_space = new_oneway_space;
+ 
++        let gap_end = self
++            .ranges
++            .get(insert_at_idx)
++            .map_or(self.size, |r| r.offset);
+         let new_range = Range {
+             offset: insert_at_offset,
+             size,
+@@ -155,7 +159,7 @@ impl<T> ArrayRangeAllocator<T> {
+         let oneway_spam_detected =
+             is_oneway && new_oneway_space < self.size / 10 && self.low_oneway_space(pid);
+ 
+-        Ok((insert_at_offset, oneway_spam_detected))
++        Ok((insert_at_offset..gap_end, oneway_spam_detected))
      }
+ 
+     /// Find the amount and size of buffers allocated by the current caller.
+diff --git a/drivers/android/binder/range_alloc/mod.rs b/drivers/android/binder/range_alloc/mod.rs
+index bb6e0ec9650e10ed917209b57c11b99a4b5424e0..056bb5fe84db99afe8f0d1d94c8dd2cef2dd9075 100644
+--- a/drivers/android/binder/range_alloc/mod.rs
++++ b/drivers/android/binder/range_alloc/mod.rs
+@@ -78,6 +78,18 @@ impl<T> Allocation<T> {
+ /// ranges.
+ const TREE_THRESHOLD: usize = 8;
+ 
++/// Returns the page indices first occupied by this reservation.
++///
++/// Both allocators reserve from the start of a free byte range. A partial page
++/// at either edge of that range already belongs to a neighboring buffer.
++fn newly_used_pages(gap: core::ops::Range<usize>, size: usize) -> core::ops::Range<usize> {
++    let start = gap.start.div_ceil(PAGE_SIZE);
++    let end = (gap.start + size)
++        .div_ceil(PAGE_SIZE)
++        .min(gap.end / PAGE_SIZE);
++    start..end
++}
++
+ /// Represents a range of pages that have just become completely free.
+ #[derive(Copy, Clone)]
+ pub(crate) struct FreedRange {
+@@ -188,10 +200,11 @@ impl<T> RangeAllocator<T> {
+                 self.reserve_new(args)
+             }
+             Impl::Array(array) => {
+-                let (offset, oneway_spam_detected) =
++                let (gap, oneway_spam_detected) =
+                     array.reserve_new(args.debug_id, args.size, args.is_oneway, args.pid)?;
+                 Ok(ReserveNew::Success(ReserveNewSuccess {
+-                    offset,
++                    offset: gap.start,
++                    new_pages: newly_used_pages(gap, args.size),
+                     oneway_spam_detected,
+                     _empty_array_alloc: args.empty_array_alloc,
+                     _new_tree_alloc: args.new_tree_alloc,
+@@ -210,10 +223,11 @@ impl<T> RangeAllocator<T> {
+                         }));
+                     }
+                 };
+-                let (offset, oneway_spam_detected) =
++                let (gap, oneway_spam_detected) =
+                     tree.reserve_new(args.debug_id, args.size, args.is_oneway, args.pid, alloc)?;
+                 Ok(ReserveNew::Success(ReserveNewSuccess {
+-                    offset,
++                    offset: gap.start,
++                    new_pages: newly_used_pages(gap, args.size),
+                     oneway_spam_detected,
+                     _empty_array_alloc: args.empty_array_alloc,
+                     _new_tree_alloc: args.new_tree_alloc,
+@@ -294,6 +308,7 @@ pub(crate) enum ReserveNew<T> {
+ /// Returned by `reserve_new` when the reservation was successul.
+ pub(crate) struct ReserveNewSuccess<T> {
+     pub(crate) offset: usize,
++    pub(crate) new_pages: core::ops::Range<usize>,
+     pub(crate) oneway_spam_detected: bool,
+ 
+     // If the user supplied an allocation that we did not end up using, then we return it here.
+diff --git a/drivers/android/binder/range_alloc/tree.rs b/drivers/android/binder/range_alloc/tree.rs
+index ad2b42811a560917978b6e0977cff11b9a35ad9f..6fbb227498afabf6ab2da0f3cc385fbbd5b4151a 100644
+--- a/drivers/android/binder/range_alloc/tree.rs
++++ b/drivers/android/binder/range_alloc/tree.rs
+@@ -147,7 +147,7 @@ impl<T> TreeRangeAllocator<T> {
+         is_oneway: bool,
+         pid: Pid,
+         alloc: ReserveNewTreeAlloc<T>,
+-    ) -> Result<(usize, bool)> {
++    ) -> Result<(core::ops::Range<usize>, bool)> {
+         // Compute new value of free_oneway_space, which is set only on success.
+         let new_oneway_space = if is_oneway {
+             match self.free_oneway_space.checked_sub(size) {
+@@ -199,7 +199,7 @@ impl<T> TreeRangeAllocator<T> {
+         let oneway_spam_detected =
+             is_oneway && new_oneway_space < self.size / 10 && self.low_oneway_space(pid);
+ 
+-        Ok((found_off, oneway_spam_detected))
++        Ok((found_off..found_off + found_size, oneway_spam_detected))
+     }
+ 
+     pub(crate) fn reservation_abort(&mut self, offset: usize) -> Result<FreedRange> {
+diff --git a/drivers/android/binder/rust_binder_events.h b/drivers/android/binder/rust_binder_events.h
+index 045ab77aa44bf806e0c87e16b2015a9c7a663dab..0893e4356644a100b1f16671c9f9dc1bd24e65e5 100644
+--- a/drivers/android/binder/rust_binder_events.h
++++ b/drivers/android/binder/rust_binder_events.h
+@@ -219,6 +219,26 @@ DEFINE_RBINDER_FUNCTION_BUFFER_EVENT(binder_transaction_buffer_release);
+ DEFINE_RBINDER_FUNCTION_BUFFER_EVENT(binder_transaction_failed_buffer_release);
+ DEFINE_RBINDER_FUNCTION_BUFFER_EVENT(binder_transaction_update_buffer_release);
+ 
++TRACE_EVENT(binder_update_page_range,
++	TP_PROTO(int pid, bool allocate, size_t start, size_t end),
++	TP_ARGS(pid, allocate, start, end),
++	TP_STRUCT__entry(
++		__field(int, proc)
++		__field(bool, allocate)
++		__field(size_t, offset)
++		__field(size_t, size)
++	),
++	TP_fast_assign(
++		__entry->proc = pid;
++		__entry->allocate = allocate;
++		__entry->offset = start;
++		__entry->size = end - start;
++	),
++	TP_printk("proc=%d allocate=%d offset=%zu size=%zu",
++		  __entry->proc, __entry->allocate,
++		  __entry->offset, __entry->size)
++);
++
+ #endif /* _RUST_BINDER_TRACE_H */
+ 
+ /* This part must be outside protection */
+diff --git a/drivers/android/binder/trace.rs b/drivers/android/binder/trace.rs
+index de2894bcb368ca89a4073f4c58fd25624a6fe064..5beb41f24b60ee1d91cb58516bf700439db1b7a0 100644
+--- a/drivers/android/binder/trace.rs
++++ b/drivers/android/binder/trace.rs
+@@ -9,10 +9,15 @@ use core::ptr;
+ use kernel::bindings::{rust_binder_transaction, task_struct};
+ use kernel::error::Result;
+ use kernel::ffi::{c_int, c_uint, c_ulong};
+-use kernel::task::Task;
++use kernel::page::PAGE_SHIFT;
++use kernel::task::{
++    Pid,
++    Task, //
++};
+ use kernel::tracepoint::declare_trace;
+ 
+ declare_trace! {
++    unsafe fn binder_update_page_range(pid: c_int, allocate: bool, start: usize, end: usize);
+     unsafe fn binder_ioctl(cmd: c_uint, arg: c_ulong);
+     unsafe fn binder_ioctl_done(ret: c_int);
+     unsafe fn binder_read_done(ret: c_int);
+@@ -142,3 +147,15 @@ pub(crate) fn trace_transaction_update_buffer_release(debug_id: usize) {
+     // SAFETY: This function is always safe to call.
+     unsafe { binder_transaction_update_buffer_release(debug_id as c_int) }
+ }
++
++#[inline]
++pub(crate) fn trace_update_page_range(pid: Pid, allocate: bool, start: usize, end: usize) {
++    if start >= end {
++        return;
++    }
++
++    // The driver uses page indices, but the trace event reports byte offsets.
++    // SAFETY: The tracepoint takes only scalar values and does not
++    // dereference any caller-provided pointers.
++    unsafe { binder_update_page_range(pid, allocate, start << PAGE_SHIFT, end << PAGE_SHIFT) }
++}
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
